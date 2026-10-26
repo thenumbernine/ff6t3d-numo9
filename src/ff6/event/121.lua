@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map121_ ----------------
 -- Doma Castle: Exterior (Poisoning)
 
+local PoisonWaterPal = require 'ff6.event.imperial-camp'!.PoisonWaterPal
+
 local map120_start = require 'ff6.event.120'!.start
 
 -- also map285_start
@@ -12,7 +14,7 @@ map.start=||do
 	map120_start()
 	if mapFlagGet(50) then return end
 	if not mapFlagGet(48) then return end
-	for i=1,6 do _0ba26e() end
+	for i=1,6 do PoisonWaterPal() end
 	if not mapFlagGet(49) then return end
 	objScript{objIndex=24, cb=|objIndex|do
 		objAction(objIndex, 40, false)

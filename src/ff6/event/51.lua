@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map51_ ----------------
 -- Narshe West Caves Defend-Terra Locke+Moogles Battle
 
+local NarsheOpenSecretCave = require 'ff6.event.narshe'!.NarsheOpenSecretCave
+
 local _0caaba=||do
 	objIncHP(49, 1)
 	objIncHP(50, 1)
@@ -20,6 +22,8 @@ local _0caaba=||do
 	end}
 	restoreDefaultParty()
 end
+
+local RevealAll3PartiesAndSetToFirst = require 'ff6.event.narshe'!.RevealAll3PartiesAndSetToFirst
 
 -- called by map51 only
 local _0ccb82=||do
@@ -42,7 +46,7 @@ local _0ccb82=||do
 	sleep(1/2)
 	fadeOut(8)
 	waitForFade()
-	_0ccbd2()
+	RevealAll3PartiesAndSetToFirst()
 	GameOver()
 end
 

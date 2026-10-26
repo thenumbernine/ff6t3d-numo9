@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map282_ ----------------
 -- Umaro's Cave: Second Cave
 
+local LandFromFall = require 'ff6.event.umaros-cave'!.LandFromFall
+
 map.touch[0]=||do
 	playSound(169)
 	shakeScreen(242)
@@ -13,7 +15,7 @@ map.touch[0]=||do
 	refreshMapLayerChanges()
 	_0cd994()	-- common
 	setMap{mapIndex=281, dir=2, pos={0x2a, 0x35}, noFadeIn=true}
-	_0cd9a6()	-- umaros-cave
+	LandFromFall()
 end
 
 map.touch[1]=||do
@@ -24,7 +26,7 @@ map.touch[1]=||do
 	refreshMapLayerChanges()
 	_0cd994()	-- common
 	setMap{mapIndex=281, dir=2, pos={0x3c, 0x32}, noFadeIn=true}
-	_0cd9a6()	-- umaros-cave
+	LandFromFall()
 end
 
 return map

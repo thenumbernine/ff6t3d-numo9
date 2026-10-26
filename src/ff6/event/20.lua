@@ -5,7 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map20_ ----------------
 -- Narshe South Exterior WoB
 
-_0cb37f=||do
+local NarsheOpenSecretCave = require 'ff6.event.narshe'!.NarsheOpenSecretCave
+
+local _0cb37f=||do
 	if not mapFlagGet(mapFlagIndex.LeteRiver_FirstBattle)
 	or not mapFlagGet(mapFlagIndex.Narshe_BanonGuard)
 	or mapFlagGet(mapFlagIndex.Narshe_BanonElder)

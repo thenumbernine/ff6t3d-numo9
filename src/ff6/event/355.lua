@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map355_ ----------------
 -- Kefka's Tower: Doom/Upper Switch Rooms
 
+local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
+local _0c17b2 = kefkasTowerEvents!._0c17b2
+local _0c17df = kefkasTowerEvents!._0c17df
+
 -- 355 only
 local _0c12b1=||do
 	setMapLayer{layer=1, x=38, y=14, w=3, h=5, data={68, 98, 69, 68, 82, 69, 226, 98, 226, 2, 82, 2, 2, 98, 2}}

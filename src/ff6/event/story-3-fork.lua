@@ -1,9 +1,14 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
+
 -- 3-way story fork scripts
 
--- "choose a scenerio, kupo!"
+-- "choose a scenario, kupo!"
 -- called by map30_touch0, map70_touch0, map114_touch3, map187_npc0
-_0aad4c=||do
+--_0aad4c
+M.ChooseAScenarioKupo=||do
 	waitForFade()
 	mapFlagSet(460, false)
 	fadeOutSong(208)
@@ -31,7 +36,12 @@ _0aad4c=||do
 	deleteObj(2)
 	deleteObj(11)
 	setMap{mapIndex=9, zUpper=true, dir=2, pos={0x08, 0x06}, noFadeIn=true, async=true}
-	if not (mapFlagGet(33) and mapFlagGet(30) and mapFlagGet(68)) then
+
+	-- I'm guessing these are flags for scenerios 1,2,3 being finished...
+	if not mapFlagGet(33)
+	or not mapFlagGet(30)
+	or not mapFlagGet(68)
+	then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 8, 3)
 			objSetDir(objIndex, 2)
@@ -46,6 +56,9 @@ _0aad4c=||do
 		dialog"\n   Choose a scenario…kupo!"
 		return
 	end
+
+	-- from here on out where the 3 stories join:
+
 --_0aadb9:
 	objSetVisible(49, false)
 	objSetVisible(21, false)
@@ -1378,7 +1391,8 @@ end
 -- called by:
 -- map75 (south figaro)
 -- map9 (3-way story split)
-_0aebc1=||do
+--_0aebc1
+M.Start3StoryLocke=||do
 	if mapFlagGet(780) then
 		objScript{objIndex=33, cb=|objIndex|do
 			repeat
@@ -1467,4 +1481,4 @@ _0aebc1=||do
 	mapFlagSet(258, false)
 end
 
-end	-- setfenv
+return M

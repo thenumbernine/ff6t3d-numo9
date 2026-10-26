@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map391_ ----------------
 -- Cave to the Sealed Gate: Gate
 
+local espervilleEvents = require 'ff6.event.esperville'
+local _0b38ac = espervilleEvents!._0b38ac
+local _0b3995 = espervilleEvents!._0b3995
+
 -- map391 only
 local _0b3890=||do
 	spcInterrupt(0x1e0083)

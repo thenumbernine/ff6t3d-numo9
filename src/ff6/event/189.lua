@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map189_ ----------------
 -- Kohlingen: Exterior (WoR)
 
+local PlaySongKidsRunThroughTheCity = require 'ff6.event.kohlingen'!.PlaySongKidsRunThroughTheCity
+
 -- ultros letter in Kohlingen WoR?
 map.npc[7] = require 'ff6.event.237'.npc![7]
 
@@ -14,7 +16,7 @@ map.start=||do
 	if mapFlagGet(496) then
 		playSong(13)
 	elseif mapFlagGet(215) then
-		return _0c3b0e()
+		PlaySongKidsRunThroughTheCity()
 	else
 		playSong(52)
 	end

@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map58_ ----------------
 -- Figaro Castle Throneroom
 
+local _0ad05b = require 'ff6.event.figaro-castle'.!_0ad05b
+
 local map55_npc7 = require 'ff6.event.55'.npc![7]
 
 map.npc[0]=||do

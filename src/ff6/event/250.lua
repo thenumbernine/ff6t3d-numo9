@@ -239,6 +239,8 @@ local _0c8be3=||do
 	)
 end
 
+local IsThereAnythingElse = require 'ff6.event.vector'!.IsThereAnythingElse
+
 local _0c8def=||do
 	sleep(1/2)
 	dialog"GESTAHL: Right. Anyway, more than anything I want peace. That's my true dream. I want you to understand that!"
@@ -338,7 +340,7 @@ local _0c8def=||do
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 0)
 			end}
-			return _0c8ece()
+			return IsThereAnythingElse()
 		end
 	)
 end
@@ -1024,38 +1026,40 @@ map.touch[2]=||do
 	mapFlagSet(497, true)
 end
 
+local BanquetTalkCounter = require 'ff6.event.vector'!.BanquetTalkCounter
+
 map.npc[0]=||do
 	dialog"The Espers that emerged from the gate are terrifying the Empire!"
 	if mapFlagGet(535) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(535, true)
 end
 
 map.npc[1]=||do
 	dialog"We've lost our will to fight."
 	if mapFlagGet(536) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(536, true)
 end
 
 map.npc[2]=||do
 	dialog"Kefka's been imprisoned for unspeakable war crimes.\nHe's on his last legs…"
 	if mapFlagGet(537) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(537, true)
 end
 
 map.npc[3]=||do
 	dialog"The war's over…"
 	if mapFlagGet(538) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(538, true)
 end
 
 map.npc[9]=||do
 	dialog"Kefka! Using poison…\nhow low can you get?!\nI've always hated you!"
 	if mapFlagGet(543) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(543, true)
 end
 
@@ -1083,14 +1087,14 @@ map.npc[14]=||do
 	fadeIn()
 	waitForFade()
 	dialog"Some people fight harder after they're cast down!"
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(550, true)
 end
 
 map.npc[15]=||do
 	dialog"The Empire'll never die!"
 	if mapFlagGet(551) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(551, true)
 end
 
@@ -1118,21 +1122,21 @@ map.npc[16]=||do
 	fadeIn()
 	waitForFade()
 	dialog"You're strong…\nMaybe you really CAN defeat the Espers…"
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(552, true)
 end
 
 map.npc[17]=||do
 	dialog"Espers…\nWho'd have dreamed they were that powerful…"
 	if mapFlagGet(553) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(553, true)
 end
 
 map.npc[18]=||do
 	dialog"We'll never knuckle under…"
 	if mapFlagGet(554) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(554, true)
 end
 

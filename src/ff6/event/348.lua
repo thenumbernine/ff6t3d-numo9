@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map348_ ----------------
 -- Thamasa: Elder's House
 
+map.start = require 'ff6.event.thamasa'!.Start
+
 map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=344, dir=2, pos={0x10, 0x09}, useStartEvent=true}
@@ -13,13 +15,6 @@ map.touch[0]=||do
 	elseif mapFlagGet(153) then
 		setMap{mapIndex=341, dir=2, pos={0x10, 0x09}, useStartEvent=true}
 	end
-end
-
-map.start=||do
-	_0bd65f()
-	if mapFlagGet(144) then return end
-	if not mapFlagGet(142) then return end
-	_0b6a03()
 end
 
 map.npc[0] = require 'ff6.event.343'.npc![10]

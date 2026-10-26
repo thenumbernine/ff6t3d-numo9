@@ -533,7 +533,7 @@ Client.update = |:|do
 
 			-- return to airship deck
 			local eventEnv = require 'ff6.event-env'
-			eventEnv.run'AirshipDeck'
+			eventEnv.run(require 'ff6.event.airship'!.AirshipDeck)
 		else
 			yield()	-- wait one frame for btnp to stop
 			local MapOptionsWindow = require 'window.mapoptions'
@@ -637,10 +637,10 @@ Client.update = |:|do
 						-- see if we are landing on anything
 						if phoenixCave then
 							local eventEnv = require 'ff6.event-env'
-							eventEnv.run'EnterPhoenixCave'
+							eventEnv.run(require 'ff6.event.phoenix-cave'!.EnterPhoenixCave)
 						elseif kefkasTower then
 							local eventEnv = require 'ff6.event-env'
-							eventEnv.run'EnterKefkasTower'
+							eventEnv.run(require 'ff6.event.kefkas-tower'!.EnterKefkasTower)
 						end
 					end
 				end

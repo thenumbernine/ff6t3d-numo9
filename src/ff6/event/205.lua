@@ -6,6 +6,8 @@ local map = {touch={}, npc={}}
 -- Jidoor: Chocobo Stable
 
 local map80 = require 'ff6.event.80'
+map.start = map80!.start
+map.npc[0] = map80.npc![0]
 
 map.npc[1]=||do
 	dialog"250 GP for a Chocobo ride!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
@@ -37,8 +39,5 @@ map.npc[1]=||do
 		assert(Return)
 	)
 end
-
-map.npc[0] = map80.npc![0]
-map.start = map80!.start
 
 return map

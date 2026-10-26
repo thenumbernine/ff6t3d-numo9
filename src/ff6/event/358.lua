@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map358_ ----------------
 -- Floating Island: Save Point
 
+local floatingContinentEvents = require 'ff6.event.floating-continent'
+local _0ad97a = floatingContinentEvents!._0ad97a
+local _0ad995 = floatingContinentEvents!._0ad995
+
 map.touch[1]=||do
 	if mapFlagGet(437) then return end
 	setScreenLocked(true)

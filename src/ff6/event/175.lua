@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map175_ ----------------
 -- Serpent Trench: Caves
 
+local crescentMountainEvents = require 'ff6.event.crescent-mountain'
+local _0a8b8e = crescentMountainEvents!._0a8b8e
+local _0a8be3 = crescentMountainEvents!._0a8be3
+
 -- map175 only
 local _0aee5a=||do
 	setMapLayer{layer=1, x=47, y=38, w=6, h=6, data={0, 0, 17, 28, 84, 106, 0, 0, 17, 28, 17, 83, 17, 17, 17, 28, 17, 0, 28, 28, 28, 28, 28, 17, 28, 28, 241, 28, 28, 178, 179, 180, 28, 178, 179, 232}, refresh=true}

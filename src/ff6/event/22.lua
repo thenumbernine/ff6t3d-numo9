@@ -527,6 +527,8 @@ local _0cc8e7=||do
 	restoreDefaultParty()
 end
 
+local RevealAll3PartiesAndSetToFirst = require 'ff6.event.narshe'!.RevealAll3PartiesAndSetToFirst
+
 -- called from map22 only
 local _0ccbaa=||do
 	fadeOutSong(128)
@@ -548,7 +550,7 @@ local _0ccbaa=||do
 	sleep(1/2)
 	fadeOut(8)
 	waitForFade()
-	_0ccbd2()
+	RevealAll3PartiesAndSetToFirst()
 	GameOver()
 end
 
@@ -1388,6 +1390,8 @@ local _0cd070=||do
 	end}
 end
 
+local NarsheKefkaBattleRevealNPCsForParty = require 'ff6.event.narshe'!.NarsheKefkaBattleRevealNPCsForParty
+
 -- kefka
 map.npc[0]=||do
 	mapFlagSet(700, false)
@@ -2198,7 +2202,7 @@ map.npc[0]=||do
 	objSetVisible(5, false)
 	objSetVisible(11, false)
 	sortObjects()
-	_0cc1b5()
+	NarsheKefkaBattleRevealNPCsForParty()
 	mapFlagSet(1538, true)
 	createObj(27)
 	createObj(28)

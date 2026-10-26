@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- general functions for Gau's dad's house
 -- (map116 & map131)
 
--- called by _0b65cc only:
+-- called by GauMakeOver only:
 local _0b6288=||do
 	deleteObj(17)
 	deleteObj(18)
@@ -25,7 +28,7 @@ local _0b6288=||do
 	objSetVisible(25, false)
 end
 
--- called by _0b65cc only:
+-- called by GauMakeOver only:
 local _0b39b5=||do
 	objSetVisible(49, true)
 	objSetVisible(50, true)
@@ -35,7 +38,8 @@ end
 
 -- gau makeover scene
 -- called by map116_npc0 and map131_touch0
-_0b65cc=||do
+--_0b65cc
+M.GauMakeOver=||do
 	objScript{objIndex=5, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 		sleep(3/15)
@@ -1001,4 +1005,4 @@ _0b65cc=||do
 	endScript()
 end
 
-end	-- setfenv
+return M

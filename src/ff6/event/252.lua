@@ -5,28 +5,30 @@ local map = {touch={}, npc={}}
 ---------------- map252_ ----------------
 -- Vector: Castle Barracks
 
+local BanquetTalkCounter = require 'ff6.event.vector'!.BanquetTalkCounter
+
 map.npc[0]=||do
 	dialog"The Espers surely came to free their friends…"
 	if mapFlagGet(539) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(539, true)
 end
 map.npc[1]=||do
 	dialog"The Magitek Research Facility's been dismantled."
 	if mapFlagGet(540) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(540, true)
 end
 map.npc[2]=||do
 	dialog"The Empire's talking peace now!"
 	if mapFlagGet(541) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(541, true)
 end
 map.npc[3]=||do
 	dialog"When the Emperor learned that Kefka used poison in battle, he imprisoned the fiend!"
 	if mapFlagGet(542) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(542, true)
 end
 
@@ -54,13 +56,13 @@ map.npc[4]=||do
 	fadeIn()
 	waitForFade()
 	dialog"Hm.\nNot bad!"
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(557, true)
 end
 map.npc[5]=||do
 	dialog"Everything'll be settled after the banquet…"
 	if mapFlagGet(558) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(558, true)
 end
 

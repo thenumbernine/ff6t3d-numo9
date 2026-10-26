@@ -5,13 +5,17 @@ local map = {touch={}, npc={}}
 ---------------- map194_ ----------------
 -- Kohlingen: General Store
 
+local kohlingenEvents = require 'ff6.event.kohlingen'
+local PlaySongKidsRunThroughTheCity = kohlingenEvents!.PlaySongKidsRunThroughTheCity
+local PlaySongDayAfter = kohlingenEvents!.PlaySongDayAfter
+
 -- also called by map192_start, map193_start, map197_start
 map.start=||do
 	if mapFlagGet(729) then return end
 	if mapFlagGet(215) then
-		_0c3b0e()
+		PlaySongKidsRunThroughTheCity()
 	elseif mapFlagGet(164) then
-		_0c6f7b()
+		PlaySongDayAfter()
 	else
 		playSong(42)
 	end

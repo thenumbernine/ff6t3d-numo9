@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map231_ ----------------
 -- Opera House: Theater (WoR)
 
+local operaHouseEvents = require 'ff6.event.opera-house'
+local _0af0fa = operaHouseEvents!._0af0fa
+local _0af11f = operaHouseEvents!._0af11f
+local _0ad0c2 = operaHouseEvents!._0ad0c2
+local _0ad2ec = operaHouseEvents!._0ad2ec
+local _0abe38 = operaHouseEvents!._0abe38
+local _0aba0b = operaHouseEvents!._0aba0b
+
 timerAddrs[0x0aba09]=||do
 	fadeOut()
 	waitForFade()
@@ -14,7 +22,7 @@ end
 -- "You okay Maduin?" again...
 map.npc[24] = require 'ff6.event.219'.npc![8]
 
-map.npc[23] = assert(_0aae11)
+map.npc[23] = operaHouseEvents!.TalkAboutDirtDragon
 
 -- also map233_npc7, map234_npc7
 map.npc[7]=||do

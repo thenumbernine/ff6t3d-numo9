@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map341_ ----------------
 -- Thamasa: Exterior (Kefka Attack)
 
+local espervilleEvents = require 'ff6.event.esperville'
+local _0b38ac = espervilleEvents!._0b38ac
+local _0b3995 = espervilleEvents!._0b3995
+local SetNightPal = require 'ff6.event.thamasa'!.SetNightPal
+
 -- only called by map341
 local _0c0960=||do
 	if mapFlagGet(155) or not mapFlagGet(394) then return end
@@ -122,7 +127,7 @@ map.npc[17]=||do
 	end
 	sleep(2)
 	playSound(24)
-	for i=1,2 do _0b6a03() end
+	for i=1,2 do SetNightPal() end
 	playSound(24)
 	changeBackgroundPalette{func=7, color=6, intensity=3}
 	objScript{objIndex=33, block=true, cb=|objIndex|do
@@ -153,9 +158,9 @@ map.npc[17]=||do
 	end
 	sleep(1)
 	playSound(24)
-	for i=1,2 do _0b6a03() end
+	for i=1,2 do SetNightPal() end
 	changeBackgroundPalette{func=7, color=7, intensity=3}
-	for i=1,2 do _0b6a03() end
+	for i=1,2 do SetNightPal() end
 	playSound(24)
 	changeBackgroundPalette{func=7, color=7, intensity=3}
 	sleep(1)
@@ -487,7 +492,7 @@ map.npc[17]=||do
 	shakeScreen(244)
 	spcInterrupt(0x002882)
 	sleep(6/4)
-	_0b38ac()	-- in esper-wob
+	_0b38ac()
 	fadeOut()
 	waitForFade()
 	setScreenLocked(false)
@@ -495,7 +500,7 @@ map.npc[17]=||do
 	mapFlagSet(460, true)
 	mapFlagSet(1278, false)
 	mapFlagSet(1275, false)
-	_0b3995()	-- in esper-wob
+	_0b3995()
 	--_0b3f08 end
 
 	eventBattle{eventBattleOptionsIndex=105, background=63, noSound=true, noBlur=true}

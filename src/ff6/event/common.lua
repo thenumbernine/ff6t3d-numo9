@@ -4,6 +4,8 @@ setfenv(1, env)
 local M = {}
 ---------------- Generic ----------------
 
+local ChangePartyPrompt = require 'ff6.event.airship'!.ChangePartyPrompt
+
 --_0a5eb3
 M.Return=||do end
 
@@ -332,8 +334,8 @@ end
 pick 1 party, reset stats, then delete all inactive party members
 called from:
  _0cc1b5 (map22, map30)
- _0af579 (map6, map11, FloatingIslandCinematic=map3_touch1 ...)
- _0af59d
+ AirshipLiftOffPromptFloatingContinent (map6, map11, FloatingIslandCinematic=map3_touch1 ...)
+ ChangePartyPrompt
 --]]
 M._0acb9f=||do
 	M._0acbaf()
@@ -383,6 +385,8 @@ M.InnNoDream=||do
 	playSong(184)
 	M.InnFadeIn()
 end
+
+local InnDream1 = require 'ff6.event.shadows-dreams'!.InnDream1
 
 --_0acd3c
 M.InnNormal=||do

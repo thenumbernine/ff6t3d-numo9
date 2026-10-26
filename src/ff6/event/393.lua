@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map393_ ----------------
 -- Floating Island: Exterior (Collapsing)
 
+local floatingContinentEvents = require 'ff6.event.floating-continent'
+local _0a5806 = floatingContinentEvents!._0a5806
+local WorldRuined = floatingContinentEvents!.WorldRuined
+
 -- only called by map.touch[15]
 local _0a48c1=||do
 	stopTimer(0)
@@ -19,7 +23,7 @@ local _0a48c1=||do
 	mapFlagSet(739, false)
 	mapFlagSet(163, true)
 	_0a5806()
-	_0a48d6()
+	WorldRuined()
 end
 
 -- only called by map393

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- crescent mountain common
 
 -- called by 167, 168
-_0a8ae3=||do	-- eventScript
+M._0a8ae3=||do	-- eventScript
 	setMap{mapIndex=2, dir=2, pos={0x75, 0x78}, vehicle=1}
 	vehicleScript{cb=|objIndex|do
 		miniMapVisible = true
@@ -106,13 +109,13 @@ _0a8ae3=||do	-- eventScript
 			sleep(14/60)
 			vehicleMove(17, 36)
 			sleep(10/60)
-			_0a8b8e(objIndex)
+			M._0a8b8e(objIndex)
 		end
 	end}
 end
 
 -- map175, _0a8ae3 (map167, map168)
-_0a8b8e=|objIndex|do	-- vehicleScript
+M._0a8b8e=|objIndex|do	-- vehicleScript
 	vehicleMove(64, 32)
 	sleep(4/60)
 	vehicleMove(9, 104)
@@ -183,12 +186,12 @@ _0a8b8e=|objIndex|do	-- vehicleScript
 		sleep(4/60)
 		vehicleMove(68, 28)
 		sleep(2/60)
-		return _0a8be3(objIndex)
+		return M._0a8be3(objIndex)
 	end
 end
 
 -- map175_touch1, _0a8b8e (map167, map168)
-_0a8be3=|objIndex|do	-- vehicleScript
+M._0a8be3=|objIndex|do	-- vehicleScript
 	mapFlagSet(460, true)
 	setMap{mapIndex=0, dir=2, pos={0x80, 0x49}}
 	worldScript{cb=|objIndex|do
@@ -225,4 +228,4 @@ _0a8be3=|objIndex|do	-- vehicleScript
 	waitForFade()
 end -- return
 
-end	-- setfenv
+return M

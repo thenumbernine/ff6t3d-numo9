@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map114_ ----------------
 -- Lete River: Caves
 
+local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
+
+local leteRiverEvents = require 'ff6.event.lete-river'
+local LeteBattle7_5050 = leteRiverEvents!.LeteBattle7_5050
+local LeteBattle8_5050 = leteRiverEvents!.LeteBattle8_5050
+local LeteRiverLoop = leteRiverEvents!.LeteRiverLoop
+local ClearVehicle = leteRiverEvents!.ClearVehicle
+local SetVehicleRaft = leteRiverEvents!.SetVehicleRaft
+
 map.touch[0] = assert(SavePoint)
 map.touch[1] = assert(SavePoint)
 
@@ -26,7 +35,7 @@ map.touch[2]=||do
 	deleteObj(16)
 	sortObjects()
 	objSetVisible(16, false)
-	_0b050f()
+	SetVehicleRaft()
 	playSound(206)
 	shakeScreen(129)
 	PartySetSolid()
@@ -45,7 +54,7 @@ map.touch[2]=||do
 	objWaitFor(49)
 	setMap{mapIndex=113, dir=1, pos={0x44, 0x38}, useStartEvent=true}
 	if mapFlagGet(374) then return end
-	return _0b07cc()
+	return LeteRiverLoop()
 end
 
 map.touch[3]=||do
@@ -60,7 +69,7 @@ map.touch[3]=||do
 	deleteObj(17)
 	sortObjects()
 	objSetVisible(17, false)
-	_0b050f()
+	SetVehicleRaft()
 	playSound(206)
 	shakeScreen(129)
 	PartySetSolid()
@@ -92,7 +101,7 @@ map.touch[3]=||do
 		objMoveDiag(objIndex, 4)
 	end}
 	objWaitFor(49)
-	_0b048f()
+	LeteBattle8_5050()
 	objScript{objIndex=49, cb=|objIndex|do
 		objMoveDiag(objIndex, 5)
 		objMove(objIndex, 1, 1)
@@ -134,7 +143,7 @@ map.touch[3]=||do
 		objMove(objIndex, 1, 5)
 	end}
 	objWaitFor(49)
-	_0b0486()
+	LeteBattle7_5050()
 	objScript{objIndex=49, cb=|objIndex|do
 		objMoveDiag(objIndex, 1)
 		objMoveDiag(objIndex, 1)
@@ -161,7 +170,7 @@ map.touch[3]=||do
 			objMoveDiag(objIndex, 4)
 			objMoveDiag(objIndex, 4)
 		end}
-		_0b04aa()
+		ClearVehicle()
 		PartyHideAllExceptLeaderAndGiveUserControl()
 		setUserControl(false)
 		setMap{mapIndex=0, dir=1, pos={0xa1, 0x24}}
@@ -232,7 +241,7 @@ map.touch[3]=||do
 	objSetVehicle(0, 0, false)
 	objSetVehicle(4, 0, false)
 	objSetVehicle(14, 0, false)
-	return _0aad4c()
+	return ChooseAScenarioKupo()
 end
 
 return map

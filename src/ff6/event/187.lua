@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map187_ ----------------
 -- Nikeah: Docks
 
+local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
+
 -- here only
 local _0a8cef=||do
 	fadeOutSong(64)
@@ -165,7 +167,7 @@ map.npc[0]=||do
 					mapFlagSet(68, true)
 					mapFlagSet(460, false)
 					mapFlagSet(810, false)
-					_0aad4c()
+					return ChooseAScenarioKupo()
 				end
 			)
 		else

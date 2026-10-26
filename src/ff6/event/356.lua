@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map356_ ----------------
 -- Kefka's Tower: Top
 
+local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
+local _0ac97c = kefkasTowerEvents!._0ac97c
+local _0ac819 = kefkasTowerEvents!._0ac819
+local _0a1afa = kefkasTowerEvents!._0a1afa
+
 -- 356 only
 local _0a1aa6=||do
 	objScript{objIndex=13, block=true, cb=|objIndex|do

@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map219_ ----------------
 -- Esper World: Interior
 
+local _0a9eaa = require 'ff6.event.esperville'!._0a9eaa
+
 map.npc[2]=||do
 	if mapFlagGet(279) then
 		--_0a9dcb

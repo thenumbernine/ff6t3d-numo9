@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map77_ ----------------
 --- South Figaro: Arsenal
 
+local UhHuh = require 'ff6.event.south-figaro'!.UhHuh
+
 map.npc[2]=||do
 	if mapFlagGet(164) then
 		--_0a7869
@@ -24,12 +26,12 @@ map.npc[3]=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(259) then return _0a7f0d() end
+	if mapFlagGet(259) then return UhHuh() end
 	dialog"Imperial soldiers are pigs!\nGreen Suits live to brawl…"
 end
 
 map.npc[1]=||do
-	if mapFlagGet(259) then return _0a7f0d() end
+	if mapFlagGet(259) then return UhHuh() end
 	dialog"Lower ranking soldiers like to brawl. Try humiliating them by stealing their clothes!"
 end
 

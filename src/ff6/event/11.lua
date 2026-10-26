@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map11_ ----------------
 -- Falcon: Exterior
 
+map.touch[0] = require 'ff6.event.airship'!.AirshipControls
+
 map.start=||do
 	mapFlagSet(904, false)
 	mapFlagSet(905, false)
@@ -106,7 +108,5 @@ map.start=||do
 		mapFlagSet(917, false)
 	end
 end
-
-map.touch[0]=assert(_0af532)
 
 return map

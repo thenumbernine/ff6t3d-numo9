@@ -5,9 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map198_ ----------------
 -- Jidoor: Exterior
 
+local InitSong = require 'ff6.event.jidoor'!.InitSong
+
 map.start=||do
 	if mapFlagGet(438) then return end
-	_0b441d()
+	InitSong()
 	if not mapFlagGet(164) then return end
 
 	--_0b4456

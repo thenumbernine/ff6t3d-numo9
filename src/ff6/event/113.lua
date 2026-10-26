@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map113_ ----------------
 -- Lete River: Exterior
 
+local leteRiverEvents = require 'ff6.event.lete-river'
+local LeteBattle7 = leteRiverEvents!.LeteBattle7
+local LeteBattle7_5050 = leteRiverEvents!.LeteBattle7_5050
+local LeteBattle8 = leteRiverEvents!.LeteBattle8
+local LeteBattle8_5050 = leteRiverEvents!.LeteBattle8_5050
+local LeteRiverLoop = leteRiverEvents!.LeteRiverLoop
+local ClearVehicle = leteRiverEvents!.ClearVehicle
+local SetVehicleRaft = leteRiverEvents!.SetVehicleRaft
+
 -- called by map113 only: _0b05f0 (called by map.touch[0], map.npc[0], map.npc[1])
 local _0b04b7=||do
 	objScript{objIndex=49, cb=|objIndex|do
@@ -21,7 +30,7 @@ local _0b04b7=||do
 		objMove(objIndex, 1, 1)
 	end}
 	objWaitFor(49)
-	_0b04aa()
+	ClearVehicle()
 	createObj(16)
 	sortObjects()
 	objSetVisible(16, true)
@@ -94,7 +103,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 				objMove(objIndex, 2, 3)
 				objEnableAnimation(objIndex)
 			end}
-			_0b050f()
+			SetVehicleRaft()
 			deleteObj(17)
 			sortObjects()
 			objSetVisible(17, false)
@@ -148,7 +157,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 				objMove(objIndex, 0, 1)
 			end}
 			objWaitFor(49)
-			_0b0498()
+			LeteBattle7()
 			mapFlagSet(25, true)
 			objScript{objIndex=49, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
@@ -166,7 +175,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMoveDiag(objIndex, 11)
 					end}
 					objWaitFor(49)
-					_0b0486()
+					LeteBattle7_5050()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 0, 8)
 						objMoveDiag(objIndex, 11)
@@ -181,7 +190,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMove(objIndex, 3, 1)
 					end}
 					objWaitFor(49)
-					_0b04a1()
+					LeteBattle8()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 3, 1)
 						objMoveDiag(objIndex, 2)
@@ -192,7 +201,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMove(objIndex, 0, 6)
 					end}
 					objWaitFor(49)
-					_0b0486()
+					LeteBattle7_5050()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 0, 4)
 						objMoveDiag(objIndex, 0)
@@ -215,7 +224,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMoveDiag(objIndex, 5)
 					end}
 					objWaitFor(49)
-					_0b0486()
+					LeteBattle7_5050()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 1, 7)
 						objMoveDiag(objIndex, 1)
@@ -227,7 +236,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMove(objIndex, 0, 5)
 					end}
 					objWaitFor(49)
-					_0b0498()
+					LeteBattle7()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 0, 8)
 					end}
@@ -248,7 +257,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMoveDiag(objIndex, 2)
 					end}
 					objWaitFor(49)
-					_0b04a1()
+					LeteBattle8()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 3, 1)
 						objMoveDiag(objIndex, 10)
@@ -266,7 +275,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMoveDiag(objIndex, 11)
 					end}
 					objWaitFor(49)
-					_0b0486()
+					LeteBattle7_5050()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 0, 8)
 						objMoveDiag(objIndex, 4)
@@ -286,7 +295,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMoveDiag(objIndex, 1)
 					end}
 					objWaitFor(49)
-					_0b0486()
+					LeteBattle7_5050()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 1, 3)
 						objMoveDiag(objIndex, 5)
@@ -297,7 +306,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMove(objIndex, 0, 2)
 					end}
 					objWaitFor(49)
-					_0b048f()
+					LeteBattle8_5050()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 0, 8)
 						objSetSpeed(objIndex, 2)
@@ -321,7 +330,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMoveDiag(objIndex, 4)
 					end}
 					objWaitFor(49)
-					_0b048f()
+					LeteBattle8_5050()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMoveDiag(objIndex, 4)
 						objMove(objIndex, 0, 3)
@@ -334,7 +343,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMoveDiag(objIndex, 2)
 					end}
 					objWaitFor(49)
-					_0b0498()
+					LeteBattle7()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMoveDiag(objIndex, 10)
 						objMoveDiag(objIndex, 10)
@@ -363,7 +372,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMove(objIndex, 1, 2)
 					end}
 					objWaitFor(49)
-					_0b0486()
+					LeteBattle7_5050()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMoveDiag(objIndex, 5)
 						objMoveDiag(objIndex, 0)
@@ -380,14 +389,14 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 						objMove(objIndex, 0, 8)
 					end}
 					objWaitFor(49)
-					_0b0486()
+					LeteBattle7_5050()
 					objScript{objIndex=49, cb=|objIndex|do
 						objMove(objIndex, 0, 7)
 					end}
 					objWaitFor(49)
 					setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
 					if not mapFlagGet(374) then return _0b04b7() end
-					return _0b07cc()
+					return LeteRiverLoop()
 				end
 			)
 		end,

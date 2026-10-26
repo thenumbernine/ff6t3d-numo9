@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- ebot's rock
 
 -- only called below by funcs that are called below by _0b6ef9
@@ -94,7 +97,7 @@ local _0b6e01=||do
 end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
-_0b6ffc=||do
+M._0b6ffc=||do
 	mapFlagSet(497, true)
 	_0b6ae3()
 	_0b6bee()
@@ -104,7 +107,7 @@ _0b6ffc=||do
 end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
-_0b7013=||do
+M._0b7013=||do
 	mapFlagSet(498, true)
 	_0b6b21()
 	_0b6b6c()
@@ -114,7 +117,7 @@ _0b7013=||do
 end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
-_0b702a=||do
+M._0b702a=||do
 	mapFlagSet(499, true)
 	_0b6b6c()
 	_0b6bab()
@@ -124,7 +127,7 @@ _0b702a=||do
 end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
-_0b7041=||do
+M._0b7041=||do
 	mapFlagSet(500, true)
 	_0b6ae3()
 	_0b6b21()
@@ -134,7 +137,7 @@ _0b7041=||do
 end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
-_0b7058=||do
+M._0b7058=||do
 	mapFlagSet(501, true)
 	_0b6ae3()
 	_0b6b6c()
@@ -143,7 +146,7 @@ _0b7058=||do
 end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
-_0b706b=||do
+M._0b706b=||do
 	mapFlagSet(502, true)
 	_0b6ae3()
 	_0b6bab()
@@ -152,7 +155,7 @@ _0b706b=||do
 end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
-_0b707e=||do
+M._0b707e=||do
 	mapFlagSet(503, true)
 	_0b6b21()
 	_0b6bee()
@@ -161,7 +164,7 @@ _0b707e=||do
 end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
-_0b7091=||do
+M._0b7091=||do
 	mapFlagSet(504, true)
 	_0b6c3b()
 	_0b6cac()
@@ -170,7 +173,7 @@ _0b7091=||do
 end
 
 -- called by map 404, 405 ... teleport?
-_0b6ef9=||do
+M._0b6ef9=||do
 	playSound(133)
 	showLamp(0)
 	fadeOut()
@@ -243,26 +246,26 @@ _0b6ef9=||do
 		if math.random() < .5 then
 			--_0b6fe6
 			if math.random() < .5 then
-				_0b7013()
+				M._0b7013()
 			elseif not mapFlagGet(295) then
-				_0b6ffc()
+				M._0b6ffc()
 			end
 		elseif math.random() < .5 then
-			_0b7041()
+			M._0b7041()
 		elseif not mapFlagGet(295) then
-			_0b702a()
+			M._0b702a()
 		end
 	elseif math.random() < .5 then
 		--_0b6ff1
 		if math.random() < .5 then
-			_0b706b()
+			M._0b706b()
 		elseif not mapFlagGet(295) then
-			_0b7058()
+			M._0b7058()
 		end
 	elseif math.random() < .5 then
-		_0b707e()
+		M._0b707e()
 	elseif not mapFlagGet(295) then
-		_0b7091()
+		M._0b7091()
 	end
 	-- end _0b6fbe
 
@@ -271,4 +274,4 @@ _0b6ef9=||do
 	waitForFade()
 end
 
-end	-- setfenv
+return M

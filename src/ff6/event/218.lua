@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map218_ ----------------
 -- Esper World: Cave to Exit
 
+local BlackjackManual = require 'ff6.event.airship'!.BlackjackManual
+
 -- map218 only
 local _0a9fa6=||do
 	objSetSolid(16, false)

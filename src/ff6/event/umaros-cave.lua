@@ -1,9 +1,12 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- umaro's cave generic scripts
 
--- fall through floor landing
 -- called by 35, 281, 282
-_0cd9a6=||do
+--_0cd9a6
+M.LandFromFall=||do
 	setScreenLocked(true)
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -28,4 +31,4 @@ _0cd9a6=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return M

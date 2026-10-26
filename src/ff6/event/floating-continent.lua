@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- floating continent
 
--- called from map394 (floating continent) & _0a583a ("find the floating continent?")
-_0a5abe=||do
+-- called from map394 (floating continent) & ImperialAirForce ("find the floating continent?")
+M._0a5abe=||do
 	objScript{objIndex=49, cb=|objIndex|do
 		changeLayerPriority(2)
 		objSetSpeed(objIndex, 2)
@@ -22,7 +25,7 @@ _0a5abe=||do
 end
 
 -- called from map10 & "find the floating continent"
-_0a5a42=||do
+M._0a5a42=||do
 	setMap{mapIndex=394, zUpper=true, dir=2, pos={0x04, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, true)
 	setScreenLocked(true)
@@ -140,8 +143,9 @@ timerAddrs[0x0a533f]=||do
 	startTimer{duration=64, timerIndex=0, pauseInMenu=true, cb=0x0a533f}
 end
 
--- called from _0af579 ("find the floating continent?")
-_0a583a=||do
+-- called from AirshipLiftOffPromptFloatingContinent
+--_0a583a
+M.ImperialAirForce=||do
 	if mapFlagGet(160) then
 		--_0a597f
 		fadeIn()
@@ -150,8 +154,8 @@ _0a583a=||do
 			objMove(objIndex, 2, 2)
 		end}
 		setScreenLocked(true)
-		_0a5abe()
-		_0a5a42()
+		M._0a5abe()
+		M._0a5a42()
 		return
 	end
 	playSong(26)
@@ -381,7 +385,7 @@ _0a583a=||do
 end
 
 -- called by map393_touch15, map394_touch19
-_0a5806=||do
+M._0a5806=||do
 	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -399,7 +403,7 @@ _0a5806=||do
 end
 
 -- called by map393, map394
-_0ae46f=||do
+M._0ae46f=||do
 	playSound(5)
 	for i=1,31 do
 		changeSpritePalette{func=1, color=7, intensity=3, 112, 127}
@@ -409,9 +413,9 @@ _0ae46f=||do
 	end
 end
 
--- "solitary island set random fish"
 -- called by 393, 394 (floating island), 397 (solitary island)
-_0a534a=||do
+--_0a534a
+M.SolitaryIslandInitFish=||do
 	mapFlagSet(873, false)
 	mapFlagSet(874, false)
 	mapFlagSet(875, false)
@@ -431,7 +435,8 @@ _0a534a=||do
 end
 
 -- called by 393, 394
-_0a48d6=||do
+--_0a48d6
+M.WorldRuined=||do
 	mapFlagSet(700, false)
 	fadeOut(8)
 	waitForFade()
@@ -473,7 +478,7 @@ _0a48d6=||do
 	createObj(26)
 	objSetVisible(25, true)
 	objSetVisible(26, true)
-	_0ae46f()
+	M._0ae46f()
 	playSound(24)
 	objScript{objIndex=25, cb=|objIndex|do
 		objMoveDiag(objIndex, 0)
@@ -1411,7 +1416,7 @@ _0a48d6=||do
 	mapFlagSet(164, true)
 	setParentMap{mapIndex=1, dir=2, pos={76, 240}}
 	eventVars[7] = 120
-	_0a534a()	-- "solitary island set random fish"
+	M.SolitaryIslandInitFish()
 	objSetFullHPMP(6)
 	objIncHP(6, math.huge)
 	objIncMP(6, math.huge)
@@ -1508,15 +1513,15 @@ _0a48d6=||do
 end
 
 -- 394, 358
-_0ad97a=||do
+M._0ad97a=||do
 	setMapLayer{layer=1, x=90, y=43, w=1, h=2, data={190, 191}, refresh=true}
 	sleep(8/60)
 	setMapLayer{layer=1, x=89, y=42, w=3, h=4, data={205, 206, 207, 221, 222, 223, 237, 234, 239, 72, 78, 74}, refresh=true}
 end
 
 -- 394, 358
-_0ad995=||do
+M._0ad995=||do
 	setMapLayer{layer=1, x=89, y=42, w=3, h=4, data={8, 9, 10, 40, 251, 42, 56, 57, 58, 72, 73, 74}, refresh=true}
 end
 
-end	-- setfenv
+return M

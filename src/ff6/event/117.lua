@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map117_ ----------------
 -- Imperial Camp: On Foot
 
+local PoisonWaterPal = require 'ff6.event.imperial-camp'!.PoisonWaterPal
+
 -- called by map117 only
 local _0ba3b9=||do
 	charSetParty(3, 0)
@@ -1752,7 +1754,7 @@ map.npc[7]=||do
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objAction(objIndex, 26, false)
 	end}
-	for i=1,2 do _0ba26e() end
+	for i=1,2 do PoisonWaterPal() end
 	sleep(5/4)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -1787,7 +1789,7 @@ map.npc[7]=||do
 		objMoveDiag(objIndex, 2)
 		objMove(objIndex, 3, 8)
 	end}
-	_0ba26e()
+	PoisonWaterPal()
 	objScript{objIndex=17, cb=|objIndex|do
 		sleep(3/15)
 		objAction(objIndex, 11, false)
@@ -1846,7 +1848,7 @@ map.npc[7]=||do
 		sleep(26/15)
 		objAction(objIndex, 40, false)
 	end}
-	_0ba26e()
+	PoisonWaterPal()
 	sleep(6/4)
 	objScript{objIndex=21, cb=|objIndex|do
 		sleep(18/15)
@@ -1855,7 +1857,7 @@ map.npc[7]=||do
 		objAction(objIndex, 40, false)
 	end}
 	sleep(7/4)
-	_0ba26e()
+	PoisonWaterPal()
 	objScript{objIndex=22, cb=|objIndex|do
 		sleep(32/15)
 		objAction(objIndex, 9, false)
@@ -1868,7 +1870,7 @@ map.npc[7]=||do
 		objEnableAnimation(objIndex)
 	end}
 	sleep(10/4)
-	_0ba26e()
+	PoisonWaterPal()
 	objScript{objIndex=23, cb=|objIndex|do
 		sleep(24/15)
 		objAction(objIndex, 31, false)

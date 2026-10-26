@@ -5,10 +5,7 @@ local map = {touch={}, npc={}}
 ---------------- map202_ ----------------
 -- Jidoor: Relic Shop
 
-map.start=||do
-	if mapFlagGet(438) then return end
-	_0b441d()
-end
+map.start = require 'ff6.event.jidoor'!.InitSongIfNeeded
 
 map.npc[0]=||do
 	if mapFlagGet(164) then

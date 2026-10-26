@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map167_ ----------------
 -- Crescent Mountain: Interior
 
+local _0a8ae3 = require 'ff6.event.crescent-mountain'!._0a8ae3
+
 map.start=||do
 	spcInterrupt(0x801e10)
 end

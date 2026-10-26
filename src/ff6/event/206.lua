@@ -5,10 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map206_ ----------------
 -- Jidoor: Inn
 
-map.start=||do
-	if mapFlagGet(438) then return end
-	_0b441d()
-end
+local jidoorEvents = require 'ff6.event.jidoor'
+local _0b4928 = jidoorEvents!._0b4928
+
+map.start = jidoorEvents!.InitSongIfNeeded
 
 map.npc[0]=||do
 	dialog"250 GP per night.\nLights out?\n[PROMPT] Yes\n[PROMPT] No"

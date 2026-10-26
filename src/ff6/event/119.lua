@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map119_ ----------------
 -- Imperial Camp: Magitek Armor
 
+local _0b13ff = require 'ff6.event.imperial-camp'!._0b13ff
+
 -- called by map.npc[2] only
 local _0b1646=||do
 	objScript{objIndex=2, cb=|objIndex|do

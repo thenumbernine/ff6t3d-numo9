@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map347_ ----------------
 -- Thamasa: Item Shop
 
+local thamasaEvents = require 'ff6.event.thamasa'
+local IveNeverSeenYouBefore = !.IveNeverSeenYouBefore
+local SayRight = thamasaEvents!.SayRight
+
+map.start = thamasaEvents!.Start
+
 map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=344, dir=2, pos={0x1a, 0x27}, useStartEvent=true}
@@ -15,19 +21,11 @@ map.touch[0]=||do
 	end
 end
 
--- I think map start 345-350 are all the same...
-map.start=||do
-	_0bd65f()
-	if mapFlagGet(144) then return end
-	if not mapFlagGet(142) then return end
-	_0b6a03()
-end
-
 map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(74)
 	elseif not mapFlagGet(125) then
-		return _0bd801()
+		return IveNeverSeenYouBefore()
 	else
 		openShopMenu(35)
 	end
@@ -35,7 +33,7 @@ end
 
 map.npc[1]=||do
 	if not mapFlagGet(125) then
-		return _0bd82f()
+		return SayRight()
 	elseif mapFlagGet(141) then
 		dialog"Actually, [RELM] isn't [STRAGO]'s real grandchild.[CLEAR]I heard she's his friend's daughter."
 	else

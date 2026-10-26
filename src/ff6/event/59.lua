@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map59_ ----------------
 -- Figaro Castle Indoors
 
+local figaroCastleEvents = require 'ff6.event.figaro-castle'
+local _0ad037 = figaroCastleEvents!._0ad037
+local _0a652b = figaroCastleEvents!._0a652b
+
 local map55_start = require 'ff6.event.55'!.start
 
 -- map59 only:

@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map209_ ----------------
 -- Jidoor: Owzer's House
 
+local jidoorEvents = require 'ff6.event.jidoor'
+local InitSong = jidoorEvents!.InitSong
+local _0b4928 = jidoorEvents!._0b4928
+local _0b46d7 = jidoorEvents!._0b46d7
+
 -- only called by map209
 local _0b488c=||do
 	setMapLayer{layer=1, x=116, y=16, w=1, h=1, data={33}, refresh=true}
@@ -283,7 +288,7 @@ map.start=||do
 		mapFlagSet(1200, false)
 		_0b46d7()
 	end
-	_0b441d()
+	InitSong()
 end
 
 map.npc[0]=||do

@@ -18,17 +18,17 @@ local env = require 'ff6.events-env'
 table.union(env, require 'ff6.event.common')
 
 -- this has the playback of maps 23, 20, 244, 18, 19
-require 'ff6.event.start'(env)
+--require 'ff6.event.start'(env)
 -- (no scripts) require 'ff6.event.5'(env)	-- Empty (Mog Narration)
 
 -- here instead of further below because it is used by:
 -- 	9: 3-way split stage
 -- 	30: narshe
 -- 	75: south figaro
-require 'ff6.event.story-3-fork'(env)
+--require 'ff6.event.story-3-fork'(env)
 
 -- Narshe, intro:
-require 'ff6.event.narshe'(env)
+--require 'ff6.event.narshe'(env)
 -- (no scripts) require 'ff6.event.18'(env)	-- Narshe: Mountaintop (Intro)
 --require 'ff6.event.19'(env)		-- Narshe: South Exterior (Intro)
 --require 'ff6.event.20'(env)		-- Narshe: South Exterior (WoB)
@@ -56,7 +56,7 @@ require 'ff6.event.narshe'(env)
 -- (no scripts) require 'ff6.event.43'(env)		-- Narshe: Tritoch's Cave (WoB)
 
 -- Vector (intro cutscene & flashback):
-require 'ff6.event.vector'(env)
+--require 'ff6.event.vector'(env)
 --require 'ff6.event.244'(env)	-- Vector: Upper Castle Exterior
 --require 'ff6.event.250'(env)	-- Vector: Castle Interior
 
@@ -66,7 +66,7 @@ require 'ff6.event.vector'(env)
 --require 'ff6.event.15'(env)		-- Chocobo Stable: Interior
 
 -- Figaro Castle
-require 'ff6.event.figaro-castle'(env)
+--require 'ff6.event.figaro-castle'(env)
 --require 'ff6.event.55'(env)		-- Figaro Castle: Exterior
 --require 'ff6.event.57'(env)		-- Figaro Castle: West Tower
 --require 'ff6.event.58'(env)		-- Figaro Castle: Throne Room
@@ -87,7 +87,7 @@ require 'ff6.event.figaro-castle'(env)
 --require 'ff6.event.94'(env)		-- Sabin's House: Interior
 
 -- South Figaro
-require 'ff6.event.south-figaro'(env)
+--require 'ff6.event.south-figaro'(env)
 --require 'ff6.event.75'(env)		-- South Figaro: Exterior (WoB)
 --require 'ff6.event.76'(env)		-- South Figaro: Inn/Relic Shop
 --require 'ff6.event.77'(env)		-- South Figaro: Arsenal
@@ -118,7 +118,7 @@ require 'ff6.event.south-figaro'(env)
 -- (no scripts) require 'ff6.event.99'(env)	-- Mt. Kolts (Unused)
 
 -- Returner's Hideout:
-require 'ff6.event.returners-hideout'(env)
+--require 'ff6.event.returners-hideout'(env)
 --require 'ff6.event.108'(env)	-- Returner's Hideout: Entrance
 --require 'ff6.event.109'(env)	-- Returner's Hideout: Main Room
 ---require 'ff6.event.110'(env)	-- Returner's Hideout: Other Rooms
@@ -126,7 +126,7 @@ require 'ff6.event.returners-hideout'(env)
 --require 'ff6.event.112'(env)	-- Returner's Hideout: Tunnel to Lete River
 
 -- Lete River:
-require 'ff6.event.lete-river'(env)
+--require 'ff6.event.lete-river'(env)
 --require 'ff6.event.113'(env)	-- Lete River: Exterior
 --require 'ff6.event.114'(env)	-- Lete River: Caves
 
@@ -144,11 +144,11 @@ require 'ff6.event.lete-river'(env)
 -- (no scripts) require 'ff6.event.40'(env)	-- Narshe: Caves (Unused)
 
 -- sabin's scenerio
-require 'ff6.event.gau-dad'(env)
+--require 'ff6.event.gau-dad'(env)
 --require 'ff6.event.115'(env)	-- Crazy Old Man's House: Exterior (WoB)
 --require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
 
-require 'ff6.event.imperial-camp'(env)	-- needs to be before 117, 121, 285
+--require 'ff6.event.imperial-camp'(env)	-- needs to be before 117, 121, 285
 --require 'ff6.event.117'(env)	-- Imperial Camp: On Foot
 --require 'ff6.event.119'(env)	-- Imperial Camp: Magitek Armor
 --require 'ff6.event.120'(env)	-- Doma Castle: Exterior (Imperial Siege)
@@ -163,7 +163,7 @@ require 'ff6.event.imperial-camp'(env)	-- needs to be before 117, 121, 285
 -- (no scripts) require 'ff6.event.135'(env)	-- Phantom Forest: Path to Phantom Train
 -- (no scripts) require 'ff6.event.130'(env)	-- Phantom Forest (Ending)
 
-require 'ff6.event.phantom-train'(env)
+--require 'ff6.event.phantom-train'(env)
 --require 'ff6.event.140'(env)	-- Phantom Train: Platform (Party Gets On)
 --require 'ff6.event.141'(env)	-- Phantom Train: Exterior (Front Cars)
 --require 'ff6.event.142'(env)	-- Phantom Train: Exterior (Rear Cars)
@@ -193,7 +193,7 @@ require 'ff6.event.phantom-train'(env)
 --require 'ff6.event.165'(env)	-- Mobliz: Other Rooms
 
 -- Crescent Mountain
-require 'ff6.event.crescent-mountain'(env)
+--require 'ff6.event.crescent-mountain'(env)
 --require 'ff6.event.167'(env)	-- Crescent Mountain: Interior
 --require 'ff6.event.168'(env)	-- Crescent Mountain: Exterior
 
@@ -207,7 +207,7 @@ require 'ff6.event.crescent-mountain'(env)
 --require 'ff6.event.175'(env)	-- Serpent Trench: Caves
 --require 'ff6.event.47'(env)		-- South Figaro: Exterior (Sneaking Out)
 
-require 'ff6.event.kohlingen'(env)
+--require 'ff6.event.kohlingen'(env)
 --require 'ff6.event.188'(env)	-- Kohlingen: Exterior (WoB)
 --require 'ff6.event.191'(env)	-- Kohlingen: Inn
 --require 'ff6.event.194'(env)	-- Kohlingen: General Store
@@ -221,7 +221,7 @@ require 'ff6.event.kohlingen'(env)
 --require 'ff6.event.186'(env)	-- Colosseum Guy's House: Interior
 
 -- jidoor
-require 'ff6.event.jidoor'(env)
+--require 'ff6.event.jidoor'(env)
 --require 'ff6.event.198'(env)	-- Jidoor: Exterior
 --require 'ff6.event.200'(env)	-- Jidoor: Auction House
 --require 'ff6.event.201'(env)	-- Jidoor: Item Shop
@@ -234,8 +234,8 @@ require 'ff6.event.jidoor'(env)
 
 
 -- maybe this goes further down ...
-require 'ff6.event.floating-continent'(env)	-- place before map 10
-require 'ff6.event.airship'(env)	-- place before map 3, 6
+--require 'ff6.event.floating-continent'(env)	-- place before map 10
+--require 'ff6.event.airship'(env)	-- place before map 3, 6
 --require 'ff6.event.3'(env)		-- Empty
 
 -- zozo
@@ -245,7 +245,7 @@ require 'ff6.event.airship'(env)	-- place before map 3, 6
 
 -- zozo ramuh 226, cave of sealed gate 391, esper cave, some from thamasa 341
 -- maybe i'll put "Esper World" scripts here too?
-require 'ff6.event.esper-wob'(env)
+--require 'ff6.event.esperville'(env)
 
 -- sealed gate cave (called by map226 ramuh's room)
 --require 'ff6.event.391'(env)	-- Cave to the Sealed Gate: Gate
@@ -257,7 +257,7 @@ require 'ff6.event.esper-wob'(env)
 -- (no scripts) require 'ff6.event.216'(env)	-- Esper World: Doors Closing
 
 -- opera house
-require 'ff6.event.opera-house'(env)
+--require 'ff6.event.opera-house'(env)
 --require 'ff6.event.231'(env)	-- Opera House: Theater (WoR)
 --require 'ff6.event.232'(env)	-- Opera House: Backstage (Before Opera)
 --require 'ff6.event.233'(env)	-- Opera House: Stage (Fight Scene)
@@ -342,7 +342,7 @@ require 'ff6.event.opera-house'(env)
 -- (no scripts) require 'ff6.event.388'(env)	-- Cave to the Sealed Gate (Unused)
 
 -- thamasa
-require 'ff6.event.thamasa'(env)
+--require 'ff6.event.thamasa'(env)
 --require 'ff6.event.343'(env)	-- Thamasa: Exterior (WoB, First Time)
 --require 'ff6.event.340'(env)	-- Thamasa: Exterior (WoB)
 --require 'ff6.event.345'(env)	-- Thamasa: Armory
@@ -405,7 +405,7 @@ require 'ff6.event.thamasa'(env)
 
 -- daryl
 --require 'ff6.event.189'(env)	-- Kohlingen: Exterior (WoR)
-require 'ff6.event.daryls-tomb'(env)
+--require 'ff6.event.daryls-tomb'(env)
 --require 'ff6.event.297'(env)	-- Daryl's Tomb: Entrance
 -- (no scripts) require 'ff6.event.298'(env)	-- Daryl's Tomb: First Room
 --require 'ff6.event.299'(env)	-- Daryl's Tomb: Upstairs
@@ -440,7 +440,7 @@ require 'ff6.event.daryls-tomb'(env)
 --require 'ff6.event.131'(env)	-- Crazy Old Man's House: Exterior (WoR)
 
 -- shadow's dreams
-require 'ff6.event.shadows-dreams'(env)
+--require 'ff6.event.shadows-dreams'(env)
 -- (no scripts) require 'ff6.event.4'(env)		-- Empty (Shadow's Dream)
 -- (no scripts) require 'ff6.event.174'(env)	-- Phantom Forest (Shadow's Dream)
 -- (no scripts) require 'ff6.event.170'(env)	-- Baren Falls: Riverbank (Shadow's Dream)
@@ -451,7 +451,7 @@ require 'ff6.event.shadows-dreams'(env)
 --require 'ff6.event.32'(env)		-- Narshe: South Exterior (WoR)
 --require 'ff6.event.33'(env)		-- Narshe: North Exterior (WoR)
 --require 'ff6.event.34'(env)		-- Narshe: Hills Maze (WoR)
-require 'ff6.event.umaros-cave'(env)
+--require 'ff6.event.umaros-cave'(env)
 --require 'ff6.event.35'(env)		-- Narshe: Cliffs (WoR)
 -- (no scripts) require 'ff6.event.36'(env)		-- Narshe: North Caves (WoR)
 -- (no scripts) require 'ff6.event.37'(env)		-- Narshe: 3-Party Cave (WoR)
@@ -476,13 +476,13 @@ require 'ff6.event.umaros-cave'(env)
 --require 'ff6.event.366'(env)	-- Fanatics' Tower: Top Treasure Room
 
 -- thamasa wor / ebot's rock
-require 'ff6.event.ebots-rock'(env)
+--require 'ff6.event.ebots-rock'(env)
 --require 'ff6.event.344'(env)	-- Thamasa: Exterior (WoR)
 --require 'ff6.event.404'(env)	-- Ebot's Rock: Teleport Caves
 --require 'ff6.event.405'(env)	-- Ebot's Rock: Other Caves
 
 -- locke at phoenix cave
-require 'ff6.event.phoenix-cave'(env)
+--require 'ff6.event.phoenix-cave'(env)
 --require 'ff6.event.318'(env)	-- Phoenix Cave: Entrance
 --require 'ff6.event.315'(env)	-- Phoenix Cave: Upstairs
 --require 'ff6.event.313'(env)	-- Phoenix Cave: Downstairs
@@ -497,7 +497,7 @@ require 'ff6.event.phoenix-cave'(env)
 --require 'ff6.event.278'(env)	-- Gogo's Cave: Gogo's Room
 
 -- cyan's dreams / doma castle wor
-require 'ff6.event.cyans-dream'(env)
+--require 'ff6.event.cyans-dream'(env)
 --require 'ff6.event.125'(env)	-- Doma Castle: Exterior (Cyan's Dream)
 --require 'ff6.event.126'(env)	-- Doma Castle: Interior (Cyan's Dream)
 --require 'ff6.event.317'(env)	-- Cyan's Dream: 3 Stooges
@@ -517,7 +517,7 @@ require 'ff6.event.cyans-dream'(env)
 
 -- kefka's tower
 	-- party 1 route
-require 'ff6.event.kefkas-tower'(env)
+--require 'ff6.event.kefkas-tower'(env)
 --require 'ff6.event.334'(env)	-- Kefka's Tower: Exterior
 --require 'ff6.event.303'(env)	-- Kefka's Tower
 -- (no scripts) require 'ff6.event.304'(env)	-- Kefka's Tower: Fixed Dice Room

@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map346_ ----------------
 -- Thamasa: Inn
 
+local thamasaEvents = require 'ff6.event.thamasa'
+local SetNightPal = thamasaEvents!.SetNightPal
+
+map.start = require 'ff6.event.thamasa'!.Start
+
 local _0bd7ac=||do
 	takeGP(1)
 	if mapFlagGet(446) then return NotEnoughGP() end
@@ -60,7 +65,7 @@ local _0bd7ac=||do
 		sortObjects()
 		createObj(17)
 		objSetVisible(17, true)
-		_0b6a03()
+		SetNightPal()
 		fadeIn()
 		sleep(5/4)
 		playSound(44)
@@ -284,13 +289,6 @@ map.touch[0]=||do
 	elseif mapFlagGet(153) then
 		setMap{mapIndex=341, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
 	end
-end
-
-map.start=||do
-	_0bd65f()
-	if mapFlagGet(144) then return end
-	if not mapFlagGet(142) then return end
-	_0b6a03()
 end
 
 map.npc[0]=||do

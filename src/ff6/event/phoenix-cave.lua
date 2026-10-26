@@ -1,8 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- phoenix cave
 
+M.EnterPhoenixCave=||do	-- worldScript
+	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x10, 0x08}}
+end
+
 -- 313, 315
-_0c27d7=||do
+M._0c27d7=||do
 	playSound(139)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -30,4 +37,4 @@ _0c27d7=||do
 	end
 end
 
-end	-- setfenv
+return M

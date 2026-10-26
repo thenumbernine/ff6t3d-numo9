@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map207_ ----------------
 -- Jidoor: Owzer's Basement
 
+local jidoorEvents = require 'ff6.event.jidoor'
+local InitSong = jidoorEvents!.InitSong
+local _0b4928 = jidoorEvents!._0b4928
+local _0b46d7 = jidoorEvents!._0b46d7
+
 -- map207 only
 local _0b49ab=||do
 	setMapLayer{layer=1, x=88, y=49, w=1, h=2, data={5, 21}}
@@ -168,7 +173,7 @@ map.start=||do
 	end
 	_0b46d7()
 	changeMapPalette(15, 17)
-	_0b441d()
+	InitSong()
 end
 
 map.touch[0]=||do

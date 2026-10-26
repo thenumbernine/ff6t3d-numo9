@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map35_ ----------------
 -- Narshe: Cliffs (WoR)
 
+local LandFromFall = require 'ff6.event.umaros-cave'!.LandFromFall
+
 local _0c37c3=||do
 	setMapLayer{layer=1, x=7, y=8, w=5, h=6, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 9, 9, 9, 9, 85, 24, 25, 166, 108, 101, 146, 146, 146, 212, 244, 146, 146, 146, 212}, refresh=true}
 end
@@ -121,7 +123,7 @@ map.touch[1]=||do
 			sleep(16/4)
 			setMap{mapIndex=281, dir=2, pos={0x0e, 0x37}, noFadeIn=true, async=true}
 			playSound(186)
-			_0cd9a6()
+			LandFromFall()
 			sleep(1/2)
 			playSong(48)
 		end,

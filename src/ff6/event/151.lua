@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map151_ ----------------
 -- Phantom Train: Hallway
 
+local phantomTrainEvents = require 'ff6.event.phantom-train'
+local LookOut = phantomTrainEvents!.LookOut
+local InviteGhost = phantomTrainEvents!.InviteGhost
+
 map.touch[4]=||do
 	if mapFlagGet(382) then
 		--_0ba6d7
@@ -56,19 +60,19 @@ end
 map.npc[1]=||InviteGhost(17)
 
 map.npc[2]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(18, false)
 end
 map.npc[3]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(19, false)
 end
 map.npc[4]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(20, false)
 end
 map.npc[5]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(21, false)
 end
 

@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map200_ ----------------
 -- Jidoor: Auction House
 
+map.start = require 'ff6.event.jidoor'!.InitSongIfNeeded
+
 -- only called by map.npc[11]
 local _0b4eb1=||do
 	playSound(29)
@@ -2833,11 +2835,6 @@ map.npc[2]=||do
 end
 map.npc[3]=||do
 	dialog"You can get some priceless things at this auction. Whether you can appreciate them or not, who knows!"
-end
-
-map.start=||do
-	if mapFlagGet(438) then return end
-	_0b441d()
 end
 
 map.npc[6]=||do

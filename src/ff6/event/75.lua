@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map75_ ----------------
 -- South Figaro: Exterior (WoB)
 
+local southFigaroEvents = require 'ff6.event.south-figaro'
+local SouthFigaroSoldierTalk = southFigaroEvents!.SouthFigaroSoldierTalk
+local LockeGottaStealClothes = southFigaroEvents!.LockeGottaStealClothes
+
 -- only used by map75
 local _0a7eb9=||do
 	dialog"Scram, you blockhead."
@@ -73,20 +77,20 @@ end
 
 map.npc[17]=map.npc[18]:=||do
 	if mapFlagGet(72) then return map.npc[12]() end
-	if not mapFlagGet(259) then return _0a7e50() end
+	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"Back to your post."
 end
 map.npc[16]=||do
-	if not mapFlagGet(259) then return _0a7e50() end
+	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"A detached force is making its way toward Narshe.\nWe'll link up with them soon."
 end
 map.npc[20]=||do
-	if not mapFlagGet(259) then return _0a7e50() end
+	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"That clown, Kefka, is on the verge of invading Narshe."
 end
 map.npc[19]=||do
 	if mapFlagGet(497) then return end
-	if not mapFlagGet(259) then return _0a7e50() end
+	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"Time's up?\nGood! I'll take a break!"
 	mapFlagSet(497, true)
 	objScript{objIndex=35, cb=|objIndex|do
@@ -109,7 +113,7 @@ map.npc[21]=||do
 			objSetVisible(37, false)
 			_0a7ec0()
 		else
-			_0a85ba()
+			LockeGottaStealClothes()
 		end
 	else
 		dialog"Back to your post."
@@ -128,7 +132,7 @@ map.npc[22]=||do
 		objSetVisible(38, false)
 		_0a7ec0()
 	else
-		_0a85ba()
+		LockeGottaStealClothes()
 	end
 end
 
@@ -148,7 +152,7 @@ map.npc[10]=||do
 			fadeIn()
 		end
 	else
-		_0a85ba()
+		LockeGottaStealClothes()
 	end
 end
 map.npc[11]=||do
@@ -167,7 +171,7 @@ map.npc[11]=||do
 			fadeIn()
 		end
 	else
-		_0a85ba()
+		LockeGottaStealClothes()
 	end
 end
 map.npc[13]=||do
@@ -186,13 +190,15 @@ map.npc[13]=||do
 			fadeIn()
 		end
 	else
-		_0a85ba()
+		LockeGottaStealClothes()
 	end
 end
 
 map.npc[12]=map.npc[14]:=map.npc[23]:=||do
 	dialog"The Empire has taken possession here."
 end
+
+local Start3StoryLocke = require 'ff6.event.story-3-fork'!.Start3StoryLocke
 
 map.start=||do
 	if mapFlagGet(438) then return end
@@ -214,7 +220,7 @@ map.start=||do
 		end}
 		mapFlagSet(10, true)
 	end
-	_0aebc1()
+	Start3StoryLocke()
 end
 
 return map

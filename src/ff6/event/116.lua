@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map116_ ----------------
 -- Crazy Old Man's House: Interior
 
+local GauMakeOver = require 'ff6.event.gau-dad'!.GauMakeOver
+
 map.start=||do
 	if mapFlagGet(438) then return end
 	playSong(43)
@@ -230,7 +232,7 @@ map.npc[0]=||do
 			sleep(1)
 			mapFlagSet(581, true)
 			if not mapFlagGet(374) then
-				return _0b65cc()
+				return GauMakeOver()
 			end
 		end
 	else

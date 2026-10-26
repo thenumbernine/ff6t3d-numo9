@@ -6,6 +6,7 @@ local map = {touch={}, npc={}}
 -- Returner's Hideout: Entrance
 
 local map109_npc4 = require 'ff6.event.109'.npc![4]
+local MakeNPCs_1_4_5 = require 'ff6.event.returners-hideout'!.MakeNPCs_1_4_5
 
 -- called from map.npc[0]
 local _0afba6=||do
@@ -302,7 +303,56 @@ map.npc[0]=||do
 			mapFlagSet(606, true)
 		end,
 		||do
-			if mapFlagGet(20) then
+
+			if not mapFlagGet(20) then
+
+				if mapFlagGet(433) then
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						objSetDir(objIndex, 2)
+						sleep(4/15)
+						objAction(objIndex, 35, false)
+						sleep(2/15)
+						objAction(objIndex, 35, true)
+						sleep(2/15)
+						objAction(objIndex, 35, false)
+						sleep(2/15)
+						objAction(objIndex, 35, true)
+						sleep(2/15)
+						objAction(objIndex, 32, false)
+					end}
+					objScript{objIndex=16, cb=|objIndex|do
+						objAction(objIndex, 34, false)
+					end}
+				end
+				--_0afcbb
+				if mapFlagGet(432) then
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						objSetDir(objIndex, 2)
+						sleep(4/15)
+						objAction(objIndex, 35, false)
+						sleep(2/15)
+						objAction(objIndex, 35, true)
+						sleep(2/15)
+						objAction(objIndex, 35, false)
+						sleep(2/15)
+						objAction(objIndex, 35, true)
+						sleep(2/15)
+						objAction(objIndex, 32, false)
+					end}
+					objScript{objIndex=16, cb=|objIndex|do
+						objAction(objIndex, 32, false)
+					end}
+				end
+				--_0afcd8
+				dialog"BANON: I see…"
+				mapFlagSet(20, true)
+				mapFlagSet(1043, false)
+				setMap{mapIndex=109, zUpper=true, dir=0, pos={0x09, 0x1d}}
+				objScript{objIndex=0, block=true, cb=|objIndex|do
+					objMove(objIndex, 0, 1)
+				end}
+
+			else
 				--_0afcea
 				if not mapFlagGet(21) then
 					if mapFlagGet(433) then
@@ -427,7 +477,7 @@ map.npc[0]=||do
 					sleep(6/15)
 					objMoveDiag(objIndex, 0)
 				end}
-				_0b0072()
+				MakeNPCs_1_4_5()
 				mapFlagSet(1048, true)
 				mapFlagSet(1049, true)
 				mapFlagSet(1050, true)
@@ -741,7 +791,7 @@ map.npc[0]=||do
 				objUnequipAll(1)
 				if mapFlagGet(23) then
 					--_0affe8
-					_0afff0()
+					HeadedToNarshe()
 					mapFlagSet(24, true)
 					setUserControl(true)
 					return
@@ -764,57 +814,11 @@ map.npc[0]=||do
 					objSetDir(objIndex, 0)
 				end}
 				sleep(1)
-				_0afff0()
+				HeadedToNarshe()
 				mapFlagSet(23, true)
 				mapFlagSet(24, true)
 				setUserControl(true)
-				return
 			end
-			if mapFlagGet(433) then
-				objScript{objIndex=0, block=true, cb=|objIndex|do
-					objSetDir(objIndex, 2)
-					sleep(4/15)
-					objAction(objIndex, 35, false)
-					sleep(2/15)
-					objAction(objIndex, 35, true)
-					sleep(2/15)
-					objAction(objIndex, 35, false)
-					sleep(2/15)
-					objAction(objIndex, 35, true)
-					sleep(2/15)
-					objAction(objIndex, 32, false)
-				end}
-				objScript{objIndex=16, cb=|objIndex|do
-					objAction(objIndex, 34, false)
-				end}
-			end
-			--_0afcbb
-			if mapFlagGet(432) then
-				objScript{objIndex=0, block=true, cb=|objIndex|do
-					objSetDir(objIndex, 2)
-					sleep(4/15)
-					objAction(objIndex, 35, false)
-					sleep(2/15)
-					objAction(objIndex, 35, true)
-					sleep(2/15)
-					objAction(objIndex, 35, false)
-					sleep(2/15)
-					objAction(objIndex, 35, true)
-					sleep(2/15)
-					objAction(objIndex, 32, false)
-				end}
-				objScript{objIndex=16, cb=|objIndex|do
-					objAction(objIndex, 32, false)
-				end}
-			end
-			--_0afcd8
-			dialog"BANON: I see…"
-			mapFlagSet(20, true)
-			mapFlagSet(1043, false)
-			setMap{mapIndex=109, zUpper=true, dir=0, pos={0x09, 0x1d}}
-			objScript{objIndex=0, block=true, cb=|objIndex|do
-				objMove(objIndex, 0, 1)
-			end}
 		end
 	)
 end

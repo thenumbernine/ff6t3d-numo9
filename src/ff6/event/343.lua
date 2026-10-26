@@ -5,10 +5,16 @@ local map = {touch={}, npc={}}
 ---------------- map343_ ----------------
 -- Thamasa: Exterior (WoB, First Time)
 
+local thamasaEvents = require 'ff6.event.thamasa'
+local InitSong = thamasaEvents!.InitSong
+local IveNeverSeenYouBefore = thamasaEvents!.IveNeverSeenYouBefore
+local SayFIRE = thamasaEvents!.SayFIRE
+local SayRight = thamasaEvents!.SayRight
+
 map.npc[24] = require 'ff6.event.common'!.DogBark
 
 map.start=||do
-	_0bd65f()
+	InitSong()
 	if mapFlagGet(144) then return end
 	if not mapFlagGet(142) then
 		--_0bd51e
@@ -79,9 +85,9 @@ map.npc[0]=map.npc[21]:=map.npc[22]:=||do
 	if mapFlagGet(144) then
 		dialog"[STRAGO] is a Blue Mage by training. He can memorize the attacks of monsters he has fought…"
 	elseif not mapFlagGet(125) then
-		return _0bd801()
+		return IveNeverSeenYouBefore()
 	elseif mapFlagGet(400) then
-		return _0bd87b()
+		return SayFIRE()
 	elseif mapFlagGet(141) then
 		dialog"Old man [STRAGO] looks like he's on his last legs, but he used to be a powerful warrior."
 	else
@@ -92,11 +98,11 @@ end
 -- also map348_npc0
 map.npc[10]=||do
 	if not mapFlagGet(125) then
-		return _0bd801()
+		return IveNeverSeenYouBefore()
 	elseif mapFlagGet(144) then
 		dialog"MAYOR: No one is to divulge that we are able to use magic!"
 	elseif mapFlagGet(400) then
-		return _0bd87b()
+		return SayFIRE()
 	else
 		dialog"MAYOR: Welcome, welcome!\n[PAUSE]Magic…? What is this “magic”?"
 	end
@@ -104,9 +110,9 @@ end
 
 map.npc[1]=||do
 	if not mapFlagGet(125) then
-		return _0bd82f()
+		return SayRight()
 	elseif mapFlagGet(400) then
-		return _0bd87b()
+		return SayFIRE()
 	else
 		dialog"Oh, wow!!!\nStrangers!!"
 	end
@@ -118,7 +124,7 @@ map.npc[2]=||do
 	elseif not mapFlagGet(141) or not mapFlagGet(125) then
 		dialog"For some reason the inn keeper doesn't like strangers!"
 	elseif mapFlagGet(400) then
-		return _0bd87b()
+		return SayFIRE()
 	else
 		dialog"Have you talked to old man [STRAGO]? Do so, and the inn keeper may be more reasonable."
 	end

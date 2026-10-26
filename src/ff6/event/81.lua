@@ -5,11 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map81_ ----------------
 --- South Figaro: Rich Man's House
 
+local southFigaroEvents = require 'ff6.event.south-figaro'
+local ImSoRelieved = southFigaroEvents!.ImSoRelieved
+local HeeeeeresKefka = southFigaroEvents!.HeeeeeresKefka
+
 map.npc[0]=||do
 	if mapFlagGet(164) then
-		_0a79f4()
+		HeeeeeresKefka()
 	elseif mapFlagGet(630) then
-		_0a7d75()
+		ImSoRelieved()
 	elseif mapFlagGet(261) then
 		--_0a79f0
 		dialog"Oh, what have I done?!\nI betrayed the town, and I didn't even need the money!"
@@ -18,9 +22,11 @@ map.npc[0]=||do
 		dialog"Oh, uh, sorry…\nEven a millionaire can be.\nstartled."
 	end
 end
+
 map.npc[1]=||do
 	dialog"Chung chung…\nChung chung…\nMagitek Armor!!!!"
 end
+
 map.npc[2]=||do
 	if mapFlagGet(164) then
 		--_0a7a10
@@ -32,15 +38,17 @@ map.npc[2]=||do
 		dialog"My Dad's VERY important! Why, not so long ago he even dined with General Leo… [PAUSE]…[CLEAR]Uh, I, uh, just made that up!"
 	end
 end
+
 map.npc[3]=||do
 	dialog"There's always a nasty draft in this room. Where's it coming from?"
 end
+
 map.npc[4]=||do
 	if mapFlagGet(164) then
 		--_0a7a32
 		dialog"There's nothing left of my home town."
 	elseif mapFlagGet(630) then
-		_0a7d75()
+		ImSoRelieved()
 	elseif mapFlagGet(261) then
 		--_0a7a2e
 		dialog"The Imperial Troops have turned this house into their headquarters."

@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map70_ ----------------
 -- Cave to South Figaro: Turtle Room (Locke/Celes)
 
+local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
+
 map.touch[1]=||do
 	if mapFlagGet(176) then return end
 	mapFlagSet(176, true)
@@ -42,7 +44,7 @@ map.touch[0]=||do
 	sleep(16/4)
 	mapFlagSet(460, false)
 	mapFlagSet(809, false)
-	_0aad4c()	-- in ff6.event.story-3-fork
+	return ChooseAScenarioKupo()	-- in ff6.event.story-3-fork
 end
 
 map.touch[2] = require 'ff6.event.73'.touch![1]

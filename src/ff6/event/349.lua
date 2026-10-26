@@ -33,6 +33,8 @@ local _0b7d34=||do
 	end}
 end
 
+map.start = require 'ff6.event.thamasa'!.Start
+
 map.npc[4] = DogBark
 map.npc[7] = DogBark
 map.npc[22] = DogBark
@@ -66,13 +68,6 @@ map.npc[21]=||do
 		objSetDir(objIndex, 2)
 	end}
 	_0b7d34()
-end
-
-map.start=||do
-	_0bd65f()
-	if mapFlagGet(144) then return end
-	if not mapFlagGet(142) then return end
-	_0b6a03()
 end
 
 map.npc[0]=||do

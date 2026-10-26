@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map144_ ----------------
 -- Phantom Train: 2nd Train Car (Cyan's Dream)
 
+local cyansDreamEvents = reuqire 'ff6.event.cyans-dream'
+local _0b6a5e = cyansDreamEvents!._0b6a5e
+local _0b9013 = cyansDreamEvents!._0b9013
+local _0b9027 = cyansDreamEvents!._0b9027
+local _0b903b = cyansDreamEvents!._0b903b
+local _0b904f = cyansDreamEvents!._0b904f
+local _0b9063 = cyansDreamEvents!._0b9063
+local _0b9077 = cyansDreamEvents!._0b9077
+
 -- 144 only
 local _0b91cc=||do
 	setMapLayer{layer=1, x=3, y=5, w=1, h=1, data={18}, refresh=true}

@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map313_ ----------------
 -- Phoenix Cave: Downstairs
 
+local _0c27d7 = require 'ff6.event.phoenix-cave'!._0c27d7
+
 -- 313 only
 local _0c25fe=||do
 	setMapLayer{layer=1, x=43, y=20, w=7, h=6, data={162, 49, 49, 49, 49, 50, 95, 90, 146, 150, 150, 146, 92, 95, 106, 107, 107, 107, 107, 108, 95, 115, 116, 48, 49, 50, 102, 95, 131, 132, 109, 109, 109, 118, 95, 147, 148, 95, 109, 95, 149, 109}, refresh=true}

@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map86_ ----------------
 --- South Figaro: Other Rooms
 
+local southFigaroEvents = require 'ff6.event.south-figaro'
+local LockeGottaStealClothes = southFigaroEvents!.LockeGottaStealClothes
+local HeeeeeresKefka = southFigaroEvents!.HeeeeeresKefka
+
 -- map.touch[1] only
 local _0a797a=||do
 	objSetVisible(49, false)
@@ -61,7 +65,7 @@ local _0a7c28=||do
 	waitForFade()
 	playSound(61)
 	sleep(16/4)
-	_0a85ba()
+	LockeGottaStealClothes()
 end
 
 -- used by map.npc[4] & map.start
@@ -315,13 +319,12 @@ map.npc[2]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(164) then return _0a79f4() end
-	if mapFlagGet(497) then
+	if mapFlagGet(164) then
+		HeeeeeresKefka()
+	elseif mapFlagGet(497) then
 		--_0a7c36
 		dialog"Good luck!"
-		return
-	end
-	if mapFlagGet(263) then
+	elseif mapFlagGet(263) then
 		--_0a7c03
 		dialog"The password is…\n[PROMPT]“Rose bud”\n[PROMPT]“Courage”\n[PROMPT]“Failure”"
 		return callForDialogResult(
@@ -343,21 +346,25 @@ map.npc[4]=||do
 			end,
 			assert(_0a7c28)
 		)
+	else
+		dialog"My grandfather was a servant for the richest man in town."
+
+		if mapFlagGet(496)
+		or not mapFlagGet(261)
+		then return end
+
+		if mapFlagGet(260) then
+			--_0a7bf8
+			dialog"Merchant, right?\nYou may proceed."
+			mapFlagSet(496, true)
+			objScript{objIndex=20, cb=|objIndex|do
+				objMove(objIndex, 2, 1)
+				objSetDir(objIndex, 0)
+			end}
+		else
+			dialog"Only people dressed as merchants may pass through."
+		end
 	end
-	dialog"My grandfather was a servant for the richest man in town."
-	if mapFlagGet(496) then return end
-	if not mapFlagGet(261) then return end
-	if mapFlagGet(260) then
-		--_0a7bf8
-		dialog"Merchant, right?\nYou may proceed."
-		mapFlagSet(496, true)
-		objScript{objIndex=20, cb=|objIndex|do
-			objMove(objIndex, 2, 1)
-			objSetDir(objIndex, 0)
-		end}
-		return
-	end
-	dialog"Only people dressed as merchants may pass through."
 end
 
 map.npc[3]=||do

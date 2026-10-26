@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map411_ ----------------
 -- Kefka's Tower: Final Switch Room
 
+local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
+local _0af290 = kefkasTowerEvents!._0af290
+local _0ac90b = kefkasTowerEvents!._0ac90b
+local _0ac9f3 = kefkasTowerEvents!._0ac9f3
+local _0ac97c = kefkasTowerEvents!._0ac97c
+local _0ac819 = kefkasTowerEvents!._0ac819
+
 local map336_start = require 'ff6.event.336'!.start
 local map356_npc0 = require 'ff6.event.356'.npc![0]
 

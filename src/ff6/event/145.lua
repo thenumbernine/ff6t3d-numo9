@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map145_ ----------------
 -- Phantom Train: Seating Cars
 
+local phantomTrainEvents = require 'ff6.event.phantom-train'
+local _0b8cb0 = phantomTrainEvents!._0b8cb0
+local _0b69d8 = phantomTrainEvents!._0b69d8
+local LookOut = phantomTrainEvents!.LookOut
+local InviteGhost = phantomTrainEvents!.InviteGhost
+
 map.start=||do
 	if mapFlagGet(384) then
 		--_0ba564
@@ -165,19 +171,19 @@ map.npc[7]=||InviteGhost(23)
 map.npc[8]=||InviteGhost(24)
 
 map.npc[9]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(25, false)
 end
 map.npc[10]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(26, false)
 end
 map.npc[12]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(28, false)
 end
 map.npc[11]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(27, false)
 end
 
@@ -403,28 +409,28 @@ map.touch[6]=map.touch[7]:=map.touch[8]:=||do
 end
 
 map.npc[1]=||do
-	_0baced()
+	LookOut()
 	fadeIn()
 	objSetVisible(17, false)
 end
 
 map.npc[2]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(18, false)
 end
 
 map.npc[3]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(19, false)
 end
 
 map.npc[4]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(20, false)
 end
 
 map.npc[5]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(21, false)
 end
 

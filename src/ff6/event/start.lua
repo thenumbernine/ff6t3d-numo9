@@ -1,88 +1,99 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
 
+local M = {}
 ---------------- Start ----------------
 
---_0a5e33
-GameStart=||do
-	repeat
-		cutscene'title'
+-- Narshe Intro, aka map #19...
+-- _0c9a4f
+local StartNarsheIntro=||do
+	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true, async=true}
+	sleep(1/2)
+	fadeInSong(57, 32, true)
+	mapFlagSet(mapFlagIndex.songOverride, false)
+	spcInterrupt(0xff0082)
+	sleep(1/2)
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objScrollTo(objIndex)
+	end}
+	partySetChars(0, 14, 15)	-- terra, vicks, wedge
+	objSetVisible(0, true)
+	objScript{objIndex=14, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 37, 60)
+		objSetSpeed(objIndex, 2)
+	end}
+	objScript{objIndex=15, block=true, cb=|objIndex|do
+		objSetPos(objIndex, 39, 60)
+		objSetSpeed(objIndex, 2)
+	end}
+	objSetVisible(14, true)
+	objSetVisible(15, true)
+	sortObjects()
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=14, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=15, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	objSetVehicle(0, 2, true)
+	objSetVehicle(14, 2, true)
+	objSetVehicle(15, 2, true)
+	giveGP(3000)
+	setScreenLocked(false)
+	fadeIn(4)
+	objScript{objIndex=0, cb=|objIndex|do
+		objMove(objIndex, 0, 8)
+	end}
+	objScript{objIndex=15, cb=|objIndex|do
+		objMove(objIndex, 0, 6)
+		objMove(objIndex, 1, 1)
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=14, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+		objSetDir(objIndex, 3)
+		sleep(10/15)
+		objMove(objIndex, 0, 3)
+		objMove(objIndex, 1, 1)
+		objSetDir(objIndex, 0)
+	end}
+	objScript{objIndex=15, block=true, cb=|objIndex|do
+		sleep(8/15)
+		objSetDir(objIndex, 3)
+	end}
+	dialog"WEDGE: Let's put her on point.\nNo sense taking any risks.\nForward!"
+	objSetSolid(14, false)
+	objSetSolid(15, false)
+	objScript{objIndex=14, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objScript{objIndex=14, cb=|objIndex|do
+		objMove(objIndex, 0, 3)
+		objSetVisible(objIndex, false)
+	end}
+	objScript{objIndex=15, block=true, cb=|objIndex|do
+		objMove(objIndex, 3, 2)
+		objMove(objIndex, 0, 3)
+		objSetVisible(objIndex, false)
+	end}
+	sortObjects()
+	objScript{objIndex=0, block=true, cb=|objIndex|do
+		objMove(objIndex, 0, 1)
+	end}
+	objSetSolid(14, true)
+	objSetSolid(15, true)
 
-		objSetName(0, 29)		-- set terra's name to ??????
-		charResetStats(0, 0)				-- set terra's props to baseline[0]
-
-		-- what would createObj even do here?
-		-- set it to visible?
-		-- set it to solid?
-		-- bring it to the current map?
-		createObj(0)
-
-		charSetParty(0, 1)
-
-		objSetSprite(0, 0)	-- sprite == 0 <-> terra
-		objSetPal(0, 2)
-
-		mapFlagSet(mapFlagIndex.charInit_terra, true)		-- "Terra initialized" ... etc for following bits and following characters
-		mapFlagSet(mapFlagIndex.charAvail_terra, true)		-- "Terra available" ... etc
-
-		objSetName(14, 32)
-		charResetStats(14, 32)
-		createObj(14)
-		charSetParty(14, 1)
-		objSetSprite(14, 14)
-		objSetPal(14, 1)
-
-		objSetName(15, 33)
-		charResetStats(15, 33)
-		createObj(15)
-		charSetParty(15, 1)
-		objSetSprite(15, 14)
-		objSetPal(15, 1)
-
-		partySetChars(0)	-- terra
-		partySetActive(1)
-
-		-- status 0x0008 <-> magitek so ...
-		objStatusOr(0, 0x0008)
-		objStatusOr(14, 0x0008)
-		objStatusOr(15, 0x0008)
-
-		mapFlagSet(mapFlagIndex.WoBFigaroCastleIsEast, true)
-		mapFlagSet(mapFlagIndex.rareItem_pendant, true)
-
-		setParentMap{mapIndex=0, dir=0, pos={84, 33}}
-
-		if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
-			loadGame()
-			if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
-				restoreGame()
-				return
-			end
-			mapFlagSet(mapFlagIndex.gotoNarsheAfterMagitekMarch, true)
-		end
-
---_0a5e8e
-		Prologue()
-
-		-- play the credits while showing the magitek walking in the snow
-		cutscene"intro"
-
-		if not mapFlagGet(mapFlagIndex.gotoNarsheAfterMagitekMarch) then break end
-	until mapFlagGet(mapFlagIndex.atLeastOneSaveGame)
-
-	if mapFlagGet(mapFlagIndex.gotoNarsheAfterMagitekMarch) then
-		loadGame()
-		if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
-			restoreGame()
-			return
-		end
-	end
-
-	StartNarsheIntro()
+	mapFlagSet(mapFlagIndex.disableSprintShoes, true)
 end
+
+
 
 -- "Long ago..."
 --_0c985b
-Prologue=||do
+local Prologue=||do
 	mapFlagSet(mapFlagIndex.songOverride, true)
 	playSong(0)
 	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true, async=true}
@@ -405,90 +416,82 @@ Prologue=||do
 	spcInterrupt(0xff0082)
 end
 
--- Narshe Intro, aka map #19...
+--_0a5e33
+M.GameStart=||do
+	repeat
+		cutscene'title'
 
--- _0c9a4f
-StartNarsheIntro=||do
-	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true, async=true}
-	sleep(1/2)
-	fadeInSong(57, 32, true)
-	mapFlagSet(mapFlagIndex.songOverride, false)
-	spcInterrupt(0xff0082)
-	sleep(1/2)
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objScrollTo(objIndex)
-	end}
-	partySetChars(0, 14, 15)	-- terra, vicks, wedge
-	objSetVisible(0, true)
-	objScript{objIndex=14, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 37, 60)
-		objSetSpeed(objIndex, 2)
-	end}
-	objScript{objIndex=15, block=true, cb=|objIndex|do
-		objSetPos(objIndex, 39, 60)
-		objSetSpeed(objIndex, 2)
-	end}
-	objSetVisible(14, true)
-	objSetVisible(15, true)
-	sortObjects()
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=14, block=true, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=15, cb=|objIndex|do
-		objSetDir(objIndex, 0)
-	end}
-	objSetVehicle(0, 2, true)
-	objSetVehicle(14, 2, true)
-	objSetVehicle(15, 2, true)
-	giveGP(3000)
-	setScreenLocked(false)
-	fadeIn(4)
-	objScript{objIndex=0, cb=|objIndex|do
-		objMove(objIndex, 0, 8)
-	end}
-	objScript{objIndex=15, cb=|objIndex|do
-		objMove(objIndex, 0, 6)
-		objMove(objIndex, 1, 1)
-		objMove(objIndex, 0, 1)
-	end}
-	objScript{objIndex=14, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 3)
-		objSetDir(objIndex, 3)
-		sleep(10/15)
-		objMove(objIndex, 0, 3)
-		objMove(objIndex, 1, 1)
-		objSetDir(objIndex, 0)
-	end}
-	objScript{objIndex=15, block=true, cb=|objIndex|do
-		sleep(8/15)
-		objSetDir(objIndex, 3)
-	end}
-	dialog"WEDGE: Let's put her on point.\nNo sense taking any risks.\nForward!"
-	objSetSolid(14, false)
-	objSetSolid(15, false)
-	objScript{objIndex=14, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-	end}
-	objScript{objIndex=14, cb=|objIndex|do
-		objMove(objIndex, 0, 3)
-		objSetVisible(objIndex, false)
-	end}
-	objScript{objIndex=15, block=true, cb=|objIndex|do
-		objMove(objIndex, 3, 2)
-		objMove(objIndex, 0, 3)
-		objSetVisible(objIndex, false)
-	end}
-	sortObjects()
-	objScript{objIndex=0, block=true, cb=|objIndex|do
-		objMove(objIndex, 0, 1)
-	end}
-	objSetSolid(14, true)
-	objSetSolid(15, true)
+		objSetName(0, 29)		-- set terra's name to ??????
+		charResetStats(0, 0)				-- set terra's props to baseline[0]
 
-	mapFlagSet(mapFlagIndex.disableSprintShoes, true)
+		-- what would createObj even do here?
+		-- set it to visible?
+		-- set it to solid?
+		-- bring it to the current map?
+		createObj(0)
+
+		charSetParty(0, 1)
+
+		objSetSprite(0, 0)	-- sprite == 0 <-> terra
+		objSetPal(0, 2)
+
+		mapFlagSet(mapFlagIndex.charInit_terra, true)		-- "Terra initialized" ... etc for following bits and following characters
+		mapFlagSet(mapFlagIndex.charAvail_terra, true)		-- "Terra available" ... etc
+
+		objSetName(14, 32)
+		charResetStats(14, 32)
+		createObj(14)
+		charSetParty(14, 1)
+		objSetSprite(14, 14)
+		objSetPal(14, 1)
+
+		objSetName(15, 33)
+		charResetStats(15, 33)
+		createObj(15)
+		charSetParty(15, 1)
+		objSetSprite(15, 14)
+		objSetPal(15, 1)
+
+		partySetChars(0)	-- terra
+		partySetActive(1)
+
+		-- status 0x0008 <-> magitek so ...
+		objStatusOr(0, 0x0008)
+		objStatusOr(14, 0x0008)
+		objStatusOr(15, 0x0008)
+
+		mapFlagSet(mapFlagIndex.WoBFigaroCastleIsEast, true)
+		mapFlagSet(mapFlagIndex.rareItem_pendant, true)
+
+		setParentMap{mapIndex=0, dir=0, pos={84, 33}}
+
+		if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
+			loadGame()
+			if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
+				restoreGame()
+				return
+			end
+			mapFlagSet(mapFlagIndex.gotoNarsheAfterMagitekMarch, true)
+		end
+
+--_0a5e8e
+		Prologue()
+
+		-- play the credits while showing the magitek walking in the snow
+		cutscene"intro"
+
+		if not mapFlagGet(mapFlagIndex.gotoNarsheAfterMagitekMarch) then break end
+	until mapFlagGet(mapFlagIndex.atLeastOneSaveGame)
+
+	if mapFlagGet(mapFlagIndex.gotoNarsheAfterMagitekMarch) then
+		loadGame()
+		if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
+			restoreGame()
+			return
+		end
+	end
+
+	StartNarsheIntro()
 end
 
-end	-- setfenv
+return M

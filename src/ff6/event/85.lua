@@ -5,6 +5,7 @@ local map = {touch={}, npc={}}
 ---------------- map85_ ----------------
 --- South Figaro: Item Shop
 
+local UhHuh = require 'ff6.event.south-figaro'!.UhHuh
 map.npc[0] = require 'ff6.event.76'.npc![0]
 
 map.npc[2]=||do
@@ -17,7 +18,7 @@ map.npc[2]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(259) then return _0a7f0d() end
+	if mapFlagGet(259) then return UhHuh() end
 	dialog"Avoid the armored soldiers! They have no sense of humor!"
 end
 

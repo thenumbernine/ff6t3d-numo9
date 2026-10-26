@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map76_ ----------------
 -- South Figaro: Inn/Relic Shop
 
+local southFigaroEvents = require 'ff6.event.south-figaro'
+local LockeGottaStealClothes = southFigaroEvents!.LockeGottaStealClothes
+
 map.npc[2]=||do
 	if mapFlagGet(164) then
 		--_0a7881
@@ -172,7 +175,7 @@ end -- return
 -- map.npc[0] & map85_npc0
 local _0a85fb = ||do
 	eventBattle{eventBattleOptionsIndex=10, background=43}
-	if not battleFlagGet(64) then return _0a85ba() end
+	if not battleFlagGet(64) then return LockeGottaStealClothes() end
 	--_0a8608
 	if not battleFlagGet(76) then
 		objSetSprite(1, 19)

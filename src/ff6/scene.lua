@@ -136,7 +136,7 @@ assert.eq(army.client, client)
 ... none are npc flags ...
 --]]
 
-		eventEnv.run'GameStart'
+		eventEnv.run(require 'ff6.event.start'!.GameStart)
 	else	-- if loaded
 print('loaded...')
 
@@ -244,10 +244,10 @@ print('loaded...')
 			-- but we need BlackjackGround for cutscenes like after thamasa
 			-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
 			if gameState.mapFlagGet'inWoR' then
-				eventEnv.run'AirshipDeck'
+				eventEnv.run(require 'ff6.event.airship'!.AirshipDeck)
 			else
 				-- TODO this isn't enough, even after terra-zozo when you can fly the airship, this will cause you to enter in the bottom part
-				eventEnv.run'BlackjackGround'
+				eventEnv.run(require 'ff6.event.airship'!.BlackjackGround)
 			end
 		end)
 	end

@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map299_ ----------------
 -- Darill's Tomb: Upstairs
 
+local darylsTombEvents = require 'ff6.event.daryls-tomb'
+local _0a433f = darylsTombEvents!._0a433f
+local _0a434e = darylsTombEvents!._0a434e
+
 -- map299 only
 local _0a41b3=||do
 	setMapLayer{layer=1, x=28, y=38, w=1, h=2, data={1, 11}}

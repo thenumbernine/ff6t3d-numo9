@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map397_ ----------------
 -- Solitary Island: House Interior
 
+local SolitaryIslandInitFish = require 'ff6.event.floating-continent'!.SolitaryIslandInitFish
+
 local _0a5713=||do
 	stopTimer(0)
 	dialog"CID: I feel much better!\nThanks, [CELES]!"
@@ -40,7 +42,7 @@ local _0a5713=||do
 end -- return
 
 map.npc[0]=map.npc[1]:=||do
-	_0a534a()	-- "solitary island set random fish"
+	SolitaryIslandInitFish()
 
 	-- 179 = SolitaryIsland_CidRecovered
 	if mapFlagGet(179) then return _0a5713() end

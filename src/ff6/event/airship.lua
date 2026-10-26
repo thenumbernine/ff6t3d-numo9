@@ -1,10 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- blackjack / falcon common
+
+local ImperialAirForce = require 'ff6.event.floating-continent'!.ImperialAirForce
 
 -- call this when entering the airship on the ground?
 -- seems like it always just goes to the floating continent cutscene in the WoR
 -- seems like it is only for the Blackjack in the WoB
-BlackjackGround=||do	-- worldScript
+M.BlackjackGround=||do	-- worldScript
 	--_0a0059
 
 	if mapFlagGet(157)			-- 157 == Thamasa / Events Completed
@@ -28,7 +33,7 @@ end
 -- when to call this?
 -- if I call then when you switch from flying the airship back to the deck
 --   then it just no longer lets me use airship controls, and i can't get out the bottom cuz it's flying...
-AirshipDeck=||do	-- worldScript
+M.AirshipDeck=||do	-- worldScript
 	--_0a0068
 
 	-- 582 = on airship deck?
@@ -36,21 +41,18 @@ AirshipDeck=||do	-- worldScript
 
 	-- 164 == inWoR
 	if mapFlagGet(164) then
-		FalconDeck()
+		--_0a0078
+		--FalconDeck
+		setMap{mapIndex=11, setParentMap=true, dir=3, pos={0x10, 0x08}, useStartEvent=true}
 	else
-		-- blackjack deck
+		--BlackjackDeck
 		setMap{mapIndex=6, setParentMap=true, dir=2, pos={0x10, 0x06}, useStartEvent=true}
 	end
 end
 
-FalconDeck=|objIndex|do	-- worldScript
-	--_0a0078
-	setMap{mapIndex=11, setParentMap=true, dir=3, pos={0x10, 0x08}, useStartEvent=true}
-end
-
--- AirshipLiftOff
--- called below by _0af56e AirshipLiftOffPrompt, _0af579
-local _0af58d=||do	-- _0af58d
+-- called below by AirshipLiftOffPrompt AirshipLiftOffPrompt, AirshipLiftOffPromptFloatingContinent
+-- _0af58d
+local AirshipLiftOff=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 15, false)
 		sleep(6/15)
@@ -69,23 +71,23 @@ local _0af58d=||do	-- _0af58d
 	endScript()
 end
 
--- AirshipLiftOffPrompt
-local _0af56e=||do	-- _0af56e
+-- _0af56e
+local AirshipLiftOffPrompt=||do
 	dialog("[PROMPT](Lift-off)\n[PROMPT](Not just yet)", {bottomOfScreen=true})
 	return callForDialogResult(
-		assert(_0af58d),
+		assert(AirshipLiftOff),
 		assert(Return)
 	)
 end
 
--- AirshipLiftOffPromptFloatingContinent
 -- this is used by map3, map6, map11
 -- map3 is empty, map6 is the blackjack, map11 is the falcon
 -- so this goes in blackjack/falcon,
 -- and maybe all map3 does too?
-_0af579=||do
+--_0af579
+M.AirshipLiftOffPromptFloatingContinent=||do
 	if mapFlagGet(159) then
-		return _0af56e()
+		return AirshipLiftOffPrompt()
 	end
 	dialog("[PROMPT] (Find the Floating Continent)\n[PROMPT] (Lift-off)\n[PROMPT] (Not just yet)", {bottomOfScreen=true})
 	return callForDialogResult(
@@ -93,23 +95,23 @@ _0af579=||do
 			dialog("[SETZER]: Quick!\nLet's jump onto that thing![CLEAR]Only 3 allowed in your party.\nThe others must stay on board.", {bottomOfScreen=true})
 			_0acb9f()
 			setUserControl(false)
-			_0b41a5()
+			M.SetAirshipCharFlags()
 			setMap{mapIndex=6, zUpper=true, dir=3, pos={0x0f, 0x06}, noFadeIn=true, async=true}
 			updateParty()
 			_0ac5c1()
-			if mapFlagGet(418) then return _0a583a() end
+			if mapFlagGet(418) then return ImperialAirForce() end
 			fadeIn()
 			waitForFade()
 			dialog("Only 3 allowed in your party.\nThe others must stay on board.", {bottomOfScreen=true})
 		end,
-		assert(_0af58d),
+		assert(AirshipLiftOff),
 		assert(Return)
 	)
 end
 
--- clear-all-blackjack-flags
--- only called by _0b41a5 (map3, map6, map7, map11)
-local _0b4188=||do
+-- only called by SetAirshipCharFlags (map3, map6, map7, map11)
+--_0b4188
+local ClearAllBlackjackCharFlags=||do
 	for i=0,13 do
 		mapFlagSet(mapFlagIndex.blackjackFlags+i, false)
 	end
@@ -118,8 +120,8 @@ end
 
 -- blackjack / falcon
 -- called by map3, map6, map7, map11
-_0b41a5=||do
-	if not mapFlagGet(112) then return _0b4188() end
+M.SetAirshipCharFlags=||do
+	if not mapFlagGet(112) then return ClearAllBlackjackCharFlags() end
 
 	-- 125 == Vector / After Banquet
 	-- 157 == Thamasa / Events Completed
@@ -127,10 +129,10 @@ _0b41a5=||do
 	and not mapFlagGet(157)
 	and not mapFlagGet(374)
 	then
-		return _0b4188()
+		return ClearAllBlackjackCharFlags()
 	end
 
-	_0b4188()
+	ClearAllBlackjackCharFlags()
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(416) then mapFlagSet(1143, true) end
 	if not mapFlagGet(417) then mapFlagSet(1144, true) end
@@ -174,12 +176,12 @@ _0b41a5=||do
 	if mapFlagGet(125) and not mapFlagGet(157) then
 		mapFlagSet(1152, false)
 	end
-
-	return
 end
 
+-- (maybe this goes in common since narshe can also call it...)
 -- called from map7, map12
-_0af59d=||do
+--_0af59d
+M.ChangePartyPrompt=||do
 	dialog"Change party members?\n[PROMPT] No\n[PROMPT] Yes"
 	return callForDialogResult(
 		assert(Return),
@@ -225,9 +227,9 @@ _0af59d=||do
 	)
 end
 
--- airship controls
 -- map6_touch0, map11_touch0
-_0af532=||do
+--_0af532
+M.AirshipControls=||do
 
 	-- 435 == partyDirLeft, 436 == pressedA
 	if not mapFlagGet(435) or not mapFlagGet(436) then return end
@@ -246,10 +248,10 @@ _0af532=||do
 	if not mapFlagGet(367) then return end
 
 	-- 158 == Floating Island is Accessible
-	if mapFlagGet(158) then return _0af579() end
+	if mapFlagGet(158) then return M.AirshipLiftOffPromptFloatingContinent() end
 
 	-- 368 == Airship_ready
-	if mapFlagGet(368) then return _0af56e() end
+	if mapFlagGet(368) then return AirshipLiftOffPrompt() end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 15, false)
@@ -327,7 +329,7 @@ _0aa72d=||do
 end
 
 -- 6 and 218
-BlackjackManual=||do
+M.BlackjackManual=||do
 	--_0aa6c0
 	setMap{mapIndex=6, dir=3, pos={0x10, 0x06}, noFadeIn=true}
 	setScreenLocked(true)
@@ -393,4 +395,4 @@ BlackjackManual=||do
 	return _0aa72d()
 end
 
-end	-- setfenv
+return M

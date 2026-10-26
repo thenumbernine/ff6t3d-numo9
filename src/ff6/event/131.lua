@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map131_ ----------------
 -- Crazy Old Man's House: Exterior (WoR)
 
+local GauMakeOver = require 'ff6.event.gau-dad'!.GauMakeOver
+
 map.start=||do
 	playSong(43)
 end
@@ -39,7 +41,7 @@ map.touch[0]=||do
 		objMove(objIndex, 2, 2)
 	end}
 	sleep(1)
-	return _0b65cc()
+	return GauMakeOver()
 end
 
 return map

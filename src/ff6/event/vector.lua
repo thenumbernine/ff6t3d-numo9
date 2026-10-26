@@ -1,9 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- vector common
 
 -- used in a few vector maps for talking to soldiers
 -- in map244, map250, etc
-_0c88bf=||do
+--_0c88bf
+M.BanquetTalkCounter=||do
 	for i=0,23 do
 		local flag = i == 0 and 335 or 511 + i
 		if not mapFlagGet(flag) then
@@ -403,7 +407,7 @@ _0c8f53=||do
 	)
 end
 
--- called by _0c8ece (below)
+-- called by IsThereAnythingElse (below)
 -- calls _0c8f62 (above) and _0c8f53 (above)
 local _0c8f0b=||do
 	sleep(1)
@@ -464,7 +468,8 @@ end -- return
 -- called by map251_touch0 and _0c8def
 -- (banquet's "yes take a break")
 -- calls _0c8f0b (above)
-_0c8ece=||do
+--_0c8ece
+M.IsThereAnythingElse=||do
 	sleep(1/2)
 	dialog"GESTAHL: Is there anything you wish to hear me say?"
 	sleep(1/2)
@@ -488,4 +493,4 @@ _0c8ece=||do
 	)
 end
 
-end	-- setfenv
+return M

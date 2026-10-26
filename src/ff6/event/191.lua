@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map191_ ----------------
 -- Kohlingen: Inn
 
+local kohlingenEvents = require 'ff6.event.kohlingen'
+local PlaySongKidsRunThroughTheCity = kohlingenEvents!.PlaySongKidsRunThroughTheCity
+local PlaySongDayAfter = require kohlingenEvents!.PlaySongDayAfter
+
 map.npc[5]=||do
 	MoveToFaceUpAtNPC()
 	sleep(1/2)
@@ -300,9 +304,9 @@ local map194_start = require 'ff6.event.194'!.start
 
 map.start=||do
 	if mapFlagGet(215) then
-		_0c3b0e()
+		PlaySongKidsRunThroughTheCity()
 	elseif mapFlagGet(164) then
-		_0c6f7b()
+		PlaySongDayAfter()
 	elseif mapFlagGet(398) then
 		map194_start()
 	elseif mapFlagGet(93) then

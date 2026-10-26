@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map235_ ----------------
 -- Opera House: Stage (Catwalk)
 
+local operaHouseEvents = require 'ff6.event.opera-house'
+local _0af0fc = operaHouseEvents!._0af0fc
+local _0af0fa = operaHouseEvents!._0af0fa
+local _0af11f = operaHouseEvents!._0af11f
+local _0ad2ec = operaHouseEvents!._0ad2ec
+local _0abdba = operaHouseEvents!._0abdba
+local _0aba0b = operaHouseEvents!._0aba0b
+
 local map8_npc0 = require 'ff6.event.8'.npc![0]
 local map231_start = require 'ff6.event.231'!.start
 
@@ -649,8 +657,8 @@ map.start=||do
 	_0af11f()
 
 	--_0af12a
-	objScript{objIndex=17, cb=_0af0fc}
-	objScript{objIndex=18, cb=_0af0fc}
+	objScript{objIndex=17, cb=assert(_0af0fc)}
+	objScript{objIndex=18, cb=assert(_0af0fc)}
 end
 
 return map

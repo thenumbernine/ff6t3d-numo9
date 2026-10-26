@@ -5,6 +5,17 @@ local map = {touch={}, npc={}}
 ---------------- map404_ ----------------
 -- Ebot's Rock: Teleport Caves
 
+local ebotsRockEvents = require 'ff6.event.ebots-rock'
+local _0b6ffc = ebotsRockEvents!._0b6ffc
+local _0b7013 = ebotsRockEvents!._0b7013
+local _0b702a = ebotsRockEvents!._0b702a
+local _0b7041 = ebotsRockEvents!._0b7041
+local _0b7058 = ebotsRockEvents!._0b7058
+local _0b706b = ebotsRockEvents!._0b706b
+local _0b707e = ebotsRockEvents!._0b707e
+local _0b7091 = ebotsRockEvents!._0b7091
+local _0b6ef9 = ebotsRockEvents!._0b6ef9
+
 local _0b752f=||do
 	setMapLayer{layer=1, x=15, y=15, w=1, h=1, data={18}, refresh=true}
 end

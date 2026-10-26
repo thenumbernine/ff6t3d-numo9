@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map55_ ----------------
 -- Figaro Castle Outdoors
 
+local figaroCastleEvents = require 'ff6.event.figaro-castle'
+local _0ad037 = figaroCastleEvents!._0ad037
+local _0ad05b = figaroCastleEvents!._0ad05b
+local _0a652b = figaroCastleEvents!._0a652b
+
 -- map55 only:
 local _0a71ba=||do
 	dialog"King [EDGAR]!\nWelcome back!"

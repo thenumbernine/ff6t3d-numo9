@@ -1,9 +1,16 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- kefka's tower
 
+M.EnterKefkasTower=||do	-- vehicle-script
+	vehicleMove(32, 64)
+	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}}
+end
 
 -- 354, 355
-_0c17b2=||do
+M._0c17b2=||do
 	playSound(187)
 	_0c9ae0()	-- common
 	shakeScreen(246)
@@ -26,7 +33,7 @@ _0c17b2=||do
 end
 
 -- 334, 354, 355
-_0c17df=||do
+M._0c17df=||do
 	if not mapFlagGet(114) or not mapFlagGet(115) or not mapFlagGet(116) then return end
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -48,7 +55,7 @@ _0c17df=||do
 end
 
 -- called by 336 and FinalBattleEnding
-_0af290=||do
+M._0af290=||do
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 0, 3)
@@ -75,11 +82,8 @@ _0af290=||do
 	end}
 end
 
-
-
-
 -- ending and map17 (aka KefkasTower)
-_0ac90b=||do
+M._0ac90b=||do
 	if mapFlagGet(752) then
 		createObj(0)
 	end
@@ -126,7 +130,7 @@ _0ac90b=||do
 end
 
 -- below, FinalBattleEnding, etc
-_0ac9f3=||do
+M._0ac9f3=||do
 	if mapFlagGet(416) then
 		objSetVisible(0, true)
 	end
@@ -173,13 +177,13 @@ _0ac9f3=||do
 end
 
 -- ending & map17_touch0 == KefkasTower
-_0ac9ed=||do
+M._0ac9ed=||do
 	setCharSwitchFlags(0xe1)
-	_0ac9f3()	-- above
+	M._0ac9f3()	-- above
 end
 
 -- called by FinalBattleEnding, 356, 357
-_0ac97c=||do
+M._0ac97c=||do
 	if mapFlagGet(752) then
 		deleteObj(0)
 	end
@@ -225,8 +229,7 @@ _0ac97c=||do
 	return
 end
 
--- called from multiple points...
-_0a23ec=||do
+local _0a23ec=||do
 	objScript{objIndex=8, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 2)
@@ -256,7 +259,7 @@ _0a23ec=||do
 end
 
 -- 356
-_0ac819=||do
+M._0ac819=||do
 	objSetSolid(0, false)
 	objSetSolid(1, false)
 	objSetSolid(2, false)
@@ -274,7 +277,7 @@ _0ac819=||do
 end
 
 -- should be 4 calls below to this...
-_0a375e=||do
+local _0a375e=||do
 	if mapFlagGet(753) then
 		objScript{objIndex=1, cb=|objIndex|do
 			objSetPos(objIndex, 19, 9)
@@ -333,8 +336,8 @@ end
 
 -- below
 local _0a36fe=||do
-	_0ac90b()	-- above
-	_0ac9ed()	-- above
+	M._0ac90b()	-- above
+	M._0ac9ed()	-- above
 	_0a375e()	-- above
 	objScript{objIndex=9, cb=|objIndex|do
 		objSetPos(objIndex, 15, 8)
@@ -412,11 +415,14 @@ local _0a36ee=||do
 	end
 end
 
+-- defined below
+local _0a2446
+
 -- only called by map356_npc0, map357_npc0
-_0a1afa=||do
+M._0a1afa=||do
 	waitForFade()
 	objWaitFor(48)
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	syncSPC(6)
 	cutscene("ending character 70")
 	if mapFlagGet(764) then
@@ -445,7 +451,7 @@ _0a1afa=||do
 		objScript{objIndex=9, cb=_0a1b48}
 		objScript{objIndex=6, cb=_0a1b48}
 		objScript{objIndex=4, block=true, cb=_0a1b48}
-		_0ac819()	-- above
+		M._0ac819()	-- above
 		fadeIn()
 		objScript{objIndex=48, cb=|objIndex|do
 			objSetSpeed(objIndex, 1)
@@ -764,7 +770,7 @@ _0a1afa=||do
 ::_0a1d4e::
 	waitForFade()
 	objWaitFor(48)
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	syncSPC(7)
 	cutscene("ending character 80")
 	if mapFlagGet(763) then
@@ -790,7 +796,7 @@ _0a1afa=||do
 			objSetPos(objIndex, 19, 20)
 			objSetSpeed(objIndex, 3)
 		end}
-		_0ac819()	-- above
+		M._0ac819()	-- above
 		fadeIn()
 		objScript{objIndex=6, cb=|objIndex|do
 			objMove(objIndex, 2, 3)
@@ -1095,7 +1101,7 @@ _0a1afa=||do
 ::_0a1f0b::
 	waitForFade()
 	objWaitFor(48)
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	syncSPC(8)
 	cutscene("ending character 100")
 	setMap{mapIndex=260, zUpper=true, dir=0, pos={0x08, 0x0a}, noFadeIn=true, async=true}
@@ -1137,7 +1143,7 @@ _0a1afa=||do
 		end}
 	end
 	--_0a1f61
-	_0ac819()	-- above
+	M._0ac819()	-- above
 	fadeIn()
 	objScript{objIndex=17, cb=|objIndex|do
 		objMove(objIndex, 1, 5)
@@ -1451,7 +1457,7 @@ _0a1afa=||do
 ::_0a2154::
 	fadeOut(4)
 	waitForFade()
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	syncSPC(9)
 	cutscene("ending character 90")
 	showPortraitForCharacter(0)
@@ -1476,7 +1482,7 @@ _0a1afa=||do
 		objSetPos(objIndex, 0, 0)
 		objSetSpeed(objIndex, 3)
 	end}
-	_0ac819()	-- above
+	M._0ac819()	-- above
 	objSetSolid(16, false)
 	fadeIn()
 	createObj(16)
@@ -1634,7 +1640,7 @@ _0a1afa=||do
 	-- redundant?
 	--if not mapFlagGet(295) then goto _0a226f end
 	--::_0a226f::
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	syncSPC(10)
 	cutscene("ending character 110")
 	if not mapFlagGet(760) then
@@ -1678,7 +1684,7 @@ _0a1afa=||do
 	tintColors(7, 4, 255)
 	createObj(8)
 	objSetVisible(8, true)
-	_0ac819()	-- above
+	M._0ac819()	-- above
 	if mapFlagGet(759) then
 		createObj(7)
 		objSetVisible(7, true)
@@ -1925,7 +1931,7 @@ end
 _0a2446=||do
 	waitForFade()
 	objWaitFor(48)
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	syncSPC(11)
 	cutscene("ending character 40")
 	if mapFlagGet(755) then
@@ -1940,7 +1946,7 @@ _0a2446=||do
 		objSetVisible(4, true)
 		createObj(9)
 		objSetVisible(9, true)
-		_0ac819()	-- above
+		M._0ac819()	-- above
 		objSetSolid(20, false)
 		local _0a247b=|objIndex|do
 			objSetPos(objIndex, 57, 45)
@@ -2157,7 +2163,7 @@ _0a2446=||do
 ::_0a25b8::
 	waitForFade()
 	objWaitFor(48)
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	syncSPC(12)
 	cutscene("ending character 120")
 	if mapFlagGet(759) then
@@ -2342,13 +2348,13 @@ _0a2446=||do
 	for i=1,7 do
 		changeBackgroundPalette{func=1, color=7, intensity=3, 99, 99}
 	end
-	_0ac90b()	-- above
+	M._0ac90b()	-- above
 	createObj(19)
 	objSetVisible(19, true)
 	setLayerVel(2, 0, 0, true)
-	_0ac9ed()	-- above
+	M._0ac9ed()	-- above
 	objSetVisible(0, false)
-	_0ac819()	-- above
+	M._0ac819()	-- above
 	_0a375e()	-- above
 	objScript{objIndex=19, cb=|objIndex|do
 		objMove(objIndex, 3, 4)
@@ -2501,7 +2507,7 @@ _0a2446=||do
 	sleep(1)
 	fadeOut()
 	waitForFade()
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	setMap{mapIndex=259, zUpper=true, dir=0, pos={0x07, 0x07}, async=true}
 	changeMapPalette(15, 20)
 	objSetSolid(16, false)
@@ -2577,8 +2583,8 @@ _0a2446=||do
 	objSetVisible(16, true)
 	createObj(17)
 	objSetVisible(17, true)
-	_0ac90b()	-- above
-	_0ac9ed()	-- above
+	M._0ac90b()	-- above
+	M._0ac9ed()	-- above
 	objSetVisible(0, false)
 	objScript{objIndex=6, cb=|objIndex|do
 		objSetPos(objIndex, 16, 9)
@@ -2687,7 +2693,7 @@ _0a2446=||do
 	objWaitFor(48)
 	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, async=true}
 	cutscene("ending character 4")
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	createObj(0)
 	mapFlagSet(1022, true)
 	setMap{mapIndex=156, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
@@ -2984,8 +2990,8 @@ _0a2446=||do
 	mapFlagSet(752, true)
 	changeBackgroundPalette{func=2, color=7, intensity=3}
 	changeSpritePalette{func=2, color=7, intensity=3}
-	_0ac90b()	-- above
-	_0ac9ed()	-- above
+	M._0ac90b()	-- above
+	M._0ac9ed()	-- above
 	_0a375e()	-- above
 	objScript{objIndex=0, cb=|objIndex|do
 		objSetPos(objIndex, 11, 7)
@@ -3244,7 +3250,7 @@ _0a2446=||do
 	end}
 	fadeOut()
 	waitForFade()
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	cutscene("ending character 5")
 	cutscene("ending character 9")
 	cutscene("ending character 12")
@@ -3278,7 +3284,7 @@ _0a2446=||do
 	fadeOut(8)
 	waitForFade()
 	objWaitFor(48)
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	setMap{mapIndex=183, zUpper=true, dir=0, pos={0x34, 0x2d}, noFadeIn=true, async=true}
 	setMapLayer{layer=1, x=50, y=51, w=1, h=2, data={4, 20}, refresh=true}
 	objSetVisible(0, false)
@@ -3687,7 +3693,7 @@ _0a2446=||do
 	sleep(2)
 	fadeOut()
 	waitForFade()
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	setMap{mapIndex=302, zUpper=true, dir=0, pos={0x14, 0x1e}, async=true}
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -3943,7 +3949,7 @@ _0a2446=||do
 	sleep(2)
 	fadeOut(8)
 	waitForFade()
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	mapFlagSet(925, true)
 	setMap{mapIndex=189, zUpper=true, dir=0, pos={0x04, 0x06}, async=true}
 	objScript{objIndex=48, cb=|objIndex|do
@@ -4064,7 +4070,7 @@ _0a2446=||do
 	sleep(10/4)
 	fadeOut()
 	waitForFade()
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	setMap{mapIndex=55, zUpper=true, dir=0, pos={0x28, 0x2e}, noFadeIn=true, async=true}
 	objSetSolid(49, false)
 	objSetSolid(33, false)
@@ -4309,7 +4315,7 @@ _0a2446=||do
 	objSetVisible(25, true)
 	objSetVisible(26, true)
 	objSetVisible(27, true)
-	_0ac819()	-- above
+	M._0ac819()	-- above
 	objSetSolid(23, false)
 	objSetSolid(24, false)
 	objSetSolid(25, false)
@@ -4370,7 +4376,7 @@ _0a2446=||do
 	fadeOut(8)
 	waitForFade()
 	setMap{mapIndex=129, zUpper=true, dir=0, pos={0x0e, 0x0e}, noFadeIn=true, async=true}
-	_0ac97c()	-- above
+	M._0ac97c()	-- above
 	fadeIn()
 	setScreenLocked(true)
 	objSetSolid(21, false)
@@ -4950,7 +4956,7 @@ _0a2446=||do
 		until false
 	end}
 	objSetVisible(0, false)
-	_0ac819()	-- above
+	M._0ac819()	-- above
 	objSetSolid(23, false)
 	objSetSolid(24, false)
 	objSetSolid(25, false)
@@ -4991,4 +4997,4 @@ _0a2446=||do
 	cutscene'end'
 end
 
-end	-- setfenv
+return M

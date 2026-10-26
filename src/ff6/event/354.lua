@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map354_ ----------------
 -- Kefka's Tower: Goddess/Skull Dragon Rooms
 
+local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
+local _0c17b2 = kefkasTowerEvents!._0c17b2
+local _0c17df = kefkasTowerEvents!._0c17df
+
 map.touch[3] = require 'ff6.event.common'!.SavePoint
 
 map.start=||do

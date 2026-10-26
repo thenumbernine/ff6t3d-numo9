@@ -1,8 +1,12 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- returners hideout common scripts
 
 -- called by map108_npc0, map109_npc4, map109_npc5, map109_npc6, map109_npc7, map109_npc8, map109_npc9
-_0b0072=||do
+--_0b0072
+M.MakeNPCs_1_4_5=||do
 	createObj(4)
 	createObj(5)
 	createObj(1)
@@ -13,7 +17,8 @@ _0b0072=||do
 end
 
 -- called by map108_npc0, map109_npc4, map109_npc5, map109_npc6, map109_npc7, map109_npc8, map109_npc9
-_0afff0=||do
+--_0afff0
+M.HeadedToNarshe=||do
 	setScreenLocked(false)
 	fadeOut()
 
@@ -69,4 +74,4 @@ _0afff0=||do
 	fadeIn(8)
 end
 
-end	-- setfenv
+return M

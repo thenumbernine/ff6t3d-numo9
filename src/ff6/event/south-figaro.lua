@@ -1,8 +1,12 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- south figaro common scripts
 
 -- used by map75 & map78
-_0a7e50=||do
+--_0a7e50
+M.SouthFigaroSoldierTalk=||do
 	if not mapFlagGet(260) then
 		--_0a7e5a
 		dialog"Scram, you blockhead."
@@ -12,7 +16,8 @@ _0a7e50=||do
 end
 
 -- used by map75, map78, _0a85fb (76 & 85), _0a7c28
-_0a85ba=||do
+--_0a85ba
+M.LockeGottaStealClothes=||do
 	clearOverlay()
 	setMap{mapIndex=75, zUpper=true, dir=0, pos={0x2f, 0x2b}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetSprite(1, 1)
@@ -32,18 +37,21 @@ _0a85ba=||do
 end
 
 -- used by map77 & map85
-_0a7f0d=||do
+--_0a7f0d
+M.UhHuh=||do
 	dialog"Uh huh!"
 end
 
 -- used by map78 & map81
-_0a7d75=||do
+--_0a7d75
+M.ImSoRelieved=||do
 	dialog"I'm so relieved the Empire's finally outta here!"
 end
 
 -- map81 & map86
-_0a79f4=||do
+--_0a79f4
+M.HeeeeeresKefka=||do
 	dialog"Just when we thought the Empire was gone…heeeeeres Kefka!"
 end
 
-end	-- setfenv
+return M

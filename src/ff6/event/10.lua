@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map10_ ----------------
 -- Blackjack: Exterior (Cutscenes)
 
+local _0a5a42 = require 'ff6.event.floating-continent'!._0a5a42
+
 map.start=||do
 	if not mapFlagGet(166) then return end
 	objSetVisible(49, false)

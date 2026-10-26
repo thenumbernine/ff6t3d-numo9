@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map9_ ----------------
 -- Blank Map (3 Scenarios)
 
+local Start3StoryLocke = require 'ff6.event.story-3-fork'!.Start3StoryLocke
+
+local leteRiverEvents = require 'ff6.event.lete-river'
+local LeteBattle7_5050 = leteRiverEvents!.LeteBattle7_5050
+local LeteBattle8_5050 = leteRiverEvents!.LeteBattle8_5050
+
 map.touch[0] = require 'ff6.event.common'!.SavePoint
 
 -- map9 only
@@ -116,7 +122,7 @@ map.npc[0]=||do
 		objSetDir(objIndex, 2)
 		changeLayerPriority(0)
 	end}
-	_0aebc1()
+	Start3StoryLocke()
 	dialog("[LOCKE]: Nuts!\nGotta get to Narshe on the fly…", {bottomOfScreen=true})
 	setUserControl(true)
 end
@@ -205,7 +211,7 @@ map.npc[2]=map.npc[3]:=map.npc[4]:=||do
 		objMove(objIndex, 0, 6)
 	end}
 	objWaitFor(49)
-	_0b048f()
+	LeteBattle8_5050()
 	objScript{objIndex=49, cb=|objIndex|do
 		objMoveDiag(objIndex, 11)
 		objMoveDiag(objIndex, 11)
@@ -228,7 +234,7 @@ map.npc[2]=map.npc[3]:=map.npc[4]:=||do
 		objMoveDiag(objIndex, 4)
 	end}
 	objWaitFor(49)
-	_0b0486()
+	LeteBattle7_5050()
 	objScript{objIndex=49, cb=|objIndex|do
 		objMoveDiag(objIndex, 0)
 		objMoveDiag(objIndex, 0)

@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map17_ ----------------
 -- Falcon: Exterior (Cutscenes)
 
+local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
+local _0ac90b = kefkasTowerEvents!._0ac90b
+local _0ac9ed = kefkasTowerEvents!._0ac9ed
+
 -- 17 only
 local _0a0429=||do
 	_0acca4()
@@ -119,7 +123,8 @@ map.touch[2]=||do
 	endScript()
 end
 
-KefkasTower=map.touch[0]:=||do
+--KefkasTower
+map.touch[0]:=||do
 	if mapFlagGet(41) then
 		--_0a0198
 		dialog"Right.\nWe're going in!"
@@ -516,13 +521,6 @@ PhoenixCave=map.touch[1]:=||do
 end
 
 -- not sure where to put these right now...
-EnterKefkasTower=||do	-- vehicle-script
-	vehicleMove(32, 64)
-	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}}
-end
-EnterPhoenixCave=||do	-- worldScript
-	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x10, 0x08}}
-end
 EnterGogosLair=||do	-- worldScript
 	setMap{mapIndex=276, setParentMap=true, zUpper=true, dir=0, pos={0x0a, 0x0c}, useStartEvent=true}
 end

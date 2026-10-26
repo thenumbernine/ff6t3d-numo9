@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map301_ ----------------
 -- Darill's Tomb: Stairway
 
+local darylsTombEvents = require 'ff6.event.daryls-tomb'
+local _0a433f = darylsTombEvents!._0a433f
+local _0a434e = darylsTombEvents!._0a434e
+
 -- 301 only
 local _0a48a4=||do
 	objSetVisible(9, true)

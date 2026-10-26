@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map149_ ----------------
 -- Phantom Train: Seating Car with Switch
 
+local phantomTrainEvents = require 'ff6.event.phantom-train'
+local LookOut = phantomTrainEvents!.LookOut
+local InviteGhost = phantomTrainEvents!.InviteGhost
+
 map.touch[6] = require 'ff6.event.common'!.SavePoint
 
 local map141_touch0 = require 'ff6.event.141'.touch![0]
@@ -34,11 +38,11 @@ end
 map.npc[0]=||InviteGhost(16)
 
 map.npc[1]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(17, false)
 end
 map.npc[2]=||do
-	_0baced()
+	LookOut()
 	objSetVisible(18, false)
 end
 

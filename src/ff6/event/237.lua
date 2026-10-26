@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map237_ ----------------
 -- Opera House: Lobby
 
+local operaHouseEvents = require 'ff6.event.opera-house'
+local _0ad0c2 = operaHouseEvents!._0ad0c2
+local _0ad1d8 = operaHouseEvents!._0ad1d8
+
 -- oonly map237
 local _0ab316=||do
 	objScript{objIndex=18, cb=|objIndex|do

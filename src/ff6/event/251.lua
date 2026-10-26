@@ -54,6 +54,8 @@ map.npc[2]=map.npc[3]:=map.npc[4]:=map.npc[5]:=||do
 	)
 end
 
+local IsThereAnythingElse = require 'ff6.event.vector'!.IsThereAnythingElse
+
 map.touch[0]=||do
 	if mapFlagGet(125) then return end
 	if mapFlagGet(437) then return end
@@ -94,7 +96,8 @@ map.touch[0]=||do
 				objMove(objIndex, 0, 5)
 			end}
 			PartySetSolid()
-			if not mapFlagGet(559) then return _0c8ece() end
+			if mapFlagGet(559) then return end
+			return IsThereAnythingElse()
 		end,
 		assert(Return)
 	)

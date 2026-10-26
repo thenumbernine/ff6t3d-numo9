@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map78_ ----------------
 --- South Figaro: Cafe
 
+local southFigaroEvents = require 'ff6.event.south-figaro'
+local SouthFigaroSoldierTalk = southFigaroEvents!.SouthFigaroSoldierTalk
+local LockeGottaStealClothes = southFigaroEvents!.LockeGottaStealClothes
+local ImSoRelieved = southFigaroEvents!.ImSoRelieved
+
 map.npc[0]=||do
 	dialog"…."
 	if mapFlagGet(11) then return end
@@ -174,7 +179,7 @@ map.npc[5]=||do
 		--_0a7d79
 		dialog"Now all these thieves are demanding all our time.\nPhew…I'm exhausted."
 	elseif mapFlagGet(630) then
-		_0a7d75()
+		ImSoRelieved()
 	else
 		dialog"The Empire's been invading one town after the next.\nWe're not safe here!"
 	end
@@ -219,7 +224,7 @@ map.npc[6]=||do
 			mapFlagSet(464, true)
 			return
 		end
-		return _0a85ba()
+		return LockeGottaStealClothes()
 	end
 	if mapFlagGet(496) then return end
 	dialog"Outta the way!\nI gotta get this cider over to the old man!\nThat's my job![CLEAR]Now scram!"
@@ -256,15 +261,15 @@ map.npc[8]=||do
 end
 
 map.npc[9]=||do
-	if not mapFlagGet(259) then return _0a7e50() end
+	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"I heard they grabbed a famous general who turned traitor![CLEAR]She's locked up somewhere in this town."
 end
 map.npc[10]=||do
-	if not mapFlagGet(259) then return _0a7e50() end
+	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"Never a dull moment…\nTime to guard the passage under the big mansion…[CLEAR]Oh, well.\nLife is tough…"
 end
 map.npc[11]=||do
-	if not mapFlagGet(259) then return _0a7e50() end
+	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"I heard there are 2 secret tunnels under the rich man's house.[CLEAR]One leads out of town, the other to one of these houses…"
 end
 

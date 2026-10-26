@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map334_ ----------------
 -- Kefka's Tower: Exterior
 
+local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
+local _0c17df = kefkasTowerEvents!._0c17df
+
 -- called by 334 only
 local _0a03e7=||do
 	setScreenLocked(true)

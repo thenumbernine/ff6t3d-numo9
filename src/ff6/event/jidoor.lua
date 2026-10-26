@@ -1,17 +1,27 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- jidoor
 
 -- called from maps 198, 200, 201, 207, 209
-_0b441d=||do
+--_0b441d
+M.InitSong=||do
 	if mapFlagGet(164) then
-		playSong(55)
+		playSong(55)	-- TheMagicHouse
 	else
-		playSong(42)
+		playSong(42)	-- KidsRunThroughTheCity
 	end
 end
 
+-- consolidated from a few matching functions
+M.InitSongIfNeeded=||do
+	if mapFlagGet(438) then return end
+	InitSong()
+end
+
 -- called by maps 207, 208, 209
-_0b4928=||do
+M._0b4928=||do
 	changeBackgroundPalette{func=7, color=7, intensity=3}
 	for i=1,12 do
 		changeBackgroundPalette{func=4, color=6, intensity=3}
@@ -19,7 +29,7 @@ _0b4928=||do
 end
 
 -- called from map207, map209
-_0b46d7=||do
+M._0b46d7=||do
 	if mapFlagGet(601) then
 		setMapLayer{layer=1, x=73, y=54, w=1, h=1, data={18}, refresh=true}
 		if not mapFlagGet(374) then goto _0b46e9_2 end
@@ -51,4 +61,4 @@ _0b46d7=||do
 	return
 end
 
-end	-- setfenv
+return M

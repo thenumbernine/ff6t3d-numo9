@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map201_ ----------------
 -- Jidoor: Item Shop
 
+map.start = require 'ff6.event.jidoor'!.InitSong
+
 map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(78)
@@ -12,7 +14,5 @@ map.npc[0]=||do
 		openShopMenu(22)
 	end
 end
-
-map.start = assert(_0b441d)	-- jidoor
 
 return map

@@ -10,10 +10,7 @@ local map = {touch={}, npc={}}
 -- in opera house?
 map.npc[24] = require 'ff6.event.219'.npc![8]
 
-map.npc[23] = assert(_0aae11)
-
-local map231 = require 'ff6.event.231'
-map.npc[7] = map231.npc![7]
+map.npc[23] = require 'ff6.event.opera-house'!.TalkAboutDirtDragon
 map.npc[8] = map231.npc![8]
 map.npc[9] = map231.npc![9]
 map.npc[10] = map231.npc![10]

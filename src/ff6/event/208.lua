@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map208_ ----------------
 -- Jidoor: Chadarnook's Room
 
+local _0b4928 = require 'ff6.event.jidoor'!._0b4928
+
 map.start=||do
 	if not mapFlagGet(595) then
 		playSong(55)

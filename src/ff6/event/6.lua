@@ -5,7 +5,7 @@ local map = {touch={}, npc={}}
 ---------------- map6_ ----------------
 -- Blackjack: Exterior
 
-map.touch[0] = assert(_0af532)
+map.touch[0] = require 'ff6.event.airship'!.AirshipControls
 
 map.npc[1] = assert(BlackjackManual)
 

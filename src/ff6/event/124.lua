@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map124_ ----------------
 -- Doma Castle: Cyan's Room
 
+local _0b13ff = require 'ff6.event.imperial-camp'!._0b13ff
+
 map.touch[0]=||do
 	if mapFlagGet(125) then return end
 	fadeOutSong(10)

@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map345_ ----------------
 -- Thamasa: Armory
 
+local thamasaEvents = require 'ff6.event.thamasa'
+local IveNeverSeenYouBefore = !.IveNeverSeenYouBefore
+
+map.start = thamasaEvents!.Start
+
 map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=344, dir=2, pos={0x0e, 0x27}, useStartEvent=true}
@@ -25,18 +30,11 @@ map.touch[1]=||do
 	end
 end
 
-map.start=||do
-	_0bd65f()
-	if mapFlagGet(144) then return end
-	if not mapFlagGet(142) then return end
-	_0b6a03()
-end
-
 map.npc[0]=||do
 	if mapFlagGet(164) then
 		openShopMenu(72)
 	elseif not mapFlagGet(125) then
-		return _0bd801()
+		return IveNeverSeenYouBefore()
 	else
 		openShopMenu(33)
 	end
@@ -45,7 +43,7 @@ map.npc[1]=||do
 	if mapFlagGet(164) then
 		openShopMenu(73)
 	elseif not mapFlagGet(125) then
-		return _0bd801()
+		return IveNeverSeenYouBefore()
 	else
 		openShopMenu(34)
 	end

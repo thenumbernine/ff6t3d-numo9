@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map30_ ----------------
 -- Narshe Indoors
 
+local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
+
+local NarsheKefkaBattleRevealNPCsForParty = require 'ff6.event.narshe'!.NarsheKefkaBattleRevealNPCsForParty
+
 local _0cc241=||do
 	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
@@ -12,7 +16,7 @@ local _0cc241=||do
 			--_0cc1b3
 			fadeOut()
 			waitForFade()
-			_0cc1b5()
+			NarsheKefkaBattleRevealNPCsForParty()
 
 			setUserControl(true)
 		end,
@@ -582,10 +586,8 @@ map.touch[0]=||do
 	mapFlagSet(811, false)
 	mapFlagSet(812, false)
 	mapFlagSet(813, false)
-	return _0aad4c()
+	return ChooseAScenarioKupo()
 end
-
-
 
 map.npc[13]=||do
 	dialog"[LOCKE]: I promised [TERRA] I'd…keep her safe…"

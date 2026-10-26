@@ -174,6 +174,8 @@ map.touch[16]=||do
 	mapFlagSet(1583, true)
 end
 
+local BanquetTalkCounter = require 'ff6.event.vector'!.BanquetTalkCounter
+
 map.npc[3]=map.npc[7]:=||do
 	dialog"I heard you're the strongest of the Returners…so just how strong are you…?"
 	if mapFlagGet(555) or not mapFlagGet(124) or mapFlagGet(316) then return end
@@ -198,21 +200,21 @@ map.npc[3]=map.npc[7]:=||do
 	fadeIn()
 	waitForFade()
 	dialog"Not bad…pretty strong!"
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(555, true)
 end
 
 map.npc[4]=map.npc[8]:=||do
 	dialog"Someone outta thrash ya!"
 	if mapFlagGet(556) or not mapFlagGet(124) or mapFlagGet(316) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(556, true)
 end
 
 map.npc[6]=||do
 	dialog"I've slain too many people.\nI'll never live a normal life."
 	if mapFlagGet(548) then return end
-	_0c88bf()
+	BanquetTalkCounter()
 	mapFlagSet(548, true)
 end
 

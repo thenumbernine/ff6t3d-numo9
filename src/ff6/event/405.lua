@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map405_ ----------------
 -- Ebot's Rock: Other Caves
 
+local SetNightPal = require 'ff6.event.thamasa'!.SetNightPal
+local _0b6ef9 = require 'ff6.event.ebots-rock'!._0b6ef9
+
 -- called by map405 only
 local _0b711b=||do
 	dialog("You must have more than one of those!", {bottomOfScreen=true})
@@ -395,7 +398,7 @@ map.npc[3]=||do
 	fadeOut(4)
 	waitForFade()
 	setMap{mapIndex=343, dir=0, pos={0x1e, 0x0d}, noFadeIn=true, async=true}
-	_0b6a03()	-- thamasa
+	SetNightPal()	-- thamasa
 	fadeIn(4)
 	waitForFade()
 	sleep(3/4)
@@ -453,7 +456,7 @@ map.npc[3]=||do
 	mapFlagSet(1369, false)
 	sleep(5/4)
 	setMap{mapIndex=340, dir=0, pos={0x1a, 0x11}, noFadeIn=true, async=true}
-	_0b6a03()	-- thamasa
+	SetNightPal()	-- thamasa
 	setMapLayer{layer=1, x=29, y=12, w=1, h=2, data={4, 20}, refresh=true}
 	playSound(44)
 	fadeIn(4)

@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map238_ ----------------
 -- Opera House: Backstage (During Opera)
 
+local operaHouseEvents = require 'ff6.event.opera-house'
+local _0abdba = operaHouseEvents!._0abdba
+
 -- only called from map.start
 local _0aba44=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do

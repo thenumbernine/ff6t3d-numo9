@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map109_ ----------------
 -- Returner's Hideout: Main Room
 
+local MakeNPCs_1_4_5 = require 'ff6.event.returners-hideout'!.MakeNPCs_1_4_5
+
 map.npc[10]=||do
 	openShopMenu(36)
 end
@@ -411,7 +413,7 @@ map.npc[4]=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=||do
 	mapFlagSet(1175, false)
 	setMap{mapIndex=109, dir=0, pos={0x18, 0x1c}, noFadeIn=true, useStartEvent=true, async=true}
 	playSong(46)
-	_0b0072()
+	MakeNPCs_1_4_5()
 	objScript{objIndex=5, cb=|objIndex|do
 		objSetPos(objIndex, 24, 28)
 	end}
@@ -987,7 +989,7 @@ map.npc[4]=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=||do
 		sleep(16/15)
 	end}
 	objUnequipAll(1)
-	_0afff0()
+	HeadedToNarshe()
 	mapFlagSet(24, true)
 	setUserControl(true)
 end

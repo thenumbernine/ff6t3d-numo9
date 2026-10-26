@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- esper wob common
 
 -- map391 (cave to sealed gate) and map341 (kefka at thamasa)
-_0b38ac=||do
+M._0b38ac=||do
 	spcInterrupt(0xdc0083)
 	changeBackgroundPalette{func=2, color=6, intensity=0, 99, 99}
 	spcInterrupt(0x500082)
@@ -14,7 +17,7 @@ _0b38ac=||do
 end
 
 -- map391, map341
-_0b3995=||do
+M._0b3995=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		changeLayerPriority(0)
 	end}
@@ -31,8 +34,8 @@ _0b3995=||do
 end
 
 -- map217 & map219
-_0a9eaa=||do
+M._0a9eaa=||do
 	dialog"A human girl made it all the way to the gate!"
 end
 
-end	-- setfenv
+return M

@@ -9,6 +9,8 @@ local map = {touch={}, npc={}}
 -- BlackjackGround()
 -- used by top of kefka's tower (356, 357)
 
+local AirshipLiftOffPromptFloatingContinent = require 'ff6.event.airship'!.AirshipLiftOffPromptFloatingContinent
+
 -- only used by map3_touch1 / FloatingIslandCinematic
 local _0a5d94=||do
 	createObj(6)
@@ -470,7 +472,7 @@ map.touch[1]=||do
 	mapFlagSet(1591, false)
 	mapFlagSet(1592, false)
 
-	_0af579()
+	AirshipLiftOffPromptFloatingContinent()
 end
 
 map.start=||do

@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map7_ ----------------
 -- Blackjack: Interior
 
+local airshipEvents = require 'ff6.event.airship'
+local SetAirshipCharFlags = airshipEvents !.SetAirshipCharFlags
+local ChangePartyPrompt = airshipEvents!.ChangePartyPrompt
+
 -- only map7
 local _0b1edb=||do
 	_0ac5c1()
@@ -155,7 +159,7 @@ map.start=||do
 		mapFlagSet(1152, false)
 	end
 
-	_0b41a5()
+	SetAirshipCharFlags()
 
 	--_0b2379
 	if mapFlagGet(125) and not mapFlagGet(157) then
@@ -1128,7 +1132,7 @@ map.npc[6]=||do
 	else
 		dialog"[TERRA]: I'm all right.\nI'm sure peace is within our grasp!"
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end
 map.npc[7]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1136,7 +1140,7 @@ map.npc[7]=||do
 	else
 		dialog"[LOCKE]: I can't believe we played a major role in it all!"
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end
 map.npc[8]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1144,7 +1148,7 @@ map.npc[8]=||do
 	else
 		dialog"[CYAN]: The Empire deserves the worst!"
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[9]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1152,7 +1156,7 @@ map.npc[9]=||do
 	else
 		dialog"[SHADOW]: ……\nWhy am I here.? [PAUSE]\nFor the money, I guess."
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[10]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1160,7 +1164,7 @@ map.npc[10]=||do
 	else
 		dialog"[EDGAR]: We can't be smug. We must be thinking of our strategy."
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[11]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1168,7 +1172,7 @@ map.npc[11]=||do
 	else
 		dialog"[SABIN]: Let me at the Empire!"
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[12]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1176,7 +1180,7 @@ map.npc[12]=||do
 	else
 		dialog"[CELES]: I was one of the Empire's generals, but I still know evil when I see it."
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[13]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1184,7 +1188,7 @@ map.npc[13]=||do
 	else
 		dialog"[STRAGO]: In all my travels, and in all my years…"
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[14]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1192,7 +1196,7 @@ map.npc[14]=||do
 	else
 		dialog"[RELM]: I know.\nLet me draw their portraits!"
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[15]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1200,7 +1204,7 @@ map.npc[15]=||do
 	else
 		dialog"[SETZER]: What's the most important thing in life?\nBeing free of obligations![CLEAR]Otherwise, you lose the ability to gamble."
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[16]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1208,7 +1212,7 @@ map.npc[16]=||do
 	else
 		dialog"[MOG]: Kupoppo!!"
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[17]=||do
 	if mapFlagGet(122) and not mapFlagGet(125) then
@@ -1216,15 +1220,15 @@ map.npc[17]=||do
 	else
 		dialog"[GAU]: [GAU] become stronger on the Veldt."
 	end
-	_0af59d()
+	ChangePartyPrompt()
 end -- return
 map.npc[18]=||do
 	dialog"[GOGO]: ……"
-	_0af59d()
+	ChangePartyPrompt()
 end
 map.npc[19]=||do
 	dialog"[UMARO]: Uhhhh…"
-	_0af59d()
+	ChangePartyPrompt()
 end
 
 -- also map12_npc14, map189_npc8

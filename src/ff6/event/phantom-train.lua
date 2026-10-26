@@ -1,24 +1,22 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local M = {}
 -- phantom train common
 
 -- called by (phantom forest) map145 & (cyan's dream) map322
-_0b8cb0=||do
+M._0b8cb0=||do
 	setMapLayer{layer=1, x=25, y=9, w=4, h=3, data={133, 139, 132, 139, 30, 1, 30, 1, 30, 30, 30, 30}}
 	setMapLayer{layer=2, x=25, y=7, w=3, h=5, data={101, 144, 100, 117, 144, 116, 92, 92, 93, 43, 43, 44, 1, 1, 1}}
 	refreshMapLayerChanges()
 end
 
--- called by
--- map145_npc6, map145_npc7, map145_npc8
--- map149_npc0
--- map151_npc1
--- map152_npc0
-_0baad9=||do
-	dialog"[SABIN]: But…\nThe greater our number,\nthe slower we can move.\n[PAUSE]Forget it!"
-end
-
 -- called by phantom train "look out" & by map145_npc0 "e.s.c.a.p.e..."
-_0b69d8=||do
+-- wait does this interpolate the view from last to first members of the party?
+-- but aren't they already collapsed?
+-- and even if they aren't ... shouldn't these be executed blocking so they don't step on one another?
+-- ... or ... should they be even without block=true set?
+M._0b69d8=||do
 	objScript{objIndex=52, cb=|objIndex|do
 		objScrollTo(objIndex)
 	end}
@@ -34,9 +32,10 @@ _0b69d8=||do
 end
 
 -- map145, map149, map151
-_0baced=||do
+--_0baced
+M.LookOut=||do
 	dialog"Look out!"
-	_0b69d8()
+	M._0b69d8()
 	eventBattle{eventBattleOptionsIndex=47, background=63}
 	PostBattle()
 	updateParty()
@@ -44,13 +43,17 @@ _0baced=||do
 end
 
 -- Me consoldating several functions
-InviteGhost=|objIndex|do
+M.InviteGhost=|objIndex|do
 	dialog"[SABIN]: What is it?\n[CYAN]: Seems to want to come with us.[CLEAR]Bring it along?\n[PROMPT](Sure)\n[PROMPT](No way)"
 	return callForDialogResult(
 		||do
 			-- count party, if count == 4 then complain
 			_0ac5c1()
-			if mapFlagGet(419) then return _0baad9() end
+			if mapFlagGet(419) then
+				--_0baad9
+				dialog"[SABIN]: But…\nThe greater our number,\nthe slower we can move.\n[PAUSE]Forget it!"
+				return
+			end
 
 			setCharSwitchFlags(0xde)
 			if mapFlagGet(423) then
@@ -81,4 +84,4 @@ InviteGhost=|objIndex|do
 	)
 end
 
-end	-- setfenv
+return M

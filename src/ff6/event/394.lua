@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map394_ ----------------
 -- Floating Island: Exterior
 
+local floatingContinentEvents = require 'ff6.event.floating-continent'
+local _0a5abe = floatingContinentEvents!._0a5abe
+local _0a5806 = floatingContinentEvents!._0a5806
+local _0ae46f = floatingContinentEvents!._0ae46f
+local WorldRuined = floatingContinentEvents!.WorldRuined
+local _0ad97a = floatingContinentEvents!._0ad97a
+local _0ad995 = floatingContinentEvents!._0ad995
+
 -- 394 only
 local _0ad9fc=||do
 	_0b0e1c()
@@ -382,7 +390,7 @@ timerAddrs[0x0a57b3]=||do
 		objSetSpeed(objIndex, 4)
 		objMove(objIndex, 2, 6)
 	end}
-	_0a48d6()
+	WorldRuined()
 end
 
 map.touch[20] = require 'ff6.event.common'!.SavePoint
