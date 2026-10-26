@@ -2,7 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map344_ ----------------
 -- Thamasa: Exterior (WoR)
 
-map344_npc9 = assert(map147_npc2)
+map344_npc9 = require 'ff6.event.common'!.DogBark
 map344_npc5 = assert(map340_npc17)
 map344_npc1 = assert(map340_npc8)
 map344_npc6 = assert(map340_npc18)

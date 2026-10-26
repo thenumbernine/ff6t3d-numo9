@@ -2,11 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map319_ ----------------
 -- Cyan's Dream: Cliffs
 
--- also map320_start
-map319_start=||do
-	tintColors(3, 4, 119)
-	tintColors(3, 224, 255)
-end
+map319_start=assert(_0b6a4c)
 
 map319_touch1=||do
 	if mapFlagGet(388) then return end

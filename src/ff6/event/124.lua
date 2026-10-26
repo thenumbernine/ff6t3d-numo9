@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map124_ ----------------
 -- Doma Castle: Cyan's Room
 
-map124_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(125) then return end
 	fadeOutSong(10)
 	sleep(6/4)
@@ -203,10 +206,10 @@ map124_touch0=||do
 	end}
 end
 
-map124_start=||do
+map.start=||do
 	objScript{objIndex=16, cb=|objIndex|do
 		objAction(objIndex, 45, false)
 	end}
 end
 
-end	-- setfenv
+return map

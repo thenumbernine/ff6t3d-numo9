@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map126_ ----------------
 -- Doma Castle: Interior (Cyan's Dream)
 
-map126_touch0 = assert(SavePoint)
+map.touch[0] = require 'ff6.event.common'!.SavePoint
 
-map126_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(404) then return end
 	setUserControl(true)
 	mapFlagSet(1350, true)
@@ -148,41 +151,47 @@ map126_touch1=||do
 	objSetSolid(22, true)
 	mapFlagSet(1350, false)
 end
-map126_start=||do
+
+map.start=||do
 	objScript{objIndex=23, cb=|objIndex|do
 		objAction(objIndex, 40, true)
 	end}
 	_0b6a55()		-- common
 end
-map126_touch3=||do
+
+map.touch[3]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 2)
 		objSetDir(objIndex, 0)
 	end}
 end
-map126_touch4=||do
+
+map.touch[4]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
 end
-map126_touch5=||do
+
+map.touch[5]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
 	end}
 end
-map126_touch6=||do
+
+map.touch[6]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 2)
 		objSetDir(objIndex, 0)
 	end}
 end
-map126_touch7=||do
+
+map.touch[7]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 1)
@@ -190,7 +199,8 @@ map126_touch7=||do
 		objSetDir(objIndex, 0)
 	end}
 end
-map126_touch8=||do
+
+map.touch[8]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 2)
@@ -198,7 +208,8 @@ map126_touch8=||do
 		objSetDir(objIndex, 0)
 	end}
 end
-map126_touch2=||do
+
+map.touch[2]=||do
 	changeMapPalette(15, 8)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -632,4 +643,4 @@ map126_touch2=||do
 	end}
 end
 
-end	-- setfenv
+return map

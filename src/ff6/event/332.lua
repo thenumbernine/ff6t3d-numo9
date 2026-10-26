@@ -2,6 +2,8 @@ return |env|do setfenv(1, env)
 ---------------- map332_ ----------------
 -- Albrook: Docks
 
+local DogBark = require 'ff6.event.common'!.DogBark
+
 -- called by map332_start, map332_npc3, map332_npc17
 local _0b6a77=||do
 	changeBackgroundPalette{func=1, color=7, intensity=3, 1, 15}
@@ -372,8 +374,8 @@ local _0bcfce=||do
 end
 
 
-map332_npc6 = assert(map147_npc2)
-map332_npc8 = assert(map147_npc2)
+map332_npc6 = DogBark
+map332_npc8 = DogBark
 
 map332_touch0=map332_touch1:=||do
 	if mapFlagGet(164) then
@@ -1161,7 +1163,7 @@ map332_npc13=||do
 		objSetDir(objIndex, 3)
 	end}
 	sleep(1)
-	map147_npc2()
+	DogBark()
 	sleep(1/2)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)

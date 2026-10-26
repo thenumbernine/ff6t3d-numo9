@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map113_ ----------------
 -- Lete River: Exterior
 
--- called by map113 only: _0b05f0 (called by map113_touch0, map113_npc0, map113_npc1)
+-- called by map113 only: _0b05f0 (called by map.touch[0], map.npc[0], map.npc[1])
 local _0b04b7=||do
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 49, false)
@@ -38,7 +41,7 @@ local _0b04b7=||do
 	mapFlagSet(1276, true)
 end
 
-map113_start=||do
+map.start=||do
 	if mapFlagGet(25) then
 		createObj(17)
 		sortObjects()
@@ -48,7 +51,7 @@ map113_start=||do
 	changeMapPalette(15, 11)
 end
 
-map113_touch0=map113_npc0:=map113_npc1:=||do
+map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 	if mapFlagGet(437) then return end
 	if not mapFlagGet(24) then return end
 	if not mapFlagGet(26) then
@@ -392,4 +395,4 @@ map113_touch0=map113_npc0:=map113_npc1:=||do
 	)
 end
 
-end	-- setfenv
+return map

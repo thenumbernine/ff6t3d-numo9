@@ -1,7 +1,10 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map152_ ----------------
 -- Phantom Train: Caboose
 
-map152_npc0=||InviteGhost(16)
+map.npc[0]=||InviteGhost(16)
 
-end	-- setfenv
+return map

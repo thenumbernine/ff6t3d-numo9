@@ -121,14 +121,14 @@ require 'ff6.event.south-figaro'(env)
 require 'ff6.event.returners-hideout'(env)
 --require 'ff6.event.108'(env)	-- Returner's Hideout: Entrance
 --require 'ff6.event.109'(env)	-- Returner's Hideout: Main Room
---require 'ff6.event.110'(env)	-- Returner's Hideout: Other Rooms
-require 'ff6.event.111'(env)	-- Returner's Hideout: Inn
-require 'ff6.event.112'(env)	-- Returner's Hideout: Tunnel to Lete River
+---require 'ff6.event.110'(env)	-- Returner's Hideout: Other Rooms
+--require 'ff6.event.111'(env)	-- Returner's Hideout: Inn
+--require 'ff6.event.112'(env)	-- Returner's Hideout: Tunnel to Lete River
 
 -- Lete River:
 require 'ff6.event.lete-river'(env)
-require 'ff6.event.113'(env)	-- Lete River: Exterior
-require 'ff6.event.114'(env)	-- Lete River: Caves
+--require 'ff6.event.113'(env)	-- Lete River: Exterior
+--require 'ff6.event.114'(env)	-- Lete River: Caves
 
 -- 3-split choose-your-adventure...
 --require 'ff6.event.9'(env)		-- Blank Map (3 Scenarios)
@@ -145,38 +145,38 @@ require 'ff6.event.114'(env)	-- Lete River: Caves
 
 -- sabin's scenerio
 require 'ff6.event.gau-dad'(env)
-require 'ff6.event.115'(env)	-- Crazy Old Man's House: Exterior (WoB)
-require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
+--require 'ff6.event.115'(env)	-- Crazy Old Man's House: Exterior (WoB)
+--require 'ff6.event.116'(env)	-- Crazy Old Man's House: Interior
 
 require 'ff6.event.imperial-camp'(env)	-- needs to be before 117, 121, 285
-require 'ff6.event.117'(env)	-- Imperial Camp: On Foot
-require 'ff6.event.119'(env)	-- Imperial Camp: Magitek Armor
-require 'ff6.event.120'(env)	-- Doma Castle: Exterior (Imperial Siege)
-require 'ff6.event.121'(env)	-- Doma Castle: Exterior (Poisoning)
-require 'ff6.event.123'(env)	-- Doma Castle: Interior
-require 'ff6.event.124'(env)	-- Doma Castle: Cyan's Room
+--require 'ff6.event.117'(env)	-- Imperial Camp: On Foot
+--require 'ff6.event.119'(env)	-- Imperial Camp: Magitek Armor
+--require 'ff6.event.120'(env)	-- Doma Castle: Exterior (Imperial Siege)
+--require 'ff6.event.121'(env)	-- Doma Castle: Exterior (Poisoning)
+--require 'ff6.event.123'(env)	-- Doma Castle: Interior
+--require 'ff6.event.124'(env)	-- Doma Castle: Cyan's Room
 require 'ff6.event.285'(env)	-- Doma Castle: Exterior (WoB)
 
 -- (no scripts) require 'ff6.event.132'(env)	-- Phantom Forest: Main Area
-require 'ff6.event.133'(env)	-- Phantom Forest: Recovery Spring
-require 'ff6.event.134'(env)	-- Phantom Forest: Fork
+--require 'ff6.event.133'(env)	-- Phantom Forest: Recovery Spring
+--require 'ff6.event.134'(env)	-- Phantom Forest: Fork
 -- (no scripts) require 'ff6.event.135'(env)	-- Phantom Forest: Path to Phantom Train
 -- (no scripts) require 'ff6.event.130'(env)	-- Phantom Forest (Ending)
 
 require 'ff6.event.phantom-train'(env)
-require 'ff6.event.140'(env)	-- Phantom Train: Platform (Party Gets On)
-require 'ff6.event.141'(env)	-- Phantom Train: Exterior (Front Cars)
-require 'ff6.event.142'(env)	-- Phantom Train: Exterior (Rear Cars)
-require 'ff6.event.145'(env)	-- Phantom Train: Seating Cars
-require 'ff6.event.146'(env)	-- Phantom Train: Caboose Room and Engine Room
-require 'ff6.event.147'(env)	-- Phantom Train: Dining Car
-require 'ff6.event.149'(env)	-- Phantom Train: Seating Car with Switch
-require 'ff6.event.151'(env)	-- Phantom Train: Hallway
-require 'ff6.event.152'(env)	-- Phantom Train: Caboose
-require 'ff6.event.153'(env)	-- Phantom Train: Small Rooms
+--require 'ff6.event.140'(env)	-- Phantom Train: Platform (Party Gets On)
+--require 'ff6.event.141'(env)	-- Phantom Train: Exterior (Front Cars)
+--require 'ff6.event.142'(env)	-- Phantom Train: Exterior (Rear Cars)
+--require 'ff6.event.145'(env)	-- Phantom Train: Seating Cars
+--require 'ff6.event.146'(env)	-- Phantom Train: Caboose Room and Engine Room
+--require 'ff6.event.147'(env)	-- Phantom Train: Dining Car
+--require 'ff6.event.149'(env)	-- Phantom Train: Seating Car with Switch
+--require 'ff6.event.151'(env)	-- Phantom Train: Hallway
+--require 'ff6.event.152'(env)	-- Phantom Train: Caboose
+--require 'ff6.event.153'(env)	-- Phantom Train: Small Rooms
 -- (no scripts) require 'ff6.event.138'(env)	-- Phantom Train: Platform (Party Gets Off)
 -- (no scripts) require 'ff6.event.139'(env)	-- Phantom Train: Platform (Dead People Get On)
-require 'ff6.event.137'(env)	-- Phantom Train: Platform (After Train Leaves)
+--require 'ff6.event.137'(env)	-- Phantom Train: Platform (After Train Leaves)
 
 -- (no scripts) require 'ff6.event.166'(env)	-- Baren Falls: Entrance
 require 'ff6.event.155'(env)	-- Baren Falls: Interior
@@ -388,7 +388,7 @@ require 'ff6.event.305'(env)	-- Tzen: Exterior (WoR)
 
 -- get terra
 require 'ff6.event.158'(env)	-- Mobliz: Exterior (WoR)
-require 'ff6.event.150'(env)	-- Mobliz: Cave 2
+--require 'ff6.event.150'(env)	-- Mobliz: Cave 2
 require 'ff6.event.154'(env)	-- Mobliz: Cave 1
 
 -- gerad
@@ -432,12 +432,12 @@ require 'ff6.event.207'(env)	-- Jidoor: Owzer's Basement
 require 'ff6.event.208'(env)	-- Jidoor: Chadarnook's Room
 
 -- sabin's quest
-require 'ff6.event.127'(env)	-- Duncan's House: Exterior
-require 'ff6.event.128'(env)	-- Duncan's House: Interior
+--require 'ff6.event.127'(env)	-- Duncan's House: Exterior
+--require 'ff6.event.128'(env)	-- Duncan's House: Interior
 
 -- gau's
 require 'ff6.event.353'(env)	-- Cave in the Veldt
-require 'ff6.event.131'(env)	-- Crazy Old Man's House: Exterior (WoR)
+--require 'ff6.event.131'(env)	-- Crazy Old Man's House: Exterior (WoR)
 
 -- shadow's dreams
 require 'ff6.event.shadows-dreams'(env)
@@ -498,12 +498,12 @@ require 'ff6.event.278'(env)	-- Gogo's Cave: Gogo's Room
 
 -- cyan's dreams / doma castle wor
 require 'ff6.event.cyans-dream'(env)
-require 'ff6.event.125'(env)	-- Doma Castle: Exterior (Cyan's Dream)
-require 'ff6.event.126'(env)	-- Doma Castle: Interior (Cyan's Dream)
+--require 'ff6.event.125'(env)	-- Doma Castle: Exterior (Cyan's Dream)
+--require 'ff6.event.126'(env)	-- Doma Castle: Interior (Cyan's Dream)
 require 'ff6.event.317'(env)	-- Cyan's Dream: 3 Stooges
-require 'ff6.event.143'(env)	-- Phantom Train: Exterior (Cyan's Dream)
+--require 'ff6.event.143'(env)	-- Phantom Train: Exterior (Cyan's Dream)
 require 'ff6.event.322'(env)	-- Phantom Train: 1st Train Car (Cyan's Dream)
-require 'ff6.event.144'(env)	-- Phantom Train: 2nd Train Car (Cyan's Dream)
+--require 'ff6.event.144'(env)	-- Phantom Train: 2nd Train Car (Cyan's Dream)
 require 'ff6.event.321'(env)	-- Phantom Train: 3rd Train Car (Cyan's Dream)
 require 'ff6.event.319'(env)	-- Cyan's Dream: Cliffs
 require 'ff6.event.320'(env)	-- Cyan's Dream: Caves

@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map141_ ----------------
 -- Phantom Train: Exterior (Front Cars)
 
@@ -26,34 +29,34 @@ timerAddrs[0x0bbea3]=||do
 end
 
 -- also map146_touch9, map149_touch0, map149_touch1, map149_touch2, map153_touch5:
-map141_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(164) or mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	continueSong()
 end
 
-map141_touch1=||do
+map.touch[1]=||do
 	mapFlagSet(1286, false)
 	mapFlagSet(1287, true)
 	mapFlagSet(1288, false)
 	mapFlagSet(1289, false)
 	setMap{mapIndex=149, dir=3, pos={0x1e, 0x07}, useStartEvent=true}
 end
-map141_touch2=||do
+map.touch[2]=||do
 	mapFlagSet(1286, true)
 	mapFlagSet(1287, false)
 	mapFlagSet(1288, false)
 	mapFlagSet(1289, false)
 	setMap{mapIndex=151, dir=3, pos={0x19, 0x08}}
 end
-map141_touch3=||do
+map.touch[3]=||do
 	mapFlagSet(1286, true)
 	mapFlagSet(1287, false)
 	mapFlagSet(1288, false)
 	mapFlagSet(1289, false)
 	setMap{mapIndex=151, dir=1, pos={0x02, 0x08}}
 end
-map141_touch4=||do
+map.touch[4]=||do
 	mapFlagSet(382, true)
 	mapFlagSet(1286, false)
 	mapFlagSet(1287, true)
@@ -62,7 +65,7 @@ map141_touch4=||do
 	setMap{mapIndex=151, dir=3, pos={0x19, 0x08}}
 end
 
-map141_touch5=||do
+map.touch[5]=||do
 	mapFlagSet(382, true)
 	mapFlagSet(1286, false)
 	mapFlagSet(1287, true)
@@ -70,7 +73,7 @@ map141_touch5=||do
 	mapFlagSet(1289, false)
 	setMap{mapIndex=151, dir=1, pos={0x02, 0x08}}
 end
-map141_touch6=||do
+map.touch[6]=||do
 	if not mapFlagGet(432) then return end
 	setMap{mapIndex=146, dir=0, pos={0x08, 0x0c}, useStartEvent=true}
 	if mapFlagGet(377) then return end
@@ -78,7 +81,7 @@ map141_touch6=||do
 	dialog"This is the engineer's room.\nGotta stop this thing…!"
 end
 
-map141_touch9=||do
+map.touch[9]=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(419) then
 		--_0bae77
@@ -311,7 +314,7 @@ map141_touch9=||do
 	end
 end
 
-map141_touch7=map141_touch8:=||do
+map.touch[7]=map.touch[8]:=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	if mapFlagGet(389) or not mapFlagGet(390) or not mapFlagGet(388) then
 		--_0bb9d0
@@ -1052,4 +1055,4 @@ map141_touch7=map141_touch8:=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

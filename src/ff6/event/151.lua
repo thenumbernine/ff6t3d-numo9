@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map151_ ----------------
 -- Phantom Train: Hallway
 
-map151_touch4=||do
+map.touch[4]=||do
 	if mapFlagGet(382) then
 		--_0ba6d7
 		setMap{mapIndex=153, dir=0, pos={0x17, 0x0b}, useStartEvent=true}
@@ -10,7 +13,8 @@ map151_touch4=||do
 		setMap{mapIndex=153, dir=0, pos={0x08, 0x1c}, useStartEvent=true}
 	end
 end
-map151_touch5=||do
+
+map.touch[5]=||do
 	if mapFlagGet(382) then
 		--_0ba6de
 		setMap{mapIndex=153, dir=0, pos={0x17, 0x1c}, useStartEvent=true}
@@ -19,7 +23,7 @@ map151_touch5=||do
 	end
 end
 
-map151_touch0=map151_touch1:=||do
+map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(382) then
 		--_0ba7d9
 		mapFlagSet(382, false)
@@ -34,7 +38,7 @@ map151_touch0=map151_touch1:=||do
 	end
 end
 
-map151_touch2=map151_touch3:=||do
+map.touch[2]=map.touch[3]:=||do
 	if mapFlagGet(382) then
 		--_0ba7fd
 		mapFlagSet(382, false)
@@ -49,27 +53,27 @@ map151_touch2=map151_touch3:=||do
 	end
 end
 
-map151_npc1=||InviteGhost(17)
+map.npc[1]=||InviteGhost(17)
 
-map151_npc2=||do
+map.npc[2]=||do
 	_0baced()
 	objSetVisible(18, false)
 end
-map151_npc3=||do
+map.npc[3]=||do
 	_0baced()
 	objSetVisible(19, false)
 end
-map151_npc4=||do
+map.npc[4]=||do
 	_0baced()
 	objSetVisible(20, false)
 end
-map151_npc5=||do
+map.npc[5]=||do
 	_0baced()
 	objSetVisible(21, false)
 end
 
-map151_npc0=||do
+map.npc[0]=||do
 	dialog"IMPRESARIO: Wanna stop the train? Just use the controls in the engineer's compartment!"
 end
 
-end	-- setfenv
+return map

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map128_ ----------------
 -- Duncan's House: Interior
 
-map128_start=||do
+map.start=||do
 	if mapFlagGet(687) then
 		objScript{objIndex=17, cb=|objIndex|do
 			objAction(objIndex, 24, false)
@@ -55,11 +58,12 @@ map128_start=||do
 		until false
 	end}
 end
-map128_npc0=||do
+
+map.npc[0]=||do
 	dialog"DUNCAN: Look out! Move!\nCough…wheeze…\nDarn this old body…\nHey…you deaf?"
 end
 
-map128_npc1=||do
+map.npc[1]=||do
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objAction(objIndex, 29, false)
 	end}
@@ -74,4 +78,4 @@ map128_npc1=||do
 	end}
 end
 
-end	-- setfenv
+return map

@@ -1,17 +1,20 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map114_ ----------------
 -- Lete River: Caves
 
-map114_touch0 = assert(SavePoint)
-map114_touch1 = assert(SavePoint)
+map.touch[0] = assert(SavePoint)
+map.touch[1] = assert(SavePoint)
 
-map114_start=||do
+map.start=||do
 	playSong(0)
 	spcInterrupt(0x961e10)
 	changeMapPalette(15, 11)
 end
 
-map114_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(434) then return end
 	PartySetNotSolid()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -45,7 +48,7 @@ map114_touch2=||do
 	return _0b07cc()
 end
 
-map114_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(434) then return end
 	PartySetNotSolid()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -232,4 +235,4 @@ map114_touch3=||do
 	return _0aad4c()
 end
 
-end	-- setfenv
+return map

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map115_ ----------------
 -- Crazy Old Man's House: Exterior (WoB)
 
-map115_npc0=||do
+map.npc[0]=||do
 	setCharSwitchFlags(0xde)
 	dialog"[SABIN]: You…on a journey?\nI got separated from my friends. Say, can you tell me how to get to Narshe?"
 	if mapFlagGet(11) then
@@ -90,7 +93,7 @@ map115_npc0=||do
 	)
 end
 
-map115_npc1=||do
+map.npc[1]=||do
 	if mapFlagGet(433) then
 		--_0b0b2a
 		playSound(151)
@@ -124,7 +127,7 @@ map115_npc1=||do
 	end
 end
 
-map115_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	if not mapFlagGet(164) or mapFlagGet(374) then
 		--_0b0b51
@@ -162,7 +165,7 @@ map115_start=||do
 	end
 end
 
-map115_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(361) then
 		--_0b0ba1
 		dialog"MERCHANT: Welcome!\nNeed anything?\n[PROMPT] What have you?\n[PROMPT] No thanks."
@@ -190,4 +193,4 @@ map115_npc2=||do
 	)
 end
 
-end	-- setfenv
+return map

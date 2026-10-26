@@ -1,13 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map125_ ----------------
 -- Doma Castle: Exterior (Cyan's Dream)
 
-map125_start=||do
+local map120_start = require 'ff6.event.120'!.start
+
+map.start=||do
 	map120_start()
 	map319_start()
 end
 
-map125_touch0=map125_touch1:=||do
+map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(403) then return end
 	mapFlagSet(1350, true)
 	createObj(16)
@@ -51,7 +56,8 @@ map125_touch0=map125_touch1:=||do
 	mapFlagSet(403, true)
 	mapFlagSet(1350, false)
 end
-map125_touch2=map125_touch3:=||do
+
+map.touch[2]=map.touch[3]:=||do
 	if mapFlagGet(408) then return end
 	setUserControl(true)
 	mapFlagSet(1350, true)
@@ -133,4 +139,4 @@ map125_touch2=map125_touch3:=||do
 	mapFlagSet(408, true)
 end
 
-end	-- setfenv
+return map

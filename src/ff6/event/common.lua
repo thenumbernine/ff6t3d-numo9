@@ -717,6 +717,12 @@ M._0b6a55=||do
 	tintColors(3, 240, 255)
 end
 
+-- called by map153_start, map319_start, map320_start
+M._0b6a4c=||do
+	tintColors(3, 4, 119)
+	tintColors(3, 224, 255)
+end
+
 -- called by map142, map276, map375
 M._0b6a9f=||do
 	fadeIn(4)
@@ -1268,6 +1274,12 @@ M.WorldTent=||do	-- worldScript
 	fadeOut()
 	sleep(2/60)
 	setMap{mapIndex=3, setParentMap=true, zUpper=true, dir=0, pos={0x08, 0x08}}
+end
+
+-- used by map147_npc2, map332_npc6, map332_npc8, map340_npc2, map340_npc19, map343_npc24, map344_npc9, map346_npc2, map349_npc4, map349_npc7, map349_npc22, map351_npc12, map353_npc5
+M.DogBark=||do
+	playSound(151)
+	sleep(1/2)
 end
 
 return M

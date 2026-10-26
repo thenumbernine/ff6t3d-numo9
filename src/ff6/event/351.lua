@@ -2,7 +2,9 @@ return |env|do setfenv(1, env)
 ---------------- map351_ ----------------
 -- Thamasa: Burning Building
 
-map351_npc12 = assert(map147_npc2)
+local DogBark = require 'ff6.event.common'!.DogBark
+
+map351_npc12 = DogBark
 
 map351_start=||do
 	objEnableCollisionEvent(16, true)
@@ -340,7 +342,7 @@ map351_touch2=||do
 	objScript{objIndex=27, block=true, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
-	map147_npc2()
+	DogBark()
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 5)
@@ -407,7 +409,7 @@ map351_touch2=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	for i=1,2 do map147_npc2() end
+	for i=1,2 do DogBark() end
 	objScript{objIndex=28, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 3)
@@ -515,7 +517,7 @@ map351_touch2=||do
 		objSetPos(objIndex, 47, 42)
 		objSetDir(objIndex, 3)
 	end}
-	map147_npc2()
+	DogBark()
 	fadeIn(4)
 	playSong(74)
 	waitForFade()
@@ -524,7 +526,7 @@ map351_touch2=||do
 		objJump(objIndex)
 		objMove(objIndex, 3, 1)
 	end}
-	map147_npc2()
+	DogBark()
 	objWaitFor(28)
 	sleep(1/2)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -549,7 +551,7 @@ map351_touch2=||do
 		objMove(objIndex, 2, 1)
 		objMove(objIndex, 3, 1)
 	end}
-	map147_npc2()
+	DogBark()
 	objSetSolid(18, false)
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -572,7 +574,7 @@ map351_touch2=||do
 	objScript{objIndex=25, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 	end}
-	map147_npc2()
+	DogBark()
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 	end}
@@ -605,7 +607,7 @@ map351_touch2=||do
 		objJump(objIndex)
 		sleep(2/15)
 	end}
-	for i=1,2 do map147_npc2() end
+	for i=1,2 do DogBark() end
 	objWaitFor(28)
 	sleep(1/2)
 	objScript{objIndex=29, block=true, cb=|objIndex|do
@@ -688,7 +690,7 @@ map351_touch2=||do
 		objMove(objIndex, 3, 2)
 		objSetDir(objIndex, 0)
 	end}
-	map147_npc2()
+	DogBark()
 	objWaitFor(28)
 	objScript{objIndex=29, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, true)

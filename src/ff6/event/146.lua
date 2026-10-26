@@ -1,18 +1,24 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map146_ ----------------
 -- Phantom Train: Caboose Room and Engine Room
 
-map146_npc0=||do
+local map151_npc0 = require 'ff6.event.151'.npc![0]
+
+map.npc[0]=||do
 	dialog"IMPRESARIO: I manage this train! What business have you here?[CLEAR]Hmmm…\n[PROMPT](Tell us about the train.)\n[PROMPT](How do we stop it?)\n[PROMPT](Leave us in peace.)"
 	return callForDialogResult(
 		||do
 			dialog"IMPRESARIO: This train ferries\nthe dear departed to the\n“other side.” There they can take their eternal rest."
 		end,
-		assert(map151_npc0),
+		map151_npc0,
 		assert(Return)
 	)
 end
-map146_touch0=||do
+
+map.touch[0]=||do
 	if not mapFlagGet(432) then return end
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
@@ -25,7 +31,8 @@ map146_touch0=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map146_touch1=||do
+
+map.touch[1]=||do
 	if not mapFlagGet(432) or mapFlagGet(496) then return end
 	mapFlagSet(496, true)
 	SetPartyForCharFlag()
@@ -182,7 +189,7 @@ map146_touch1=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 
-map146_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0b6ac3()
 	if mapFlagGet(388) then
@@ -199,7 +206,7 @@ map146_touch3=||do
 	sleep(1/2)
 end
 
-map146_touch4=||do
+map.touch[4]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0b6ac3()
 	if mapFlagGet(389) then
@@ -216,7 +223,7 @@ map146_touch4=||do
 	sleep(1/2)
 end
 
-map146_touch5=||do
+map.touch[5]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0b6ac3()
 	if mapFlagGet(390) then
@@ -233,15 +240,15 @@ map146_touch5=||do
 	end
 end
 
-map146_touch6=map146_touch7:=map146_touch8:=||do
+map.touch[6]=map.touch[7]:=map.touch[8]:=||do
 	if mapFlagGet(164) or not mapFlagGet(436) or not mapFlagGet(435) then return end
 	dialog"Something's written here![CLEAR]What? What? [PAUSE][CLEAR]To stop the train, shut the first and third pressure valves, and operate the switch outside, near the smoke stack."
 end
 
-map146_touch10 = assert(SavePoint)
-map146_touch9 = assert(map141_touch0)
+map.touch[10] = require 'ff6.event.common'!.SavePoint
+map.touch[9] = require 'ff6.event.141'.touch![0]
 
-map146_start=||do
+map.start=||do
 	--_0bb90e
 	if not mapFlagGet(388) then
 		--_0bb91b
@@ -271,7 +278,7 @@ map146_start=||do
 	end
 end
 
-map146_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(164) then
 		setMap{mapIndex=141, dir=2, pos={0x26, 0x09}}
 		return
@@ -414,4 +421,4 @@ map146_touch2=||do
 	objSetSolid(20, true)
 end
 
-end	-- setfenv
+return map

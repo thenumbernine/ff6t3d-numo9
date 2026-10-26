@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map119_ ----------------
 -- Imperial Camp: Magitek Armor
 
--- called by map119_npc2 only
+-- called by map.npc[2] only
 local _0b1646=||do
 	objScript{objIndex=2, cb=|objIndex|do
 		objAction(objIndex, 34, false)
@@ -352,7 +355,7 @@ local _0b16f8=||do
 	mapFlagSet(359, true)
 end
 
--- map119_npc2 only
+-- map.npc[2] only
 local _0b1473=||do
 	playSound(71)
 	objScript{objIndex=18, block=true, cb=|objIndex|do
@@ -368,7 +371,7 @@ local _0b1473=||do
 	playSound(71)
 end
 
-map119_touch13=map119_touch14:=map119_touch15:=map119_touch16:=map119_touch17:=map119_touch18:=map119_touch19:=map119_touch20:=map119_touch21:=map119_touch22:=map119_touch23:=map119_touch24:=map119_touch25:=map119_touch26:=map119_touch27:=map119_touch28:=map119_touch29:=map119_touch30:=map119_touch31:=map119_touch32:=map119_touch33:=map119_touch34:=map119_touch35:=map119_touch36:=map119_touch37:=map119_touch38:=map119_touch39:=map119_touch40:=map119_touch41:=map119_touch42:=map119_touch43:=||do
+map.touch[13]=map.touch[14]:=map.touch[15]:=map.touch[16]:=map.touch[17]:=map.touch[18]:=map.touch[19]:=map.touch[20]:=map.touch[21]:=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=map.touch[26]:=map.touch[27]:=map.touch[28]:=map.touch[29]:=map.touch[30]:=map.touch[31]:=map.touch[32]:=map.touch[33]:=map.touch[34]:=map.touch[35]:=map.touch[36]:=map.touch[37]:=map.touch[38]:=map.touch[39]:=map.touch[40]:=map.touch[41]:=map.touch[42]:=map.touch[43]:=||do
 	if mapFlagGet(54) then return end
 	if mapFlagGet(437) then return end
 	if mapFlagGet(53) then
@@ -465,7 +468,7 @@ map119_touch13=map119_touch14:=map119_touch15:=map119_touch16:=map119_touch17:=m
 	end
 end
 
-map119_npc2=||do
+map.npc[2]=||do
 	if mapFlagGet(435) then
 		--_0b18b3
 		objScript{objIndex=49, cb=|objIndex|do
@@ -777,7 +780,7 @@ map119_npc2=||do
 	setUserControl(true)
 end
 
-map119_touch44=||do
+map.touch[44]=||do
 	if not mapFlagGet(360) then return end
 	if mapFlagGet(359) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -793,7 +796,8 @@ map119_touch44=||do
 	end}
 	_0b16f8()
 end
-map119_touch45=||do
+
+map.touch[45]=||do
 	if not mapFlagGet(360) then return end
 	if mapFlagGet(359) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -809,7 +813,8 @@ map119_touch45=||do
 	end}
 	_0b16f8()
 end
-map119_touch46=||do
+
+map.touch[46]=||do
 	if not mapFlagGet(360) then return end
 	if mapFlagGet(359) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -825,7 +830,7 @@ map119_touch46=||do
 	_0b16f8()
 end
 
-map119_touch0=map119_touch1:=map119_touch2:=map119_touch3:=map119_touch4:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=map.touch[3]:=map.touch[4]:=||do
 	if mapFlagGet(437) then return end
 	if not mapFlagGet(54) then
 		objScript{objIndex=49, cb=|objIndex|do
@@ -859,7 +864,8 @@ map119_touch0=map119_touch1:=map119_touch2:=map119_touch3:=map119_touch4:=||do
 		mapFlagSet(437, true)
 	end
 end
-map119_touch5=map119_touch6:=||do
+
+map.touch[5]=map.touch[6]:=||do
 	if mapFlagGet(369) then return end
 	if mapFlagGet(54) then return end
 	if mapFlagGet(437) then return end
@@ -872,7 +878,8 @@ map119_touch5=map119_touch6:=||do
 	dialog"[SABIN]: That guy's a sitting duck! Gotta help him, fast!"
 	mapFlagSet(437, true)
 end
-map119_touch7=map119_touch8:=map119_touch9:=map119_touch10:=map119_touch11:=map119_touch12:=||do
+
+map.touch[7]=map.touch[8]:=map.touch[9]:=map.touch[10]:=map.touch[11]:=map.touch[12]:=||do
 	if mapFlagGet(369) then return end
 	if mapFlagGet(54) then return end
 	if mapFlagGet(437) then return end
@@ -885,7 +892,8 @@ map119_touch7=map119_touch8:=map119_touch9:=map119_touch10:=map119_touch11:=map1
 	dialog"[SABIN]: That guy's a sitting duck! Gotta help him, fast!"
 	mapFlagSet(437, true)
 end
-map119_touch47=map119_touch48:=map119_touch49:=map119_touch50:=map119_touch51:=map119_npc12:=||do
+
+map.touch[47]=map.touch[48]:=map.touch[49]:=map.touch[50]:=map.touch[51]:=map.npc[12]:=||do
 	if mapFlagGet(500) then return end
 	objScript{objIndex=28, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 6)
@@ -908,7 +916,8 @@ map119_touch47=map119_touch48:=map119_touch49:=map119_touch50:=map119_touch51:=m
 	deleteObj(28)
 	objSetVisible(28, false)
 end
-map119_npc15=||do
+
+map.npc[15]=||do
 	if mapFlagGet(369) then return end
 	dialog"End of the line!"
 	_0b0e1c()
@@ -925,7 +934,8 @@ map119_npc15=||do
 	end}
 	objSetSolid(49, true)
 end
-map119_touch52=map119_touch53:=map119_npc13:=||do
+
+map.touch[52]=map.touch[53]:=map.npc[13]:=||do
 	if mapFlagGet(501) then return end
 	dialog"There's nowhere to run!"
 	objScript{objIndex=49, cb=|objIndex|do
@@ -953,7 +963,8 @@ map119_touch52=map119_touch53:=map119_npc13:=||do
 	objSetVisible(30, true)
 	mapFlagSet(501, true)
 end
-map119_touch54=map119_npc14:=||do
+
+map.touch[54]=map.npc[14]:=||do
 	if mapFlagGet(502) then return end
 	objScript{objIndex=30, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 5)
@@ -973,19 +984,22 @@ map119_touch54=map119_npc14:=||do
 	objSetVisible(29, false)
 	mapFlagSet(502, true)
 end
-map119_touch55=||do
+
+map.touch[55]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 	end}
-	map119_touch56()
+	map.touch[56]()
 end
-map119_touch57=||do
+
+map.touch[57]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 	end}
-	map119_touch56()
+	map.touch[56]()
 end
-map119_touch56=||do
+
+map.touch[56]=||do
 	if mapFlagGet(55) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1117,4 +1131,4 @@ map119_touch56=||do
 	endScript()
 end
 
-end	-- setfenv
+return map

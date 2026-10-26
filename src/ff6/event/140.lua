@@ -1,8 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map140_ ----------------
 -- Phantom Train: Platform (Party Gets On)
 
-map140_start=||do
+local map120_start = require 'ff6.event.120'!.start
+
+map.start=||do
 	playSong(0)
 	setMapLayer{layer=1, x=58, y=7, w=1, h=2, data={184, 190}}
 	setMapLayer{layer=1, x=70, y=10, w=15, h=2, data={122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 2, 122, 125, 233, 137, 136, 137, 137, 137, 137, 137, 137, 137, 3, 137, 137, 136, 138, 134}}
@@ -14,14 +19,14 @@ map140_start=||do
 	map120_start()
 end
 
-map140_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(496) then return end
 	setMapLayer{layer=2, x=24, y=10, w=1, h=2, data={2, 18}, refresh=true}
 	playSound(44)
 	mapFlagSet(496, true)
 end
 
-map140_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(56) then return end
 	setScreenLocked(true)
 	SetPartyForCharFlag()
@@ -106,7 +111,7 @@ map140_touch1=||do
 	end}
 end
 
-map140_touch2=||do
+map.touch[2]=||do
 	SetPartyForCharFlag()
 	mapFlagSet(460, true)
 	dialog("[SABIN]: Hey!\n[PAUSE]We can get in right here!", {async=true})
@@ -299,12 +304,12 @@ map140_touch2=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 
-map140_touch3=||do
+map.touch[3]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
 	end}
-	map140_touch2()
+	map.touch[2]()
 end
 
-end	-- setfenv
+return map

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map145_ ----------------
 -- Phantom Train: Seating Cars
 
-map145_start=||do
+map.start=||do
 	if mapFlagGet(384) then
 		--_0ba564
 		setMapLayer{layer=1, x=1, y=6, w=3, h=3, data={1, 150, 139, 1, 150, 155, 1, 150, 218}}
@@ -15,7 +18,7 @@ map145_start=||do
 	end
 end
 
-map145_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(384) then
 		--_0ba7e2
 		mapFlagSet(384, false)
@@ -30,7 +33,7 @@ map145_touch1=||do
 	end
 end
 
-map145_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(57) then return end
 	SetPartyForCharFlag()
 	objScript{objIndex=5, cb=|objIndex|do
@@ -112,7 +115,8 @@ map145_touch0=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map145_touch3=map145_touch5:=||do
+
+map.touch[3]=map.touch[5]:=||do
 	if not mapFlagGet(433) then return end
 	if not mapFlagGet(57) then
 		dialog"Can't leave the train now!"
@@ -134,7 +138,7 @@ map145_touch3=map145_touch5:=||do
 	end
 end
 
-map145_touch2=map145_touch4:=||do
+map.touch[2]=map.touch[4]:=||do
 	if not mapFlagGet(435) then return end
 	if not mapFlagGet(57) then
 		dialog"Can't leave the train now!"
@@ -156,28 +160,28 @@ map145_touch2=map145_touch4:=||do
 	end
 end
 
-map145_npc6=||InviteGhost(22)
-map145_npc7=||InviteGhost(23)
-map145_npc8=||InviteGhost(24)
+map.npc[6]=||InviteGhost(22)
+map.npc[7]=||InviteGhost(23)
+map.npc[8]=||InviteGhost(24)
 
-map145_npc9=||do
+map.npc[9]=||do
 	_0baced()
 	objSetVisible(25, false)
 end
-map145_npc10=||do
+map.npc[10]=||do
 	_0baced()
 	objSetVisible(26, false)
 end
-map145_npc12=||do
+map.npc[12]=||do
 	_0baced()
 	objSetVisible(28, false)
 end
-map145_npc11=||do
+map.npc[11]=||do
 	_0baced()
 	objSetVisible(27, false)
 end
 
-map145_npc13=||do
+map.npc[13]=||do
 	dialog"Howdy, folks. I have some\ngreat, value-priced items!\n[PROMPT](Shop)\n[PROMPT](Don't shop)"
 	return callForDialogResult(
 		||openShopMenu(85),
@@ -185,7 +189,7 @@ map145_npc13=||do
 	)
 end
 
-map145_npc0=||do
+map.npc[0]=||do
 	mapFlagSet(380, true)
 	dialog("\n[TAB 7]N.o…e.s.c.a.p.e.![END]", {hideBG=true,bottomOfScreen=true})
 	_0b69d8()
@@ -380,7 +384,8 @@ map145_npc0=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map145_touch6=map145_touch7:=map145_touch8:=||do
+
+map.touch[6]=map.touch[7]:=map.touch[8]:=||do
 	if not mapFlagGet(384) then return end
 	if mapFlagGet(61) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -396,26 +401,31 @@ map145_touch6=map145_touch7:=map145_touch8:=||do
 	end}
 	mapFlagSet(61, true)
 end
-map145_npc1=||do
+
+map.npc[1]=||do
 	_0baced()
 	fadeIn()
 	objSetVisible(17, false)
 end
-map145_npc2=||do
+
+map.npc[2]=||do
 	_0baced()
 	objSetVisible(18, false)
 end
-map145_npc3=||do
+
+map.npc[3]=||do
 	_0baced()
 	objSetVisible(19, false)
 end
-map145_npc4=||do
+
+map.npc[4]=||do
 	_0baced()
 	objSetVisible(20, false)
 end
-map145_npc5=||do
+
+map.npc[5]=||do
 	_0baced()
 	objSetVisible(21, false)
 end
 
-end	-- setfenv
+return map

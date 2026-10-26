@@ -1,23 +1,20 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map153_ ----------------
 -- Phantom Train: Small Rooms
 
-map153_touch4 = assert(SavePoint)
+map.touch[4] = require 'ff6.event.common'!.SavePoint
 
-map153_touch6=||do
+map.touch[6]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=143, dir=2, pos={0x30, 0x09}, useStartEvent=true}
 end
 
-map153_touch5 = assert(map141_touch0)
+map.touch[5] = require 'ff6.event.141'.touch![0]
 
--- where to put this ...
-map319_start=map320_start:=||do
-	tintColors(3, 4, 119)
-	tintColors(3, 224, 255)
-end
-
-map153_start=||do
+map.start=||do
 	if mapFlagGet(164) then
 		return _0b6a55()
 	end
@@ -28,13 +25,13 @@ map153_start=||do
 		setMapLayer{layer=1, x=5, y=24, w=1, h=1, data={18}, refresh=true}
 	end
 
-	if mapFlagGet(164) then return map319_start() end
+	if mapFlagGet(164) then return _0b6a4c() end
 end
 
-map153_touch2=||do
+map.touch[2]=||do
 	setMap{mapIndex=151, dir=2, pos={0x13, 0x09}}
 end
-map153_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(382) then
 		--_0ba832
 		setMap{mapIndex=151, dir=2, pos={0x13, 0x09}}
@@ -42,11 +39,11 @@ map153_touch1=||do
 		setMap{mapIndex=151, dir=2, pos={0x09, 0x09}}
 	end
 end
-map153_touch0=||do
+map.touch[0]=||do
 	setMap{mapIndex=151, dir=2, pos={0x09, 0x09}}
 end
 
-map153_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(432) or mapFlagGet(391) or mapFlagGet(392) then return end
 	mapFlagSet(1282, true)
 	createObj(16)
@@ -215,4 +212,4 @@ map153_touch3=||do
 	end}
 end
 
-end	-- setfenv
+return map

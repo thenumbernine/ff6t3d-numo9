@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map123_ ----------------
 -- Doma Castle: Interior
 
--- used by map123_touch2 only
+-- used by map.touch[2] only
 local _0b8294=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -19,7 +22,7 @@ local _0b8294=||do
 	InnFadeIn()
 end -- return
 
-map123_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(432) or mapFlagGet(496) or not mapFlagGet(50) then return end
 	mapFlagSet(496, true)
 	dialog"Need a rest?\n[PROMPT](Yes)\n[PROMPT](No)"
@@ -487,7 +490,7 @@ map123_touch2=||do
 	)
 end
 
-map123_npc8=||do
+map.npc[8]=||do
 	playSound(141)
 	giveEsper(68)
 	objSetVisible(23, false)
@@ -499,10 +502,12 @@ map123_npc8=||do
 	dialog("\n[TAB 5]Received the Magicite\n[TAB 14]“Alexandr.”[END]M", {bottomOfScreen=true})
 end
 
-map123_npc9 = assert(map120_npc12)
-map123_npc10 = assert(map120_npc12)
+local map120_npc12 = require 'ff6.event.120'.npc![12]
 
-map123_start=||do
+map.npc[9] = map120_npc12
+map.npc[10] = map120_npc12
+
+map.start=||do
 	objScript{objIndex=16, cb=|objIndex|do
 		objAction(objIndex, 34, false)
 	end}
@@ -511,20 +516,20 @@ map123_start=||do
 	end}
 end
 
-map123_touch3=||do
+map.touch[3]=||do
 	if not mapFlagGet(50) then return end
 	setMap{mapIndex=285, dir=2, pos={0x1c, 0x0e}, useStartEvent=true}
 end
-map123_touch4=||do
+map.touch[4]=||do
 	if not mapFlagGet(50) then return end
 	setMap{mapIndex=285, dir=2, pos={0x25, 0x0d}, useStartEvent=true}
 end
-map123_touch5=||do
+map.touch[5]=||do
 	if not mapFlagGet(50) then return end
 	setMap{mapIndex=285, dir=2, pos={0x1c, 0x21}, useStartEvent=true}
 end
 
-map123_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(49) then return end
 	mapFlagSet(1292, false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -664,11 +669,11 @@ map123_touch0=||do
 	setScreenLocked(false)
 	setUserControl(true)
 end
-map123_npc1=||do
+map.npc[1]=||do
 	dialog"[CYAN]: Highness…"
 end
 
-map123_npc0=||do
+map.npc[0]=||do
 	dialog("DOMA SENTRY: Sir [CYAN]!", {bottomOfScreen=true})
 	objScript{objIndex=16, cb=|objIndex|do
 		sleep(10/15)
@@ -677,7 +682,7 @@ map123_npc0=||do
 	dialog("DOMA SENTRY: We're through.", {bottomOfScreen=true})
 	objWaitFor(16)
 end
-map123_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(125) then return end
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -701,4 +706,4 @@ map123_touch1=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

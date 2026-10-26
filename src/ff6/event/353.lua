@@ -2,14 +2,16 @@ return |env|do setfenv(1, env)
 ---------------- map353_ ----------------
 -- Cave in the Veldt
 
+local DogBark = require 'ff6.event.common'!.DogBark
+
 -- only 353
 local _0b6a6e=||do
 	tintColors(7, 4, 119)
 	tintColors(7, 4, 255)
 end
 
-map353_touch0 = assert(SavePoint)
-map353_npc5 = assert(map147_npc2)
+map353_touch0 = require 'ff6.event.common'!.SavePoint
+map353_npc5 = DogBark
 
 map353_start=||do
 	objScript{objIndex=18, cb=|objIndex|do
@@ -26,7 +28,7 @@ end
 
 map353_touch1=||do
 	if mapFlagGet(405) then return end
-	map147_npc2()
+	DogBark()
 	sleep(3/4)
 	for i=1,3 do _0ac7fe() end
 	mapFlagSet(405, true)
@@ -40,7 +42,7 @@ map353_touch1=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
-	map147_npc2()
+	DogBark()
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		sleep(7/15)
 		objSetSpeed(objIndex, 3)
@@ -95,7 +97,7 @@ map353_touch3=||do
 		objMove(objIndex, 1, 2)
 		objSetDir(objIndex, 0)
 	end}
-	map147_npc2()
+	DogBark()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 1)
@@ -121,7 +123,7 @@ map353_touch3=||do
 		sleep(4/15)
 		objSetDir(objIndex, 2)
 	end}
-	map147_npc2()
+	DogBark()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 		sleep(2/15)
@@ -256,7 +258,7 @@ map353_touch3=||do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 2, 3)
 		end}
-		map147_npc2()
+		DogBark()
 		sleep(1)
 		mapFlagSet(1306, true)
 		createObj(40)
@@ -269,7 +271,7 @@ map353_touch3=||do
 			objSetSpeed(objIndex, 3)
 			objMove(objIndex, 2, 6)
 		end}
-		map147_npc2()
+		DogBark()
 		sleep(5/4)
 		objScript{objIndex=42, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -285,7 +287,7 @@ map353_touch3=||do
 			objMove(objIndex, 3, 1)
 			objSetDir(objIndex, 0)
 		end}
-		map147_npc2()
+		DogBark()
 		dialog("You came to fetch me…\n[PAUSE]But I won't be coming back…\n[PAUSE]I want you, and the girl,\nto live in a peaceful world…", {async=true,hideBG=true})
 		objSetSolid(42, false)
 		objSetSolid(40, false)
@@ -311,7 +313,7 @@ map353_touch3=||do
 			objSetDir(objIndex, 2)
 		end}
 		objWaitFor(40)
-		map147_npc2()
+		DogBark()
 		sleep(3/4)
 		objScript{objIndex=40, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -328,7 +330,7 @@ map353_touch3=||do
 			objJump(objIndex)
 			sleep(5/15)
 		end}
-		map147_npc2()
+		DogBark()
 		objScript{objIndex=40, block=true, cb=|objIndex|do
 			sleep(5/15)
 			objMove(objIndex, 2, 5)
@@ -428,7 +430,7 @@ map353_touch3=||do
 			sleep(4/15)
 		until false
 	end}
-	for i=1,2 do map147_npc2() end
+	for i=1,2 do DogBark() end
 	objScript{objIndex=24, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 		sleep(5/15)
@@ -442,7 +444,7 @@ map353_touch3=||do
 			sleep(4/15)
 		until false
 	end}
-	for i=1,2 do map147_npc2() end
+	for i=1,2 do DogBark() end
 	objScript{objIndex=24, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 		sleep(16/15)
@@ -485,7 +487,7 @@ map353_touch3=||do
 		sleep(15/15)
 		objSetDir(objIndex, 3)
 	end}
-	map147_npc2()
+	DogBark()
 	objScript{objIndex=24, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 3, 6)

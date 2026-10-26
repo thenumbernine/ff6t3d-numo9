@@ -1,19 +1,24 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map149_ ----------------
 -- Phantom Train: Seating Car with Switch
 
-map149_touch6 = assert(SavePoint)
-map149_touch0 = assert(map141_touch0)
-map149_touch1 = assert(map141_touch0)
-map149_touch2 = assert(map141_touch0)
+map.touch[6] = require 'ff6.event.common'!.SavePoint
 
-map149_start=||do
+local map141_touch0 = require 'ff6.event.141'.touch![0]
+map.touch[0] = map141_touch0
+map.touch[1] = map141_touch0
+map.touch[2] = map141_touch0
+
+map.start=||do
 	if mapFlagGet(383) then return end
 	setMapLayer{layer=1, x=28, y=3, w=1, h=1, data={61}, refresh=true}
 	setMapLayer{layer=1, x=26, y=5, w=1, h=4, data={150, 150, 150, 150}, refresh=true}
 end
 
-map149_touch3=map149_touch4:=||do
+map.touch[3]=map.touch[4]:=||do
 	if mapFlagGet(387) then
 		--_0ba7a1
 		setMap{mapIndex=141, dir=1, pos={0x75, 0x08}}
@@ -26,18 +31,18 @@ map149_touch3=map149_touch4:=||do
 	end
 end
 
-map149_npc0=||InviteGhost(16)
+map.npc[0]=||InviteGhost(16)
 
-map149_npc1=||do
+map.npc[1]=||do
 	_0baced()
 	objSetVisible(17, false)
 end
-map149_npc2=||do
+map.npc[2]=||do
 	_0baced()
 	objSetVisible(18, false)
 end
 
-map149_touch5=||do
+map.touch[5]=||do
 	if mapFlagGet(383) then return end
 	if mapFlagGet(387) then
 		--_0bb7c7
@@ -100,4 +105,4 @@ map149_touch5=||do
 	dialog"Can't follow us now."
 end
 
-end	-- setfenv
+return map

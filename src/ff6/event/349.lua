@@ -2,6 +2,8 @@ return |env|do setfenv(1, env)
 ---------------- map349_ ----------------
 -- Thamasa: Strago & Relm's House
 
+local DogBark = require 'ff6.event.common'!.DogBark
+
 local _0b7d34=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		sleep(4/15)
@@ -18,7 +20,7 @@ local _0b7d34=||do
 			sleep(3/15)
 		until false
 	end}
-	for i=1,2 do map147_npc2() end
+	for i=1,2 do DogBark() end
 	objScript{objIndex=38, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 		sleep(3/15)
@@ -28,9 +30,9 @@ local _0b7d34=||do
 	end}
 end
 
-map349_npc4 = assert(map147_npc2)
-map349_npc7 = assert(map147_npc2)
-map349_npc22 = assert(map147_npc2)
+map349_npc4 = DogBark
+map349_npc7 = DogBark
+map349_npc22 = DogBark
 
 map349_npc11=||do
 	dialog("GUNGHO: Oooh…cough, cough…", {bottomOfScreen=true})
@@ -541,7 +543,7 @@ map349_npc0=||do
 	sleep(1/2)
 	dialog("[SHADOW]: Interceptor!\nCome!", {bottomOfScreen=true})
 	sleep(1/2)
-	map147_npc2()
+	DogBark()
 	playSound(44)
 	setMapLayer{layer=1, x=37, y=16, w=1, h=2, data={4, 20}, refresh=true}
 	sleep(1/2)
@@ -563,7 +565,7 @@ map349_npc0=||do
 	sleep(1/4)
 	dialog("[RELM]: Oh, all right…", {bottomOfScreen=true})
 	sleep(1/2)
-	for i=1,2 do map147_npc2() end
+	for i=1,2 do DogBark() end
 	PartySetNotSolid()
 	sortObjects()
 	objScript{objIndex=0, cb=|objIndex|do

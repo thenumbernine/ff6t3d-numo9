@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map143_ ----------------
 -- Phantom Train: Exterior (Cyan's Dream)
 
-map143_start=||do
+map.start=||do
 	setMapLayer{layer=1, x=93, y=8, w=4, h=3, data={189, 201, 200, 190, 205, 222, 221, 206, 234, 238, 237, 235}}
 	setMapLayer{layer=1, x=65, y=5, w=1, h=6, data={151, 169, 7, 23, 220, 236}}
 	setMapLayer{layer=1, x=64, y=8, w=1, h=3, data={200, 216, 232}}
@@ -11,7 +14,7 @@ map143_start=||do
 	map319_start()
 end
 
-map143_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(407) then return end
 	mapFlagSet(1347, true)
 	changeMapPalette(15, 4)
@@ -89,8 +92,8 @@ map143_touch1=||do
 	mapFlagSet(407, true)
 end
 
-map143_touch0=||do
+map.touch[0]=||do
 	setMap{mapIndex=146, dir=0, pos={0x08, 0x0c}, useStartEvent=true}
 end
 
-end	-- setfenv
+return map

@@ -2,7 +2,7 @@ return |env|do setfenv(1, env)
 ---------------- map343_ ----------------
 -- Thamasa: Exterior (WoB, First Time)
 
-map343_npc24 = assert(map147_npc2)
+map343_npc24 = require 'ff6.event.common'!.DogBark
 
 map343_start=||do
 	_0bd65f()

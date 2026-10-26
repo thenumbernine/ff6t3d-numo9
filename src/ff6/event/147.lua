@@ -1,8 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map147_ ----------------
 -- Phantom Train: Dining Car
 
--- called by map147_touch0
+local DogBark = require 'ff6.event.common'!.DogBark
+
+-- called by map.touch[0]
 local _0bb140=||do
 	sleep(3/4)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -57,16 +62,13 @@ local _0bb140=||do
 	end}
 end
 
--- also map332_npc6, map332_npc8, map340_npc2, map340_npc19, map343_npc24, map344_npc9, map346_npc2, map349_npc4, map349_npc7, map349_npc22, map351_npc12, map353_npc5, 
-map147_npc2=||do
-	playSound(151)
-	sleep(1/2)
-end
+map.npc[2] = DogBark
 
-map147_npc0=map147_npc1:=||do
+map.npc[0]=map.npc[1]:=||do
 	dialog"WAITER: Please order at the table."
 end
-map147_touch0=||do
+
+map.touch[0]=||do
 	if mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	if not mapFlagGet(413) then
@@ -319,7 +321,7 @@ map147_touch0=||do
 						sleep(3/15)
 					until false
 				end}
-				for i=1,2 do map147_npc2() end
+				for i=1,2 do DogBark() end
 				objScript{objIndex=18, block=true, cb=|objIndex|do
 					objSetDir(objIndex, 3)
 				end}
@@ -338,7 +340,7 @@ map147_touch0=||do
 				objScript{objIndex=18, cb=|objIndex|do
 					objJump(objIndex)
 				end}
-				map147_npc2()
+				DogBark()
 				sleep(1)
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objSetSpeed(objIndex, 2)
@@ -391,4 +393,4 @@ map147_touch0=||do
 	)
 end
 
-end	-- setfenv
+return map

@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map150_ ----------------
 -- Mobliz: Cave 2
 
-map150_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(658) then return end
 	createObj(18)
 	sortObjects()
@@ -139,19 +142,19 @@ map150_touch0=||do
 	mapFlagSet(658, true)
 	setUserControl(true)
 end
-map150_npc0=||do
+map.npc[0]=||do
 	dialog"[TERRA]: Please!\nSave this village!\nI simply can't fight…"
 end
-map150_npc2=||do
+map.npc[2]=||do
 	dialog"DUANE: I'll keep Katarin safe."
 end
-map150_npc1=||do
+map.npc[1]=||do
 	dialog"KATARIN: I feel safe when Duane's around."
 end
-map150_npc3=||do
+map.npc[3]=||do
 	dialog"Please!!\nRid us of Phunbaba once and for all!"
 end
-map150_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(191) or not mapFlagGet(658) then return end
 	setScreenLocked(false)
 	setMap{mapIndex=158, dir=2, pos={0x06, 0x14}, noFadeIn=true}
@@ -881,7 +884,7 @@ map150_touch1=||do
 end
 
 -- also map154_start
-map150_start=||do
+map.start=||do
 	if mapFlagGet(460) then
 	elseif mapFlagGet(191) then
 		if mapFlagGet(460) then return end
@@ -893,6 +896,6 @@ map150_start=||do
 	end
 end
 
-map150_npc4 = assert(map157_npc16)
+map.npc[4] = assert(map157_npc16)
 
-end	-- setfenv
+return map

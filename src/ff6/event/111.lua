@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map111_ ----------------
 -- Returner's Hideout: Inn
 
-map111_npc0=||do
+map.npc[0]=||do
 	dialog"Take a nap?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -37,6 +40,6 @@ map111_npc0=||do
 	)
 end
 
-map111_start = require 'ff6.event.109'!.start
+map.start = require 'ff6.event.109'!.start
 
-end	-- setfenv
+return map

@@ -1,10 +1,13 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map112_ ----------------
 -- Returner's Hideout: Tunnel to Lete River
 
-map112_start=||do
+map.start=||do
 	playSong(0)
 	spcInterrupt(0x641e10)
 end
 
-end	-- setfenv
+return map

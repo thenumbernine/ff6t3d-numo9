@@ -1,19 +1,22 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map142_ ----------------
 -- Phantom Train: Exterior (Rear Cars)
 
-map142_start=||do
+map.start=||do
 	if not mapFlagGet(511) then return end
 	setMapLayer{layer=1, x=56, y=4, w=1, h=2, data={9, 25}, refresh=true}
 end
 
-map142_touch7=||do
+map.touch[7]=||do
 	if mapFlagGet(511) then return end
 	mapFlagSet(511, true)
 	playSound(44)
 	setMapLayer{layer=1, x=56, y=4, w=1, h=4, data={9, 25, 18, 4}, refresh=true}
 end
-map142_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) then return end
 	mapFlagSet(1286, true)
 	mapFlagSet(1287, false)
@@ -21,7 +24,7 @@ map142_touch0=||do
 	mapFlagSet(1289, false)
 	setMap{mapIndex=145, dir=0, pos={0x1a, 0x0a}}
 end
-map142_touch1=||do
+map.touch[1]=||do
 	if not mapFlagGet(435) then return end
 	mapFlagSet(1286, true)
 	mapFlagSet(1287, false)
@@ -29,7 +32,7 @@ map142_touch1=||do
 	mapFlagSet(1289, false)
 	setMap{mapIndex=145, dir=3, pos={0x1d, 0x07}}
 end
-map142_touch2=||do
+map.touch[2]=||do
 	if not mapFlagGet(433) then return end
 	mapFlagSet(1286, true)
 	mapFlagSet(1287, false)
@@ -37,11 +40,11 @@ map142_touch2=||do
 	mapFlagSet(1289, false)
 	setMap{mapIndex=145, dir=1, pos={0x02, 0x07}}
 end
-map142_touch3=||do
+map.touch[3]=||do
 	setMap{mapIndex=149, dir=3, pos={0x1e, 0x07}, useStartEvent=true}
 end
 
-map142_touch4=||do
+map.touch[4]=||do
 	if not mapFlagGet(432) then return end
 	mapFlagSet(384, true)
 	mapFlagSet(1286, false)
@@ -51,7 +54,7 @@ map142_touch4=||do
 	setMap{mapIndex=145, dir=0, pos={0x1a, 0x0a}, useStartEvent=true}
 end
 
-map142_touch5=||do
+map.touch[5]=||do
 	mapFlagSet(382, true)
 	mapFlagSet(1286, false)
 	mapFlagSet(1287, true)
@@ -60,7 +63,7 @@ map142_touch5=||do
 	setMap{mapIndex=145, dir=3, pos={0x1d, 0x07}, noFadeIn=true, useStartEvent=true}
 	fadeIn()
 end
-map142_touch6=||do
+map.touch[6]=||do
 	mapFlagSet(382, true)
 	mapFlagSet(1286, false)
 	mapFlagSet(1287, true)
@@ -69,7 +72,7 @@ map142_touch6=||do
 	setMap{mapIndex=145, dir=1, pos={0x02, 0x07}, noFadeIn=true, useStartEvent=true}
 	fadeIn()
 end
-map142_touch8=||do
+map.touch[8]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 		objDisableAnimation(objIndex)
@@ -102,10 +105,10 @@ map142_touch8=||do
 	objSetSolid(49, true)
 end
 
-map142_npc0=map142_npc1:=map142_npc2:=map142_npc3:=map142_npc4:=map142_npc5:=map142_npc6:=map142_npc7:=map142_npc8:=map142_npc9:=map142_npc10:=map142_npc11:=map142_npc12:=map142_npc13:=map142_npc14:=||do
+map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[3]:=map.npc[4]:=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=map.npc[12]:=map.npc[13]:=map.npc[14]:=||do
 	dialog("\n[TAB 7]N.o…e.s.c.a.p.e.![END]", {hideBG=true})
 end
-map142_touch9=||do
+map.touch[9]=||do
 	if not mapFlagGet(380) then return end
 	if mapFlagGet(381) then return end
 	mapFlagSet(381, true)
@@ -274,7 +277,7 @@ map142_touch9=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map142_touch10=||do
+map.touch[10]=||do
 	if not mapFlagGet(380) then return end
 	setMapLayer{layer=1, x=11, y=5, w=1, h=1, data={144}, refresh=true}
 	objScript{objIndex=5, block=true, cb=|objIndex|do
@@ -424,7 +427,7 @@ map142_touch10=||do
 	updateParty()
 	setUserControl(true)
 end
-map142_touch11=||do
+map.touch[11]=||do
 	if mapFlagGet(386) then return end
 	SetPartyForCharFlag()
 	partySetChars(5, 2, 255, 255)
@@ -511,4 +514,4 @@ map142_touch11=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 
-end	-- setfenv
+return map

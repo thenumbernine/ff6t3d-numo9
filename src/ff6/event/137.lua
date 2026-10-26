@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map137_ ----------------
 -- Phantom Train: Platform (After Train Leaves)
 
-map137_start=||do
+map.start=||do
 	setMapLayer{layer=1, x=4, y=10, w=15, h=2, data={120, 2, 122, 120, 122, 122, 122, 122, 122, 122, 120, 122, 122, 122, 122, 136, 137, 137, 137, 137, 137, 137, 137, 137, 137, 137, 137, 137, 138, 137}}
 	setMapLayer{layer=1, x=19, y=10, w=13, h=2, data={122, 122, 122, 122, 122, 122, 122, 122, 122, 120, 122, 125, 2, 137, 137, 137, 137, 137, 137, 2, 2, 2, 138, 137, 138, 2}}
 	setMapLayer{layer=2, x=2, y=9, w=14, h=2, data={0, 249, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}
@@ -14,13 +17,13 @@ map137_start=||do
 	end}
 end
 
-map137_npc0=||do
+map.npc[0]=||do
 	sleep(5/4)
 	dialog"[CYAN]: ……"
 end
 
-map137_npc1=||do
+map.npc[1]=||do
 	dialog"[SHADOW]: Leave 'em alone."
 end
 
-end	-- setfenv
+return map

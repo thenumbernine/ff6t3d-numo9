@@ -1,12 +1,15 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map131_ ----------------
 -- Crazy Old Man's House: Exterior (WoR)
 
-map131_start=||do
+map.start=||do
 	playSong(43)
 end
 
-map131_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(581) or mapFlagGet(583) then return end
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(421) or not mapFlagGet(427) then return end
@@ -39,4 +42,4 @@ map131_touch0=||do
 	return _0b65cc()
 end
 
-end	-- setfenv
+return map

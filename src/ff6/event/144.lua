@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map144_ ----------------
 -- Phantom Train: 2nd Train Car (Cyan's Dream)
 
@@ -17,7 +20,7 @@ local _0b91e8=||do
 	setMapLayer{layer=1, x=14, y=7, w=2, h=1, data={43, 18}, refresh=true}
 end
 
--- map144_touch0 only
+-- map.touch[0] only
 local _0b92db=||do
 	setUserControl(false)
 	setMapLayer{layer=1, x=27, y=3, w=1, h=1, data={61}, refresh=true}
@@ -36,7 +39,7 @@ end
 timerAddrs[0x0b92db] = assert(_0b92db)
 
 -- also map321_touch4
-map144_touch13=||do
+map.touch[13]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(166)
 	if mapFlagGet(497) then
@@ -53,7 +56,7 @@ map144_touch13=||do
 end
 
 -- also map321_touch5
-map144_touch14=||do
+map.touch[14]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(166)
 	if mapFlagGet(498) then
@@ -70,7 +73,7 @@ map144_touch14=||do
 end
 
 -- also map321_touch6
-map144_touch15=||do
+map.touch[15]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(166)
 	if mapFlagGet(499) then
@@ -87,7 +90,7 @@ map144_touch15=||do
 end
 
 -- also map321_touch7
-map144_touch16=||do
+map.touch[16]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(166)
 	if mapFlagGet(500) then
@@ -104,7 +107,7 @@ map144_touch16=||do
 end
 
 -- also map321_touch8
-map144_touch17=||do
+map.touch[17]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(166)
 	if mapFlagGet(501) then
@@ -121,7 +124,7 @@ map144_touch17=||do
 end
 
 -- also map321_touch9
-map144_touch18=||do
+map.touch[18]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	playSound(166)
 	if mapFlagGet(502) then
@@ -137,7 +140,7 @@ map144_touch18=||do
 	end
 end
 
-map144_start=||do
+map.start=||do
 	_0b6a5e()	-- cyans-dream
 	_0b9013()	-- cyans-dream
 	_0b9027()	-- cyans-dream
@@ -185,7 +188,7 @@ map144_start=||do
 	if mapFlagGet(470) then return _0b91cc() end
 end
 
-map144_touch12=||do
+map.touch[12]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	_0b6ac3()	-- common
 	if mapFlagGet(503) then
@@ -232,11 +235,12 @@ map144_touch12=||do
 	end
 end
 
-map144_touch4=||do
+map.touch[4]=||do
 	if not mapFlagGet(436) or not mapFlagGet(432) then return end
 	dialog("Memorize the positions.\nThis knowledge might save you.", {hideBG=true,bottomOfScreen=true})
 end
-map144_touch5=||do
+
+map.touch[5]=||do
 	if mapFlagGet(470) or not mapFlagGet(436) or not mapFlagGet(432) then return end
 	playSound(166)
 	_0b91cc()
@@ -244,9 +248,9 @@ map144_touch5=||do
 	mapFlagSet(470, true)
 end
 
-map144_touch6=||do
+map.touch[6]=||do
 	if mapFlagGet(432) and mapFlagGet(436) and not mapFlagGet(391) and mapFlagGet(470) then
-		map144_touch7()
+		map.touch[7]()
 		mapFlagSet(382, true)
 		return
 	end
@@ -259,9 +263,10 @@ map144_touch6=||do
 	shakeScreen(248)
 	mapFlagSet(504, true)
 end
-map144_touch8=||do
+
+map.touch[8]=||do
 	if mapFlagGet(432) and mapFlagGet(436) and not mapFlagGet(391) and mapFlagGet(470) then
-		map144_touch7()
+		map.touch[7]()
 		mapFlagSet(384, true)
 		return
 	end
@@ -274,7 +279,8 @@ map144_touch8=||do
 	shakeScreen(248)
 	mapFlagSet(504, true)
 end
-map144_touch9=map144_touch10:=map144_touch11:=||do
+
+map.touch[9]=map.touch[10]:=map.touch[11]:=||do
 	if mapFlagGet(391) or not mapFlagGet(504) or mapFlagGet(437) then return end
 	mapFlagSet(437, true)
 	_0b6acd()	-- common
@@ -283,8 +289,9 @@ map144_touch9=map144_touch10:=map144_touch11:=||do
 	shakeScreen(248)
 	mapFlagSet(504, false)
 end
-map144_touch7=||do
-	if not mapFlagGet(436) or not mapFlagGet(470) or mapFlagGet(391) or not mapFlagGet(432) then return map144_touch9() end
+
+map.touch[7]=||do
+	if not mapFlagGet(436) or not mapFlagGet(470) or mapFlagGet(391) or not mapFlagGet(432) then return map.touch[9]() end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 23, false)
 		sleep(5/15)
@@ -304,7 +311,7 @@ map144_touch7=||do
 	shakeScreen(248)
 end
 
-map144_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) or mapFlagGet(510) or mapFlagGet(507) then return end
 	_0b6ac3()	-- common
 
@@ -341,9 +348,9 @@ map144_touch0=||do
 	end
 end
 
-map144_touch1=map144_touch2:=map144_touch3:=||do
+map.touch[1]=map.touch[2]:=map.touch[3]:=||do
 	stopTimer(0)
 	mapFlagSet(510, true)
 end
 
-end	-- setfenv
+return map

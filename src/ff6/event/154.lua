@@ -888,6 +888,6 @@ map154_npc16=||do
 	dialog"KATARIN: We'll be okay.\nJust make sure these kids'll have a world to grow up in!"
 end
 
-map154_start = assert(map150_start)
+map154_start = require 'ff6.event.150'!.start
 
 end	-- setfenv

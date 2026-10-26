@@ -1,8 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map120_ ----------------
 -- Doma Castle: Exterior (Imperial Siege)
 
-map120_start=||do
+map.start=||do
 	setMapAnimationSpeed{tile=0, speed=0}
 	setMapAnimationSpeed{tile=1, speed=0}
 	setMapAnimationSpeed{tile=2, speed=0}
@@ -10,16 +13,16 @@ map120_start=||do
 	setMapAnimationSpeed{tile=4, speed=0}
 end
 
-map120_touch0=map120_touch1:=map120_touch2:=||do
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	dialog"[CYAN]: Thou musn't give up the fight!"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 	end}
 end
-map120_npc12=map120_npc13:=map123_npc9:=map123_npc10:=||do
+map.npc[12]=map.npc[13]:=||do
 	dialog"DOMA SENTRY: Sir [CYAN]!\nLet their commander have it!"
 end
-map120_touch3=map120_touch4:=map120_touch5:=||do
+map.touch[3]=map.touch[4]:=map.touch[5]:=||do
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 		objSetDir(objIndex, 2)
@@ -38,7 +41,7 @@ map120_touch3=map120_touch4:=map120_touch5:=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map120_npc0=||do
+map.npc[0]=||do
 	dialog"[CYAN]: I am [CYAN],\nretainer to the King of Doma.\nI am your worst nightmare."
 	eventBattle{eventBattleOptionsIndex=46, background=63}
 	PostBattle()
@@ -279,71 +282,71 @@ map120_npc0=||do
 	setUserControl(true)
 end
 
-map120_npc1=||do
+map.npc[1]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(17, false)
 end
-map120_npc2=||do
+map.npc[2]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(18, false)
 end
-map120_npc3=||do
+map.npc[3]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(19, false)
 end
-map120_npc4=||do
+map.npc[4]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(20, false)
 end
-map120_npc5=||do
+map.npc[5]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(21, false)
 end
-map120_npc6=||do
+map.npc[6]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(22, false)
 end
-map120_npc7=||do
+map.npc[7]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(23, false)
 end
-map120_npc8=||do
+map.npc[8]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(24, false)
 end
-map120_npc9=||do
+map.npc[9]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(25, false)
 end
-map120_npc10=||do
+map.npc[10]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(26, false)
 end
-map120_npc11=||do
+map.npc[11]=||do
 	eventBattle{eventBattleOptionsIndex=43, background=63}
 	PostBattle()
 	fadeIn(4)
 	objSetVisible(27, false)
 end
 
-end	-- setfenv
+return map

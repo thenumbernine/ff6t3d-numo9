@@ -271,7 +271,7 @@ local _0bd7ac=||do
 	InnFadeIn()
 end
 
-map346_npc2 = assert(map147_npc2)
+map346_npc2 = require 'ff6.event.common'!.DogBark
 
 map346_touch0=||do
 	if mapFlagGet(164) then

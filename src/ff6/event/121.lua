@@ -1,9 +1,14 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map121_ ----------------
 -- Doma Castle: Exterior (Poisoning)
 
+local map120_start = require 'ff6.event.120'!.start
+
 -- also map285_start
-map121_start=||do
+map.start=||do
 	map120_start()
 	if mapFlagGet(50) then return end
 	if not mapFlagGet(48) then return end
@@ -32,8 +37,8 @@ map121_start=||do
 	end}
 end
 
-map121_npc0=||do
+map.npc[0]=||do
 	dialog"DOMA SENTRY: To the King, on the double!"
 end
 
-end	-- setfenv
+return map

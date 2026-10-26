@@ -1,15 +1,18 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map116_ ----------------
 -- Crazy Old Man's House: Interior
 
-map116_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
 	playSong(43)
 	if not mapFlagGet(581) or mapFlagGet(583) then return end
 	playSong(9)
 end
 
-map116_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(432) then return end
 	if not mapFlagGet(164) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -18,7 +21,7 @@ map116_touch2=||do
 	setMap{mapIndex=131, dir=2, pos={0x07, 0x07}, useStartEvent=true}
 end
 
--- only used by map116_npc0
+-- only used by map.npc[0]
 local _0b67fe=||do
 	setCharSwitchFlags(0xe1)
 	if not mapFlagGet(417) then
@@ -41,7 +44,7 @@ local _0b67fe=||do
 	end
 end
 
-map116_npc0=||do
+map.npc[0]=||do
 	if mapFlagGet(164) then
 		--_0b645b
 		if not mapFlagGet(432) then return end
@@ -258,7 +261,7 @@ map116_npc0=||do
 			else
 				--_0b68f1
 				if mapFlagGet(499) then
-					return map116_npc0()
+					return map.npc[0]()
 				else
 					dialog"AGED MAN: Goodness! [PAUSE]\nThen you must be…"
 					dialog"AGED MAN: You're here to fix my bed! It's squeakin' like all git-out!"
@@ -328,7 +331,7 @@ map116_npc0=||do
 	end
 end
 
-map116_touch0=||do
+map.touch[0]=||do
 	if not mapFlagGet(432) or not mapFlagGet(436) then return end
 	setCharSwitchFlags(0xe2)
 
@@ -369,7 +372,7 @@ map116_touch0=||do
 	setMap{mapIndex=115, dir=2, pos={0x07, 0x07}, useStartEvent=true}
 end
 
-map116_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(437) then return end
 	dialog"Take a nap?\n[PROMPT] (Snooze)\n[PROMPT] (No thanks)"
 	return callForDialogResult(
@@ -414,4 +417,4 @@ map116_touch1=||do
 	)
 end
 
-end	-- setfenv
+return map

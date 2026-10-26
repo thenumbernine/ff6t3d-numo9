@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map117_ ----------------
 -- Imperial Camp: On Foot
 
@@ -9,9 +12,9 @@ local _0ba3b9=||do
 	sortObjects()
 end
 
-map117_start=||do
+map.start=||do
 	if mapFlagGet(438) then return end
-	map117_touch16()
+	map.touch[16]()
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
 			repeat
@@ -915,7 +918,7 @@ local _0b0c75=||do
 	setUserControl(true)
 end
 
-map117_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(mapFlagIndex.charInit_cyan) or mapFlagGet(mapFlagIndex.ImperialCamp_Scene1) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -925,7 +928,7 @@ map117_touch0=||do
 	end}
 	return _0b0c75()
 end
-map117_touch1=||do
+map.touch[1]=||do
 	if mapFlagGet(mapFlagIndex.charInit_cyan) or mapFlagGet(mapFlagIndex.ImperialCamp_Scene1) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -934,7 +937,7 @@ map117_touch1=||do
 	end}
 	return _0b0c75()
 end
-map117_touch2=||do
+map.touch[2]=||do
 	if mapFlagGet(mapFlagIndex.charInit_cyan) or mapFlagGet(mapFlagIndex.ImperialCamp_Scene1) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -944,7 +947,7 @@ map117_touch2=||do
 	return _0b0c75()
 end
 
-map117_npc0=map117_npc1:=map117_npc2:=map117_npc6:=||do
+map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[6]:=||do
 	--_0b0d87
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -961,12 +964,12 @@ map117_npc0=map117_npc1:=map117_npc2:=map117_npc6:=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map117_npc10=||do
+map.npc[10]=||do
 	if mapFlagGet(437) then return end
 	playSound(151)
 	mapFlagSet(437, true)
 end
-map117_npc13=||do
+map.npc[13]=||do
 	dialog"Urrgh! The top won't open.[CLEAR]Right…\n[PROMPT] (Kick it)\n[PROMPT] (Hit it)\n[PROMPT] (Leave it)"
 	return callForDialogResult(
 		||do	-- kick it
@@ -1139,17 +1142,17 @@ map117_npc13=||do
 	)
 end
 
-map117_touch21=map117_touch22:=map117_touch23:=map117_touch24:=map117_touch25:=map117_touch26:=map117_touch27:=map117_touch28:=map117_touch29:=map117_touch30:=map117_touch31:=map117_touch32:=map117_touch33:=map117_touch34:=||do
+map.touch[21]=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=map.touch[26]:=map.touch[27]:=map.touch[28]:=map.touch[29]:=map.touch[30]:=map.touch[31]:=map.touch[32]:=map.touch[33]:=map.touch[34]:=||do
 	if mapFlagGet(437) then return end
 	showLamp(11)
 	mapFlagSet(437, true)
 end
-map117_touch16=map117_touch17:=map117_touch18:=map117_touch19:=map117_touch20:=||do
+map.touch[16]=map.touch[17]:=map.touch[18]:=map.touch[19]:=map.touch[20]:=||do
 	if mapFlagGet(437) then return end
 	showLamp(0)
 	mapFlagSet(437, true)
 end
-map117_touch14=||do
+map.touch[14]=||do
 	if not mapFlagGet(432) then return end
 	playSound(106)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1162,7 +1165,7 @@ map117_touch14=||do
 		objMove(objIndex, 0, 2)
 	end}
 end
-map117_touch15=||do
+map.touch[15]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 1)
@@ -1178,7 +1181,7 @@ map117_touch15=||do
 		changeLayerPriority(0)
 	end}
 end
-map117_touch3=map117_npc3:=map117_npc12:=||do
+map.touch[3]=map.npc[3]:=map.npc[12]:=||do
 	if mapFlagGet(43) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -1345,7 +1348,7 @@ map117_touch3=map117_npc3:=map117_npc12:=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-map117_touch4=||do
+map.touch[4]=||do
 	if mapFlagGet(44) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1475,16 +1478,16 @@ map117_touch4=||do
 	deleteObj(22)
 	objSetVisible(22, false)
 	mapFlagSet(44, true)
-	map117_npc5()
+	map.npc[5]()
 end
-map117_touch7=map117_touch8:=map117_touch9:=||do
+map.touch[7]=map.touch[8]:=map.touch[9]:=||do
 	if not mapFlagGet(44) then return end
 	dialog"NO!!\nUnless we act now, Kefka'll use the poison to…"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 	end}
 end
-map117_touch10=map117_touch11:=map117_touch12:=map117_touch13:=||do
+map.touch[10]=map.touch[11]:=map.touch[12]:=map.touch[13]:=||do
 	if not mapFlagGet(44) then return end
 	if mapFlagGet(47) then return end
 	dialog"NO!!\nUnless we act now, Kefka'll use the poison to…"
@@ -1492,7 +1495,7 @@ map117_touch10=map117_touch11:=map117_touch12:=map117_touch13:=||do
 		objMove(objIndex, 1, 1)
 	end}
 end
-map117_npc5=||do
+map.npc[5]=||do
 	if not mapFlagGet(45) then
 		dialog"KEFKA: Unh? Silence!\nYou're history, bub…"
 		charResetStats(15, 41)
@@ -1552,7 +1555,7 @@ map117_npc5=||do
 		mapFlagSet(46, true)
 	--_0b1193
 	elseif mapFlagGet(47) then
-		return map117_npc7()
+		return map.npc[7]()
 	else
 		dialog"KEFKA: Ha, ha, ha!\n…What a toad!"
 		objStatusAnd(15, 0xff7f)
@@ -1580,7 +1583,7 @@ map117_npc5=||do
 	end
 end
 
-map117_npc7=||do
+map.npc[7]=||do
 	if not mapFlagGet(47) then return end
 	if not mapFlagGet(432) then
 		objScript{objIndex=21, block=true, cb=|objIndex|do
@@ -1940,4 +1943,4 @@ map117_npc7=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map

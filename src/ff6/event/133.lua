@@ -1,10 +1,11 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map133_ ----------------
 -- Phantom Forest: Recovery Spring
 
-local map70_touch2 = require 'ff6.event.70'.touch![2]
-
-map133_touch0=||do
+map.touch[0]=||do
 	if mapFlagGet(402) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -15,15 +16,16 @@ map133_touch0=||do
 	_0ba3ec()
 end
 
-map133_touch1 = map70_touch2
-map133_touch2 = map70_touch2
-map133_touch3 = map70_touch2
-map133_touch4 = map70_touch2
+local map70_touch2 = require 'ff6.event.70'.touch![2]
+map.touch[1] = map70_touch2
+map.touch[2] = map70_touch2
+map.touch[3] = map70_touch2
+map.touch[4] = map70_touch2
 
-map133_touch5=||do
+map.touch[5]=||do
 	if mapFlagGet(433) and mapFlagGet(436) then
 		return _0ba3ec()
 	end
 end
 
-end	-- setfenv
+return map

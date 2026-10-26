@@ -147,11 +147,11 @@ map321_touch3=||do
 	end
 end
 
-map321_touch4 = assert(map144_touch13)
-map321_touch5 = assert(map144_touch14)
-map321_touch6 = assert(map144_touch15)
-map321_touch7 = assert(map144_touch16)
-map321_touch8 = assert(map144_touch17)
-map321_touch9 = assert(map144_touch18)
+map321_touch4 = require 'ff6.event.144'.touch![13]
+map321_touch5 = require 'ff6.event.144'.touch![14]
+map321_touch6 = require 'ff6.event.144'.touch![15]
+map321_touch7 = require 'ff6.event.144'.touch![16]
+map321_touch8 = require 'ff6.event.144'.touch![17]
+map321_touch9 = require 'ff6.event.144'.touch![18]
 
 end	-- setfenv

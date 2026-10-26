@@ -1,4 +1,7 @@
-return |env|do setfenv(1, env)
+local env = require 'ff6.events-env'
+setfenv(1, env)
+
+local map = {touch={}, npc={}}
 ---------------- map127_ ----------------
 -- Duncan's House: Exterior
 
@@ -28,7 +31,7 @@ local _0c0f3d=||do
 	end}
 end
 
-map127_touch0=||do
+map.touch[0]=||do
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(421) then return end
 	if mapFlagGet(687) then return end
@@ -646,4 +649,4 @@ map127_touch0=||do
 	setUserControl(true)
 end
 
-end	-- setfenv
+return map
