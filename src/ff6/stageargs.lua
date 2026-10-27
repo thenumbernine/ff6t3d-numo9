@@ -75,12 +75,10 @@ return |stageArgs|do
 					-- keep track of this for the sake of push/pop object-scripts when you talk to this npc
 					ent.npcIndex = npcIndex
 
-					local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
-					if has then
-						local npcCB = mapFuncs.npc[npcIndex]
-						if npcCB then
-							ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
-						end
+					local mapFuncs = require('ff6.event.'..mapIndex)
+					local npcCB = mapFuncs.npc[npcIndex]
+					if npcCB then
+						ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
 					end
 				elseif cl == 'Treasure' then
 					so.standPos = vec3(table.unpack(so.standPos))
@@ -101,16 +99,12 @@ return |stageArgs|do
 					so.pos = vec3(table.unpack(so.pos))
 					so.size = vec3(table.unpack(so.size))
 
-					if so.touchIndex then
-						local touchIndex = so.touchIndex
-						so.touchIndex = nil
+					local touchIndex = so!.touchIndex
+					so.touchIndex = nil
 
-						local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
-						if has then
-							local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
-							so.onPlayerTouch = |...| stageEnv.mapTouch(touchCB, ...)
-						end
-					end
+					local mapFuncs = require('ff6.event.'..mapIndex)
+					local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
+					so.onPlayerTouch = |...| stageEnv.mapTouch(touchCB, ...)
 
 					doors:insert(TouchTrigger(so))
 				elseif cl == 'Door' then
@@ -139,7 +133,7 @@ return |stageArgs|do
 						-- ... but it is supposed to block sometimes, so bad idea?
 
 						local parentMapPos = gameState.view.standPos:clone()
-						eventEnv.addEventThread(|| do
+						eventEnv.run(|| do
 							-- TODO setMap is going to change the player stage
 							-- and then move the player
 							-- but then its touch will continue and keep hitting things from the old stage...

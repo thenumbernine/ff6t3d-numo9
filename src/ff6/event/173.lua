@@ -1,14 +1,14 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map173_ ----------------
 -- Nikeah: Chocobo Stable
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local _0cd2e4 = commonEvents!._0cd2e4
 local NotEnoughGP = commonEvents!.NotEnoughGP
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 
 map.npc[1] = require 'ff6.event.80'.npc![0]
 

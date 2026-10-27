@@ -1,18 +1,18 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map22_ ----------------
 -- Narshe: Hills Maze (WoB)
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local _0c9ad5 = commonEvents!._0c9ad5
 local GameOver = commonEvents!.GameOver
 local RestoreParty = commonEvents!.RestoreParty
 local _0acca4 = commonEvents!._0acca4
 local RestorePartyHP = commonEvents!.RestorePartyHP
 local _0acb25 = commonEvents!._0acb25
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 
 -- map22 only
 -- remove solid from all party-mirror npcs

@@ -1,14 +1,14 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map238_ ----------------
 -- Opera House: Backstage (During Opera)
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local _0ac807 = commonEvents!._0ac807
 local MoveToFaceLeftAtNPC = commonEvents!.MoveToFaceLeftAtNPC
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 
 local operaHouseEvents = require 'ff6.event.opera-house'
 local _0abdba = operaHouseEvents!._0abdba

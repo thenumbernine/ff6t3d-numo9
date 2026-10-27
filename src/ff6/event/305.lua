@@ -1,15 +1,15 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map305_ ----------------
 -- Tzen: Exterior (WoR)
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local NotEnoughGP = commonEvents!.NotEnoughGP
 local GameOver = commonEvents!.GameOver
 local _0ad00f = commonEvents!._0ad00f
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 local CountParty = commonEvents!.CountParty
 
 -- only called by map305

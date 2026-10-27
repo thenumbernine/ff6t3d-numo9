@@ -1,14 +1,14 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map393_ ----------------
 -- Floating Island: Exterior (Collapsing)
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local _0ad033 = commonEvents!._0ad033
 local PostBattle = commonEvents!.PostBattle
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 
 local floatingContinentEvents = require 'ff6.event.floating-continent'
 local _0a5806 = floatingContinentEvents!._0a5806

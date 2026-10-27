@@ -1,17 +1,17 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map59_ ----------------
 -- Figaro Castle Indoors
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local _0acfbd = commonEvents!._0acfbd
-local InnFadeIn = commentEvents!.InnFadeIn
+local InnFadeIn = commonEvents!.InnFadeIn
 local InnFadeOut = commonEvents!.InnFadeOut
 local InnNoDream = commonEvents!.InnNoDream
 local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 local figaroCastleEvents = require 'ff6.event.figaro-castle'

@@ -1,13 +1,13 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map113_ ----------------
 -- Lete River: Exterior
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 
 local leteRiverEvents = require 'ff6.event.lete-river'
 local LeteBattle7 = leteRiverEvents!.LeteBattle7

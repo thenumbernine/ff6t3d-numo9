@@ -753,10 +753,12 @@ print('objSetSolid', solid)
 	obj.solid = solid
 end
 
-local Return = require 'ff6.event.common'!.Return
 objSetScript = |objIndex, f|do
 	local obj = getObj(objIndex)
 	if not obj then return end
+
+	-- ff6.event.common requires ff6.event-env, which requires ff6.event.common
+	local Return = require 'ff6.event.common'!.Return
 	if not f or f == Return then
 		obj.onAct = nil
 	else
@@ -2129,8 +2131,10 @@ end
 --[[
 add function to event threads
 set the in-event flag accordingly
+
+here and in ff6/scene.lua's mainThread ...
 --]]
-addEventThread=|func|do
+run=|func|do
 	assert.type(func, 'function')
 	return fork(||do
 		local th = coroutine.running()
@@ -2153,7 +2157,7 @@ addEventThread=|func|do
 		xpcall(func, |err| print(err..'\n'..traceback()))
 
 		-- TODO only do this on the first thread?
-		-- ... who else calls addEventThread?
+		-- ... who else calls run?
 		-- ... timer does ...
 		-- ... but I wouldn't want timer events to call this ...
 		-- hmmmmmmmmm
@@ -2189,17 +2193,6 @@ addEventThread=|func|do
 			gameState.sortedObjs = nil
 		end
 	end)
-end
-
--- here and in ff6/scene.lua's mainThread ...
-run = |func| do
-	if type(func) == 'string' then
-		local events = require 'ff6.events'
-		func = events[func]
-		if not func then return end
-	end
-
-	return addEventThread(func)
 end
 
 _G.EV = env	-- debugging

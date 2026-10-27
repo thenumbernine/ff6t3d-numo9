@@ -1,11 +1,11 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map394_ ----------------
 -- Floating Island: Exterior
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local _0ad033 = commonEvents!._0ad033
 local _0b0e1c = commonEvents!._0b0e1c
 local PostBattle = commonEvents!.PostBattle
@@ -16,7 +16,7 @@ local _0acfe6 = commonEvents!._0acfe6
 local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
 local MoveToFaceDownAtNPC = commonEvents!.MoveToFaceDownAtNPC
 local _0ac7fe = commonEvents!._0ac7fe
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 local CountParty = commonEvents!.CountParty
 
 local floatingContinentEvents = require 'ff6.event.floating-continent'
@@ -27,7 +27,7 @@ local WorldRuined = floatingContinentEvents!.WorldRuined
 local _0ad97a = floatingContinentEvents!._0ad97a
 local _0ad995 = floatingContinentEvents!._0ad995
 
-map.touch[20] = commentEvents!.SavePoint
+map.touch[20] = commonEvents!.SavePoint
 
 -- 394 only
 local _0ad9fc=||do

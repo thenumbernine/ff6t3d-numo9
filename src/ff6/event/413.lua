@@ -1,17 +1,17 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map413_ ----------------
 -- Colosseum
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local NotEnoughGP = commonEvents!.NotEnoughGP
 local _0acfbd = commonEvents!._0acfbd
-local InnFadeIn = commentEvents!.InnFadeIn
-local InnNormal = commentEvents!.InnNormal
+local InnFadeIn = commonEvents!.InnFadeIn
+local InnNormal = commonEvents!.InnNormal
 local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 local CountParty = commonEvents!.CountParty
 
 -- only 413

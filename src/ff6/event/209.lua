@@ -1,4 +1,4 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
@@ -149,6 +149,7 @@ map.touch[5]=||do
 end
 
 local _0b48b3
+
 local _0b4907=||do
 	if mapFlagGet(505) then return _0b48b3() end
 	dialog"Something's happening to me.\nIt started when I had that picture painted…[CLEAR]And I've started hearing odd noises coming from downstairs."
@@ -187,6 +188,7 @@ local _0b48c8=||do
 	-- callForDialogResult is really gotoForDialogResult, so...
 	--return _0b48dd()
 end
+
 -- declared above
 _0b48b3=||do
 	if mapFlagGet(501) then return _0b48c8() end

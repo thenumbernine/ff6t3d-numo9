@@ -1,12 +1,12 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map84_ ----------------
 --- South Figaro: Clock Room
 
-local commentEvents = require 'ff6.event.common'
-local Return = commentEvents!.Return
+local commonEvents = require 'ff6.event.common'
+local Return = commonEvents!.Return
 
 -- map84 only
 local _0aecf8=||do

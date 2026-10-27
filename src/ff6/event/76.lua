@@ -1,16 +1,16 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map76_ ----------------
 -- South Figaro: Inn/Relic Shop
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local NotEnoughGP = commonEvents!.NotEnoughGP
 local _0acf98 = commonEvents!._0acf98
-local InnNormal = commentEvents!.InnNormal
+local InnNormal = commonEvents!.InnNormal
 local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 
 local southFigaroEvents = require 'ff6.event.south-figaro'
 local LockeGottaStealClothes = southFigaroEvents!.LockeGottaStealClothes
@@ -174,10 +174,10 @@ map.npc[5]=||do
 end
 
 -- called by map.npc[0] & map85_npc0 & _0a85fb
-_0a861d=||do
+local _0a861d=||do
 	dialog"MERCHANT: Sorry!"
 	mapFlagSet(504, true)
-end -- return
+end
 
 -- map.npc[0] & map85_npc0
 local _0a85fb = ||do

@@ -1,13 +1,13 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map384_ ----------------
 -- Cave to the Sealed Gate: Other Caves
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local PostBattle = commonEvents!.PostBattle
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 
 -- called by map.start, map.touch[3]
 local _0b2fd1=||do

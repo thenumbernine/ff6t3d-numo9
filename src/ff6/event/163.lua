@@ -1,13 +1,13 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map163_ ----------------
 -- Mobliz: Mail House
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local NotEnoughGP = commonEvents!.NotEnoughGP
-local Return = commentEvents!.Return
+local Return = commonEvents!.Return
 
 map.touch[0]=||do
 	if mapFlagGet(164) then

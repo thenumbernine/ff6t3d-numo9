@@ -1,21 +1,21 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map346_ ----------------
 -- Thamasa: Inn
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local NotEnoughGP = commonEvents!.NotEnoughGP
 local PartySetNotSolid = commonEvents!.PartySetNotSolid
 local PartySetSolid = commonEvents!.PartySetSolid
 local _0acfbd = commonEvents!._0acfbd
-local InnFadeIn = commentEvents!.InnFadeIn
-local InnNormal = commentEvents!.InnNormal
+local InnFadeIn = commonEvents!.InnFadeIn
+local InnNormal = commonEvents!.InnNormal
 local InnNoDream = commonEvents!.InnNoDream
 local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
-local Return = commentEvents!.Return
-local DogBark = commentEvents!.DogBark
+local Return = commonEvents!.Return
+local DogBark = commonEvents!.DogBark
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 local thamasaEvents = require 'ff6.event.thamasa'

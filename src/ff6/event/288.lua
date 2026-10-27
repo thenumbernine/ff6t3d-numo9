@@ -1,15 +1,15 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map288_ ----------------
 -- Maranda: Inn
 
-local commentEvents = require 'ff6.event.common'
+local commonEvents = require 'ff6.event.common'
 local NotEnoughGP = commonEvents!.NotEnoughGP
-local InnFadeIn = commentEvents!.InnFadeIn
-local InnNormal = commentEvents!.InnNormal
-local Return = commentEvents!.Return
+local InnFadeIn = commonEvents!.InnFadeIn
+local InnNormal = commonEvents!.InnNormal
+local Return = commonEvents!.Return
 
 map.start = require 'ff6.event.196'!.start
 

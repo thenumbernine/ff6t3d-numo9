@@ -2,7 +2,6 @@ local threads = require 'util'.threads
 local fork = require 'util'.fork
 local gameState = require 'ff6.gamestate'
 local eventEnv = require 'ff6.event-env'
-local events = require 'ff6.events'
 
 local env = setmetatable({}, {__index=_G})
 setfenv(1, env)
@@ -28,8 +27,7 @@ mapTouch = |func, triggerEnt, playerEnt|do
 	-- make sure the party is on the touch-trigger...
 	-- but don't do it every touch or else we'll get stuck in it ...
 	if type(func) == 'string' then
-		func = events[func]
-		if not func then return end
+error'here'
 	end
 
 	-- [[ if func exists ...
@@ -46,7 +44,7 @@ mapTouch = |func, triggerEnt, playerEnt|do
 				-- always hide? so that hidden-ents will follow the player?
 				-- (I added this, delete it if it messes things up)
 				ent.hidden = true
-				-- ... they get cleared when all event threads are done, in addEventThread()
+				-- ... they get cleared when all event threads are done, in run()
 			end
 		end
 	end
@@ -70,8 +68,7 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	-- see if the callback exists first
 	-- before fixing the party at our leader's location
 	if type(func) == 'string' then
-		func = events[func]
-		if not func then return end
+error'here'
 	end
 
 	--[[
@@ -90,7 +87,7 @@ npcAct = |func, npcEnt, playerEnt, client|do
 				-- always hide? so that hidden-ents will follow the player?
 				-- (I added this, delete it if it messes things up)
 				ent.hidden = true
-				-- ... they get cleared when all event threads are done, in addEventThread()
+				-- ... they get cleared when all event threads are done, in run()
 			end
 		end
 	end
@@ -98,7 +95,7 @@ npcAct = |func, npcEnt, playerEnt, client|do
 	-- hmm, push/pop script is messing with kefka battle
 	-- how to tell when you're talking to a npc versus that
 
-	eventEnv.addEventThread(||do
+	eventEnv.run(||do
 		-- who calls npcAct without .npcIndex set?
 		local npcIndex = npcEnt.npcIndex
 

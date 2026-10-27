@@ -1504,7 +1504,7 @@ Battle.castSpellNow = |:,args|do
 					for i=1,5 do yield() end
 
 					local eventEnv = require 'ff6.event-env'
-					eventEnv.run'EnterGogosLair'
+					eventEnv.run(require 'ff6.event.gogos-lair'!.EnterGogosLair)
 				end)
 			end
 		end

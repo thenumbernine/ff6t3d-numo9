@@ -1,9 +1,18 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map106_ ----------------
 -- Tutorial House Middle Room
+
+local _0c34f3=||do
+	changeSpritePalette{func=7, color=7, intensity=3, 1, 1}
+	changeSpritePalette{func=7, color=7, intensity=3, 17, 17}
+	changeSpritePalette{func=7, color=7, intensity=3, 33, 33}
+	changeSpritePalette{func=7, color=7, intensity=3, 49, 49}
+	changeSpritePalette{func=7, color=7, intensity=3, 65, 65}
+	changeSpritePalette{func=7, color=7, intensity=3, 81, 81}
+end
 
 map.start=||do
 	changeMapPalette(14, 1)
@@ -91,14 +100,6 @@ map.npc[7]=||do
 		changeSpritePalette{func=1, color=5, intensity=3, 81, 81}
 	end
 	_0c34f3()
-end
-_0c34f3=||do
-	changeSpritePalette{func=7, color=7, intensity=3, 1, 1}
-	changeSpritePalette{func=7, color=7, intensity=3, 17, 17}
-	changeSpritePalette{func=7, color=7, intensity=3, 33, 33}
-	changeSpritePalette{func=7, color=7, intensity=3, 49, 49}
-	changeSpritePalette{func=7, color=7, intensity=3, 65, 65}
-	changeSpritePalette{func=7, color=7, intensity=3, 81, 81}
 end
 
 return map

@@ -1,4 +1,4 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
@@ -8,8 +8,8 @@ local map = {touch={}, npc={}}
 local commonEvents = require 'ff6.event.common'
 local _0c6928 = commonEvents!._0c6928
 local NotEnoughGP = commonEvents!.NotEnoughGP
-local InnFadeIn = commentEvents!.InnFadeIn
-local InnNormal = commentEvents!.InnNormal
+local InnFadeIn = commonEvents!.InnFadeIn
+local InnNormal = commonEvents!.InnNormal
 local NotEnoughGP = commonEvents!.NotEnoughGP
 local Return = commonEvents!.Return
 local InnNormal = commonEvents!.InnNormal

@@ -1,4 +1,4 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 local _0b6a37 = commonEvents!._0b6a37
 setfenv(1, env)
 

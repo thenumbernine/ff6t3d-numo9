@@ -1,4 +1,4 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
@@ -10,8 +10,8 @@ local NotEnoughGP = commonEvents!.NotEnoughGP
 local RestoreParty = commonEvents!.RestoreParty
 local PartySetNotSolid = commonEvents!.PartySetNotSolid
 local PartySetSolid = commonEvents!.PartySetSolid
-local InnFadeIn = commentEvents!.InnFadeIn
-local InnNormal = commentEvents!.InnNormal
+local InnFadeIn = commonEvents!.InnFadeIn
+local InnNormal = commonEvents!.InnNormal
 local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 local Return = commonEvents!.Return

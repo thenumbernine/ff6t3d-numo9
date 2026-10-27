@@ -1,13 +1,13 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map6_ ----------------
 -- Blackjack: Exterior
 
-map.touch[0] = require 'ff6.event.airship'!.AirshipControls
-
-map.npc[1] = assert(BlackjackManual)
+local airshipEvents = require 'ff6.event.airship'
+map.touch[0] = airshipEvents!.AirshipControls
+map.npc[1] = airshipEvents!.BlackjackManual
 
 map.start=||do
 	if mapFlagGet(582) then

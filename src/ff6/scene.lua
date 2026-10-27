@@ -290,7 +290,7 @@ scene.update = |:|do
 			timer.dt = timer.endTime - t
 			if timer.dt <= 0 then
 				eventEnv.clearTimer(i-1)
-				eventEnv.addEventThread(eventEnv.timerAddrs![timer.cb])
+				eventEnv.run(eventEnv.timerAddrs![timer.cb])
 			end
 			if timer.mapWin then
 				local dti = math.floor(timer.dt)

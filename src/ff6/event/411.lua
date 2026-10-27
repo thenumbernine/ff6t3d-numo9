@@ -1,4 +1,4 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
@@ -28,6 +28,10 @@ map.start=||do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 9, 11}
 	end
 end
+
+-- declared below
+local FinalBattleEnding
+
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	setCharSwitchFlags(0xe4)
 	if mapFlagGet(417) and not mapFlagGet(710) then

@@ -1,4 +1,4 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local M = {}
@@ -19,6 +19,7 @@ local _0a5de7 = commonEvents!._0a5de7
 local _0a5dcc = commonEvents!._0a5dcc
 local _0ac8e1 = commonEvents!._0ac8e1
 local _0ac7fe = commonEvents!._0ac7fe
+local _0ac810 = commonEvents!._0ac810
 
 local ImperialAirForce = require 'ff6.event.floating-continent'!.ImperialAirForce
 
@@ -853,6 +854,64 @@ M.FloatingIslandCinematic = ||do
 	mapFlagSet(1592, false)
 
 	M.AirshipLiftOffPromptFloatingContinent()
+end
+
+-- not sure where to put these right now...
+M.DoomGazeDefeated=||do	-- worldScript
+	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x11, 0x08}, vehicle=1}
+end
+
+M.DoomGaze = ||do
+	createObj(18)
+	objSetVisible(18, true)
+	sortObjects()
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 3)
+		objSetSpeed(objIndex, 2)
+	end}
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 4)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 6)
+		objMoveDiag(objIndex, 6)
+		objSetSpeed(objIndex, 2)
+		objJumpHigh(objIndex)
+		objMove(objIndex, 1, 2)
+		objSetSpeed(objIndex, 1)
+		objJump(objIndex)
+		objMove(objIndex, 1, 1)
+	end}
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 1)
+	end}
+	sleep(1)
+	for i=1,3 do _0ac810() end
+	sleep(3/4)
+	dialog"A piece of Magicite popped out of Doom Gaze's mouth!"
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objMove(objIndex, 1, 2)
+		objSetDir(objIndex, 2)
+	end}
+	objSetSolid(49, false)
+	objSetSolid(18, false)
+	objScript{objIndex=18, block=true, cb=|objIndex|do
+		objSetSpeed(objIndex, 0)
+		objMove(objIndex, 0, 1)
+		objSetVisible(objIndex, false)
+	end}
+	playSound(141)
+	flashScreenColor(224)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 16, false)
+	end}
+	objSetSolid(49, true)
+	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Bahamut.”[END][EDGAR]"
+	giveEsper(67)
+	setMap{mapIndex=511, zUpper=true, dir=2, pos={0x00, 0x00}, vehicle=1}
+	endScript()
 end
 
 return M

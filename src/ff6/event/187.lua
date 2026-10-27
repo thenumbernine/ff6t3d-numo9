@@ -1,12 +1,12 @@
-local env = require 'ff6.events-env'
+local env = require 'ff6.event-env'
 setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map187_ ----------------
 -- Nikeah: Docks
 
-local commentEvents = require 'ff6.event.common'
-local Return = commentEvents!.Return
+local commonEvents = require 'ff6.event.common'
+local Return = commonEvents!.Return
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
