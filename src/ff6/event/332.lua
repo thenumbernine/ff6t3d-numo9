@@ -13,6 +13,8 @@ local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExc
 local DogBark = commonEvents!.DogBark
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
+local AlbrookStat = require 'ff6.event.albrook'!.Start
+
 map.npc[6] = DogBark
 map.npc[8] = DogBark
 
@@ -392,8 +394,6 @@ map.touch[0]=map.touch[1]:=||do
 		setMap{mapIndex=323, dir=0, pos={0x2c, 0x1c}, useStartEvent=true}
 	end
 end
-
-local AlbrookStat = require 'ff6.event.albrook'!.Start
 
 map.start=||do
 	AlbrookStart()

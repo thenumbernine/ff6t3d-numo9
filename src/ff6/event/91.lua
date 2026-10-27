@@ -5,36 +5,29 @@ local map = {touch={}, npc={}}
 ---------------- map91_ ----------------
 --- South Figaro: Docks
 
-local commonEvents = require 'ff6.event.common'
-local Return = commonEvents!.Return
+local docksEvents = require 'ff6.event.docks'
+local NikeahBound = docksEvents!.NikeahBound
+local GetAway = docksEvents!.GetAway
 
--- TODO docks.lua?
 -- also map47_npc0
-map.npc[0]=map.npc[1]:=||do
-	if mapFlagGet(164) then
-		--_0a77e1
-		dialog"Nikeah-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
-		return callForDialogResult(
-			assert(Return),
-			||do
-				setMap{mapIndex=1, dir=0, pos={0x71, 0x5b}}
-				worldScript{cb=|objIndex|do
-					objSetSpeed(objIndex, 1)
-					changeToShip()
-					objMove(objIndex, 0, 7)
-					objMove(objIndex, 0, 6)
-					objMove(objIndex, 1, 7)
-					objMove(objIndex, 1, 7)
-					objMove(objIndex, 1, 7)
-					objMove(objIndex, 1, 4)
-					setMap{mapIndex=187, zUpper=true, dir=3, pos={0x10, 0x10}}
-				end}
-				setParentMap{mapIndex=1, dir=0, pos={147, 76}}
-			end
-		)
-	else
-		dialog"The ship isn't going anywhere."
-	end
+map.npc[0] = NikeahBound
+map.npc[1] = NikeahBound
+
+-- also map90_npc1=map90_npc2, map90_npc3, map90_npc4, map187_npc1, map187_npc2, map187_npc3, map187_npc4
+-- used by:
+-- 90 (WoR cave to south figaro turtle room)
+-- 91 (south figaro docks)
+-- 187 (nikeah docks)
+map.npc[2] = GetAway
+map.npc[3] = GetAway
+map.npc[4] = GetAway
+map.npc[5] = GetAway
+
+map.start = docksEvents!.DocksStart
+
+map.touch[0]=map.touch[1]:=map.touch[2]:=||do
+	if not mapFlagGet(164) then return end
+	setMap{mapIndex=74, zUpper=true, dir=0, pos={0x13, 0x36}, useStartEvent=true}
 end
 
 map.touch[3]=map.touch[4]:=||do
@@ -111,24 +104,6 @@ map.touch[3]=map.touch[4]:=||do
 	end}
 	setMap{mapIndex=0, dir=0, pos={0x55, 0x6f}}
 	endScript()
-end
-
-map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if not mapFlagGet(164) then return end
-	setMap{mapIndex=74, zUpper=true, dir=0, pos={0x13, 0x36}, useStartEvent=true}
-end
-
--- also map90_npc1=map90_npc2, map90_npc3, map90_npc4, map187_npc1, map187_npc2, map187_npc3, map187_npc4
--- used by:
--- 90 (WoR cave to south figaro turtle room)
--- 91 (south figaro docks)
--- 187 (nikeah docks)
-map.npc[2]=map.npc[3]:=map.npc[4]:=map.npc[5]:=||do
-	dialog"What're ya doin'?\nGet away!"
-end
-
-map.start=||do
-	changeMapPalette(14, 17)
 end
 
 return map

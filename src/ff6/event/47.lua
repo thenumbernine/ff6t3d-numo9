@@ -5,11 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map47_ ----------------
 -- South Figaro: Exterior (Sneaking Out)
 
--- TODO docks.lua?
-map.npc[0] = require 'ff6.event.91'.npc![0]
+local docksEvents = require 'ff6.event.docks'
 
-map.start=||do
-	changeMapPalette(14, 17)
-end
+map.start = docksEvents!.DocksStart
+map.npc[0] = docksEvents!.NikeahBound
 
 return map
