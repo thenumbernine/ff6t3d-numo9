@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map119_ ----------------
 -- Imperial Camp: Magitek Armor
 
+local commonEvents = require 'ff6.event.common'
+local _0b0e1c = commonEvents!._0b0e1c
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local _0b13ff = require 'ff6.event.imperial-camp'!._0b13ff
 
 -- called by map.npc[2] only

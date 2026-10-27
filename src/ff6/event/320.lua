@@ -5,7 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map320_ ----------------
 -- Cyan's Dream: Caves
 
-map.start = require 'ff6.event.common'!._0b6a4c
+local commonEvents = require 'ff6.event.common'
+
+map.start = commonEvents!._0b6a4c
 
 map.touch[0]=||do
 	if not mapFlagGet(388) and not mapFlagGet(496) then

@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map368_ ----------------
 -- Fanatics' Tower: 3rd Treasure Room
 
+local commonEvents = require 'ff6.event.common'
+local _0c1f9f = commonEvents!._0c1f9f
+local PostBattle = commonEvents!.PostBattle
+
 map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=139, background=63}
 	PostBattle()

@@ -5,6 +5,16 @@ local map = {touch={}, npc={}}
 ---------------- map55_ ----------------
 -- Figaro Castle Outdoors
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local _0acfe6 = commonEvents!._0acfe6
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local CountParty = commonEvents!.CountParty
+local SetPartyToLeader = commonEvents!.SetPartyToLeader
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local figaroCastleEvents = require 'ff6.event.figaro-castle'
 local _0ad037 = figaroCastleEvents!._0ad037
 local _0ad05b = figaroCastleEvents!._0ad05b
@@ -1237,7 +1247,7 @@ map.touch[3]=||do
 	charSwitch{
 		{5, ||do
 			if mapFlagGet(74) then return end
-			_0ac5c1()
+			CountParty()
 			if mapFlagGet(416) then return end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 0, 3)
@@ -1247,7 +1257,7 @@ map.touch[3]=||do
 			sortObjects()
 			_0acfe6()
 			setCharSwitchFlags(0xde)
-			_0ac770()
+			SetPartyToLeader()
 			objScript{objIndex=49, cb=|objIndex|do
 				objSetDir(objIndex, 0)
 			end}

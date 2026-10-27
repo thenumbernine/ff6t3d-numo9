@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map24_ ----------------
 -- Narshe: Weapon Shop
 
+local commonEvents = require 'ff6.event.common'
+local _0acfbd = commonEvents!._0acfbd
+
 -- also map94_touch5, map94_touch6, map94_touch7, map162_touch1,
 map.touch[1] = ||do
 	if mapFlagGet(437) then return end

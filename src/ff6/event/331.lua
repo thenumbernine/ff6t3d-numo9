@@ -5,7 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map331_ ----------------
 -- Kefka's Tower: Atma's Room
 
-map.touch[1] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
+map.touch[1] = commonEvents!.SavePoint
 
 map.start=||do
 	setMapLayer{layer=1, x=86, y=46, w=1, h=3, data={3, 5, 21}}

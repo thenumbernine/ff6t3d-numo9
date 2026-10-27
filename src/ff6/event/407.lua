@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map407_ ----------------
 -- Ancient Castle: Exterior
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 map.start=||do
 	for i=1,4 do
 		changeBackgroundPalette{func=4, color=7, intensity=3}

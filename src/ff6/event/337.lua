@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map337_ ----------------
 -- Kefka's Tower: Lower Switch Room
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+
 -- 337 only
 local _0c1241=||do
 	setMapLayer{layer=1, x=7, y=15, w=1, h=4, data={85, 101, 206, 53}}

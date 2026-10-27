@@ -4,6 +4,11 @@ setfenv(1, env)
 local M = {}
 -- phantom train common
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local Return = commonEvents!.Return
+local CountParty = commonEvents!.CountParty
+
 -- called by (phantom forest) map145 & (cyan's dream) map322
 M._0b8cb0=||do
 	setMapLayer{layer=1, x=25, y=9, w=4, h=3, data={133, 139, 132, 139, 30, 1, 30, 1, 30, 30, 30, 30}}
@@ -48,7 +53,7 @@ M.InviteGhost=|objIndex|do
 	return callForDialogResult(
 		||do
 			-- count party, if count == 4 then complain
-			_0ac5c1()
+			CountParty()
 			if mapFlagGet(419) then
 				--_0baad9
 				dialog"[SABIN]: But…\nThe greater our number,\nthe slower we can move.\n[PAUSE]Forget it!"

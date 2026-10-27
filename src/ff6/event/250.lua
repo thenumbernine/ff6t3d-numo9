@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map250_ ----------------
 -- Vector Indoors & Banquet
 
+local commonEvents = require 'ff6.event.common'
+local _0ac7f1 = commonEvents!._0ac7f1
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+
 -- only called by map.npc[7], map.npc[8]
 local _0c83de=||do
 	if mapFlagGet(316) then return map.npc[3]() end

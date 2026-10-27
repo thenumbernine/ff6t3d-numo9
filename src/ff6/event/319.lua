@@ -5,7 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map319_ ----------------
 -- Cyan's Dream: Cliffs
 
-map.start = require 'ff6.event.common'!._0b6a4c
+local commonEvents = require 'ff6.event.common'
+local _0b6a4c = commonEvents!._0b6a4c
+local _0b6a55 = commonEvents!._0b6a55
+local _0b6a22 = commonEvents!._0b6a22
+local _0b6a09 = commonEvents!._0b6a09
+local _0ac7fe = commonEvents!._0ac7fe
+
+map.start = commonEvents!._0b6a4c
 
 map.touch[1]=||do
 	if mapFlagGet(388) then return end

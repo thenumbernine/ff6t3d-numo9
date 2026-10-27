@@ -5,7 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map34_ ----------------
 -- Narshe: Hills Maze (WoR)
 
-map.touch[0] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+local _0c1f9f = commonEvents!._0c1f9f
+local PostBattle = commonEvents!.PostBattle
+
+map.touch[0] = commonEvents!.SavePoint
 
 map.start=||do
 	objEnableCollisionEvent(17, true)

@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map318_ ----------------
 -- Phoenix Cave: Entrance
 
+local commonEvents = require 'ff6.event.common'
+local _0c2109 = commonEvents!._0c2109
+
 map.start=||do
 	changeMapPalette(14, 12)
 	setMapLayer{layer=1, x=9, y=7, w=1, h=1, data={23}}

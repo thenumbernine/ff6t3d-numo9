@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map315_ ----------------
 -- Phoenix Cave: Upstairs
 
+local commonEvents = require 'ff6.event.common'
+local _0cd994 = commonEvents!._0cd994
+local _0c1f9f = commonEvents!._0c1f9f
+local PostBattle = commonEvents!.PostBattle
+
+map.touch[63] = commonEvents!.SavePoint
+
 local _0c27d7 = require 'ff6.event.phoenix-cave'!._0c27d7
 
 -- 315 only
@@ -93,8 +100,6 @@ local _0c26db=||do
 	setMapLayer{layer=2, x=10, y=35, w=3, h=5, data={107, 107, 107, 48, 49, 50, 90, 150, 92, 76, 150, 74, 150, 75, 150}}
 	refreshMapLayerChanges()
 end
-
-map.touch[63] = require 'ff6.event.common'!.SavePoint
 
 map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=138, background=63}

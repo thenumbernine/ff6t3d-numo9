@@ -5,6 +5,17 @@ local map = {touch={}, npc={}}
 ---------------- map325_ ----------------
 -- Albrook: Inn
 
+local commonEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local RestoreParty = commonEvents!.RestoreParty
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+
 map.start = require 'ff6.event.albrook'!.Start
 
 map.touch[0]=||do

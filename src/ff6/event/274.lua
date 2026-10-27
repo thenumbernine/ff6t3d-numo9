@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map274_ ----------------
 -- Magitek Research Facility: Esper Room
 
+local commonEvents = require 'ff6.event.common'
+local RestoreParty = commonEvents!.RestoreParty
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local map264_npc6 = require 'ff6.event.264'.npc![6]
 map.npc[6] = map264_npc6
 map.npc[7] = map264_npc6

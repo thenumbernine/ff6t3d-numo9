@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map205_ ----------------
 -- Jidoor: Chocobo Stable
 
+local commentEvents = require 'ff6.event.common'
+local _0cd2e4 = commonEvents!._0cd2e4
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local Return = commentEvents!.Return
+
 local map80 = require 'ff6.event.80'
 map.start = map80!.start
 map.npc[0] = map80.npc![0]

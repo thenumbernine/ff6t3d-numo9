@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map168_ ----------------
 -- Crescent Mountain: Exterior
 
+local commentEvents = require 'ff6.event.common'
+local Return = commentEvents!.Return
+
 local _0a8ae3 = require 'ff6.event.crescent-mountain'!._0a8ae3
 
 local map156_touch19 = require 'ff6.event.156'.touch![19]

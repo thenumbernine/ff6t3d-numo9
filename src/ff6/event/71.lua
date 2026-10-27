@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map71_ ----------------
 -- Cave to South Figaro: Outside
 
+local commonEvents = require 'ff6.event.common'
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+local _0a8482 = commonEvents!._0a8482
+
 map.npc[1]=||do
 	_0a8482()
 	setMap{mapIndex=0, dir=2, pos={0x49, 0x5d}}

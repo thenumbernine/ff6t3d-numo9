@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map140_ ----------------
 -- Phantom Train: Platform (Party Gets On)
 
+local commonEvents = require 'ff6.event.common'
+local _0b6a37 = commonEvents!._0b6a37
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local map120_start = require 'ff6.event.120'!.start
 
 map.start=||do

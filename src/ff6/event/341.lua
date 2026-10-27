@@ -5,9 +5,23 @@ local map = {touch={}, npc={}}
 ---------------- map341_ ----------------
 -- Thamasa: Exterior (Kefka Attack)
 
+local commonEvents = require 'ff6.event.common'
+local _0c6928 = commonEvents!._0c6928
+local _0b6a22 = commonEvents!._0b6a22
+local _0b6a37 = commonEvents!._0b6a37
+local PostBattle = commonEvents!.PostBattle
+local _0b39ac = commonEvents!._0b39ac
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local espervilleEvents = require 'ff6.event.esperville'
 local _0b38ac = espervilleEvents!._0b38ac
 local _0b3995 = espervilleEvents!._0b3995
+
 local SetNightPal = require 'ff6.event.thamasa'!.SetNightPal
 
 -- only called by map341

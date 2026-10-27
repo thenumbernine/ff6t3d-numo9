@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map364_ ----------------
 -- Fanatics' Tower: Top
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 map.touch[0]=||do
 	if mapFlagGet(731) then return end
 	if not mapFlagGet(730) then return end

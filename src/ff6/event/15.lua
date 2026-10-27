@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map15_ ----------------
 -- Chocobo Stable
 
+local commonEvents = require 'ff6.event.common'
+local _0cd2e4 = commonEvents!._0cd2e4
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local Return = commonEvents!.Return
+
 map.npc[1]=||do
 	if not mapFlagGet(308) then
 		_0cd2e4()

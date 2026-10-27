@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map232_ ----------------
 -- Opera House: Backstage (Before Opera)
 
+local commonEvents = require 'ff6.event.common'
+local _0c1f9f = commonEvents!._0c1f9f
+local _0ac8e1 = commonEvents!._0ac8e1
+local PostBattle = commonEvents!.PostBattle
+
 -- also map237_npc1, map238_npc2
 map.npc[1]=||do
 	if not mapFlagGet(272) then

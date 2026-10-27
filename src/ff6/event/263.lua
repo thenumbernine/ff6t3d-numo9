@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map263_ ----------------
 -- Magitek Factory: Lower Room
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 local _0c79a4=||do
 	sleep(1/2)
 	dialog"We will follow Ramuh's lead, and give to you our power…"

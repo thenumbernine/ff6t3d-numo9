@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map114_ ----------------
 -- Lete River: Caves
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SavePoint = commonEvents!.SavePoint
+
 local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
 
 local leteRiverEvents = require 'ff6.event.lete-river'
@@ -14,8 +21,8 @@ local LeteRiverLoop = leteRiverEvents!.LeteRiverLoop
 local ClearVehicle = leteRiverEvents!.ClearVehicle
 local SetVehicleRaft = leteRiverEvents!.SetVehicleRaft
 
-map.touch[0] = assert(SavePoint)
-map.touch[1] = assert(SavePoint)
+map.touch[0] = SavePoint
+map.touch[1] = SavePoint
 
 map.start=||do
 	playSong(0)

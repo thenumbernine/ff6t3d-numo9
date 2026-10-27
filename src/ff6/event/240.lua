@@ -5,6 +5,19 @@ local map = {touch={}, npc={}}
 ---------------- map240_ ----------------
 -- Vector: Town Exterior (After Train Ride)
 
+local commonEvents = require 'ff6.event.common'
+local _0a9d14 = commonEvents!._0a9d14
+local _0ac807 = commonEvents!._0ac807
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local _0ac7fe = commonEvents!._0ac7fe
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
+map.touch[3] = commonEvents!.SavePoint
+
 -- only called by map240
 local _0c818c=||do
 	playSong(26)
@@ -770,7 +783,5 @@ map.touch[1]=||do
 	end}
 	return _0c818c()
 end
-
-map.touch[3] = require 'ff6.event.common'!.SavePoint
 
 return map

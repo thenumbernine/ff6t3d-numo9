@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map0_ ----------------
 -- WoB World Map
 
+local ReturnWorld = require 'ff6.event.common'!.ReturnWorld
+
 map.touch[0]=||do	-- worldScript
 	if mapFlagGet(55) then return ReturnWorld() end
 	setMap{mapIndex=117, zUpper=true, showTitle=true, dir=2, pos={0x24, 0x02}, useStartEvent=true}

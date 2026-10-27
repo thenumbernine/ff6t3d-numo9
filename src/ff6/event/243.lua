@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map243_ ----------------
 -- Vector: Lower Castle Exterior
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 -- only called by 243
 local _0c9798=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do

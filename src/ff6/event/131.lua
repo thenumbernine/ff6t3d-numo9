@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map131_ ----------------
 -- Crazy Old Man's House: Exterior (WoR)
 
+local commonEvents = require 'ff6.event.common'
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local GauMakeOver = require 'ff6.event.gau-dad'!.GauMakeOver
 
 map.start=||do

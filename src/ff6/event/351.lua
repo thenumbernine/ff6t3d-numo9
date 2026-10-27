@@ -5,7 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map351_ ----------------
 -- Thamasa: Burning Building
 
-local DogBark = require 'ff6.event.common'!.DogBark
+local commonEvents = require 'ff6.event.common'
+local _0b6a37 = commonEvents!._0b6a37
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local DogBark = commonEvents!.DogBark
 
 map.npc[12] = DogBark
 

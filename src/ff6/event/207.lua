@@ -5,10 +5,16 @@ local map = {touch={}, npc={}}
 ---------------- map207_ ----------------
 -- Jidoor: Owzer's Basement
 
+local commonEvents = require 'ff6.event.common'
+local _0b2caa = commonEvents!._0b2caa
+local PostBattle = commonEvents!.PostBattle
+
 local jidoorEvents = require 'ff6.event.jidoor'
 local InitSong = jidoorEvents!.InitSong
 local _0b4928 = jidoorEvents!._0b4928
 local _0b46d7 = jidoorEvents!._0b46d7
+
+map.touch[5] = commonEvents!.SavePoint
 
 -- map207 only
 local _0b49ab=||do
@@ -78,8 +84,6 @@ local _0b49cf=||do
 	startTimer{duration=160, timerIndex=3, cb=0x0b4987}
 end
 timerAddrs[0x0b49cf] = assert(_0b49cf)
-
-map.touch[5] = require 'ff6.event.common'!.SavePoint
 
 map.start=||do
 	createObj(16)

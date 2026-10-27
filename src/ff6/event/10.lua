@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map10_ ----------------
 -- Blackjack: Exterior (Cutscenes)
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local _0acfbd = commonEvents!._0acfbd
+
 local _0a5a42 = require 'ff6.event.floating-continent'!._0a5a42
 
 map.start=||do

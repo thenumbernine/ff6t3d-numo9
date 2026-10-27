@@ -5,7 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map50_ ----------------
 -- Narshe West Caves
 
-map.touch[1] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+local RestoreParty = commonEvents!.RestoreParty
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local Return = commonEvents!.Return
+
+map.touch[1] = commonEvents!.SavePoint
 
 map.touch[0]=||do
 	if mapFlagGet(302) then return end

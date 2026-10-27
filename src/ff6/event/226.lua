@@ -5,6 +5,20 @@ local map = {touch={}, npc={}}
 ---------------- map226_ ----------------
 -- Zozo: Ramuh's Room
 
+local commonEvents = require 'ff6.event.common'
+local _0ad033 = commonEvents!._0ad033
+local _0ac810 = commonEvents!._0ac810
+local _0ac807 = commonEvents!._0ac807
+local _0acfe6 = commonEvents!._0acfe6
+local _0acca4 = commonEvents!._0acca4
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local _0acb25 = commonEvents!._0acb25
+local MoveToFaceLeftAtNPC = commonEvents!.MoveToFaceLeftAtNPC
+local MoveToFaceRightAtNPC = commonEvents!.MoveToFaceRightAtNPC
+local _0ac7fe = commonEvents!._0ac7fe
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local SetPartyToLeader = commonEvents!.SetPartyToLeader
+
 local _0aacbe=||do
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objAction(objIndex, 49, false)
@@ -21,10 +35,10 @@ map.npc[0]=||do
 		return
 	end
 	fadeOutSong(128)
-	_0acaff()
+	MoveToFaceLeftAtNPC()
 	SetPartyForCharFlag()
 	setCharSwitchFlags(0xde)
-	_0ac770()
+	SetPartyToLeader()
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objSetDir(objIndex, 3)
@@ -1027,7 +1041,7 @@ map.npc[0]=||do
 end
 
 map.npc[2]=||do
-	_0acad9()
+	MoveToFaceRightAtNPC()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}

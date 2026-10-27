@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map17_ ----------------
 -- Falcon: Exterior (Cutscenes)
 
+local commonEvents = require 'ff6.event.common'
+local _0ac810 = commonEvents!._0ac810
+local _0acca4 = commonEvents!._0acca4
+local RestorePartyHP = commonEvents!.RestorePartyHP
+
 local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
 local _0ac90b = kefkasTowerEvents!._0ac90b
 local _0ac9ed = kefkasTowerEvents!._0ac9ed
@@ -311,7 +316,7 @@ map.touch[0]:=||do
 	end
 	--_0a02d5
 	sleep(2)
-	_0acbaf()
+	RestorePartyHP()
 	openSelectPartyMenu(3, 0, true)
 	setMap{mapIndex=17, zUpper=true, dir=3, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 	partySetMap(3, 17)
@@ -452,7 +457,7 @@ PhoenixCave=map.touch[1]:=||do
 		objMove(objIndex, 2, 2)
 	end}
 	dialog"Right.\nWe're going in!"
-	_0acbaf()
+	RestorePartyHP()
 	openSelectPartyMenu(2, 0, true)
 	_0a0429()
 	_0a0456()

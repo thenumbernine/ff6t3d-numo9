@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map28_ ----------------
 -- Narshe: Inn
 
+local commentEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local Return = commentEvents!.Return
+
 map.touch[0]=||do
 	if not mapFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x29, 0x26}, useStartEvent=true}

@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map171_ ----------------
 -- Nikeah: Inn
 
+local commonEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local Return = commonEvents!.Return
+
 map.start=||do
 	if mapFlagGet(164) then
 		playSong(29)

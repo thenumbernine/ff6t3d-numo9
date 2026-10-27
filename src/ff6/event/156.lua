@@ -5,6 +5,16 @@ local map = {touch={}, npc={}}
 ---------------- map156_ ----------------
 -- Baren Falls: Exterior
 
+local commonEvents = require 'ff6.event.common'
+local _0b6a37 = commonEvents!._0b6a37
+local PostBattle = commonEvents!.PostBattle
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+
 -- called by map156
 local _0bbfa5=||do
 	mapFlagSet(60, true)

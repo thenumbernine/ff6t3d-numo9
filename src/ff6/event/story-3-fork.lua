@@ -2,8 +2,10 @@ local env = require 'ff6.events-env'
 setfenv(1, env)
 
 local M = {}
-
 -- 3-way story fork scripts
+
+local commonEvents = require 'ff6.event.common'
+local RestoreParty = commonEvents!.RestoreParty
 
 -- "choose a scenario, kupo!"
 -- called by map30_touch0, map70_touch0, map114_touch3, map187_npc0

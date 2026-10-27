@@ -5,7 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map291_ ----------------
 -- Kefka's Tower: Guardian's Room
 
-map.touch[1] = assert(SavePoint)
+local commonEvents = require 'ff6.event.common'
+local _0c9ae0 = commonEvents!._0c9ae0
+local PostBattle = commonEvents!.PostBattle
+
+map.touch[1] = commonEvents!.SavePoint
 
 map.start=||do
 	changeMapPalette(15, 13)

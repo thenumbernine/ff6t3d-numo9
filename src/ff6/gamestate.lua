@@ -811,7 +811,7 @@ print('END script battle, restoring '..#pushThreads..' threads')
 	-- TODO how to avoid that?  when to call this?
 	-- wait is this ever called outside EventScript?
 	-- how do normal battles deal with this?
-	--eventEnv.run'PostBattle'
+	--eventEnv.run(require 'ff6.event.common'!.PostBattle)
 end
 
 -- where 2 = normal and 3 = sprint shoes and 5 = obj-script-only

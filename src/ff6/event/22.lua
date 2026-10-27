@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map22_ ----------------
 -- Narshe: Hills Maze (WoB)
 
+local commentEvents = require 'ff6.event.common'
+local GameOver = commonEvents!.GameOver
+local RestoreParty = commonEvents!.RestoreParty
+local _0acca4 = commonEvents!._0acca4
+local RestorePartyHP = commonEvents!.RestorePartyHP
+local _0acb25 = commonEvents!._0acb25
+local Return = commentEvents!.Return
+
 -- map22 only
 -- remove solid from all party-mirror npcs
 local _0cc35b=||do
@@ -115,7 +123,7 @@ local _0cc645 = ||do
 	mapFlagSet(762, false)
 	mapFlagSet(764, false)
 	mapFlagSet(765, false)
-	_0acbaf()
+	RestorePartyHP()
 	openSelectPartyMenu(3, 0, true)
 	partySetActive(1)
 	_0acca4()

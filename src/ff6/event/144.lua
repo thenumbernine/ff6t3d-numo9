@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map144_ ----------------
 -- Phantom Train: 2nd Train Car (Cyan's Dream)
 
+local commonEvents = require 'ff6.event.common'
+local _0b6acd = commonEvents!._0b6acd
+local _0b6ac3 = commonEvents!._0b6ac3
+
 local cyansDreamEvents = reuqire 'ff6.event.cyans-dream'
 local _0b6a5e = cyansDreamEvents!._0b6a5e
 local _0b9013 = cyansDreamEvents!._0b9013

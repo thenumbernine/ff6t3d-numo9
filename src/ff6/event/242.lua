@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map242_ ----------------
 -- Vector: Town Exterior
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 -- only called by 242
 local _0c93f4=||do
 	PostBattle()

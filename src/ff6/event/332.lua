@@ -5,7 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map332_ ----------------
 -- Albrook: Docks
 
-local DogBark = require 'ff6.event.common'!.DogBark
+local commonEvents = require 'ff6.event.common'
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local DogBark = commonEvents!.DogBark
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 -- called by map.start, map.npc[3], map.npc[17]
 local _0b6a77=||do

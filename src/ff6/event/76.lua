@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map76_ ----------------
 -- South Figaro: Inn/Relic Shop
 
+local commentEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local _0acf98 = commonEvents!._0acf98
+local InnNormal = commentEvents!.InnNormal
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local Return = commentEvents!.Return
+
 local southFigaroEvents = require 'ff6.event.south-figaro'
 local LockeGottaStealClothes = southFigaroEvents!.LockeGottaStealClothes
 

@@ -5,7 +5,19 @@ local map = {touch={}, npc={}}
 ---------------- map146_ ----------------
 -- Phantom Train: Caboose Room and Engine Room
 
-local _0b6a4c = require 'ff6.event.common'!._0b6a4c
+local commonEvents = require 'ff6.event.common'
+local _0b6ac3 = commonEvents!._0b6ac3
+local _0b6a4c = commonEvents!._0b6a4c
+local _0b6a55 = commonEvents!._0b6a55
+local _0b6a22 = commonEvents!._0b6a22
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+local _0b6a4c = commonEvents!._0b6a4c
+
+map.touch[10] = commonEvents!.SavePoint
 
 local map151_npc0 = require 'ff6.event.151'.npc![0]
 
@@ -247,7 +259,6 @@ map.touch[6]=map.touch[7]:=map.touch[8]:=||do
 	dialog"Something's written here![CLEAR]What? What? [PAUSE][CLEAR]To stop the train, shut the first and third pressure valves, and operate the switch outside, near the smoke stack."
 end
 
-map.touch[10] = require 'ff6.event.common'!.SavePoint
 map.touch[9] = require 'ff6.event.141'.touch![0]
 
 map.start=||do

@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map411_ ----------------
 -- Kefka's Tower: Final Switch Room
 
+local commonEvents = require 'ff6.event.common'
+local _0ad033 = commonEvents!._0ad033
+local _0ac8e1 = commonEvents!._0ac8e1
+local PostBattle = commonEvents!.PostBattle
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
 local _0af290 = kefkasTowerEvents!._0af290
 local _0ac90b = kefkasTowerEvents!._0ac90b

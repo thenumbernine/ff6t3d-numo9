@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map115_ ----------------
 -- Crazy Old Man's House: Exterior (WoB)
 
+local commonEvents = require 'ff6.event.common'
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+
 map.npc[0]=||do
 	setCharSwitchFlags(0xde)
 	dialog"[SABIN]: You…on a journey?\nI got separated from my friends. Say, can you tell me how to get to Narshe?"

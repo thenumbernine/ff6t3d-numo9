@@ -5,7 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map340_ ----------------
 -- Thamasa: Exterior (WoB)
 
-local DogBark = require 'ff6.event.common'!.DogBark
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local Return = commonEvents!.Return
+local DogBark = commonEvents!.DogBark
 
 map.npc[2] = DogBark
 map.npc[19] = DogBark

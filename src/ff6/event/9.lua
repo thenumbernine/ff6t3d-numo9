@@ -5,13 +5,17 @@ local map = {touch={}, npc={}}
 ---------------- map9_ ----------------
 -- Blank Map (3 Scenarios)
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+
 local Start3StoryLocke = require 'ff6.event.story-3-fork'!.Start3StoryLocke
 
 local leteRiverEvents = require 'ff6.event.lete-river'
 local LeteBattle7_5050 = leteRiverEvents!.LeteBattle7_5050
 local LeteBattle8_5050 = leteRiverEvents!.LeteBattle8_5050
 
-map.touch[0] = require 'ff6.event.common'!.SavePoint
+map.touch[0] = commonEvents!.SavePoint
 
 -- map9 only
 local _0aadd5=||do

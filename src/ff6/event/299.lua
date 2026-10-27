@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map299_ ----------------
 -- Darill's Tomb: Upstairs
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local _0ac7fe = commonEvents!._0ac7fe
+local Return = commonEvents!.Return
+
 local darylsTombEvents = require 'ff6.event.daryls-tomb'
 local _0a433f = darylsTombEvents!._0a433f
 local _0a434e = darylsTombEvents!._0a434e

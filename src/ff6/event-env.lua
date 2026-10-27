@@ -125,6 +125,7 @@ scriptStartUserControl = ||do
 	client.army.disableTouch = nil
 end
 
+-- cmd 0xbe
 -- call a callback associated with a character-index
 --  based on whether that character's flag is set (flags 416-431)
 -- this must be first-come first-serve because $0a0857 they do multiple charSwitch cmds for each chacter...
@@ -752,11 +753,11 @@ print('objSetSolid', solid)
 	obj.solid = solid
 end
 
+local Return = require 'ff6.event.common'!.Return
 objSetScript = |objIndex, f|do
 	local obj = getObj(objIndex)
 	if not obj then return end
-	local events = require 'ff6.events'
-	if not f or f == events.Return then
+	if not f or f == Return then
 		obj.onAct = nil
 	else
 		local stageEnv = require 'ff6.stage-env'
@@ -2170,8 +2171,7 @@ addEventThread=|func|do
 		if not next(eventThreads) then
 			-- do we do this here or immediately after a battle?
 			-- what about other scripts that test for battle-success after-battle?
-			--local events = require 'ff6.events'
-			--events.PostBattle()
+			--require 'ff6.event.common'!.PostBattle()
 
 			mapFlagSet(mapFlagIndex.mapEventRunning, false, true)
 

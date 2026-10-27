@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map305_ ----------------
 -- Tzen: Exterior (WoR)
 
+local commentEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local GameOver = commonEvents!.GameOver
+local _0ad00f = commonEvents!._0ad00f
+local Return = commentEvents!.Return
+local CountParty = commonEvents!.CountParty
+
 -- only called by map305
 local _0c55bb=||do
 	setMapLayer{layer=1, x=5, y=4, w=8, h=8, data={56, 56, 56, 233, 237, 237, 237, 237, 121, 80, 80, 114, 80, 189, 237, 80, 237, 113, 237, 7, 237, 237, 237, 189, 189, 237, 7, 7, 237, 238, 221, 18, 189, 0, 80, 237, 80, 38, 221, 103, 254, 36, 189, 221, 189, 237, 71, 53, 233, 189, 254, 145, 222, 221, 87, 7, 233, 221, 53, 237, 238, 54, 254, 62}}
@@ -213,7 +220,7 @@ local _0c5980=||do
 	mapFlagSet(1642, false)
 	mapFlagSet(460, false)
 	mapFlagSet(700, false)
-	_0ac5c1()
+	CountParty()
 	if not mapFlagGet(419) then
 		createObj(5)
 		charSetParty(5, 1)

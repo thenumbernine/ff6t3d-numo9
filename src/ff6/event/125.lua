@@ -5,7 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map125_ ----------------
 -- Doma Castle: Exterior (Cyan's Dream)
 
-local _0b6a4c = require 'ff6.event.common'!._0b6a4c
+local commonEvents = require 'ff6.event.common'
+local _0b6a4c = commonEvents!._0b6a4c
 
 local map120_start = require 'ff6.event.120'!.start
 

@@ -5,11 +5,16 @@ local map = {touch={}, npc={}}
 ---------------- map354_ ----------------
 -- Kefka's Tower: Goddess/Skull Dragon Rooms
 
+local commonEvents = require 'ff6.event.common'
+local _0c1f9f = commonEvents!._0c1f9f
+local PostBattle = commonEvents!.PostBattle
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+
 local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
 local _0c17b2 = kefkasTowerEvents!._0c17b2
 local _0c17df = kefkasTowerEvents!._0c17df
 
-map.touch[3] = require 'ff6.event.common'!.SavePoint
+map.touch[3] = commonEvents!.SavePoint
 
 map.start=||do
 	changeMapPalette(15, 16)

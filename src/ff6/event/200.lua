@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map200_ ----------------
 -- Jidoor: Auction House
 
+local commentEvents = require 'ff6.event.common'
+local Return = commentEvents!.Return
+
 map.start = require 'ff6.event.jidoor'!.InitSongIfNeeded
 
 -- only called by map.npc[11]

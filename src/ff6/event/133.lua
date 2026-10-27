@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map133_ ----------------
 -- Phantom Forest: Recovery Spring
 
+local commonEvents = require 'ff6.event.common'
+local _0ba3ec = commonEvents!._0ba3ec
+
 map.touch[0]=||do
 	if mapFlagGet(402) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do

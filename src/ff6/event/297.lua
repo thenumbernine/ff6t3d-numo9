@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map297_ ----------------
 -- Darill's Tomb: Entrance
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 map.touch[0]=||do
 	if mapFlagGet(203) then return end
 	if mapFlagGet(437) then return end

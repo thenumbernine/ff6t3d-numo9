@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map238_ ----------------
 -- Opera House: Backstage (During Opera)
 
+local commentEvents = require 'ff6.event.common'
+local _0ac807 = commonEvents!._0ac807
+local MoveToFaceLeftAtNPC = commonEvents!.MoveToFaceLeftAtNPC
+local Return = commentEvents!.Return
+
 local operaHouseEvents = require 'ff6.event.opera-house'
 local _0abdba = operaHouseEvents!._0abdba
 
@@ -13,7 +18,7 @@ local _0aba44=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 	end}
-	_0acaff()
+	MoveToFaceLeftAtNPC()
 	objScript{objIndex=6, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}

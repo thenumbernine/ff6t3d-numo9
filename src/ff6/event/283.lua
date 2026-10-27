@@ -5,6 +5,17 @@ local map = {touch={}, npc={}}
 ---------------- map283 ----------------
 -- Umaro's Cave: Umaro's Room
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+
 map.touch[0]=||do
 	setMap{mapIndex=33, dir=2, pos={0x23, 0x11}, noFadeIn=true, useStartEvent=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do

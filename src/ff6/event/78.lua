@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map78_ ----------------
 --- South Figaro: Cafe
 
+local commonEvents = require 'ff6.event.common'
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceRightAtNPC = commonEvents!.MoveToFaceRightAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local southFigaroEvents = require 'ff6.event.south-figaro'
 local SouthFigaroSoldierTalk = southFigaroEvents!.SouthFigaroSoldierTalk
 local LockeGottaStealClothes = southFigaroEvents!.LockeGottaStealClothes
@@ -187,7 +192,7 @@ end
 map.npc[6]=||do
 	if mapFlagGet(261) then
 		--_0a7db8
-		_0acad9()
+		MoveToFaceRightAtNPC()
 		dialog"Hey you!\nCome to steal my cider?"
 		dialog"You thief!"
 		eventBattle{eventBattleOptionsIndex=10, background=43}

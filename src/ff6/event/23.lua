@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map23_ ----------------
 -- Intro Cutscene Narshe North Cliff
 
+local commonEvents = require 'ff6.event.common'
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+
 timerAddrs[0x0cd52d]=||do
 	if not mapFlagGet(574) or mapFlagGet(575) then return end
 	setUserControl(false)

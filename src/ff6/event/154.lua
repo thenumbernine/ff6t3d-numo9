@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map154_ ----------------
 -- Mobliz: Cave 1
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local _0c4b37=||do
 	dialog"Katarin's gone…"
 end

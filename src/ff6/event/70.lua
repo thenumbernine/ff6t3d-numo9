@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map70_ ----------------
 -- Cave to South Figaro: Turtle Room (Locke/Celes)
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
 
 map.touch[1]=||do

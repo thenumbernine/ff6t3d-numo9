@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map61_ ----------------
 -- Figaro Castle Engine Room
 
+local commentEvents = require 'ff6.event.common'
+local Return = commentEvents!.Return
+
 map.npc[0]=||do
 	if mapFlagGet(735) then	-- 735 = AncientCastle_Flashback
 		--_0a681b

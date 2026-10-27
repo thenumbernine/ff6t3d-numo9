@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map356_ ----------------
 -- Kefka's Tower: Top
 
+local commonEvents = require 'ff6.event.common'
+local _0af61a = commonEvents!._0af61a
+
 local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
 local _0ac97c = kefkasTowerEvents!._0ac97c
 local _0ac819 = kefkasTowerEvents!._0ac819

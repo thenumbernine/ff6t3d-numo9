@@ -5,8 +5,16 @@ local map = {touch={}, npc={}}
 ---------------- map30_ ----------------
 -- Narshe Indoors
 
-local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
+local commentEvents = require 'ff6.event.common'
+local _0c9ae0 = commonEvents!._0c9ae0
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local Return = commentEvents!.Return
+local SetCharFlagForDir = commonEvents!.SetCharFlagForDir
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
+local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
 local NarsheKefkaBattleRevealNPCsForParty = require 'ff6.event.narshe'!.NarsheKefkaBattleRevealNPCsForParty
 
 local _0cc241=||do

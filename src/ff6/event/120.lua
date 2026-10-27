@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map120_ ----------------
 -- Doma Castle: Exterior (Imperial Siege)
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local _0acfbd = commonEvents!._0acfbd
+
 map.start=||do
 	setMapAnimationSpeed{tile=0, speed=0}
 	setMapAnimationSpeed{tile=1, speed=0}

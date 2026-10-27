@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map59_ ----------------
 -- Figaro Castle Indoors
 
+local commentEvents = require 'ff6.event.common'
+local _0acfbd = commonEvents!._0acfbd
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnFadeOut = commonEvents!.InnFadeOut
+local InnNoDream = commonEvents!.InnNoDream
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local Return = commentEvents!.Return
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local figaroCastleEvents = require 'ff6.event.figaro-castle'
 local _0ad037 = figaroCastleEvents!._0ad037
 local _0a652b = figaroCastleEvents!._0a652b

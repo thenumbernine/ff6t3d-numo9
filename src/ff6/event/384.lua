@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map384_ ----------------
 -- Cave to the Sealed Gate: Other Caves
 
+local commentEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local Return = commentEvents!.Return
+
 -- called by map.start, map.touch[3]
 local _0b2fd1=||do
 	setMapLayer{layer=1, x=56, y=18, w=5, h=1, data={109, 249, 100, 250, 251}}

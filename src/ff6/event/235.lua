@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map235_ ----------------
 -- Opera House: Stage (Catwalk)
 
+local commonEvents = require 'ff6.event.common'
+local _0ac8f6 = commonEvents!._0ac8f6
+local _0ac8e1 = commonEvents!._0ac8e1
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0ac7fe = commonEvents!._0ac7fe
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local operaHouseEvents = require 'ff6.event.opera-house'
 local _0af0fc = operaHouseEvents!._0af0fc
 local _0af0fa = operaHouseEvents!._0af0fa

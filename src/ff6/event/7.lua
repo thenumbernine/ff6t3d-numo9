@@ -5,13 +5,21 @@ local map = {touch={}, npc={}}
 ---------------- map7_ ----------------
 -- Blackjack: Interior
 
+local commonEvents = require 'ff6.event.common'
+local _0b0e1c = commonEvents!._0b0e1c
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+local ReturnWorld = commonEvents!.ReturnWorld
+local CountParty = commonEvents!.CountParty
+
 local airshipEvents = require 'ff6.event.airship'
 local SetAirshipCharFlags = airshipEvents !.SetAirshipCharFlags
 local ChangePartyPrompt = airshipEvents!.ChangePartyPrompt
 
 -- only map7
 local _0b1edb=||do
-	_0ac5c1()
+	CountParty()
 	if mapFlagGet(417) then return end
 	if not mapFlagGet(419) then
 		setCharSwitchFlags(0xde)
@@ -301,7 +309,7 @@ map.npc[1]=||do
 	objSetSolid(6, false)
 
 	--_0b1e4d
-	_0ac5c1()
+	CountParty()
 	if mapFlagGet(417) then
 		objScript{objIndex=6, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)

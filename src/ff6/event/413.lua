@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map413_ ----------------
 -- Colosseum
 
+local commentEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local _0acfbd = commonEvents!._0acfbd
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local Return = commentEvents!.Return
+local CountParty = commonEvents!.CountParty
+
 -- only 413
 local _0b7972=||do
 	fadeIn(4)
@@ -143,7 +152,7 @@ map.npc[9]=||do
 			deleteObj(27)
 			sortObjects()
 			mapFlagSet(495, false)
-			_0ac5c1()
+			CountParty()
 			if not mapFlagGet(419) then
 				createObj(3)
 				charSetParty(3, 1)

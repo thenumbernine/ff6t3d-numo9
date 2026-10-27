@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map196_ ----------------
 -- Maranda: Lola's House
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+local CountParty = commonEvents!.CountParty
+
 -- called by 196 only
 local _0c3dbc=||do
 	if not mapFlagGet(432) then
@@ -63,7 +72,7 @@ map.npc[1]=||do
 		dialog"LOLA: I knew that these flowers and letters weren't sent by my boyfriend. I just didn't want to admit it.[CLEAR]I was lying to myself…\nBut I'm all right now.\nAs I read those letters…[CLEAR]…the pain I felt in my heart became bearable…\nI'm sure whoever wrote them has suffered greatly… [PAUSE][CLEAR]I wish I could meet him…"
 		setCharSwitchFlags(0xde)
 		if not mapFlagGet(418) then return end
-		_0ac5c1()
+		CountParty()
 		if mapFlagGet(416) then return end
 		sleep(1/2)
 		SetPartyForCharFlag()

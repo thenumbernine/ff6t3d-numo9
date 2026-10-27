@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map142_ ----------------
 -- Phantom Train: Exterior (Rear Cars)
 
+local commonEvents = require 'ff6.event.common'
+local _0b6a9f = commonEvents!._0b6a9f
+local _0b6a37 = commonEvents!._0b6a37
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 map.start=||do
 	if not mapFlagGet(511) then return end
 	setMapLayer{layer=1, x=56, y=4, w=1, h=2, data={9, 25}, refresh=true}

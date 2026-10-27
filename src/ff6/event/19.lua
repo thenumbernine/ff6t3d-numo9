@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map19_ ----------------
 -- Narshe South Exterior Intro
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 --_0c9b1d:
 map.touch[0]=||do
 	objSetSolid(14, false)

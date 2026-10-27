@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map377_ ----------------
 -- Imperial Base: Exterior
 
+local commonEvents = require 'ff6.event.common'
+local _0b0e1c = commonEvents!._0b0e1c
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local CountParty = commonEvents!.CountParty
+
 -- only called by map377
 local _0b2627=||do
 	setCharSwitchFlags(0xde)
@@ -533,7 +542,7 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		mapFlagSet(437, true)
 		return
 	end
-	_0ac5c1()
+	CountParty()
 	if mapFlagGet(416) then
 		--_0b2606
 		setCharSwitchFlags(0xde)

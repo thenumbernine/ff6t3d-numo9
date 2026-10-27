@@ -5,13 +5,18 @@ local map = {touch={}, npc={}}
 ---------------- map343_ ----------------
 -- Thamasa: Exterior (WoB, First Time)
 
+local commonEvents = require 'ff6.event.common'
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceDownAtNPC = commonEvents!.MoveToFaceDownAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local thamasaEvents = require 'ff6.event.thamasa'
 local InitSong = thamasaEvents!.InitSong
 local IveNeverSeenYouBefore = thamasaEvents!.IveNeverSeenYouBefore
 local SayFIRE = thamasaEvents!.SayFIRE
 local SayRight = thamasaEvents!.SayRight
 
-map.npc[24] = require 'ff6.event.common'!.DogBark
+map.npc[24] = commonEvents!.DogBark
 
 map.start=||do
 	InitSong()
@@ -275,7 +280,7 @@ map.touch[1]=||do
 end
 
 map.npc[4]=||do
-	_0acab3()
+	MoveToFaceDownAtNPC()
 	SetPartyForCharFlag()
 	objScript{objIndex=1, cb=|objIndex|do
 		objSetDir(objIndex, 2)

@@ -4,8 +4,6 @@ setfenv(1, env)
 local M = {}
 ---------------- Generic ----------------
 
-local ChangePartyPrompt = require 'ff6.event.airship'!.ChangePartyPrompt
-
 --_0a5eb3
 M.Return=||do end
 
@@ -57,7 +55,8 @@ sets 416 if you have 1
 
 called by blackjack, map6, map55, etc...
 --]]
-M._0ac5c1=||do
+--_0ac5c1
+M.CountParty=||do
 	mapFlagSet(292, false)
 	mapFlagSet(293, false)
 	mapFlagSet(294, false)
@@ -109,7 +108,8 @@ end
 
 -- also called by lots
 -- (wonder why it is out of order...)
-M._0ac770=||do
+--_0ac770
+M.SetPartyToLeader=||do
 	charSwitch{
 		{0, ||partySetChars(0)},
 		{1, ||partySetChars(1)},
@@ -146,6 +146,16 @@ M.SetCharFlagForDir=||do
 	end
 end
 
+-- only called by map218 and SetPartyForCharFlag (but it is called by lots)
+--_0ac766:
+M.UpdateAndShowParty=||do
+	updateParty()
+	objSetVisible(49, true)
+	objSetVisible(50, true)
+	objSetVisible(51, true)
+	objSetVisible(52, true)
+end
+
 -- set party to the character whose flag is set
 -- I guess this is proof charSwitch is just one and not all
 --_0ac6ac:
@@ -160,16 +170,8 @@ M.SetPartyForCharFlag=||do
 	end
 end
 
---_0ac766:
-M.UpdateAndShowParty=||do
-	updateParty()
-	objSetVisible(49, true)
-	objSetVisible(50, true)
-	objSetVisible(51, true)
-	objSetVisible(52, true)
-end
-
 -- called by map58, map209, etc...
+--_0ac7fe
 M._0ac7fe=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 19, false)
@@ -208,8 +210,8 @@ M.MoveToFaceUpAtNPC=||do
 	}
 end
 
--- "MoveToFaceDownAtNPC"
-M._0acab3=||do
+--_0acab3
+M.MoveToFaceDownAtNPC=||do
 	M.SetCharFlagForDir()
 	charSwitch{
 		{0, ||do	-- facing up
@@ -237,8 +239,8 @@ M._0acab3=||do
 	}
 end
 
--- "MoveToFaceRightAtNPC"
-M._0acad9=||do
+--_0acad9
+M.MoveToFaceRightAtNPC=||do
 	M.SetCharFlagForDir()
 	charSwitch{
 		{2, ||do	-- facing down
@@ -267,8 +269,8 @@ M._0acad9=||do
 end
 
 -- called from map226 (Zozo Ramuh's Room), map219 (Esper World), map317 (Cyan's Dream: 3 Stooges)
--- "MoveToFaceLeftAtNPC"
-M._0acaff=||do
+--_0acaff
+M.MoveToFaceLeftAtNPC=||do
 	M.SetCharFlagForDir()
 	charSwitch{
 		{2, ||do	-- facing down
@@ -296,10 +298,13 @@ M._0acaff=||do
 	}
 end
 
--- common function? called from banquet and others
--- "Set Party To Leader" ?
+-- charSwitch stops at the first callback
+-- wait what is the order that charSwitch checks? in arg order...
+-- so this will remove the first entity it comes across (but not all?)
+-- RemoveLeader ?  RemoveFirstPartyMemberWeFind?
+--_0acb25
 M._0acb25=||do
-	M._0ac5c1()
+	M.CountParty()
 	if not mapFlagGet(419) then return end
 	setCharSwitchFlags(0xde)
 	charSwitch{
@@ -338,15 +343,15 @@ called from:
  ChangePartyPrompt
 --]]
 M._0acb9f=||do
-	M._0acbaf()
+	M.RestorePartyHP()
 	openSelectPartyMenu(1, 0, true)
 	partySetActive(1)
 	M._0acca4()
 	setUserControl(true)
 end
 
--- RestorePartyHP
-M._0acbaf=||do
+--_0acbaf
+M.RestorePartyHP=||do
 	for i=0,15 do
 		deleteObj(i)
 	end
@@ -848,12 +853,15 @@ M._0ac8e1=||do
 		changeLayerPriority(0)
 	end}
 end
+
 M._0a5dcc=||do
 	setMapLayer{layer=1, x=6, y=0, w=3, h=7, data={188, 0, 0, 188, 0, 0, 188, 0, 0, 188, 0, 0, 188, 0, 0, 93, 172, 0, 240, 7, 171}, refresh=true}
 end
+
 M._0a5de7=||do
 	setMapLayer{layer=1, x=7, y=6, w=4, h=5, data={188, 0, 0, 0, 188, 0, 0, 0, 93, 172, 0, 0, 240, 93, 79, 0, 240, 240, 93, 0}, refresh=true}
 end
+
 M._0a5e01=||do
 	setMapLayer{layer=1, x=9, y=10, w=7, h=4, data={78, 0, 0, 0, 0, 0, 0, 93, 172, 0, 0, 0, 0, 0, 240, 93, 171, 171, 171, 79, 0, 240, 240, 240, 240, 240, 62, 171}, refresh=true}
 end

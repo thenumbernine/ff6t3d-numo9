@@ -4,6 +4,9 @@ setfenv(1, env)
 local M = {}
 -- narshe common scripts:
 
+local commonEvents = require 'ff6.event.common'
+local _0acb9f = commonEvents!._0acb9f
+
 --_0cb1e7:
 M.NarsheOpenSecretCave=||do
 	setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}}

@@ -4,6 +4,10 @@ setfenv(1, env)
 local M = {}
 -- vector common
 
+local commonEvents = require 'ff6.event.common'
+local RestoreParty = commonEvents!.RestoreParty
+local _0acb25 = commonEvents!._0acb25
+
 -- used in a few vector maps for talking to soldiers
 -- in map244, map250, etc
 --_0c88bf

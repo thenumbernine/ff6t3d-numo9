@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map162_ ----------------
 -- Mobliz: Relic Shop
 
+local commonEvents = require 'ff6.event.common'
+local _0c6928 = commonEvents!._0c6928
+
 map.touch[1] = require 'ff6.event.24'.touch![1]
 
 map.touch[0]=||do

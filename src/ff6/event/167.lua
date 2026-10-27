@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map167_ ----------------
 -- Crescent Mountain: Interior
 
+local commonEvents = require 'ff6.event.common'
+local _0b6a22 = commonEvents!._0b6a22
+local _0b6a37 = commonEvents!._0b6a37
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local _0a8ae3 = require 'ff6.event.crescent-mountain'!._0a8ae3
 
 map.start=||do

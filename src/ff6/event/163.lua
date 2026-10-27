@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map163_ ----------------
 -- Mobliz: Mail House
 
+local commentEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local Return = commentEvents!.Return
+
 map.touch[0]=||do
 	if mapFlagGet(164) then
 		--_0c50a7::

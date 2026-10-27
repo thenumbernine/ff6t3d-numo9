@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map105_ ----------------
 -- Tutorial House Left Room
 
+local commonEvents = require 'ff6.event.common'
+local Return = commonEvents!.Return
+
 map.npc[0]=||do
 	dialog"Need status info?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(

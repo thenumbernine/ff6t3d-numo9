@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map145_ ----------------
 -- Phantom Train: Seating Cars
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+
 local phantomTrainEvents = require 'ff6.event.phantom-train'
 local _0b8cb0 = phantomTrainEvents!._0b8cb0
 local _0b69d8 = phantomTrainEvents!._0b69d8

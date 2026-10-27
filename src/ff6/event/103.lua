@@ -5,6 +5,7 @@ local map = {touch={}, npc={}}
 ---------------- map103_ ----------------
 --- Mt. Kolts: Save Point
 
-map.touch[0] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+map.touch[0] = commonEvents!.SavePoint
 
 return map

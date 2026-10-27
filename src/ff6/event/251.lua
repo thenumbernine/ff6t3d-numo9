@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map251_ ----------------
 -- Vector: Castle Dining Room
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+
 local _0c8a92=||do
 	dialog"TROOPER: Just as we thought…"
 end

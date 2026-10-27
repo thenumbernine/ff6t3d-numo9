@@ -5,6 +5,19 @@ local map = {touch={}, npc={}}
 ---------------- map346_ ----------------
 -- Thamasa: Inn
 
+local commentEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acfbd = commonEvents!._0acfbd
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local InnNoDream = commonEvents!.InnNoDream
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local Return = commentEvents!.Return
+local DogBark = commentEvents!.DogBark
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local thamasaEvents = require 'ff6.event.thamasa'
 local SetNightPal = thamasaEvents!.SetNightPal
 
@@ -279,7 +292,7 @@ local _0bd7ac=||do
 	InnFadeIn()
 end
 
-map.npc[2] = require 'ff6.event.common'!.DogBark
+map.npc[2] = DogBark
 
 map.touch[0]=||do
 	if mapFlagGet(164) then

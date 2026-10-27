@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map49_ ----------------
 -- Narshe: Checkpoint Cave (WoB)
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 -- only map49
 local _0ce405=||do
 	objSetSolid(16, false)

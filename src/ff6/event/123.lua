@@ -5,6 +5,19 @@ local map = {touch={}, npc={}}
 ---------------- map123_ ----------------
 -- Doma Castle: Interior
 
+local commonEvents = require 'ff6.event.common'
+local _0b6a09 = commonEvents!._0b6a09
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acfbd = commonEvents!._0acfbd
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local _0ac7fe = commonEvents!._0ac7fe
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+local CountParty = commonEvents!.CountParty
+
 -- used by map.touch[2] only
 local _0b8294=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -35,7 +48,7 @@ map.touch[2]=||do
 				return _0b8294()
 			end
 
-			_0ac5c1()
+			CountParty()
 
 			if not mapFlagGet(419) then
 				return _0b8294()

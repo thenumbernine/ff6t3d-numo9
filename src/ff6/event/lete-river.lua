@@ -4,6 +4,9 @@ setfenv(1, env)
 local M = {}
 -- lete river common scripts
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 --_0b0498
 M.LeteBattle7=||do
 	eventBattle{eventBattleOptionsIndex=7, background=13}

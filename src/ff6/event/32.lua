@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map32_ ----------------
 -- Narshe: South Exterior (WoR)
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local _0c0a9a=||do
 	dialog"Locked!"
 end

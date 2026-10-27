@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map8_ ----------------
 -- Blackjack: Parlor
 
+local commonEvents = require 'ff6.event.common'
+local _0b39ac = commonEvents!._0b39ac
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+
 map.npc[0]=||do
 	setMap{mapIndex=8, dir=2, pos={0x6d, 0x2c}, noFadeIn=true, async=true}
 	spcInterrupt(0x820a81)

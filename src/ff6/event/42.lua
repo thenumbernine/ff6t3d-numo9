@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map42_ ----------------
 -- Narshe Tritoch Mines Intro
 
+local commonEvents = require 'ff6.event.common'
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+
 map.touch[0]=||do
 	if mapFlagGet(1) then return end
 	objScript{objIndex=0, block=true, cb=|objIndex|do

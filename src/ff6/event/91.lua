@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map91_ ----------------
 --- South Figaro: Docks
 
+local commentEvents = require 'ff6.event.common'
+local Return = commentEvents!.Return
+
 -- TODO docks.lua?
 -- also map47_npc0
 map.npc[0]=map.npc[1]:=||do

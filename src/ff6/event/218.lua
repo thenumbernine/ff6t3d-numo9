@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map218_ ----------------
 -- Esper World: Cave to Exit
 
+local commonEvents = require 'ff6.event.common'
+local _0a9d14 = commonEvents!._0a9d14
+local _0c6928 = commonEvents!._0c6928
+local UpdateAndShowParty = commonEvents!.UpdateAndShowParty
+
 local BlackjackManual = require 'ff6.event.airship'!.BlackjackManual
 
 -- map218 only

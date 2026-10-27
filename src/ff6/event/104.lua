@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map104_ ----------------
 -- Tutorial House Entrance Hall
 
+local commonEvents = require 'ff6.event.common'
+local RestoreParty = commonEvents!.RestoreParty
+
+map.npc[4] = commonEvents!.MagiciteGhost
+
 map.npc[0]=||do
 	if not mapFlagGet(164) then
 		dialog"This is a classroom for the beginner. Here we answer your questions about the world.\nThink of us as your advisors…"
@@ -27,8 +32,6 @@ end
 map.npc[3]=||do
 	dialog"Might want to go out and get some experience in the world before coming in here!"
 end
-
-map.npc[4] = require 'ff6.event.common'!.MagiciteGhost
 
 map.npc[5]=||do
 	dialog"If you select the “Wait” Battle Mode from the Config Menu…[CLEAR]You can take all the time you need to select spells or items without being attacked."

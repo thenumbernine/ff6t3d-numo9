@@ -5,6 +5,14 @@ local M = {}
 -- general functions for Gau's dad's house
 -- (map116 & map131)
 
+local commonEvents = require 'ff6.event.common'
+local _0b0e1c = commonEvents!._0b0e1c
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local CountParty = commonEvents!.CountParty
+
 -- called by GauMakeOver only:
 local _0b6288=||do
 	deleteObj(17)
@@ -969,7 +977,7 @@ M.GauMakeOver=||do
 	end}
 	dialog"[SABIN]: I…I'm sorry…"
 	sleep(1)
-	_0ac5c1()
+	CountParty()
 	if mapFlagGet(418) then
 		objScript{objIndex=50, cb=|objIndex|do
 			objAction(objIndex, 35, true)

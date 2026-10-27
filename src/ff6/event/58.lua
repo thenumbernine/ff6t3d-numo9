@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map58_ ----------------
 -- Figaro Castle Throneroom
 
+local commonEvents = require 'ff6.event.common'
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local _0ac7fe = commonEvents!._0ac7fe
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local _0ad05b = require 'ff6.event.figaro-castle'.!_0ad05b
 
 local map55_npc7 = require 'ff6.event.55'.npc![7]

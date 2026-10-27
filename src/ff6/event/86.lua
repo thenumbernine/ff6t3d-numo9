@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map86_ ----------------
 --- South Figaro: Other Rooms
 
+local commonEvents = require 'ff6.event.common'
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceRightAtNPC = commonEvents!.MoveToFaceRightAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local southFigaroEvents = require 'ff6.event.south-figaro'
 local LockeGottaStealClothes = southFigaroEvents!.LockeGottaStealClothes
 local HeeeeeresKefka = southFigaroEvents!.HeeeeeresKefka
@@ -125,7 +130,7 @@ map.npc[0]=||do
 		dialog"My husband, Duncan, is a\nworld-famous martial artist![CLEAR]He's taking his disciples to\nMt. Kolts for meditation and training."
 		return
 	end
-	_0acad9()
+	MoveToFaceRightAtNPC()
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}
@@ -220,7 +225,7 @@ map.npc[0]=||do
 		dialog"My husband, Duncan, is a\nworld-famous martial artist![CLEAR]He's taking his disciples to\nMt. Kolts for meditation and training."
 		return
 	end
-	_0acad9()
+	MoveToFaceRightAtNPC()
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}

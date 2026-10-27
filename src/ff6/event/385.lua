@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map385_ ----------------
 -- Cave to the Sealed Gate: Lava Puzzle
 
+local commonEvents = require 'ff6.event.common'
+local _0b2dfa = commonEvents!._0b2dfa
+local _0b2caa = commonEvents!._0b2caa
+local _0b0e1c = commonEvents!._0b0e1c
+
 -- only called by map.start
 local _0b2bc9=||do
 	setMapLayer{layer=1, x=4, y=2, w=6, h=4, data={28, 28, 28, 115, 28, 132, 17, 28, 17, 28, 28, 28, 85, 28, 17, 28, 164, 98, 102, 17, 17, 28, 28, 98}}

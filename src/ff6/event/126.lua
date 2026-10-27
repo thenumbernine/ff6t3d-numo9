@@ -5,9 +5,18 @@ local map = {touch={}, npc={}}
 ---------------- map126_ ----------------
 -- Doma Castle: Interior (Cyan's Dream)
 
-local _0b6a4c = require 'ff6.event.common'!._0b6a4c
+local commonEvents = require 'ff6.event.common'
+local _0b6a4c = commonEvents!._0b6a4c
+local _0b6a55 = commonEvents!._0b6a55
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local _0b6a4c = commonEvents!._0b6a4c
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
-map.touch[0] = require 'ff6.event.common'!.SavePoint
+map.touch[0] = commonEvents!.SavePoint
 
 map.touch[1]=||do
 	if mapFlagGet(404) then return end

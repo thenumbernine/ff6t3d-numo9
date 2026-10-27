@@ -5,8 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map180_ ----------------
 -- Mt. Zozo: Cyan's Cave
 
-map.npc[8] = require 'ff6.event.189'.npc![0]
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local CountParty = commonEvents!.CountParty
 
+map.npc[8] = require 'ff6.event.189'.npc![0]
 
 local map196_npc3 = require 'ff6.event.196'.npc![3]
 map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[3]:=map.npc[4]:=map.npc[5]:=map.npc[6]:= map196_npc3
@@ -538,7 +545,7 @@ map.touch[0]=||do
 	mapFlagSet(900, false)
 	mapFlagSet(1665, false)
 	mapFlagSet(1669, true)
-	_0ac5c1()
+	CountParty()
 	if not mapFlagGet(419) then
 		createObj(2)
 		charSetParty(2, 1)

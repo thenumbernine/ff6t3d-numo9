@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map393_ ----------------
 -- Floating Island: Exterior (Collapsing)
 
+local commentEvents = require 'ff6.event.common'
+local _0ad033 = commonEvents!._0ad033
+local PostBattle = commonEvents!.PostBattle
+local Return = commentEvents!.Return
+
 local floatingContinentEvents = require 'ff6.event.floating-continent'
 local _0a5806 = floatingContinentEvents!._0a5806
 local WorldRuined = floatingContinentEvents!.WorldRuined

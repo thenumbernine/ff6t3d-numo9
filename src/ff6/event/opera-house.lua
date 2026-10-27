@@ -4,6 +4,11 @@ setfenv(1, env)
 local M = {}
 -- opera house common
 
+local commonEvents = require 'ff6.event.common'
+local _0ac8e1 = commonEvents!._0ac8e1
+local GameOver = commonEvents!.GameOver
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+
 -- map231_npc23, map233_npc23
 --_0aae11
 M.TalkAboutDirtDragon=||do

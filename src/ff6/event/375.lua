@@ -5,6 +5,18 @@ local map = {touch={}, npc={}}
 ---------------- map375_ ----------------
 -- Esper Mountain: Caves
 
+local commonEvents = require 'ff6.event.common'
+local _0b6a9f = commonEvents!._0b6a9f
+local _0b6a09 = commonEvents!._0b6a09
+local _0b6a37 = commonEvents!._0b6a37
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
+map.touch[2] = commonEvents!.SavePoint
+
 -- only called by map375
 local _0b6a83=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -28,8 +40,6 @@ local _0b6a83=||do
 	objWaitFor(48)
 	objWaitFor(49)
 end
-
-map.touch[2] = require 'ff6.event.common'!.SavePoint
 
 map.touch[7]=||do
 	playSound(106)

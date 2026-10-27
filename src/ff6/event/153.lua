@@ -5,7 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map153_ ----------------
 -- Phantom Train: Small Rooms
 
-map.touch[4] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+local _0b6a4c = commonEvents!._0b6a4c
+local _0b6a55 = commonEvents!._0b6a55
+local PostBattle = commonEvents!.PostBattle
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
+map.touch[4] = commonEvents!.SavePoint
 
 map.touch[6]=||do
 	if not mapFlagGet(164) then return end

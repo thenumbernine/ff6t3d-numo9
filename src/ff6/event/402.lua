@@ -5,6 +5,7 @@ local map = {touch={}, npc={}}
 ---------------- map402_ ----------------
 -- Ancient Castle: Save Point Cave
 
-map.touch[0] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+map.touch[0] = commonEvents!.SavePoint
 
 return map

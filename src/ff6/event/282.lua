@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map282_ ----------------
 -- Umaro's Cave: Second Cave
 
+local commonEvents = require 'ff6.event.common'
+local _0cd994 = commonEvents!._0cd994
+
 local LandFromFall = require 'ff6.event.umaros-cave'!.LandFromFall
 
 map.touch[0]=||do

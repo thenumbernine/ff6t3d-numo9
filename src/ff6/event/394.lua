@@ -5,6 +5,20 @@ local map = {touch={}, npc={}}
 ---------------- map394_ ----------------
 -- Floating Island: Exterior
 
+local commentEvents = require 'ff6.event.common'
+local _0ad033 = commonEvents!._0ad033
+local _0b0e1c = commonEvents!._0b0e1c
+local PostBattle = commonEvents!.PostBattle
+local GameOver = commonEvents!.GameOver
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acfe6 = commonEvents!._0acfe6
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceDownAtNPC = commonEvents!.MoveToFaceDownAtNPC
+local _0ac7fe = commonEvents!._0ac7fe
+local Return = commentEvents!.Return
+local CountParty = commonEvents!.CountParty
+
 local floatingContinentEvents = require 'ff6.event.floating-continent'
 local _0a5abe = floatingContinentEvents!._0a5abe
 local _0a5806 = floatingContinentEvents!._0a5806
@@ -12,6 +26,8 @@ local _0ae46f = floatingContinentEvents!._0ae46f
 local WorldRuined = floatingContinentEvents!.WorldRuined
 local _0ad97a = floatingContinentEvents!._0ad97a
 local _0ad995 = floatingContinentEvents!._0ad995
+
+map.touch[20] = commentEvents!.SavePoint
 
 -- 394 only
 local _0ad9fc=||do
@@ -392,8 +408,6 @@ timerAddrs[0x0a57b3]=||do
 	end}
 	WorldRuined()
 end
-
-map.touch[20] = require 'ff6.event.common'!.SavePoint
 
 map.touch[21]=||do
 	if mapFlagGet(437) then return end
@@ -792,7 +806,7 @@ map.touch[22]=||do
 end
 
 map.npc[11]=||do
-	_0acab3()
+	MoveToFaceDownAtNPC()
 	if mapFlagGet(42) then
 		dialog"[SHADOW]: We meet again."
 	else
@@ -1138,7 +1152,7 @@ map.touch[19]=||do
 	end}
 	sleep(2)
 	objWaitFor(48)
-	_0ac5c1()
+	CountParty()
 
 	local _0ae453=||do
 		playSound(24)

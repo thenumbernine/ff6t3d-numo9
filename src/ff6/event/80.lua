@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map80_ ----------------
 --- South Figaro: Chocobo Stable
 
+local commentEvents = require 'ff6.event.common'
+local _0cd2e4 = commonEvents!._0cd2e4
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local Return = commentEvents!.Return
+
 map.npc[1]=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(

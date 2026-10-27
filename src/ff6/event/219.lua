@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map219_ ----------------
 -- Esper World: Interior
 
+local commentEvents = require 'ff6.event.common'
+local MoveToFaceLeftAtNPC = commonEvents!.MoveToFaceLeftAtNPC
+local MoveToFaceDownAtNPC = commonEvents!.MoveToFaceDownAtNPC
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local Return = commentEvents!.Return
+
 local _0a9eaa = require 'ff6.event.esperville'!._0a9eaa
 
 map.npc[2]=||do
@@ -13,7 +19,7 @@ map.npc[2]=||do
 		dialog"Madonna took [TERRA] to the gate!"
 	elseif mapFlagGet(278) then
 		--_0a9d88
-		_0acab3()
+		MoveToFaceDownAtNPC()
 		objScript{objIndex=20, block=true, cb=|objIndex|do
 			objMoveDiag(objIndex, 1)
 			objMove(objIndex, 2, 1)
@@ -69,7 +75,7 @@ end
 map.npc[3]=||do
 	if mapFlagGet(111) then
 		--_0a9de3
-		_0acaff()
+		MoveToFaceLeftAtNPC()
 		objScript{objIndex=19, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 		end}

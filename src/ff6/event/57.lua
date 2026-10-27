@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map57_ ----------------
 -- Figaro Castle Left Tower
 
+local commonEvents = require 'ff6.event.common'
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+
 map.npc[0]=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(420) then

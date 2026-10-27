@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map157_ ----------------
 -- Mobliz: Exterior (WoB)
 
+local commonEvents = require 'ff6.event.common'
+local _0c6928 = commonEvents!._0c6928
+
+map.npc[14] = commonEvents!.BirdChirp
+map.npc[16] = commonEvents!.DogBark2
+
 map.start=||do
 	objSetSolid(28, false)
 	if mapFlagGet(438) then return end
@@ -210,8 +216,5 @@ end
 map.npc[11]=||do
 	dialog"I threw some “Dried Meat” into a herd of hungry animals, and some kid emerged and grabbed it!"
 end
-
-map.npc[14] = require 'ff6.event.common'!.BirdChirp
-map.npc[16] = require'ff6.event.common'!.DogBark2
 
 return map

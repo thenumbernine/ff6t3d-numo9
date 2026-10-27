@@ -5,7 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map107_ ----------------
 -- Tutorial House Right Room
 
-map.touch[0] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+map.touch[0] = commonEvents!.SavePoint
 
 map.npc[1]=||do
 	dialog"This is a Save Point."

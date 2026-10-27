@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map110_ ----------------
 -- Returner's Hideout: Other Rooms
 
+local commonEvents = require 'ff6.event.common'
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 -- map.npc[3] only
 local _0afa5f=||do
 	dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
@@ -13,7 +16,7 @@ local _0afa5f=||do
 	end}
 end
 
-map.touch[1] = require 'ff6.event.common'!.SavePoint
+map.touch[1] = commonEvents!.SavePoint
 
 map.npc[0]=||do
 	fadeOutSong(32)

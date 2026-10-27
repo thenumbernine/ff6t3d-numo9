@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map94_ ----------------
 -- Sabin's House: Interior
 
+local commonEvents = require 'ff6.event.common'
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 map.touch[0]=||do
 	if not mapFlagGet(436) or mapFlagGet(16) or not mapFlagGet(433) then return end
 	dialog("[EDGAR]: Flowers…\nHis favorite…", {bottomOfScreen=true})

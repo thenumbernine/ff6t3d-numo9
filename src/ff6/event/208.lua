@@ -5,6 +5,16 @@ local map = {touch={}, npc={}}
 ---------------- map208_ ----------------
 -- Jidoor: Chadarnook's Room
 
+local commonEvents = require 'ff6.event.common'
+local _0b2dfa = commonEvents!._0b2dfa
+local _0b2caa = commonEvents!._0b2caa
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local CountParty = commonEvents!.CountParty
+
 local _0b4928 = require 'ff6.event.jidoor'!._0b4928
 
 map.start=||do
@@ -200,7 +210,7 @@ map.touch[0]=||do
 	waitForFade()
 	mapFlagSet(1159, false)
 	sleep(1)
-	_0ac5c1()
+	CountParty()
 	if not mapFlagGet(419) then
 		createObj(8)
 		charSetParty(8, 1)

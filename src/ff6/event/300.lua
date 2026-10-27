@@ -3,7 +3,11 @@ setfenv(1, env)
 
 local map = {touch={}, npc={}}
 ---------------- map300_ ----------------
--- Darill's Tomb: Downstairs
+-- Daryl's Tomb: Downstairs
+
+local commonEvents = require 'ff6.event.common'
+
+map.touch[6] = commonEvents!.SavePoint
 
 -- 300 only
 local _0a4226=||do
@@ -46,8 +50,6 @@ end
 local _0af286=||do
 	setMapLayer{layer=1, x=61, y=32, w=1, h=1, data={102}, refresh=true}
 end
-
-map.touch[6] = require 'ff6.event.common'!.SavePoint
 
 map.touch[0]=||do
 	if mapFlagGet(691) or not mapFlagGet(432) or not mapFlagGet(436) then return end

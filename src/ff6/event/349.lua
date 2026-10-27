@@ -5,7 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map349_ ----------------
 -- Thamasa: Strago & Relm's House
 
-local DogBark = require 'ff6.event.common'!.DogBark
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local DogBark = commonEvents!.DogBark
 
 local _0b7d34=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do

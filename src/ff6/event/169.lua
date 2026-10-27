@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map169_ ----------------
 -- Nikeah: Exterior
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local MoveToFaceDownAtNPC = commonEvents!.MoveToFaceDownAtNPC
+
 map.npc[1]=||do
 	if not mapFlagGet(164) then
 		openShopMenu(13)
@@ -85,7 +92,7 @@ end
 map.npc[10]=||do
 	if mapFlagGet(499) then
 		--_0a921a
-		_0acab3()
+		MoveToFaceDownAtNPC()
 		SetPartyForCharFlag()
 		partySetChars(6, 255, 255, 255)
 		objScript{objIndex=49, cb=|objIndex|do

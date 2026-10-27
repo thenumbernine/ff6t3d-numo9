@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map64_ ----------------
 -- Figaro Castle: Engine Room
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 map.npc[10]=||do
 	setMapLayer{layer=1, x=29, y=5, w=1, h=2, data={6, 22}, refresh=true}
 	MoveToFaceUpAtNPC()

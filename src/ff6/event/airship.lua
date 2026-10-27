@@ -4,6 +4,17 @@ setfenv(1, env)
 local M = {}
 -- blackjack / falcon common
 
+local commonEvents = require 'ff6.event.common'
+local _0af61a = commonEvents!._0af61a
+local _0b0e1c = commonEvents!._0b0e1c
+local _0acca4 = commonEvents!._0acca4
+local RestorePartyHP = commonEvents!.RestorePartyHP
+local _0acb9f = commonEvents!._0acb9f
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+local CountParty = commonEvents!.CountParty
+
 local ImperialAirForce = require 'ff6.event.floating-continent'!.ImperialAirForce
 
 -- call this when entering the airship on the ground?
@@ -98,7 +109,7 @@ M.AirshipLiftOffPromptFloatingContinent=||do
 			M.SetAirshipCharFlags()
 			setMap{mapIndex=6, zUpper=true, dir=3, pos={0x0f, 0x06}, noFadeIn=true, async=true}
 			updateParty()
-			_0ac5c1()
+			CountParty()
 			if mapFlagGet(418) then return ImperialAirForce() end
 			fadeIn()
 			waitForFade()
@@ -201,7 +212,7 @@ M.ChangePartyPrompt=||do
 			--_0af5bc
 			if not mapFlagGet(106) then
 				--_0af601
-				_0acbaf()
+				RestorePartyHP()
 				_0af61a()
 				charSetParty(1, 1)
 				charSetParty(6, 1)
@@ -333,7 +344,7 @@ M.BlackjackManual=||do
 	--_0aa6c0
 	setMap{mapIndex=6, dir=3, pos={0x10, 0x06}, noFadeIn=true}
 	setScreenLocked(true)
-	_0ac5c1()
+	CountParty()
 	SetPartyForCharFlag()
 	objSetVisible(50, false)
 	objSetVisible(51, false)

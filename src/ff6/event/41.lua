@@ -5,7 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map41_ ----------------
 -- Narshe Caves: Intro North Mines & West Cave to south exit
 
-map.touch[3]=assert(SavePoint)
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
+map.touch[3] = commonEvents!.SavePoint
 
 --_0c9e23:
 map.touch[0]=||do

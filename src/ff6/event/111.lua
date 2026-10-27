@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map111_ ----------------
 -- Returner's Hideout: Inn
 
+local commentEvents = require 'ff6.event.common'
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local Return = commentEvents!.Return
+
 map.npc[0]=||do
 	dialog"Take a nap?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(

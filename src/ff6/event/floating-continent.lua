@@ -4,6 +4,17 @@ setfenv(1, env)
 local M = {}
 -- floating continent
 
+local commonEvents = require 'ff6.event.common'
+local _0ad033 = commonEvents!._0ad033
+local _0ac807 = commonEvents!._0ac807
+local _0a5e01 = commonEvents!._0a5e01
+local _0a5de7 = commonEvents!._0a5de7
+local _0a5dcc = commonEvents!._0a5dcc
+local PostBattle = commonEvents!.PostBattle
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local _0ac7fe = commonEvents!._0ac7fe
+local Return = commonEvents!.Return
+
 -- called from map394 (floating continent) & ImperialAirForce ("find the floating continent?")
 M._0a5abe=||do
 	objScript{objIndex=49, cb=|objIndex|do

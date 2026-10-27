@@ -5,6 +5,21 @@ local map = {touch={}, npc={}}
 ---------------- map209_ ----------------
 -- Jidoor: Owzer's House
 
+local commonEvents = require 'ff6.event.common'
+local _0b2caa = commonEvents!._0b2caa
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0ad015 = commonEvents!._0ad015
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local _0ac7fe = commonEvents!._0ac7fe
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+local SetCharFlagForDir = commonEvents!.SetCharFlagForDir
+
 local jidoorEvents = require 'ff6.event.jidoor'
 local InitSong = jidoorEvents!.InitSong
 local _0b4928 = jidoorEvents!._0b4928

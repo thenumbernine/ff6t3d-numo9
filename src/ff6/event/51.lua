@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map51_ ----------------
 -- Narshe West Caves Defend-Terra Locke+Moogles Battle
 
+local commonEvents = require 'ff6.event.common'
+local GameOver = commonEvents!.GameOver
+
 local NarsheOpenSecretCave = require 'ff6.event.narshe'!.NarsheOpenSecretCave
 
 local _0caaba=||do

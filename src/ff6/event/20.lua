@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map20_ ----------------
 -- Narshe South Exterior WoB
 
+local commonEvents = require 'ff6.event.common'
+local RestoreParty = commonEvents!.RestoreParty
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local NarsheOpenSecretCave = require 'ff6.event.narshe'!.NarsheOpenSecretCave
 
 local _0cb37f=||do

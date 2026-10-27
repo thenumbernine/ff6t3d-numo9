@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map362_ ----------------
 -- Fanatics' Tower: Bottom
 
+local commonEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+local CountParty = commonEvents!.CountParty
+
 map.start=||do
 	battleFlagSet(56, false)
 	if mapFlagGet(438) then return end
@@ -444,7 +453,7 @@ map.touch[0]=||do
 	fadeOut(4)
 	waitForFade()
 	sleep(2)
-	_0ac5c1()
+	CountParty()
 	if not mapFlagGet(419) then
 		createObj(7)
 		charSetParty(7, 1)

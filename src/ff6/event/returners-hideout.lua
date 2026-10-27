@@ -4,6 +4,9 @@ setfenv(1, env)
 local M = {}
 -- returners hideout common scripts
 
+local commonEvents = require 'ff6.event.common'
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+
 -- called by map108_npc0, map109_npc4, map109_npc5, map109_npc6, map109_npc7, map109_npc8, map109_npc9
 --_0b0072
 M.MakeNPCs_1_4_5=||do

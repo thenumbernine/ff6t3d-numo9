@@ -5,6 +5,17 @@ local map = {touch={}, npc={}}
 ---------------- map117_ ----------------
 -- Imperial Camp: On Foot
 
+local commonEvents = require 'ff6.event.common'
+local _0b6a37 = commonEvents!._0b6a37
+local _0b0e1c = commonEvents!._0b0e1c
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+
 local PoisonWaterPal = require 'ff6.event.imperial-camp'!.PoisonWaterPal
 
 -- called by map117 only

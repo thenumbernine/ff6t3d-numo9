@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map179_ ----------------
 -- Mt. Zozo: Interior
 
+local commonEvents = require 'ff6.event.common'
+local _0c1f9f = commonEvents!._0c1f9f
+local PostBattle = commonEvents!.PostBattle
+
+map.touch[1] = commonEvents!.SavePoint
+
 -- 179 only
 local _0c439f=||do
 	mapFlagSet(458, true)
@@ -85,7 +91,5 @@ map.npc[0]=||do
 	_0c1f9f()
 	setUserControl(true)
 end
-
-map.touch[1] = require 'ff6.event.common'!.SavePoint
 
 return map

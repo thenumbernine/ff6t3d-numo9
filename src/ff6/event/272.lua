@@ -5,7 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map272_ ----------------
 -- Magitek Research Facility: Train Room
 
-map.touch[0] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+
+map.touch[0] = commonEvents!.SavePoint
 
 map.start=||do
 	changeMapPalette(15, 12)

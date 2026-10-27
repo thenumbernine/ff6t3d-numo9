@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map195_ ----------------
 -- Kohlingen: Crazy Man's House
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 map.npc[14]=||do
 	dialog"Have you heard of something called the Exp. Egg?\nHuh? Have ya?[CLEAR]Long ago it was buried in a tomb to the west."
 end

@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map371_ ----------------
 -- Esper Mountain: Statue Cave
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 map.touch[0]=||do
 	if not mapFlagGet(151) then return end
 	if mapFlagGet(149) then return end

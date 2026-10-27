@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map278_ ----------------
 -- Gogo's Cave: Gogo's Room
 
+local commonEvents = require 'ff6.event.common'
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local CountParty = commonEvents!.CountParty
+
 map.npc[0]=||do
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -72,7 +78,7 @@ map.npc[0]=||do
 	mapFlagSet(212, true)
 	mapFlagSet(748, true)
 	mapFlagSet(764, true)
-	_0ac5c1()
+	CountParty()
 	if mapFlagGet(419) then
 		charSetParty(12, 0)
 	else

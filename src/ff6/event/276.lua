@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map276_ ----------------
 -- Gogo's Cave: First 3 Rooms
 
+local commonEvents = require 'ff6.event.common'
+local _0b6acd = commonEvents!._0b6acd
+local _0b6a9f = commonEvents!._0b6a9f
+
 -- 276 only
 local _0b7dd5=||do
 	setMapLayer{layer=1, x=46, y=17, w=1, h=1, data={9}}

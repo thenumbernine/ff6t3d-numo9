@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map301_ ----------------
 -- Darill's Tomb: Stairway
 
+local commonEvents = require 'ff6.event.common'
+local _0a0159 = commonEvents!._0a0159
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+
 local darylsTombEvents = require 'ff6.event.daryls-tomb'
 local _0a433f = darylsTombEvents!._0a433f
 local _0a434e = darylsTombEvents!._0a434e

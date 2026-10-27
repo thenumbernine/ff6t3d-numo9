@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map141_ ----------------
 -- Phantom Train: Exterior (Front Cars)
 
+local commonEvents = require 'ff6.event.common'
+local _0b6a37 = commonEvents!._0b6a37
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local CountParty = commonEvents!.CountParty
+
 timerAddrs[0x0bbea3]=||do
 	fadeOut(4)
 	waitForFade()
@@ -85,7 +94,7 @@ map.touch[9]=||do
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(419) then
 		--_0bae77
-		_0ac5c1()
+		CountParty()
 		if mapFlagGet(419) then
 			--_0bae88
 			SetPartyForCharFlag()
@@ -148,7 +157,7 @@ map.touch[9]=||do
 		--elseif mapFlagGet(418) then return end
 		return
 	end
-	_0ac5c1()
+	CountParty()
 	if mapFlagGet(419) then
 		--_0bad70
 		SetPartyForCharFlag()

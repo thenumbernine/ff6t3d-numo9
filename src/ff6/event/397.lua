@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map397_ ----------------
 -- Solitary Island: House Interior
 
+local commonEvents = require 'ff6.event.common'
+local _0ac7f1 = commonEvents!._0ac7f1
+local _0ac810 = commonEvents!._0ac810
+local MoveToFaceDownAtNPC = commonEvents!.MoveToFaceDownAtNPC
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+
 local SolitaryIslandInitFish = require 'ff6.event.floating-continent'!.SolitaryIslandInitFish
 
 local _0a5713=||do
@@ -241,7 +247,7 @@ map.npc[3]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
-	_0acab3()
+	MoveToFaceDownAtNPC()
 	if not mapFlagGet(180) then
 		createObj(16)
 		objSetVisible(16, true)

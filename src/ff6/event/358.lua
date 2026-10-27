@@ -5,9 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map358_ ----------------
 -- Floating Island: Save Point
 
+local commonEvents = require 'ff6.event.common'
+
 local floatingContinentEvents = require 'ff6.event.floating-continent'
 local _0ad97a = floatingContinentEvents!._0ad97a
 local _0ad995 = floatingContinentEvents!._0ad995
+
+map.touch[0] = commonEvents!.SavePoint
 
 map.touch[1]=||do
 	if mapFlagGet(437) then return end
@@ -42,7 +46,5 @@ map.touch[1]=||do
 		changeLayerPriority(0)
 	end}
 end
-
-map.touch[0] = require 'ff6.event.common'!.SavePoint
 
 return map

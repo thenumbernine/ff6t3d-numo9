@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map39_ ----------------
 -- Narshe South Exterior Intro
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 map.touch[3]=||do
 	if mapFlagGet(305) then return end
 	createObj(16)

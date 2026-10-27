@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map245_ ----------------
 -- Vector: Inn
 
+local commonEvents = require 'ff6.event.common'
+local RestoreParty = commonEvents!.RestoreParty
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+
 map.touch[0]=||do
 	if mapFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x1e, 0x34}, useStartEvent=true}

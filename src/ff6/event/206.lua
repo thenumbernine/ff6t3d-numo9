@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map206_ ----------------
 -- Jidoor: Inn
 
+local commonEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local Return = commonEvents!.Return
+
 local jidoorEvents = require 'ff6.event.jidoor'
 local _0b4928 = jidoorEvents!._0b4928
 

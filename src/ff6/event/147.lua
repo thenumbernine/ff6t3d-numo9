@@ -5,7 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map147_ ----------------
 -- Phantom Train: Dining Car
 
-local DogBark = require 'ff6.event.common'!.DogBark
+local commonEvents = require 'ff6.event.common'
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local DogBark = commonEvents!.DogBark
+
+map.npc[2] = DogBark
 
 -- called by map.touch[0]
 local _0bb140=||do
@@ -61,8 +66,6 @@ local _0bb140=||do
 		objSetDir(objIndex, 2)
 	end}
 end
-
-map.npc[2] = DogBark
 
 map.npc[0]=map.npc[1]:=||do
 	dialog"WAITER: Please order at the table."

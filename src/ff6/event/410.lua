@@ -5,7 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map410_ ----------------
 -- Kefka's Tower: Inferno's Room
 
-map.touch[3] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
+map.touch[3] = commonEvents!.SavePoint
 
 map.touch[0]=||do
 	if not mapFlagGet(432) then return end

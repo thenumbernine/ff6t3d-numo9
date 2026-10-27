@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map288_ ----------------
 -- Maranda: Inn
 
+local commentEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local Return = commentEvents!.Return
+
 map.start = require 'ff6.event.196'!.start
 
 map.npc[1]=||do

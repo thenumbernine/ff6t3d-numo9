@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map83_ ----------------
 --- South Figaro: Basement
 
+local commonEvents = require 'ff6.event.common'
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceRightAtNPC = commonEvents!.MoveToFaceRightAtNPC
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+
 -- used by map.touch[2] & _0a889d (used by map.npc[3])
 local _0a867c=||do
 	objSetSprite(1, 1)
@@ -428,7 +437,7 @@ map.npc[1]=||do
 	end
 	dialog"Zzz…zzz…"
 	if not mapFlagGet(29) or mapFlagGet(465) then return end
-	_0acad9()
+	MoveToFaceRightAtNPC()
 	dialog"There's a clock key in his pocket…\n[PROMPT](Take it.)\n[PROMPT](Stealing is wrong.)"
 	return callForDialogResult(
 		||do

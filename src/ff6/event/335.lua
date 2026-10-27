@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map335_ ----------------
 -- Kefka's Tower: Gold Dragon's Room
 
+local commonEvents = require 'ff6.event.common'
+local _0c1f9f = commonEvents!._0c1f9f
+local PostBattle = commonEvents!.PostBattle
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+
 map.start=||do
 	setMapLayer{layer=1, x=87, y=30, w=1, h=4, data={101, 117, 116, 113}, refresh=true}
 end

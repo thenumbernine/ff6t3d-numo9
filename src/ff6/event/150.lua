@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map150_ ----------------
 -- Mobliz: Cave 2
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local _0acb25 = commonEvents!._0acb25
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
+map.npc[4] = commonEvents!.DogBark2
+
 map.touch[0]=||do
 	if mapFlagGet(658) then return end
 	createObj(18)
@@ -895,7 +903,5 @@ map.start=||do
 		playSong(52)
 	end
 end
-
-map.npc[4] = require 'ff6.event.common'!.DogBark2
 
 return map

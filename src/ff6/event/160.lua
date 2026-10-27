@@ -5,12 +5,16 @@ local map = {touch={}, npc={}}
 ---------------- map160_ ----------------
 -- Mobliz: Inn
 
-local eventCommon = require 'ff6.event.common'
-local NotEnoughGP = eventCommon!.NotEnoughGP
-local Return = eventCommon!.Return
-local InnNormal = eventCommon!.InnNormal
-local InnFadeIn = eventCommon!.InnFadeIn
-local _0c6928 = eventCommon!._0c6928
+local commonEvents = require 'ff6.event.common'
+local _0c6928 = commonEvents!._0c6928
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local Return = commonEvents!.Return
+local InnNormal = commonEvents!.InnNormal
+local InnFadeIn = commonEvents!.InnFadeIn
+local _0c6928 = commonEvents!._0c6928
 
 map.npc[0]=||do
 	dialog"You look tired!\n100 GP for a snooze.\n[PROMPT] Yes\n[PROMPT] No"

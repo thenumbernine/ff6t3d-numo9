@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map113_ ----------------
 -- Lete River: Exterior
 
+local commentEvents = require 'ff6.event.common'
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local Return = commentEvents!.Return
+
 local leteRiverEvents = require 'ff6.event.lete-river'
 local LeteBattle7 = leteRiverEvents!.LeteBattle7
 local LeteBattle7_5050 = leteRiverEvents!.LeteBattle7_5050

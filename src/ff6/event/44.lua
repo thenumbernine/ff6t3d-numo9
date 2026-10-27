@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map44_ ----------------
 -- Narshe: Moogle Cave (WoR)
 
+local commonEvents = require 'ff6.event.common'
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local CountParty = commonEvents!.CountParty
+
 map.npc[0]=||do
 	MoveToFaceUpAtNPC()
 	mapFlagSet(460, true)
@@ -95,7 +101,7 @@ map.npc[0]=||do
 		dialog"MOG: Say, we could use some sasquatch muscle!!\nBesides, he'd be helpless here without me![CLEAR]He's somewhere in the mines. Once we find him, I'll order him to join us!"
 		deleteObj(10)
 		sortObjects()
-		_0ac5c1()
+		CountParty()
 		if not mapFlagGet(419) then
 			createObj(10)
 			charSetParty(10, 1)
@@ -242,7 +248,7 @@ map.npc[0]=||do
 		sleep(1)
 		fadeOut(8)
 		waitForFade()
-		_0ac5c1()
+		CountParty()
 		if not mapFlagGet(419) then
 			createObj(10)
 			charSetParty(10, 1)

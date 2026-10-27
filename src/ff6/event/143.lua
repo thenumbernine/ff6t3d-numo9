@@ -5,7 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map143_ ----------------
 -- Phantom Train: Exterior (Cyan's Dream)
 
-local _0b6a4c = require 'ff6.event.common'!._0b6a4c
+local commonEvents = require 'ff6.event.common'
+local _0b6a4c = commonEvents!._0b6a4c
 
 map.start=||do
 	setMapLayer{layer=1, x=93, y=8, w=4, h=3, data={189, 201, 200, 190, 205, 222, 221, 206, 234, 238, 237, 235}}

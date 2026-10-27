@@ -5,6 +5,16 @@ local map = {touch={}, npc={}}
 ---------------- map313_ ----------------
 -- Phoenix Cave: Downstairs
 
+local commonEvents = require 'ff6.event.common'
+local _0c2109 = commonEvents!._0c2109
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acca4 = commonEvents!._0acca4
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local _0acb25 = commonEvents!._0acb25
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local CountParty = commonEvents!.CountParty
+
 local _0c27d7 = require 'ff6.event.phoenix-cave'!._0c27d7
 
 -- 313 only
@@ -1475,7 +1485,7 @@ map.touch[20]=||do
 		deleteObj(6)
 		sortObjects()
 	end
-	_0ac5c1()		-- common
+	CountParty()		-- common
 	if not mapFlagGet(419) then
 		createObj(1)
 		charSetParty(1, 1)

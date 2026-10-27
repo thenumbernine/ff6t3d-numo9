@@ -4,6 +4,10 @@ setfenv(1, env)
 local M = {}
 -- kefka's tower
 
+local commonEvents = require 'ff6.event.common'
+local _0af61a = commonEvents!._0af61a
+local _0c9ae0 = commonEvents!._0c9ae0
+
 M.EnterKefkasTower=||do	-- vehicle-script
 	vehicleMove(32, 64)
 	setMap{mapIndex=17, setParentMap=true, zUpper=true, dir=3, pos={0x0f, 0x08}}

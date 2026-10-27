@@ -5,12 +5,18 @@ local map = {touch={}, npc={}}
 ---------------- map399_ ----------------
 -- Solitary Island: Cliff
 
+local commonEvents = require 'ff6.event.common'
+local _0ac8f6 = commonEvents!._0ac8f6
+local _0ac807 = commonEvents!._0ac807
+local _0ac8e1 = commonEvents!._0ac8e1
+local MoveToFaceRightAtNPC = commonEvents!.MoveToFaceRightAtNPC
+
 map.npc[0]=||do
 	dialog("CID: Those others who were here.[CLEAR]when they were feeling down they'd take a leap of faith from the cliffs up north…perked 'em right up!", {hideBG=true,bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 	end}
-	_0acad9()
+	MoveToFaceRightAtNPC()
 	sleep(10/4)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 34, true)
@@ -164,7 +170,7 @@ map.npc[0]=||do
 	sleep(3/4)
 	for i=1,3 do _0ac807() end
 	sleep(1)
-	_0acad9()
+	MoveToFaceRightAtNPC()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, true)
 	end}

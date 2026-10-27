@@ -5,7 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map353_ ----------------
 -- Cave in the Veldt
 
-local DogBark = require 'ff6.event.common'!.DogBark
+local commonEvents = require 'ff6.event.common'
+local _0b6acd = commonEvents!._0b6acd
+local _0b6ac3 = commonEvents!._0b6ac3
+local PostBattle = commonEvents!.PostBattle
+local _0ac7fe = commonEvents!._0ac7fe
+local DogBark = commonEvents!.DogBark
 
 -- only 353
 local _0b6a6e=||do
@@ -13,7 +18,7 @@ local _0b6a6e=||do
 	tintColors(7, 4, 255)
 end
 
-map.touch[0] = require 'ff6.event.common'!.SavePoint
+map.touch[0] = commonEvents!.SavePoint
 map.npc[5] = DogBark
 
 map.start=||do

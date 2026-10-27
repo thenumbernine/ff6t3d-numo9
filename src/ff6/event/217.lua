@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map217_ ----------------
 -- Esper World: Exterior
 
+local commentEvents = require 'ff6.event.common'
+local Return = commentEvents!.Return
+
 local _0a9eaa = require 'ff6.event.esperville'!._0a9eaa
 
 map.npc[0]=||do

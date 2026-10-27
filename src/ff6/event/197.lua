@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map197_ ----------------
 -- Kohlingen: Rachel's House
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 -- used by map.touch[0] only
 local _0c6ce4=||do
 	setMapLayer{layer=1, x=4, y=17, w=1, h=1, data={162}, refresh=true}

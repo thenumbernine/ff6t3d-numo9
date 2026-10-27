@@ -5,8 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map405_ ----------------
 -- Ebot's Rock: Other Caves
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 local SetNightPal = require 'ff6.event.thamasa'!.SetNightPal
 local _0b6ef9 = require 'ff6.event.ebots-rock'!._0b6ef9
+
+map.touch[4] = commonEvents!.SavePoint
 
 -- called by map405 only
 local _0b711b=||do
@@ -54,8 +59,6 @@ local _0b7410=||do
 	fadeIn(4)
 	waitForFade()
 end
-
-map.touch[4] = require 'ff6.event.common'!.SavePoint
 
 map.touch[6]=||do
 	showLamp(0)

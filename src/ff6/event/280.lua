@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map280_ ----------------
 -- Gogo's Cave: Last 2 Rooms
 
+local commonEvents = require 'ff6.event.common'
+local _0b6acd = commonEvents!._0b6acd
+local _0b6a37 = commonEvents!._0b6a37
+local GameOver = commonEvents!.GameOver
+
 -- 280 only
 local _0b7e36=||do
 	setMapLayer{layer=1, x=12, y=51, w=1, h=1, data={9}}

@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map237_ ----------------
 -- Opera House: Lobby
 
+local commonEvents = require 'ff6.event.common'
+local _0acfe6 = commonEvents!._0acfe6
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local _0ac7fe = commonEvents!._0ac7fe
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local operaHouseEvents = require 'ff6.event.opera-house'
 local _0ad0c2 = operaHouseEvents!._0ad0c2
 local _0ad1d8 = operaHouseEvents!._0ad1d8

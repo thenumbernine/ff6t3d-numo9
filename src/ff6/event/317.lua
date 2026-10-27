@@ -5,6 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map317_ ----------------
 -- Cyan's Dream: 3 Stooges
 
+local commonEvents = require 'ff6.event.common'
+local _0b6a09 = commonEvents!._0b6a09
+local PostBattle = commonEvents!.PostBattle
+local MoveToFaceLeftAtNPC = commonEvents!.MoveToFaceLeftAtNPC
+local CountParty = commonEvents!.CountParty
+
+map.touch[8] = commonEvents!.SavePoint
+
 -- 317 only
 local _0b8b9d=||do
 	dialog"Back off!\nI'm not gonna mess with ya unless my brothers are here!\nSee ya!"
@@ -27,8 +35,6 @@ local _0b9a8d=||do
 		objSetDir(objIndex, 0)
 	end}
 end
-
-map.touch[8] = require 'ff6.event.common'!.SavePoint
 
 map.start=||do
 	objScript{objIndex=16, cb=|objIndex|do
@@ -112,7 +118,7 @@ map.start=||do
 end
 
 map.npc[0]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -144,7 +150,7 @@ map.npc[0]=||do
 	charSetParty(0, 1)
 end
 map.npc[1]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -176,7 +182,7 @@ map.npc[1]=||do
 	charSetParty(1, 1)
 end
 map.npc[2]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -208,7 +214,7 @@ map.npc[2]=||do
 	charSetParty(3, 1)
 end
 map.npc[3]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=19, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -240,7 +246,7 @@ map.npc[3]=||do
 	charSetParty(4, 1)
 end
 map.npc[4]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=20, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -272,7 +278,7 @@ map.npc[4]=||do
 	charSetParty(5, 1)
 end
 map.npc[5]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -304,7 +310,7 @@ map.npc[5]=||do
 	charSetParty(6, 1)
 end
 map.npc[6]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -336,7 +342,7 @@ map.npc[6]=||do
 	charSetParty(7, 1)
 end
 map.npc[7]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=23, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -368,7 +374,7 @@ map.npc[7]=||do
 	charSetParty(8, 1)
 end
 map.npc[8]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=24, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -400,7 +406,7 @@ map.npc[8]=||do
 	charSetParty(9, 1)
 end
 map.npc[9]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=25, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -432,7 +438,7 @@ map.npc[9]=||do
 	charSetParty(10, 1)
 end
 map.npc[10]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=26, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -464,7 +470,7 @@ map.npc[10]=||do
 	charSetParty(11, 1)
 end
 map.npc[11]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=27, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -496,7 +502,7 @@ map.npc[11]=||do
 	charSetParty(12, 1)
 end
 map.npc[12]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=28, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -528,7 +534,7 @@ map.npc[12]=||do
 	charSetParty(13, 1)
 end
 map.npc[13]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=29, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -560,7 +566,7 @@ map.npc[13]=||do
 	charSetParty(0, 1)
 end
 map.npc[14]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=30, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -592,7 +598,7 @@ map.npc[14]=||do
 	charSetParty(1, 1)
 end
 map.npc[15]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=31, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -624,7 +630,7 @@ map.npc[15]=||do
 	charSetParty(3, 1)
 end
 map.npc[16]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=32, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -656,7 +662,7 @@ map.npc[16]=||do
 	charSetParty(4, 1)
 end
 map.npc[17]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=33, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -688,7 +694,7 @@ map.npc[17]=||do
 	charSetParty(5, 1)
 end
 map.npc[18]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=34, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -720,7 +726,7 @@ map.npc[18]=||do
 	charSetParty(6, 1)
 end
 map.npc[19]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=35, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -752,7 +758,7 @@ map.npc[19]=||do
 	charSetParty(7, 1)
 end
 map.npc[20]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=36, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -784,7 +790,7 @@ map.npc[20]=||do
 	charSetParty(8, 1)
 end
 map.npc[21]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=37, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -816,7 +822,7 @@ map.npc[21]=||do
 	charSetParty(9, 1)
 end
 map.npc[22]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=38, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -848,7 +854,7 @@ map.npc[22]=||do
 	charSetParty(10, 1)
 end
 map.npc[23]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=39, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -880,7 +886,7 @@ map.npc[23]=||do
 	charSetParty(11, 1)
 end
 map.npc[24]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=40, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -912,7 +918,7 @@ map.npc[24]=||do
 	charSetParty(12, 1)
 end
 map.npc[25]=||do
-	_0acaff()	-- common
+	MoveToFaceLeftAtNPC()	-- common
 	sleep(1/2)
 	objScript{objIndex=41, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -973,7 +979,7 @@ map.touch[2]=map.touch[3]:=||do
 end
 
 map.touch[4]=map.touch[5]:=map.touch[6]:=||do
-	_0ac5c1()	-- common
+	CountParty()	-- common
 	if mapFlagGet(418) and mapFlagGet(395) and mapFlagGet(393) then return end
 	flashScreenColor(96)
 	sleep(1/4)

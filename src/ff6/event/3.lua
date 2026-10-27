@@ -9,6 +9,15 @@ local map = {touch={}, npc={}}
 -- BlackjackGround()
 -- used by top of kefka's tower (356, 357)
 
+local commonEvents = require 'ff6.event.common'
+local _0a5e01 = commonEvents!._0a5e01
+local _0a5de7 = commonEvents!._0a5de7
+local _0a5dcc = commonEvents!._0a5dcc
+local _0ac8e1 = commonEvents!._0ac8e1
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local _0ac7fe = commonEvents!._0ac7fe
+
 local AirshipLiftOffPromptFloatingContinent = require 'ff6.event.airship'!.AirshipLiftOffPromptFloatingContinent
 
 -- only used by map3_touch1 / FloatingIslandCinematic

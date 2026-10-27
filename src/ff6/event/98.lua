@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map98_ ----------------
 --- Mt. Kolts: Vargas' Area
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceRightAtNPC = commonEvents!.MoveToFaceRightAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(266) then return end
 	mapFlagSet(266, true)
@@ -34,7 +40,7 @@ map.touch[0]=map.touch[1]:=||do
 end
 
 map.npc[0]=||do
-	_0acad9()
+	MoveToFaceRightAtNPC()
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}

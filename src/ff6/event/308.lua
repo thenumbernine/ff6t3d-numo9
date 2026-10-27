@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map308_ ----------------
 -- Tzen: Inn
 
+local commonEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local RestoreParty = commonEvents!.RestoreParty
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local Return = commonEvents!.Return
+
 map.touch[0]=||do
 	if mapFlagGet(164) then
 		setMap{mapIndex=305, dir=2, pos={0x1c, 0x14}, useStartEvent=true}

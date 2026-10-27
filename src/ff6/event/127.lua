@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map127_ ----------------
 -- Duncan's House: Exterior
 
+local commonEvents = require 'ff6.event.common'
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local _0c0f2e=||do
 	playSound(96)
 	objScript{objIndex=5, cb=|objIndex|do

@@ -5,6 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map391_ ----------------
 -- Cave to the Sealed Gate: Gate
 
+local commonEvents = require 'ff6.event.common'
+local _0b0e1c = commonEvents!._0b0e1c
+local PostBattle = commonEvents!.PostBattle
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0acfbd = commonEvents!._0acfbd
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local espervilleEvents = require 'ff6.event.esperville'
 local _0b38ac = espervilleEvents!._0b38ac
 local _0b3995 = espervilleEvents!._0b3995

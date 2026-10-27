@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map249_ ----------------
 -- Vector: Tiny House
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+local RestoreParty = commonEvents!.RestoreParty
+
 map.touch[0]=||do
 	if mapFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x11, 0x38}, useStartEvent=true}

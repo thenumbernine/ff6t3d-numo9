@@ -5,6 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map221_ ----------------
 -- Zozo: Exterior
 
+local commonEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local PostBattle = commonEvents!.PostBattle
+local Return = commonEvents!.Return
+
+map.npc[18] = commonEvents!.MagiciteGhost
+
 -- only map221
 local _0a961c=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -35,8 +42,6 @@ local _0a962d=||do
 	end}
 	setUserControl(true)
 end
-
-map.npc[18] = require 'ff6.event.common'!.MagiciteGhost
 
 map.npc[7]=||do
 	dialog"Zozo!?\nNever heard of it."

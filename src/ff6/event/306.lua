@@ -5,6 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map306_ ----------------
 -- Tzen: Exterior (WoB)
 
+local commonEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local Return = commonEvents!.Return
+
 local TzenStart = require 'ff6.event.tzen'!.Start
 
 map.start=||do

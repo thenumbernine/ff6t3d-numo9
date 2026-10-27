@@ -5,9 +5,14 @@ local map = {touch={}, npc={}}
 ---------------- map355_ ----------------
 -- Kefka's Tower: Doom/Upper Switch Rooms
 
+local commonEvents = require 'ff6.event.common'
+local PostBattle = commonEvents!.PostBattle
+
 local kefkasTowerEvents = require 'ff6.event.kefkas-tower'
 local _0c17b2 = kefkasTowerEvents!._0c17b2
 local _0c17df = kefkasTowerEvents!._0c17df
+
+map.touch[7] = commonEvents!.SavePoint
 
 -- 355 only
 local _0c12b1=||do
@@ -36,8 +41,6 @@ local _0c1293=||do
 	setMapLayer{layer=2, x=38, y=3, w=3, h=3, data={221, 0, 173, 237, 0, 173, 253, 1, 189}}
 	refreshMapLayerChanges()
 end
-
-map.touch[7] = require 'ff6.event.common'!.SavePoint
 
 map.start=||do
 	changeMapPalette(15, 16)

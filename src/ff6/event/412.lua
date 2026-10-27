@@ -5,7 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map412_ ----------------
 -- Kefka's Tower: Behind Poltergeist
 
-map.touch[1] = require 'ff6.event.common'!.SavePoint
+local commonEvents = require 'ff6.event.common'
+
+map.touch[1] = commonEvents!.SavePoint
 
 map.touch[0]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do

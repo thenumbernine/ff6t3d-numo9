@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map73_ ----------------
 -- Cave to South Figaro: Turtle Room (Terra/Locke/Edgar)
 
+local commonEvents = require 'ff6.event.common'
+local _0ba3ec = commonEvents!._0ba3ec
+
 map.touch[0]=||do
 	if mapFlagGet(177) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do

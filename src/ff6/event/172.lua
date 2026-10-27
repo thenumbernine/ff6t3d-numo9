@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map172_ ----------------
 -- Nikeah: Cafe
 
+local commonEvents = require 'ff6.event.common'
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceRightAtNPC = commonEvents!.MoveToFaceRightAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 local _0a91b1=||do
 	if mapFlagGet(171)
 	or not mapFlagGet(167)
@@ -54,7 +59,7 @@ map.npc[2]=||do
 	dialog"DANCER: Yoo hoo!\nYou handsome thing.\nHow 'bout joining me?\nTee hee!"
 	setCharSwitchFlags(0xde)
 	if mapFlagGet(67) or not mapFlagGet(418) then return end
-	_0acad9()
+	MoveToFaceRightAtNPC()
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}

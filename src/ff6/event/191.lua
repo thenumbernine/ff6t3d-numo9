@@ -5,6 +5,20 @@ local map = {touch={}, npc={}}
 ---------------- map191_ ----------------
 -- Kohlingen: Inn
 
+local commonEvents = require 'ff6.event.common'
+local NotEnoughGP = commonEvents!.NotEnoughGP
+local PartySetNotSolid = commonEvents!.PartySetNotSolid
+local PartySetSolid = commonEvents!.PartySetSolid
+local _0ad015 = commonEvents!._0ad015
+local _0ad00f = commonEvents!._0ad00f
+local InnFadeIn = commentEvents!.InnFadeIn
+local InnNormal = commentEvents!.InnNormal
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local Return = commonEvents!.Return
+local DogBark2 = commonEvents!.DogBark2
+local CountParty = commonEvents!.CountParty
+
 local kohlingenEvents = require 'ff6.event.kohlingen'
 local PlaySongKidsRunThroughTheCity = kohlingenEvents!.PlaySongKidsRunThroughTheCity
 local PlaySongDayAfter = require kohlingenEvents!.PlaySongDayAfter
@@ -223,7 +237,7 @@ map.npc[5]=||do
 		playSong(52)
 		mapFlagSet(460, false)
 	end}
-	_0ac5c1()
+	CountParty()
 	if not mapFlagGet(419) then
 		createObj(9)
 		charSetParty(9, 1)
@@ -342,7 +356,7 @@ end
 
 -- called by map.npc[0] only
 local _0c6feb=||do
-	_0ac5c1()
+	CountParty()
 	if mapFlagGet(419) then
 		--_0c707b
 		dialog"[SHADOW]: Leave me alone…"
@@ -454,6 +468,6 @@ map.npc[0]=||do
 	_0c6feb()
 end
 
-map.npc[1] = require 'ff6.event.common'!.DogBark2
+map.npc[1] = DogBark2
 
 return map

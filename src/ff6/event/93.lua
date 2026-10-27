@@ -5,6 +5,11 @@ local map = {touch={}, npc={}}
 ---------------- map93_ ----------------
 -- Sabin's House: Exterior
 
+local commonEvents = require 'ff6.event.common'
+local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
+local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+
 map.npc[0]=||do
 	if mapFlagGet(496) then return end
 	MoveToFaceUpAtNPC()
