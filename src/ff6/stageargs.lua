@@ -42,6 +42,9 @@ return |stageArgs|do
 			stage.doors = doors
 			local treasures = table()
 			stage.treasures = treasures
+
+			local mapFuncs = pcall(require, 'ff6.event.'..mapIndex) -> (|a,b| a and b)
+
 			for _,so in ipairs(spawnObjs) do
 				so = table.union({}, so)
 				local cl = so.class
@@ -75,8 +78,8 @@ return |stageArgs|do
 					-- keep track of this for the sake of push/pop object-scripts when you talk to this npc
 					ent.npcIndex = npcIndex
 
-					local mapFuncs = require('ff6.event.'..mapIndex)
-					local npcCB = mapFuncs.npc[npcIndex]
+					--local npcCB = mapFuncs?.npc[npcIndex]
+					local npcCB = mapFuncs and mapFuncs.npc[npcIndex]
 					if npcCB then
 						ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
 					end
@@ -102,7 +105,7 @@ return |stageArgs|do
 					local touchIndex = so!.touchIndex
 					so.touchIndex = nil
 
-					local mapFuncs = require('ff6.event.'..mapIndex)
+					-- if there's a touch-trigger then there has to be a script for it
 					local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
 					so.onPlayerTouch = |...| stageEnv.mapTouch(touchCB, ...)
 
