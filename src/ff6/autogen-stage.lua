@@ -43,7 +43,6 @@ AutogenStage.initData = |:, args|do
 	self.size = args!.size -> (|size| vec3(size![1], size![2], 0))
 	local aux = mapAuxInfo![1+self!.originalIndex]
 	self.aux = aux
-	self.drawWrap = true -- args.drawWrap
 
 	-- fill in missing layers with our temp tilempa
 	-- don't bother with 0,1,2 because they are 256x256 so I'd need 2 temp tilemaps for them
@@ -274,14 +273,6 @@ type==8 <-> "disabled"
 	local view = client.view
 	local viewX, viewY = view.center.x, view.center.y
 	local sizeX, sizeY = self.size.x, self.size.y
-
-	-- proper way to get bounds:
-	-- inverse-project 4 corners of the screen into tilemap space to determine tilemap coords
-	-- ofc if the top of the view is inclined past horizon, these will be infinite
-	if self.drawWrap then
-		tbasex = math.round(viewX / sizeX)
-		tbasey = math.round(viewY / sizeY)
-	end
 
 	--[[
 	when pos = 145.5, 65.75
