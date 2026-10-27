@@ -7,6 +7,8 @@ local map = {touch={}, npc={}}
 
 local map162_start = require 'ff6.event.162'!.start
 
+map.npc[3] = require 'ff6.event.common'!.DogBark2
+
 map.touch[1]=||do
 	if not mapFlagGet(190) or mapFlagGet(191) then return end
 	if mapFlagGet(659) then return end
@@ -136,7 +138,5 @@ map.npc[1]=||do
 		dialog"I want to get better!\nI want to see Lola…"
 	end
 end
-
-map.npc[3] = require 'ff6.event.common'!.DogBark2
 
 return map

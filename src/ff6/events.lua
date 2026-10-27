@@ -15,7 +15,7 @@ local env = require 'ff6.events-env'
 
 -- for now merge common into events fenv
 -- includes GameOver which loads map 5
-table.union(env, require 'ff6.event.common')
+--table.union(env, require 'ff6.event.common')
 
 -- this has the playback of maps 23, 20, 244, 18, 19
 --require 'ff6.event.start'(env)

@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Thamasa: Relic Shop
 
 local thamasaEvents = require 'ff6.event.thamasa'
-local IveNeverSeenYouBefore = !.IveNeverSeenYouBefore
+local IveNeverSeenYouBefore = thamasaEvents!.IveNeverSeenYouBefore
 
 map.touch[0]=||do
 	if mapFlagGet(164) then

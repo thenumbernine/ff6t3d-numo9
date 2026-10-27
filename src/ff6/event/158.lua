@@ -5,6 +5,12 @@ local map = {touch={}, npc={}}
 ---------------- map158_ ----------------
 -- Mobliz: Exterior (WoR)
 
+local commonEvents = require'ff6.event.common'
+local DogBark2 = commonEvents!.DogBark2
+
+map.npc[0] = DogBark2
+map.npc[1] = DogBark2
+
 map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(657) then
 		--_0c4af0
@@ -91,9 +97,5 @@ map.start=||do
 		playSong(57)
 	end
 end
-
-local DogBark2 = require'ff6.event.common'!.DogBark2
-map.npc[0] = DogBark2
-map.npc[1] = DogBark2
 
 return map

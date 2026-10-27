@@ -10,6 +10,7 @@ local PostBattle = commonEvents!.PostBattle
 local PartySetNotSolid = commonEvents!.PartySetNotSolid
 local _0acb25 = commonEvents!._0acb25
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local DogBark2 = commonEvents!.DogBark2
 
 map.npc[4] = commonEvents!.DogBark2
 

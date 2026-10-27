@@ -6,6 +6,7 @@ local map = {touch={}, npc={}}
 -- Narshe: Hills Maze (WoB)
 
 local commentEvents = require 'ff6.event.common'
+local _0c9ad5 = commonEvents!._0c9ad5
 local GameOver = commonEvents!.GameOver
 local RestoreParty = commonEvents!.RestoreParty
 local _0acca4 = commonEvents!._0acca4

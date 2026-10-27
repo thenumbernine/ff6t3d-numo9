@@ -12,7 +12,7 @@ local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
 local _0ac7fe = commonEvents!._0ac7fe
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
-local _0ad05b = require 'ff6.event.figaro-castle'.!_0ad05b
+local _0ad05b = require 'ff6.event.figaro-castle'!._0ad05b
 
 local map55_npc7 = require 'ff6.event.55'.npc![7]
 

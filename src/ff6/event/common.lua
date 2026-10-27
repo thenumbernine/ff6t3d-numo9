@@ -1238,6 +1238,8 @@ M.Chest_Monster=||do
 	fadeIn()
 end
 
+-- run this from global when it does a map random battle?
+-- that way it tests for fail and runs GameOver if it happens?
 M.RandomBattle=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -1278,6 +1280,7 @@ M.TentAnimation=||do
 	sleep(1)
 	for i=1,3 do M._0ac7fe() end
 end
+
 M.Tent=||do
 	M.TentAnimation()
 end
@@ -1286,6 +1289,29 @@ M.WorldTent=||do	-- worldScript
 	fadeOut()
 	sleep(2/60)
 	setMap{mapIndex=3, setParentMap=true, zUpper=true, dir=0, pos={0x08, 0x08}}
+end
+
+-- this versus WorldTent?
+-- this one is assigned to map[3].touch[0]...
+M.TentAnimationWorld = ||do
+	mapFlagSet(450, false)
+	playSong(184)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+		sleep(6/15)
+		objAction(objIndex, 39, false)
+	end}
+	M._0acfbd()
+	waitForSPC(3)
+	fadeInPrevSong(16)
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objAction(objIndex, 9, false)
+	end}
+	sleep(1)
+	for i=1,3 do M._0ac7fe() end
+	sleep(1/2)
+	setMap{mapIndex=510, zUpper=true, dir=2, pos={0x00, 0x00}}
+	endScript()
 end
 
 --_0b6abf

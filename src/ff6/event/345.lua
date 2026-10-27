@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Thamasa: Armory
 
 local thamasaEvents = require 'ff6.event.thamasa'
-local IveNeverSeenYouBefore = !.IveNeverSeenYouBefore
+local IveNeverSeenYouBefore = thamasaEvents!.IveNeverSeenYouBefore
 
 map.start = thamasaEvents!.Start
 

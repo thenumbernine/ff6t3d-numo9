@@ -13,6 +13,9 @@ local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExc
 local DogBark = commonEvents!.DogBark
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
+map.npc[6] = DogBark
+map.npc[8] = DogBark
+
 -- called by map.start, map.npc[3], map.npc[17]
 local _0b6a77=||do
 	changeBackgroundPalette{func=1, color=7, intensity=3, 1, 15}
@@ -381,10 +384,6 @@ local _0bcfce=||do
 	fadeIn(8)
 	waitForFade()
 end
-
-
-map.npc[6] = DogBark
-map.npc[8] = DogBark
 
 map.touch[0]=map.touch[1]:=||do
 	if mapFlagGet(164) then

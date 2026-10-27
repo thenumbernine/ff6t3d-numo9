@@ -21,7 +21,9 @@ local CountParty = commonEvents!.CountParty
 
 local kohlingenEvents = require 'ff6.event.kohlingen'
 local PlaySongKidsRunThroughTheCity = kohlingenEvents!.PlaySongKidsRunThroughTheCity
-local PlaySongDayAfter = require kohlingenEvents!.PlaySongDayAfter
+local PlaySongDayAfter = kohlingenEvents!.PlaySongDayAfter
+
+map.npc[1] = DogBark2
 
 map.npc[5]=||do
 	MoveToFaceUpAtNPC()
@@ -467,7 +469,5 @@ map.npc[0]=||do
 	sortObjects()
 	_0c6feb()
 end
-
-map.npc[1] = DogBark2
 
 return map

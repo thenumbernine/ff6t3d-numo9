@@ -6,6 +6,7 @@ local map = {touch={}, npc={}}
 -- Narshe: Weapon Shop
 
 local commonEvents = require 'ff6.event.common'
+local _0c9ad5 = commonEvents!._0c9ad5
 local _0acfbd = commonEvents!._0acfbd
 
 -- also map94_touch5, map94_touch6, map94_touch7, map162_touch1,

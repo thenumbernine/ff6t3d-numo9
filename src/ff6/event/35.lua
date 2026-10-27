@@ -6,6 +6,7 @@ local map = {touch={}, npc={}}
 -- Narshe: Cliffs (WoR)
 
 local commonEvents = require 'ff6.event.common'
+local _0c9ad5 = commonEvents!._0c9ad5
 local PostBattle = commonEvents!.PostBattle
 
 local LandFromFall = require 'ff6.event.umaros-cave'!.LandFromFall

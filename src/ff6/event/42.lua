@@ -6,6 +6,7 @@ local map = {touch={}, npc={}}
 -- Narshe Tritoch Mines Intro
 
 local commonEvents = require 'ff6.event.common'
+local _0c9ad5 = commonEvents!._0c9ad5
 local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
 
 map.touch[0]=||do

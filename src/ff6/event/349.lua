@@ -15,6 +15,12 @@ local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 local DogBark = commonEvents!.DogBark
 
+map.start = require 'ff6.event.thamasa'!.Start
+
+map.npc[4] = DogBark
+map.npc[7] = DogBark
+map.npc[22] = DogBark
+
 local _0b7d34=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		sleep(4/15)
@@ -40,12 +46,6 @@ local _0b7d34=||do
 		objSetDir(objIndex, 0)
 	end}
 end
-
-map.start = require 'ff6.event.thamasa'!.Start
-
-map.npc[4] = DogBark
-map.npc[7] = DogBark
-map.npc[22] = DogBark
 
 map.npc[11]=||do
 	dialog("GUNGHO: Oooh…cough, cough…", {bottomOfScreen=true})

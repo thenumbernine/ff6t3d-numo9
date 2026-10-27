@@ -5,10 +5,13 @@ local map = {touch={}, npc={}}
 ---------------- map344_ ----------------
 -- Thamasa: Exterior (WoR)
 
+local commonEvents = require 'ff6.event.common'
+
+map.npc[9] = commonEvents!.DogBark
+
 local map340 = require 'ff6.event.340'
 
 map.start = map340!.start
-
 map.npc[5] = map340.npc![17]
 map.npc[1] = map340.npc![8]
 map.npc[6] = map340.npc![18]
@@ -16,8 +19,6 @@ map.npc[2] = map340.npc![9]
 map.npc[3] = map340.npc![10]
 map.npc[4] = map340.npc![11]
 map.touch[0] = map340.touch![0]
-
-map.npc[9] = require 'ff6.event.common'!.DogBark
 
 map.touch[1]=||do
 	setCharSwitchFlags(0xde)

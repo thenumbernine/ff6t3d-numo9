@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map406_ ----------------
 -- Ancient Castle: Interior
 
+local commonEvents = require 'ff6.event.common'
+local _0c9ad5 = commonEvents!._0c9ad5
+
 map.start=||do
 	changeMapPalette(14, 21)
 	tintColors(7, 224, 239)

@@ -6,6 +6,7 @@ local map = {touch={}, npc={}}
 -- Ancient Castle: Library/Basement
 
 local commonEvents = require 'ff6.event.common'
+local _0c9ad5 = commonEvents!._0c9ad5
 local _0c1f9f = commonEvents!._0c1f9f
 local PostBattle = commonEvents!.PostBattle
 local PartySetNotSolid = commonEvents!.PartySetNotSolid

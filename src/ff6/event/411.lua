@@ -6,6 +6,7 @@ local map = {touch={}, npc={}}
 -- Kefka's Tower: Final Switch Room
 
 local commonEvents = require 'ff6.event.common'
+local _0c9ad5 = commonEvents!._0c9ad5
 local _0ad033 = commonEvents!._0ad033
 local _0ac8e1 = commonEvents!._0ac8e1
 local PostBattle = commonEvents!.PostBattle

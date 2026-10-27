@@ -10,6 +10,9 @@ local Return = commonEvents!.Return
 local BirdChirp = commonEvents!.BirdChirp
 local DogBark2 = commonEvents!.DogBark2
 
+map.npc[3] = DogBark2
+map.npc[4] = DogBark2
+
 map.npc[17]=||do
 	if not mapFlagGet(471) then return BirdChirp() end
 	mapFlagSet(471, false)
@@ -496,8 +499,5 @@ end
 map.npc[19]=||do
 	dialog"I used to be a thief. I climbed the tower of Kefka's followers, in spite of the danger.[CLEAR]But I got hurt, and had to turn back after the first treasure room…"
 end
-
-map.npc[3] = DogBark2
-map.npc[4] = DogBark2
 
 return map
