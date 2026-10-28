@@ -167,13 +167,12 @@ UnitWindow.refresh = |:|do
 										client = client,
 										refresh = ||do
 											local skillsForThisJob = table.filteri(skills, |skill| skill.job == job)
-print('for job', job.name, 'found skills', #skillsForThisJob)
 											skillWin:setLines(
 												skillsForThisJob
 												:mapi(|skill|do
 													local price = skill.price or 0
 													return {
-														text = skill.name..': '..price,
+														text = price..': '..skill.name,
 														-- if it's already learned then disable it
 														disabled = || ent.skillsUnlocked[skill.name],
 														cantSelect = ent.skillsUnlocked[skill.name],
