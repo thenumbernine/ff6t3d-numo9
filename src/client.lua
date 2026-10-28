@@ -1014,11 +1014,6 @@ Client.render = |:|do
 
 	self.drawThreads:update()
 
-	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
-	poke(ramaddr'HD2DFlags', 0)
-
-	Lights:endFrame()
-
 	if not updateLightsThisFrame then
 		-- not updating the lights?  then set all light flags to just enabled-for-calculations (clearing the update-depth-texture flag)
 		--local LightEnabledFlags_updateDepthTex = 2
@@ -1028,6 +1023,15 @@ Client.render = |:|do
 			poke(lightAddr + Lights.lightEnabledOffset, LightEnabledFlags_updateCalcs)
 		end
 	end
+
+	flushHD2D()	-- call flush before clearing HD2D flags
+
+	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
+	poke(ramaddr'HD2DFlags', 0)
+
+	Lights:endFrame()
+	blend(-1)
+
 
 	-- should we store battles in stage?
 	-- should we draw battle borders at all?
@@ -1180,7 +1184,8 @@ Client.render = |:|do
 --]]
 
 	-- end of update, after GUI, turn on DoF and HDR so the post pass will apply it (to everything except the GUI)
-	poke(ramaddr'HD2DFlags', HD2DFlags_useDoF | HD2DFlags_useHDR)
+	-- not needed anymore, only needs to be set before calling flushHD2D()
+	--poke(ramaddr'HD2DFlags', HD2DFlags_useDoF | HD2DFlags_useHDR)
 end
 
 Client.closeAllWindows = |:|do
