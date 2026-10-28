@@ -141,11 +141,11 @@ UnitWindow.refresh = |:|do
 				local jobInfo = ent.jobInfo[job.name]
 				if jobInfo and jobInfo.unlocked then
 					return {
-						text = padright(job.name..': '..jobInfo.jp, 10 + 6),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
+						text = padright(jobInfo.jp..': '..job.name, 10 + 6 + 6),	-- 10 letter names + 2 8x8 tiles x 3 chars wide ... plus 6 for the jp #
 						onDraw = |:, x, y, sel|do
 							drawJob(
 								job,
-								((jobWin.border.min.x + 1) << 3) + (10<<3) + ((y % 3) << 4),
+								((jobWin.border.min.x + 1) << 3) + (16<<3) + ((y % 3) << 4),
 								y,
 								sel and 'cheer' or 'stand'
 							)

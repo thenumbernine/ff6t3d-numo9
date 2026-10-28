@@ -257,7 +257,7 @@ BattleEnt.init = |:,args|do
 --]]
 	self.jobInfo = args.jobInfo or {}
 	for _,job in ipairs(jobs) do
-		self.jobInfo[job.name] = {}
+		self.jobInfo[job.name] ??= {}
 	end
 
 --[[

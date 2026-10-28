@@ -438,9 +438,11 @@ fieldstack:remove()
 				-- ... to o.ents[entIndex].jobInfo[job.name].jp
 				srcent.jobInfo = table.mapi(jobs, |job,jobIndex|do
 					local jp = o.entJobInfo[i].jobInfo[jobIndex].i
+					local unlocked = 0 ~= jp & 0x8000
+					jp &= 0x7fff
 					return {
-						unlocked = 0 ~= jp & 0x8000,
-						jp = jp & 0x7fff,
+						unlocked = unlocked,
+						jp = jp,
 					}, job.name
 				end):setmetatable(nil)
 
