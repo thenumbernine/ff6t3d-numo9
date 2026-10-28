@@ -62,10 +62,11 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 	performSkill = |:, args| args.battle:castSpell(args.ent, args.tile, args.subskill.spell, args.skill),
 }
 
-local createJumpSkill = |name, numJumps, area| do
+local createJumpSkill = |name, jobName, numJumps, area| do
 	area ??= {0,1}
 	return {
 		name = name,
+		job = jobName,
 		type = 'active',
 		getTargetRange = |:, args| {8,8},
 		getTargetArea = |:, args| area,
@@ -110,8 +111,11 @@ local skills = table{
 		end,
 	},
 
+	{name='Defend', type='active'},	-- always allow defend?
+
 	{
 		name = 'X-Fight',
+		job = 'Samurai',
 		type = 'active',
 		getTargetRange = |:, args| {1,3},
 		performSkill = |:, args| do
@@ -122,8 +126,9 @@ local skills = table{
 			end
 		end,
 	},
-	createJumpSkill('Jump', 1),
-	createJumpSkill('X-Jump', 4, {2,99}),
+	-- dragoon really?
+	createJumpSkill('Jump', 'Knight', 1),
+	createJumpSkill('X-Jump', 'Knight', 4, {2,99}),
 	{
 		name = 'Item',
 		job = 'Chemist',
@@ -150,6 +155,7 @@ local skills = table{
 	},
 	{
 		name='Steal',
+		job = 'Thief',
 		type = 'active',
 
 		price = 150,
@@ -171,6 +177,7 @@ local skills = table{
 	},
 	{
 		name='Capture',
+		job = 'Thief',
 		type = 'active',
 
 		getTargetTiles = |:, args|
@@ -201,6 +208,7 @@ local skills = table{
 	{
 		-- er ... need more callbacks: "Morph" goes to "Revert" when you have the attribute set
 		name='Morph',
+		job = 'BlackMage', -- terra is set to BlackMage so ... but I should assoc this iwth job 'Esper'?
 		type='active',
 		getName = |:, args|
 			args.ent:hasAttribute'Morphed'
@@ -297,6 +305,7 @@ local skills = table{
 	},
 	{
 		name = 'GP Rain',
+		job = 'Gambler',
 		type = 'active',
 		getTargetRange = |:, args| {3,3},
 		getTargetArea = |:, args| {2,2},
@@ -318,6 +327,7 @@ local skills = table{
 	},
 	{
 		name = 'Runic',
+		job = 'TimeMage',	-- celes is set to time mage, so meh? but i should put Runic somewhere else, like Magitek? MagiKnight?
 		type = 'active',
 		-- make sure the horz range here lines up with the horz range in Attributes.Runic
 		getTargetArea = |:, args| {2,99},
@@ -327,6 +337,7 @@ local skills = table{
 	},
 	{
 		name = 'Possess',	-- TODO charm target .. and dont kill the ghost (like that one other monster skill)
+		job = 'Ghost',
 		type = 'active',
 		rangeExcludesCaster = true,
 		getTargetRange = |:, args| {1,99},
@@ -349,46 +360,55 @@ local skills = table{
 
 	{
 		name = 'Two Swords',
+		job = 'Samurai',
 		type = 'passive',
 		attributes = {'TwoSwords'},
 	},
 	{
 		name = 'Spells Cost Half',
+		job = 'BlueMage',
 		type = 'passive',
 		attributes = {'SpellsCostHalf'},
 	},
 	{
 		name = 'Spells Cost One',
+		job = 'BlackMage',
 		type = 'passive',
 		attributes = {'SpellsCostOne'},
 	},
 	{
 		name = 'Raise Steal Rate',
+		job = 'Thief',
 		type = 'passive',
 		attributes = {'RaiseStealRate'},
 	},
 	{
 		name = 'Raise Magic Damage',
+		job = 'BlackMage',
 		type = 'passive',
 		attributes = {'RaiseMagicDamage'},
 	},
 	{
 		name = 'Raise Phys Damage',
+		job = 'Monk',
 		type = 'passive',
 		attributes = {'RaisePhysDamage'},
 	},
 	{
 		name = 'Sniper Sight',
+		job = 'Ninja',
 		type = 'passive',
 		attributes = {'SniperSight'},
 	},
 	{
 		name = 'Raise Vigor',
+		job = 'Engineer',
 		type = 'passive',
 		attributes = {'RaiseVigor'},
 	},
 	{
 		name = 'Counter',	-- Black Belt
+		job = 'Samurai',
 		type = 'passive',
 		attributes = {'Counter'},
 	},
@@ -401,6 +421,7 @@ local skills = table{
 	-- TODO condition for when to even allow this ... only on veldt...
 	{
 		name = 'Leap',
+		job = 'Trainer',
 		type = 'active',
 		performSkill = |:, args|do
 			args.battle?:setGauLeapFlags()	-- TODO this should be written as `args.battle:setGauLeapFlags?()`
@@ -420,6 +441,7 @@ local skills = table{
 
 	{
 		name='Sketch',
+		job = 'Artist',
 		type='active',
 		range = {3, 99},
 		performSkill = |:, args|do
@@ -449,6 +471,7 @@ local skills = table{
 
 	{
 		name = 'Rage',
+		job = 'Trainer',
 		type = 'active',
 		range = {3, 99},
 		performSkill = |:, args|do
@@ -497,12 +520,11 @@ local skills = table{
 	},
 
 -- TODO:
-	{name='Control', type='active'},
-	{name='Mimic', type='active'},
-	{name='Defend', type='active'},
-	{name='X Magic', type='active'},
-	{name='Health', type='active'},
-	{name='Shock', type='active'},
+	{name='Control', job='Artist', type='active'},
+	{name='Mimic', job='Mime', type='active'},
+	{name='X Magic', job='TimeMage', type='active'},
+	{name='Health', job='WhiteMage', type='active'},
+	{name='Shock', job='HolyKnight', type='active'},
 
 	--[[
 	artifact skills turned fft...

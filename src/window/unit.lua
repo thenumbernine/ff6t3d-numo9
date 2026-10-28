@@ -133,65 +133,75 @@ UnitWindow.refresh = |:|do
 	lines:insert{
 		text = 'Learn',
 		onSelect = ||do
+			local first = true
 			local jobWin
-
-			local currentLine
-			local lines = table.mapi(jobs, |job, i, t|  do
-				if job == ent.job then currentLine = #t+1 end
-				local jobInfo = ent.jobInfo[job.name]
-				if jobInfo and jobInfo.unlocked then
-					return {
-						text = padright(jobInfo.jp..': '..job.name, 10 + 6 + 6),	-- 10 letter names + 2 8x8 tiles x 3 chars wide ... plus 6 for the jp #
-						onDraw = |:, x, y, sel|do
-							drawJob(
-								job,
-								((jobWin.border.min.x + 1) << 3) + (16<<3) + ((y % 3) << 4),
-								y,
-								sel and 'cheer' or 'stand'
-							)
-						end,
-						disabled = || not jobInfo.unlocked,	-- can you unlock job skills on a job that's not unlocked?
-						onSelect = ||do
-							-- open skills window
-
-							local skillWin
-							skillWin = Window{
-								skills
-								:filteri(|skill| skill.job == job)
-								:mapi(|skill|do
-									local price = skill.price or 0
-									return {
-										text = skill.name..': '..price,
-										-- if it's already learned then disable it
-										disabled = || ent.skillsUnlocked[skill.name],
-										cantSelect = ent.skillsUnlocked[skill.name],
-										onSelect = ||do
-											-- see if we have the jp, if so then subtract and unlock
-											if jobInfo.jp >= price then
-												jobInfo.jp -= price
-												ent.skillsUnlocked[skill.name] = true
-											end
-										end,
-									}
-								end),
-							}
-
-							jobWin:close()
-							self:refresh()
-						end,
-					}, #t+1
-				end
-			end)
-
 			jobWin = Window{
 				client = client,
-				currentLine = currentLine,
-				lines = lines,
 				pos = vec2(
 					self.border.min.x + 1,
 					1
 				),
+				refresh = ||do
+					jobWin:setLines(table.mapi(jobs, |job, i, t|  do
+						-- init cursor on current job
+						if first and job == ent.job then self.currentLine = #t+1 end
+
+						local jobInfo = ent.jobInfo[job.name]
+						if jobInfo and jobInfo.unlocked then
+							return {
+								text = padright(jobInfo.jp..': '..job.name, 10 + 6 + 6),	-- 10 letter names + 2 8x8 tiles x 3 chars wide ... plus 6 for the jp #
+								onDraw = |:, x, y, sel|do
+									drawJob(
+										job,
+										((jobWin.border.min.x + 1) << 3) + (16<<3) + ((y % 3) << 4),
+										y,
+										sel and 'cheer' or 'stand'
+									)
+								end,
+								disabled = || not jobInfo.unlocked,	-- can you unlock job skills on a job that's not unlocked?
+								onSelect = ||do
+									-- open skills window
+
+									local skillWin
+									skillWin = Window{
+										client = client,
+										refresh = ||do
+											local skillsForThisJob = table.filteri(skills, |skill| skill.job == job)
+print('for job', job.name, 'found skills', #skillsForThisJob)
+											skillWin:setLines(
+												skillsForThisJob
+												:mapi(|skill|do
+													local price = skill.price or 0
+													return {
+														text = skill.name..': '..price,
+														-- if it's already learned then disable it
+														disabled = || ent.skillsUnlocked[skill.name],
+														cantSelect = ent.skillsUnlocked[skill.name],
+														onSelect = ||do
+															-- see if we have the jp, if so then subtract and unlock
+															if jobInfo.jp >= price then
+																jobInfo.jp -= price
+																ent.skillsUnlocked[skill.name] = true
+
+																jobWin:refresh()	-- since it has jp on it
+																skillWin:refresh()	-- since it has jp on it
+																self:refresh()
+															end
+														end,
+													}
+												end)
+											)
+										end,
+									}
+									skillWin:refresh()
+								end,
+							}, #t+1
+						end
+					end))
+					first = nil
+				end,
 			}
+			jobWin:refresh()
 		end,
 	}
 
