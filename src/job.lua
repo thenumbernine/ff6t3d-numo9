@@ -1,6 +1,8 @@
 -- job.lua is the class, jobs.lua is the list
 local class = require 'ext.class'
 
+local getJobLevelForTotalJP = require 'util'.getJobLevelForTotalJP
+
 local Job = class()
 
 Job.price = 1500
@@ -15,17 +17,17 @@ Job.getEquippableSkills = |:|do
 	return skills
 end
 
--- TODO this needs getJobLevelForTotalJP to be defined somewhere...
-Job.prereqFulfilled = |:,unit|do
+Job.prereqFulfilled = |:,ent|do
 	if self.prereq then
-		if not unit then return false end
+		if not ent then return false end
 		for jobname, level in pairs(self.prereq) do
-			local jobInfo = unit.jobInfo[jobname]
+			local jobInfo = ent.jobInfo[jobname]
 			if not jobInfo then return false end
 			if getJobLevelForTotalJP(jobInfo.totalJP) < level then return false end
 		end
+		return true
 	end
-	return true
+	-- if there's no .prereq then don't unlock
 end
 
 return Job

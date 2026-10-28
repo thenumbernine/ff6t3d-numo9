@@ -152,6 +152,8 @@ local skills = table{
 		name='Steal',
 		type = 'active',
 
+		price = 150,
+
 		getTargetTiles = |:, args|
 			args.battle:calcNeighborTiles(args.ent.standPos)
 				:mapi(|tileInfo| tileInfo.pos)

@@ -7,6 +7,7 @@ local elements = require 'dbgen'.elements
 local Entity = require 'entity'
 local dirForIndex = require 'util'.dirForIndex
 local fork = require 'util'.fork
+local getJobLevelForTotalJP = require 'util'.getJobLevelForTotalJP
 local hpOnLevelUp = require 'charstats'.hpOnLevelUp
 local mpOnLevelUp = require 'charstats'.mpOnLevelUp
 local expForLevelUp = require 'charstats'.expForLevelUp
@@ -244,8 +245,30 @@ BattleEnt.init = |:,args|do
 		end
 	end
 
+--[[
+	ent.jobInfo = {
+		[job name] = {
+			unlocked = true|nil,
+			jp = number,
+			-- job level is calculated by jp
+		},
+		...
+	}
+--]]
 	self.jobInfo = args.jobInfo or {}
+	for _,job in ipairs(jobs) do
+		self.jobInfo[job.name] = {}
+	end
+
+--[[
+	ent.skillsUnlocked = {
+		[skill name] = true|nil,
+		[skill name/subskill name] = true|nil,
+		...
+	}
+--]]
 	self.skillsUnlocked = args.skillsUnlocked or {}
+
 	self:prepJobInfos()
 
 	self.job = args.job or jobs.Knight
@@ -304,19 +327,19 @@ BattleEnt.init = |:,args|do
 
 	BattleEnt.super.init(self, args)
 
--- [[ cheat for now
-for _,job in ipairs(jobs) do
-	self:getJobInfo(job.name).unlocked = true
---trace('job', job.name, 'has', #job.skills, 'skills')
-	for _,skill in ipairs(job.skills) do
---trace('unlocking', skill!.name)
-		self.skillsUnlocked[skill!.name] = true
-		for _,subskill in ipairs(skill.subskills or {}) do
-			self.skillsUnlocked[skill.name..'/'..subskill.name] = true
+	--[[ cheat for now, unlock all skills
+	for _,job in ipairs(jobs) do
+		self:getJobInfo(job.name).unlocked = true
+	--trace('job', job.name, 'has', #job.skills, 'skills')
+		for _,skill in ipairs(job.skills) do
+	--trace('unlocking', skill!.name)
+			self.skillsUnlocked[skill!.name] = true
+			for _,subskill in ipairs(skill.subskills or {}) do
+				self.skillsUnlocked[skill.name..'/'..subskill.name] = true
+			end
 		end
 	end
-end
---]]
+	--]]
 
 	-- stupid follow hack
 	self.followMax = 50
@@ -1047,10 +1070,6 @@ BattleEnt.setSkill = |:, field, skill| do
 	self:checkEquip()
 	self:checkAttributes()
 end
-
-
--- TODO this needs getJobLevelForTotalJP to be defined somewhere...
-local getJobLevelForTotalJP=|totalJPForJob| 0
 
 -- TODO spill over 1/4 jp here, or the calling function?
 BattleEnt.addJP = |:, deltaJP, job| do

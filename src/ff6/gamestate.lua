@@ -391,6 +391,22 @@ end
 		end
 	end
 
+	if value
+	and flagIndex >= mapFlagIndex.charInitFlags
+	and flagIndex < mapFlagIndex.charInitFlags + 14
+	then
+		-- if we are unlocking a character
+		-- then unlock its jobs in other characters too
+		for _,ent in ipairs(client.ents) do
+			-- my current way of doing this is finding the job with the matching sprite and unlock it
+			-- go by the base char stats' sprite instead
+			local i = 1 + flagIndex - mapFlagIndex.charInitFlags
+			local charBaselineStats = require 'charstats'!.charBaselineStats
+			local job = charBaselineStats[i].job
+			ent.jobInfo[job.name].unlocked = true
+		end
+	end
+
 	-- after setting check
 	if flagIndex == mapFlagIndex.enablePartySwitching then
 		for i=1,numSwitchingParties do

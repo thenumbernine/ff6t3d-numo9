@@ -26,6 +26,15 @@ local eventVarsSize = 8
 local numTimers = 4
 -- TODO battleFormationFlagSize = 64
 
+-- save the number here separately so i have to manually update this,
+-- so that adding new jobs doesn't automatically corrupt save files
+local numJobsSaved = 24
+
+-- same as jobs, hardcode the # here so i don't accidentally bump it and corrupt the files
+local numSkillsSaved = 43
+local numSkillUnlockBytes = math.ceil(numSkillsSaved/8)
+
+
 --[[
 what to save?
 
@@ -251,7 +260,41 @@ xpcall(||do
   },
   size=463,
 },
-{name="done", ofs=4854, size=0},
+{
+  name="entJobInfo",
+  ofs=4854,
+  count=32,
+  fields={
+    {
+      name="jobInfo",
+      ofs=0,
+      count=24,
+      fields={
+        {name="i", ofs=0, size=2},
+      },
+      size=2,
+    },
+  },
+  size=48,
+},
+{
+  name="skillsUnlocked",
+  ofs=6390,
+  count=32,
+  fields={
+    {
+      name="bytes",
+      ofs=0,
+      count=6,
+      fields={
+        {name="i", ofs=0, size=1},
+      },
+      size=1,
+    },
+  },
+  size=6,
+},
+{name="done", ofs=6582, size=0},
 -- END AUTOGEN --
 
 		}
@@ -390,6 +433,30 @@ fieldstack:remove()
 				srcent.spriteIndex = nil
 
 				srcent.stage = srcent.stage > 0 and loadStage(srcent.stage, self) or nil
+
+				-- convert from o.entJobInfo[entIndex].jobInfo[jobIndex].i
+				-- ... to o.ents[entIndex].jobInfo[job.name].jp
+				srcent.jobInfo = table.mapi(jobs, |job,jobIndex|do
+					local jp = o.entJobInfo[i].jobInfo[jobIndex].i
+					return {
+						unlocked = 0 ~= jp & 0x8000,
+						jp = jp & 0x7fff,
+					}, job.name
+				end):setmetatable(nil)
+
+				-- convert from o.skillsUnlocked[entIndex].bytes[byte].i
+				-- ... to o.ents[entIndex].skillsUnlocked[skill.name]
+				srcent.skillsUnlocked = {}
+				for by=0,numSkillUnlockBytes-1 do
+					for bi=0,7 do
+						local skill = skills[1 + (bi | (by << 3))]
+						if skill then
+							if 0 ~= (1 << 7) & o.skillsUnlocked[i].bytes[1+by].i then
+								srcent.skillsUnlocked[skill.name] = true
+							end
+						end
+					end
+				end
 
 				srcent.standPos = vec3(srcent.posx, srcent.posy, srcent.posz)
 				srcent.onAct = BattleEnt.recruitableOnAct
@@ -760,7 +827,6 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 			reportstructend'backpack'
 		end
 
-		-- [[
 		reportstructbegin('gameState', 1)
 
 		-- this is saved from client.stage, but loaded into both client.stage
@@ -823,7 +889,51 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 		end
 
 		reportstructend'gameState'
-		--]]
+
+		-- now save everyone's unlocked jobs and jp
+		for i=1,Client.maxTeamSize do
+			reportstructbegin('entJobInfo', Client.maxTeamSize)
+			local ent = client.ents[i]
+			for j=1,numJobsSaved do
+				reportstructbegin('jobInfo', numJobsSaved)
+				local job = jobs[j]
+				local jp = 0
+				if ent and job then
+					local jobInfo = ent.jobInfo[job.name]
+					if jobInfo then
+						jp = math.floor(math.max(0, jobInfo.jp or 0))	-- no negative jp so far (i'm gonna use high bit for unlocked or not)
+						if jobInfo.unlocked then
+							-- what's our jp max? 8 bits? 16 bits? 24 bits? 32 bits?
+							jp |= 0x8000
+						end
+					end
+				end
+				pushword(jp, 'i')
+				reportstructend'jobInfo'
+			end
+			reportstructend'entJobInfo'
+		end
+		-- and save everyone's unlocked skills
+		for i=1,Client.maxTeamSize do
+			reportstructbegin('skillsUnlocked', Client.maxTeamSize)
+			local ent = client.ents[i]
+			for by=0,numSkillUnlockBytes-1 do
+				reportstructbegin('bytes', numSkillUnlockBytes)
+				local x = 0
+				for bi=0,7 do
+					local skill = skills[1+((by<<3) | bi)]
+					if ent
+					and skill
+					and ent.skillsUnlocked[skill.name]
+					then
+						x |= 1 << bi
+					end
+				end
+				pushbyte(x, 'i')
+				reportstructend'bytes'
+			end
+			reportstructend'skillsUnlocked'
+		end
 
 		reportfield('done', 0)
 	end

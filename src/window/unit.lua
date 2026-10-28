@@ -39,6 +39,163 @@ UnitWindow.refresh = |:|do
 	}
 
 	lines:insert{
+		text = 'Skills',
+		onSelect = ||do
+			local skillFieldWin = Window{
+				client = client,
+			}
+
+			local skillFieldIcons = {
+				skillCommand = 'Cmd',
+				skillPassive1 = '  1',
+				skillPassive2 = '  2',
+				skillPassive3 = '  3',
+			}
+
+			local refreshSkillFieldWin
+			refreshSkillFieldWin = || do
+				skillFieldWin:setLines(
+					table{
+						{
+							text = 'Pri: '..(ent.job?.primarySkill?.name or ''),
+							cantSelect = true,
+							disabled = ||true,
+						},
+					}:append(
+						ent.skillFields:mapi(|skillField| {
+							text = skillFieldIcons[skillField]..': '..(ent[skillField] and ent[skillField].name or '-'),
+							onSelect = || do
+								local nullSkill = {name = '-None-'}
+								local skillList = table{nullSkill}
+
+								for _,job in ipairs(jobs) do
+									local jobInfo = ent.jobInfo[job.name]
+									if jobInfo and jobInfo.unlocked then
+										for _,skill in ipairs(job.skills) do
+
+											-- see if we have it equipped anywhere.  if so, hide it.
+											local alreadyEquipped
+											for _,otherSkillField in ipairs(ent.skillFields) do
+												if ent[otherSkillField] == skill then
+													alreadyEquipped = true
+													break
+												end
+											end
+											if not alreadyEquipped then
+												if ent:canSetSkill(skillField, skill) then
+
+													-- only don't put the primary if it's of our current job cuz its already automatically set?
+													--if skill ~= job.primarySkill
+													-- skill equipment restrictions?
+													-- or 'canSetSkill' maybe, like 'canEquip'?
+													--and skillField:sub(6) == skill.type
+													--then
+													if ent.skillsUnlocked[skill.name] then
+														skillList:insert(skill)
+													end
+													--[[ subskills is a FFT thing
+													if skill.subskills then
+														for _,subskill in ipairs(skill.subskills) do
+															skillList:insert(subskill)
+														end
+													end
+													--]]
+												end
+											end
+										end
+									end
+								end
+
+								local skillListWin
+								skillListWin = Window{
+									client = client,
+									lines = skillList:mapi(|skill| do
+										return {
+											text = skill.name,
+											onSelect = ||do
+												ent:setSkill(skillField, skill ~= nullSkill and skill or nil)
+												skillListWin:close()
+												refreshSkillFieldWin()
+											end,
+										}
+									end),
+								}
+							end,
+						})
+					)
+				)
+
+			end
+			refreshSkillFieldWin()
+		end,
+	}
+
+	lines:insert{
+		text = 'Learn',
+		onSelect = ||do
+			local jobWin
+
+			local currentLine
+			local lines = table.mapi(jobs, |job, i, t|  do
+				if job == ent.job then currentLine = #t+1 end
+				local jobInfo = ent.jobInfo[job.name]
+				if jobInfo and jobInfo.unlocked then
+					return {
+						text = padright(job.name..': '..jobInfo.jp, 10 + 6),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
+						onDraw = |:, x, y, sel|do
+							drawJob(
+								job,
+								((jobWin.border.min.x + 1) << 3) + (10<<3) + ((y % 3) << 4),
+								y,
+								sel and 'cheer' or 'stand'
+							)
+						end,
+						disabled = || not jobInfo.unlocked,	-- can you unlock job skills on a job that's not unlocked?
+						onSelect = ||do
+							-- open skills window
+
+							local skillWin
+							skillWin = Window{
+								skills
+								:filteri(|skill| skill.job == job)
+								:mapi(|skill|do
+									local price = skill.price or 0
+									return {
+										text = skill.name..': '..price,
+										-- if it's already learned then disable it
+										disabled = || ent.skillsUnlocked[skill.name],
+										cantSelect = ent.skillsUnlocked[skill.name],
+										onSelect = ||do
+											-- see if we have the jp, if so then subtract and unlock
+											if jobInfo.jp >= price then
+												jobInfo.jp -= price
+												ent.skillsUnlocked[skill.name] = true
+											end
+										end,
+									}
+								end),
+							}
+
+							jobWin:close()
+							self:refresh()
+						end,
+					}, #t+1
+				end
+			end)
+
+			jobWin = Window{
+				client = client,
+				currentLine = currentLine,
+				lines = lines,
+				pos = vec2(
+					self.border.min.x + 1,
+					1
+				),
+			}
+		end,
+	}
+
+	lines:insert{
 		text = 'Job : '..(ent and ent.job and ent.job.name or '-'),
 		onSelect = || do
 			-- TODO "ChooseJobWindow"
@@ -77,88 +234,6 @@ UnitWindow.refresh = |:|do
 					1
 				),
 			}
-		end,
-	}
-	lines:insert{
-		text = 'Skills',
-		onSelect = ||do
-			local skillFieldWin = Window{
-				client = client,
-			}
-
-			local skillFieldIcons = {
-				skillCommand = 'Cmd',
-				skillPassive1 = '1',
-				skillPassive2 = '2',
-				skillPassive3 = '3',
-			}
-
-			local refreshSkillFieldWin
-			refreshSkillFieldWin = || do
-				local lines = ent.skillFields:mapi(|skillField| {
-					text = skillFieldIcons[skillField]..': '..(ent[skillField] and ent[skillField].name or '-'),
-					onSelect = || do
-						local nullSkill = {name = '-None-'}
-						local skillList = table{nullSkill}
-
-						for _,job in ipairs(jobs) do
-							local jobInfo = ent.jobInfo[job.name]
-							if jobInfo and jobInfo.unlocked then
-								for _,skill in ipairs(job.skills) do
-
-									-- see if we have it equipped anywhere.  if so, hide it.
-									local alreadyEquipped
-									for _,otherSkillField in ipairs(ent.skillFields) do
-										if ent[otherSkillField] == skill then
-											alreadyEquipped = true
-											break
-										end
-									end
-									if not alreadyEquipped then
-										if ent:canSetSkill(skillField, skill) then
-
-											-- only don't put the primary if it's of our current job cuz its already automatically set?
-											--if skill ~= job.primarySkill
-											-- skill equipment restrictions?
-											-- or 'canSetSkill' maybe, like 'canEquip'?
-											--and skillField:sub(6) == skill.type
-											--then
-											if ent.skillsUnlocked[skill.name] then
-												skillList:insert(skill)
-											end
-											--[[ subskills is a FFT thing
-											if skill.subskills then
-												for _,subskill in ipairs(skill.subskills) do
-													skillList:insert(subskill)
-												end
-											end
-											--]]
-										end
-									end
-								end
-							end
-						end
-
-						local skillListWin
-						skillListWin = Window{
-							client = client,
-							lines = skillList:mapi(|skill| do
-								return {
-									text = skill.name,
-									onSelect = ||do
-										ent:setSkill(skillField, skill ~= nullSkill and skill or nil)
-										skillListWin:close()
-										refreshSkillFieldWin()
-									end,
-								}
-							end),
-						}
-					end,
-				})
-
-				skillFieldWin:setLines(lines)
-			end
-			refreshSkillFieldWin()
 		end,
 	}
 

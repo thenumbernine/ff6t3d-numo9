@@ -337,3 +337,11 @@ pruning old data:
 
 - one time, when loading in map #50 right before flashback, view was missing.  idk why., couldn't reproduce since.
 - some times in map #51 during 3-party moogle fight, sometimes monsters will start or walk way off course...
+
+--------------------------------------------------------------------- TODO LIST RESET AGAIN AGAIN ---------------------------------------------------------------------
+
+Ok Jobs Jobs Jobs...
+What do we have to keep track of per ent?
+- skills unlocked (paid for with JP)
+- jobs will unlock automatically if they are based on prereqs
+- each job will have its respective JP that accumulates as you battle using that job

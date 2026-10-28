@@ -136,6 +136,17 @@ rgba_4ch_to_5551 = |r,g,b,a|(
 	| (a == 0 and 0 or 0x8000)
 )
 
+local getJobLevelForTotalJP = |jp|
+	x >= 2100 and 8
+	or x >= 1550 and 7
+	or x >= 1150 and 6
+	or x >= 800 and 5
+	or x >= 550 and 4
+	or x >= 350 and 3
+	or x >= 200 and 2
+	or x >= 100 and 1
+	or 0
+
 return {
 	dt = dt,
 	applyNamedFields = applyNamedFields,
@@ -152,4 +163,5 @@ return {
 	drawTextWithBorder = drawTextWithBorder,
 	rgba_5551_to_4ch = rgba_5551_to_4ch,
 	rgba_4ch_to_5551 = rgba_4ch_to_5551,
+	getJobLevelForTotalJP = getJobLevelForTotalJP,
 }
