@@ -1026,12 +1026,11 @@ Client.render = |:|do
 
 	flushHD2D()	-- call flush before clearing HD2D flags
 
-	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
-	poke(ramaddr'HD2DFlags', 0)
-
 	Lights:endFrame()
 	blend(-1)
 
+	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
+	poke(ramaddr'HD2DFlags', 0)
 
 	-- should we store battles in stage?
 	-- should we draw battle borders at all?
