@@ -137,14 +137,14 @@ rgba_4ch_to_5551 = |r,g,b,a|(
 )
 
 local getJobLevelForTotalJP = |jp|
-	x >= 2100 and 8
-	or x >= 1550 and 7
-	or x >= 1150 and 6
-	or x >= 800 and 5
-	or x >= 550 and 4
-	or x >= 350 and 3
-	or x >= 200 and 2
-	or x >= 100 and 1
+	jp >= 2100 and 8
+	or jp >= 1550 and 7
+	or jp >= 1150 and 6
+	or jp >= 800 and 5
+	or jp >= 550 and 4
+	or jp >= 350 and 3
+	or jp >= 200 and 2
+	or jp >= 100 and 1
 	or 0
 
 return {

@@ -1014,6 +1014,8 @@ Client.render = |:|do
 
 	self.drawThreads:update()
 
+	blend(-1)
+
 	if not updateLightsThisFrame then
 		-- not updating the lights?  then set all light flags to just enabled-for-calculations (clearing the update-depth-texture flag)
 		--local LightEnabledFlags_updateDepthTex = 2
@@ -1024,10 +1026,9 @@ Client.render = |:|do
 		end
 	end
 
-	flushHD2D()	-- call flush before clearing HD2D flags
+	Lights:endFrame()	-- write out light count for flushHD2D to use
 
-	Lights:endFrame()
-	blend(-1)
+	flushHD2D()	-- call flush before clearing HD2D flags
 
 	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
 	poke(ramaddr'HD2DFlags', 0)
@@ -1074,7 +1075,6 @@ Client.render = |:|do
 
 -- [[ hack for showing party / script state
 	if key'p' then
-		poke(ramaddr'HD2DFlags', 0)
 		local x, y = 0, 0
 		local newline = ||do
 			x = 0
@@ -1184,7 +1184,9 @@ Client.render = |:|do
 
 	-- end of update, after GUI, turn on DoF and HDR so the post pass will apply it (to everything except the GUI)
 	-- not needed anymore, only needs to be set before calling flushHD2D()
-	--poke(ramaddr'HD2DFlags', HD2DFlags_useDoF | HD2DFlags_useHDR)
+-- but things appear to still be broken...
+	--poke(ramaddr'HD2DFlags', HD2DFlags_lightingCastShadows | HD2DFlags_useDoF | HD2DFlags_useHDR)
+	--poke(ramaddr'HD2DFlags', HD2DFlags)
 end
 
 Client.closeAllWindows = |:|do
