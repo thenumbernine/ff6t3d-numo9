@@ -23,7 +23,7 @@ Job.prereqFulfilled = |:,ent|do
 		for jobname, level in pairs(self.prereq) do
 			local jobInfo = ent.jobInfo[jobname]
 			if not jobInfo then return false end
-			if getJobLevelForTotalJP(jobInfo.totalJP) < level then return false end
+			if getJobLevelForTotalJP(jobInfo.jpTotal) < level then return false end
 		end
 		return true
 	end

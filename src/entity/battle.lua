@@ -250,6 +250,7 @@ BattleEnt.init = |:,args|do
 		[job name] = {
 			unlocked = true|nil,
 			jp = number,
+			jpTotal = number
 			-- job level is calculated by jp
 		},
 		...
@@ -1080,12 +1081,12 @@ BattleEnt.addJP = |:, deltaJP, job| do
 	-- used for buying
 	jobInfo.jp += deltaJP
 
-	local jobOldLevel = getJobLevelForTotalJP(jobInfo.totalJP)
+	local jobOldLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
 
 	-- used for calculating level
-	jobInfo.totalJP += deltaJP
+	jobInfo.jpTotal += deltaJP
 
-	local jobNewLevel = getJobLevelForTotalJP(jobInfo.totalJP)
+	local jobNewLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
 
 	-- and unlock any jobs that we now learned
 	if jobNewLevel > jobOldLevel then
@@ -1113,7 +1114,7 @@ BattleEnt.getJobInfo = |:, jobName| do
 	local jobInfo = self.jobInfo[jobName]
 	if not jobInfo then
 		local jp = math.random(100, 199)
-		jobInfo = {jp = jp, totalJP = jp}
+		jobInfo = {jp = jp, jpTotal = jp}
 		self.jobInfo[jobName] = jobInfo
 	end
 	return jobInfo

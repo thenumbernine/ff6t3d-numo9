@@ -23,7 +23,7 @@ local createSubSkillForItem = |item| {
 				:findi(nil, |entry|entry.item == item)
 			)?.count or 0)
 	,
-	jp = 100,
+	price = 100,
 	item = item,
 }
 
@@ -38,7 +38,7 @@ local createSubSkillForSpell = |spell| {
 	getName = |subskill, ent, skill, job|
 		spell.name..(spell.cost and ' ('..spell.cost..')' or '')
 	,
-	jp = 100,
+	price = 100,
 	spell = spell,
 }
 
@@ -47,6 +47,7 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 	name = actionName,
 	job = jobName,
 	type = 'active',
+	price = 200,
 	subskills = table.filteri(
 			spells,
 			|spell, spellIndex|
@@ -62,12 +63,13 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 	performSkill = |:, args| args.battle:castSpell(args.ent, args.tile, args.subskill.spell, args.skill),
 }
 
-local createJumpSkill = |name, jobName, numJumps, area| do
+local createJumpSkill = |name, jobName, numJumps, area, price| do
 	area ??= {0,1}
 	return {
 		name = name,
 		job = jobName,
 		type = 'active',
+		price = price,
 		getTargetRange = |:, args| {8,8},
 		getTargetArea = |:, args| area,
 		performSkill = |:, args| do
@@ -117,6 +119,7 @@ local skills = table{
 		name = 'X-Fight',
 		job = 'Samurai',
 		type = 'active',
+		price = 1000,
 		getTargetRange = |:, args| {1,3},
 		performSkill = |:, args| do
 			-- hmm ... we want to attack 4x before running any counterattack scripts ...
@@ -127,12 +130,13 @@ local skills = table{
 		end,
 	},
 	-- dragoon really?
-	createJumpSkill('Jump', 'Knight', 1),
-	createJumpSkill('X-Jump', 'Knight', 4, {2,99}),
+	createJumpSkill('Jump', 'Knight', 1, nil, 300),
+	createJumpSkill('X-Jump', 'Knight', 4, {2,99}, 1000),
 	{
 		name = 'Item',
 		job = 'Chemist',
 		type = 'active',
+		price = 100,
 		subskills =
 			table.filteri(items, |item| item.useInBattle)
 			:mapi(createSubSkillForItem)
@@ -157,7 +161,6 @@ local skills = table{
 		name='Steal',
 		job = 'Thief',
 		type = 'active',
-
 		price = 150,
 
 		getTargetTiles = |:, args|
@@ -179,6 +182,7 @@ local skills = table{
 		name='Capture',
 		job = 'Thief',
 		type = 'active',
+		price = 300,
 
 		getTargetTiles = |:, args|
 			args.battle:calcNeighborTiles(args.ent.standPos)
@@ -209,7 +213,8 @@ local skills = table{
 		-- er ... need more callbacks: "Morph" goes to "Revert" when you have the attribute set
 		name='Morph',
 		job = 'BlackMage', -- terra is set to BlackMage so ... but I should assoc this iwth job 'Esper'?
-		type='active',
+		type = 'active',
+		price = 300,
 		getName = |:, args|
 			args.ent:hasAttribute'Morphed'
 			and 'Revert'
@@ -223,6 +228,7 @@ local skills = table{
 		name = 'Throw',
 		job = 'Ninja',
 		type = 'active',
+		price = 300,
 		subskills =
 			table.filteri(items, |item| item.throwable)
 			:mapi(createSubSkillForItem)
@@ -246,6 +252,7 @@ local skills = table{
 		name = 'Tools',
 		job = 'Engineer',
 		type = 'active',
+		price = 300,
 		subskills =
 			table.filteri(items, |item| item.type == 'Tool')
 			:mapi(createSubSkillForItem)
@@ -307,6 +314,7 @@ local skills = table{
 		name = 'GP Rain',
 		job = 'Gambler',
 		type = 'active',
+		price = 300,
 		getTargetRange = |:, args| {3,3},
 		getTargetArea = |:, args| {2,2},
 		performSkill = |:, args| do
@@ -329,6 +337,7 @@ local skills = table{
 		name = 'Runic',
 		job = 'TimeMage',	-- celes is set to time mage, so meh? but i should put Runic somewhere else, like Magitek? MagiKnight?
 		type = 'active',
+		price = 300,
 		-- make sure the horz range here lines up with the horz range in Attributes.Runic
 		getTargetArea = |:, args| {2,99},
 		performSkill = |:, args| do
@@ -339,6 +348,7 @@ local skills = table{
 		name = 'Possess',	-- TODO charm target .. and dont kill the ghost (like that one other monster skill)
 		job = 'Ghost',
 		type = 'active',
+		price = 300,
 		rangeExcludesCaster = true,
 		getTargetRange = |:, args| {1,99},
 		performSkill = |:, args|do
@@ -362,59 +372,69 @@ local skills = table{
 		name = 'Two Swords',
 		job = 'Samurai',
 		type = 'passive',
+		price = 300,
 		attributes = {'TwoSwords'},
 	},
 	{
 		name = 'Spells Cost Half',
 		job = 'BlueMage',
 		type = 'passive',
+		price = 300,
 		attributes = {'SpellsCostHalf'},
 	},
 	{
 		name = 'Spells Cost One',
 		job = 'BlackMage',
 		type = 'passive',
+		price = 300,
 		attributes = {'SpellsCostOne'},
 	},
 	{
 		name = 'Raise Steal Rate',
 		job = 'Thief',
 		type = 'passive',
+		price = 300,
 		attributes = {'RaiseStealRate'},
 	},
 	{
 		name = 'Raise Magic Damage',
 		job = 'BlackMage',
 		type = 'passive',
+		price = 300,
 		attributes = {'RaiseMagicDamage'},
 	},
 	{
 		name = 'Raise Phys Damage',
 		job = 'Monk',
 		type = 'passive',
+		price = 300,
 		attributes = {'RaisePhysDamage'},
 	},
 	{
 		name = 'Sniper Sight',
 		job = 'Ninja',
 		type = 'passive',
+		price = 300,
 		attributes = {'SniperSight'},
 	},
 	{
 		name = 'Raise Vigor',
 		job = 'Engineer',
 		type = 'passive',
+		price = 300,
 		attributes = {'RaiseVigor'},
 	},
 	{
 		name = 'Counter',	-- Black Belt
 		job = 'Samurai',
 		type = 'passive',
+		price = 300,
 		attributes = {'Counter'},
 	},
 	{
 		name = 'Knight Rider',
 		type = 'passive',
+		price = 300,
 		attributes = {'KnightRider'},
 	},
 
@@ -423,6 +443,7 @@ local skills = table{
 		name = 'Leap',
 		job = 'Trainer',
 		type = 'active',
+		price = 300,
 		performSkill = |:, args|do
 			args.battle?:setGauLeapFlags()	-- TODO this should be written as `args.battle:setGauLeapFlags?()`
 
@@ -442,7 +463,8 @@ local skills = table{
 	{
 		name='Sketch',
 		job = 'Artist',
-		type='active',
+		type = 'active',
+		price = 300,
 		range = {3, 99},
 		performSkill = |:, args|do
 			-- 1) do sketch battle-anim
@@ -473,6 +495,7 @@ local skills = table{
 		name = 'Rage',
 		job = 'Trainer',
 		type = 'active',
+		price = 300,
 		range = {3, 99},
 		performSkill = |:, args|do
 			local gameState = require 'ff6.gamestate'
@@ -520,11 +543,11 @@ local skills = table{
 	},
 
 -- TODO:
-	{name='Control', job='Artist', type='active'},
-	{name='Mimic', job='Mime', type='active'},
-	{name='X Magic', job='TimeMage', type='active'},
-	{name='Health', job='WhiteMage', type='active'},
-	{name='Shock', job='HolyKnight', type='active'},
+	{name='Control', job='Artist', type='active', price=300},
+	{name='Mimic', job='Mime', type='active', price=300},
+	{name='X Magic', job='TimeMage', type='active', price=300},
+	{name='Health', job='WhiteMage', type='active', price=300},
+	{name='Shock', job='HolyKnight', type='active', price=300},
 
 	--[[
 	artifact skills turned fft...

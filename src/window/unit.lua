@@ -166,30 +166,39 @@ UnitWindow.refresh = |:|do
 									skillWin = Window{
 										client = client,
 										refresh = ||do
-											local skillsForThisJob = table.filteri(skills, |skill| skill.job == job)
-											skillWin:setLines(
-												skillsForThisJob
-												:mapi(|skill|do
-													local price = skill.price or 0
-													return {
-														text = price..': '..skill.name,
-														-- if it's already learned then disable it
-														disabled = || ent.skillsUnlocked[skill.name],
-														cantSelect = ent.skillsUnlocked[skill.name],
-														onSelect = ||do
-															-- see if we have the jp, if so then subtract and unlock
-															if jobInfo.jp >= price then
-																jobInfo.jp -= price
-																ent.skillsUnlocked[skill.name] = true
+											local lines = table()
+											for _,skill in ipairs(skills) do
+												if skill.job == job then
+													local addSkill=|skill|do
+														local price = skill.price or 0
+														lines:insert{
+															text = price..': '..skill.name,
+															-- if it's already learned then disable it
+															disabled = || ent.skillsUnlocked[skill.name],
+															cantSelect = ent.skillsUnlocked[skill.name],
+															onSelect = ||do
+																-- see if we have the jp, if so then subtract and unlock
+																if jobInfo.jp >= price then
+																	jobInfo.jp -= price
+																	ent.skillsUnlocked[skill.name] = true
 
-																jobWin:refresh()	-- since it has jp on it
-																skillWin:refresh()	-- since it has jp on it
-																self:refresh()
-															end
-														end,
-													}
-												end)
-											)
+																	jobWin:refresh()	-- since it has jp on it
+																	skillWin:refresh()	-- since it has jp on it
+																	self:refresh()
+																end
+															end,
+														}
+													end
+													addSkill(skill)
+													if skill.subskills then
+														for _,subskill in ipairs(skill.subskills) do
+															addSkill(subskill)
+														end
+													end
+												end
+											end
+
+											skillWin:setLines(lines)
 										end,
 									}
 									skillWin:refresh()

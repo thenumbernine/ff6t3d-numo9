@@ -270,16 +270,17 @@ xpcall(||do
       ofs=0,
       count=24,
       fields={
-        {name="i", ofs=0, size=2},
+        {name="jp", ofs=0, size=2},
+        {name="jpTotal", ofs=2, size=2},
       },
-      size=2,
+      size=4,
     },
   },
-  size=48,
+  size=96,
 },
 {
   name="skillsUnlocked",
-  ofs=6390,
+  ofs=7926,
   count=32,
   fields={
     {
@@ -294,7 +295,7 @@ xpcall(||do
   },
   size=6,
 },
-{name="done", ofs=6582, size=0},
+{name="done", ofs=8118, size=0},
 -- END AUTOGEN --
 
 		}
@@ -437,13 +438,10 @@ fieldstack:remove()
 				-- convert from o.entJobInfo[entIndex].jobInfo[jobIndex].i
 				-- ... to o.ents[entIndex].jobInfo[job.name].jp
 				srcent.jobInfo = table.mapi(jobs, |job,jobIndex|do
-					local jp = o.entJobInfo[i].jobInfo[jobIndex].i
-					local unlocked = 0 ~= jp & 0x8000
-					jp &= 0x7fff
-					return {
-						unlocked = unlocked,
-						jp = jp,
-					}, job.name
+					local result = o.entJobInfo[i].jobInfo[jobIndex]
+					result.unlocked = 0 ~= result.jp & 0x8000
+					result.jp &= 0x7fff
+					return result, job.name
 				end):setmetatable(nil)
 
 				-- convert from o.skillsUnlocked[entIndex].bytes[byte].i
@@ -900,6 +898,7 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 				reportstructbegin('jobInfo', numJobsSaved)
 				local job = jobs[j]
 				local jp = 0
+				local jpTotal = 0
 				if ent and job then
 					local jobInfo = ent.jobInfo[job.name]
 					if jobInfo then
@@ -908,9 +907,11 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 							-- what's our jp max? 8 bits? 16 bits? 24 bits? 32 bits?
 							jp |= 0x8000
 						end
+						jpTotal = jobInfo.jpTotal
 					end
 				end
-				pushword(jp, 'i')
+				pushword(jp, 'jp')
+				pushword(jpTotal, 'jpTotal')
 				reportstructend'jobInfo'
 			end
 			reportstructend'entJobInfo'
