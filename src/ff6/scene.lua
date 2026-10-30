@@ -238,21 +238,26 @@ print('loaded...')
 			gameState.airship.hidden = true	-- hide until we land again
 		end
 
-		fork(||do
-			-- how come sometimes positions in the dest get messed up?
-			-- do I have to yield a few times?
-			for i=1,5 do yield() end
+		if gameState.mapFlag.airshipIsVisible then	-- else .hidden=true ?
+			fork(||do
+				-- how come sometimes positions in the dest get messed up?
+				-- do I have to yield a few times?
+				for i=1,5 do yield() end
 
-			-- wait we do need AirshipDeck when we usually get in an airship...
-			-- but we need BlackjackGround for cutscenes like after thamasa
-			-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
-			if gameState.mapFlagGet'inWoR' then
-				eventEnv.run(require 'ff6.event.airship'!.AirshipDeck)
-			else
-				-- TODO this isn't enough, even after terra-zozo when you can fly the airship, this will cause you to enter in the bottom part
-				eventEnv.run(require 'ff6.event.airship'!.BlackjackGround)
-			end
-		end)
+				-- wait we do need AirshipDeck when we usually get in an airship...
+				-- but we need BlackjackGround for cutscenes like after thamasa
+				-- even if we do walk into the airship, the flags are still set so that it thinks it's immediately flying
+				--
+				-- everything8215/ff6/src/world/move.asm GetPlayerInput
+				-- tests flags 441 for airship visibility
+				-- and 442 for whether it is anchored (i.e. bottom entrance) or not
+				if gameState.mapFlag.airshipIsAnchored then
+					eventEnv.run(require 'ff6.event.airship'!.BlackjackGround)
+				else
+					eventEnv.run(require 'ff6.event.airship'!.AirshipDeck)
+				end
+			end)
+		end
 	end
 
 	-- all ents except view and airship

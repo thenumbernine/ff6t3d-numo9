@@ -68,6 +68,7 @@ return |shopIndex, client|do
 
 	local buySellWin = Window{
 		client = client,
+		pos = {1,1},
 		-- on-close, close the moneyWin also
 		close = |:|do
 			moneyWin:close()

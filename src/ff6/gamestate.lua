@@ -167,6 +167,10 @@ mapFlagIndex = {
 	mapObjNeedsLoad = 438,		-- everything8215/ff6/notes/field-ram.txt $1EB6 has ??? after it...
 	serpentTrench_arrowDir = 439,	-- false = right, true = left
 
+	airshipIsVisible = 441,
+	airshipIsAnchored = 442, --i.e. on-ground?
+	--partyIsOnVeldt = 443,
+
 	notEnoughGP = 446,
 	partyIsOnASavePoint = 447,
 	disableSprintShoes = 449,

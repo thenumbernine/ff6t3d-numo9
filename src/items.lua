@@ -404,18 +404,6 @@ local items = table.mapi(require 'ff6.items', |item, indexPlus1| do
 		item.useBattleAnim = battleAnims[402]
 	end
 
-	-- ok names and encodings
-	-- in ff6lib I converted the name symbols to unicode symbols
-	-- and that's what they are in this src for editors' sake
-	-- but in-game they need to be converted back
-	-- but the script will search for matching the unicode symbols
-	-- so I will make a separate name here? .displayName?
-	item.displayName = item.name
-	for from,to in pairs(unicodeToGame) do
-		-- TODO i hope these chars dont mess up successive unicode replaces...
-		item.displayName = item.displayName:gsub(from, string.char(to))
-	end
-
 --[[ throw?
 ; 312: THROW_THICK_KNIFE
 ; 313: THROW_THIN_KNIFE
@@ -439,6 +427,21 @@ end)
 :append((require 'ff6.espers'))
 :mapi(|itemDesc| Item:subclass(itemDesc))
 	:setmetatable(nil)
+
+-- only now after espers, fix displayName
+for _,item in ipairs(items) do
+	-- ok names and encodings
+	-- in ff6lib I converted the name symbols to unicode symbols
+	-- and that's what they are in this src for editors' sake
+	-- but in-game they need to be converted back
+	-- but the script will search for matching the unicode symbols
+	-- so I will make a separate name here? .displayName?
+	item.displayName = item.name
+	for from,to in pairs(unicodeToGame) do
+		-- TODO i hope these chars dont mess up successive unicode replaces...
+		item.displayName = item.displayName:gsub(from, string.char(to))
+	end
+end
 
 applyNamedFields(items)
 
