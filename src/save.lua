@@ -452,7 +452,7 @@ fieldstack:remove()
 						local skillIndex = 1 + (bi | (by << 3))
 						local skill = skills[skillIndex]
 						if skill then
-							if 0 ~= (1 << 7) & o.skillsUnlocked[entIndex].bytes[1+by].i then
+							if 0 ~= (1 << bi) & o.skillsUnlocked[entIndex].bytes[1+by].i then
 								srcent.skillsUnlocked[skillIndex] = true
 							end
 						end
@@ -918,14 +918,14 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 			reportstructend'entJobInfo'
 		end
 		-- and save everyone's unlocked skills
-		for i=1,Client.maxTeamSize do
+		for entIndex=1,Client.maxTeamSize do
 			reportstructbegin('skillsUnlocked', Client.maxTeamSize)
-			local ent = client.ents[i]
+			local ent = client.ents[entIndex]
 			for by=0,numSkillUnlockBytes-1 do
 				reportstructbegin('bytes', numSkillUnlockBytes)
 				local x = 0
 				for bi=0,7 do
-					local skillIndex = 1 + ((by<<3) | bi)
+					local skillIndex = 1 + (bi | (by << 3))
 					local skill = skills[skillIndex]
 					if ent
 					and skill

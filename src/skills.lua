@@ -565,37 +565,37 @@ local skills = {
 }
 
 do
-	local i = 1
-	while i <= #skills do
-		local cl = skills[i]
+	-- this is gonna make a new skill obj, so... replace-all
+	-- replace here so all .subskills[] entries are replaced as well
+	local newSkills = {}
+	local fixSkill
+	fixSkill = |cl|do
 		cl = Skill:subclass(cl)
-
-		cl.index = i
-		if cl.subskills then
-			for _,subskill in ipairs(cl.subskills) do
-				-- insert args to convert-to-class at the end of this loop
-				table.insert(skills, subskill)
-			end
-		end
 
 		if cl.job ~= nil then
 			cl.job = jobs![cl.job]
 		end
 
-		skills[i] = cl
-		assert.type(cl.name, 'string')
+		-- re-add so .index is right
+		table.insert(newSkills, cl)
+		cl.index = #newSkills
 
-		-- TODO there's gonna be duplicates here too...
-		-- namely that there's duplicate spell names Bio Blast
-		-- but also we have Gau's "Rage" vs spell of Mog's "Rage"
-		--if skills[cl.name] then error("duplicate skill name "..cl.name) end
-		-- so ultimately I shouldn't be saving skills by name...
-		skills[cl.name] = cl
-		i += 1
+		if cl.subskills then
+			for j=1,#cl.subskills do
+				-- re-add and re-assign to the subskills[] table has the new reference
+				cl.subskills[j] = fixSkill(cl.subskills[j])
+			end
+		end
+
+		return cl
 	end
+	for i,skill in ipairs(skills) do
+		fixSkill(skill)
+	end
+	skills = newSkills
 end
 
---applyNamedFields(skills)
+applyNamedFields(skills)
 
 -- map from name to skills
 for _,job in ipairs(jobs) do
