@@ -19,37 +19,6 @@ local Light = require 'entity.light'
 local anims = require 'anims'
 
 
-local Particle = class()
-
-Particle.color = colors.red
-Particle.thickness = 2
-Particle.radius = 1
-Particle.blend = 0
-Particle.draw = |:, view|do
-	blend(self.blend)
-
-	line3d(
-		self.pos.x,
-		self.pos.y,
-		self.pos.z,
-		self.lastPos.x,
-		self.lastPos.y,
-		self.lastPos.z,
-		self.thickness,
-		self.color)
-
-	matpush()
-	mattrans(self.pos:unpack())
-	matrot(math.rad(view.angle + 90), 0, 0, 1)
-	matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-
-	elli(-.5 * self.radius, -.5 * self.radius, self.radius, self.radius, self.color)
-
-	matpop()
-end
-
-
-
 local blockTypes = {
 	[0xffffffff] = {
 		empty = true,

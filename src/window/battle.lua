@@ -174,7 +174,7 @@ BattleWindow.refresh = |:|do
 									currentEnt:addJP(jp, currentEnt.job)
 
 									fork(||do
-										sleep(1)
+										sleep(.5)
 
 										Text{
 											stage = battle.stage,

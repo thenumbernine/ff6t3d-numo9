@@ -527,6 +527,7 @@ end
 		if gauge < .2 then color = colors.red end
 		if gauge > .8 then color = colors.green end
 		rect(-1/16, -1/16, gauge + 2/16, 4/16, colors.black)
+		mattrans(0, 0, 1e-3)
 		rect(0, 0, gauge, 2/16, color)
 		matpop()
 	end
