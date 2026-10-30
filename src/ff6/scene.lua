@@ -209,7 +209,8 @@ print('loaded...')
 			name = 'airship',
 			standPos = vec3(0, 0, -1),
 			hidden = true,
-			anim = anims.airship,
+			anim = anims.blackjack,
+			palette = paletteBlobIndexForName!['generated airship'],
 			army = client.armies![gameState.airshipArmyIndex],
 		}
 		assert.eq(gameState.airship, client.ents[18])
@@ -223,6 +224,8 @@ print('loaded...')
 
 	gameState.airship.anim = anims.blackjack	-- TODO this is the auction house mini-blackjack.  i still haven't extracted the world sprites.
 	gameState.airship.hidden = false			-- TODO set this by map flags
+	gameState.airship.palette = paletteBlobIndexForName!['generated airship']
+	gameState.airship.paletteOffset = (client?.stage?.originalIndex or 0) == 1 and 128 or 0
 	gameState.airship.onAct = |:, playerEnt, client|do
 		-- enter airship
 		if not client then return end
@@ -252,8 +255,9 @@ print('loaded...')
 		end)
 	end
 
-
-	for i,e in ipairs(client.ents) do
+	-- all ents except view and airship
+	for i=1,16 do
+		local e = client.ents[i]
 		if e.palette == paletteBlobIndexForName!['Characters #1']
 		and e.paletteOffset < 128
 		then
