@@ -318,6 +318,8 @@ print('Battle.checkEndBattle '..tostring(ent.name)..' gave common drop '..tostri
 			end
 		end
 	end
+
+--[[ now giving it per-action
 	if self.jpGiven and self.jpGiven > 0 then
 		self:tellClients(self.winningClients, 'Got '..self.jpGiven..' JP!', true)
 		for _,ent in ipairs(self.winningEnts) do
@@ -326,6 +328,8 @@ print('Battle.checkEndBattle '..tostring(ent.name)..' gave common drop '..tostri
 			end
 		end
 	end
+--]]
+
 	-- collect gold from dead monsters
 	if goldWon > 0 then
 		self:tellClients(self.winningClients, 'Got '..goldWon..' gold!', true)

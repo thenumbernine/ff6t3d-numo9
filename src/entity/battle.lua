@@ -1074,24 +1074,41 @@ BattleEnt.setSkill = |:, field, skill| do
 end
 
 -- TODO spill over 1/4 jp here, or the calling function?
-BattleEnt.addJP = |:, deltaJP, job| do
-	assert(job)
-	assert(job.name)
-	local jobInfo = self:getJobInfo(job.name)
+BattleEnt.addJP = |:, deltaJP, targetJob| do
+	assert(targetJob)
+	assert(targetJob.name)
 
-	-- used for buying
-	jobInfo.jp += deltaJP
+	for _,job in ipairs(jobs) do
+		-- TODO should I always init/populate this? always spillover?
+		--if self.jobInfo[job.name] then
+		local jobInfo = self:getJobInfo(job.name)
 
-	local jobOldLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
+		local thisJobDeltaJP = math.ceil(deltaJP * (job == targetJob and 1 or .25))
 
-	-- used for calculating level
-	jobInfo.jpTotal += deltaJP
+		-- used for buying
+		jobInfo.jp += thisJobDeltaJP
 
-	local jobNewLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
+		local jobOldLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
 
-	-- and unlock any jobs that we now learned
-	if jobNewLevel > jobOldLevel then
-		self:prepJobInfos()
+		-- used for calculating level
+		jobInfo.jpTotal += thisJobDeltaJP
+
+		local jobNewLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
+
+		-- and unlock any jobs that we now learned
+		if jobNewLevel > jobOldLevel then
+			-- TODO announce level up
+
+			local Window = require 'window'
+			Window{
+				client = self.client,
+				lines = {
+					(self.name or '')..' '..(job.name or '')..' is now level '..jobNewLevel..'!',
+				}
+			}
+
+			self:prepJobInfos()
+		end
 	end
 end
 

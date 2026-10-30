@@ -8,7 +8,6 @@ local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local Stage = require 'stage'
 local AutogenStage = require 'ff6.autogen-stage'
 -- all for random monster battles in vanilla game...
-local fork = require 'util'.fork
 local Army = require 'army'
 local ClientAbs = require 'clientabs'
 local PointLight = require 'entity.pointlight'
@@ -24,9 +23,7 @@ local Entrance = require 'entity.entrance'
 local Battle = require 'battle'
 local Monster = require 'entity.monster'
 local monsterStats = require 'monsterstats'.monsterStats
-local getMonsterRandomBattleArgs = require 'monsterstats'.getMonsterRandomBattleArgs
 local randomBattleOptions = require 'ff6.monster-formations'.randomBattleOptions
-local worldSectorRandomBattlesPerTerrain = require 'ff6.monster-formations'.worldSectorRandomBattlesPerTerrain
 
 
 -- defined later
@@ -59,34 +56,11 @@ stageArgs:insert{
 
 -------------------------------- WOB WORLD MAP --------------------------------
 
--- used here and in the autogen levels onClientStep
-local entStepShouldBattle = |leader, rateModifier|do
-	local army = leader.army
-	if not army then
-		return print('!!! DANGER !!! Stages.entStepShouldBattle leader lost army !!!\n'..traceback())
-	end
-	local client = leader.client
-	if not client then
-		return print('!!! DANGER !!! Stages.entStepShouldBattle leader lost client !!!\n'..traceback())
-	end
-	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
-	-- and on whether you have charm bangle equipped.
-	client.encounterStepCounter += 192 * (rateModifier or 1) * army:getEncounterRate()
-	-- I think this doesn't get reset until the next battle...
-	local encounterNext = math.random(0,255)
-	if encounterNext >= (client.encounterStepCounter >> 8) then return false end
-
-	-- reset
-	client.encounterStepCounter = 0
-
-	return true
-end
-
 -- in my hand-made world maps
 -- not called unless you assign onClientStep to this:
 -- TODO just use Stage.battleAgainstFormation like vanilla does?
 local onClientStepWorld = |:,leader| do
-	if not entStepShouldBattle(leader) then return end
+	if not self:entStepShouldBattle(leader) then return end
 
 	-- insert some random monsters
 	-- start up a random battle
@@ -1348,11 +1322,6 @@ for _,args in pairs(stageArgs) do
 end
 --]]
 
-local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
--- 0-3: <-> {normal, low, high, none}
-local rateModifierForEncounterRate = {[0]=1, .5, 2, 0}
-
-
 -- hmm, should loadStage be for server pre-client (as 'scene' has been designed so far?)
 -- but then we still want a separate 'onClientLoad' or whatever for assigning 'useSunlight' etc client properties ...
 loadStage = |index|do
@@ -1376,114 +1345,9 @@ loadStage = |index|do
 
 	stage?:onload()
 
-	-- autogen stage battle stuff
-	-- TODO move to autogen map class?
-	if args.randomBattleIndex
-	or args.worldRandomBattles
-	then
-		assert.eq(stage.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
-
-		local getVeldtRandomBattle = ||do
-			-- pick a random formation flag that has been set
-			local gameState = require 'ff6.gamestate'
-			local formationFlags = table()
-			--for i=0,575 do	-- all formations ever
-			for i=0,383 do		-- is 384 the limit in vanilla game?
-				local formation = require 'ff6.monster-formations'.formations[1+i]
-				if gameState.formationFlag[i]
-				and not (formation and formation.notOnVeldt)
-				then
-					formationFlags:insert(i)
-				end
-			end
-			local randomBattleIndex = formationFlags:pickRandom()
-			return randomBattleIndex
-		end
-
-		-- helper for all autogen stages:
-		stage.doRandomBattleIndex = |:, randomBattleIndex, isVeldt|do
-			local formationIndex
-			if isVeldt then
-				formationIndex = getVeldtRandomBattle()
---print('got veldt formation', formationIndex)
-			else
-				if not randomBattleIndex then return end
-				formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
---print('got formation', formationIndex)
-			end
-			if not formationIndex then
-				print('!!! WARNING !!! doRandomBattleIndex failed to find a formationIndex')
-			end
-			local gameState = require 'ff6.gamestate'
-			gameState.formationBattle(formationIndex, isVeldt)
-		end
-
-		-- script calls this to invoke a random-battle
-		--  so this runs an extra getter on the randomBattleIndex
-		-- (unlike above with grabs the index and encounter-rate in one fell swoop)
-		stage.doRandomBattle = |:| do
-			local playerEnt = gameState.client.army.leader
-			local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
-			self:doRandomBattleIndex(randomBattleIndex, isVeldt)
-		end
-
-		stage.onClientStep = |:, playerEnt|do
-			local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
-			if entStepShouldBattle(playerEnt, rateModifier) then
-				fork(||do
-					self:doRandomBattleIndex(randomBattleIndex, isVeldt)
-				end)
-			end
-		end
-
-		-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
-		local randomBattleIndex = args.randomBattleIndex
-		if randomBattleIndex then
-			stage.getRandomBattleIndexAndRateModifier = |:, playerEnt|(randomBattleIndex, nil)
-
-		elseif args.worldRandomBattles then
-			-- mapIndex = 0 or 1
-			local mapIndex = args.originalIndex
-			assert(mapIndex == 0 or mapIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(mapIndex))
-
-			stage.getRandomBattleIndexAndRateModifier = |:, playerEnt|do
---print'stage.getRandomBattleIndexAndRateModifier...'
-				local x = math.floor(math.clamp(playerEnt.standPos.x, 0, 255))
-				-- y-flip for sector calc
-				local y = math.floor(math.clamp(255 - playerEnt.standPos.y, 0, 255))
---print('vanilla pos', x, y)
-
-				-- y-flip again since autogen map expects in numo9 y-coords and it y-flips
-				local tileProps = stage.getTileProps and stage:getTileProps(1, x, 255-y)
---print('tileProps', getfenv(0).require 'ext.number'.bin(tileProps))
-				local enemyEncounters = 0 ~= 0x0040 & tileProps
-				if not enemyEncounters then return end
-
-				-- this is {grass, forest, desert, dirt}
-				-- and now I have to export the terrain/tile data of the original world maps ...
-				local battleBG = 0xf & (tileProps >> 8)
---print('battleBG', battleBG)
-				local terrainIndex = terrainForBattleBG![battleBG]
---print('terrainIndex for battleBG', terrainIndex)
-				local sectorIndex = (x >> 5) | ((y >> 5) << 3) | (mapIndex << 6)
---print('sectorIndex', sectorIndex)
-				local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
-
---print('encounter rate flags for all terrain types:', getfenv(0).require 'ext.number'.bin(worldSectorRandomBattleInfo![5]))
-				local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
---print('encounterRate for this terrain:', encounterRate, 'rate modifier', rateModifierForEncounterRate![encounterRate])
-				-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
-				local randomBattleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
---print('randomBattleIndex', randomBattleIndex)	-- index into random battle options [4] list of formations
-				local isVeldt = 0 ~= 0x2000 & tileProps
---print('isVeldt?', isVeldt)
-				return randomBattleIndex, rateModifierForEncounterRate![encounterRate], isVeldt
-			end
-		end
-	end
-
 	return stage, true
 end
+
 unloadStage = |index|do
 	-- TODO don't do this if there are players active?
 	-- or dont have this function? and only auto-unload when no players are active?

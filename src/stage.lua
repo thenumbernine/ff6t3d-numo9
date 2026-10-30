@@ -4,7 +4,6 @@ local vec3 = require 'vec.vec3'
 local box3 = require 'vec.box3'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
-local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
@@ -13,7 +12,6 @@ local Army = require 'army'
 local Battle = require 'battle'
 local ClientAbs = require 'clientabs'
 local Monster = require 'entity.monster'
-local dt = require 'util'.dt
 local dirForIndex = require 'util'.dirForIndex
 local colors = require 'util'.colors
 local monsterStats = require 'monsterstats'.monsterStats
@@ -49,7 +47,6 @@ Particle.draw = |:, view|do
 
 	matpop()
 end
-
 
 
 
@@ -1199,6 +1196,29 @@ Stage.draw = |:|do
 	poke(ramaddr'paletteBlobIndex', self.palette)
 	voxelmap(self.voxelmapIndex, self.sheet, self.paletteOffset)
 	poke(ramaddr'paletteBlobIndex', 0)
+end
+
+-- used here and in the autogen levels onClientStep
+Stage.entStepShouldBattle = |:, leader, rateModifier|do
+	local army = leader.army
+	if not army then
+		return print('!!! DANGER !!! Stages.entStepShouldBattle leader lost army !!!\n'..traceback())
+	end
+	local client = leader.client
+	if not client then
+		return print('!!! DANGER !!! Stages.entStepShouldBattle leader lost client !!!\n'..traceback())
+	end
+	-- encounter rate is based on tile properties (rarely ... but it is at least in the first Narshe & Figaro zones ...)
+	-- and on whether you have charm bangle equipped.
+	client.encounterStepCounter += 192 * (rateModifier or 1) * army:getEncounterRate()
+	-- I think this doesn't get reset until the next battle...
+	local encounterNext = math.random(0,255)
+	if encounterNext >= (client.encounterStepCounter >> 8) then return false end
+
+	-- reset
+	client.encounterStepCounter = 0
+
+	return true
 end
 
 return Stage

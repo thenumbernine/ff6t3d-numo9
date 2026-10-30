@@ -6,12 +6,16 @@ TODO
 --]]
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
+local fork = require 'util'.fork
 local Stage = require 'stage'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local rgba_5551_to_4ch = require 'util'.rgba_5551_to_4ch
 local rgba_4ch_to_5551 = require 'util'.rgba_4ch_to_5551
 local mapAuxInfo = require 'ff6.autogen-stage-aux'
+local getMonsterRandomBattleArgs = require 'monsterstats'.getMonsterRandomBattleArgs
+local worldSectorRandomBattlesPerTerrain = require 'ff6.monster-formations'.worldSectorRandomBattlesPerTerrain
+
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local tilemapBlobNameForIndex = require 'blobs'.tilemapBlobNameForIndex
@@ -21,6 +25,12 @@ local baseSheetIndex = sheetBlobIndexForName['generated map sheet worldmap_0']
 local tilePropsDataBlobBaseIndex = dataBlobIndexForName!['generated world 0 tile props']
 
 local paletteDynamicBlobIndex = paletteBlobIndexForName.map_dynamic
+
+
+local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
+-- 0-3: <-> {normal, low, high, none}
+local rateModifierForEncounterRate = {[0]=1, .5, 2, 0}
+
 
 
 --[[
@@ -75,6 +85,117 @@ AutogenStage.initData = |:, args|do
 	self.layersVel = table.map(self.aux.layers, |layer| vec2())
 
 	self.palAnimFrames = {0,0}
+
+
+	-- me moving stage battle stuff into here (and out of stages, why it was there idk...)
+
+	-- autogen stage battle stuff
+	-- TODO move to autogen map class?
+	if args.randomBattleIndex
+	or args.worldRandomBattles
+	then
+		assert.eq(self.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
+
+		local getVeldtRandomBattle = ||do
+			-- pick a random formation flag that has been set
+			local gameState = require 'ff6.gamestate'
+			local formationFlags = table()
+			--for i=0,575 do	-- all formations ever
+			for i=0,383 do		-- is 384 the limit in vanilla game?
+				local formation = require 'ff6.monster-formations'.formations[1+i]
+				if gameState.formationFlag[i]
+				and not (formation and formation.notOnVeldt)
+				then
+					formationFlags:insert(i)
+				end
+			end
+			local randomBattleIndex = formationFlags:pickRandom()
+			return randomBattleIndex
+		end
+
+		-- helper for all autogen stages:
+		self.doRandomBattleIndex = |:, randomBattleIndex, isVeldt|do
+			local formationIndex
+			if isVeldt then
+				formationIndex = getVeldtRandomBattle()
+--print('got veldt formation', formationIndex)
+			else
+				if not randomBattleIndex then return end
+				formationIndex, chooseNextFour = getMonsterRandomBattleArgs(randomBattleIndex)
+--print('got formation', formationIndex)
+			end
+			if not formationIndex then
+				print('!!! WARNING !!! doRandomBattleIndex failed to find a formationIndex')
+			end
+			local gameState = require 'ff6.gamestate'
+			gameState.formationBattle(formationIndex, isVeldt)
+		end
+
+		-- script calls this to invoke a random-battle
+		--  so this runs an extra getter on the randomBattleIndex
+		-- (unlike above with grabs the index and encounter-rate in one fell swoop)
+		self.doRandomBattle = |:| do
+			local playerEnt = gameState.client.army.leader
+			local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
+			self:doRandomBattleIndex(randomBattleIndex, isVeldt)
+		end
+
+		-- override args and let the rest of the init assign this
+		args.onClientStep = |:, playerEnt|do
+			local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
+			if self:entStepShouldBattle(playerEnt, rateModifier) then
+				fork(||do
+					self:doRandomBattleIndex(randomBattleIndex, isVeldt)
+				end)
+			end
+		end
+
+		-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
+		local randomBattleIndex = args.randomBattleIndex
+		if randomBattleIndex then
+			self.getRandomBattleIndexAndRateModifier = |:, playerEnt|(randomBattleIndex, nil)
+
+		elseif args.worldRandomBattles then
+			-- mapIndex = 0 or 1
+			local mapIndex = args.originalIndex
+			assert(mapIndex == 0 or mapIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(mapIndex))
+
+			self.getRandomBattleIndexAndRateModifier = |:, playerEnt|do
+--print'stage.getRandomBattleIndexAndRateModifier...'
+				local x = math.floor(math.clamp(playerEnt.standPos.x, 0, 255))
+				-- y-flip for sector calc
+				local y = math.floor(math.clamp(255 - playerEnt.standPos.y, 0, 255))
+--print('vanilla pos', x, y)
+
+				-- y-flip again since autogen map expects in numo9 y-coords and it y-flips
+				local tileProps = self:getTileProps(1, x, 255-y)
+--print('tileProps', getfenv(0).require 'ext.number'.bin(tileProps))
+				local enemyEncounters = 0 ~= 0x0040 & tileProps
+				if not enemyEncounters then return end
+
+				-- this is {grass, forest, desert, dirt}
+				-- and now I have to export the terrain/tile data of the original world maps ...
+				local battleBG = 0xf & (tileProps >> 8)
+--print('battleBG', battleBG)
+				local terrainIndex = terrainForBattleBG![battleBG]
+--print('terrainIndex for battleBG', terrainIndex)
+				local sectorIndex = (x >> 5) | ((y >> 5) << 3) | (mapIndex << 6)
+--print('sectorIndex', sectorIndex)
+				local worldSectorRandomBattleInfo = worldSectorRandomBattlesPerTerrain![1+sectorIndex]
+
+--print('encounter rate flags for all terrain types:', getfenv(0).require 'ext.number'.bin(worldSectorRandomBattleInfo![5]))
+				local encounterRate = 3 & (worldSectorRandomBattleInfo![5] >> (terrainIndex << 1))
+--print('encounterRate for this terrain:', encounterRate, 'rate modifier', rateModifierForEncounterRate![encounterRate])
+				-- 0-255: lookup into randomBattleOptions / game.monsterRandomBattles
+				local randomBattleIndex = worldSectorRandomBattleInfo![1+terrainIndex]
+--print('randomBattleIndex', randomBattleIndex)	-- index into random battle options [4] list of formations
+				local isVeldt = 0 ~= 0x2000 & tileProps
+--print('isVeldt?', isVeldt)
+				return randomBattleIndex, rateModifierForEncounterRate![encounterRate], isVeldt
+			end
+		end
+	end
+
 end
 
 --[[
@@ -94,6 +215,7 @@ AutogenStage.rotateVoxelsZ = || error'TODO AutogenStage.rotateVoxelsZ'
 AutogenStage.voxeliter = || error'TODO AutogenStage.voxeliter'
 AutogenStage.addLightsFor = ||do end
 
+-- for player movement
 -- expects integers in numo9 (y-flipped from vanilla) coordinates
 AutogenStage.blocksMovement = |:, x, y|do
 	local tileProps = self:getTileProps(1, x, y)
@@ -348,6 +470,7 @@ type==8 <-> "disabled"
 
 				local layerPos = self.layersPos[layer]
 				local layerVel = self.layersVel[layer]
+--local dt = require 'util'.dt -- 1/60
 				local dt = 1/60/8
 				layerPos.x += layerVel.x * dt
 				layerPos.y += layerVel.y * dt
@@ -529,6 +652,7 @@ AutogenStage.getTileProps = |:, layer, x, y|do
 	return peekw(tilePropsBlobAddr + (tileIndex << 1))
 end
 
+-- for idleWander characters i.e. npcs
 -- expects integers
 AutogenStage.canWanderOnto = |:, e, x, y, z|do
 	if x < 0 or x >= self.size.x
