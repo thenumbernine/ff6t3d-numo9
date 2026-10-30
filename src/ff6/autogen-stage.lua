@@ -94,7 +94,7 @@ AutogenStage.rotateVoxelsZ = || error'TODO AutogenStage.rotateVoxelsZ'
 AutogenStage.voxeliter = || error'TODO AutogenStage.voxeliter'
 AutogenStage.addLightsFor = ||do end
 
--- expects integers
+-- expects integers in numo9 (y-flipped from vanilla) coordinates
 AutogenStage.blocksMovement = |:, x, y|do
 	local tileProps = self:getTileProps(1, x, y)
 	if not tileProps then return end
@@ -475,8 +475,8 @@ AutogenStage.onClientExitBorder = |:,ent|do
 end
 
 -- expects integers in numo9 (y-flipped from vanilla) coordinates
--- returns for the world x,y
-AutogenStage.getTileProps = |:, layer, x, y|do
+-- returns the numo9 8x8 tile (i.e. 10-bits) ... or should I return the 16x6 (8-bits) tile?
+AutogenStage.getTile = |:, layer, x, y|do
 	if x < 0 or x >= self.size.x
 	or y < 0 or y >= self.size.y
 	then return end
@@ -490,10 +490,35 @@ AutogenStage.getTileProps = |:, layer, x, y|do
 	local tx = layerInfo.tilemapOfsX + x
 	-- TODO ever need to wrap?
 	local ty = layerInfo.tilemapOfsY + self.size.y - 1 - y
-	local tile55 = tget(layerInfo.tilemap, tx, ty)
+	return tget(layerInfo.tilemap, tx, ty)
+end
+
+AutogenStage.setTile = |:, layer, x, y, value|do
+	if x < 0 or x >= self.size.x
+	or y < 0 or y >= self.size.y
+	then return end
+
+	local aux = self!.aux
+	if not aux.tilePropsDataRelIndex then return end	-- serpent trench doesn't have
+
+	local layerInfo = aux.layers[layer]
+	if not layerInfo then return end
+
+	local tx = layerInfo.tilemapOfsX + x
+	-- TODO ever need to wrap?
+	local ty = layerInfo.tilemapOfsY + self.size.y - 1 - y
+	tset(layerInfo.tilemap, tx, ty, value)
+end
+
+-- expects integers in numo9 (y-flipped from vanilla) coordinates
+-- returns for the world x,y
+AutogenStage.getTileProps = |:, layer, x, y|do
+	local tile55 = self:getTile(layer, x, y)
+	if not tile55 then return end
+
 	local tileIndex = ((tile55 >> 1) & 0xf) | ((tile55 >> 2) & 0xf0)
 
-	local tilePropsDataBlobIndex = aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
+	local tilePropsDataBlobIndex = self!.aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
 --assert.eq(bloblen('data', tilePropsDataBlobIndex), 512)
 	local tilePropsBlobAddr = blobaddr('data', tilePropsDataBlobIndex)
 

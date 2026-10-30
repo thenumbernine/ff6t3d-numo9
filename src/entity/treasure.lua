@@ -44,7 +44,7 @@ Treasure.init=|:,args|do
 	if self.treasureFlagIndex then
 		local gameState = require 'ff6.gamestate'
 		if gameState.treasureFlagGet(self.treasureFlagIndex) then
-			self:delete()
+			self:openChest()
 		end
 	end
 end
@@ -104,6 +104,28 @@ Treasure.onAct=|:, playerEnt, client|do
 	if self.treasureFlagIndex then
 		local gameState = require 'ff6.gamestate'
 		gameState.treasureFlagSet(self.treasureFlagIndex, true)
+	end
+
+	self:openChest()
+end
+
+Treasure.openChest=|:|do
+	-- if it's a vanilla stage then change the tilemap
+	-- now for all treasures, modify the tile if it's picked up?
+	-- it looks like changing treasure tiles from shut to open is purely by tile detection
+	-- I would've thought there would be a flag in the treasure object on if its a hidden versus chest item, and set to open-chest if its not hidden...
+	-- ... this way at least you could have dif tilesheets with dif treasure chest tiles at dif locs in them.
+	-- but nah, i guess all tile sheets must have chest and open-chest in the same place.
+	local stage = self.stage
+	if stage.getTile and stage.setTile then	-- if i'ts a vanilla stage
+		local x, y = self.standPos:unpack()
+		-- self pos y is flipped for FC coords
+		-- but tilemap locations are vanilla coords
+		local tile = stage:getTile(1, x, y)
+		-- any stage that has self chests also always has sheet 19 == closed chest and 18 == open chest
+		if tile == 70 then -- 19 in 16x16 == 70 in 8x8
+			stage:setTile(1, x, y, 68)	-- 18 in 16x16 == 68 in 8x8
+		end
 	end
 
 	self:delete()

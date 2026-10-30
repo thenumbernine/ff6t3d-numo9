@@ -27,10 +27,11 @@ end
 Entrance.solid = false
 Entrance.canBattle = false
 
---Entrance.draw = || nil
--- TODO debugging...
+Entrance.draw = ||do end
+--[[ debugging...
 local TouchTrigger = require 'entity.touchtrigger'
 Entrance.draw = TouchTrigger.draw
+--]]
 
 -- how about .touch instead?
 Entrance.touch = |:,who|do

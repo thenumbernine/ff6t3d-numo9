@@ -33,7 +33,9 @@ TouchTrigger.touch = |:,who|do
 		self:delete()
 	end
 end
--- TODO this is debugging...
+
+TouchTrigger.draw = ||do end
+--[[ TODO this is debugging...
 TouchTrigger.draw=|:,client|do
 	matpush()
 	mattrans(self.pos.x, self.pos.y, self.pos.z - .45)	-- cuz its at .5 already?
@@ -45,5 +47,6 @@ TouchTrigger.draw=|:,client|do
 	)
 	matpop()
 end
+--]]
 
 return TouchTrigger

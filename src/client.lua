@@ -566,19 +566,18 @@ Client.update = |:|do
 			local entsAtPos = stage:entsAtStandPos(standPos:unpack())
 			for _,o in ipairs(entsAtPos) do
 				if not o.removeMe
-				and not (
-					o.scriptDeleted
-					or o.hidden
-					-- army-hidden means 'hide army from menu'
-					-- but its characters right now are the unused ones, who should still be visible on world map
-					-- does that mean you can still talk to them?
-					-- when can't you?
-					-- will the airship help me determine that?
-					--or (o.army and o.army.hidden)
-					-- NOTICE this blocks celes opera, where she's in party #7...
-					-- so instead, only block our own party (i.e. followers)
-					or (o.army == self.army)
-				) then
+				and not o.scriptDeleted
+				and not o.hidden
+				-- army-hidden means 'hide army from menu'
+				-- but its characters right now are the unused ones, who should still be visible on world map
+				-- does that mean you can still talk to them?
+				-- when can't you?
+				-- will the airship help me determine that?
+				--and (not o.army or not o.army.hidden)
+				-- NOTICE this blocks celes opera, where she's in party #7...
+				-- so instead, only block our own party (i.e. followers)
+				and o.army ~= self.army
+				then
 					if o.say then
 						walking = false
 						fork(|| do

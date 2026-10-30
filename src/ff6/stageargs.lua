@@ -87,7 +87,10 @@ return |stageArgs|do
 							end
 						end
 					end
-					treasures:insert(Treasure(so))
+					local t = Treasure(so)
+					-- hide treasures, rely on map
+					t.draw = ||do end
+					treasures:insert(t)
 				elseif cl == 'TouchTrigger' then
 					so.pos = vec3(table.unpack(so.pos))
 					so.size = vec3(table.unpack(so.size))
