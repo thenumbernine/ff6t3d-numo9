@@ -1523,19 +1523,23 @@ Battle.castSpellNow = |:,args|do
 end
 
 -- cast spell, including charge-action delay (so it overwrites any previous charge-action)
-Battle.castSpell = |:, ent, tile, spell, skill|do
+Battle.castSpell = |:, args|do
+	args = table.union({}, args)	-- copy
+	local ent = args!.ent
+	local tile = args!.tile
+	local spell = args!.spell
+
 	local Client = require 'client'
 --print('Battle.castSpell')
 	local entsOnTile = self:entsOnTiles{tile}
 
 	local chooseTileOrUnit = |tileOrUnit| do
 		tileOrUnit = tileOrUnit or 'tile'	-- tile by default
-		local targetEnt
 		if tileOrUnit == 'unit' then
 			if #entsOnTile > 1 then
-				local client = ent.army.client
+				local client = ent.client
 				if not Client:isa(client) then
-					targetEnt = entsOnTile:pickRandom()
+					args.targetEnt = entsOnTile:pickRandom()
 				else
 					local _, entIndex = client:prompt(
 						-- TODO serialize choice better
@@ -1545,10 +1549,10 @@ Battle.castSpell = |:, ent, tile, spell, skill|do
 					-- TODO cancel = go back to tileOrUnit window
 					if not entIndex then return 'cancel' end
 
-					targetEnt = entsOnTile[entIndex]
+					args.targetEnt = entsOnTile[entIndex]
 				end
 			else
-				targetEnt = entsOnTile[1]
+				args.targetEnt = entsOnTile[1]
 			end
 		end
 
@@ -1556,26 +1560,21 @@ Battle.castSpell = |:, ent, tile, spell, skill|do
 		ent.seq = 'waitForCast'
 		ent.chargeActionTime = spell.chargeActionTime or 5000
 		ent.chargeAction = ||do
-			self:castSpellNow{
-				ent = ent,
-				spell = spell,
-				tile = tile,
-				target = targetEnt,
-			}
+			self:castSpellNow(args)
 		end
 	end
 
 	if #entsOnTile == 0 then
 		return chooseTileOrUnit'tile'
-	elseif not Client:isa(ent.army.client) then
+	elseif not Client:isa(ent.client) then
 		return chooseTileOrUnit'unit'
 	else
---print('calling ent.army.client:prompt...')
-		local tileOrUnit = ent.army.client:prompt(
+--print('calling ent.client:prompt...')
+		local tileOrUnit = ent.client:prompt(
 			{'Tile', 'Unit'},
 			'Tile or Unit?'
 		)
---print('ent.army.client:prompt tile-or-unit response:', tileOrUnit)
+--print('ent.client:prompt tile-or-unit response:', tileOrUnit)
 		-- cancel = don't follow through?
 		if not tileOrUnit then
 --print('...tile-or-unit cancelling')

@@ -60,7 +60,7 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 	getAreaGenerator = |:, args| args.subskill.spell:getAreaGenerator(args),
 	getTargetRange = |:, args| args.subskill.spell:getTargetRange(args),
 	getTargetArea = |:, args| args.subskill.spell:getTargetArea(args),
-	performSkill = |:, args| args.battle:castSpell(args.ent, args.tile, args.subskill.spell, args.skill),
+	performSkill = |:, args| args.battle:castSpell(table.union({}, args, {spell=args.subskill.spell})),
 }
 
 local createJumpSkill = |name, jobName, numJumps, area, price| do
@@ -491,43 +491,35 @@ local skills = table{
 		end,
 	},
 
+	-- ok how is rage gonna work ...
+	-- each monster has 2 rages, and gau usu rages automatically
+	-- that means no need to pick anything, right?
+	-- and on performSkill, Gau should run on autopilot?
 	{
 		name = 'Rage',
 		job = 'Trainer',
 		type = 'active',
 		price = 300,
-		range = {3, 99},
-		performSkill = |:, args|do
-			local gameState = require 'ff6.gamestate'
+		subskills = range(0,255):mapi(|monsterIndex|do
 			local monsterStats = require'monsterstats'.monsterStats
-			local Window = require 'window'
-			local win, rages
-			win  = Window{
-				client = args.ent.client,
-				lines = range(0,255):mapi(|i,_,t|do
-					local monsterArgs = monsterStats[1+i]
-					if not gameState.gauLeapFlagGet(i) then return end
-					return {
-						text = monsterArgs.name,
-						onSelect = ||do
-							rages = monsterArgs.rages
-							win:close()
-						end,
-					}, #t+1
-				end),
+			local monster = monsterStats[1+monsterIndex]	-- 1-based
+			return {
+				name = monster.name,
+				price = 100,
+				--range = {3, 99},
+				monster = monster,
+				monsterIndex = monsterIndex,	-- 0-based
 			}
-			win:doModal()
+		end),
 
-			-- is this before or after .acted is set?
-			if not rages then return end
-
-			-- TODO should I prompt for monster first,
-			-- and then we get the rage's targeting
-			-- and then we end up at performSkill
+		--canUseSubSkill = |:, subskill, ent| gameState.gauLeapFlagGet(subskill.monsterIndex),
+		canSeeSubSkill = |:, subskill, ent| gameState.gauLeapFlagGet(subskill.monsterIndex),
+		performSkill = |:, args| do
+			-- TODO run this on autopilot...
 
 			local target = self:getTargetedEnts(args)[1]
 			if not target then return end
-			local spell = table.pickRandom(rages)
+			local spell = table.pickRandom(args.subskill.monster.rages)
 
 			gameState.ff6CastSpell{
 				battle = args.battle,
