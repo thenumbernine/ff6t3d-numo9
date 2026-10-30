@@ -19,7 +19,7 @@ UseItemWindow.refresh = |:|do
 		local item = entry.item
 		if not item.useInMenu then return end
 		return {
-			text = padleft('x'..entry.count, 4)..' '..item.name,
+			text = padleft('x'..entry.count, 4)..' '..item.displayName,
 			--disabled = || not item.useInMenu,	-- disable not needed if we're filtering them anyways
 			onSelect = || do
 				if client:removeItem(item) then

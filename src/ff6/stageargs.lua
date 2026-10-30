@@ -89,6 +89,8 @@ return |stageArgs|do
 					end
 					local t = Treasure(so)
 					-- hide treasures, rely on map
+					-- TODO .hidden for vanilla only? "scriptHidden" or "ff6Hidden"
+					--  and then another for ".invisible" for just show-nothing.
 					t.draw = ||do end
 					treasures:insert(t)
 				elseif cl == 'TouchTrigger' then

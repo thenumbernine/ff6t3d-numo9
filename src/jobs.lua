@@ -5,31 +5,37 @@
 --[[
 whatever I've done...
 sprite			job
-Soldier			Knight
-Locke			Thief
-Sabin			Monk
-Cyan			Samurai
-Umaro			Berserker
-Shadow			Ninja
-Edgar			Engineer
-Leo				HolyKnight
-Merchant		Chemist
-Strago			BlueMage
-Relm			Artist
-Gau				MonsterTrainer
-Setzer			Gambler
-Mog				Dancer
-Gogo			Mime
+-------------------
+... in unlock order in game: (if I had it so meeting a charcter unlocked their respective jobs for other characters...)
 Terra			BlackMage
+Locke			Thief
+Edgar			Engineer
+Sabin			Monk
 Banon			WhiteMage
 Celes			TimeMage
+Shadow			Ninja
+Cyan			Samurai
+Gau				MonsterTrainer
+Setzer			Gambler
+
+Soldier			Knight
+Soldier			Dragoon
+Merchant		Chemist
 Merchant		Oracle
-Kefka			Summoner
-... ?
-Imp				Imp
 Ghost			Ghost
+Imp				Imp
+
+Mog				Dancer
 MorphedTerra	Esper
 Leo				Magitek
+Leo				HolyKnight
+
+Strago			BlueMage
+Relm			Artist
+Gogo			Mime
+Umaro			Berserker
+Kefka			Summoner
+... ?
 
 the original "job names" of FF6: https://finalfantasy.fandom.com/wiki/Final_Fantasy_VI_translations#Jobs
 Terra	Sorcery Soldier		Magitek Elite

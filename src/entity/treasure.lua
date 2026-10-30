@@ -73,7 +73,7 @@ Treasure.onAct=|:, playerEnt, client|do
 
 	local gottext = table()
 	if #self.items > 0 then
-		gottext:insert(self.items:map(|item|item.name):concat', ')
+		gottext:insert(self.items:map(|item| item.displayName):concat', ')
 	end
 	if self.gold > 0 then
 		gottext:insert(self.gold..' gold')

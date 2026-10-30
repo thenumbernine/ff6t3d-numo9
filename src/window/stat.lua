@@ -54,12 +54,14 @@ StatWindow.refresh = |:, field, equip|do
 		ent[field] = equip
 		equipStats = recordStats()
 		ent[field] = lastEquip
---print('StatWindow recordStats', field, equip?.name, '(previously was', lastEquip?.name)
+--print('StatWindow recordStats', field, equip?.displayName, '(previously was', lastEquip?.displayName)
 --print(getfenv(0).require 'ext.tolua'(equipStats))
 	end
 
 	local lines = table()
-	lines:insert(ent.name)
+
+	lines:insert(table{ent.name, equip?.displayName, equip?.desc}:concat'|')
+
 	if ent.statFields then
 		for _,field in ipairs(ent.statFields) do
 			if field ~= 'hp'
@@ -95,14 +97,17 @@ StatWindow.refresh = |:, field, equip|do
 		end
 	end
 
+	-- TODO symbol per attr, symbol per elem
 	if ent.attributes and #ent.attributes > 0 then
 		lines:insert('attributes: '..ent.attributes:mapi(|v| v.name):concat', ')
 	end
 
+--[[ don't put it here. where to put it though?
 	local gold = ent.client?.gold
 	if gold then
 		lines:insert(tostring(gold)..' - gold')
 	end
+--]]
 
 	self:setLines(lines)
 

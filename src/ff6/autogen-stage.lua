@@ -174,7 +174,11 @@ AutogenStage.wavyInfos = {
 	},
 }
 
--- [[ relatively flat
+-- [[ fully flat, requires lequal depth testing which I think I have set right now
+AutogenStage.zOffset = 0
+AutogenStage.zScale = 0
+--]]
+--[[ relatively flat
 AutogenStage.zOffset = -.3	-- any higher and it hides the debug tiles ... lowered to -.3 for falling-off-airship fight-with-airforce battle
 AutogenStage.zScale = 1/16
 --]]

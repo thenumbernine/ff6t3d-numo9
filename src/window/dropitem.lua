@@ -10,7 +10,7 @@ end
 DropItemWindow.refresh = |:|do
 	local ent = self!.ent
 	self:setLines(self.army.client.backpack:mapi(|entry,i,t| {
-			text = entry.item.name..' x'..entry.count,
+			text = entry.item.displayName..' x'..entry.count,
 			onSelect = || do
 				ent.army.client:removeItem(item)
 				self:refresh()

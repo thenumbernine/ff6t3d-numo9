@@ -46,8 +46,13 @@ skill:
 
 	canSeeSubSkill(self, subskill, ent) returns bool whether to show or hide this subskill (optional)
 
-	onClick = what to do when the client clicks on this skill.
+	run = what to do when the client clicks on this skill.
 		typically calculates targeting info and passes it to the server
+
+		the process of running, for an AI, will just be exec a set of steps in sequence (choose tile, act on tile).
+		the process of running, for a human, is a series of steps, but some are cancellable to go back to the previous, i.e. choosing tiles, choosing targets, etc.
+		so a skill object being run would need a skillInstance stack-of-functions that can be popped-upon-cancel ...
+		... if `skills` table is static then maybe skillInstance should just be Skill instanciation?
 
 	getAreaGenerator(args) = called externally by client for getting highlightable tiles
 
@@ -55,9 +60,28 @@ skill:
 --]]
 local Skill = class()
 
-Skill.__tostring = |:| '[Skill:'..tostring(self.name)..']'
+Skill.__name = 'Skill'
+Skill.__tostring = |:| '['..tostring(self.__name)..':'..tostring(self.name)..']'
 Skill.__concat = string.concat
 Skill.getName = |:, args| self.name
+
+--[[
+I should've done this from the beginning
+skill-instance means you are running a skill
+
+holds previous callback functions that are used to run this skill.
+the top should be whats running/blocking at present.
+if it returns a 'false' for cancel then the previous should be re-run
+i.e. if you cancel "choose tile" then you should re-run "choose subskill"
+
+a successfully run function will return 'true' and then push another function onto the stack?
+(where should new stack functions come from?)
+
+then AI should just run through the whole thing, no cancels <-> no pop stack.
+--]]
+Skill.init = |:,args|do
+	self.stack = table()
+end
 
 --[[
 clientside callback from battleactionwindow's BattleSkillWindow:handleClick (clicking on the skill)
@@ -83,7 +107,7 @@ args:
 		args = {skill = skill, cancel() = on cancel}
 		currently forwards to BattleSkillWindow:doSkill
 --]]
-Skill.onClick = |:, args| do
+Skill.run = |:, args| do
 	local client = args!.client
 	local battle = args!.battle
 	local ent = args!.ent

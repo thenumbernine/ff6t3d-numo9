@@ -87,12 +87,12 @@ BattleWindow.refresh = |:|do
 
 	-- TODO here 'Act' or insert its sub-actions here:
 	local addedSoFar = table()
-	local addSkill = |skill| do
-		if not skill then return end
-		if addedSoFar:find(skill) then return end
-		addedSoFar:insert(skill)
+	local addSkill = |skillClass| do
+		if not skillClass then return end
+		if addedSoFar:find(skillClass) then return end
+		addedSoFar:insert(skillClass)
 		lines:insert{
-			text = skill.name,
+			text = skillClass.name,
 			disabled = || self.runningSkill or currentEnt.acted,
 			onSelect = || do
 
@@ -100,7 +100,9 @@ BattleWindow.refresh = |:|do
 				self.runningSkill = true
 				self:refresh()
 
-				skill:onClick{
+				-- somewhere (battle maybe) I'll have to pump skillInst callbacks to merge with AI...
+				local skillInst = skillClass()
+				skillInst:run{
 					client = client,
 					battle = client.army.battle,
 					ent = currentEnt,
@@ -112,20 +114,20 @@ BattleWindow.refresh = |:|do
 						self:refresh()
 					end,
 
-					-- comes from skill:onClick
+					-- comes from skill:run
 					doSkill = |args|do
 						-- ironically this is just forwarded anways so... its in the scope above us.
 						args = table(args):setmetatable(nil)
 						local cancel = args.cancel
 						args.cancel = nil
 						args.ent = currentEnt
-						args.skill = skill	-- why isnt this saved?
+						args.skill = skillInst	-- why isnt this saved?
 
 						-- HERE clientBattleCurrentEntCalcActionRangeTiles
 						-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
 						-- on cancel do cancel
 						-- on done do done
-						local rangeTiles, areaGenerator, color = skill:getEntTargetingInfo(args)
+						local rangeTiles, areaGenerator, color = skillInst:getEntTargetingInfo(args)
 
 						-- done already?
 --print('client:pickTiles...')
@@ -197,8 +199,8 @@ BattleWindow.refresh = |:|do
 	else
 		addSkill(skills.Fight)
 
-		for _,skill in ipairs(battle:entGetPotentialActions(currentEnt)) do
-			addSkill(skill)
+		for _,skillClass in ipairs(battle:entGetPotentialActions(currentEnt)) do
+			addSkill(skillClass)
 		end
 
 		-- it's already added in Battle:entGetPotentialActions but meh

@@ -15,12 +15,12 @@ local getSpell = require 'dbgen'.getSpell
 
 local createSubSkillForItem = |item| {
 	-- .name used for skillsUnlocked[] table
-	name = item.name,
+	name = item.displayName,
 	-- .getName used in menu battle
 	getName = |subskill, ent, skill, job|
 		subskill.name..' x'
 			..(select(2, ent.client.backpack
-				:findi(nil, |entry|entry.item == item)
+				:findi(nil, |entry| entry.item == item)
 			)?.count or 0)
 	,
 	price = 100,

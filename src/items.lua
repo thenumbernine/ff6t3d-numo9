@@ -261,6 +261,7 @@ TODO put the numbers in the src/ff6/items.lua output?
 --]]
 local applyNamedFields = require 'util'.applyNamedFields
 local equipFields = require 'util'.equipFields
+local unicodeToGame = require 'util'.unicodeToGame
 local makeFlagSection = require 'dbgen'.makeFlagSection
 local buildRangeFromTargetingFlags = require 'dbgen'.buildRangeFromTargetingFlags
 local Item = require 'item'
@@ -401,6 +402,18 @@ local items = table.mapi(require 'ff6.items', |item, indexPlus1| do
 		item.useBattleAnim = battleAnims[index-232+337]
 	elseif index == 402 then
 		item.useBattleAnim = battleAnims[402]
+	end
+
+	-- ok names and encodings
+	-- in ff6lib I converted the name symbols to unicode symbols
+	-- and that's what they are in this src for editors' sake
+	-- but in-game they need to be converted back
+	-- but the script will search for matching the unicode symbols
+	-- so I will make a separate name here? .displayName?
+	item.displayName = item.name
+	for from,to in pairs(unicodeToGame) do
+		-- TODO i hope these chars dont mess up successive unicode replaces...
+		item.displayName = item.displayName:gsub(from, string.char(to))
 	end
 
 --[[ throw?

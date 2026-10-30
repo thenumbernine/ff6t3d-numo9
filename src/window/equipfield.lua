@@ -26,7 +26,7 @@ EquipFieldWindow.refresh = |:|do
 		local s = (' '):rep(width - #fieldName)..fieldName..': '
 		local equip = ent[equipField]
 		if equip then
-			s ..= equip.name
+			s ..= equip.displayName
 		else
 			s ..= '[Empty]'
 		end

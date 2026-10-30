@@ -335,7 +335,7 @@ print('Battle.checkEndBattle '..tostring(ent.name)..' gave common drop '..tostri
 		end
 	end
 	for _,item in ipairs(itemsWon) do
-		self:tellClients(self.winningClients, 'Got '..tostring(item.name), true)
+		self:tellClients(self.winningClients, 'Got '..tostring(item.displayName), true)
 		for _,client in ipairs(self.winningClients) do
 			client:addItem(item)
 		end
@@ -1676,7 +1676,7 @@ print('Battle.stealFrom client equipField', equipField, 'item', item?.name)
 	if item then
 		-- TODO this should be popup to all real players in battle
 		-- also TODO that popup shouldnt block the battle
-		self:tellAllClients('stole '..item.name..'!')
+		self:tellAllClients('stole '..item.displayName..'!')
 	else
 print("Battle.stealFrom couldn't steal!")
 		self:tellAllClients("couldn't steal!")

@@ -96,9 +96,9 @@ return |shopIndex, client|do
 									local itemPrice = math.ceil(item.price * modifier)
 									return {
 										-- show backpack/equipped?
-										--text = 'x'..client:getItemCountStr(item)..' $'..itemPrice..' '..item.name,
+										--text = 'x'..client:getItemCountStr(item)..' $'..itemPrice..' '..item.displayName,
 										-- buy shop? just show total
-										text = 'x'..client:countItem(item)..' $'..itemPrice..' '..item.name,
+										text = 'x'..client:countItem(item)..' $'..itemPrice..' '..item.displayName,
 										onSelect = ||do
 											if client.gold < itemPrice then
 												client:dialog'Not enough GP!'
@@ -135,9 +135,9 @@ return |shopIndex, client|do
 								if type(price) ~= 'number' then return end
 								return {
 									-- show backpack/equipped?
-									--text = 'x'..client:getItemCountStr(entry.item)..' $'..price..' '..entry.item.name,
+									--text = 'x'..client:getItemCountStr(entry.item)..' $'..price..' '..entry.item.displayName,
 									-- sell shop? just show backpack (i.e. sellable)
-									text = 'x'..select(2, client:countItem(entry.item))..' $'..price..' '..entry.item.name,
+									text = 'x'..select(2, client:countItem(entry.item))..' $'..price..' '..entry.item.displayName,
 									onSelect = ||do
 										client.gold += price
 										moneyWin:refresh()
@@ -300,7 +300,7 @@ return |shopIndex, client|do
 													local s = (' '):rep(width - #fieldName)..fieldName..': '
 													local equip = equipEnt[equipField]
 													if equip then
-														s ..= equip.name
+														s ..= equip.displayName
 													else
 														s ..= '[Empty]'
 													end
@@ -377,7 +377,7 @@ return |shopIndex, client|do
 
 																-- necessary? or it never refreshes beyond the first
 																refresh = |:|do
-																	local nullItem = {name='-None-'}
+																	local nullItem = {displayName='-None-'}
 																	self:setLines(
 																		table{
 																			{
@@ -389,7 +389,7 @@ return |shopIndex, client|do
 																			:append(client.backpack)
 																			:mapi(|entry,i,t| do
 																				local item = entry.item
-																				local text = item.name..' x'..client:getItemCountStr(entry.item)
+																				local text = item.displayName..' x'..client:getItemCountStr(entry.item)
 																				if item == nullItem then item = nil end
 																				-- filter out unequippable?
 																				if item and not equipEnt:canEquip(equipField, item) then return end
@@ -428,7 +428,7 @@ return |shopIndex, client|do
 																		}:append(items:mapi(|item,_,t| do
 																			local itemPrice = math.ceil(item.price * modifier)
 																			return {
-																				text = 'x'..client:getItemCountStr(item)..' $'..itemPrice..' '..item.name,
+																				text = 'x'..client:getItemCountStr(item)..' $'..itemPrice..' '..item.displayName,
 
 																				-- same as ChooseEquipItemWindow
 																				-- except keep track of how much we're charging so far

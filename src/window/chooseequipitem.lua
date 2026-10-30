@@ -9,13 +9,13 @@ ChooseEquipItemWindow.init = |:, args| do
 	local equipField = args!.equipField
 	self.equipFieldWindow = args.equipFieldWindow
 	self.statWin = args.statWin
-	local nullItem = {name='-None-'}
+	local nullItem = {displayName='-None-'}
 	self:setLines(
 		table{{item=nullItem, count=1}}
 		:append(ent.client.backpack)
 		:mapi(|entry,i,t| do
 			local item = entry.item
-			local text = item.name..(entry.count == 1 and '' or ' x'..entry.count)
+			local text = item.displayName..(entry.count == 1 and '' or ' x'..entry.count)
 			if item == nullItem then item = nil end
 			-- filter out unequippable?
 			if item and not ent:canEquip(equipField, item) then return end

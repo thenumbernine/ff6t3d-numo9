@@ -147,6 +147,30 @@ local getJobLevelForTotalJP = |jp|
 	or jp >= 100 and 1
 	or 0
 
+-- also in ff6/util.lua
+-- converts vanilla game font chars to unicode
+local unicodeToGame = {
+	['🔪'] = 131,	-- knives
+	['🗡️'] = 132,	-- swords
+	['⚔️'] = 133,	-- spears (oops did i mix this and next one up?)
+	['🔱'] = 134,	-- samurai swords
+	['🪄'] = 135,	-- rods (hmm)
+	['🖌️'] = 136,	-- brushes
+	['𖣘'] = 137,	-- stars
+	['♦'] = 138,	-- whatever diamonds were
+	['🃏'] = 139,	-- setzer's stuff
+	['🐾'] = 140,	-- claws
+	['🛡️'] = 141,	-- shields
+	['🪖'] = 142,	-- helmets
+	['🧥'] = 143,	-- armor
+	['🏹'] = 144,	-- tools
+	['📏'] = 145,	-- edges
+	['💍'] = 146,	-- relics
+	['⚪'] = 147,	-- white magic
+	['🔴'] = 148,	-- black magic
+	['🔵'] = 149,	-- grey magic
+}
+
 return {
 	dt = dt,
 	applyNamedFields = applyNamedFields,
@@ -164,4 +188,5 @@ return {
 	rgba_5551_to_4ch = rgba_5551_to_4ch,
 	rgba_4ch_to_5551 = rgba_4ch_to_5551,
 	getJobLevelForTotalJP = getJobLevelForTotalJP,
+	unicodeToGame = unicodeToGame,
 }
