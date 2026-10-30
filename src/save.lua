@@ -409,8 +409,8 @@ fieldstack:remove()
 		self.ents = table()
 
 		local entForIndex = {}
-		for i,srcent in ipairs(o.ents) do
---print('building ent'..(i-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
+		for entIndex,srcent in ipairs(o.ents) do
+--print('building ent'..(entIndex-1)..' from '..getfenv(0).require'ext.tolua'(srcent))
 			-- whats an indicator of the ent field existence?
 			if srcent and srcent.hpMax and srcent.hpMax > 0 then
 				srcent.client = self
@@ -438,7 +438,7 @@ fieldstack:remove()
 				-- convert from o.entJobInfo[entIndex].jobInfo[jobIndex].i
 				-- ... to o.ents[entIndex].jobInfo[job.name].jp
 				srcent.jobInfo = table.mapi(jobs, |job,jobIndex|do
-					local result = o.entJobInfo[i].jobInfo[jobIndex]
+					local result = o.entJobInfo[entIndex].jobInfo[jobIndex]
 					result.unlocked = 0 ~= result.jp & 0x8000
 					result.jp &= 0x7fff
 					return result, job.name
@@ -449,10 +449,11 @@ fieldstack:remove()
 				srcent.skillsUnlocked = {}
 				for by=0,numSkillUnlockBytes-1 do
 					for bi=0,7 do
-						local skill = skills[1 + (bi | (by << 3))]
+						local skillIndex = 1 + (bi | (by << 3))
+						local skill = skills[skillIndex]
 						if skill then
-							if 0 ~= (1 << 7) & o.skillsUnlocked[i].bytes[1+by].i then
-								srcent.skillsUnlocked[skill.name] = true
+							if 0 ~= (1 << 7) & o.skillsUnlocked[entIndex].bytes[1+by].i then
+								srcent.skillsUnlocked[skillIndex] = true
 							end
 						end
 					end
@@ -462,7 +463,7 @@ fieldstack:remove()
 				srcent.onAct = BattleEnt.recruitableOnAct
 
 				local dstent = BattleEnt(srcent)
-				entForIndex[i-1] = dstent
+				entForIndex[entIndex-1] = dstent
 
 				-- set after BattleEnt is constructed:
 				eventEnv.setEntEffectFlagsInt(dstent, srcent.effects)
@@ -924,10 +925,11 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 				reportstructbegin('bytes', numSkillUnlockBytes)
 				local x = 0
 				for bi=0,7 do
-					local skill = skills[1+((by<<3) | bi)]
+					local skillIndex = 1 + ((by<<3) | bi)
+					local skill = skills[skillIndex]
 					if ent
 					and skill
-					and ent.skillsUnlocked[skill.name]
+					and ent.skillsUnlocked[skillIndex]
 					then
 						x |= 1 << bi
 					end

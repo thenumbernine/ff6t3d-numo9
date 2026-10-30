@@ -14,7 +14,6 @@ local getSpell = require 'dbgen'.getSpell
 -- item-centric subskills
 
 local createSubSkillForItem = |item| {
-	-- .name used for skillsUnlocked[] table
 	name = item.displayName,
 	-- .getName used in menu battle
 	getName = |subskill, ent, skill, job|
@@ -570,6 +569,8 @@ do
 	while i <= #skills do
 		local cl = skills[i]
 		cl = Skill:subclass(cl)
+
+		cl.index = i
 		if cl.subskills then
 			for _,subskill in ipairs(cl.subskills) do
 				-- insert args to convert-to-class at the end of this loop

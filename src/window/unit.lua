@@ -90,7 +90,7 @@ UnitWindow.refresh = |:|do
 													-- or 'canSetSkill' maybe, like 'canEquip'?
 													--and skillField:sub(6) == skill.type
 													--then
-													if ent.skillsUnlocked[skill.name] then
+													if ent.skillsUnlocked[skill.index] then
 														skillList:insert(skill)
 													end
 													--[[ subskills is a FFT thing
@@ -174,13 +174,13 @@ UnitWindow.refresh = |:|do
 														lines:insert{
 															text = price..': '..skill.name,
 															-- if it's already learned then disable it
-															disabled = || ent.skillsUnlocked[skill.name],
-															cantSelect = ent.skillsUnlocked[skill.name],
+															disabled = || ent.skillsUnlocked[skill.index],
+															cantSelect = ent.skillsUnlocked[skill.index],
 															onSelect = ||do
 																-- see if we have the jp, if so then subtract and unlock
 																if jobInfo.jp >= price then
 																	jobInfo.jp -= price
-																	ent.skillsUnlocked[skill.name] = true
+																	ent.skillsUnlocked[skill.index] = true
 
 																	jobWin:refresh()	-- since it has jp on it
 																	skillWin:refresh()	-- since it has jp on it

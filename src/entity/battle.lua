@@ -263,9 +263,11 @@ BattleEnt.init = |:,args|do
 
 --[[
 	ent.skillsUnlocked = {
-		[skill name] = true|nil,
+		[skill index] = true|nil,
 		...
 	}
+
+	I'd use skill name but there are dup names...
 --]]
 	self.skillsUnlocked = args.skillsUnlocked or {}
 
@@ -331,11 +333,11 @@ BattleEnt.init = |:,args|do
 	for _,job in ipairs(jobs) do
 		self:getJobInfo(job.name).unlocked = true
 	--trace('job', job.name, 'has', #job.skills, 'skills')
-		for _,skill in ipairs(job.skills) do
+		for i,skill in ipairs(job.skills) do
 	--trace('unlocking', skill!.name)
-			self.skillsUnlocked[skill!.name] = true
+			self.skillsUnlocked[i] = true
 			for _,subskill in ipairs(skill.subskills or {}) do
-				self.skillsUnlocked[subskill.name] = true
+				self.skillsUnlocked[subskill.index] = true
 			end
 		end
 	end
