@@ -511,7 +511,7 @@ map.npc[17]=||do
 	waitForFade()
 	setScreenLocked(false)
 	playSong(31)
-	mapFlagSet(460, true)
+	mapFlagSet(460, true)	-- songOverride
 	mapFlagSet(1278, false)
 	mapFlagSet(1275, false)
 	_0b3995()
@@ -1166,7 +1166,7 @@ map.npc[17]=||do
 			objAction(objIndex, 30, false)
 		end}
 	end
-	mapFlagSet(460, false)
+	mapFlagSet(460, false)	-- songOverride
 	waitForFade()
 	mapFlagSet(1527, false)
 	mapFlagSet(1309, false)
@@ -1409,7 +1409,7 @@ map.npc[17]=||do
 	waitForFade()
 	sleep(1)
 	playSong(29)
-	mapFlagSet(460, true)
+	mapFlagSet(460, true)	-- songOverride
 	setMap{mapIndex=0, dir=1, pos={0xd3, 0xaa}, vehicle=1, async=true}
 	vehicleScript{cb=|objIndex|do
 		vehicleMove(4, 15)
@@ -1423,7 +1423,7 @@ map.npc[17]=||do
 	end}
 	setMap{mapIndex=340, zUpper=true, dir=2, pos={0x16, 0x1c}, noFadeIn=true, useStartEvent=true}
 	setScreenLocked(true)
-	mapFlagSet(460, false)
+	mapFlagSet(460, false)	-- songOverride
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 2)
 	end}
@@ -1866,9 +1866,9 @@ map.npc[17]=||do
 	end
 	--_0c0935 end
 	objStatusAnd(3, 0x0000)
-	mapFlagSet(460, false)
-	mapFlagSet(157, true)
-	mapFlagSet(442, true)
+	mapFlagSet(460, false)	-- songOverride
+	mapFlagSet(157, true)	-- Thamasa_Completed
+	mapFlagSet(442, true)	-- airshipIsOnGround
 	mapFlagSet(1370, true)
 	mapFlagSet(1369, true)
 	mapFlagSet(1312, false)

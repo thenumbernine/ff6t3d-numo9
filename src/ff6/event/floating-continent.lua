@@ -1432,20 +1432,21 @@ M.WorldRuined=||do
 	objIncHP(6, math.huge)
 	objIncMP(6, math.huge)
 	objStatusAnd(6, 0x0000)
-	mapFlagSet(752, false)
-	mapFlagSet(753, false)
-	mapFlagSet(754, false)
-	mapFlagSet(755, false)
-	mapFlagSet(756, false)
-	mapFlagSet(757, false)
-	mapFlagSet(759, false)
-	mapFlagSet(760, false)
-	mapFlagSet(761, false)
-	mapFlagSet(762, false)
-	mapFlagSet(763, false)
-	mapFlagSet(764, false)
-	mapFlagSet(765, false)
-	mapFlagSet(441, false)
+	mapFlagSet(752, false)	-- charAvail_terra
+	mapFlagSet(753, false)	-- charAvail_locke
+	mapFlagSet(754, false)	-- charAvail_cyan
+	mapFlagSet(755, false)	-- charAvail_shadow
+	mapFlagSet(756, false)	-- charAvail_edgar
+	mapFlagSet(757, false)	-- charAvail_sabin
+							-- charAvail_celes
+	mapFlagSet(759, false)	-- charAvail_strago
+	mapFlagSet(760, false)	-- charAvail_relm
+	mapFlagSet(761, false)	-- charAvail_setzer
+	mapFlagSet(762, false)	-- charAvail_mog
+	mapFlagSet(763, false)	-- charAvail_gau
+	mapFlagSet(764, false)	-- charAvail_gogo
+	mapFlagSet(765, false)	-- charAvail_umaro
+	mapFlagSet(441, false)	-- airshipIsVisible
 
 	--_0ce4d9
 	eventVars[6] = 8

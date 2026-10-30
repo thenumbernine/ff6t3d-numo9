@@ -69,11 +69,21 @@ mapFlagIndex = {
 
 	FigaroCastle_SabinWandering = 72,
 	-- 93 affects Narshe
+	SouthernContinent_Landed = 94,
 	MagitekResearchLab_CraneBattle = 107,
 	-- 118 affects Narshe, affects dialog incl Lone Wolf
 
-	--122 airship crashed after cave to sealed gate
-	--125 airship parked after banquet
+	CaveToSealedGate_AirshipParked = 121,
+	CaveToSealedGate_AirshipCrashed = 122,
+	Vector_AfterEsperAttack = 123,
+	Vector_BeforeBanquet = 124,
+	Vector_AfterBanquet = 125,
+
+	Thamasa_FoughtKefka = 155,
+	Thamasa_LeosGrave = 156,
+	Thamasa_Completed = 157,
+	FloatingIsland_CanAccess = 158,
+	FloatingIsland_CannotAccess = 159,
 
 	inWoR = 164,
 
@@ -86,6 +96,7 @@ mapFlagIndex = {
 	WoRFigaroCastle_GotEdgar = 198,
 	WoRFigaroCastle_Tentacles = 199,
 
+	DarylsTomb_Flashback = 204,
 	DarylsTomb_GotFalcon = 205,
 
 	WoRFigaroCastleIsWest = 220,
@@ -166,14 +177,16 @@ mapFlagIndex = {
 	clearWhenPartySteps = 437,
 	mapObjNeedsLoad = 438,		-- everything8215/ff6/notes/field-ram.txt $1EB6 has ??? after it...
 	serpentTrench_arrowDir = 439,	-- false = right, true = left
-
+	WorldMap_AltMusic = 440,
 	airshipIsVisible = 441,
-	airshipIsAnchored = 442, --i.e. on-ground?
-	--partyIsOnVeldt = 443,
+	airshipIsOnGround = 442,
+	partyIsOnVeldt = 443,
 
 	notEnoughGP = 446,
 	partyIsOnASavePoint = 447,
 	disableSprintShoes = 449,
+	disableMainMenu = 450,
+
 	songOverride = 460,
 	disableRandomBattles = 461,	-- set by 'WarpAnimation' to false, never reset ever
 	enablePartySwitching = 462,

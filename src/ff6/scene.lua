@@ -251,7 +251,7 @@ print('loaded...')
 				-- everything8215/ff6/src/world/move.asm GetPlayerInput
 				-- tests flags 441 for airship visibility
 				-- and 442 for whether it is anchored (i.e. bottom entrance) or not
-				if gameState.mapFlag.airshipIsAnchored then
+				if gameState.mapFlag.airshipIsOnGround then
 					eventEnv.run(require 'ff6.event.airship'!.BlackjackGround)
 				else
 					eventEnv.run(require 'ff6.event.airship'!.AirshipDeck)

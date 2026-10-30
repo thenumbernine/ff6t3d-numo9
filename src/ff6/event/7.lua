@@ -846,11 +846,11 @@ map.npc[1]=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	sleep(6/4)
 	playSong(27)
-	mapFlagSet(94, true)
-	mapFlagSet(441, true)
-	mapFlagSet(442, true)
+	mapFlagSet(94, true)	-- SouthernContinent_Landed
+	mapFlagSet(441, true)	-- airshipIsVisible
+	mapFlagSet(442, true)	-- airshipIsOnGround
 	mapFlagSet(582, false)
-	mapFlagSet(460, true)
+	mapFlagSet(460, true)	-- songOverride
 	setParentMap{mapIndex=0, dir=2, pos={137, 203}}
 	setMap{mapIndex=0, dir=2, pos={0x8c, 0xcb}, vehicle=1, async=true}
 	vehicleScript{cb=|objIndex|do

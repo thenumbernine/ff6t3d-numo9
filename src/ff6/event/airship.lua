@@ -318,9 +318,9 @@ local _0aa747=||do
 	mapFlagSet(367, true)
 	mapFlagSet(1116, false)	-- hide map6_npc1 / blackjack instruction book
 	deleteObj(17)
-	mapFlagSet(460, false)
-	mapFlagSet(442, false)
-	mapFlagSet(450, false)
+	mapFlagSet(460, false)	-- songOverride
+	mapFlagSet(442, false)	-- airshipIsOnGround
+	mapFlagSet(450, false)	-- disableMainMenu
 end
 
 -- only below
@@ -450,7 +450,7 @@ end
 M.FloatingIslandCinematic = ||do
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x10, 0x06}, noFadeIn=true}
 	playSong(6)
-	mapFlagSet(460, true)
+	mapFlagSet(460, true)	-- songOverride
 	if mapFlagGet(158) then return end
 	_0a5d94()
 	sleep(1/2)
@@ -837,8 +837,8 @@ M.FloatingIslandCinematic = ||do
 		objMove(objIndex, 3, 2)
 	end}
 	mapFlagSet(158, true)
-	mapFlagSet(460, false)
-	mapFlagSet(442, false)
+	mapFlagSet(460, false)	-- songOverride
+	mapFlagSet(442, false)	-- airshipIsOnGround
 
 	--_0ce4c2
 	mapFlagSet(1590, false)

@@ -552,14 +552,14 @@ map.npc[4]=||do
 	fadeOut(2)
 	waitForFade()
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(460, false)
-	mapFlagSet(441, true)
-	mapFlagSet(440, true)
-	mapFlagSet(204, true)
-	mapFlagSet(205, true)
-	mapFlagSet(449, false)
-	mapFlagSet(450, false)
-	mapFlagSet(158, false)
+	mapFlagSet(460, false)	-- songOverride
+	mapFlagSet(441, true)	-- airshipIsVisible
+	mapFlagSet(440, true)	-- WorldMap_AltMusic
+	mapFlagSet(204, true)	-- DarylsTomb_Flashback
+	mapFlagSet(205, true)	-- DarylsTomb_GotFalcon
+	mapFlagSet(449, false)	-- disableSprintShoes
+	mapFlagSet(450, false)	-- disableMainMenu
+	mapFlagSet(158, false)	-- FloatingIsland_CanAccess
 	mapFlagSet(844, false)
 	mapFlagSet(845, false)
 	mapFlagSet(846, false)

@@ -445,9 +445,9 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		end
 		::_0b2948::
 		fadeInSong(50, 32)
-		mapFlagSet(122, true)
-		mapFlagSet(442, true)
-		mapFlagSet(123, true)
+		mapFlagSet(122, true)	-- CaveToSealedGate_AirshipCrashed
+		mapFlagSet(442, true)	-- airshipIsOnGround
+		mapFlagSet(123, true)	-- Vector_AfterEsperAttack
 		mapFlagSet(582, false)
 		setMap{mapIndex=0, dir=3, pos={0xa0, 0xbc}, vehicle=1, async=true}
 		vehicleScript{cb=|objIndex|do
