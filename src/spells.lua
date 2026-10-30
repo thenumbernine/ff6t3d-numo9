@@ -3,6 +3,7 @@ this was before trasnspile-caching to save on load time
 now I can use lua generated tables
 --]]
 local class = require 'ext.class'
+local unicodeToGame = require 'util'.unicodeToGame
 local sleep = require 'util'.sleep
 local vec3 = require 'vec.vec3'
 
@@ -182,6 +183,11 @@ local spells = table.mapi(require 'ff6.spells', |spell,spellIndexPlus1| do
 	-- insert default range based on targeting while we're here
 	for k,v in pairs(require 'dbgen'.buildRangeFromTargetingFlags(spell.targeting)) do
 		spell[k] = v
+	end
+
+	spell.displayName = spell.name
+	for from,to in pairs(unicodeToGame) do
+		spell.displayName = spell.displayName:gsub(from, string.char(to))
 	end
 
 	-- battleAnims[] is 0-based...

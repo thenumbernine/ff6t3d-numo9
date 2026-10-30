@@ -1239,7 +1239,7 @@ setMapLayer = |args|do
 	-- maybe don't name the args?
 	local layer, x, y, w, h, data =
 		args!.layer, args!.x, args!.y, args!.w, args!.h, args!.data
-print('setMapLayer', layer, x, y, w, h)
+--print('setMapLayer', layer, x, y, w, h)
 	local stage = gameState.client.stage
 	local tilemapInfo = stage.aux.layers[layer]
 	if not tilemapInfo then

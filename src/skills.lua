@@ -34,7 +34,7 @@ local canUseSubSkillItem = |:, subskill, ent|
 -- spell-centric subskills
 
 local createSubSkillForSpell = |spell| {
-	name = spell.name,
+	name = spell.displayName,
 	getName = |subskill, ent, skill, job|
 		spell.name..(spell.cost and ' ('..spell.cost..')' or '')
 	,
