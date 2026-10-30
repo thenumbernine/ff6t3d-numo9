@@ -1276,6 +1276,10 @@ end
 	-- so a door transition needs a start script
 	-- so do all doors trigger start scripts?
 	or args.entrance
+	-- exception, the world map doesn't have a start event, but there is a separate function: everything8215/ff6/src/world/world_mod.asm's WorldMod
+	-- and that should always run, even if we are not an entrance and not using start-event (i.e. airship changing maps)
+	or newStage.originalIndex == 0
+	or newStage.originalIndex == 1
 	then
 		local has, mapFuncs = pcall(require, 'ff6.event.'..mapIndex)
 		if has and mapFuncs.start then

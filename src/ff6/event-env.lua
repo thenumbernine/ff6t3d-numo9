@@ -1520,6 +1520,7 @@ print('dialog', text)
 			pressed = true
 		end
 
+		promptIndex = 1
 		win = Window{
 			client = gameState.client,
 			hideCursor = true,
@@ -1528,7 +1529,8 @@ print('dialog', text)
 			--canCancel = false,
 			-- by default, press button to close.  override for prompts...
 			ok = winButtonPress,
-			cancel = winButtonPress,
+			--cancel = winButtonPress,
+			canCancel = false,
 		}
 		lastWin = win
 		local currentLine = 1

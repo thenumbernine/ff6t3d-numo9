@@ -26,6 +26,8 @@ local tilePropsDataBlobBaseIndex = dataBlobIndexForName!['generated world 0 tile
 
 local paletteDynamicBlobIndex = paletteBlobIndexForName.map_dynamic
 
+local tile55to44 = |tile55| (((tile55 >> 1) & 0xf) | ((tile55 >> 2) & 0xf0))
+local tile44to55 = |tile44| (((tile44 & 0xf) << 1) | ((tile44 & 0xf0) << 2))
 
 local terrainForBattleBG = {[0]=0, 1, 2, 1, 0, 3, 0, 0}
 -- 0-3: <-> {normal, low, high, none}
@@ -113,8 +115,6 @@ AutogenStage.initData = |:, args|do
 	if self.randomBattleIndex
 	or self.worldRandomBattles
 	then
-		assert.eq(self.onClientStep, nil, "can't randomBattleIndex and onClientStep, TODO just fwd one to the other")
-
 		-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
 		if self.randomBattleIndex then
 			self.getRandomBattleIndexAndRateModifier = self.getRandomBattleIndexAndRateModifier_nonWorld
@@ -123,9 +123,6 @@ AutogenStage.initData = |:, args|do
 			assert(self.originalIndex == 0 or self.originalIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(self.originalIndex))
 			self.getRandomBattleIndexAndRateModifier = self.getRandomBattleIndexAndRateModifier_world
 		end
-
-		-- override args and let the rest of the init assign this
-		args.onClientStep = self.onClientStep_battle
 	end
 end
 
@@ -193,7 +190,48 @@ AutogenStage.doRandomBattle = |:| do
 	self:doRandomBattleIndex(randomBattleIndex, isVeldt)
 end
 
-AutogenStage.onClientStep_battle = |:, playerEnt|do
+AutogenStage.onClientStep = |:, playerEnt|do
+	-- while we're here, test to see if we opened a door
+	-- search tile inf ront of us? or new movement?
+	-- what to test for ...
+	if self.originalIndex >= 3 then
+--print('step')
+		local x, y = playerEnt.standPos.x, playerEnt.standPos.y
+--print('x,y', x, y)
+		local tile55 = self:getTile(1, x, y)
+--print('tile55', ('0x%02x'):format(tile55))
+		if tile55 then
+			local tileProps = self:getTilePropsForTile55(tile55)
+--print('tileProps', ('0x%02x'):format(tileProps))
+			if 0 ~= 0x20 & tileProps then	-- door
+				local tile44 = tile55to44(tile55)
+--print('tile44', ('0x%02x'):format(tile44))
+				if tile44 == 0x15 then
+					-- 0x15 (lower center tile) == small door 1 => write 04 / 14
+					self:setTile(1, x, y+1, tile44to55(0x04))
+					self:setTile(1, x, y, tile44to55(0x14))
+				elseif tile44 == 0x17 then
+					-- 0x17 (lower center tile) == small door 2 => write 06 / 16
+					self:setTile(1, x, y+1, tile44to55(0x06))
+					self:setTile(1, x, y, tile44to55(0x16))
+				elseif tile44 == 0x1c then
+	-- 0x1c (lower center tile) == big door		=> write 08 09 0a / 18 19 1a
+					-- big door
+					self:setTile(1, x-1, y+1, tile44to55(0x08))
+					self:setTile(1, x, y+1, tile44to55(0x09))
+					self:setTile(1, x+1, y+1, tile44to55(0x0a))
+					self:setTile(1, x-1, y, tile44to55(0x18))
+					self:setTile(1, x, y, tile44to55(0x19))
+					self:setTile(1, x+1, y, tile44to55(0x1a))
+				end
+			end
+		end
+	end
+
+	if not self.randomBattleIndex
+	and not self.worldRandomBattles
+	then return end
+
 	local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
 	if self:entStepShouldBattle(playerEnt, rateModifier) then
 		fork(||do
@@ -304,7 +342,7 @@ AutogenStage.wavyInfos = {
 
 -- [[ fully flat, requires lequal depth testing which I think I have set right now
 AutogenStage.zOffset = 0
-AutogenStage.zScale = 0
+AutogenStage.zScale = 1e-5
 --]]
 --[[ relatively flat
 AutogenStage.zOffset = -.3	-- any higher and it hides the debug tiles ... lowered to -.3 for falling-off-airship fight-with-airforce battle
@@ -643,19 +681,22 @@ AutogenStage.setTile = |:, layer, x, y, value|do
 	tset(layerInfo.tilemap, tx, ty, value)
 end
 
--- expects integers in numo9 (y-flipped from vanilla) coordinates
--- returns for the world x,y
-AutogenStage.getTileProps = |:, layer, x, y|do
-	local tile55 = self:getTile(layer, x, y)
-	if not tile55 then return end
-
-	local tileIndex = ((tile55 >> 1) & 0xf) | ((tile55 >> 2) & 0xf0)
+AutogenStage.getTilePropsForTile55 = |:, tile55|do
+	local tile44 = tile55to44(tile55)
 
 	local tilePropsDataBlobIndex = self!.aux.tilePropsDataRelIndex + tilePropsDataBlobBaseIndex
 --assert.eq(bloblen('data', tilePropsDataBlobIndex), 512)
 	local tilePropsBlobAddr = blobaddr('data', tilePropsDataBlobIndex)
 
-	return peekw(tilePropsBlobAddr + (tileIndex << 1))
+	return peekw(tilePropsBlobAddr + (tile44 << 1))
+end
+
+-- expects integers in numo9 (y-flipped from vanilla) coordinates
+-- returns for the world x,y
+AutogenStage.getTileProps = |:, layer, x, y|do
+	local tile55 = self:getTile(layer, x, y)
+	if not tile55 then return end
+	return self:getTilePropsForTile55(tile55)
 end
 
 -- for idleWander characters i.e. npcs
