@@ -7,6 +7,13 @@ local applyNamedFields = |t| do
 		if not x.name then
 			error("no name for key", _)
 		end
+		--[[ this will fail with charstats and spells ...
+		-- hmm but my monster battle script does lookup by spell name,
+		-- but that means bio blast is ambiguous...
+		if t[x!.name] then
+			error("duplicate name for "..x.name)
+		end
+		--]]
 		t[x!.name] = x
 	end
 end

@@ -100,7 +100,7 @@ end
 note that the parent class is first.
 this way we can overwrite it with whatever comes next (ie the child class)
 --]]
-local skills = table{
+local skills = {
 	{
 		name = 'Fight',
 		type = 'active',
@@ -563,21 +563,38 @@ local skills = table{
 	rage ring		/
 
 	--]]
-}:mapi(|cl| do
-	cl = Skill:subclass(cl)
-	if cl.subskills then
-		applyNamedFields(cl.subskills)
+}
+
+do
+	local i = 1
+	while i <= #skills do
+		local cl = skills[i]
+		cl = Skill:subclass(cl)
+		if cl.subskills then
+			for _,subskill in ipairs(cl.subskills) do
+				-- insert args to convert-to-class at the end of this loop
+				table.insert(skills, subskill)
+			end
+		end
+
+		if cl.job ~= nil then
+			cl.job = jobs![cl.job]
+		end
+
+		skills[i] = cl
+		assert.type(cl.name, 'string')
+
+		-- TODO there's gonna be duplicates here too...
+		-- namely that there's duplicate spell names Bio Blast
+		-- but also we have Gau's "Rage" vs spell of Mog's "Rage"
+		--if skills[cl.name] then error("duplicate skill name "..cl.name) end
+		-- so ultimately I shouldn't be saving skills by name...
+		skills[cl.name] = cl
+		i += 1
 	end
+end
 
-	if cl.job ~= nil then
-		cl.job = jobs![cl.job]
-	end
-
-	return cl
-end)
-	:setmetatable(nil)
-
-applyNamedFields(skills)
+--applyNamedFields(skills)
 
 -- map from name to skills
 for _,job in ipairs(jobs) do

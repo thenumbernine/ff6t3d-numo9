@@ -8,7 +8,7 @@ local buildChooseListEntries = |skill, ent, job| do
 	local entries = table()
 	if job then
 		for _,subskill in ipairs(skill.subskills) do
-			if ent.skillsUnlocked[skill.name..'/'..subskill.name]
+			if ent.skillsUnlocked[subskill.name]
 			and (not skill.canSeeSubSkill or skill:canSeeSubSkill(subskill, ent))
 			then
 				local canUse = true

@@ -264,7 +264,6 @@ BattleEnt.init = |:,args|do
 --[[
 	ent.skillsUnlocked = {
 		[skill name] = true|nil,
-		[skill name/subskill name] = true|nil,
 		...
 	}
 --]]
@@ -336,7 +335,7 @@ BattleEnt.init = |:,args|do
 	--trace('unlocking', skill!.name)
 			self.skillsUnlocked[skill!.name] = true
 			for _,subskill in ipairs(skill.subskills or {}) do
-				self.skillsUnlocked[skill.name..'/'..subskill.name] = true
+				self.skillsUnlocked[subskill.name] = true
 			end
 		end
 	end
