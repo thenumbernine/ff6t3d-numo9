@@ -925,6 +925,8 @@ Client.render = |:|do
 		if inAirship then
 			-- on whole stage
 			Lights:makeSunLight(
+				-- TODO this is big enough for vanilla, but too small for voxelmap
+				-- how to override it...
 				stage.size:len(),		-- orthoSize
 				stage.size
 			)
