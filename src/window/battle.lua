@@ -104,104 +104,48 @@ BattleWindow.refresh = |:|do
 				self:refresh()
 
 				-- somewhere (battle maybe) I'll have to pump skillInst callbacks to merge with AI...
-				local skillInst = skillClass()
-				skillInst:run{
-					client = client,
-					battle = client.army.battle,
+				local skillInst = skillClass{
 					ent = currentEnt,
-
+				}
+				local doneRunningSkill = ||do
+					self.runningSkill = false
+					self:refresh()
+				end
+				skillInst:run{
 					-- subskill-selection cancel?
 					-- TODO not working...
-					cancel = ||do
-						self.runningSkill = false
-						self:refresh()
-					end,
+					cancel = doneRunningSkill,
 
-					-- comes from skill:run
-					doSkill = |args|do
-						-- ironically this is just forwarded anways so... its in the scope above us.
-						args = table(args):setmetatable(nil)
-						local cancel = args.cancel
-						args.cancel = nil
-						args.ent = currentEnt
-						args.skill = skillInst	-- why isnt this saved?
+					done = ||do
+						-- end turn?
+						-- refresh window?
+						-- idk?
+						-- just close window?
+						-- block thread while animations run?
 
-						-- HERE clientBattleCurrentEntCalcActionRangeTiles
-						-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
-						-- on cancel do cancel
-						-- on done do done
-						local rangeTiles, areaGenerator, color = skillInst:getEntTargetingInfo(args)
+						currentEnt.acted = true
 
-						-- done already?
---print('client:pickTiles...')
-						client:pickTile{
-							tiles = rangeTiles,
-							areaGenerator = areaGenerator,
-							ok = |win, tile|do
---trace('pickTile result', tile)
+						local jp = 5 * ((battle.jpGiven or 0) + 1)	-- how much jp?
+						currentEnt:addJP(jp, currentEnt.job)
 
-								-- forward all from doSkill
-								args = table(args):setmetatable(nil)
-								args.tile = tile
+						-- TODO only give JP upon action completion, and only if it hits anything.
+						fork(||do
+							sleep(.5)
 
-								-- TODO this was Battle:currentEntPerformAction
-								-- which then called Battle:entPerformActionInMenu
-								-- which then called Battle:entPerformActionNewThread
-								fork(||do
-									-- which then called Battle:entPerformAction .. which I renamed to Battle:performSkill
-									-- which then called netcom battleCurrentEntPerformedAction
+							Text{
+								stage = battle.stage,
+								text = '+'..jp..' JP',
+								pos = currentEnt.pos,
+								color = colors.yellow,
+							}
+						end)
 
-									-- have a unit act via a skill object
-									-- maybe performSkil should set .acted? idk...
-									local battlePerformSkillResponse = battle:performSkill(args)
---print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
-									if battlePerformSkillResponse == 'cancel' then
-										-- while running a skill, disable all menus
-										self.runningSkill = false
-										self:refresh()
-										return cancel?(win)
-									end
+						-- while running a skill, disable all menus
+						doneRunningSkill()
 
-									-- end turn?
-									-- refresh window?
-									-- idk?
-									-- just close window?
-									-- block thread while animations run?
-
-									currentEnt.acted = true
-
-									local jp = 5 * ((battle.jpGiven or 0) + 1)	-- how much jp?
-									currentEnt:addJP(jp, currentEnt.job)
-
-									-- TODO only give JP upon action completion, and only if it hits anything.
-									fork(||do
-										sleep(.5)
-
-										Text{
-											stage = battle.stage,
-											text = '+'..jp..' JP',
-											pos = currentEnt.pos,
-											color = colors.yellow,
-										}
-									end)
-
-									-- while running a skill, disable all menus
-									self.runningSkill = false
-									self:refresh()
-
-									if not battle:entCanContinueTurn(currentEnt) then
-										battle:endTurn()
-										return
-									end
-								end)
-							end,
-							cancel = |...|do
-								-- while running a skill, disable all menus
-								self.runningSkill = false
-								self:refresh()
-								return cancel?(...)
-							end,
-						}
+						if not battle:entCanContinueTurn(currentEnt) then
+							battle:endTurn()
+						end
 					end,
 				}
 			end,

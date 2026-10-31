@@ -1,6 +1,7 @@
 -- skill.lua is the class, while skills.lua is the list
 local class = require 'ext.class'
 local vec3 = require 'vec.vec3'
+local fork = require 'util'.fork
 local Window = require 'window'
 
 
@@ -46,19 +47,11 @@ Skill.getName = |:, args| self.name
 --[[
 I should've done this from the beginning
 skill-instance means you are running a skill
-
-holds previous callback functions that are used to run this skill.
-the top should be whats running/blocking at present.
-if it returns a 'false' for cancel then the previous should be re-run
-i.e. if you cancel "choose tile" then you should re-run "choose subskill"
-
-a successfully run function will return 'true' and then push another function onto the stack?
-(where should new stack functions come from?)
-
-then AI should just run through the whole thing, no cancels <-> no pop stack.
 --]]
 Skill.init = |:,args|do
-	self.stack = table()
+	self.ent = args!.ent
+	self.client = self.ent.client
+	self.battle = self.client.army.battle
 end
 
 --[[
@@ -76,20 +69,69 @@ or for subskills to popup a list of learned subskills for the user to choose.
 TODO rename this to 'onClientUse' or something like that?
 
 args:
-	client = client object
-	ent = acting ent
-	battle = the client battle object
-	actionWin = the window with the list of skills that is opening this window
 	cancel = on-cancel callback
-	doSkill(args) = client battle doSkill callback.
-		args = {skill = skill, cancel() = on cancel}
-		currently forwards to BattleSkillWindow:doSkill
+	done = on-finished
 --]]
 Skill.run = |:, args| do
-	local client = args!.client
-	local battle = args!.battle
-	local ent = args!.ent
+	local client = self!.client
+	local battle = self!.battle
+	local ent = self!.ent
+
+	args.client = client
+	args.battle = battle
+	args.ent = ent
 	args.skill = self
+
+	local done = args.done
+
+	-- comes from skill:run
+	local doSkill = |args|do
+		-- ironically this is just forwarded anways so... its in the scope above us.
+		args = table(args):setmetatable(nil)
+		local cancel = args.cancel
+		args.cancel = nil
+		args.ent = currentEnt
+		args.skill = skillInst	-- why isnt this saved?
+
+		-- HERE clientBattleCurrentEntCalcActionRangeTiles
+		-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
+		-- on cancel do cancel
+		-- on done do done
+		local rangeTiles, areaGenerator, color = skillInst:getEntTargetingInfo(args)
+
+		-- done already?
+--print('client:pickTiles...')
+		client:pickTile{
+			tiles = rangeTiles,
+			areaGenerator = areaGenerator,
+			cancel = cancel,
+			ok = |win, tile|do
+--trace('pickTile result', tile)
+
+				-- forward all from doSkill
+				args = table(args):setmetatable(nil)
+				args.tile = tile
+
+				-- TODO this was Battle:currentEntPerformAction
+				-- which then called Battle:entPerformActionInMenu
+				-- which then called Battle:entPerformActionNewThread
+				fork(||do
+					-- which then called Battle:entPerformAction .. which I renamed to Battle:performSkill
+					-- which then called netcom battleCurrentEntPerformedAction
+
+					-- have a unit act via a skill object
+					-- maybe performSkil should set .acted? idk...
+					local battlePerformSkillResponse = battle:performSkill(args)
+--print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
+					if battlePerformSkillResponse == 'cancel' then
+						cancel?()
+					else
+						done?()
+					end
+				end)
+			end,
+		}
+	end
 
 	if self.subskills then
 		local chooseWin
@@ -120,7 +162,7 @@ Skill.run = |:, args| do
 							cancel?()
 						end
 						subargs.subskill = subskill
-						subargs:doSkill()
+						doSkill(subargs)
 						chooseWin:close()
 					end,
 				}
@@ -136,7 +178,7 @@ Skill.run = |:, args| do
 			end,
 		}
 	else
-		args:doSkill()
+		doSkill(args)
 	end
 end
 
