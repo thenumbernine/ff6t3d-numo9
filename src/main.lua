@@ -45,6 +45,13 @@ pokef(ramaddr'dofFocalRange', 1)
 pokef(ramaddr'dofAperature', .3)
 pokef(ramaddr'dofBlurMax', 1)
 
+--[[ good looking DoF blur:
+pokef(ramaddr'dofFocalDist', 9)
+pokef(ramaddr'dofFocalRange', 1)
+pokef(ramaddr'dofAperature', 1)
+pokef(ramaddr'dofBlurMax', 3)
+--]]
+
 -- font fixed-width
 -- TODO auto build this at cart load based on font[0] ?
 local fontWidthAddr = ramaddr'fontWidth'

@@ -870,7 +870,7 @@ end
 initStagePalette = ||do
 	local stage = client and client.stage
 	if not stage then return end
-	local mapPalAddr = blobaddr('palette', stage.palette) + (stage.paletteOffset << 1)
+	local mapPalAddr = blobaddr('palette', stage.palette) + ((stage.paletteOffset or 0) << 1)
 	local dstaddr = blobaddr('palette', paletteBlobIndexForName.map_dynamic)
 	memcpy(dstaddr, mapPalAddr, 256)	-- 128 colors x 2 bytes per color
 

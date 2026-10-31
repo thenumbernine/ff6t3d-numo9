@@ -454,6 +454,7 @@ Client.update = |:|do
 					-- for when the army is in a dif stage...
 					client.stage = army?.leader?.stage or client.stage
 					client:refreshStage(client.stage)
+					-- this is only for vanilla ff6
 					local gameState = require 'ff6.gamestate'
 					gameState.initStagePalette()
 
