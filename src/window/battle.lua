@@ -173,6 +173,7 @@ BattleWindow.refresh = |:|do
 									local jp = 5 * ((battle.jpGiven or 0) + 1)	-- how much jp?
 									currentEnt:addJP(jp, currentEnt.job)
 
+									-- TODO only give JP upon action completion, and only if it hits anything.
 									fork(||do
 										sleep(.5)
 

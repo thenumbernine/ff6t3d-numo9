@@ -4,28 +4,6 @@ local vec3 = require 'vec.vec3'
 local Window = require 'window'
 
 
-local buildChooseListEntries = |skill, ent, job| do
-	local entries = table()
-	if job then
-		for _,subskill in ipairs(skill.subskills) do
-			if ent.skillsUnlocked[subskill.index]
-			and (not skill.canSeeSubSkill or skill:canSeeSubSkill(subskill, ent))
-			then
-				local canUse = true
-				if skill.canUseSubSkill then
-					canUse = skill:canUseSubSkill(subskill, ent)
-				end
-				entries:insert{
-					text = subskill?:getName(ent, skill, job) or subskill.name,
-					subskill = subskill,
-					canUse = canUse,
-				}
-			end
-		end
-	end
-	return entries
-end
-
 
 --[[
 skill:
@@ -114,24 +92,26 @@ Skill.run = |:, args| do
 	args.skill = self
 
 	if self.subskills then
-		local entries = buildChooseListEntries(self, ent, self!.job)
 		local chooseWin
-		chooseWin = Window{
-			client = client,
-			lines = table{
-				{
-					text = self.name..':',
-					cantSelect = true,
-				}
-			}:append(
-				entries:mapi(|entry, entryIndex| {
-					text = entry.text,
-					disabled = || not entry.canUse,
+		local lines = table()
+		lines:insert{
+			text = self.name..':',
+			cantSelect = true,
+		}
+		for _,subskill in ipairs(self.subskills) do
+			if ent.skillsUnlocked[subskill.index]
+			and (not self.canSeeSubSkill or self:canSeeSubSkill(subskill, ent))
+			then
+				local canUse = true
+				if self.canUseSubSkill then
+					canUse = self:canUseSubSkill(subskill, ent)
+				end
+				lines:insert{
+					text = subskill?:getName(ent, self, self.job) or subskill.name,
+					disabled = || not canUse,
 					onSelect = ||do
-						local entry = entries[entryIndex]
-
 						-- we can assert this if disabled blocks it
-						if not entry.canUse then return end
+						if not canUse then return end
 
 						local subargs = table(args):setmetatable(nil)
 						local cancel = subargs.cancel
@@ -139,12 +119,17 @@ Skill.run = |:, args| do
 							chooseWin:close()
 							cancel?()
 						end
-						subargs.subskill = entry.subskill
+						subargs.subskill = subskill
 						subargs:doSkill()
 						chooseWin:close()
 					end,
-				})
-			),
+				}
+			end
+		end
+
+		chooseWin = Window{
+			client = client,
+			lines = lines,
 			cancel = ||do
 				chooseWin:close()
 				args?.cancel?()
