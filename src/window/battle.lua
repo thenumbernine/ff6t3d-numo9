@@ -104,14 +104,12 @@ BattleWindow.refresh = |:|do
 				self:refresh()
 
 				-- somewhere (battle maybe) I'll have to pump skillInst callbacks to merge with AI...
-				local skillInst = skillClass{
-					ent = currentEnt,
-				}
+				local skillInst = skillClass{ent = currentEnt}
 				local doneRunningSkill = ||do
 					self.runningSkill = false
 					self:refresh()
 				end
-				skillInst:run{
+				skillInst:run1{
 					-- subskill-selection cancel?
 					-- TODO not working...
 					cancel = doneRunningSkill,

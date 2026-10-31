@@ -112,7 +112,11 @@ local skills = {
 		end,
 	},
 
-	{name='Defend', type='active'},	-- always allow defend?
+	{	-- always allow defend?
+		name = 'Defend',
+		type = 'active',
+		-- run = set 'Defending' attribute
+	},
 
 	{
 		name = 'X-Fight',

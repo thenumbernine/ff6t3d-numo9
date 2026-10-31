@@ -66,13 +66,12 @@ or for subskills to popup a list of learned subskills for the user to choose.
   which in turn calls Skill:getTargetTiles, Skill:getAreaGenerator, Skill:getTargetColor
 
 	which, deferred, calls Skill.performSkill
-TODO rename this to 'onClientUse' or something like that?
 
 args:
 	cancel = on-cancel callback
 	done = on-finished
 --]]
-Skill.run = |:, args| do
+Skill.run1 = |:, args| do
 	local client = self!.client
 	local battle = self!.battle
 	local ent = self!.ent
@@ -84,55 +83,6 @@ Skill.run = |:, args| do
 
 	local done = args.done
 
-	-- comes from skill:run
-	local doSkill = |args|do
-		-- ironically this is just forwarded anways so... its in the scope above us.
-		args = table(args):setmetatable(nil)
-		local cancel = args.cancel
-		args.cancel = nil
-		args.ent = currentEnt
-		args.skill = skillInst	-- why isnt this saved?
-
-		-- HERE clientBattleCurrentEntCalcActionRangeTiles
-		-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
-		-- on cancel do cancel
-		-- on done do done
-		local rangeTiles, areaGenerator, color = skillInst:getEntTargetingInfo(args)
-
-		-- done already?
---print('client:pickTiles...')
-		client:pickTile{
-			tiles = rangeTiles,
-			areaGenerator = areaGenerator,
-			cancel = cancel,
-			ok = |win, tile|do
---trace('pickTile result', tile)
-
-				-- forward all from doSkill
-				args = table(args):setmetatable(nil)
-				args.tile = tile
-
-				-- TODO this was Battle:currentEntPerformAction
-				-- which then called Battle:entPerformActionInMenu
-				-- which then called Battle:entPerformActionNewThread
-				fork(||do
-					-- which then called Battle:entPerformAction .. which I renamed to Battle:performSkill
-					-- which then called netcom battleCurrentEntPerformedAction
-
-					-- have a unit act via a skill object
-					-- maybe performSkil should set .acted? idk...
-					local battlePerformSkillResponse = battle:performSkill(args)
---print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
-					if battlePerformSkillResponse == 'cancel' then
-						cancel?()
-					else
-						done?()
-					end
-				end)
-			end,
-		}
-	end
-
 	if self.subskills then
 		local chooseWin
 		local lines = table()
@@ -140,30 +90,38 @@ Skill.run = |:, args| do
 			text = self.name..':',
 			cantSelect = true,
 		}
-		for _,subskill in ipairs(self.subskills) do
-			if ent.skillsUnlocked[subskill.index]
-			and (not self.canSeeSubSkill or self:canSeeSubSkill(subskill, ent))
+		for _,subskillClass in ipairs(self.subskills) do
+			if ent.skillsUnlocked[subskillClass.index]
+			and (not self.canSeeSubSkill or self:canSeeSubSkill(subskillClass, ent))
 			then
 				local canUse = true
 				if self.canUseSubSkill then
-					canUse = self:canUseSubSkill(subskill, ent)
+					canUse = self:canUseSubSkill(subskillClass, ent)
 				end
 				lines:insert{
-					text = subskill?:getName(ent, self, self.job) or subskill.name,
+					text = subskillClass?:getName(ent, self, self.job) or subskillClass.name,
 					disabled = || not canUse,
 					onSelect = ||do
 						-- we can assert this if disabled blocks it
 						if not canUse then return end
 
+						local subskillInst = subskillClass{ent = ent}
+
 						local subargs = table(args):setmetatable(nil)
 						local cancel = subargs.cancel
-						subargs.cancel = |...| do
+						subargs.cancel = ||do
 							chooseWin:close()
 							cancel?()
 						end
-						subargs.subskill = subskill
-						doSkill(subargs)
-						chooseWin:close()
+						subargs.done = ||do
+							chooseWin:close()
+							done?()
+						end
+
+						self.subskill = subskillInst
+						subskillInst.parent = self
+
+						subskillInst:run2(subargs)
 					end,
 				}
 			end
@@ -178,8 +136,62 @@ Skill.run = |:, args| do
 			end,
 		}
 	else
-		doSkill(args)
+		self:run2(args)
 	end
+end
+
+--[[
+args:
+	done
+	cancel
+--]]
+Skill.run2 = |:,args|do
+	-- ironically this is just forwarded anways so... its in the scope above us.
+	local cancel = args.cancel
+	local done = args.done
+
+	-- HERE clientBattleCurrentEntCalcActionRangeTiles
+	-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
+	-- on cancel do cancel
+	-- on done do done
+	local rangeTiles, areaGenerator, color = self:getEntTargetingInfo{
+		ent = self.ent,
+		skill = self,
+	}
+
+	-- done already?
+--print('client:pickTiles...')
+	client:pickTile{
+		tiles = rangeTiles,
+		areaGenerator = areaGenerator,
+		cancel = cancel,
+		ok = |win, tile|do
+--trace('pickTile result', tile)
+
+			-- TODO this was Battle:currentEntPerformAction
+			-- which then called Battle:entPerformActionInMenu
+			-- which then called Battle:entPerformActionNewThread
+			fork(||do
+				-- which then called Battle:entPerformAction .. which I renamed to Battle:performSkill
+				-- which then called netcom battleCurrentEntPerformedAction
+
+				-- have a unit act via a skill object
+				-- maybe performSkil should set .acted? idk...
+				local battlePerformSkillResponse = battle:performSkill{
+					ent = self.ent,
+					skill = self,
+					tile = tile,
+				}
+
+--print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
+				if battlePerformSkillResponse == 'cancel' then
+					cancel?()
+				else
+					done?()
+				end
+			end)
+		end,
+	}
 end
 
 -- returns {horz, vert} the range of the spell
@@ -275,6 +287,8 @@ Skill.getTargetColor = |:, args| do
 end
 
 --[[
+TODO use self instead of args
+
 called by battle
 
 args:
@@ -290,6 +304,8 @@ Skill.getEntTargetingInfo = |:, args|do
 end
 
 --[[
+TODO I don't think anyone uses this ... but it should ... or I should fully redo skills...
+
 performSkill(self, args)
 	performs the skill
 	by default this performs the subskill if provided
@@ -319,6 +335,7 @@ Skill.performSkill = |:, args| do
 		if not self:actSubtractMP(args) then return end
 
 		self?:prePerformSkill(args)
+
 		self:actPostCharge(args)
 	end
 	if self.chargeTime and self.chargeTime > 0 then
