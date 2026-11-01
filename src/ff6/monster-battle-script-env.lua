@@ -394,7 +394,7 @@ only used in ff6 script with:
 wasTargetedWithSpell=|...|do
 	if not wasTargeted() then return end
 	--if ctx().skillName ~= 'Magic' then return end	-- "Magic"? "X-Magic"?
-	local spell = ctx().spell
+	local spell = ctx().skillInst?.spell
 	if not spell then return end
 	local spells = require 'spells'
 	return table{...}
@@ -404,7 +404,12 @@ end
 
 wasTargetedWithItem=|itemName|
 	wasTargeted()
-	and ctx().skillName == 'Item'
+	--[[
+	and (
+		ctx().skillInst?.name == 'Item'
+		or ctx().skillInst?.parent?.name == 'Item'
+	)
+	--]]
 	and itemName == ctx().item?.name
 
 -- Ipooh only, which is Vargas' bear, as makeTargetable(48)

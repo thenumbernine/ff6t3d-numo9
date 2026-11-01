@@ -52,7 +52,7 @@ skill-instance means you are running a skill
 Skill.init = |:, args|do
 	self.ent = args!.ent
 	self.client = self.ent.client
-	self.battle = self.client.army.battle
+	self.battle = self.ent.army.battle
 end
 
 Skill.clone = |:|do

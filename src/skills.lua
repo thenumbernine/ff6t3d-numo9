@@ -78,7 +78,7 @@ local createJumpSkill = |name, job, numJumps, area, price| do
 					for i=1,numJumps do
 						local targetEnt = table.pickRandom(targetEnts)
 
-						local skillInst = skills.Fight{ent=self.ent}
+						local skillInst = self:clone()
 						skillInst.tile = targetEnt.standPos:clone()
 						self.battle:attackTile(skillInst)
 					end
@@ -103,9 +103,7 @@ skills:insert(Skill:subclass{
 	performSkill = |:| do
 		-- TODO lookup weapon-props (need to extract weaponProps bin)
 		-- and then the battle-anim associated with which hand is equipped
-		local skillInst = skills.Fight{ent=self.ent}
-		skillInst.tile = self.tile:clone()
-		self.battle:attackTile(skillInst)
+		self.battle:attackTile(self)
 		-- should this call battle:attackTile, or should battle:attackTile call this?
 	end,
 })
@@ -126,8 +124,7 @@ skills:insert(Skill:subclass{
 		-- hmm ... we want to attack 4x before running any counterattack scripts ...
 		-- TODO consolidate counterattacks and run them post-skill
 		for i=1,4 do
-			local skillInst = skills.Fight{ent=self.ent}
-			skillInst.tile = self.tile:clone()
+			local skillInst = self:clone()
 			self.battle:attackTile(skillInst)
 		end
 	end,
@@ -152,7 +149,7 @@ skills:insert(Skill:subclass{
 				self.ent:runAnim'handsup'
 
 				if self.ent.army.client:removeItem(item) then
-					self.battle:useItemOnTile(self.ent, item, self.tile)
+					self.battle:useItemOnTile(self)
 				else
 					print("in battle tried to remove an item we didn't have: "..tostring(self?.name))
 				end
@@ -181,7 +178,9 @@ skills:insert(Skill:subclass{
 		self.ent:runAnim'hurt'
 
 		for _,targetEnt in ipairs(self.battle:entsAtStandPos(self.tile)) do
-			self.battle:stealFrom(targetEnt, self.ent)
+			local skillInst = self:clone()
+			skillInst.targetEnt = targetEnt
+			self.battle:stealFrom(skillInst)
 		end
 	end,
 })

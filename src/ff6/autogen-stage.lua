@@ -228,15 +228,16 @@ AutogenStage.onClientStep = |:, playerEnt|do
 		end
 	end
 
-	if not self.randomBattleIndex
-	and not self.worldRandomBattles
-	then return end
-
-	local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
-	if self:entStepShouldBattle(playerEnt, rateModifier) then
-		fork(||do
-			self:doRandomBattleIndex(randomBattleIndex, isVeldt)
-		end)
+	if self.randomBattleIndex
+	or self.worldRandomBattles
+	then
+		local randomBattleIndex, rateModifier, isVeldt = self:getRandomBattleIndexAndRateModifier(playerEnt)
+--print('randomBattleIndex, rateModifier, isVeldt', randomBattleIndex, rateModifier, isVeldt)
+		if self:entStepShouldBattle(playerEnt, rateModifier) then
+			fork(||do
+				self:doRandomBattleIndex(randomBattleIndex, isVeldt)
+			end)
+		end
 	end
 end
 

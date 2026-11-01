@@ -1307,9 +1307,9 @@ Battle.attackTile = |:, skillInst|do
 
 	self:handleAIReact{
 		--spell = spells.Battle, -- maybe? not needed by script tho.
-		skill = skills.Fight,
+		skillInst = skillInst,
 		skillName = 'Fight',
-		attacker = attacker,
+		attacker = attacker,	-- skillInst.ent
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,
 	}
@@ -1318,7 +1318,7 @@ end
 -- run on all enemies whether targeted or not, and use script's "wasTargeted" to determine
 Battle.handleAIReact=|:,ctx|do
 	ctx.call = 'react'
-	ctx.battle = self
+	ctx.battle = self	-- also ctx.skillInst.battle
 	local attacker = ctx!.attacker
 	for _,ent in ipairs(self.ents) do
 		-- do enemies react to other enemies actions?
@@ -1513,10 +1513,11 @@ Battle.castSpellNow = |:,skillInst|do
 	-- run any AI counters
 	-- same as attackTile for physical attacks...
 	self:handleAIReact{
+		skillInst = skillInst,
 		--skill = skills.Magic,	--tehre is no "Magic" skill ... just dif kinds of "Magic" .... BlackMagic WhiteMagic BlueMagic etc
 		skillName = skillInst?.name or 'Magic',	-- since sending the skill could be any of many for a spell... hmm
-		spell = spell,
-		attacker = ent,
+		spell = spell,	-- skillInst.spell
+		attacker = ent,	-- skillInst.ent
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,
 	}
@@ -1586,7 +1587,10 @@ Battle.castSpell = |:, skillInst|do
 	end
 end
 
-Battle.stealFrom = |:, target, thief|do
+Battle.stealFrom = |:, skillInst|do
+	local target = skillInst.targetEnt
+	local thief = skillInst.ent
+
 	local targetClient = target?.army?.client
 	local thiefClient = thief?.army?.client
 	if not thiefClient then
@@ -1687,8 +1691,9 @@ print("Battle.stealFrom couldn't steal!")
 	thief:runAnim'attack'
 
 	self:handleAIReact{
+		skillInst = skillInst,
 		skillName = 'Steal',	-- TODO capture as well?
-		attacker = thief,
+		attacker = thief,	-- skillInst.ent
 		hitEnts = table{target},
 		targetedEnts = table{target},
 	}
@@ -1715,15 +1720,11 @@ end
 
 Battle.tellAllClients = |:,...| self:tellClients(self:getAllClients(), ...)
 
-Battle.useItemOnTile = |:, attacker, item, tilepos| do
+Battle.useItemOnTile = |:, skillInst| do
+	local attacker = skillInst.ent
+	local item = skillInst.item
+	local tilepos = skillInst.tile
 	attacker:lookAt(tilepos + .5)
-
-	-- hmm maybe just pass the skillInst?
-	local skillInst = setmetatable({
-		battle = self,
-		client = attacker.client,
-		ent = attacker,
-	}, skills.Item)
 
 	-- TODO this is regenerating the skillInst ... don't do that ... pass it into Battle:castSpellNow
 	local areaGenerator = item:getAreaGenerator(skillInst)
@@ -1759,8 +1760,8 @@ Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	self:handleAIReact{
 		skillInst = skillInst,
 		skillName = 'Item',	-- do I need this?
-		attacker = attacker,
-		item = item,
+		attacker = attacker,	-- skillInst.ent
+		item = item,			-- skillInst.item
 		hitEnts = table(hitEnts),
 		targetedEnts = table(hitEnts),
 	}

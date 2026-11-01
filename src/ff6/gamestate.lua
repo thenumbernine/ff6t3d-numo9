@@ -1349,13 +1349,6 @@ ff6CastSpell = |args|do
 		-- hmmmmmm
 		-- how to replace monsters pick-spell with pick-skill ...
 		local skills = require 'skills'
-		if args.skill == skills.BlackMagic
-		or args.skill == skills.WhiteMagic
-		or args.skill == skills.TimeMagic
-		or args.skill == skills.BlueMagic
-		then
-			args.skill = skills.Fight
-		end
 		local skillInst = skills.Fight{ent=args.ent}
 		skillInst.tile = args.tile:clone()
 		args.battle:attackTile(skillInst)
