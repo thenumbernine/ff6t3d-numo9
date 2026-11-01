@@ -19,22 +19,17 @@ local Spell = class()
 -- so superclass it with Skill?
 
 -- returns {horz, vert} the range of the spell
-Spell.getTargetRange = |:, args| table.union({}, self.range or {0,0})
+Spell.getTargetRange = |:, skillInst| table.union({}, self.range or {0,0})
 
 -- returns {horz, vert} - the area of the spell
-Spell.getTargetArea = |:, args| table.union({}, self.area or {0,0})
+Spell.getTargetArea = |:, skillInst| table.union({}, self.area or {0,0})
 
---[[
-args:
-	battle
-	ent
---]]
-Spell.getTargetTiles = |:,args|do
+Spell.getTargetTiles = |:,skillInst|do
 print('Spell.getTargetTiles', self.name)
-	local ent = args!.ent
-	local battle = args!.battle
+	local ent = skillInst!.ent
+	local battle = skillInst!.battle
 
-	local rangeinfo = self:getTargetRange(args)
+	local rangeinfo = self:getTargetRange(skillInst)
 	local tiles = battle:calcTargetingTiles{
 		start = ent.standPos,
 		horz = rangeinfo[1],
@@ -47,17 +42,12 @@ print('Spell.getTargetTiles', self.name)
 	return tiles
 end
 
---[[
-also items[] has similar
-args:
-	battle
-	ent
---]]
-Spell.getAreaGenerator = |:,args|do
-	local ent = args!.ent
-	local battle = args!.battle
+-- also items[] has similar
+Spell.getAreaGenerator = |:,skillInst|do
+	local ent = skillInst!.ent
+	local battle = skillInst!.battle
 	return |targetPos|do
-		local areainfo = self:getTargetArea(args)
+		local areainfo = self:getTargetArea(skillInst)
 		return battle:calcTargetingTiles{
 			start = targetPos,
 			horz = areainfo[1],
@@ -70,15 +60,11 @@ end
 This is the main entry point for getting the range tiles, and the area tiles...and the tile color.
 honestly I should do some kind of battle-script for all the getters ... so the AI can override custom stuff easier...
 
-args:
-	battle
-	ent
-
 same as spell right now
 --]]
-Spell.getEntTargetingInfo = |:,args|do
-	local rangeTiles = self:getTargetTiles(args)
-	local areaGenerator = self:getAreaGenerator(args)
+Spell.getEntTargetingInfo = |:, skillInst|do
+	local rangeTiles = self:getTargetTiles(skillInst)
+	local areaGenerator = self:getAreaGenerator(skillInst)
 	return rangeTiles, areaGenerator, vec3(1,0,0)
 end
 
@@ -117,8 +103,8 @@ Spell.runAnim=|:, args|do
 end
 
 -- traceline along some fixed distance
-local beamAreaGenerator = |:,args|do
-	local ent = args!.ent
+local beamAreaGenerator = |:,skillInst|do
+	local ent = skillInst!.ent
 	local startPos = ent.standPos:clone()
 	return |targetPos|do
 		local delta = targetPos - startPos
@@ -135,9 +121,9 @@ local beamAreaGenerator = |:,args|do
 	end
 end
 
-local sprayAreaGenerator = |:,args|do
-	local ent = args!.ent
-	local battle = args!.battle
+local sprayAreaGenerator = |:,skillInst|do
+	local ent = skillInst!.ent
+	local battle = skillInst!.battle
 	local startPos = ent.standPos:clone()
 	return |targetPos|do
 		local delta = (targetPos - startPos):unit()

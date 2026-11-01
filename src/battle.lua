@@ -810,23 +810,24 @@ Battle.chooseRandomAction = |:|do
 	-- if any left then execute one...
 
 	if #availableSkills > 0 then
-		local skill = table.pickRandom(availableSkills)
+		local skillClass = table.pickRandom(availableSkills)
 
 		-- TODO - formaize the requests actions make on tiles and lists
 		-- so they can be more easily automated
 
-		local args = {
-			battle = self,
-			ent = ent,
-			skill = skill,
-		}
-		-- TODO add to args whatever modifier the action needs (item, spell, etc)
+		local skillInst = {ent = ent}
 
-		if skill.subskills then
-			args.subskill = table.pickRandom(skill.subskills)
+		if skillInst.subskills then
+			local subskillClass = table.pickRandom(skillInst.subskills)
+			local subskillInst = subskillClass{ent = ent}
+
+			subskillInst.parent = skillInst
+			skillInst.subskill = subskillInst
+
+			skillInst = subskillInst
 		end
 
-		local rangeTiles, areaGenerator, color = args.skill:getEntTargetingInfo(args)
+		local rangeTiles, areaGenerator, color = skillInst:getEntTargetingInfo()
 
 		--[[ TODO
 		for _,serverConn in ipairs(self.serverConns) do
@@ -841,9 +842,9 @@ Battle.chooseRandomAction = |:|do
 		if #rangeTiles > 0 then
 			coroutine.yield()	-- for a half second or so?
 
-			args.tile = table.pickRandom(rangeTiles)
+			skillInst.tile = table.pickRandom(rangeTiles)
 
-			local tiles = areaGenerator(args.tile)
+			local tiles = areaGenerator(skillInst.tile)
 
 assert.type(tiles, 'table')
 local numTiles = #tiles
@@ -867,7 +868,7 @@ end
 			end
 			--]]
 
-			self:performSkill(args)
+			self:performSkill(skillInst)
 
 			-- this is coroutines' downfall:
 			-- if we call endTurn beforehand in any of those functions ... then we gotta check explicitly here

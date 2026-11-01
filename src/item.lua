@@ -1,23 +1,24 @@
 -- item.lua is the class file, items.lua is the list
 local class = require 'ext.class'
+local vec3 = require 'vec.vec3'
 
 local Item = class()
 -- Item.__lt defined in items.lua ...
 
 -- also spells[] has similar
 -- returns {horz, vert} the range of the spell
-Item.getTargetRange = |:, args| table.union({}, self.range or {0,0})
+Item.getTargetRange = |:, skillInst| table.union({}, self.range or {0,0})
 
 -- also spells[] has similar
 -- returns {horz, vert} - the area of the spell
-Item.getTargetArea = |:, args| table.union({}, self.area or {0,0})
+Item.getTargetArea = |:, skillInst| table.union({}, self.area or {0,0})
 
 -- also spells[] has similar
-Item.getAreaGenerator = |:,args|do
-	local ent = args!.ent
-	local battle = args!.battle
+Item.getAreaGenerator = |:,skillInst|do
+	local ent = skillInst!.ent
+	local battle = skillInst!.battle
 	return |targetPos|do
-		local areainfo = self:getTargetArea(args)
+		local areainfo = self:getTargetArea(skillInst)
 		return battle:calcTargetingTiles{
 			start = targetPos,
 			horz = areainfo[1],
@@ -26,9 +27,28 @@ Item.getAreaGenerator = |:,args|do
 	end
 end
 
-Item.getEntTargetingInfo = |:,args|do
-	local rangeTiles = self:getTargetTiles(args)
-	local areaGenerator = self:getAreaGenerator(args)
+Item.getTargetTiles = |:,skillInst|do
+print('Item .getTargetTiles', self.name)
+	local ent = skillInst!.ent
+	local battle = skillInst!.battle
+
+	local rangeinfo = self:getTargetRange(skillInst)
+	local tiles = battle:calcTargetingTiles{
+		start = ent.standPos,
+		horz = rangeinfo[1],
+		vert = rangeinfo[2],
+	}
+	if self.rangeExcludesCaster then
+		tiles = tiles:filteri(|tile| tile ~= ent.standPos)
+	end
+
+	return tiles
+end
+
+
+Item.getEntTargetingInfo = |:,skillInst|do
+	local rangeTiles = self:getTargetTiles(skillInst)
+	local areaGenerator = self:getAreaGenerator(skillInst)
 	return rangeTiles, areaGenerator, vec3(1,0,0)
 end
 

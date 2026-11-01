@@ -159,20 +159,17 @@ Skill.run2 = |:,args|do
 	-- TODO pass it subskill, prompt client to choose that from a list if its availabe.
 	-- on cancel do cancel
 	-- on done do done
-	local rangeTiles, areaGenerator, color = self:getEntTargetingInfo{
-		ent = self.ent,
-		skill = self,
-		battle = self.battle,
-	}
+	local rangeTiles, areaGenerator, color = self:getEntTargetingInfo()
 
 	-- done already?
 --print('client:pickTiles...')
 	client:pickTile{
-		tiles = rangeTiles,
+		tiles = assert(rangeTiles, "didn't get any rangeTiles for skill "..tostring(self.name)),
 		areaGenerator = areaGenerator,
 		cancel = cancel,
 		ok = |win, tile|do
 --trace('pickTile result', tile)
+			self.tile = tile
 
 			-- TODO this was Battle:currentEntPerformAction
 			-- which then called Battle:entPerformActionInMenu
@@ -188,7 +185,7 @@ Skill.run2 = |:,args|do
 					ent = self.ent,
 					battle = self.battle,
 					skill = self,
-					tile = tile,
+					tile = self.tile,
 				}
 
 --print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
@@ -294,17 +291,13 @@ Skill.getTargetColor = |:, args| do
 	return vec3(1,0,0)
 end
 
---[[
-TODO use self instead of args
+Skill.getEntTargetingInfo = |:|do
+	local args = {
+		ent = self!.ent,
+		skill = self,
+		battle = self!.battle,
+	}
 
-called by battle
-
-args:
-	ent
-	skill
-	battle
---]]
-Skill.getEntTargetingInfo = |:, args|do
 	local rangeTiles = self:getTargetTiles(args)
 	local areaGenerator = self:getAreaGenerator(args)
 	local color = self:getTargetColor(args)
@@ -322,15 +315,9 @@ performSkill(self, args)
 	calls 'prePerformSkill' before running through the tiles.
 
 args:
-	ent			-- ent performing the skill
-	subskill	-- (optional) the subskill of the skill that the ent is performing
 	tile		-- tile position at the center of the area effect
 --]]
 Skill.performSkill = |:, args| do
-	if self.subskills then
-		return args.subskill:performSkill(args)
-	end
-
 	--[[
 	this makes use of:
 	Skill.mp

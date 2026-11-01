@@ -13,7 +13,7 @@ local getSpell = require 'dbgen'.getSpell
 
 -- item-centric subskills
 
-local createSubSkillForItem = |item| {
+local createSubSkillForItem = |item| Skill:subclass{
 	name = item.displayName,
 	-- .getName used in menu battle
 	getName = |subskill, ent, skill, job|
@@ -24,6 +24,14 @@ local createSubSkillForItem = |item| {
 	,
 	price = 100,
 	item = item,
+
+	getEntTargetingInfo = |:| do
+		item:getEntTargetingInfo(self)
+	end,
+	getAreaGenerator = |:, args| item:getAreaGenerator(args),
+	getTargetRange = |:, args| item:getTargetRange(args),
+	getTargetArea = |:, args| item:getTargetArea(args),
+	performSkill = |:, args| self.battle:castSpell(table.union({}, args, {item=item})),
 }
 
 local canUseSubSkillItem = |:, subskill, ent|
@@ -32,19 +40,25 @@ local canUseSubSkillItem = |:, subskill, ent|
 
 -- spell-centric subskills
 
-local createSubSkillForSpell = |spell| {
+local createSubSkillForSpell = |spell| Skill:subclass{
 	name = spell.displayName,
 	getName = |subskill, ent, skill, job|
 		spell.displayName..(spell.cost and ' ('..spell.cost..')' or '')
 	,
 	price = 100,
 	spell = spell,
+
+	getEntTargetingInfo = |:| spell:getEntTargetingInfo(self),
+	getAreaGenerator = |:| spell:getAreaGenerator(self),
+	getTargetRange = |:| spell:getTargetRange(self),
+	getTargetArea = |:| spell:getTargetArea(self),
+	performSkill = |:, args| self.battle:castSpell(table.union({}, args, {spell=spell})),
 }
 
--- createSpellSkill needs a job name for what job it looks up to see if its spells exist
-local createSpellSkill = |actionName, jobName, spellIndexes| {
+-- createSubskillsForSpellIndexes needs a job name for what job it looks up to see if its spells exist
+local createSubskillsForSpellIndexes = |actionName, job, spellIndexes| Skill:subclass{
 	name = actionName,
-	job = jobName,
+	job = job,
 	type = 'active',
 	price = 200,
 	subskills = table.filteri(
@@ -54,42 +68,37 @@ local createSpellSkill = |actionName, jobName, spellIndexes| {
 				or table.findi(spellIndexes, spellIndex)
 		):mapi(createSubSkillForSpell)
 		:setmetatable(nil),
-	canUseSubSkill = |:, subskill, ent| ent:canUseSpell(subskill.spell),
-	getEntTargetingInfo = |:, args| args.subskill.spell:getEntTargetingInfo(args),
-	getAreaGenerator = |:, args| args.subskill.spell:getAreaGenerator(args),
-	getTargetRange = |:, args| args.subskill.spell:getTargetRange(args),
-	getTargetArea = |:, args| args.subskill.spell:getTargetArea(args),
-	performSkill = |:, args| args.battle:castSpell(table.union({}, args, {spell=args.subskill.spell})),
+	canUseSubSkill = |:, subskillClass, ent| ent:canUseSpell(subskillClass.spell),
 }
 
-local createJumpSkill = |name, jobName, numJumps, area, price| do
+local createJumpSkill = |name, job, numJumps, area, price| do
 	area ??= {0,1}
-	return {
+	return Skill:subclass{
 		name = name,
-		job = jobName,
+		job = job,
 		type = 'active',
 		price = price,
 		getTargetRange = |:, args| {8,8},
 		getTargetArea = |:, args| area,
-		performSkill = |:, args| do
+		performSkill = |:| do
 			-- show jump anim
 			-- flag the ent as removed-from-battle (i.e. invincible and invisible)
-			args.ent:setAttribute'Jumping'
-			args.ent.chargeSkillTime = 5000
-			args.ent.chargeSkill = ||do
+			self.ent:setAttribute'Jumping'
+			self.ent.chargeSkillTime = 5000
+			self.ent.chargeSkill = ||do
 				-- TODO where is calcRangeTiles?
-				local tiles = args.battle:calcRangeTiles(args.tile, area[1], area[2])
-				local targetEnts = args.battle:entsOnTile(tiles)
+				local tiles = self.battle:calcRangeTiles(self.tile, area[1], area[2])
+				local targetEnts = self.battle:entsOnTile(tiles)
 				if #targetEnts > 0 then
 					-- TODO as part of the counter revamp, only run counters if we're standing next to them after the skill resolves
 					for i=1,numJumps do
 						local targetEnt = table.pickRandom(targetEnts)
-						args.battle:attackTile(args.ent, {pos = targetEnt.standPos})
+						self.battle:attackTile(self.ent, {pos = targetEnt.standPos})
 					end
 				end
 
 				-- land back where we were standing
-				args.ent:removeAttribute'Jumping'
+				self.ent:removeAttribute'Jumping'
 			end
 		end,
 	}
@@ -100,69 +109,74 @@ note that the parent class is first.
 this way we can overwrite it with whatever comes next (ie the child class)
 --]]
 local skills = {
-	{
+	Skill:subclass{
 		name = 'Fight',
 		type = 'active',
 		range = {1,3},
-		performSkill = |:, args| do
+		performSkill = |:| do
 			-- TODO lookup weapon-props (need to extract weaponProps bin)
 			-- and then the battle-anim associated with which hand is equipped
-			args.battle:attackTile(args.ent, args.tile)
+			self.battle:attackTile(self.ent, self.tile)
 			-- should this call battle:attackTile, or should battle:attackTile call this?
 		end,
 	},
 
-	{	-- always allow defend?
+	Skill:subclass{	-- always allow defend?
 		name = 'Defend',
 		type = 'active',
 		-- run = set 'Defending' attribute
 	},
 
-	{
+	Skill:subclass{
 		name = 'X-Fight',
-		job = 'Samurai',
+		job = jobs!.Samurai,
 		type = 'active',
 		price = 1000,
 		getTargetRange = |:, args| {1,3},
-		performSkill = |:, args| do
+		performSkill = |:| do
 			-- hmm ... we want to attack 4x before running any counterattack scripts ...
 			-- TODO consolidate counterattacks and run them post-skill
 			for i=1,4 do
-				args.battle:attackTile(args.ent, args.tile)
+				self.battle:attackTile(self.ent, self.tile)
 			end
 		end,
 	},
-	-- dragoon really?
-	createJumpSkill('Jump', 'Knight', 1, nil, 300),
-	createJumpSkill('X-Jump', 'Knight', 4, {2,99}, 1000),
-	{
+
+	-- dragoon job?
+	createJumpSkill('Jump', jobs!.Knight, 1, nil, 300),
+	createJumpSkill('X-Jump', jobs!.Knight, 4, {2,99}, 1000),
+
+	Skill:subclass{
 		name = 'Item',
-		job = 'Chemist',
+		job = jobs!.Chemist,
 		type = 'active',
 		price = 100,
 		subskills =
 			table.filteri(items, |item| item.useInBattle)
-			:mapi(createSubSkillForItem)
+			:mapi(|item| do
+				local subskillClass = createSubSkillForItem(item)
+
+				subskillClass.getTargetRange = |:| {1,99}
+				subskillClass.performSkill = |:| do
+					self.ent:runAnim'handsup'
+
+					if self.ent.army.client:removeItem(item) then
+						self.battle:useItemOnTile(self.ent, item, self.tile)
+					else
+						print("in battle tried to remove an item we didn't have: "..tostring(self?.name))
+					end
+				end
+
+				return subskillClass
+			end)
 			:setmetatable(nil),
 		--canUseSubSkill = canUseSubSkillItem,	-- grey out missing items (properly depicts what you have unlocked in-battle)
 		canSeeSubSkill = canUseSubSkillItem,		-- hide missing items (... but seeing all possible items gets cluttered)
-		getTargetRange = |:, args| {1,99},
-		performSkill = |:, args| do
-			args.ent:runAnim'handsup'
-
-			-- assert the item is there?
-			local item = args.subskill.item
-
-			if args.ent.army.client:removeItem(item) then
-				args.battle:useItemOnTile(args.ent, item, args.tile)
-			else
-				print("in battle tried to remove an item we didn't have: "..tostring(args.subskill?.name))
-			end
-		end,
 	},
-	{
+
+	Skill:subclass{
 		name='Steal',
-		job = 'Thief',
+		job = jobs!.Thief,
 		type = 'active',
 		price = 150,
 
@@ -171,19 +185,20 @@ local skills = {
 				:mapi(|tileInfo| tileInfo.pos)
 		,
 
-		performSkill = |:, args| do
-			args.ent:runAnim'waitForAttack'
-			args.ent:runAnim'hurt'
+		performSkill = |:| do
+			self.ent:runAnim'waitForAttack'
+			self.ent:runAnim'hurt'
 
-			for _,targetEnt in ipairs(args.battle:entsAtStandPos(args.tile)) do
-				args.battle:stealFrom(targetEnt, args.ent)
+			for _,targetEnt in ipairs(self.battle:entsAtStandPos(self.tile)) do
+				self.battle:stealFrom(targetEnt, self.ent)
 			end
 		end,
 
 	},
-	{
+
+	Skill:subclass{
 		name='Capture',
-		job = 'Thief',
+		job = jobs!.Thief,
 		type = 'active',
 		price = 300,
 
@@ -194,28 +209,28 @@ local skills = {
 
 		performSkill = |:, args| do
 			-- TODO fix this up.  don't call unitPerformSkill so we don't end up running reactions twice.  same with x-magic.
-			args.battle:unitPerformSkill(table(args, {skill='Steal'}))
-			args.battle:unitPerformSkill(table(args, {skill='Fight'}))
+			self.battle:unitPerformSkill(table(args, {skill='Steal'}))
+			self.battle:unitPerformSkill(table(args, {skill='Fight'}))
 		end,
 	},
 
 	-- NOTICE spell indexes are 1-based
-	createSpellSkill('Black Magic', 'BlackMage', range(1,24)),
-	createSpellSkill('Grey Magic', 'Oracle', {26, 30, 31, 32, 33, 35, 37, 39, 40, 41, 42, 45}),
-	createSpellSkill('Time Magic', 'TimeMage', {27, 28, 34, 36, 43, 44}),
-	createSpellSkill('White Magic', 'WhiteMage', {25, 29, 38, 46, 47, 48, 49, 50, 51, 52, 53, 54}),
-	createSpellSkill('SwdTech', 'Samurai', range(86, 93)),
-	createSpellSkill('Blitz', 'Monk', range(94, 101)),
-	createSpellSkill('Blue Magic', 'BlueMage', range(140, 165)),
-	createSpellSkill('Luck', 'Gambler', {126, 127, 128, 129, 130, 131, 255}),
-	createSpellSkill('Dance', 'Dancer', range(102, 125)),
-	createSpellSkill('Summon', 'Summoner', range(55, 81)),
-	createSpellSkill('Magitek', 'Magitek', {132, 133, 134, 135, 136, 137, 138, 139}),
+	createSubskillsForSpellIndexes('Black Magic', jobs!.BlackMage, range(1,24)),
+	createSubskillsForSpellIndexes('Grey Magic', jobs!.Oracle, {26, 30, 31, 32, 33, 35, 37, 39, 40, 41, 42, 45}),
+	createSubskillsForSpellIndexes('Time Magic', jobs!.TimeMage, {27, 28, 34, 36, 43, 44}),
+	createSubskillsForSpellIndexes('White Magic', jobs!.WhiteMage, {25, 29, 38, 46, 47, 48, 49, 50, 51, 52, 53, 54}),
+	createSubskillsForSpellIndexes('SwdTech', jobs!.Samurai, range(86, 93)),
+	createSubskillsForSpellIndexes('Blitz', jobs!.Monk, range(94, 101)),
+	createSubskillsForSpellIndexes('Blue Magic', jobs!.BlueMage, range(140, 165)),
+	createSubskillsForSpellIndexes('Luck', jobs!.Gambler, {126, 127, 128, 129, 130, 131, 255}),
+	createSubskillsForSpellIndexes('Dance', jobs!.Dancer, range(102, 125)),
+	createSubskillsForSpellIndexes('Summon', jobs!.Summoner, range(55, 81)),
+	createSubskillsForSpellIndexes('Magitek', jobs!.Magitek, {132, 133, 134, 135, 136, 137, 138, 139}),
 
-	{
+	Skill:subclass{
 		-- er ... need more callbacks: "Morph" goes to "Revert" when you have the attribute set
 		name='Morph',
-		job = 'BlackMage', -- terra is set to BlackMage so ... but I should assoc this iwth job 'Esper'?
+		job = jobs!.BlackMage, -- terra is set to BlackMage so ... but I should assoc this iwth job 'Esper'?
 		type = 'active',
 		price = 300,
 		getName = |:, args|
@@ -223,147 +238,163 @@ local skills = {
 			and 'Revert'
 			or self.name
 		,
-		performSkill = |:, args| do
-			args.ent:toggleAttribute'Morphed'
+		performSkill = |:| do
+			self.ent:toggleAttribute'Morphed'
 		end,
 	},
-	{
+
+	Skill:subclass{
 		name = 'Throw',
-		job = 'Ninja',
+		job = jobs!.Ninja,
 		type = 'active',
 		price = 300,
 		subskills =
 			table.filteri(items, |item| item.throwable)
-			:mapi(createSubSkillForItem)
+			:mapi(|item| do
+				local subskillClass = createSubSkillForItem(item)
+
+				--subskillClass.getTargetRange = |:, args| {args.ent:stat'move', args.ent:stat'jump'},
+				--subskillClass.getTargetArea = |:, args| args.subskill.item.area or {0,1},
+				subskillClass.performSkill = |:, args| do
+					self.ent:runAnim'handsup'
+					for _,defender in ipairs(self.battle:entsAtStandPos(self.tile)) do
+						calc:physAttackWithWeapon(defender, self.ent, item)
+					end
+					self.ent.client:removeItem(item)
+				end
+
+				return subskillClass
+			end)
 			:setmetatable(nil),
 		--canUseSubSkill = canUseSubSkillItem,	-- grey out missing
 		canSeeSubSkill = canUseSubSkillItem,	-- hide missing
-		getTargetRange = |:, args| {args.ent:stat'move', args.ent:stat'jump'},
-		getTargetArea = |:, args| args.subskill.item.area or {0,1},
-		performSkill = |:, args| do
-			local ent = args!.ent
-			local item = args!.subskill!.item
-			ent:runAnim'handsup'
-			for _,defender in ipairs(args.battle:entsAtStandPos(args.tile)) do
-				calc:physAttackWithWeapon(defender, ent, item)
-			end
-			ent.client:removeItem(item)
-		end,
 	},
 
-	{
+	Skill:subclass{
 		name = 'Tools',
-		job = 'Engineer',
+		job = jobs!.Engineer,
 		type = 'active',
 		price = 300,
 		subskills =
-			table.filteri(items, |item| item.type == 'Tool')
-			:mapi(createSubSkillForItem)
+			-- put autocrossbow first
+			table{170, 163, 164, 165, 166, 167, 168, 169}
+			:mapi(|itemIndex|do
+				local item = items[1+itemIndex] -- why did I make this 1-based?
+				local subskillClass = createSubSkillForItem(item)
+
+				-- [[ necessary? don't exist?
+				subskillClass.getEntTargetingInfo = |:| item:getEntTargetingInfo(self)
+				subskillClass.getAreaGenerator = |:| item:getAreaGenerator(self)
+				subskillClass.getTargetRange = |:| item:getTargetRange(self)
+				subskillClass.getTargetArea = |:| item:getTargetArea(self)
+				--]]
+				--[[
+				getTargetRange = |:| item.range,
+				getTargetArea = |:| item.area or {3,2},
+				--]]
+
+				subskillClass.performSkill = |:| do
+					self.ent:runAnim'attack'
+
+					local targetPos = self.tile
+					local areaGenerator = self:getAreaGenerator{
+						skill = self,
+						client = self.client,
+						battle = self.battle,
+						ent = self.ent,
+					}
+					local tiles = areaGenerator(targetPos)
+
+					local targetedEnts = self.battle:entsOnTiles(tiles)
+
+					local hitEnts = table(targetedEnts):filteri(|hitEnt|do
+						-- FIXME
+						local alliesOnly = false
+						local enemiesOnly = true
+						if alliesOnly and hitEnt.army ~= self.ent.army then return false end
+						if enemiesOnly and hitEnt.army == self.ent.army then return false end
+						return true
+					end)
+
+					-- TODO here, run the tool animation
+					-- but it's not in the spell list? hmm, where to find it ...
+
+					for _,defender in ipairs(hitEnts) do
+						calc:physAttackWithWeapon(defender, self.ent, item)
+					end
+
+					-- TODO HERE filter out calc's missed from hitEnts
+
+					-- run any AI counters
+					-- same as attackTile for physical attacks...
+					-- and Battle:castSpellNow
+					self.battle:handleAIReact{
+						-- TODO some tools have spells? maybe?  Bio Blaster and Flash? idk
+						attacker = self.ent,
+						hitEnts = hitEnts,
+						targetedEnts = targetedEnts,
+					}
+				end
+
+				return subskillClass
+			end)
 			:setmetatable(nil),
 		--canUseSubSkill = canUseSubSkillItem,	-- grey out missing
 		canSeeSubSkill = canUseSubSkillItem,	-- hide missing
-		-- necessary? don't exist?
-		--getEntTargetingInfo = |:, args| args.subskill.item:getEntTargetingInfo(args),
-		--getAreaGenerator = |:, args| args.subskill.item:getAreaGenerator(args),
-		getTargetRange = |:, args| args.subskill.item.range,
-		getTargetArea = |:, args| args.subskill.item.area or {3,2},
-		performSkill = |:, args| do
-			local battle = args!.battle
-			local attacker = args!.ent
-			local item = args!.subskill!.item
-			local targeting = item!.targeting
-			attacker:runAnim'attack'
-
-			local targetPos = args!.tile
-			local areaGenerator = self:getAreaGenerator{
-				battle = battle,
-				ent = attacker,
-				subskill = args.subskill,	-- forwarded to our getTargetRange & getTargetArea
-			}
-			local tiles = areaGenerator(targetPos)
-
-			local targetedEnts = battle:entsOnTiles(tiles)
-
-			local hitEnts = table(targetedEnts):filteri(|hitEnt|do
-				-- FIXME
-				local alliesOnly = false
-				local enemiesOnly = true
-				if alliesOnly and hitEnt.army ~= attacker.army then return false end
-				if enemiesOnly and hitEnt.army == attacker.army then return false end
-				return true
-			end)
-
-			-- TODO here, run the tool animation
-			-- but it's not in the spell list? hmm, where to find it ...
-
-			for _,defender in ipairs(hitEnts) do
-				calc:physAttackWithWeapon(defender, attacker, item)
-			end
-
-			-- TODO HERE filter out calc's missed from hitEnts
-
-			-- run any AI counters
-			-- same as attackTile for physical attacks...
-			-- and Battle:castSpellNow
-			battle:handleAIReact{
-				-- TODO some tools have spells? maybe?  Bio Blaster and Flash? idk
-				attacker = attacker,
-				hitEnts = hitEnts,
-				targetedEnts = targetedEnts,
-			}
-		end
 	},
-	{
+
+	Skill:subclass{
 		name = 'GP Rain',
-		job = 'Gambler',
+		job = jobs!.Gambler,
 		type = 'active',
 		price = 300,
 		getTargetRange = |:, args| {3,3},
 		getTargetArea = |:, args| {2,2},
-		performSkill = |:, args| do
+		performSkill = |:| do
 			local area = self:getTargetArea()
 			-- TODO where is calcRangeTiles?
-			local tiles = args.battle:calcRangeTiles(args.tile, area[1], area[2])
-			local targetEnts = args.battle:entsOnTile(tiles)
+			local tiles = self.battle:calcRangeTiles(self.tile, area[1], area[2])
+			local targetEnts = self.battle:entsOnTile(tiles)
 			for _,targetEnt in ipairs(targetEnts) do
 				-- TODO prompt user to choose
 				local gp = 0
-				if args.ent.army.client.gold > 0 then
-					gp = math.random(math.floor(args.ent.army.client.gold * .1))
+				if self.ent.army.client.gold > 0 then
+					gp = math.random(math.floor(self.ent.army.client.gold * .1))
 				end
-				args.ent.army.client.gold -= gp
+				self.ent.army.client.gold -= gp
 				calc:adjustPoints(targetEnt, gp)
 			end
 		end,
 	},
-	{
+
+	Skill:subclass{
 		name = 'Runic',
-		job = 'TimeMage',	-- celes is set to time mage, so meh? but i should put Runic somewhere else, like Magitek? MagiKnight?
+		job = jobs!.TimeMage,	-- celes is set to time mage, so meh? but i should put Runic somewhere else, like Magitek? MagiKnight?
 		type = 'active',
 		price = 300,
 		-- make sure the horz range here lines up with the horz range in Attributes.Runic
 		getTargetArea = |:, args| {2,99},
-		performSkill = |:, args| do
-			args.ent:setAttribute'Runic'
+		performSkill = |:| do
+			self.ent:setAttribute'Runic'
 		end,
 	},
-	{
+
+	Skill:subclass{
 		name = 'Possess',	-- TODO charm target .. and dont kill the ghost (like that one other monster skill)
-		job = 'Ghost',
+		job = jobs!.Ghost,
 		type = 'active',
 		price = 300,
 		rangeExcludesCaster = true,
 		getTargetRange = |:, args| {1,99},
 		performSkill = |:, args|do
-			local battle = args!.battle
 			-- doom on whoever you targeted
 			for _,defender in ipairs(self:getTargetedEnts(args)) do
 				calc:killUnit(defender)
 				-- TODO ai reaction?
 			end
 			-- remove ghost from everything
-			local ent = args.ent
-			battle:removeEnt(ent)
+			local ent = self.ent
+			self.battle:removeEnt(ent)
 			ent.army:removeEnt(ent)
 			ent:setAttribute'RemovedFromBattle'
 		end,
@@ -371,70 +402,79 @@ local skills = {
 
 	-- passive skills
 
-	{
+	Skill:subclass{
 		name = 'Two Swords',
-		job = 'Samurai',
+		job = jobs!.Samurai,
 		type = 'passive',
 		price = 300,
 		attributes = {'TwoSwords'},
 	},
-	{
+
+	Skill:subclass{
 		name = 'Spells Cost Half',
-		job = 'BlueMage',
+		job = jobs!.BlueMage,
 		type = 'passive',
 		price = 300,
 		attributes = {'SpellsCostHalf'},
 	},
-	{
+
+	Skill:subclass{
 		name = 'Spells Cost One',
-		job = 'BlackMage',
+		job = jobs!.BlackMage,
 		type = 'passive',
 		price = 300,
 		attributes = {'SpellsCostOne'},
 	},
-	{
+
+	Skill:subclass{
 		name = 'Raise Steal Rate',
-		job = 'Thief',
+		job = jobs!.Thief,
 		type = 'passive',
 		price = 300,
 		attributes = {'RaiseStealRate'},
 	},
-	{
+
+	Skill:subclass{
 		name = 'Raise Magic Damage',
-		job = 'BlackMage',
+		job = jobs!.BlackMage,
 		type = 'passive',
 		price = 300,
 		attributes = {'RaiseMagicDamage'},
 	},
-	{
+
+	Skill:subclass{
 		name = 'Raise Phys Damage',
-		job = 'Monk',
+		job = jobs!.Monk,
 		type = 'passive',
 		price = 300,
 		attributes = {'RaisePhysDamage'},
 	},
-	{
+
+	Skill:subclass{
 		name = 'Sniper Sight',
-		job = 'Ninja',
+		job = jobs!.Ninja,
 		type = 'passive',
 		price = 300,
 		attributes = {'SniperSight'},
 	},
-	{
+
+	Skill:subclass{
 		name = 'Raise Vigor',
-		job = 'Engineer',
+		job = jobs!.Engineer,
 		type = 'passive',
 		price = 300,
 		attributes = {'RaiseVigor'},
 	},
-	{
+
+	Skill:subclass{
 		name = 'Counter',	-- Black Belt
-		job = 'Samurai',
+		job = jobs!.Samurai,
 		type = 'passive',
 		price = 300,
 		attributes = {'Counter'},
 	},
-	{
+
+	Skill:subclass{
 		name = 'Knight Rider',
 		type = 'passive',
 		price = 300,
@@ -442,16 +482,16 @@ local skills = {
 	},
 
 	-- TODO condition for when to even allow this ... only on veldt...
-	{
+	Skill:subclass{
 		name = 'Leap',
-		job = 'Trainer',
+		job = jobs!.Trainer,
 		type = 'active',
 		price = 300,
-		performSkill = |:, args|do
-			args.battle?:setGauLeapFlags()	-- TODO this should be written as `args.battle:setGauLeapFlags?()`
+		performSkill = |:|do
+			self.battle?:setGauLeapFlags()	-- TODO this should be written as `self.battle:setGauLeapFlags?()`
 
 			-- also remove Gau from party and set his on-veldt flags
-			local ent = args.ent
+			local ent = self.ent
 			battle:removeEnt(ent)
 			ent.army:removeEnt(ent)
 			ent:setAttribute'RemovedFromBattle'
@@ -459,13 +499,13 @@ local skills = {
 			local gameState = require 'ff6.gamestate'
 			gameState.mapFlagSet(763, false, true)	-- charAvail_gau
 
-			args.battle:endBattle()
+			self.battle:endBattle()
 		end,
 	},
 
-	{
+	Skill:subclass{
 		name='Sketch',
-		job = 'Artist',
+		job = jobs!.Artist,
 		type = 'active',
 		price = 300,
 		range = {3, 99},
@@ -482,8 +522,8 @@ local skills = {
 			-- run fight vs special vs spell ...
 			local gameState = require 'ff6.gamestate'
 			gameState.ff6CastSpell{
-				battle = args.battle,
-				ent = args.ent,
+				battle = self.battle,
+				ent = self.ent,
 				spell = spell,
 				tile = target.standPos:clone(),
 				target = target,
@@ -498,51 +538,53 @@ local skills = {
 	-- each monster has 2 rages, and gau usu rages automatically
 	-- that means no need to pick anything, right?
 	-- and on performSkill, Gau should run on autopilot?
-	{
+	Skill:subclass{
 		name = 'Rage',
-		job = 'Trainer',
+		job = jobs!.Trainer,
 		type = 'active',
 		price = 300,
 		subskills = range(0,255):mapi(|monsterIndex|do
 			local monsterStats = require'monsterstats'.monsterStats
 			local monster = monsterStats[1+monsterIndex]	-- 1-based
-			return {
+			return Skill:subclass{
 				name = monster.name,
 				price = 100,
 				--range = {3, 99},
 				monster = monster,
 				monsterIndex = monsterIndex,	-- 0-based
+
+				performSkill = |:, args| do
+					-- TODO run this on autopilot...
+
+					local target = self:getTargetedEnts(args)[1]
+					if not target then return end
+					local spell = table.pickRandom(monster.rages)
+
+					gameState.ff6CastSpell{
+						battle = self.battle,
+						ent = self.ent,
+						spell = spell,
+						target = target,
+						tile = target.standPos:clone(),
+						skill = self,
+						noDelay = true,
+						noCost = true,
+					}
+				end,
+
 			}
 		end),
 
 		--canUseSubSkill = |:, subskill, ent| gameState.gauLeapFlagGet(subskill.monsterIndex),
 		canSeeSubSkill = |:, subskill, ent| gameState.gauLeapFlagGet(subskill.monsterIndex),
-		performSkill = |:, args| do
-			-- TODO run this on autopilot...
-
-			local target = self:getTargetedEnts(args)[1]
-			if not target then return end
-			local spell = table.pickRandom(args.subskill.monster.rages)
-
-			gameState.ff6CastSpell{
-				battle = args.battle,
-				ent = args.ent,
-				spell = spell,
-				target = target,
-				tile = target.standPos:clone(),
-				skill = self,
-				noDelay = true,
-				noCost = true,
-			}
-		end,
 	},
 
 -- TODO:
-	{name='Control', job='Artist', type='active', price=300},
-	{name='Mimic', job='Mime', type='active', price=300},
-	{name='X Magic', job='TimeMage', type='active', price=300},
-	{name='Health', job='WhiteMage', type='active', price=300},
-	{name='Shock', job='HolyKnight', type='active', price=300},
+	Skill:subclass{name='Control', job = jobs!.Artist, type='active', price=300},
+	Skill:subclass{name='Mimic', job = jobs!.Mime, type='active', price=300},
+	Skill:subclass{name='X Magic', job = jobs!.TimeMage, type='active', price=300},
+	Skill:subclass{name='Health', job = jobs!.WhiteMage, type='active', price=300},
+	Skill:subclass{name='Shock', job = jobs!.HolyKnight, type='active', price=300},
 
 	--[[
 	artifact skills turned fft...
@@ -574,12 +616,6 @@ do
 	local newSkills = {}
 	local fixSkill
 	fixSkill = |cl|do
-		cl = Skill:subclass(cl)
-
-		if cl.job ~= nil then
-			cl.job = jobs![cl.job]
-		end
-
 		-- re-add so .index is right
 		table.insert(newSkills, cl)
 		cl.index = #newSkills
