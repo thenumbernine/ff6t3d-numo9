@@ -3,6 +3,7 @@ return |Client|do
 
 local vec3 = require 'vec.vec3'
 local getItem = require 'dbgen'.getItem
+local range = require 'ext.range'
 local items = require 'items'
 local jobs = require 'jobs'
 local skills = require 'skills'
@@ -31,7 +32,7 @@ local numTimers = 4
 local numJobsSaved = 24
 
 -- same as jobs, hardcode the # here so i don't accidentally bump it and corrupt the files
-local numSkillsSaved = 43
+local numSkillsSaved = 573
 local numSkillUnlockBytes = math.ceil(numSkillsSaved/8)
 
 
@@ -286,16 +287,16 @@ xpcall(||do
     {
       name="bytes",
       ofs=0,
-      count=6,
+      count=72,
       fields={
         {name="i", ofs=0, size=1},
       },
       size=1,
     },
   },
-  size=6,
+  size=72,
 },
-{name="done", ofs=8118, size=0},
+{name="done", ofs=10230, size=0},
 -- END AUTOGEN --
 
 		}
@@ -331,7 +332,7 @@ fieldstack:remove()
 					assert.eq(field.name, 'done')
 				-- else unknown fields, or warning
 				else
-					trace('!!! WARNING idk how to handle '..tostring(field.name))
+					print('!!! WARNING idk how to handle', field.name)
 				end
 --print('reading', addr + field.ofs - persistBlobAddr, fieldstack:concat'.'..'.'..field.name, o[field.name])
 			end
@@ -447,12 +448,14 @@ fieldstack:remove()
 				-- convert from o.skillsUnlocked[entIndex].bytes[byte].i
 				-- ... to o.ents[entIndex].skillsUnlocked[skill.name]
 				srcent.skillsUnlocked = {}
+print('char', srcent.name)
 				for by=0,numSkillUnlockBytes-1 do
 					for bi=0,7 do
 						local skillIndex = 1 + (bi | (by << 3))
 						local skill = skills[skillIndex]
 						if skill then
-							if 0 ~= (1 << bi) & o.skillsUnlocked[entIndex].bytes[1+by].i then
+							if 0 ~= (1 << bi) & (o.skillsUnlocked?[entIndex]?.bytes?[1+by]?.i or 0) then
+print('loaded skill unlocked', skill.name)
 								srcent.skillsUnlocked[skillIndex] = true
 							end
 						end
@@ -500,7 +503,7 @@ assert.eq(self.armies[i], army)
 		end
 		self.army = armiesForIndex[o.leadArmy]
 		if not self.army then
-			trace("!!! DANGER !!! couldn't find the lead army in the army list")
+			print("!!! DANGER !!! couldn't find the lead army in the army list")
 		end
 
 		self.backpack = table()
@@ -559,24 +562,24 @@ assert.eq(self.armies[i], army)
 	Client.save = |:|do
 		if self.battle then
 			-- or how about dialog popup? or assertion, this shouldnt happen
-			trace("!!! WARNING !!! tried to save mid-battle")
+			print("!!! WARNING !!! tried to save mid-battle")
 		end
 		-- make sure there's no threads, as we aren't going to bother saving them
 		if #require'util'.threads.threads > 0 then
-			trace("!!! WARNING !!! tried to save with #util.threads == "..#require'util'.threads.threads)
+			print("!!! WARNING !!! tried to save with #util.threads ==", #require'util'.threads.threads)
 		end
 
 		-- don't hard limit drawThreads, cuz they shouldnt modify game state
 		-- and the save flash is a drawThread
 		if #self.drawThreads.threads > 0 then
-			trace("!!! WARNING !!! #client.drawThreads == "..#self.drawThreads.threads)
+			print("!!! WARNING !!! #client.drawThreads ==", #self.drawThreads.threads)
 		end
 
 		-- if the map had a start script then we also probably don't want to save it ...
 		local clientStageIndex = self.stage.index
 		local clientStageArgs = require 'stages'.stageArgs[clientStageIndex]
 		if clientStageArgs.useStartEvent then
-			trace('!!! WARNING !!! map had a start-script.')
+			print('!!! WARNING !!! map had a start-script.')
 		end
 
 		-- TODO offset for save file #
@@ -606,13 +609,12 @@ assert.eq(self.armies[i], army)
 			local uniquename = structs:mapi(|struct| struct.name):concat'.'
 
 			if havereportedstructs[uniquename] then return end
-			trace(tabs..'{')
+			print(tabs..'{')
 			tabs ..= tab
-			trace(tabs..'name="'..name..'",')
-			trace(tabs..'ofs='..structofs..',')
-			trace(tabs..'count='..count..',')
-			trace(tabs..'fields={')
-
+			print(tabs..'name="'..name..'",')
+			print(tabs..'ofs='..structofs..',')
+			print(tabs..'count='..count..',')
+			print(tabs..'fields={')
 		end
 		local reportstructend = |name| do
 			local uniquename = structs:mapi(|struct| struct.name):concat'.'
@@ -622,9 +624,9 @@ assert.eq(self.armies[i], army)
 			havereportedstructs[uniquename] = true
 
 			local tabs = gettab()
-			trace(tabs..tab..'},')
-			trace(tabs..tab..'size='..(addr - laststruct.addr)..',')
-			trace(tabs..'},')
+			print(tabs..tab..'},')
+			print(tabs..tab..'size='..(addr - laststruct.addr)..',')
+			print(tabs..'},')
 		end
 		local reportfield = |name, size, fieldType| do
 			if not name then return end
@@ -632,7 +634,7 @@ assert.eq(self.armies[i], army)
 			if havereportedstructs[uniquename] then return end
 			havereportedstructs[uniquename] = true
 			local tabs = gettab()
-			trace(tabs..'{'..table{
+			print(tabs..'{'..table{
 				'name="'..tostring(name)..'"',
 				'ofs='..getofs(),
 				'size='..size,
@@ -894,7 +896,7 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 		-- now save everyone's unlocked jobs and jp
 		for i=1,Client.maxTeamSize do
 			reportstructbegin('entJobInfo', Client.maxTeamSize)
-			local ent = client.ents[i]
+			local ent = self.ents[i]
 			for j=1,numJobsSaved do
 				reportstructbegin('jobInfo', numJobsSaved)
 				local job = jobs[j]
@@ -917,33 +919,34 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 			end
 			reportstructend'entJobInfo'
 		end
+
 		-- and save everyone's unlocked skills
 		for entIndex=1,Client.maxTeamSize do
 			reportstructbegin('skillsUnlocked', Client.maxTeamSize)
-			local ent = client.ents[entIndex]
-			for by=0,numSkillUnlockBytes-1 do
-				reportstructbegin('bytes', numSkillUnlockBytes)
-				local x = 0
-				for bi=0,7 do
-					local skillIndex = 1 + (bi | (by << 3))
-					local skill = skills[skillIndex]
-					if ent
-					and skill
-					and ent.skillsUnlocked[skillIndex]
-					then
-						x |= 1 << bi
+			local ent = self.ents[entIndex]
+			local skillsUnlockedBytes = range(numSkillUnlockBytes):mapi(|| 0)
+			if ent then
+				for skillIndex in pairs(ent.skillsUnlocked) do
+					local by = (skillIndex - 1) >> 3
+					local bi = (skillIndex - 1) & 7
+					if by >= numSkillUnlockBytes then
+						print('!!! WARNING !!! saving skillIndex '..skillIndex..' needs byte '..by..' when we only have '..numSkillUnlockBytes)
+					else
+						skillsUnlockedBytes[1+by] |= 1 << bi
 					end
 				end
-				pushbyte(x, 'i')
+			end
+			for by=0,numSkillUnlockBytes-1 do
+				reportstructbegin('bytes', numSkillUnlockBytes)
+				pushbyte(skillsUnlockedBytes![1+by], 'i')
 				reportstructend'bytes'
 			end
 			reportstructend'skillsUnlocked'
 		end
-
 		reportfield('done', 0)
 	end
 end, |err| do
-	trace(err..'\n'..traceback())
+	print(err..'\n'..traceback())
 end)
 
 end
