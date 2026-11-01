@@ -12,6 +12,12 @@ local getSpell = require 'dbgen'.getSpell
 
 local skills = table()
 
+local skillForSpell = {}
+-- I ened to put this somewhere so
+require 'util'.skillForSpell = skillForSpell
+
+
+
 -- item-centric subskills
 
 local createSkillForItem = |item| Skill:subclass{
@@ -35,15 +41,11 @@ local createSkillForItem = |item| Skill:subclass{
 	performSkill = |:| self.battle:castSpell(self),
 }
 
-local canUseItemSkill = |:, subskill, ent|
+local canUseItemSkill = |:, skillClass, ent|
 	ent.army.client.backpack:findi(nil, |entry|
-		entry.item == subskill.item)
+		entry.item == skillClass.item)
 
 -- spell-centric subskills
-
-local skillForSpell = {}
--- I ened to put this somewhere so
-require 'util'.skillForSpell = skillForSpell
 
 -- createSkillForSpellIndexes needs a job name for what job it looks up to see if its spells exist
 local createSkillForSpellIndexes = |actionName, job, spellIndexes| Skill:subclass{
@@ -215,6 +217,9 @@ for i,spell in ipairs(spells) do
 	elseif spell.name == "??????????" then
 		-- empty spell
 	else
+		-- used for lookup for monster skills
+		-- notice ... none of these are saved in the master list of skills[]
+		-- so that means you can't unlock & save them (unless they are added to skills[], particularly by subskills)
 		skillForSpell[i] = Skill:subclass{
 			name = spell.displayName,
 			getName = |subskillClass, parentSkillInst|

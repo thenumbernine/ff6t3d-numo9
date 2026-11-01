@@ -699,7 +699,6 @@ Battle.performSkill = |:, skillInst| do
 --print('Battle.performSkill')
 	local ent = skillInst!.ent
 	local tile = skillInst!.tile:clone()
-	local subskill = skillInst.subskill
 
 	self.entPerformSkillDepth += 1
 
