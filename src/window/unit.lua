@@ -1,5 +1,6 @@
 local vec2 = require 'vec.vec2'
 local jobs = require 'jobs'
+local getJobLevelForTotalJP = require 'util'.getJobLevelForTotalJP
 local Window = require 'window'
 local UI = require 'ui'
 local Army = require 'army'
@@ -148,12 +149,13 @@ UnitWindow.refresh = |:|do
 
 						local jobInfo = ent.jobInfo[job.name]
 						if jobInfo and jobInfo.unlocked then
+							local jobLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
 							return {
-								text = padright(jobInfo.jp..': '..job.name, 10 + 6 + 6),	-- 10 letter names + 2 8x8 tiles x 3 chars wide ... plus 6 for the jp #
+								text = padright('('..jobLevel..') '..jobInfo.jp..': '..job.name, 10 + 6 + 6 + 4),	-- 10 letter names + 2 8x8 tiles x 3 chars wide ... plus 6 for the jp #
 								onDraw = |:, x, y, sel|do
 									drawJob(
 										job,
-										((jobWin.border.min.x + 1) << 3) + (16<<3) + ((y % 3) << 4),
+										((jobWin.border.min.x + 1) << 3) + (20<<3) + ((y % 3) << 4),
 										y,
 										sel and 'cheer' or 'stand'
 									)
@@ -224,12 +226,13 @@ UnitWindow.refresh = |:|do
 				if job == ent.job then currentLine = #t+1 end
 				local jobInfo = ent.jobInfo[job.name]
 				if jobInfo and jobInfo.unlocked then
+					local jobLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
 					return {
-						text = padright(tostring(job.name), 10 + 6),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
+						text = padright('('..jobLevel..') '..job.name, 10 + 6 + 4),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
 						onDraw = |:, x, y, sel|do
 							drawJob(
 								job,
-								((jobWin.border.min.x + 1) << 3) + (10<<3) + ((y % 3) << 4),
+								((jobWin.border.min.x + 1) << 3) + (14<<3) + ((y % 3) << 4),
 								y,
 								sel and 'cheer' or 'stand'
 							)

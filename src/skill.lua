@@ -78,6 +78,10 @@ Skill.run1 = |:, args| do
 	local battle = self!.battle
 	local ent = self!.ent
 
+	-- weird, why do I need this for subskill's callbacks ot work?
+	local done = args.done
+	local cancel = args.cancel
+
 	-- if Skill has .subskills then it wont even need a run2 (but its subskills will)
 	-- so I can make a separate Subskill subclass of Skill
 	if self.subskills then
@@ -110,11 +114,11 @@ Skill.run1 = |:, args| do
 						subskillInst:run2{
 							done = ||do
 								chooseWin:close()
-								args?.done?()
+								done?()
 							end,
 							cancel = ||do
 								chooseWin:close()
-								args?.cancel?()
+								cancel?()
 							end,
 						}
 					end,

@@ -1099,13 +1099,16 @@ BattleEnt.addJP = |:, deltaJP, targetJob| do
 		if jobNewLevel > jobOldLevel then
 			-- TODO announce level up
 
-			local Window = require 'window'
-			Window{
-				client = self.client,
-				lines = {
-					(self.name or '')..' '..(job.name or '')..' is now level '..jobNewLevel..'!',
+			fork(||do
+				local Window = require 'window'
+				Window{
+					client = self.client,
+					lines = {
+						(self.name or '')..' '..(job.name or '')..' is now level '..jobNewLevel..'!',
+					},
+					ok = |:| self:close(),
 				}
-			}
+			end)
 
 			self:prepJobInfos()
 		end
