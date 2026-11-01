@@ -129,7 +129,7 @@ local sprayAreaGenerator = |:,skillInst|do
 		local delta = (targetPos - startPos):unit()
 		-- range cuz it's an angle spray from the caster
 		-- or do area and give its area the same range, idk, either way.
-		local rangeinfo = self:getTargetRange()
+		local rangeinfo = self:getTargetRange(skillInst)
 		-- tempted ot make this a skill arg, 'areaAngleRange', set to filter tiles...
 		return battle:calcTargetingTiles{
 			start = startPos,

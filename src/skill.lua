@@ -33,7 +33,7 @@ skill:
 		so a skill object being run would need a skillInstance stack-of-functions that can be popped-upon-cancel ...
 		... if `skills` table is static then maybe skillInstance should just be Skill instanciation?
 
-	getAreaGenerator(args) = called externally by client for getting highlightable tiles
+	getAreaGenerator() = called externally by client for getting highlightable tiles
 
 	performSkill = what to do when the server performs the skill on a specific tile.
 --]]
@@ -42,13 +42,13 @@ local Skill = class()
 Skill.__name = 'Skill'
 Skill.__tostring = |:| '['..tostring(self.__name)..':'..tostring(self.name)..']'
 Skill.__concat = string.concat
-Skill.getName = |:, args| self.name
+Skill.getName = |:, parentSkillInst| self.name
 
 --[[
 I should've done this from the beginning
 skill-instance means you are running a skill
 --]]
-Skill.init = |:,args|do
+Skill.init = |:, args|do
 	self.ent = args!.ent
 	self.client = self.ent.client
 	self.battle = self.client.army.battle
@@ -78,14 +78,6 @@ Skill.run1 = |:, args| do
 	local battle = self!.battle
 	local ent = self!.ent
 
-	args.client = client
-	args.battle = battle
-	args.ent = ent
-	args.skill = self
-
-	local done = args.done
-	local cancel = args.cancel
-
 	-- if Skill has .subskills then it wont even need a run2 (but its subskills will)
 	-- so I can make a separate Subskill subclass of Skill
 	if self.subskills then
@@ -104,7 +96,7 @@ Skill.run1 = |:, args| do
 					canUse = self:canUseSubSkill(subskillClass, ent)
 				end
 				lines:insert{
-					text = subskillClass?:getName(ent, self, self.job) or subskillClass.name,
+					text = subskillClass?:getName(self) or subskillClass.name,
 					disabled = || not canUse,
 					onSelect = ||do
 						-- we can assert this if disabled blocks it
@@ -118,11 +110,11 @@ Skill.run1 = |:, args| do
 						subskillInst:run2{
 							done = ||do
 								chooseWin:close()
-								done?()
+								args?.done?()
 							end,
 							cancel = ||do
 								chooseWin:close()
-								cancel?()
+								args?.cancel?()
 							end,
 						}
 					end,
@@ -200,35 +192,31 @@ Skill.run2 = |:,args|do
 end
 
 -- returns {horz, vert} the range of the spell
-Skill.getTargetRange = |:, args| table.union({}, self.range or {0,0})
+Skill.getTargetRange = |:| table.union({}, self.range or {0,0})
 
 -- returns {horz, vert} - the area of the spell
-Skill.getTargetArea = |:, args| table.union({}, self.area or {0,0})
+Skill.getTargetArea = |:| table.union({}, self.area or {0,0})
 
 --[[
 calculated tiles that the user can select / a function that returns the range of the spell
 returns the tiles that the user can target. refers to getTargetRange
 returns a table of vec3 {x,y,z}'s
-
-args:
-	battle = battle
-	ent = ent
-	skill = self
-	subskill = (optional) subskill
 --]]
-Skill.getTargetTiles = |:, args| do
-print('Skill.getTargetTiles', args.skill?.name, args.subskill?.name)
-	local ent = args!.ent
-	local battle = args!.battle
+Skill.getTargetTiles = |:| do
+print('Skill.getTargetTiles', self.name)
+	local rangeinfo = self:getTargetRange()
 
-	local rangeinfo = self:getTargetRange(args)
-	local tiles = battle:calcTargetingTiles{
-		start = ent.standPos,
+	local tiles = self.battle:calcTargetingTiles{
+		start = self.ent.standPos,
 		horz = rangeinfo[1],
 		vert = rangeinfo[2],
 	}
 	if self.rangeExcludesCaster then
-		tiles = tiles:filteri(|tile| tile ~= ent.standPos)
+		for i=#tiles,1,-1 do
+			if tile == self.ent.standPos then
+				tiles:remove(i)
+			end
+		end
 	end
 
 	return tiles
@@ -238,10 +226,6 @@ end
 who uses this?
 I think this overlaps with Battle:calcTargetingTiles....
 
-args:
-	battle = battle
-	ent = ent
-
 self:
 	areaCasterImmune (optional) = remove the tile that the acting ent is on
 	areaEnemiesOnly (optional) = only target tiles that have enemies on them
@@ -250,12 +234,13 @@ self:
 returns a function that accepts a center {x,y,z} and returns a table of {x,y,z}'s
 calls Skill:getTargetArea
 --]]
-Skill.getAreaGenerator = |:, args| do
-	local battle = args!.battle
-	local ent = args!.ent
+Skill.getAreaGenerator = |:| do
+	local battle = self!.battle
+	local ent = self!.ent
 
 	return |pos| do
-		local areainfo = self:getTargetArea(args)
+		local areainfo = self:getTargetArea()
+
 		local tiles = battle:calcTargetingTiles{
 			start = pos,
 			horz = areainfo[1],
@@ -281,26 +266,14 @@ Skill.getAreaGenerator = |:, args| do
 end
 
 --[[
-args:
-	battle = battle client/server
-	ent = ent
-
 returns {r,g,b} the color of the highlight tiles
 --]]
-Skill.getTargetColor = |:, args| do
-	return vec3(1,0,0)
-end
+Skill.getTargetColor = |:| vec3(1,0,0)
 
 Skill.getEntTargetingInfo = |:|do
-	local args = {
-		ent = self!.ent,
-		skill = self,
-		battle = self!.battle,
-	}
-
-	local rangeTiles = self:getTargetTiles(args)
-	local areaGenerator = self:getAreaGenerator(args)
-	local color = self:getTargetColor(args)
+	local rangeTiles = self:getTargetTiles()
+	local areaGenerator = self:getAreaGenerator()
+	local color = self:getTargetColor()
 
 	return rangeTiles, areaGenerator, color
 end
@@ -350,7 +323,7 @@ args:
 --]]
 Skill.actPostCharge = |:, args| do
 	args.targetTile = args.tile
-	local area = self:getAreaGenerator(args)
+	local area = self:getAreaGenerator()
 	local tiles = area(args.tile)
 	for _,tile in ipairs(tiles) do
 		args.tile = tile
@@ -427,16 +400,11 @@ end
 returns a table of all units on all tiles in the target area centered at the specified tile
 targeting area is calculated from the skill's getAreaGenerator
 this is a helper function called by Skill:performSkill
-args:
-	battle = current battle server
-	ent = ent performing the skill
-	subskill = (optional) the subskill
-	tile = position of the tile that is being targetted
 --]]
-Skill.getTargetedEnts = |:, args| do
-	local areaGenerator = self:getAreaGenerator(args)
-	local tiles = areaGenerator(args.tile)
-	local ents = args.battle:entsAtStandPositions(tiles)	-- battlecommon
+Skill.getTargetedEnts = |:| do
+	local areaGenerator = self:getAreaGenerator()
+	local tiles = areaGenerator(self.tile)
+	local ents = self.battle:entsAtStandPositions(tiles)	-- battlecommon
 	return ents
 end
 

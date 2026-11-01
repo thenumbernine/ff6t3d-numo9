@@ -1434,10 +1434,12 @@ Battle.castSpellNow = |:,args|do
 		targetPos = tile
 	end
 
+	-- TODO this is regenerating the skillInst ... don't do that ... pass it into Battle:castSpellNow
 	local areaGenerator = spell:getAreaGenerator{
 		battle = self,
 		ent = args.ent,
 	}
+
 	local tiles = areaGenerator(targetPos)
 
 	local targetedEnts = self:entsOnTiles(tiles)
@@ -1722,10 +1724,12 @@ Battle.tellAllClients = |:,...| self:tellClients(self:getAllClients(), ...)
 Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	attacker:lookAt(tilepos + .5)
 
+	-- TODO this is regenerating the skillInst ... don't do that ... pass it into Battle:castSpellNow
 	local areaGenerator = item:getAreaGenerator{
 		battle = self,
 		ent = attacker,
 	}
+
 	local tiles = areaGenerator(tilepos)
 
 	local targetedEnts = self:entsOnTiles(tiles)

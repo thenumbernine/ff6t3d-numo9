@@ -16,9 +16,9 @@ local getSpell = require 'dbgen'.getSpell
 local createSubSkillForItem = |item| Skill:subclass{
 	name = item.displayName,
 	-- .getName used in menu battle
-	getName = |subskill, ent, skill, job|
-		subskill.name..' x'
-			..(select(2, ent.client.backpack
+	getName = |subskillClass, parentSkillInst|
+		subskillClass.name..' x'
+			..(select(2, parentSkillInst.ent.client.backpack
 				:findi(nil, |entry| entry.item == item)
 			)?.count or 0)
 	,
@@ -28,9 +28,9 @@ local createSubSkillForItem = |item| Skill:subclass{
 	getEntTargetingInfo = |:| do
 		item:getEntTargetingInfo(self)
 	end,
-	getAreaGenerator = |:, args| item:getAreaGenerator(args),
-	getTargetRange = |:, args| item:getTargetRange(args),
-	getTargetArea = |:, args| item:getTargetArea(args),
+	getAreaGenerator = |:| item:getAreaGenerator(self),
+	getTargetRange = |:| item:getTargetRange(self),
+	getTargetArea = |:| item:getTargetArea(self),
 	performSkill = |:, args| self.battle:castSpell(table.union({}, args, {item=item})),
 }
 
@@ -42,7 +42,7 @@ local canUseSubSkillItem = |:, subskill, ent|
 
 local createSubSkillForSpell = |spell| Skill:subclass{
 	name = spell.displayName,
-	getName = |subskill, ent, skill, job|
+	getName = |subskillClass, parentSkillInst|
 		spell.displayName..(spell.cost and ' ('..spell.cost..')' or '')
 	,
 	price = 100,
@@ -78,8 +78,8 @@ local createJumpSkill = |name, job, numJumps, area, price| do
 		job = job,
 		type = 'active',
 		price = price,
-		getTargetRange = |:, args| {8,8},
-		getTargetArea = |:, args| area,
+		getTargetRange = |:| {8,8},
+		getTargetArea = |:| area,
 		performSkill = |:| do
 			-- show jump anim
 			-- flag the ent as removed-from-battle (i.e. invincible and invisible)
@@ -132,7 +132,7 @@ local skills = {
 		job = jobs!.Samurai,
 		type = 'active',
 		price = 1000,
-		getTargetRange = |:, args| {1,3},
+		getTargetRange = |:| {1,3},
 		performSkill = |:| do
 			-- hmm ... we want to attack 4x before running any counterattack scripts ...
 			-- TODO consolidate counterattacks and run them post-skill
@@ -180,8 +180,8 @@ local skills = {
 		type = 'active',
 		price = 150,
 
-		getTargetTiles = |:, args|
-			args.battle:calcNeighborTiles(args.ent.standPos)
+		getTargetTiles = |:|
+			self.battle:calcNeighborTiles(self.ent.standPos)
 				:mapi(|tileInfo| tileInfo.pos)
 		,
 
@@ -202,8 +202,8 @@ local skills = {
 		type = 'active',
 		price = 300,
 
-		getTargetTiles = |:, args|
-			args.battle:calcNeighborTiles(args.ent.standPos)
+		getTargetTiles = |:|
+			self.battle:calcNeighborTiles(self.ent.standPos)
 				:mapi(|tileInfo| tileInfo.pos)
 		,
 
@@ -233,10 +233,10 @@ local skills = {
 		job = jobs!.BlackMage, -- terra is set to BlackMage so ... but I should assoc this iwth job 'Esper'?
 		type = 'active',
 		price = 300,
-		getName = |:, args|
-			args.ent:hasAttribute'Morphed'
+		getName = |subskillClass, parentSkillInst|
+			parentSkillInst.ent:hasAttribute'Morphed'
 			and 'Revert'
-			or self.name
+			or subskillClass.name
 		,
 		performSkill = |:| do
 			self.ent:toggleAttribute'Morphed'
@@ -253,8 +253,8 @@ local skills = {
 			:mapi(|item| do
 				local subskillClass = createSubSkillForItem(item)
 
-				--subskillClass.getTargetRange = |:, args| {args.ent:stat'move', args.ent:stat'jump'},
-				--subskillClass.getTargetArea = |:, args| args.subskill.item.area or {0,1},
+				--subskillClass.getTargetRange = |:| {self.ent:stat'move', self.ent:stat'jump'},
+				--subskillClass.getTargetArea = |:| item.area or {0,1},
 				subskillClass.performSkill = |:, args| do
 					self.ent:runAnim'handsup'
 					for _,defender in ipairs(self.battle:entsAtStandPos(self.tile)) do
@@ -297,12 +297,8 @@ local skills = {
 					self.ent:runAnim'attack'
 
 					local targetPos = self.tile
-					local areaGenerator = self:getAreaGenerator{
-						skill = self,
-						client = self.client,
-						battle = self.battle,
-						ent = self.ent,
-					}
+					local areaGenerator = self:getAreaGenerator()
+
 					local tiles = areaGenerator(targetPos)
 
 					local targetedEnts = self.battle:entsOnTiles(tiles)
@@ -348,8 +344,8 @@ local skills = {
 		job = jobs!.Gambler,
 		type = 'active',
 		price = 300,
-		getTargetRange = |:, args| {3,3},
-		getTargetArea = |:, args| {2,2},
+		getTargetRange = |:| {3,3},
+		getTargetArea = |:| {2,2},
 		performSkill = |:| do
 			local area = self:getTargetArea()
 			-- TODO where is calcRangeTiles?
@@ -373,7 +369,7 @@ local skills = {
 		type = 'active',
 		price = 300,
 		-- make sure the horz range here lines up with the horz range in Attributes.Runic
-		getTargetArea = |:, args| {2,99},
+		getTargetArea = |:| {2,99},
 		performSkill = |:| do
 			self.ent:setAttribute'Runic'
 		end,
@@ -385,7 +381,7 @@ local skills = {
 		type = 'active',
 		price = 300,
 		rangeExcludesCaster = true,
-		getTargetRange = |:, args| {1,99},
+		getTargetRange = |:| {1,99},
 		performSkill = |:, args|do
 			-- doom on whoever you targeted
 			for _,defender in ipairs(self:getTargetedEnts(args)) do
