@@ -67,6 +67,8 @@ or for subskills to popup a list of learned subskills for the user to choose.
 
 	which, deferred, calls Skill.performSkill
 
+previously onClick
+
 args:
 	cancel = on-cancel callback
 	done = on-finished
@@ -82,7 +84,10 @@ Skill.run1 = |:, args| do
 	args.skill = self
 
 	local done = args.done
+	local cancel = args.cancel
 
+	-- if Skill has .subskills then it wont even need a run2 (but its subskills will)
+	-- so I can make a separate Subskill subclass of Skill
 	if self.subskills then
 		local chooseWin
 		local lines = table()
@@ -107,21 +112,19 @@ Skill.run1 = |:, args| do
 
 						local subskillInst = subskillClass{ent = ent}
 
-						local subargs = table(args):setmetatable(nil)
-						local cancel = subargs.cancel
-						subargs.cancel = ||do
-							chooseWin:close()
-							cancel?()
-						end
-						subargs.done = ||do
-							chooseWin:close()
-							done?()
-						end
-
 						self.subskill = subskillInst
 						subskillInst.parent = self
 
-						subskillInst:run2(subargs)
+						subskillInst:run2{
+							done = ||do
+								chooseWin:close()
+								done?()
+							end,
+							cancel = ||do
+								chooseWin:close()
+								cancel?()
+							end,
+						}
 					end,
 				}
 			end
@@ -132,7 +135,7 @@ Skill.run1 = |:, args| do
 			lines = lines,
 			cancel = ||do
 				chooseWin:close()
-				args?.cancel?()
+				cancel?()
 			end,
 		}
 	else
@@ -141,6 +144,8 @@ Skill.run1 = |:, args| do
 end
 
 --[[
+previously the doSkill arg of Skill:onClick, which was in src/window/battle.lua
+
 args:
 	done
 	cancel
@@ -157,6 +162,7 @@ Skill.run2 = |:,args|do
 	local rangeTiles, areaGenerator, color = self:getEntTargetingInfo{
 		ent = self.ent,
 		skill = self,
+		battle = self.battle,
 	}
 
 	-- done already?
@@ -178,7 +184,9 @@ Skill.run2 = |:,args|do
 				-- have a unit act via a skill object
 				-- maybe performSkil should set .acted? idk...
 				local battlePerformSkillResponse = battle:performSkill{
+					client = self.client,
 					ent = self.ent,
+					battle = self.battle,
 					skill = self,
 					tile = tile,
 				}
@@ -293,6 +301,7 @@ called by battle
 
 args:
 	ent
+	skill
 	battle
 --]]
 Skill.getEntTargetingInfo = |:, args|do
