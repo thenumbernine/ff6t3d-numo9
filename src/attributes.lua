@@ -675,7 +675,9 @@ local attributeClasses = table{
 			and vec2.distL1(args.ent.standPos, args.actingEnt.standPos) <= 1
 			and (not args.spell or args.spell.physical)
 			then
-				args.battle:attackTile(args.ent, {pos=args.actingEnt.pos})
+				local skillInst = skills.Fight{ent=args.ent}
+				skillInst.tile = args.actingEnt.pos:clone()
+				args.battle:attackTile(skillInst)
 			end
 		end,
 	},

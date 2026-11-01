@@ -448,14 +448,12 @@ fieldstack:remove()
 				-- convert from o.skillsUnlocked[entIndex].bytes[byte].i
 				-- ... to o.ents[entIndex].skillsUnlocked[skill.name]
 				srcent.skillsUnlocked = {}
-print('char', srcent.name)
 				for by=0,numSkillUnlockBytes-1 do
 					for bi=0,7 do
 						local skillIndex = 1 + (bi | (by << 3))
 						local skill = skills[skillIndex]
 						if skill then
-							if 0 ~= (1 << bi) & (o.skillsUnlocked?[entIndex]?.bytes?[1+by]?.i or 0) then
-print('loaded skill unlocked', skill.name)
+							if 0 ~= (1 << bi) & o.skillsUnlocked[entIndex].bytes[1+by].i then
 								srcent.skillsUnlocked[skillIndex] = true
 							end
 						end

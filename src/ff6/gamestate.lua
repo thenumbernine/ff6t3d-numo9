@@ -1356,13 +1356,13 @@ ff6CastSpell = |args|do
 		then
 			args.skill = skills.Fight
 		end
-		--[[ stack overflow
-		args.battle:performSkill(args)
-		--]]
-		-- [[
-		args.battle:attackTile(args.ent, args.tile)
-		--]]
+		local skillInst = skills.Fight{ent=args.ent}
+		skillInst.tile = args.tile:clone()
+		args.battle:attackTile(skillInst)
 	else
+		local spellIndex = table.findi(spells, args.spell)
+		local skillClass = require 'util'.skillForSpell[spellIndex]
+		setmetatable(args, skillClass)
 		if args.noDelay then
 			args.battle:castSpellNow(args)
 		else

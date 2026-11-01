@@ -606,7 +606,9 @@ end
 -- static method, default AI behavior coroutine
 Battle.aiBehavior_default=|ent, battle|do
 	battle:aiBehavior_moveAndRun(ent, |tile, enemy|do
-		battle:attackTile(ent, tile)
+		local skillInst = skills.Fight{ent=ent}
+		skillInst.tile = tile:clone()
+		battle:attackTile(skillInst)
 	end)
 end
 
@@ -674,42 +676,34 @@ end
 Battle.entPerformSkillDepth = 0
 
 --[[
-args
+skillInst
 	ent = BattleEnt who is responding
 	actingEnt = ent that performed the action
 	...the rest match those passed to action:performSkill()
 --]]
-Battle.entPerformSkillPreResponse = |:, args|
+Battle.entPerformSkillPreResponse = |:, skillInst|
 	-- basic premise: get a response.  if it's cancel then bail out early.
-	args!.ent:getAttributeMethodValue('performSkillPreResponse', args)
+	skillInst!.ent:getAttributeMethodValue('performSkillPreResponse', skillInst)
 
--- args are same as with entPerformSkillPreResponse
-Battle.entPerformSkillPostResponse = |:, args|
-	args!.ent:getAttributeMethodValue('performSkillPostResponse', args)
+-- skillInst are same as with entPerformSkillPreResponse
+Battle.entPerformSkillPostResponse = |:, skillInst|
+	skillInst!.ent:getAttributeMethodValue('performSkillPostResponse', skillInst)
 
 
 --[[
 used to be Battle:unitPerformAction
 now it blocks.
 calls skill:performSkill
-args:
-	ent = ent,
-	skill = skill
-	tile = target tile (what about ent-targeting?)
-	subskill = if there's a subskill
 --]]
-Battle.performSkill = |:, args| do
+Battle.performSkill = |:, skillInst| do
 --print('Battle.performSkill')
-	local ent = args!.ent
-	local tile = args!.tile:clone()
-	local skill = args!.skill
-	local subskill = args.subskill
-
-	args.battle = self
+	local ent = skillInst!.ent
+	local tile = skillInst!.tile:clone()
+	local subskill = skillInst.subskill
 
 	self.entPerformSkillDepth += 1
 
-	ent:lookAt(args.tile + .5)
+	ent:lookAt(tile + .5)
 
 	local reactionResponse
 	for _,reactingEnt in ipairs(self.ents) do
@@ -723,12 +717,10 @@ Battle.performSkill = |:, args| do
 			-- and then, cycle through each ent's attributes in (priority) order
 			-- if it returns non-nil then we no longer process this ents attributes
 			-- if it returns the string 'cancel' specifically then cancel the action
-			reactionResponse = self:entPerformSkillPreResponse(
-				table.union({}, args, {
-					actingEnt = ent,
-					ent = reactingEnt,
-				})
-			)
+			local reactSkilInst = skillInst:clone()
+			reactSkilInst.actingEnt = ent
+			reactSkilInst.ent = reactingEnt
+			reactionResponse = self:entPerformSkillPreResponse(reactSkilInst)
 			if reactionResponse == 'cancel' then break end
 		end
 		if reactionResponse == 'cancel' then break end
@@ -738,7 +730,7 @@ Battle.performSkill = |:, args| do
 	local menuResponse
 	if reactionResponse ~= 'cancel' then
 --print('calling skill:performSkill...')
-		local skillPerformSkillResponse = skill:performSkill(args)
+		local skillPerformSkillResponse = skillInst:performSkill()
 --print('Battle.performSkill skillPerformSkillResponse', skillPerformSkillResponse)
 		if skillPerformSkillResponse == 'cancel' then
 			menuResponse = 'cancel'
@@ -754,11 +746,10 @@ Battle.performSkill = |:, args| do
 			if not reactingEnt.hidden
 			and not reactingEnt:hasAttribute'RemovedFromBattle'
 			then
-				reactionResponse = self:entPerformSkillPostResponse(
-					table.union({}, args, {
-						actingEnt = ent,
-						ent = reactingEnt,
-					}))
+				local reactSkilInst = skillInst:clone()
+				reactSkilInst.actingEnt = ent
+				reactSkilInst.ent = reactingEnt
+				reactionResponse = self:entPerformSkillPostResponse(reactSkilInst)
 				if reactionResponse == 'cancel' then break end
 			end
 			if reactionResponse == 'cancel' then break end
@@ -1270,7 +1261,10 @@ local getSwings = |attacker| do
 	return swings
 end
 
-Battle.attackTile = |:,attacker, tile|do
+Battle.attackTile = |:, skillInst|do
+	local attacker = skillInst.ent
+	local tile = skillInst.tile
+
 	attacker:lookAt(tile + .5)
 
 	attacker:runAnim'waitForAttack'
@@ -1305,11 +1299,9 @@ Battle.attackTile = |:,attacker, tile|do
 		and not ent:getAttributeField'chooseRandomAction'
 		and math.random(4) == 4
 		then
-			self:performSkill{
-				ent = ent,
-				skill = skills.Fight,
-				tile = attacker.standPos,
-			}
+			local skillInst = skills.Fight{ent=ent}
+			skillInst.tile = attacker.standPos
+			self:performSkill(skillInst)
 		end
 	end
 
@@ -1384,36 +1376,40 @@ Battle.clientiter = |:| do
 	end)
 end
 
-Battle.castSpellHandleFightOrSpecial = |:,args|do
+Battle.castSpellHandleFightOrSpecial = |:,skillInst|do
 	-- if the spell is fight then do fight ...
 	local spells = require 'spells'
-	if args.spell == spells.Battle
-	or args.spell == spells.Special
+	if skillInst.spell == spells.Battle
+	or skillInst.spell == spells.Special
 	then
 		-- TODO elseif it's 239 <-> "Special" then ...
 		--  use the ent's .specialAttack (and .specialAttackName)
 		--  ff6.lua has a list of what the modifiers do
-		args = table.union({}, args)
+		skillInst = skillInst:clone()
 
-		if args.skill == skills.Magic then args.skill = skills.Fight end
-		self:performSkill(args)
+		-- TODO what about parent classes
+		if getmetatable(skillInst) == skills.Magic then
+			setmetatable(skillInst, skills.Fight)
+		end
+
+		self:performSkill(skillInst)
 		return true
 	end
 end
 
 -- no charge-timer, but still costs mp to use spell
 -- (called by players and monster-battle-script)
-Battle.castSpellNow = |:,args|do
-	local ent = args!.ent
-	local spell = args!.spell
-	local tile = args.tile
-	local targetEnt = args.target
+Battle.castSpellNow = |:,skillInst|do
+	local ent = skillInst!.ent
+	local spell = skillInst!.spell
+	local tile = skillInst.tile
+	local targetEnt = skillInst.target
 
 	ent:resetSeq()
 	ent:runAnim'waitForCast'
 	ent:runAnim'cast'
 
-	if not args.noCost then
+	if not skillInst.noCost then
 		-- pay for spell
 		local cost = ent:modifySpellCost(spell.cost)
 --print('Battle.castSpellNow spell cost',cost)
@@ -1435,10 +1431,7 @@ Battle.castSpellNow = |:,args|do
 	end
 
 	-- TODO this is regenerating the skillInst ... don't do that ... pass it into Battle:castSpellNow
-	local areaGenerator = spell:getAreaGenerator{
-		battle = self,
-		ent = args.ent,
-	}
+	local areaGenerator = spell:getAreaGenerator(skillInst)
 
 	local tiles = areaGenerator(targetPos)
 
@@ -1521,7 +1514,7 @@ Battle.castSpellNow = |:,args|do
 	-- same as attackTile for physical attacks...
 	self:handleAIReact{
 		--skill = skills.Magic,	--tehre is no "Magic" skill ... just dif kinds of "Magic" .... BlackMagic WhiteMagic BlueMagic etc
-		skillName = args.skill?.name or 'Magic',	-- since sending the skill could be any of many for a spell... hmm
+		skillName = skillInst?.name or 'Magic',	-- since sending the skill could be any of many for a spell... hmm
 		spell = spell,
 		attacker = ent,
 		hitEnts = hitEnts,
@@ -1530,11 +1523,12 @@ Battle.castSpellNow = |:,args|do
 end
 
 -- cast spell, including charge-action delay (so it overwrites any previous charge-action)
-Battle.castSpell = |:, args|do
-	args = table.union({}, args)	-- copy
-	local ent = args!.ent
-	local tile = args!.tile
-	local spell = args!.spell
+Battle.castSpell = |:, skillInst|do
+	skillInst = skillInst:clone()
+
+	local ent = skillInst!.ent
+	local tile = skillInst!.tile
+	local spell = skillInst!.spell
 
 	local Client = require 'client'
 --print('Battle.castSpell')
@@ -1546,7 +1540,7 @@ Battle.castSpell = |:, args|do
 			if #entsOnTile > 1 then
 				local client = ent.client
 				if not Client:isa(client) then
-					args.targetEnt = entsOnTile:pickRandom()
+					skillInst.targetEnt = entsOnTile:pickRandom()
 				else
 					local _, entIndex = client:prompt(
 						-- TODO serialize choice better
@@ -1556,10 +1550,10 @@ Battle.castSpell = |:, args|do
 					-- TODO cancel = go back to tileOrUnit window
 					if not entIndex then return 'cancel' end
 
-					args.targetEnt = entsOnTile[entIndex]
+					skillInst.targetEnt = entsOnTile[entIndex]
 				end
 			else
-				args.targetEnt = entsOnTile[1]
+				skillInst.targetEnt = entsOnTile[1]
 			end
 		end
 
@@ -1567,7 +1561,7 @@ Battle.castSpell = |:, args|do
 		ent.seq = 'waitForCast'
 		ent.chargeActionTime = spell.chargeActionTime or 5000
 		ent.chargeAction = ||do
-			self:castSpellNow(args)
+			self:castSpellNow(skillInst)
 		end
 	end
 
@@ -1724,11 +1718,15 @@ Battle.tellAllClients = |:,...| self:tellClients(self:getAllClients(), ...)
 Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	attacker:lookAt(tilepos + .5)
 
-	-- TODO this is regenerating the skillInst ... don't do that ... pass it into Battle:castSpellNow
-	local areaGenerator = item:getAreaGenerator{
+	-- hmm maybe just pass the skillInst?
+	local skillInst = setmetatable({
 		battle = self,
+		client = attacker.client,
 		ent = attacker,
-	}
+	}, skills.Item)
+
+	-- TODO this is regenerating the skillInst ... don't do that ... pass it into Battle:castSpellNow
+	local areaGenerator = item:getAreaGenerator(skillInst)
 
 	local tiles = areaGenerator(tilepos)
 
@@ -1759,7 +1757,8 @@ Battle.useItemOnTile = |:, attacker, item, tilepos| do
 	end
 
 	self:handleAIReact{
-		skillName = 'Item',
+		skillInst = skillInst,
+		skillName = 'Item',	-- do I need this?
 		attacker = attacker,
 		item = item,
 		hitEnts = table(hitEnts),

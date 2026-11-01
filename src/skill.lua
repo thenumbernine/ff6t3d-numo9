@@ -1,5 +1,6 @@
 -- skill.lua is the class, while skills.lua is the list
 local class = require 'ext.class'
+local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local fork = require 'util'.fork
 local Window = require 'window'
@@ -52,6 +53,22 @@ Skill.init = |:, args|do
 	self.ent = args!.ent
 	self.client = self.ent.client
 	self.battle = self.client.army.battle
+end
+
+Skill.clone = |:|do
+	local o = setmetatable({}, getmetatable(self))
+	for k,v in pairs(self) do
+		-- clone any vectors like tile?
+		if vec2:isa(v)
+		or vec3:isa(v)
+		then
+			v = v:clone()
+		end
+
+		o[k] = v
+	end
+
+	return o
 end
 
 --[[
@@ -176,13 +193,7 @@ Skill.run2 = |:,args|do
 
 				-- have a unit act via a skill object
 				-- maybe performSkil should set .acted? idk...
-				local battlePerformSkillResponse = battle:performSkill{
-					client = self.client,
-					ent = self.ent,
-					battle = self.battle,
-					skill = self,
-					tile = self.tile,
-				}
+				local battlePerformSkillResponse = battle:performSkill(self)
 
 --print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
 				if battlePerformSkillResponse == 'cancel' then
@@ -285,16 +296,13 @@ end
 --[[
 TODO I don't think anyone uses this ... but it should ... or I should fully redo skills...
 
-performSkill(self, args)
+performSkill(self)
 	performs the skill
 	by default this performs the subskill if provided
 	otherwise this calls actOnTile for each of the targeting tiles.
 	calls 'prePerformSkill' before running through the tiles.
-
-args:
-	tile		-- tile position at the center of the area effect
 --]]
-Skill.performSkill = |:, args| do
+Skill.performSkill = |:| do
 	--[[
 	this makes use of:
 	Skill.mp
@@ -302,8 +310,15 @@ Skill.performSkill = |:, args| do
 	Skill.chargeSkillTime
 	--]]
 
-	args = table(args)
 	local skill = ||do
+		local args = {
+			skill = self,
+			ent = self.ent,
+			battle = self.battle,
+			client = self.client,
+			tile = self.tile,
+		}
+
 		-- bail if we can't pay for the MP
 		if not self:actSubtractMP(args) then return end
 
@@ -311,9 +326,10 @@ Skill.performSkill = |:, args| do
 
 		self:actPostCharge(args)
 	end
+
 	if self.chargeTime and self.chargeTime > 0 then
-		args.ent.chargeSkillTime = self.chargeTime
-		args.ent.chargeSkill = skill
+		self.ent.chargeSkillTime = self.chargeTime
+		self.ent.chargeSkill = skill
 	else
 		skill()
 	end

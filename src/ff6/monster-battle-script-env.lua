@@ -379,7 +379,7 @@ end
 wasTargeted=|| not not ctx()!.targetedEnts:findi(ctx()!.currentEnt)
 
 wasTargetedWithAction=|skillName|
-	wasTargeted() and skillName == ctx().skillName
+	wasTargeted() and ctx().skillInst?.name == skillName
 	-- and attacking-skill's name matches ...
 	-- notice "action" is ff6 menu name...
 
