@@ -212,7 +212,7 @@ map.npc[0]=||do
 	updateParty()
 	setMap{mapIndex=142, dir=2, pos={0x29, 0x09}, async=true}
 	dialog"Ha, ha ha…\nWhat ever did you think you were doing?"
-	mapFlagSet(61, false)
+	mapFlagSet(61, false)	-- PhantomTrain_enteredSeatingCar
 	mapFlagSet(379, false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 34, 8)
@@ -401,7 +401,7 @@ end
 
 map.touch[6]=map.touch[7]:=map.touch[8]:=||do
 	if not mapFlagGet(384) then return end
-	if mapFlagGet(61) then return end
+	if mapFlagGet(61) then return end	-- PhantomTrain_enteredSeatingCar
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 26, 11)
 		objSetDir(objIndex, 0)
@@ -413,7 +413,7 @@ map.touch[6]=map.touch[7]:=map.touch[8]:=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 1)
 	end}
-	mapFlagSet(61, true)
+	mapFlagSet(61, true)	-- PhantomTrain_enteredSeatingCar
 end
 
 map.npc[1]=||do

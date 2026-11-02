@@ -29,8 +29,8 @@ local ImperialAirForce = require 'ff6.event.floating-continent'!.ImperialAirForc
 M.BlackjackGround=||do	-- worldScript
 	--_0a0059
 
-	if mapFlagGet(157)			-- 157 == Thamasa / Events Completed
-	and not mapFlagGet(158)		-- 158 == Floating Island is Accessible
+	if mapFlagGet(157)			-- Thamasa_Completed
+	and not mapFlagGet(158)		-- FloatingIsland_CanAccess
 	then
 		-- only tested in map3_start to hide the party leader
 		mapFlagSet(701, true)
@@ -53,11 +53,9 @@ end
 M.AirshipDeck=||do	-- worldScript
 	--_0a0068
 
-	-- 582 = on airship deck?
-	mapFlagSet(582, true)
+	mapFlagSet(582, true)	-- 582 = on airship deck?
 
-	-- 164 == inWoR
-	if mapFlagGet(164) then
+	if mapFlagGet(164) then	-- inWoR
 		--_0a0078
 		--FalconDeck
 		setMap{mapIndex=11, setParentMap=true, dir=3, pos={0x10, 0x08}, useStartEvent=true}
@@ -76,9 +74,7 @@ local AirshipLiftOff=||do
 		objSetDir(objIndex, 3)
 	end}
 
-	-- 582 = on airship deck?
-	-- or airship on ground?
-	mapFlagSet(582, false)
+	mapFlagSet(582, false)	-- 582 = on airship deck?
 
 	-- here we are setting to vehicle and ending script
 	-- this is probably what actually sets us on the airship
@@ -103,7 +99,7 @@ end
 -- and maybe all map3 does too?
 --_0af579
 M.AirshipLiftOffPromptFloatingContinent=||do
-	if mapFlagGet(159) then
+	if mapFlagGet(159) then		-- FloatingIsland_CannotAccess
 		return AirshipLiftOffPrompt()
 	end
 	dialog("[PROMPT] (Find the Floating Continent)\n[PROMPT] (Lift-off)\n[PROMPT] (Not just yet)", {bottomOfScreen=true})
@@ -116,7 +112,9 @@ M.AirshipLiftOffPromptFloatingContinent=||do
 			setMap{mapIndex=6, zUpper=true, dir=3, pos={0x0f, 0x06}, noFadeIn=true, async=true}
 			updateParty()
 			CountParty()
-			if mapFlagGet(418) then return ImperialAirForce() end
+			if mapFlagGet(418) then		-- partyCount == 3
+				return ImperialAirForce()
+			end
 			fadeIn()
 			waitForFade()
 			dialog("Only 3 allowed in your party.\nThe others must stay on board.", {bottomOfScreen=true})
@@ -138,13 +136,13 @@ end
 -- blackjack / falcon
 -- called by map3, map6, map7, map11
 M.SetAirshipCharFlags=||do
-	if not mapFlagGet(112) then return ClearAllBlackjackCharFlags() end
+	if not mapFlagGet(112) then	-- Esperville_done
+		return ClearAllBlackjackCharFlags()
+	end
 
-	-- 125 == Vector / After Banquet
-	-- 157 == Thamasa / Events Completed
-	if mapFlagGet(125)
-	and not mapFlagGet(157)
-	and not mapFlagGet(374)
+	if mapFlagGet(125)		-- Vector_AfterBanquet
+	and not mapFlagGet(157)	-- Thamasa_Completed
+	and not mapFlagGet(374)	-- Airship_IdlePartyVisible
 	then
 		return ClearAllBlackjackCharFlags()
 	end
@@ -184,13 +182,15 @@ M.SetAirshipCharFlags=||do
 	if not mapFlagGet(428) then mapFlagSet(1155, false) end
 	if not mapFlagGet(429) then mapFlagSet(1156, false) end
 
-	if mapFlagGet(92) and not mapFlagGet(106) then
+	if mapFlagGet(92)
+	and not mapFlagGet(106)	-- MagitekFactory_TrainRideEnd
+	then
 		mapFlagSet(1152, false)
 	end
 
-	-- 125 == Vector / After Banquet
-	-- 157 == Thamasa / Events Completed
-	if mapFlagGet(125) and not mapFlagGet(157) then
+	if mapFlagGet(125)		-- Vector_AfterBanquet
+	and not mapFlagGet(157)	-- Thamasa_Completed
+	then
 		mapFlagSet(1152, false)
 	end
 end
@@ -203,7 +203,7 @@ M.ChangePartyPrompt=||do
 	return callForDialogResult(
 		assert(Return),
 		||do
-			if mapFlagGet(164) then
+			if mapFlagGet(164) then	-- inWoR
 				--_0a047d
 				_0acb9f()
 				setUserControl(false)
@@ -212,11 +212,11 @@ M.ChangePartyPrompt=||do
 				return
 			end
 			_0b0e1c()
-			if mapFlagGet(106) then
+			if mapFlagGet(106) then	-- MagitekFactory_TrainRideEnd
 				_0acb9f()
 			end
 			--_0af5bc
-			if not mapFlagGet(106) then
+			if not mapFlagGet(106) then	-- MagitekFactory_TrainRideEnd
 				--_0af601
 				RestorePartyHP()
 				_0af61a()
@@ -248,27 +248,24 @@ end
 --_0af532
 M.AirshipControls=||do
 
-	-- 435 == partyDirLeft, 436 == pressedA
-	if not mapFlagGet(435) or not mapFlagGet(436) then return end
+	if not mapFlagGet(435)	-- partyDirLeft
+	or not mapFlagGet(436)	-- pressedA
+	then return end
 
-	-- 122 == Cave to the Sealed Gate / Airship Crashed
-	-- 157 == Thamasa / Events Completed
-	-- 374 == ???
-	if mapFlagGet(122)
-	and not mapFlagGet(157)
-	and not mapFlagGet(374)
-	then
-		return
+	if mapFlagGet(122)		-- CaveToSealedGate_AirshipCrashed
+	and not mapFlagGet(157)	-- Thamasa_Completed
+	and not mapFlagGet(374)	-- Airship_IdlePartyVisible
+	then return end
+
+	if not mapFlagGet(367) then return end	-- Airship_learnedControls
+
+	if mapFlagGet(158) then	-- FloatingIsland_CanAccess
+		return M.AirshipLiftOffPromptFloatingContinent()
 	end
 
-	-- 367 == Airship_earnedControls
-	if not mapFlagGet(367) then return end
-
-	-- 158 == Floating Island is Accessible
-	if mapFlagGet(158) then return M.AirshipLiftOffPromptFloatingContinent() end
-
-	-- 368 == Airship_ready
-	if mapFlagGet(368) then return AirshipLiftOffPrompt() end
+	if mapFlagGet(368) then	-- Airship_ready
+		return AirshipLiftOffPrompt()
+	end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 15, false)
@@ -295,13 +292,15 @@ local _0aa747=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		objMoveDiag(objIndex, 3)
 	end}
-	if mapFlagGet(427) then
+	if mapFlagGet(427) then		-- charSwitch_gau
 		objSetSolid(52, false)
 		objScript{objIndex=52, cb=|objIndex|do
-		objMove(objIndex, 2, 1)
+			objMove(objIndex, 2, 1)
 		end}
 	end
-	if not mapFlagGet(427) and mapFlagGet(419) then
+	if not mapFlagGet(427)		-- charSwitch_gau
+	and mapFlagGet(419)			-- charSwitch_shadow
+	then
 		objSetSolid(51, false)
 		objScript{objIndex=51, cb=|objIndex|do
 			objMove(objIndex, 2, 1)
@@ -315,7 +314,7 @@ local _0aa747=||do
 	objSetSolid(52, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setScreenLocked(false)
-	mapFlagSet(367, true)
+	mapFlagSet(367, true)	-- Airship_learnedControls
 	mapFlagSet(1116, false)	-- hide map6_npc1 / blackjack instruction book
 	deleteObj(17)
 	mapFlagSet(460, false)	-- songOverride
@@ -376,7 +375,7 @@ M.BlackjackManual=||do
 		objMoveDiag(objIndex, 1)
 		objSetDir(objIndex, 3)
 	end}
-	if mapFlagGet(427) then
+	if mapFlagGet(427) then		-- charSwitch_gau
 		objSetVisible(52, true)
 		objScript{objIndex=52, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -384,7 +383,9 @@ M.BlackjackManual=||do
 			objSetDir(objIndex, 3)
 		end}
 	end
-	if not mapFlagGet(427) and mapFlagGet(419) then
+	if not mapFlagGet(427)		-- charSwitch_gau
+	and mapFlagGet(419)			-- charSwitch_shadow
+	then
 		objSetVisible(51, true)
 		objScript{objIndex=51, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -450,8 +451,8 @@ end
 M.FloatingIslandCinematic = ||do
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x10, 0x06}, noFadeIn=true}
 	playSong(6)
-	mapFlagSet(460, true)	-- songOverride
-	if mapFlagGet(158) then return end
+	mapFlagSet(460, true)				-- songOverride
+	if mapFlagGet(158) then return end	-- FloatingIsland_CanAccess
 	_0a5d94()
 	sleep(1/2)
 	fadeIn()
@@ -836,7 +837,7 @@ M.FloatingIslandCinematic = ||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 2)
 	end}
-	mapFlagSet(158, true)
+	mapFlagSet(158, true)	-- FloatingIsland_CanAccess
 	mapFlagSet(460, false)	-- songOverride
 	mapFlagSet(442, false)	-- airshipIsOnGround
 

@@ -67,7 +67,7 @@ timerAddrs[0x0cd52d]=||do
 	shakeScreen(243)
 	sleep(1)
 	dialog("\n[TAB 5]Grrrr…\n[TAB 5]You'll never get this\n[TAB 5]“Gold Hairpin”![END]Ku", {hideBG=true,bottomOfScreen=true})
-	mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, true)
+	mapFlagSet(1601, true)	-- Narshe_Cliffs_BlockedBridge
 	createObj(29)
 	objSetVisible(29, true)
 	sortObjects()
@@ -97,7 +97,7 @@ map.touch[0]=||do
 	objSetVisible(26, false)
 	sortObjects()
 	mapFlagSet(573, true)
-	mapFlagSet(mapFlagIndex.Narshe_Cliffs_LoneWolfMog, true)
+	mapFlagSet(1600, true)	-- Narshe_Cliffs_LoneWolfMog
 	createObj(28)
 	createObj(27)
 	objSetVisible(28, true)
@@ -206,8 +206,8 @@ map.npc[11]=||do
 	sortObjects()
 	objSetVisible(29, false)
 	sortObjects()
-	mapFlagSet(mapFlagIndex.Narshe_Cliffs_LoneWolfMog, false)
-	mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, false)
+	mapFlagSet(1600, false)	-- Narshe_Cliffs_LoneWolfMog
+	mapFlagSet(1601, false)	-- Narshe_Cliffs_BlockedBridge
 	objSetSolid(27, true)
 	setUserControl(true)
 end
@@ -234,7 +234,7 @@ map.npc[12]=||do
 		objMove(objIndex, 1, 1)
 		sleep(6/15)
 	end}
-	mapFlagSet(mapFlagIndex.songOverride, true)
+	mapFlagSet(460, true)	-- songOverride
 	playSong(49)
 	dialog"Thankupo!"
 	sleep(1/2)
@@ -378,12 +378,12 @@ map.npc[12]=||do
 	end}
 	objSetVisible(28, false)
 	sortObjects()
-	mapFlagSet(mapFlagIndex.songOverride, false)
+	mapFlagSet(460, false)	-- songOverride
 	mapFlagSet(671, true)
 	objSetVisible(29, false)
 	sortObjects()
-	mapFlagSet(mapFlagIndex.Narshe_Cliffs_LoneWolfMog, false)
-	mapFlagSet(mapFlagIndex.Narshe_Cliffs_BlockedBridge, false)
+	mapFlagSet(1600, false)	-- Narshe_Cliffs_LoneWolfMog
+	mapFlagSet(1601, false)	-- Narshe_Cliffs_BlockedBridge
 	setUserControl(true)
 end
 

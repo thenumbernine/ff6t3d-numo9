@@ -33,7 +33,7 @@ map.npc[3]=||do
 	return callForDialogResult(
 		||do
 			takeGP(80)
-			if mapFlagGet(mapFlagIndex.notEnoughGP) then return NotEnoughGP() end
+			if mapFlagGet(446) then return NotEnoughGP() end	-- notEnoughGP
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 3, 4)

@@ -17,8 +17,7 @@ local _0a5713=||do
 	stopTimer(0)
 	dialog"CID: I feel much better!\nThanks, [CELES]!"
 
-	-- 179 = SolitaryIsland_CidRecovered
-	if mapFlagGet(179) then return end
+	if mapFlagGet(179) then return end	-- 179 = SolitaryIsland_CidRecovered
 	mapFlagSet(179, true)
 
 	sleep(3/4)
@@ -50,16 +49,15 @@ end -- return
 map.npc[0]=map.npc[1]:=||do
 	SolitaryIslandInitFish()
 
-	-- 179 = SolitaryIsland_CidRecovered
-	if mapFlagGet(179) then return _0a5713() end
+	if mapFlagGet(179) then	-- 179 = SolitaryIsland_CidRecovered
+		return _0a5713()
+	end
 
-	-- 180 = SolitaryIsland_CidDied
-	if mapFlagGet(180) then
+	if mapFlagGet(180) then	-- 180 = SolitaryIsland_CidDied
 		--_0a5419
 		dialog"……"
 
-		-- 178 = SolitaryIsland_DiscoveredDeadCid
-		if mapFlagGet(178) then return end
+		if mapFlagGet(178) then return end	-- 178 = SolitaryIsland_FoundDeadCid
 		mapFlagSet(178, true)
 
 		stopTimer(0)
@@ -159,26 +157,27 @@ map.npc[0]=map.npc[1]:=||do
 		return
 	end
 
-	-- "local control" ... if it is 'false' then return??? hmmmm
-	-- when does this get set anyways?
-	if not mapFlagGet(496) then return end
+	if not mapFlagGet(496) then return end	-- localControl
 
-	-- 466-469 = fish
-	if mapFlagGet(466) or mapFlagGet(467) or mapFlagGet(468) or mapFlagGet(469) then
-		if mapFlagGet(466) then
-			mapFlagSet(466, false)
+	if mapFlagGet(466)	-- rareItem_yummyFish
+	or mapFlagGet(467)	-- rareItem_normalFish
+	or mapFlagGet(468)	-- rareItem_rottenFish
+	or mapFlagGet(469)	-- rareItem_fish
+	then
+		if mapFlagGet(466) then		-- rareItem_yummyFish
+			mapFlagSet(466, false)	-- rareItem_yummyFish
 			eventVars[7] += 32
 		end
-		if mapFlagGet(467) then
-			mapFlagSet(467, false)
+		if mapFlagGet(467) then		-- rareItem_normalFish
+			mapFlagSet(467, false)	-- rareItem_normalFish
 			eventVars[7] += 16
 		end
-		if mapFlagGet(468) then
-			mapFlagSet(468, false)
+		if mapFlagGet(468) then		-- rareItem_rottenFish
+			mapFlagSet(468, false)	-- rareItem_rottenFish
 			eventVars[7] -= 4
 		end
-		if mapFlagGet(469) then
-			mapFlagSet(469, false)
+		if mapFlagGet(469) then		-- rareItem_fish
+			mapFlagSet(469, false)	-- rareItem_fish
 			eventVars[7] -= 16
 		end
 		dialog"[CELES]: Granddad, here's a fish! Eat up!\nCID: Oh! Yum…\nChomp, munch, chew…"
@@ -425,7 +424,7 @@ map.start=||do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 2)
 		objEnableAnimation(objIndex)
-		mapFlagSet(496, true)
+		mapFlagSet(496, true)	-- localControl
 	end}
 end
 

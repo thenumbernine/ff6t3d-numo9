@@ -74,7 +74,7 @@ map.npc[12]=||do
 end
 
 map.npc[13]=||do
-	if mapFlagGet(77) then
+	if mapFlagGet(77) then	-- Kohlingen_RachelFlashbackDone
 		dialog"Rachel's… [PAUSE]\n…memory returned just before she passed away.[CLEAR]She said, “If a man named [LOCKE] returns, please tell him I love him…”"
 	else
 		dialog"A girl named Rachel used to live in that house.\nNow it's deserted."

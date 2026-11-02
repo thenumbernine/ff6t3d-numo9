@@ -8,6 +8,7 @@ local items = require 'items'
 local spells = require 'spells'
 -- spells defines dbgen.getSpell, so require after ...
 local getSpell = require 'dbgen'.getSpell
+local monsterStats = require'monsterstats'.monsterStats
 
 
 local skills = table()
@@ -20,25 +21,24 @@ require 'util'.skillForSpell = skillForSpell
 
 -- item-centric subskills
 
-local createSkillForItem = |item| Skill:subclass{
-	name = item.displayName,
+-- asserts .item will be provided per-subclass
+local ItemSkill = Skill:subclass{
+	--name = item.displayName,	-- has to be assigned upon item field assignment...
 	-- .getName used in menu battle
-	getName = |subskillClass, parentSkillInst|
-		subskillClass.name..' x'
-			..(select(2, parentSkillInst.ent.client.backpack
-				:findi(nil, |entry| entry.item == item)
-			)?.count or 0)
-	,
+	getName = |skillClass, parentSkillInst|
+		skillClass.item.displayName..' x'
+			..(select(2, parentSkillInst.client.backpack
+				:findi(nil, |entry| entry.item == skillClass.item)
+			)?.count or 0),
 	price = 100,
-	item = item,
 
 	getEntTargetingInfo = |:| do
-		item:getEntTargetingInfo(self)
+		self.item:getEntTargetingInfo(self)
 	end,
-	getAreaGenerator = |:| item:getAreaGenerator(self),
-	getTargetRange = |:| item:getTargetRange(self),
-	getTargetArea = |:| item:getTargetArea(self),
-	performSkill = |:| self.battle:castSpell(self),
+	getAreaGenerator = |:| self.item:getAreaGenerator(self),
+	getTargetRange = |:| self.item:getTargetRange(self),
+	getTargetArea = |:| self.item:getTargetArea(self),
+	performSkill = |:| self.battle:castSpell(self),	-- wait what? castSpell?
 }
 
 local canUseItemSkill = |:, skillClass, ent|
@@ -143,11 +143,11 @@ skills:insert(Skill:subclass{
 	price = 100,
 	subskills =
 		table.filteri(items, |item| item.useInBattle)
-		:mapi(|item| do
-			local subskillClass = createSkillForItem(item)
-
-			subskillClass.getTargetRange = |:| {1,99}
-			subskillClass.performSkill = |:| do
+		:mapi(|item| ItemSkill:subclass{
+			name = item.displayName,
+			item = item,
+			getTargetRange = |:| {1,99},
+			performSkill = |:| do
 				self.ent:runAnim'handsup'
 
 				if self.ent.army.client:removeItem(item) then
@@ -155,11 +155,9 @@ skills:insert(Skill:subclass{
 				else
 					print("in battle tried to remove an item we didn't have: "..tostring(self?.name))
 				end
-			end
-
-			return subskillClass
-		end)
-		:setmetatable(nil),
+			end,
+		}),
+	-- (or should I put this in the subskill class itself? 'canUse'?)
 	--canUseSubSkill = canUseItemSkill,	-- grey out missing items (properly depicts what you have unlocked in-battle)
 	canSeeSubSkill = canUseItemSkill,		-- hide missing items (... but seeing all possible items gets cluttered)
 })
@@ -222,7 +220,7 @@ for i,spell in ipairs(spells) do
 		-- so that means you can't unlock & save them (unless they are added to skills[], particularly by subskills)
 		skillForSpell[i] = Skill:subclass{
 			name = spell.displayName,
-			getName = |subskillClass, parentSkillInst|
+			getName = |skillClass, parentSkillInst|
 				spell.displayName..(spell.cost and ' ('..spell.cost..')' or '')
 			,
 			price = 100,
@@ -257,10 +255,10 @@ skills:insert(Skill:subclass{
 	job = jobs!.BlackMage, -- terra is set to BlackMage so ... but I should assoc this iwth job 'Esper'?
 	type = 'active',
 	price = 300,
-	getName = |subskillClass, parentSkillInst|
+	getName = |skillClass, parentSkillInst|
 		parentSkillInst.ent:hasAttribute'Morphed'
 		and 'Revert'
-		or subskillClass.name
+		or skillClass.name
 	,
 	performSkill = |:| do
 		self.ent:toggleAttribute'Morphed'
@@ -274,22 +272,19 @@ skills:insert(Skill:subclass{
 	price = 300,
 	subskills =
 		table.filteri(items, |item| item.throwable)
-		:mapi(|item| do
-			local subskillClass = createSkillForItem(item)
-
-			--subskillClass.getTargetRange = |:| {self.ent:stat'move', self.ent:stat'jump'},
-			--subskillClass.getTargetArea = |:| item.area or {0,1},
-			subskillClass.performSkill = |:| do
+		:mapi(|item| ItemSkill:subclass{
+			name = item.displayName,
+			item = item,
+			--getTargetRange = |:| {self.ent:stat'move', self.ent:stat'jump'},
+			--getTargetArea = |:| item.area or {0,1},
+			performSkill = |:| do
 				self.ent:runAnim'handsup'
 				for _,defender in ipairs(self.battle:entsAtStandPos(self.tile)) do
 					calc:physAttackWithWeapon(defender, self.ent, item)
 				end
 				self.ent.client:removeItem(item)
-			end
-
-			return subskillClass
-		end)
-		:setmetatable(nil),
+			end,
+		}),
 	--canUseSubSkill = canUseItemSkill,	-- grey out missing
 	canSeeSubSkill = canUseItemSkill,	-- hide missing
 })
@@ -302,22 +297,23 @@ skills:insert(Skill:subclass{
 	subskills =
 		-- put autocrossbow first
 		table{170, 163, 164, 165, 166, 167, 168, 169}
-		:mapi(|itemIndex|do
-			local item = items[1+itemIndex] -- why did I make this 1-based?
-			local subskillClass = createSkillForItem(item)
+		:mapi(|itemIndex| (( assert(items[1+itemIndex]) )) )
+		:mapi(|item| ItemSkill:subclass{
+			name = item.displayName,
+			item = item,
 
 			-- [[ necessary? don't exist?
-			subskillClass.getEntTargetingInfo = |:| item:getEntTargetingInfo(self)
-			subskillClass.getAreaGenerator = |:| item:getAreaGenerator(self)
-			subskillClass.getTargetRange = |:| item:getTargetRange(self)
-			subskillClass.getTargetArea = |:| item:getTargetArea(self)
+			getEntTargetingInfo = |:| item:getEntTargetingInfo(self),
+			getAreaGenerator = |:| item:getAreaGenerator(self),
+			getTargetRange = |:| item:getTargetRange(self),
+			getTargetArea = |:| item:getTargetArea(self),
 			--]]
 			--[[
 			getTargetRange = |:| item.range,
 			getTargetArea = |:| item.area or {3,2},
 			--]]
 
-			subskillClass.performSkill = |:| do
+			performSkill = |:| do
 				self.ent:runAnim'attack'
 
 				local targetPos = self.tile
@@ -354,11 +350,8 @@ skills:insert(Skill:subclass{
 					hitEnts = hitEnts,
 					targetedEnts = targetedEnts,
 				}
-			end
-
-			return subskillClass
-		end)
-		:setmetatable(nil),
+			end,
+		}),
 	--canUseSubSkill = canUseItemSkill,	-- grey out missing
 	canSeeSubSkill = canUseItemSkill,	-- hide missing
 })
@@ -563,22 +556,22 @@ skills:insert(Skill:subclass{
 	job = jobs!.Trainer,
 	type = 'active',
 	price = 300,
-	subskills = range(0,255):mapi(|monsterIndex|do
-		local monsterStats = require'monsterstats'.monsterStats
+	subskills = range(0,255)
+	:mapi(|monsterIndex|do
 		local monster = monsterStats[1+monsterIndex]	-- 1-based
 		return Skill:subclass{
 			name = monster.name,
 			price = 100,
 			--range = {3, 99},
 			monster = monster,
-			monsterIndex = monsterIndex,	-- 0-based
+			monsterIndex = monsterIndex,	-- 0-based, save for gau leap flags
 
 			performSkill = |:| do
 				-- TODO run this on autopilot...
 
 				local target = self:getTargetedEnts()[1]
 				if not target then return end
-				local spell = table.pickRandom(monster.rages)
+				local spell = table.pickRandom(self.monster.rages)
 
 				gameState.ff6CastSpell{
 					battle = self.battle,
@@ -594,8 +587,8 @@ skills:insert(Skill:subclass{
 		}
 	end),
 
-	--canUseSubSkill = |:, subskill, ent| gameState.gauLeapFlagGet(subskill.monsterIndex),
-	canSeeSubSkill = |:, subskill, ent| gameState.gauLeapFlagGet(subskill.monsterIndex),
+	--canUseSubSkill = |:, skillClass, ent| gameState.gauLeapFlagGet(skillClass.monsterIndex),
+	canSeeSubSkill = |:, skillClass, ent| gameState.gauLeapFlagGet(skillClass.monsterIndex),
 })
 
 -- TODO:

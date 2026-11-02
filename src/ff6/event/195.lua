@@ -222,7 +222,7 @@ map.npc[3]=||do
 		sleep(6/15)
 	end}
 	dialog("I used some herbs to put her into suspended animation.\nShe won't age a day! Uwaa, ha![CLEAR]That's what you wanted, right?\nHad to use my herbs, I did!", {bottomOfScreen=true})
-	if mapFlagGet(79) then return end
+	if mapFlagGet(79) then return end	-- Kohlingen_CrazyManFlashbackDone
 	fadeOutSong(160)
 	sleep(6/4)
 	pixelateScreen(2)
@@ -311,7 +311,7 @@ map.npc[3]=||do
 		objSetDir(objIndex, 1)
 	end}
 	sleep(1/4)
-	mapFlagSet(79, true)
+	mapFlagSet(79, true)	-- Kohlingen_CrazyManFlashbackDone
 	fadeOut(8)
 	waitForFade()
 	setMap{mapIndex=195, dir=2, pos={0x09, 0x39}, noFadeIn=true, useStartEvent=true, async=true}

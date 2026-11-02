@@ -21,7 +21,9 @@ map.npc[0]=||do
 			end
 			--_0a8fc9
 			takeGP(150)
-			if mapFlagGet(mapFlagIndex.notEnoughGP) then return NotEnoughGP()
+			if mapFlagGet(446)	-- notEnoughGP
+			then return NotEnoughGP()
+
 			end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMoveDiag(objIndex, 1)

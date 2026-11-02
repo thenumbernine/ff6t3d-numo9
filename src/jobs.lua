@@ -7,34 +7,54 @@ whatever I've done...
 sprite			job
 -------------------
 ... in unlock order in game: (if I had it so meeting a charcter unlocked their respective jobs for other characters...)
-Terra			BlackMage
-Locke			Thief
-Edgar			Engineer
-Sabin			Monk
-Banon			WhiteMage
-Celes			TimeMage
-Shadow			Ninja
-Cyan			Samurai
-Gau				MonsterTrainer
-Setzer			Gambler
+when you get Terra:
+	BlackMage
+	Chemist
+when you get Locke:
+	Thief
+when you get Edgar:
+	Engineer
+when you get Sabin:
+	Monk ... makes the Vargas battle make sense
+when you get Banon:
+	WhiteMage
+when you get Celes:
+	RuneKnight (Runic) ... makes the TunnelArm scene make more sense
+when you get Shadow:
+	Ninja
+when you get Cyan:
+	Samurai
+when you get Gau:
+	BeastMaster/MonsterTrainer
 
+when you get Setzer:
+	Gambler
+after Kefka Narshe battle?  or after Magitek factory?
+	Summoner
+	MorphedTerra/Esper job with Morph ability (for Terra)
+after Narshe / get Mog:
+	Dancer
+	Geomancer
+get Strago:
+	BlueMage
+get Relm / after Mt. Esper?
+	Artist
+after Thamasa / Leo:
+	HolyKnight
+WoR Umaro:
+	Berserker
+WoR Gogo:
+	Mime
+
+Celes			TimeMage (time grey spells)
+Merchant		Oracle/Mystic (attribute grey spells)
 Soldier			Knight
 Soldier			Dragoon
-Merchant		Chemist
-Merchant		Oracle
+				Calculator
+				Archer
+Leo				Magitek
 Ghost			Ghost
 Imp				Imp
-
-Mog				Dancer
-MorphedTerra	Esper
-Leo				Magitek
-Leo				HolyKnight
-
-Strago			BlueMage
-Relm			Artist
-Gogo			Mime
-Umaro			Berserker
-Kefka			Summoner
 ... ?
 
 the original "job names" of FF6: https://finalfantasy.fandom.com/wiki/Final_Fantasy_VI_translations#Jobs
@@ -122,7 +142,7 @@ local jobs = table{
 		name='Knight',
 		sprite = 'soldier',
 		primarySkill = 'Jump',
-		skills = {'X-Jump', 'Knight Rider'},
+		skills = {'X-Jump', 'Knight Rider'},	-- or TODO I could do Knight = weapon/armor breaks like FFT, and dragoon be jumping
 	},
 	{
 		name='Thief',
@@ -168,7 +188,7 @@ local jobs = table{
 	-- alt
 
 	{
-		name='Chemist',		-- merchant
+		name='Chemist',
 		sprite = 'merchant',
 		primarySkill = 'Item',
 	},
@@ -223,7 +243,7 @@ local jobs = table{
 		name='TimeMage',
 		sprite = 'celes',
 		primarySkill = 'Time Magic',
-		skills = {'Runic'},
+		skills = {'Runic'},	-- "Time Magic"
 	},
 	{
 		name='Oracle',		-- merchant
@@ -236,6 +256,36 @@ local jobs = table{
 		primarySkill = 'Summon',
 		skills = {'Spells Cost Half'},
 	},
+
+--[[
+	{
+		name='Geomancer',
+		sprite = 'mog',
+		primarySkill = 'Geomancy',
+	},
+--]]
+--[[
+	{
+		name='Dragoon',
+		sprite = 'soldier',
+		primarySkill = 'Jump',
+	},
+--]]
+--[[
+	{
+		name='Archer',
+		sprite = '...',
+		primarySkill = '...',
+	},
+--]]
+--[[
+	{
+		name='RuneKnight',
+		sprite = 'celes',
+		primarySkill = 'Runic',
+	},
+--]]
+
 
 	-- joke
 

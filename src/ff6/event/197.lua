@@ -27,7 +27,7 @@ end
 
 map.touch[0]=||do
 	if mapFlagGet(164) then return end
-	if mapFlagGet(77) then return end
+	if mapFlagGet(77) then return end	-- Kohlingen_RachelFlashbackDone
 	setCharSwitchFlags(0xde)
 	if not mapFlagGet(417) then return end
 	mapFlagSet(729, true)
@@ -445,7 +445,7 @@ map.touch[0]=||do
 	sleep(1)
 	mapFlagSet(729, false)
 	mapFlagSet(460, false)
-	mapFlagSet(77, true)
+	mapFlagSet(77, true)	-- Kohlingen_RachelFlashbackDone
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	playSong(0)

@@ -9,6 +9,7 @@ local map109_npc4 = require 'ff6.event.109'.npc![4]
 local MakeNPCs_1_4_5 = require 'ff6.event.returners-hideout'!.MakeNPCs_1_4_5
 
 -- called from map.npc[0]
+-- right after "Banon: I have a plan! Get everyone together"
 local _0afba6=||do
 	mapFlagSet(1043, false)
 	mapFlagSet(1045, false)
@@ -23,7 +24,7 @@ local _0afba6=||do
 	mapFlagSet(1050, true)
 	mapFlagSet(1051, true)
 	mapFlagSet(460, false)
-	mapFlagSet(19, true)
+	mapFlagSet(19, true)	-- ReturnersHideout_BanonsPlan
 	fadeOutSong(32)
 	fadeOut(8)
 	waitForFade()
@@ -32,8 +33,9 @@ end
 
 map.start=||do
 	if mapFlagGet(438) then return end
-	if not mapFlagGet(18) or mapFlagGet(606) then
-		--_0af94b
+	if not mapFlagGet(18)	-- ReturnersHideout_meetBanon2
+	or mapFlagGet(606)
+	then
 		playSong(6)
 	else
 		playSong(5)
@@ -44,7 +46,7 @@ map.npc[0]=||do
 	dialog"BANON: Have you made a decision?[CLEAR]Will you become our last ray of hope?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
-			if mapFlagGet(23) then
+			if mapFlagGet(23) then	-- ReturnersHideout_woundedReturner
 				--_0afbc9
 				if mapFlagGet(433) then
 					objScript{objIndex=16, cb=|objIndex|do
@@ -299,7 +301,7 @@ map.npc[0]=||do
 			--_0afb99
 			_0afba6()
 			map109_npc4()
-			mapFlagSet(23, true)
+			mapFlagSet(23, true)	-- ReturnersHideout_woundedReturner
 			mapFlagSet(606, true)
 		end,
 		||do
@@ -789,10 +791,10 @@ map.npc[0]=||do
 				end}
 				dialog"BANON: We've no time to dilly-dally. Let's make for Narshe!"
 				objUnequipAll(1)
-				if mapFlagGet(23) then
+				if mapFlagGet(23) then	-- ReturnersHideout_woundedReturner
 					--_0affe8
 					HeadedToNarshe()
-					mapFlagSet(24, true)
+					mapFlagSet(24, true)	-- ReturnersHideout_BanonJoined
 					setUserControl(true)
 					return
 				end
@@ -815,8 +817,8 @@ map.npc[0]=||do
 				end}
 				sleep(1)
 				HeadedToNarshe()
-				mapFlagSet(23, true)
-				mapFlagSet(24, true)
+				mapFlagSet(23, true)	-- ReturnersHideout_woundedReturner
+				mapFlagSet(24, true)	-- ReturnersHideout_BanonJoined
 				setUserControl(true)
 			end
 		end

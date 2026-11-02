@@ -13,7 +13,7 @@ end
 
 map.npc[0]=||do
 --[=[ broken?
-	if mapFlagGet(17) then
+	if mapFlagGet(17) then	-- ReturnersHideout_meetBanon
 		--_0afa67
 		if mapFlagGet(499) then
 			--_0afab4
@@ -121,7 +121,7 @@ map.npc[0]=||do
 	end
 --]=]
 -- [=[
-	if mapFlagGet(17) then
+	if mapFlagGet(17) then	-- ReturnersHideout_meetBanon
 		--_0afa67
 		if mapFlagGet(499) then
 			--_0afab4
@@ -323,10 +323,10 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if not mapFlagGet(17) then
+	if not mapFlagGet(17) then	-- ReturnersHideout_meetBanon
 		dialog"Not even the Empire'd think of looking here for us!"
 	--_0af98f
-	elseif not mapFlagGet(24) then
+	elseif not mapFlagGet(24) then	-- ReturnersHideout_BanonJoined
 		dialog"The Empire is arresting Returners everywhere.\nWe have to discover some means of fighting back, or…"
 	--_0af78e
 	elseif not mapFlagGet(26) then
@@ -340,8 +340,9 @@ end
 -- also map110_start, map111_start
 map.start=||do
 	if mapFlagGet(438) then return end
-	if not mapFlagGet(18) or mapFlagGet(606) then
-		--_0af95f
+	if not mapFlagGet(18)	-- ReturnersHideout_meetBanon2
+	or mapFlagGet(606)
+	then
 		playSong(46)
 	else
 		playSong(5)
@@ -371,9 +372,16 @@ map.npc[3]=||do
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(436) or not mapFlagGet(434) then return end
-	if not mapFlagGet(18) or mapFlagGet(24) then return end
+	if not mapFlagGet(436)	-- pressedA
+	or not mapFlagGet(434)	-- partyDirDown
+	then return end
+
+	if not mapFlagGet(18)	-- ReturnersHideout_meetBanon2
+	or mapFlagGet(24)	-- ReturnersHideout_BanonJoined
+	then return end
+
 	if mapFlagGet(363) then return end
+
 	mapFlagSet(363, true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 9, false)
@@ -990,7 +998,7 @@ map.npc[4]=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=||do
 	end}
 	objUnequipAll(1)
 	HeadedToNarshe()
-	mapFlagSet(24, true)
+	mapFlagSet(24, true)	-- ReturnersHideout_BanonJoined
 	setUserControl(true)
 end
 

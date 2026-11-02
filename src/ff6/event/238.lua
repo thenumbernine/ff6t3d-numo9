@@ -72,7 +72,7 @@ local _0aba44=||do
 			objSetDir(objIndex, 2)
 			objSetSpeed(objIndex, 2)
 		end}
-		if mapFlagGet(79) then
+		if mapFlagGet(79) then	-- Kohlingen_CrazyManFlashbackDone
 			dialog"[CELES]: Somewhere inside you were saving…her, weren't you…?"
 		end
 		--_0aba96

@@ -69,7 +69,7 @@ end
 
 --_0c9b71:
 map.touch[1]=||do
-	if mapFlagGet(mapFlagIndex.NarsheGuards1) then return end
+	if mapFlagGet(296) then return end	-- NarsheGuards1
 	createObj(16)
 	createObj(17)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -103,13 +103,13 @@ map.touch[1]=||do
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	mapFlagSet(mapFlagIndex.NarsheGuards1, true)
+	mapFlagSet(296, true)	-- NarsheGuards1
 	setUserControl(true)
 end
 
 --_0c9bb3:
 map.touch[2]=map.touch[3]:=||do
-	if mapFlagGet(mapFlagIndex.NarsheGuards2) then return end
+	if mapFlagGet(297) then return end	-- NarsheGuards2
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
@@ -159,13 +159,13 @@ map.touch[2]=map.touch[3]:=||do
 		objSetVisible(objIndex, false)
 	end}
 	sortObjects()
-	mapFlagSet(mapFlagIndex.NarsheGuards2, true)
+	mapFlagSet(297, true)	-- NarsheGuards2
 	setUserControl(true)
 end
 
 --_0c9c08:
 map.touch[4]=||do
-	if mapFlagGet(mapFlagIndex.NarsheGuards3) then return end
+	if mapFlagGet(298) then return end	-- NarsheGuards3
 	createObj(16)	-- getObj(16) <-> npcs[0]
 	createObj(17)
 	createObj(18)
@@ -248,13 +248,13 @@ map.touch[4]=||do
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	mapFlagSet(mapFlagIndex.NarsheGuards3, true)
+	mapFlagSet(298, true)	-- NarsheGuards3
 	setUserControl(true)
 end
 
 --_0c9c94:
 map.touch[5]=||do
-	if mapFlagGet(mapFlagIndex.NarsheGuards4) then return end
+	if mapFlagGet(304) then return end	-- NarsheGuards4
 	createObj(16)
 	createObj(17)
 	createObj(18)
@@ -324,7 +324,7 @@ map.touch[5]=||do
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	mapFlagSet(mapFlagIndex.NarsheGuards4, true)
+	mapFlagSet(304, true)	-- NarsheGuards4
 	setUserControl(true)
 end
 

@@ -226,8 +226,8 @@ map.npc[0]=||do
 		sleep(24/15)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(17, true)
-	mapFlagSet(18, true)
+	mapFlagSet(17, true)	-- ReturnersHideout_meetBanon
+	mapFlagSet(18, true)	-- ReturnersHideout_meetBanon2
 	fadeOut(5)
 	sleep(5/4)
 	partySetChars(0, 255, 255, 255)
@@ -272,7 +272,7 @@ end
 map.start = require 'ff6.event.109'!.start
 
 map.npc[1]=||do
-	if mapFlagGet(24) then
+	if mapFlagGet(24) then	-- ReturnersHideout_BanonJoined
 		--_0af981
 		if mapFlagGet(26) then
 			--_0af98b
@@ -282,14 +282,16 @@ map.npc[1]=||do
 		end
 	elseif mapFlagGet(20) then
 		--_0af966
-		if mapFlagGet(19) or mapFlagGet(23) then
+		if mapFlagGet(19)	-- ReturnersHideout_BanonsPlan
+		or mapFlagGet(23)	-- ReturnersHideout_woundedReturner
+		then
 			--_0af97d
 			dialog"Please join us in our battle!"
 		else
 			dialog"I understand your unease.\nBut even as we speak, innocent lives are being lost…[CLEAR]Please. We need your abilities.\nThis relic will keep you safe.[CLEAR]\n[TAB 5]Received “Genji Glove”![END]"
 			giveItem(209)
 			dialog"We truly need your help!"
-			mapFlagSet(23, true)
+			mapFlagSet(23, true)	-- ReturnersHideout_woundedReturner
 		end
 	else
 		dialog"Please join us in our battle!"
@@ -401,7 +403,7 @@ end
 
 map.touch[0]=||do
 	if mapFlagGet(26) then return end
-	if not mapFlagGet(24) then return end
+	if not mapFlagGet(24) then return end	-- ReturnersHideout_BanonJoined
 	if mapFlagGet(501) then return end
 	mapFlagSet(501, true)
 	fadeOutSong(255)

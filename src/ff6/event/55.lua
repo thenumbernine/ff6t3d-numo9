@@ -54,7 +54,7 @@ map.npc[3]=||do
 		if mapFlagGet(420) then return _0a71ba() end
 		dialog"It doesn't look like it, but this castle incorporates some of the most high-tech devices in existence. For example, …"
 		sleep(1/4)
-		if mapFlagGet(72) then
+		if mapFlagGet(72) then	-- FigaroCastle_gotEdgar
 			--_0a5f9b
 			dialog"You've seen it, haven't you?"
 		else
@@ -1191,7 +1191,7 @@ local _0a75c4=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(72) then
+	if mapFlagGet(72) then	-- FigaroCastle_gotEdgar
 		--_0a75a0
 		setCharSwitchFlags(0xde)
 		charSwitch{
@@ -1210,7 +1210,7 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(72) then
+	if mapFlagGet(72) then	-- FigaroCastle_gotEdgar
 		--_0a75c8
 		setCharSwitchFlags(0xde)
 		charSwitch{
@@ -1242,7 +1242,7 @@ map.npc[10]=||do
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(72) then return end
+	if not mapFlagGet(72) then return end	-- FigaroCastle_gotEdgar
 	setCharSwitchFlags(0xde)
 	charSwitch{
 		{5, ||do
@@ -1283,9 +1283,9 @@ map.touch[3]=||do
 			end}
 			mapFlagSet(73, true)
 			mapFlagSet(770, true)
-			if not mapFlagGet(7) then
+			if not mapFlagGet(7) then	-- FigaroCastle_Sabin
 				dialog("[SABIN]: This's like old times!\nI have to wander around for a while!", {bottomOfScreen=true})
-				mapFlagSet(7, true)
+				mapFlagSet(7, true)	-- FigaroCastle_Sabin
 			end
 --_0a8a4f
 			objScript{objIndex=5, block=true, cb=|objIndex|do
@@ -1310,7 +1310,10 @@ map.touch[3]=||do
 			PartyHideAllExceptLeaderAndGiveUserControl()
 		end},
 		{4, ||do
-			if not mapFlagGet(432) or mapFlagGet(7) then return end
+			if not mapFlagGet(432)
+			or mapFlagGet(7)	-- FigaroCastle_Sabin
+			then return end
+
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 0, 3)
 			end}

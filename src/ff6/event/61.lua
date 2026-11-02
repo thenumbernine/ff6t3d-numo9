@@ -138,7 +138,7 @@ map.npc[5]=||do
 	--_0a682f
 	if mapFlagGet(164) then	-- inWoR
 		--_0a68dc
-		if not mapFlagGet(198) then	-- 198 = WoRFigaroCastle_GotEdgar
+		if not mapFlagGet(198) then	-- 198 = WoRFigaroCastle_gotEdgar
 			dialog"I…it was awful…"
 			return
 		end
@@ -222,7 +222,7 @@ map.npc[5]=||do
 				assert(Return)
 			)
 		end
-	elseif not mapFlagGet(72) then	-- 72 = FigaroCastle_SabinWandering
+	elseif not mapFlagGet(72) then	-- FigaroCastle_gotEdgar
 		--_0a68d8
 		dialog"Beyond is the Figaro Castle Engine Room.\nWe're ready to leave at a moment's notice!"
 	else
@@ -345,7 +345,7 @@ end
 map.npc[6] = require 'ff6.event.59'.npc![10]
 
 map.touch[0]=||do
-	if mapFlagGet(198)		-- 198 = WoRFigaroCastle_GotEdgar
+	if mapFlagGet(198)		-- 198 = WoRFigaroCastle_gotEdgar
 	and not mapFlagGet(199)	-- 199 = WoRFigaroCastle_Tentacles
 	then
 		--_0a69fd

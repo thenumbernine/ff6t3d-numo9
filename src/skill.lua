@@ -43,6 +43,9 @@ local Skill = class()
 Skill.__name = 'Skill'
 Skill.__tostring = |:| '['..tostring(self.__name)..':'..tostring(self.name)..']'
 Skill.__concat = string.concat
+
+-- static method (`self` is the class), but then with the parent-skill-instance
+-- used for selecting subskill before instanciating it.
 Skill.getName = |:, parentSkillInst| self.name
 
 --[[

@@ -54,23 +54,101 @@ mapFlagIndex = {
 	intro_locke = 3,
 	intro_edgar = 4,
 	intro_sabin = 5,
+	FigaroCastle_Kefka = 6,
+	FigaroCastle_Sabin = 7,
 	FigaroCastle_followLocke = 8,
-	intro_shadow = 11,
-
+	-- 9 == unused
+	SouthFigaro_shadowInPub = 10,
+	SouthFigaro_introShadow = 11,
+	-- 12 == unused
+	MtKolts_Vargas1 = 13,
+	MtKolts_Vargas2 = 14,
+	MtKolts_Vargas3 = 15,
+	MtKolts_VargasBattle = 16,
+	ReturnersHideout_meetBanon = 17,
+	ReturnersHideout_meetBanon2 = 18,	-- set at same time as 17, tested in 108 & 109 start for map music, but also used to test for "who put this note here?!"
+	ReturnersHideout_BanonsPlan = 19,
+	ReturnersHideout_decline1 = 20,
+	ReturnersHideout_decline2 = 21,
+	ReturnersHideout_decline3 = 22,
+	ReturnersHideout_woundedReturner = 23,
 	ReturnersHideout_BanonJoined = 24,
-	LeteRiver_FirstBattle = 25,
-	ReturnersHideout_UltrosBattle = 26,
-
+	LeteRiver_firstBattle = 25,
+	LeteRiver_UltrosBattle = 26,
+	SouthFigaro_introCeles = 27,
+	SouthFigaro_CelesNamed = 28,
+	SouthFigaro_CelesRescued = 29,
+	SouthFigaroCave_TunnelArm = 30,
 	Narshe_BanonGuard = 31,
 	Narshe_SecretEntrance = 32,
 	Narshe_BanonElder = 33,
-
+	GausDad_Stove = 34,
+	-- 35 = unused
+	ShadowsDream1 = 36,
+	-- 37 = unused
+	ShadowsDream2 = 38,
+	ShadowsDream3 = 39,
+	ShadowsDream4 = 40,
+	intro_KefkasTower = 41,
+	FloatingIsland_MetShadow = 42,
+	ImperialCamp_Leo2 = 43,
+	ImperialCamp_Kefka1 = 44,
+	ImperialCamp_Kefka2 = 45,
+	ImperialCamp_Kefka3 = 46,
+	ImperialCamp_Kefka4 = 47,
+	Doma_introCyan = 48,
+	Doma_kingDead = 49,
+	Doma_CyansFamilyDead = 50,
+	ImperialCamp_Cyan1 = 51,
+	ImperialCamp_Cyan2 = 52,
+	ImperialCamp_Cyan3 = 53,
+	ImperialCamp_Cyan4 = 54,
+	ImperialCamp_AfterEscape = 55,
+	PhantomTrain_intro = 56,
+	PhantomTrain_trainDeparted = 57,
+	PhantomTrain_trainGone = 58,
+	PhantomTrain_finalBattle = 59,
+	BarenFalls_intro = 60,
+	PhantomTrain_enteredSeatingCar = 61,
+	-- 62 = unused
+	intro_gau = 63,
+	-- 64 = unused
 	CrescentMountain_DivingHelmetFound = 65,
+	-- 66 = unused
+	Nikeah_CyanAndHooker = 67,
+	Nikeah_travelToNarshe = 68,
+	Narshe_after3fork = 69,
+	Narshe_afterKefkaBattle = 70,
+	Narshe_followTerra = 71,
+	FigaroCastle_gotEdgar = 72,	-- "SabinWandering" in everything8215/ff6tools, but seems this is the determining whether we have access to "go to kohlingen?"
+	FigaroCastle_EdgarAndSabin = 73,
+	SouthFigaro_SabinAndDuncansWife = 74,
+	Kohlingen_Rachel = 75,
+	Kohlingen_CrazyMan = 76,
+	Kohlingen_RachelFlashbackDone = 77,
+	-- 78 = unused
+	Kohlingen_CrazyManFlashbackDone = 79,
+	-- 80 = unused
+	-- 81 = unused
+	-- 82 = unused
+	Zozo_introRamuh = 83,
+	Zozo_RamuhGone = 84,
 
-	FigaroCastle_SabinWandering = 72,
 	-- 93 affects Narshe
 	SouthernContinent_Landed = 94,
-	MagitekResearchLab_CraneBattle = 107,
+	MagitekFactory_KefkaAndEspers = 95,
+	MagitekFactory_IfritShiva = 96,
+
+	MagitekFactory_KefkaAndCeles = 104,
+	MagitekFactory_TrainRideStart = 105,
+	MagitekFactory_TrainRideEnd = 106,
+	MagitekFactory_craneBattle = 107,
+	Esperville_intro = 108,
+	Esperville_MaduinMadonna = 109,
+	Esperville_TerraBorn = 110,
+
+	Esperville_done = 112,
+
 	-- 118 affects Narshe, affects dialog incl Lone Wolf
 
 	CaveToSealedGate_AirshipParked = 121,
@@ -78,34 +156,127 @@ mapFlagIndex = {
 	Vector_AfterEsperAttack = 123,
 	Vector_BeforeBanquet = 124,
 	Vector_AfterBanquet = 125,
+	intro_umaro = 126,
+	KefkasTower_RockSlide = 127,
+	KefkasTower_Gate = 128,
+	Blackjack_CidAndSetzer = 129,
 
+	Albrook_BoardedShip = 131,
+
+	Albrook_MeetLeo = 133,
+	Albrook_TerraAndLeo = 134,
+	Albrook_LockeAndCeles = 135,
+
+	Albrook_ReachedIsland = 137,
+
+	Thamasa_FireKid = 139,
+	Thamasa_CureKid = 140,
+	Thamasa_StragoAndRelmNamed = 141,
+	Thamasa_WokeUpAtInn = 142,
+	Thamasa_BurningBuilding = 143,
+	Thamasa_FlameEater = 144,
+	Thamasa_ToEsperCave = 145,
+	Thamasa_ShadowLeft = 146,
+
+	EsperCave_Ultros = 149,
+
+	EsperCave_Statues = 151,
+	WoB_EsperCaveVisible = 152,
+	EsperCave_MetEspers = 153,
+	Albrook_ShadowsMusic = 154,
 	Thamasa_FoughtKefka = 155,
 	Thamasa_LeosGrave = 156,
 	Thamasa_Completed = 157,
 	FloatingIsland_CanAccess = 158,
 	FloatingIsland_CannotAccess = 159,
+	FloatingIsland_IAF = 160,
 
+	FloatingIsland_ShadowDied = 163,
 	inWoR = 164,
 
-	SolitaryIsland_DiscoveredDeadCid = 178,
+	HidePartyOnMap10 = 166,
+	WoRNikeah_CrimsonRobber1 = 167,
+	WoRNikeah_CrimsonRobber2 = 168,
+	WoRNikeah_CrimsonRobber3 = 169,
+	WoRNikeah_CrimsonRobber4 = 170,
+	WoRNikeah_CrimsonRobberLeftCafe = 171,
+	WoRNikeah_CrimsonRobbersSailing = 172,
+	WoRSouthFigaroCave_Music = 173,
+	WoRSouthFigaroCave_Noise1 = 174,
+	WoRSouthFigaroCave_Noise2 = 175,
+	WoRSouthFigaroCave_Noise3 = 176,
+	WoRSouthFigaroCave_RecoverySpring = 177,
+	SolitaryIsland_FoundDeadCid = 178,
 	SolitaryIsland_CidRecovered = 179,
 	SolitaryIsland_CidDied = 180,
 
+	WoRNarshe_GotRagnarok = 182,
+
 	WoRNarshe_GotCursedShield = 184,
 
-	WoRFigaroCastle_GotEdgar = 198,
-	WoRFigaroCastle_Tentacles = 199,
+	FantaicsTower_GotStrago = 186,
 
+	KefkasTower_Guardian = 188,
+	KefkasTower_Inferno = 189,
+	WoRMobliz_TerraKatarinMissing = 190,
+	WoRMobliz_gotTerra = 191,
+
+	DarylsTomb_DLRO = 194,
+	DarylsTomb_ERAU = 195,
+	DarylsTomb_QSSI = 196,
+	DarylsTomb_WEHT = 197,
+	WoRFigaroCastle_gotEdgar = 198,
+	WoRFigaroCastle_Tentacles = 199,
+	AncientCastle_gotOdin = 200,
+
+	WoRKohlingen_gotSetzer = 202,
+	DarylsTomb_openedEntrance = 203,
 	DarylsTomb_Flashback = 204,
 	DarylsTomb_GotFalcon = 205,
 
+	KefkasTower_twoDoorways = 208,
+
+	MtZozo_gotCyan = 210
+
+	GogosCave_gotGogo = 212,
+
+	PhoenixCave_gotLocke = 215,
+
+	OwzersHouse_gotStarlet = 217,
+	DomaCastle_CyansDream = 218,
+
 	WoRFigaroCastleIsWest = 220,
 
-	WoRFigaroCastleIsEast = 262,
+	FigaroCastle_onFire = 222,
 
+	SabinsHouse_EdgarDlg = 256,
+	SouthFigaro_MerchantToOldMan = 257,
+	SouthFigaro_MerchantToPub = 258,
+	SouthFigaro_LockeIsGreenSoldier = 259,
+	SouthFigaro_LockeIsMerchant = 260,
+	SouthFigaro_occupied = 261,
+	WoRFigaroCastleIsEast = 262,
+	SouthFigaro_deliveredCider = 263,
+	SouthFigaroCave_guardLeaves = 264,
+
+	MtKolts_VargasJumpsDown = 266,
 	WoBFigaroCastleIsEast = 267,		-- aka next to Narshe
 	WoBFigaroCastleIsWest = 268,		-- aka next to Kohlingen
+	SouthFigaro_WoundTheClock = 269,
+	Jidoor_NamedSetzer = 270,
 
+	OperaHouse_UltrosIntro = 272,
+	OperaHouse_PerformanceSuccess = 273,
+	DaryslTomb_solvedPuzzle = 274,
+	OperaHouse_failed1x = 275,
+	OperaHouse_failed2x = 276,
+	OperaHouse_failed3x = 277,
+	Esperville_event1 = 278,
+	Esperville_event2 = 279,
+	Esperville_event3 = 280,
+	OperaHouse_ShadowLeft = 281,
+
+	SouthFigaroCave_JumpOnTurtle = 291,
 	partyCount_notEmpty = 292,
 	partyCount_bit1 = 293,
 	partyCount_bit0 = 294,
@@ -113,12 +284,17 @@ mapFlagIndex = {
 	NarsheGuards1 = 296,
 	NarsheGuards2 = 297,
 	NarsheGuards3 = 298,
+	Narshe_EnteredCave = 299,
+	Narshe_WhelkGate = 300,
 	-- 301 affects Narshe
 
 	NarsheCaves_3Way_DoBattle = 303,
 	NarsheGuards4 = 304,
+	NarsheGuards5 = 305,
+
 	somethingAboutSavePoints_307 = 307,
 	howToRideChocobo = 308,
+	Narshe_Whelk = 309,
 
 	-- 318-328 are used by kefka narshe battle soldier npcs 9-20
 	Narshe_KefkaBattle_Soldier1 = 318,
@@ -135,7 +311,10 @@ mapFlagIndex = {
 
 	ImperialCamp_Scene1 = 337,
 
-	Airship_earnedControls = 367,
+	Jidoor_boughtZoneseek = 364,
+	Jidoor_boughtGolem = 365,
+	WoRCrescentMountain_switch = 366,
+	Airship_learnedControls = 367,
 	Airship_ready = 368,
 
 	-- if these are set then diving helmet stuff is skipped
@@ -148,8 +327,7 @@ mapFlagIndex = {
 
 	--379 searching for Gau's shiny treasure touch3
 
-	-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
-	charSwitch_terra = 416,
+	charSwitch_terra = 416,		-- 16 flags, 416-431 - used in charSwitch() based on which characters are present
 	charSwitch_locke = 417,
 	charSwitch_cyan = 418,
 	charSwitch_shadow = 419,
@@ -165,9 +343,7 @@ mapFlagIndex = {
 	charSwitch_umaro = 429,
 	charSwitch_char15 = 430,
 	charSwitch_char16 = 431,
-
-	-- 4 flags, 432-435
-	partyDirUp = 432,
+	partyDirUp = 432,			-- 4 flags, 432-435
 	partyDirRight = 433,
 	partyDirDown = 434,
 	partyDirLeft = 435,
@@ -184,16 +360,18 @@ mapFlagIndex = {
 
 	notEnoughGP = 446,
 	partyIsOnASavePoint = 447,
+
 	disableSprintShoes = 449,
 	disableMainMenu = 450,
 
+	enableCharacterPortraits = 454,
+
+	Thamasa_RelmsMusic = 459,
 	songOverride = 460,
 	disableRandomBattles = 461,	-- set by 'WarpAnimation' to false, never reset ever
 	enablePartySwitching = 462,
 	mapEventRunning = 463,
-
-	-- 28 flags, 464-491 (484- are unused)
-	rareItem_cider = 464,
+	rareItem_cider = 464,			-- 28 flags, 464-491 (484- are unused)
 	rareItem_oldClockKey = 465,
 	rareItem_yummyFish = 466,
 	rareItem_normalFish = 467,
@@ -222,13 +400,76 @@ mapFlagIndex = {
 	rareItem_unused_26 = 490,
 	rareItem_unused_27 = 491,
 
+	Colosseum_SelectedValidItem = 494,
+	Colosseum_FightingShadow = 495,
 	localControl = 496,			-- 16 flags, 496-511 = local control flags
 	-- (localControl needs to be 'false' for sabin's house npc to talk to you)
 	-- (localControl needs to be 'false' for the phantom train caboose scene to play out...)
 	-- local to what?
 	-- should I clear on map change? clear on battle?
 	-- clear on event stop (no, because then all the events that test for its existence would be moot)
-
+	localControl2 = 497,
+	localControl3 = 498,
+	localControl4 = 499,
+	localControl5 = 500,
+	localControl6 = 501,
+	localControl7 = 502,
+	localControl8 = 503,
+	localControl9 = 504,
+	localControl10 = 505,
+	localControl11 = 506,
+	localControl12 = 507,
+	localControl13 = 508,
+	localControl14 = 509,
+	localControl15 = 510,
+	localControl16 = 511,
+	VectorBanquet_talkedTo2 = 512,
+	VectorBanquet_talkedTo3 = 513,
+	VectorBanquet_talkedTo4 = 514,
+	VectorBanquet_talkedTo5 = 515,
+	VectorBanquet_talkedTo6 = 516,
+	VectorBanquet_talkedTo7 = 517,
+	VectorBanquet_talkedTo8 = 518,
+	VectorBanquet_talkedTo9 = 519,
+	VectorBanquet_talkedTo10 = 520,
+	VectorBanquet_talkedTo11 = 521,
+	VectorBanquet_talkedTo12 = 522,
+	VectorBanquet_talkedTo13 = 523,
+	VectorBanquet_talkedTo14 = 524,
+	VectorBanquet_talkedTo15 = 525,
+	VectorBanquet_talkedTo16 = 526,
+	VectorBanquet_talkedTo17 = 527,
+	VectorBanquet_talkedTo18 = 528,
+	VectorBanquet_talkedTo19 = 529,
+	VectorBanquet_talkedTo20 = 530,
+	VectorBanquet_talkedTo21 = 531,
+	VectorBanquet_talkedTo22 = 532,
+	VectorBanquet_talkedTo23 = 533,
+	VectorBanquet_talkedTo24 = 534,
+	VectorBanquet_talkedSoldier1 = 535,
+	VectorBanquet_talkedSoldier2 = 536,
+	VectorBanquet_talkedSoldier3 = 537,
+	VectorBanquet_talkedSoldier4 = 538,
+	VectorBanquet_talkedSoldier5 = 539,
+	VectorBanquet_talkedSoldier6 = 540,
+	VectorBanquet_talkedSoldier7 = 541,
+	VectorBanquet_talkedSoldier8 = 542,
+	VectorBanquet_talkedSoldier9 = 543,
+	VectorBanquet_talkedSoldier10 = 544,
+	VectorBanquet_talkedSoldier11 = 545,
+	VectorBanquet_talkedSoldier12 = 546,
+	VectorBanquet_talkedSoldier13 = 547,
+	VectorBanquet_talkedSoldier14 = 548,
+	VectorBanquet_talkedSoldier15 = 549,
+	VectorBanquet_talkedSoldier16 = 550,
+	VectorBanquet_talkedSoldier17 = 551,
+	VectorBanquet_talkedSoldier18 = 552,
+	VectorBanquet_talkedSoldier19 = 553,
+	VectorBanquet_talkedSoldier20 = 554,
+	VectorBanquet_talkedSoldier21 = 555,
+	VectorBanquet_talkedSoldier22 = 556,
+	VectorBanquet_talkedSoldier23 = 557,
+	VectorBanquet_talkedSoldier24 = 558,
 	-- 559 affects Narshe
 	-- 569 affects Narshe
 	-- 570 affects Narshe
@@ -243,21 +484,48 @@ mapFlagIndex = {
 	--Mobliz_letterHidden = 648,	-- maybe
 
 	WoRZozo_RustRidForSale = 664,
+	MtZozo_StormDragonFlying = 665,
+	MtZozo_StormDragonBeat = 666,
 
-	timer = 683,				-- 4 flags, 683-686
-	timer1 = 683,
+	timer1 = 683,		-- 4 flags, 683-686
 	timer2 = 684,
 	timer3 = 685,
 	timer4 = 686,
 
+	continueMusicDuringBattle = 700,
 	--701 = BlackjackGround sets before switching to map 3, which checks it and hides leader if it's set (and clears it)
 
+	Ending_enableFadeBars= 704,
+
+	party1_flag1 = 708,
+	party1_flag2 = 709,
+	party1_flag3 = 710,
+	party1_flag4 = 711,
+	party2_flag1 = 712,
+	party2_flag2 = 713,
+	party2_flag3 = 714,
+	party2_flag4 = 715,
+	party3_flag1 = 716,
+	party3_flag2 = 717,
+	party3_flag3 = 718,
+	party3_flag4 = 719,
+	PhoenixCave_waterDrained = 720,
+	PhoenixCave_spikesLowered3 = 721,
+	PhoenixCave_party1_stonesMoved = 722,
+	PhoenixCave_party2_stonesMoved = 723,
+	PhoenixCave_party1_steppingStones = 724,
+	PhoenixCave_party2_steppingStones = 725,
+	PhoenixCave_loweredPlatform = 726,
+	UmarosCave_gotFenrir = 727,
+	Narshe_SecurityCheckpoint = 728,
+	Kohlingen_disableRachelsHouseMusic = 729,
+	FanaticsTower_gemBoxChest = 730,
+	FanaticsTower_beatMagiMaster = 731,
+	FanaticsTower_switch = 732,
 	AncientCastle_gotRaiden = 733,
 	AncientCastle_PressedSwitch = 734,
 	AncientCastle_Flashback = 735,
-
-	-- 16 flags, 736-751
-	charInit_terra = 736,
+	charInit_terra = 736,	-- 16 flags, 736-751
 	charInit_locke = 737,
 	charInit_cyan = 738,
 	charInit_shadow = 739,
@@ -273,9 +541,7 @@ mapFlagIndex = {
 	charInit_umaro = 749,
 	charInit_char15 = 750,
 	charInit_char16 = 751,
-
-	-- 14 flags, 752-765
-	charAvail_terra = 752,
+	charAvail_terra = 752,	-- 14 flags, 752-765
 	charAvail_locke = 753,
 	charAvail_cyan = 754,
 	charAvail_shadow = 755,
@@ -289,7 +555,6 @@ mapFlagIndex = {
 	charAvail_gau = 763,
 	charAvail_gogo = 764,
 	charAvail_umaro = 765,
-
 	gotoNarsheAfterMagitekMarch = 766,
 	atLeastOneSaveGame = 767,
 
@@ -379,6 +644,7 @@ mapFlagIndex.charInitFlags = mapFlagIndex.charInit_terra
 mapFlagIndex.charAvailFlags = mapFlagIndex.charAvail_terra
 mapFlagIndex.falconFlags = mapFlagIndex.falcon_terra
 mapFlagIndex.blackjackFlags = mapFlagIndex.blackjack_terra
+mapFlagIndex.timer = mapFlagIndex.timer1
 
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
@@ -408,19 +674,43 @@ end
 		end
 	end
 
-	if value
-	and flagIndex >= mapFlagIndex.charInitFlags
-	and flagIndex < mapFlagIndex.charInitFlags + 14
-	then
-		-- if we are unlocking a character
-		-- then unlock its jobs in other characters too
-		for _,ent in ipairs(client.ents) do
-			-- my current way of doing this is finding the job with the matching sprite and unlock it
-			-- go by the base char stats' sprite instead
-			local i = 1 + flagIndex - mapFlagIndex.charInitFlags
-			local charBaselineStats = require 'charstats'!.charBaselineStats
-			local job = charBaselineStats[i].job
-			ent.jobInfo[job.name].unlocked = true
+	-- at certain story points unlock certain jobs
+	-- (wouldn't hurt to popup dialog and announce they are unlocked too...)
+	if value then
+		if flagIndex == mapFlagIndex.charAvail_terra then
+			-- got terra? unlock BlackMage and Chemist
+			for i=1,14 do
+				local ent = client.ents[i]
+				ent.jobInfo.BlackMage.unlocked = true
+				ent.jobInfo.Chemist.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex.charAvail_locke then
+			for i=1,14 do
+				client.ents[i].jobInfo.Thief.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex.charAvail_edgar then
+			for i=1,14 do
+				client.ents[i].jobInfo.Engineer.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex.charAvail_sabin then
+			for i=1,14 do
+				client.ents[i].jobInfo.Monk.unlocked = true
+			end
+		elseif flagIndex == 
+		elseif flagIndex >= mapFlagIndex.charAvailFlags
+		and flagIndex < mapFlagIndex.charAvailFlags + 14
+		--]]
+		then
+			-- if we are unlocking a character
+			-- then unlock its jobs in other characters too
+			for _,ent in ipairs(client.ents) do
+				-- my current way of doing this is finding the job with the matching sprite and unlock it
+				-- go by the base char stats' sprite instead
+				local i = 1 + flagIndex - mapFlagIndex.charInitFlags
+				local charBaselineStats = require 'charstats'!.charBaselineStats
+				local job = charBaselineStats[i].job
+				ent.jobInfo[job.name].unlocked = true
+			end
 		end
 	end
 
