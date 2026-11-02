@@ -744,6 +744,16 @@ print('objSetVisible', objIndex, visible)
 	end
 
 	obj.hidden = hidden
+
+	if hidden then
+		-- also hidden objects dont do obj-scripts, right?
+		-- per the moogle battle in the caves
+		local th = gameState.objScriptThreads[objIndex]
+		if th then
+			threads:remove(th)
+			gameState.objScriptThreads[objIndex] = nil
+		end
+	end
 end
 
 objSetSolid = |objIndex, solid|do
@@ -1003,7 +1013,7 @@ objScript = |args|do
 	if obj then
 		obj.wanderIdle = false
 		if obj.walkThread then
-			require 'util'.threads.threads:removeObject(obj.walkThread)
+			threads:remove(obj.walkThread)
 			obj.walkThread = nil
 		end
 	end

@@ -10,7 +10,8 @@ local GameOver = commonEvents!.GameOver
 
 local NarsheOpenSecretCave = require 'ff6.event.narshe'!.NarsheOpenSecretCave
 
-local _0caaba=||do
+local LostBattle=||do
+	--_0caaba
 	objIncHP(49, 1)
 	objIncHP(50, 1)
 	objIncHP(51, 1)
@@ -28,8 +29,8 @@ end
 
 local RevealAll3PartiesAndSetToFirst = require 'ff6.event.narshe'!.RevealAll3PartiesAndSetToFirst
 
--- called by map51 only
-local _0ccb82=||do
+local EnemyReachedTerra=||do
+	--_0ccb82
 	fadeOutSong(128)
 	sleep(1/2)
 	fadeOut()
@@ -59,7 +60,10 @@ end
 
 map.npc[3]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-	if not battleFlagGet(64) then return _0caaba() end
+
+	if not battleFlagGet(64) then	-- wonBattle
+	return LostBattle() end
+
 --_0caaec:
 	fadeIn()
 	waitForFade()
@@ -72,7 +76,10 @@ end
 
 map.npc[4]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-	if not battleFlagGet(64) then return _0caaba() end
+
+	if not battleFlagGet(64) then	-- wonBattle
+	return LostBattle() end
+
 --_0cab04:
 	fadeIn()
 	waitForFade()
@@ -85,7 +92,10 @@ end -- return
 
 map.npc[5]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-	if not battleFlagGet(64) then return _0caaba() end
+
+	if not battleFlagGet(64) then	-- wonBattle
+	return LostBattle() end
+
 --_0cab1c:
 	fadeIn()
 	waitForFade()
@@ -98,7 +108,10 @@ end -- return
 
 map.npc[6]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-	if not battleFlagGet(64) then return _0caaba() end
+
+	if not battleFlagGet(64) then	-- wonBattle
+	return LostBattle() end
+
 --_0cab34:
 	fadeIn()
 	waitForFade()
@@ -111,7 +124,10 @@ end -- return
 
 map.npc[7]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-	if not battleFlagGet(64) then return _0caaba() end
+
+	if not battleFlagGet(64) then	-- wonBattle
+	return LostBattle() end
+
 --_0cab4c:
 	fadeIn()
 	waitForFade()
@@ -124,7 +140,10 @@ end -- return
 
 map.npc[8]=||do
 	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-	if not battleFlagGet(64) then return _0caaba() end
+
+	if not battleFlagGet(64) then	-- wonBattle
+	return LostBattle() end
+
 --_0cab64:
 	fadeIn()
 	waitForFade()
@@ -198,7 +217,7 @@ map.start=||do
 		objMove(objIndex, 3, 1)
 		sleep(1/15)
 		objMove(objIndex, 0, 3)
-		_0ccb82()
+		EnemyReachedTerra()
 	end}
 	objScript{objIndex=20, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
@@ -253,7 +272,7 @@ map.start=||do
 		objMove(objIndex, 3, 1)
 		sleep(1/15)
 		objMove(objIndex, 0, 3)
-		_0ccb82()
+		EnemyReachedTerra()
 	end}
 	objScript{objIndex=21, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
@@ -312,7 +331,7 @@ map.start=||do
 		objMove(objIndex, 3, 1)
 		sleep(1/15)
 		objMove(objIndex, 0, 3)
-		_0ccb82()
+		EnemyReachedTerra()
 	end}
 	objScript{objIndex=22, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
@@ -371,7 +390,7 @@ map.start=||do
 		objMove(objIndex, 3, 1)
 		sleep(1/15)
 		objMove(objIndex, 0, 3)
-		_0ccb82()
+		EnemyReachedTerra()
 	end}
 	objScript{objIndex=23, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
@@ -438,7 +457,7 @@ map.start=||do
 		objMove(objIndex, 3, 1)
 		sleep(1/15)
 		objMove(objIndex, 0, 3)
-		_0ccb82()
+		EnemyReachedTerra()
 	end}
 	objScript{objIndex=24, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
@@ -501,7 +520,7 @@ map.start=||do
 		objMove(objIndex, 3, 1)
 		sleep(1/15)
 		objMove(objIndex, 0, 3)
-		_0ccb82()
+		EnemyReachedTerra()
 	end}
 end
 
@@ -511,12 +530,11 @@ map.npc[2]=||do
 	mapFlagSet(460, false)
 	mapFlagSet(700, false)
 	eventBattle{eventBattleOptionsIndex=6, background=63}
-	if not battleFlagGet(64) then
+	if not battleFlagGet(64) then	-- wonBattle
 		playSong(13)
 		mapFlagSet(460, true)
 		mapFlagSet(700, true)
-		_0caaba()
-		return
+		return LostBattle()
 	end
 --_0cadbf:
 	objSetVisible(18, false)
