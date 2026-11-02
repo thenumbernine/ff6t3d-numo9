@@ -21,9 +21,23 @@ return |stageArgs|do
 		stageArg = table.union({}, stageArg)
 		assert.eq(stageArg.class, 'World')
 		stageArg.class = nil
-		stageArg.makeAutogenTilemaps = true
-		stageArg.voxelmapCullSideFlags = 0
-		stageArg.drawBackground = Stage.drawBackground_black
+
+		if mapIndex == 0 then
+			local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+			local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+			local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
+			-- try out our voxelmap world
+			stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
+			stageArg.sheet = sheetBlobIndexForName!['World of Balance']
+			stageArg.palette = paletteBlobIndexForName!['World of Balance']
+			stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+			stageArg.drawBackground = Stage.drawBackground_sky
+			stageArg.useSunlight = true
+		else
+			stageArg.makeAutogenTilemaps = true
+			stageArg.voxelmapCullSideFlags = 0
+			stageArg.drawBackground = Stage.drawBackground_black
+		end
 
 		stageArg.onload = |stage|do
 			local npcs = table()
