@@ -750,6 +750,9 @@ print('objSetVisible', objIndex, visible)
 		-- per the moogle battle in the caves
 		local th = gameState.objScriptThreads[objIndex]
 		if th then
+			-- I hope hidden==killed thread and not paused thread
+			-- if it's paused then I have to set this aside and restore it upon restoring visibility...
+			-- or add a condition to just not pump the hidden objects threads...
 			threads:remove(th)
 			gameState.objScriptThreads[objIndex] = nil
 		end

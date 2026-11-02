@@ -288,7 +288,7 @@ mapFlagIndex = {
 	Narshe_EnteredCave = 299,
 	Narshe_WhelkGate = 300,
 	-- 301 affects Narshe
-
+	NarsheCaves_GotHer = 302,
 	NarsheCaves_3Way_DoBattle = 303,
 	NarsheGuards4 = 304,
 	NarsheGuards5 = 305,
@@ -367,6 +367,7 @@ mapFlagIndex = {
 
 	enableCharacterPortraits = 454,
 
+	--Narshe3Day_something = 458 (toggled when party switching is toggled)
 	Thamasa_RelmsMusic = 459,
 	songOverride = 460,
 	disableRandomBattles = 461,	-- set by 'WarpAnimation' to false, never reset ever
@@ -615,17 +616,19 @@ mapFlagIndex = {
 	Narshe_ArvisHouseOutside_LockedBackDoor = 1544,
 
 	--NarsheCaves_3Way_something = 1545, -- == false upon segment start
-	NarsheCaves_3Way_EvilNPCDead1 = 1546,
-	NarsheCaves_3Way_EvilNPCDead2 = 1547,
-	NarsheCaves_3Way_EvilNPCDead3 = 1548,
-	NarsheCaves_3Way_EvilNPCDead4 = 1549,
-	NarsheCaves_3Way_EvilNPCDead5 = 1550,
-	NarsheCaves_3Way_EvilNPCDead6 = 1551,
+	NarsheCaves_3Way_EvilNPC1 = 1546,
+	NarsheCaves_3Way_EvilNPC2 = 1547,
+	NarsheCaves_3Way_EvilNPC3 = 1548,
+	NarsheCaves_3Way_EvilNPC4 = 1549,
+	NarsheCaves_3Way_EvilNPC5 = 1550,
+	NarsheCaves_3Way_EvilNPC6 = 1551,
 	--NarsheCaves_3Way_something = 1552, -- = true upon segment start
 
 	Narshe_GuardsAtFrontEntrance = 1578,
 
-	NarsheCaves_3Way_FinalBossDead = 1585,
+	--NarsheCave_something during vector flashback = 1580,
+
+	NarsheCaves_3Way_FinalBoss = 1585,
 
 	WoB_Narshe_LoneWolf = 1599,
 	Narshe_Cliffs_LoneWolfMog = 1600,

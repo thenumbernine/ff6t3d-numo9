@@ -1038,13 +1038,13 @@ end
 -- like stage.entsAtStandPos
 -- but only across battle's ents
 -- and it only tests standPos, not bbox bounds
-Battle.entsAtStandPos = |:,tilepos|do
+Battle.entsAtStandPos = |:,standPos|do
 	local ents = table()
 	for _,ent in ipairs(self.ents) do
 		if not ent.hidden
 		and not ent:hasAttribute'RemovedFromBattle'
 		then
-			if ent.standPos == tilepos then
+			if ent.standPos == standPos then
 				ents:insert(ent)
 			end
 		end
@@ -1052,20 +1052,11 @@ Battle.entsAtStandPos = |:,tilepos|do
 	return ents
 end
 
-Battle.entsAtStandPositions = |:, tilePositions|do
+Battle.entsOnTiles = |:,tilePoss|do
 	local ents = table()
-	for _,tilepos in ipairs(tilePositions) do
-		ents:append(self:entsAtStandPos(tilepos))
-	end
-	return ents
-end
-
--- I think this has become equal to entsAtStandPositions
-Battle.entsOnTiles = |:,tiles|do
-	local ents = table()
-	for _,tilePos in ipairs(tiles) do
+	for _,tilePos in ipairs(tilePoss) do
 		--[[ TODO I suspect I was halfway through copying updates across from WebTactics...
-	for _,tile in ipairs(tiles) do
+	for _,tile in ipairs(tilePoss) do
 		local tilePos = tile.pos
 		if not tilePos then
 			error("tile didn't have pos: "..require'ext.tolua'(tile))
@@ -1167,21 +1158,18 @@ local getSwings = |attacker| do
 end
 
 Battle.attackTile = |:, skillInst|do
-	local attacker = skillInst.ent
-	local tile = skillInst.tile
+	skillInst.ent:lookAt(skillInst.tile + .5)
 
-	attacker:lookAt(tile + .5)
-
-	attacker:runAnim'waitForAttack'
+	skillInst.ent:runAnim'waitForAttack'
 
 	local targetedEnts = table()
 	local hitEnts = table()
-	for _,swing in ipairs(getSwings(attacker)) do
-		attacker:runAnim'attack'
+	for _,swing in ipairs(getSwings(skillInst.ent)) do
+		skillInst.ent:runAnim'attack'
 
 		-- do the attack
-		for _,defender in ipairs(self:entsAtStandPos(tile)) do
-			local hit = calc:physAttackWithWeapon(defender, attacker, swing.weapon, swing.field)
+		for _,defender in ipairs(self:entsAtStandPos(skillInst.tile)) do
+			local hit = calc:physAttackWithWeapon(defender, skillInst.ent, swing.weapon, swing.field)
 			targetedEnts:insertUnique(defender)
 			if hit then
 				hitEnts:insertUnique(defender)
@@ -1194,7 +1182,8 @@ Battle.attackTile = |:, skillInst|do
 	for _,ent in ipairs(hitEnts) do
 		if ent:stat'randomlyCounterAttacks'
 			-- can't counterattack a teammate ... or can we?
-		and ent.army ~= attacker.army
+			-- also shouldn't this be a post-attack? in run3?
+		and ent.army ~= skillInst.ent.army
 			-- can't counterattack if dead or if unable to do a turn in any sense (petrify, stop, sleep, etc)
 		and self:entCanContinueTurn(ent)		-- rename this to "can do turn" or something?
 			-- can't counterattack if we're crazy ...
@@ -1204,20 +1193,46 @@ Battle.attackTile = |:, skillInst|do
 		and not ent:getAttributeField'chooseRandomAction'
 		and math.random(4) == 4
 		then
-			local skillInst = skills.Fight{ent=ent}
-			skillInst.tile = attacker.standPos
-			skillInst:run3()	-- run3 = handle pre and post responses
+			local reactSkillInst = skills.Fight{ent=ent}
+			reactSkillInst.tile = skillInst.ent.standPos:clone()
+			reactSkillInst:run3()	-- run3 = handle pre and post responses
 		end
 	end
 
+	-- after action resolved and before reacted...
+	if #hitEnts > 0 then
+		self:showGiveJP(skillInst)
+	end
+
+	-- TODO move this to Skill.run3 pre and post response?
 	self:handleAIReact{
 		--spell = spells.Battle, -- maybe? not needed by script tho.
 		skillInst = skillInst,
-		skillName = 'Fight',
-		attacker = attacker,	-- skillInst.ent
+		skillName = skillInst.name,
+		attacker = skillInst.ent,	-- skillInst.ent
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,
 	}
+end
+
+Battle.showGiveJP = |:, skillInst|do
+	-- TODO only give it upon end-of-action and only if it hit anyone
+	local jp = 5 * ((self.jpGiven or 0) + 1)	-- how much jp?
+	skillInst.ent:addJP(jp, skillInst.ent.job)
+
+	-- TODO only give JP upon action completion, and only if it hits anything.
+	fork(||do
+		sleep(.5)
+
+		local Text = require 'entity.text'
+		local colors = require 'util'.colors
+		Text{
+			stage = self.stage,
+			text = '+'..jp..' JP',
+			pos = skillInst.ent.pos,
+			color = colors.yellow,
+		}
+	end)
 end
 
 -- run on all enemies whether targeted or not, and use script's "wasTargeted" to determine
@@ -1305,10 +1320,10 @@ end
 -- no charge-timer, but still costs mp to use spell
 -- (called by players and monster-battle-script)
 Battle.castSpellNow = |:,skillInst|do
+	skillInst.tile = skillInst.target?.standPos?:clone() ?? skillInst.tile
+
 	local ent = skillInst!.ent
 	local spell = skillInst!.spell
-	local tile = skillInst.tile
-	local targetEnt = skillInst.target
 
 	ent:resetSeq()
 	ent:runAnim'waitForCast'
@@ -1328,19 +1343,8 @@ Battle.castSpellNow = |:,skillInst|do
 		end
 	end
 
-	local targetPos
-	if targetEnt then
-		targetPos = targetEnt.standPos
-	else
-		targetPos = tile
-	end
+	local targetedEnts, tiles = skillInst:getTargetedEnts()
 
-	-- TODO this is regenerating the skillInst ... don't do that ... pass it into Battle:castSpellNow
-	local areaGenerator = spell:getAreaGenerator(skillInst)
-
-	local tiles = areaGenerator(targetPos)
-
-	local targetedEnts = self:entsOnTiles(tiles)
 	local hitEnts = table(targetedEnts):filteri(|hitEnt|do
 		-- FIXME HERE filter out live/dead units too
 		if spell.alliesOnly and hitEnt.army ~= ent.army then return false end
@@ -1358,9 +1362,9 @@ Battle.castSpellNow = |:,skillInst|do
 				spell:runAnim{
 					client = client,
 					ent = ent,			-- who cast it
-					--tile = tile,			-- tile that is targeted ... same as targetPos?  even when targetEnt is standing off the tile?
-					targetPos = targetPos,	-- position that is targeted
-					targetEnt = targetEnt,	-- optional, for when we track ents
+					--tile = skillInst.tile,			-- tile that is targeted ... same as targetPos?  even when targetEnt is standing off the tile?
+					targetPos = skillInst.tile,	-- has since been updated on function call
+					targetEnt = skillInst.target,	-- optional, for when we track ents
 					tiles = tiles,			-- action area tiles
 					hitEnts = hitEnts,		-- hit ents in the area tiles
 				}
@@ -1415,6 +1419,10 @@ Battle.castSpellNow = |:,skillInst|do
 		end
 	end
 
+	if #hitEnts > 0 then
+		self:showGiveJP(skillInst)
+	end
+
 	-- run any AI counters
 	-- same as attackTile for physical attacks...
 	self:handleAIReact{
@@ -1430,8 +1438,6 @@ end
 
 -- cast spell, including charge-action delay (so it overwrites any previous charge-action)
 Battle.castSpell = |:, skillInst|do
-	skillInst = skillInst:clone()
-
 	local ent = skillInst!.ent
 	local tile = skillInst!.tile
 	local spell = skillInst!.spell
@@ -1595,12 +1601,19 @@ print("Battle.stealFrom couldn't steal!")
 	-- and say something too
 	thief:runAnim'attack'
 
+	local targetedEnts = table{target}
+	local hitEnts = table{target}
+
+	if #hitEnts > 0 then
+		self:showGiveJP(skillInst)
+	end
+
 	self:handleAIReact{
 		skillInst = skillInst,
 		skillName = 'Steal',	-- TODO capture as well?
 		attacker = thief,	-- skillInst.ent
-		hitEnts = table{target},
-		targetedEnts = table{target},
+		hitEnts = hitEnts,
+		targetedEnts = targetedEnts,
 	}
 end
 
@@ -1626,31 +1639,27 @@ end
 Battle.tellAllClients = |:,...| self:tellClients(self:getAllClients(), ...)
 
 Battle.useItemOnTile = |:, skillInst| do
-	local attacker = skillInst.ent
-	local item = skillInst.item
-	local tilepos = skillInst.tile
-	attacker:lookAt(tilepos + .5)
+	skillInst.tile = skillInst.target?.standPos?:clone() ?? skillInst.tile
+
+	skillInst.ent:lookAt(skillInst.tile + .5)
 
 	-- TODO this is regenerating the skillInst ... don't do that ... pass it into Battle:castSpellNow
-	local areaGenerator = item:getAreaGenerator(skillInst)
+	local targetedEnts, tiles = skillInst:getTargetedEnts()
 
-	local tiles = areaGenerator(tilepos)
-
-	local targetedEnts = self:entsOnTiles(tiles)
-	local hitEnts = table(targetedEnts):filteri(|hitEnt|do
+	local hitEnts = targetedEnts:filteri(|hitEnt|do
 		-- TODO this and spell is similar...
 		return true
 	end)
 
 	-- if the item is 'useInBattle' then it should have a 'useBattleAnim'
 	-- (but if it's useInMenu only ... Rename Card, Tent, Sleeping Bag ... then I still call this, and those won't have this I think?)
-	if item.useBattleAnim then
+	if skillInst.item.useBattleAnim then
 		join(self:getAllClients()
 			:filteri(|client| client.view)
 			:mapi(|client|
 				client:fork(||do
 					for _,hitEnt in ipairs(hitEnts) do
-						item.useBattleAnim:run(client, hitEnt.pos:unpack())
+						skillInst.item.useBattleAnim:run(client, hitEnt.pos:unpack())
 						sleep(.5)
 					end
 				end)
@@ -1658,17 +1667,21 @@ Battle.useItemOnTile = |:, skillInst| do
 		)
 	end
 
-	for _,ent in ipairs(hitEnts) do
-		calc:useItemOnUnit(ent, item, attacker)
+	for _,hitEnt in ipairs(hitEnts) do
+		calc:useItemOnUnit(hitEnt, skillInst.item, skillInst.ent)
+	end
+
+	if #hitEnts > 0 then
+		self:showGiveJP(skillInst)
 	end
 
 	self:handleAIReact{
 		skillInst = skillInst,
 		skillName = 'Item',	-- do I need this?
-		attacker = attacker,	-- skillInst.ent
-		item = item,			-- skillInst.item
-		hitEnts = table(hitEnts),
-		targetedEnts = table(hitEnts),
+		attacker = skillInst.ent,
+		item = skillInst.item,			-- skillInst.item
+		hitEnts = hitEnts,
+		targetedEnts = targetedEnts,
 	}
 end
 

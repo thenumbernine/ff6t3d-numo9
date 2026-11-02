@@ -32,9 +32,7 @@ local ItemSkill = Skill:subclass{
 			)?.count or 0),
 	price = 100,
 
-	getEntTargetingInfo = |:| do
-		self.item:getEntTargetingInfo(self)
-	end,
+	getTargetTiles = |:| self.item:getTargetTiles(self),
 	getAreaGenerator = |:| self.item:getAreaGenerator(self),
 	getTargetRange = |:| self.item:getTargetRange(self),
 	getTargetArea = |:| self.item:getTargetArea(self),
@@ -226,10 +224,10 @@ for i,spell in ipairs(spells) do
 			price = 100,
 			spell = spell,
 
-			getEntTargetingInfo = |:| spell:getEntTargetingInfo(self),
-			getAreaGenerator = |:| spell:getAreaGenerator(self),
-			getTargetRange = |:| spell:getTargetRange(self),
-			getTargetArea = |:| spell:getTargetArea(self),
+			getTargetTiles = |:| self.spell:getTargetTiles(self),
+			getAreaGenerator = |:| self.spell:getAreaGenerator(self),
+			getTargetRange = |:| self.spell:getTargetRange(self),
+			getTargetArea = |:| self.spell:getTargetArea(self),
 			performSkill = |:| self.battle:castSpell(self),
 		}
 	end
@@ -303,7 +301,6 @@ skills:insert(Skill:subclass{
 			item = item,
 
 			-- [[ necessary? don't exist?
-			getEntTargetingInfo = |:| item:getEntTargetingInfo(self),
 			getAreaGenerator = |:| item:getAreaGenerator(self),
 			getTargetRange = |:| item:getTargetRange(self),
 			getTargetArea = |:| item:getTargetArea(self),
@@ -316,12 +313,7 @@ skills:insert(Skill:subclass{
 			performSkill = |:| do
 				self.ent:runAnim'attack'
 
-				local targetPos = self.tile
-				local areaGenerator = self:getAreaGenerator()
-
-				local tiles = areaGenerator(targetPos)
-
-				local targetedEnts = self.battle:entsOnTiles(tiles)
+				local targetedEnts = self:getTargetedEnts()
 
 				local hitEnts = table(targetedEnts):filteri(|hitEnt|do
 					-- FIXME
@@ -341,10 +333,16 @@ skills:insert(Skill:subclass{
 
 				-- TODO HERE filter out calc's missed from hitEnts
 
+				if #hitEnts > 0 then
+					self:showGiveJP(skillInst)
+				end
+
 				-- run any AI counters
 				-- same as attackTile for physical attacks...
 				-- and Battle:castSpellNow
 				self.battle:handleAIReact{
+					skillInst = self,
+					skillName = self.name,
 					-- TODO some tools have spells? maybe?  Bio Blaster and Flash? idk
 					attacker = self.ent,
 					hitEnts = hitEnts,

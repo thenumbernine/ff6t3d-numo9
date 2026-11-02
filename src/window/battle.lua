@@ -2,14 +2,11 @@ local vec2 = require 'vec.vec2'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local fork = require 'util'.fork
-local sleep = require 'util'.sleep
-local colors = require 'util'.colors
 local dirNameForIndex = require 'util'.dirNameForIndex
 local drawTextWithBorder = require 'util'.drawTextWithBorder
 local Window = require 'window'
 local UI = require 'ui'
 local skills = require 'skills'
-local Text = require 'entity.text'
 
 -- used by army.lua
 -- has to be a subclass for detection's sake
@@ -123,22 +120,6 @@ BattleWindow.refresh = |:|do
 						-- block thread while animations run?
 
 						currentEnt.acted = true
-
-						-- TODO only give it upon end-of-action and only if it hit anyone
-						local jp = 5 * ((battle.jpGiven or 0) + 1)	-- how much jp?
-						currentEnt:addJP(jp, currentEnt.job)
-
-						-- TODO only give JP upon action completion, and only if it hits anything.
-						fork(||do
-							sleep(.5)
-
-							Text{
-								stage = battle.stage,
-								text = '+'..jp..' JP',
-								pos = currentEnt.pos,
-								color = colors.yellow,
-							}
-						end)
 
 						-- while running a skill, disable all menus
 						doneRunningSkill()

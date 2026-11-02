@@ -57,18 +57,6 @@ Spell.getAreaGenerator = |:,skillInst|do
 end
 
 --[[
-This is the main entry point for getting the range tiles, and the area tiles...and the tile color.
-honestly I should do some kind of battle-script for all the getters ... so the AI can override custom stuff easier...
-
-same as spell right now
---]]
-Spell.getEntTargetingInfo = |:, skillInst|do
-	local rangeTiles = self:getTargetTiles(skillInst)
-	local areaGenerator = self:getAreaGenerator(skillInst)
-	return rangeTiles, areaGenerator, vec3(1,0,0)
-end
-
---[[
 This is for when the spell casts.
 This will do playback, sequentually, on each entity on each tile in its area.
 

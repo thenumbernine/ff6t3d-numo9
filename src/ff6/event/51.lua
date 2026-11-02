@@ -8,7 +8,9 @@ local map = {touch={}, npc={}}
 local commonEvents = require 'ff6.event.common'
 local GameOver = commonEvents!.GameOver
 
-local NarsheOpenSecretCave = require 'ff6.event.narshe'!.NarsheOpenSecretCave
+local narsheEvents = require 'ff6.event.narshe'
+local NarsheOpenSecretCave = narsheEvents!.NarsheOpenSecretCave
+local RevealAll3PartiesAndSetToFirst = narsheEvents!.RevealAll3PartiesAndSetToFirst
 
 local LostBattle=||do
 	--_0caaba
@@ -27,8 +29,6 @@ local LostBattle=||do
 	restoreDefaultParty()
 end
 
-local RevealAll3PartiesAndSetToFirst = require 'ff6.event.narshe'!.RevealAll3PartiesAndSetToFirst
-
 local EnemyReachedTerra=||do
 	--_0ccb82
 	fadeOutSong(128)
@@ -36,10 +36,10 @@ local EnemyReachedTerra=||do
 	fadeOut()
 	waitForFade()
 	curPartySetPos(15, 12)
-	mapFlagSet(460, false)
-	mapFlagSet(462, false)
+	mapFlagSet(460, false)	-- songOverride
+	mapFlagSet(462, false)	-- enablePartySwitching
 	mapFlagSet(458, false)
-	mapFlagSet(449, false)
+	mapFlagSet(449, false)	-- disableSprintShoes
 	restoreDefaultParty()
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -54,109 +54,36 @@ local EnemyReachedTerra=||do
 	GameOver()
 end
 
+-- consolidated function
+local EnemyBattle=|objIndex, npcFlagIndex|do
+	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
+
+	if not battleFlagGet(64) then	-- wonBattle
+	return LostBattle() end
+
+	fadeIn()
+	waitForFade()
+	playSound(45)
+	objSetVisible(objIndex, false)
+	sortObjects()
+	mapFlagSet(npcFlagIndex, false)
+	restoreDefaultParty()
+end
+
 map.npc[9]=||do
 	updateParty()
 end
 
-map.npc[3]=||do
-	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-
-	if not battleFlagGet(64) then	-- wonBattle
-	return LostBattle() end
-
---_0caaec:
-	fadeIn()
-	waitForFade()
-	playSound(45)
-	objSetVisible(19, false)
-	sortObjects()
-	mapFlagSet(1546, false)
-	restoreDefaultParty()
-end
-
-map.npc[4]=||do
-	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-
-	if not battleFlagGet(64) then	-- wonBattle
-	return LostBattle() end
-
---_0cab04:
-	fadeIn()
-	waitForFade()
-	playSound(45)
-	objSetVisible(20, false)
-	sortObjects()
-	mapFlagSet(1547, false)
-	restoreDefaultParty()
-end -- return
-
-map.npc[5]=||do
-	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-
-	if not battleFlagGet(64) then	-- wonBattle
-	return LostBattle() end
-
---_0cab1c:
-	fadeIn()
-	waitForFade()
-	playSound(45)
-	objSetVisible(21, false)
-	sortObjects()
-	mapFlagSet(1548, false)
-	restoreDefaultParty()
-end -- return
-
-map.npc[6]=||do
-	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-
-	if not battleFlagGet(64) then	-- wonBattle
-	return LostBattle() end
-
---_0cab34:
-	fadeIn()
-	waitForFade()
-	playSound(45)
-	objSetVisible(22, false)
-	sortObjects()
-	mapFlagSet(1549, false)
-	restoreDefaultParty()
-end -- return
-
-map.npc[7]=||do
-	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-
-	if not battleFlagGet(64) then	-- wonBattle
-	return LostBattle() end
-
---_0cab4c:
-	fadeIn()
-	waitForFade()
-	playSound(45)
-	objSetVisible(23, false)
-	sortObjects()
-	mapFlagSet(1550, false)
-	restoreDefaultParty()
-end -- return
-
-map.npc[8]=||do
-	eventBattle{eventBattleOptionsIndex=5, background=63, onTouch=true}
-
-	if not battleFlagGet(64) then	-- wonBattle
-	return LostBattle() end
-
---_0cab64:
-	fadeIn()
-	waitForFade()
-	playSound(45)
-	objSetVisible(24, false)
-	sortObjects()
-	mapFlagSet(1551, false)
-	restoreDefaultParty()
-end -- return
+map.npc[3]=||EnemyBattle(19, 1546)	-- NarsheCaves_3Way_EvilNPC1
+map.npc[4]=||EnemyBattle(20, 1547)	-- NarsheCaves_3Way_EvilNPC2
+map.npc[5]=||EnemyBattle(21, 1548)	-- NarsheCaves_3Way_EvilNPC3
+map.npc[6]=||EnemyBattle(22, 1549)	-- NarsheCaves_3Way_EvilNPC4
+map.npc[7]=||EnemyBattle(23, 1550)	-- NarsheCaves_3Way_EvilNPC5
+map.npc[8]=||EnemyBattle(24, 1551)	-- NarsheCaves_3Way_EvilNPC6
 
 map.start=||do
-	if not mapFlagGet(303) then return end
-	if mapFlagGet(438) then return end
+	if not mapFlagGet(303) then return end	-- NarsheCaves_3Way_DoBattle
+	if mapFlagGet(438) then return end		-- mapObjNeedsLoad
 	objScript{objIndex=19, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objMove(objIndex, 0, 3)
@@ -527,13 +454,13 @@ end
 -- must be the last boss,
 -- when you defeat him your single-party configuration is restored
 map.npc[2]=||do
-	mapFlagSet(460, false)
-	mapFlagSet(700, false)
+	mapFlagSet(460, false)	-- songOverride
+	mapFlagSet(700, false)	-- continueMusicDuringBattle
 	eventBattle{eventBattleOptionsIndex=6, background=63}
 	if not battleFlagGet(64) then	-- wonBattle
 		playSong(13)
-		mapFlagSet(460, true)
-		mapFlagSet(700, true)
+		mapFlagSet(460, true)	-- songOverride
+		mapFlagSet(700, true)	-- continueMusicDuringBattle
 		return LostBattle()
 	end
 --_0cadbf:
@@ -549,13 +476,13 @@ map.npc[2]=||do
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	mapFlagSet(1585, false)
-	mapFlagSet(1546, false)
-	mapFlagSet(1547, false)
-	mapFlagSet(1548, false)
-	mapFlagSet(1549, false)
-	mapFlagSet(1550, false)
-	mapFlagSet(1551, false)
+	mapFlagSet(1585, false)	-- NarsheCaves_3Way_FinalBoss
+	mapFlagSet(1546, false)	-- NarsheCaves_3Way_EvilNPC1
+	mapFlagSet(1547, false)	-- NarsheCaves_3Way_EvilNPC2
+	mapFlagSet(1548, false)	-- NarsheCaves_3Way_EvilNPC3
+	mapFlagSet(1549, false)	-- NarsheCaves_3Way_EvilNPC4
+	mapFlagSet(1550, false)	-- NarsheCaves_3Way_EvilNPC5
+	mapFlagSet(1551, false)	-- NarsheCaves_3Way_EvilNPC6
 	mapFlagSet(1552, false)
 	setScreenLocked(true)
 	fadeOut(2)
@@ -667,9 +594,9 @@ map.npc[2]=||do
 	end}
 	fadeOut()
 	waitForFade()
-	mapFlagSet(462, false)
+	mapFlagSet(462, false)	-- enablePartySwitching
 	mapFlagSet(458, false)
-	mapFlagSet(449, false)
+	mapFlagSet(449, false)	-- disableSprintShoes
 	setMap{mapIndex=41, dir=3, pos={0x15, 0x09}, noFadeIn=true, async=true}
 	objSetVisible(0, false)
 	sortObjects()
@@ -915,7 +842,7 @@ map.npc[2]=||do
 	playSound(187)
 	shakeScreen(243)
 	sleep(1)
-	mapFlagSet(303, true)
+	mapFlagSet(303, true)	-- NarsheCaves_3Way_DoBattle
 	objIncHP(0, math.huge)
 	objIncHP(1, math.huge)
 	objIncHP(10, math.huge)
@@ -933,7 +860,7 @@ map.npc[2]=||do
 		objSetSpeed(objIndex, 2)
 	end}
 	setUserControl(true)
-	mapFlagSet(460, true)
-end -- return
+	mapFlagSet(460, true)	-- songOverride
+end
 
 return map

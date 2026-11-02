@@ -45,11 +45,4 @@ print('Item .getTargetTiles', self.name)
 	return tiles
 end
 
-
-Item.getEntTargetingInfo = |:,skillInst|do
-	local rangeTiles = self:getTargetTiles(skillInst)
-	local areaGenerator = self:getAreaGenerator(skillInst)
-	return rangeTiles, areaGenerator, vec3(1,0,0)
-end
-
 return Item
