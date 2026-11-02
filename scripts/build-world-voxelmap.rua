@@ -4,13 +4,23 @@ local Image = require 'image'
 require 'vec-ffi'
 
 -- load ROM relative to exec path
-local infn = assert(..., "expected ROM filename")
-local ff6 = require 'ff6'((assert(path(infn):read())))
+local ff6
+local infn = ...
+if infn then
+	infn = path(infn)
+	assert(infn:exists(), "failed to find "..infn)
+	ff6 = require 'ff6'((assert(path(infn):read())))
+end
 
 -- then chdir to the script's location
 path(arg[0]):getdir():cd()
 
-
+assert.eq(not infn, not ff6)
+if not infn then
+	infn = path'../../../ff6/ff3usa.sfc'
+	assert(infn:exists(), "failed to find default file "..infn)
+	ff6 = require 'ff6'((assert(infn:read())))
+end
 
 --[[
 weird require indexing but this is my current numo9 files relative to the projects path
@@ -27,6 +37,10 @@ local Voxel = ffi.typeof'Voxel'
 -- but in order to require this, I had to disable the global-scope search for font.png in numo9/video.lua ...
 
 
+local voxelmapDir = path'world-voxelmaps'
+voxelmapDir:mkdir(true)
+
+
 local tc4 = |x,y| (x|(y<<4))
 local tc5 = |x,y| ((x<<1)|(y<<6))
 local tc8 = |x,y| (x|(y<<8))
@@ -36,7 +50,8 @@ local map0width, map0height = map0!.layerSizes![1]:unpack()
 local map0volume = map0width * map0height
 local map0tiles = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
 
-local tilepropmap = ffi.new('WorldTileProps_t[?]', map0volume)
+local WorldTileProps_arr = ffi.typeof('$[?]', ff6.WorldTileProps)
+local tilepropmap = WorldTileProps_arr(map0volume)
 do
 	ffi.fill(tilepropmap, ffi.sizeof(tilepropmap))
 	local src = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
@@ -58,19 +73,19 @@ for y=0,255 do
 
 		-- inverse-map of "BattleBGGroupTbl" in src/field/battle.asm of everything8215's disasm
 		local terrain
-		if tileprops.battleBackground == 0	-- field WoB
-		or tileprops.battleBackground == 4	-- ???
-		or tileprops.battleBackground == 6	-- ???
-		or tileprops.battleBackground == 7	-- ???
+		if tileprops.battleBG == 0	-- field WoB
+		or tileprops.battleBG == 4	-- ???
+		or tileprops.battleBG == 6	-- ???
+		or tileprops.battleBG == 7	-- ???
 		then
 			terrain = 0
-		elseif tileprops.battleBackground == 3	-- forest WoB
-		or tileprops.battleBackground == 1		-- forest WoR
+		elseif tileprops.battleBG == 3	-- forest WoB
+		or tileprops.battleBG == 1		-- forest WoR
 		then
 			terrain = 1
-		elseif tileprops.battleBackground == 2 then	-- desert WoB
+		elseif tileprops.battleBG == 2 then	-- desert WoB
 			terrain = 2
-		elseif tileprops.battleBackground == 5 then	-- field WoR
+		elseif tileprops.battleBG == 5 then	-- field WoR
 			terrain = 3
 		end
 		battlemap[dstindex] = sectorBattles.s[terrain]
@@ -82,9 +97,9 @@ end
 -- see if we've done heat diffusion / poisson / whatever on the mountain to get smoothed vertex heights:
 local vertexAltImg
 do
-	local f = path'mountain-vertex-alts.png'
+	local f = voxelmapDir'mountain-vertex-alts.png'
 	if f:exists() then
-		vertexAltImg = assert(Image(f.path))
+		vertexAltImg = assert(Image(f))
 		assert.eq(vertexAltImg.width, 257)
 		assert.eq(vertexAltImg.height, 257)
 		assert.eq(vertexAltImg.channels, 1)
@@ -110,8 +125,8 @@ local genForTile = {}		-- key is 4+4 bit tile index
 for i=0,255 do
 	genForTile[i] = {}
 	local tileprops = ff6.WoBTileProps[i]
-	if tileprops.battleBackground == 3	-- forest WoB
-	or tileprops.battleBackground == 1	-- forest WoR
+	if tileprops.battleBG == 3	-- forest WoB
+	or tileprops.battleBG == 1	-- forest WoR
 	then
 		genForTile[i] = {
 			alt = || 1,	-- forest
@@ -980,13 +995,84 @@ for regionIndex,region in ipairs{
 	end
 end
 
+
 -- TODO edges here somewhere or something
 
 local dstVoxStr = dstVox:dataToStr()
 local dstTilePropsVoxStr = dstTilePropsVox:dataToStr()
 
 print'writing voxelmap5.vox'
-path'voxelmap5.vox':write(dstVoxStr)	-- goes to ../voxelmap5.vox
+voxelmapDir'voxelmap5.vox':write(dstVoxStr)
+
+
+do
+	--maybe jumping into 6 separate sides is a bit of a rush, lets do a single one first
+	local flatworldSize = vec3i(256, 256, cubePadding)
+	local flatworldVox = vector('uint32_t', flatworldSize:volume() + 3)
+	flatworldVox.v[0], flatworldVox.v[1], flatworldVox.v[2] = flatworldSize:unpack()
+	for i=0,flatworldSize:volume()-1 do
+		flatworldVox.v[3+i] = 0xffffffff
+	end
+
+	-- original full world
+	local region = {
+		x = 0,
+		y = 0,
+		w = 256,
+		h = 256,
+		dst = |i,j| (i,255-j,0),
+		normal = vec3i(0,0,1),
+		rot = 0,	-- our identity rotation
+	}
+
+	-- repeat with flatworld
+	print("gen region", regionIndex, "with orientation", region.rot)
+	for j=0,255 do
+		for i=0,255 do
+			local srcindex = tc8(i, j)
+			local battleProps = battlemap[srcindex]
+			local tileProps = tilepropmap + srcindex
+
+			local x,y,z, srctile = i, j, 0
+
+			-- read our srctile from the section remapper
+			srctile = srctile or map0tiles[srcindex]
+
+			-- convert ff6's 44 tile to numo9's 55 tile
+			local tile55 = tc5(srctile&0xf, (srctile>>4)&0xf)
+
+			-- look up our generator
+			local gen = genForTile![srctile]
+
+			assert.le(0, x)	assert.lt(x, flatworldSize.x)
+			assert.le(0, y)	assert.lt(y, flatworldSize.y)
+			assert.le(0, z)	assert.lt(z, flatworldSize.z)
+
+			-- use 55 tile as our default voxel type
+			local vox = tile55 -- TODO use Voxel type?
+
+			local normal = region.normal
+			local alt = 0
+			-- how come gen.alt modifies vox ....
+			alt = gen.alt(i, j, i, j, vox, region)
+			alt = math.max(alt, 0)
+			for k=0,alt  do
+				local x2 = x + normal.x * k
+				local y2 = y + normal.y * k
+				local z2 = z + normal.z * k
+				assert.le(0, x2) assert.lt(x2, flatworldSize.x)
+				assert.le(0, y2) assert.lt(y2, flatworldSize.y)
+				assert.le(0, z2) assert.lt(z2, flatworldSize.z)
+				local v = gen.gen and gen.gen(k, vox, alt, i, j) or vox
+				-- apply x-scale to change from LHS to RHS
+				v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
+				flatworldVox.v[3 + x2 + flatworldSize.x * (y2 + flatworldSize.y * z2)] = v
+			end
+		end
+	end
+	local flatworldVoxStr = flatworldVox:dataToStr()
+	voxelmapDir'voxelmap-flatworld.vox':write(flatworldVoxStr)
+end
 
 
 -- now
@@ -995,8 +1081,8 @@ path'voxelmap5.vox':write(dstVoxStr)	-- goes to ../voxelmap5.vox
 -- and then save as a separate face
 
 
-local worldVox = BlobVoxelMap(dstVoxStr)
-local worldTilePropsVox = BlobVoxelMap(dstTilePropsVoxStr)
+--local worldVox = BlobVoxelMap(dstVoxStr)
+--local worldTilePropsVox = BlobVoxelMap(dstTilePropsVoxStr)
 
 
 -- just for this file
@@ -1013,7 +1099,7 @@ BlobVoxelMap.saveTopFace=|:,fn| do
 			end
 		end
 	end
-	assert(path(fn):write(ffi.string(facev, ffi.sizeof(facev))))
+	assert(voxelmapDir(fn):write(ffi.string(facev, ffi.sizeof(facev))))
 end
 
 
@@ -1042,7 +1128,7 @@ for _,info in ipairs{
 					--ffi.cast('uint16_t*', img.buffer + (3 * (x + 256 * y)))[0] = v
 				end
 			end
-			assert(path(info.outfn:format(side)):write(ffi.string(facev, ffi.sizeof(facev))))
+			assert(voxelmapDir(info.outfn:format(side)):write(ffi.string(facev, ffi.sizeof(facev))))
 		end
 	end
 
