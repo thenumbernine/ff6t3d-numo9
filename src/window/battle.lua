@@ -66,6 +66,7 @@ BattleWindow.refresh = |:|do
 			-- add on our char here
 			local job = currentEnt.job
 			drawJob(
+				currentEnt,
 				job,
 				8 * (self.pos.x),
 				8 * (self.pos.y),

@@ -29,10 +29,10 @@ local Client = ClientAbs:subclass()
 
 -- static method
 -- used a lot by the window system
-Client.drawJob = |job, x,y, seq, palBlob, palOfs|do
+Client.drawJob = |ent, job, x,y, seq, palBlob, palOfs|do
 	if not job then return end
 	local frame = animGetFrame(
-		anims[job.sprite],
+		ent.anim,--anims[job.sprite],
 		seq or 'stand',
 		nil,
 		90

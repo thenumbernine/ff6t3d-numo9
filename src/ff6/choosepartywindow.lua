@@ -60,6 +60,7 @@ ChoosePartyWindow.refresh = |:|do
 			if ch then
 				lineArgs.onDraw = |line, x, y, sel|do
 					drawJob(
+						ch,
 						ch.job,
 						((self.border.min.x + 1) << 3) + (10<<3) + ((y % 3) << 4),
 						y,

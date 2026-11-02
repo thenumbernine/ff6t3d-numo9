@@ -247,8 +247,8 @@ BattleEnt.init = |:,args|do
 
 --[[
 	ent.jobInfo = {
-		[job name] = {
-			unlocked = true|nil,
+		[job name] = {	-- table existence means the job is available to be unlocked
+			unlocked = true|nil, = means available to this unit, usu after prereqs were fulfilled
 			jp = number,
 			jpTotal = number
 			-- job level is calculated by jp
@@ -257,9 +257,13 @@ BattleEnt.init = |:,args|do
 	}
 --]]
 	self.jobInfo = args.jobInfo or {}
+	-- [[ prep all jobs immediately or nah?
+	-- I think it is FFT rules to populate a job with 100-200 random jp when it is first usable
 	for _,job in ipairs(jobs) do
-		self.jobInfo[job.name] ??= {}
+		--self.jobInfo[job.name] ??= {}
+		self:getJobInfo(job.name)
 	end
+	--]]
 
 --[[
 	ent.skillsUnlocked = {
@@ -1080,37 +1084,39 @@ BattleEnt.addJP = |:, deltaJP, targetJob| do
 
 	for _,job in ipairs(jobs) do
 		-- TODO should I always init/populate this? always spillover?
-		--if self.jobInfo[job.name] then
-		local jobInfo = self:getJobInfo(job.name)
+		-- only if available, irregardless of unlocked
+		if self.jobInfo[job.name] then
+			local jobInfo = self:getJobInfo(job.name)
 
-		local thisJobDeltaJP = math.ceil(deltaJP * (job == targetJob and 1 or .25))
+			local thisJobDeltaJP = math.ceil(deltaJP * (job == targetJob and 1 or .25))
 
-		-- used for buying
-		jobInfo.jp += thisJobDeltaJP
+			-- used for buying
+			jobInfo.jp += thisJobDeltaJP
 
-		local jobOldLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
+			local jobOldLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
 
-		-- used for calculating level
-		jobInfo.jpTotal += thisJobDeltaJP
+			-- used for calculating level
+			jobInfo.jpTotal += thisJobDeltaJP
 
-		local jobNewLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
+			local jobNewLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
 
-		-- and unlock any jobs that we now learned
-		if jobNewLevel > jobOldLevel then
-			-- TODO announce level up
+			-- and unlock any jobs that we now learned
+			if jobNewLevel > jobOldLevel then
+				-- TODO announce level up
 
-			fork(||do
-				local Window = require 'window'
-				Window{
-					client = self.client,
-					lines = {
-						(self.name or '')..' '..(job.name or '')..' is now level '..jobNewLevel..'!',
-					},
-					ok = |:| self:close(),
-				}
-			end)
+				fork(||do
+					local Window = require 'window'
+					Window{
+						client = self.client,
+						lines = {
+							(self.name or '')..' '..(job.name or '')..' is now level '..jobNewLevel..'!',
+						},
+						ok = |:| self:close(),
+					}
+				end)
 
-			self:prepJobInfos()
+				self:prepJobInfos()
+			end
 		end
 	end
 end
@@ -1410,9 +1416,10 @@ BattleEnt.setJob = |:, job| do
 	assert.is(job, Job, "tried to set job to a non-job")
 	self.job = job
 
-	self.anim = anims![job.sprite]
-	self.palette = job.palette or self.palette
-	self.paletteOffset = job.paletteOffset or self.paletteOffset
+	--self.anim = anims![job.sprite]
+	--self.palette = job.palette or self.palette
+	--self.paletteOffset = job.paletteOffset or self.paletteOffset
+	-- what should show up per char per job?
 
 	self:checkEquip()
 	self:checkAttributes()

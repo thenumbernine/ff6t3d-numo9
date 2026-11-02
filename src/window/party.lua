@@ -37,6 +37,7 @@ PartyWindow.refresh = |:|do
 					for i,ent in ipairs(army.ents) do
 						if ent then
 							drawJob(
+								ent,
 								ent.job,
 								((self.border.min.x - 2) << 3) + (i << 4) + ((armyIndexOffset & 1) << 3) + 8,
 								y,

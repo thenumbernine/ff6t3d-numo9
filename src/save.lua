@@ -439,10 +439,14 @@ fieldstack:remove()
 				-- convert from o.entJobInfo[entIndex].jobInfo[jobIndex].i
 				-- ... to o.ents[entIndex].jobInfo[job.name].jp
 				srcent.jobInfo = table.mapi(jobs, |job,jobIndex|do
-					local result = o.entJobInfo[entIndex].jobInfo[jobIndex]
-					result.unlocked = 0 ~= result.jp & 0x8000
-					result.jp &= 0x7fff
-					return result, job.name
+					local src = o.entJobInfo[entIndex].jobInfo?[jobIndex] or {}
+					local avail = 0 ~= (src.jpTotal or 0) & 0x8000
+					if not avail then return end
+					local dst = {}
+					dst.unlocked = 0 ~= (src.jp or 0) & 0x8000
+					dst.jp = (src.jp or 0) & 0x7fff
+					dst.jpTotal = (src.jpTotal or src.jp or 0) & 0x7fff
+					return dst, job.name
 				end):setmetatable(nil)
 
 				-- convert from o.skillsUnlocked[entIndex].bytes[byte].i
@@ -453,7 +457,7 @@ fieldstack:remove()
 						local skillIndex = 1 + (bi | (by << 3))
 						local skill = skills[skillIndex]
 						if skill then
-							if 0 ~= (1 << bi) & o.skillsUnlocked[entIndex].bytes[1+by].i then
+							if 0 ~= (1 << bi) & (o.skillsUnlocked[entIndex]?.bytes?[1+by]?.i or 0) then
 								srcent.skillsUnlocked[skillIndex] = true
 							end
 						end
@@ -908,7 +912,8 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 							-- what's our jp max? 8 bits? 16 bits? 24 bits? 32 bits?
 							jp |= 0x8000
 						end
-						jpTotal = jobInfo.jpTotal
+						-- high bit of total means job is available to be unlocked (i.e. jobInfo[job.name] is not nil)
+						jpTotal = jobInfo.jpTotal | 0x8000
 					end
 				end
 				pushword(jp, 'jp')

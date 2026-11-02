@@ -236,7 +236,7 @@ mapFlagIndex = {
 
 	KefkasTower_twoDoorways = 208,
 
-	MtZozo_gotCyan = 210
+	MtZozo_gotCyan = 210,
 
 	GogosCave_gotGogo = 212,
 
@@ -677,41 +677,85 @@ end
 	-- at certain story points unlock certain jobs
 	-- (wouldn't hurt to popup dialog and announce they are unlocked too...)
 	if value then
-		if flagIndex == mapFlagIndex.charAvail_terra then
+		if flagIndex == mapFlagIndex!.charAvail_terra then
 			-- got terra? unlock BlackMage and Chemist
 			for i=1,14 do
-				local ent = client.ents[i]
-				ent.jobInfo.BlackMage.unlocked = true
-				ent.jobInfo.Chemist.unlocked = true
+				client.ents[i]:getJobInfo'BlackMage'.unlocked = true
+				client.ents[i]:getJobInfo'Chemist'.unlocked = true
 			end
-		elseif flagIndex == mapFlagIndex.charAvail_locke then
+		elseif flagIndex == mapFlagIndex!.charAvail_locke then
 			for i=1,14 do
-				client.ents[i].jobInfo.Thief.unlocked = true
+				client.ents[i]:getJobInfo'Thief'.unlocked = true
+				client.ents[i]:getJobInfo'Archer'.unlocked = true
 			end
-		elseif flagIndex == mapFlagIndex.charAvail_edgar then
+		elseif flagIndex == mapFlagIndex!.charAvail_edgar then
 			for i=1,14 do
-				client.ents[i].jobInfo.Engineer.unlocked = true
+				client.ents[i]:getJobInfo'Engineer'.unlocked = true
+				client.ents[i]:getJobInfo'Knight'.unlocked = true
 			end
-		elseif flagIndex == mapFlagIndex.charAvail_sabin then
+		elseif flagIndex == mapFlagIndex!.charAvail_sabin then
 			for i=1,14 do
-				client.ents[i].jobInfo.Monk.unlocked = true
+				client.ents[i]:getJobInfo'Monk'.unlocked = true
 			end
-		elseif flagIndex == 
-		elseif flagIndex >= mapFlagIndex.charAvailFlags
-		and flagIndex < mapFlagIndex.charAvailFlags + 14
-		--]]
-		then
-			-- if we are unlocking a character
-			-- then unlock its jobs in other characters too
-			for _,ent in ipairs(client.ents) do
-				-- my current way of doing this is finding the job with the matching sprite and unlock it
-				-- go by the base char stats' sprite instead
-				local i = 1 + flagIndex - mapFlagIndex.charInitFlags
-				local charBaselineStats = require 'charstats'!.charBaselineStats
-				local job = charBaselineStats[i].job
-				ent.jobInfo[job.name].unlocked = true
+		elseif flagIndex == mapFlagIndex!.ReturnersHideout_BanonJoined then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'WhiteMage'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.charAvail_celes then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'TimeMage'.unlocked = true
+				client.ents[i]:getJobInfo'RuneKnight'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.charAvail_shadow then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'Ninja'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.charAvail_cyan then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'Samurai'.unlocked = true
+				client.ents[i]:getJobInfo'Dragoon'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.charAvail_gau then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'Trainer'.unlocked = true
+				--client.ents[i]:getJobInfo'BeastMaster'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.charAvail_setzer then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'Gambler'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.Narshe_afterKefkaBattle then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'Summoner'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.charAvail_mog then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'Dancer'.unlocked = true
+				client.ents[i]:getJobInfo'Geomancer'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.Thamasa_StragoAndRelmNamed then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'BlueMage'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.EsperCave_Ultros then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'Artist'.unlocked = true
+				client.ents[i]:getJobInfo'Oracle'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.Thamasa_LeosGrave then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'HolyKnight'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.charAvail_umaro then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'Berserker'.unlocked = true
+			end
+		elseif flagIndex == mapFlagIndex!.charAvail_umaro then
+			for i=1,14 do
+				client.ents[i]:getJobInfo'Mime'.unlocked = true
 			end
 		end
+		-- Calculator
 	end
 
 	-- after setting check

@@ -459,6 +459,7 @@ return |shopIndex, client|do
 									end,
 									onDraw = ent and |line, x, y, sel|do
 										client.drawJob(
+											ent,
 											ent.job,
 											self.border.min.x << 3,
 											y + 8,

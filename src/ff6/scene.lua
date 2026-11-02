@@ -6,6 +6,7 @@ local jobs = require 'jobs'
 local Stages = require 'stages'
 local BattleEnt = require 'entity.battle'
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local skills = require 'skills'
 
 ----------------------------------------------------------------
 -- THE SCENE OBJECT.
@@ -62,19 +63,31 @@ assert.eq(army.client, client)
 				name = '??????',
 				standPos = vec3(0, 0, -1),
 				dirIndex = 0,
-				-- match init jobs by the anim names
-				job = select(2, table.findi(jobs, nil, |j| do
-					assert.type(j.sprite, 'string')
-					assert.type(anims![1+i].name, 'string')
-					return j.sprite == anims![1+i].name
-				end)),
+				job = require 'charstats'!.charBaselineStats![i+1]!.job,
 			}
 			assert.eq(ent, client.ents[1+i])
+
 			-- should we start all characters invisible, or just the party characters?
 			client.ents[1+i].scriptDeleted = true
+
 			-- intro script, vicks and wedge are created before the intro even starts
 			-- so if they're not also invisible then they'll be in the intro script
 			client.ents[1+i].hidden = true
+
+			-- if anyone gets magitek then their primary skill switches to Magitek
+			-- but it still needs to query their subskills, so unlock those
+			if i == 0 then
+				-- terra gets all magitek
+				for _,skill in ipairs(skills.Magitek.subskills) do
+					ent.skillsUnlocked[skill.index] = true
+				end
+			else
+				-- eveyrone else gets normie magitek
+				ent.skillsUnlocked[skills.Magitek.subskills[1].index] = true	-- Fire Beam
+				ent.skillsUnlocked[skills.Magitek.subskills[2].index] = true	-- Bolt Beam
+				ent.skillsUnlocked[skills.Magitek.subskills[3].index] = true	-- Ice Beam
+				ent.skillsUnlocked[skills.Magitek.subskills[5].index] = true	-- Heal Force
+			end
 		end
 
 		gameState.view = BattleEnt{	-- BattleEnt just so it can go in an army, just so it can have a stage, just so client can have a stage ...

@@ -245,7 +245,7 @@ skills:insert(createSkillForSpellIndexes('SwdTech', jobs!.Samurai, range(86, 93)
 skills:insert(createSkillForSpellIndexes('Blitz', jobs!.Monk, range(94, 101)))
 skills:insert(createSkillForSpellIndexes('Blue Magic', jobs!.BlueMage, range(140, 165)))
 skills:insert(createSkillForSpellIndexes('Luck', jobs!.Gambler, {126, 127, 128, 129, 130, 131, 255}))
-skills:insert(createSkillForSpellIndexes('Dance', jobs!.Dancer, range(102, 125)))
+skills:insert(createSkillForSpellIndexes('Geomancy', jobs!.Geomancer, range(102, 125)))
 skills:insert(createSkillForSpellIndexes('Summon', jobs!.Summoner, range(55, 81)))
 skills:insert(createSkillForSpellIndexes('Magitek', jobs!.Magitek, {132, 133, 134, 135, 136, 137, 138, 139}))
 

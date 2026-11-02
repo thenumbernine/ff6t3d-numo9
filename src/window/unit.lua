@@ -154,6 +154,7 @@ UnitWindow.refresh = |:|do
 								text = padright('('..jobLevel..') '..jobInfo.jp..': '..job.name, 10 + 6 + 6 + 4),	-- 10 letter names + 2 8x8 tiles x 3 chars wide ... plus 6 for the jp #
 								onDraw = |:, x, y, sel|do
 									drawJob(
+										ent,
 										job,
 										((jobWin.border.min.x + 1) << 3) + (20<<3) + ((y % 3) << 4),
 										y,
@@ -231,6 +232,7 @@ UnitWindow.refresh = |:|do
 						text = padright('('..jobLevel..') '..job.name, 10 + 6 + 4),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
 						onDraw = |:, x, y, sel|do
 							drawJob(
+								ent,
 								job,
 								((jobWin.border.min.x + 1) << 3) + (14<<3) + ((y % 3) << 4),
 								y,

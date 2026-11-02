@@ -188,21 +188,63 @@ local spritesForChars = {
 -- matches spritesForChars
 -- NOTICE this is only good for battle palettes
 local characterPaletteIndexes = require 'ff6.charstats'.characterPaletteIndexes
-
 local charStatsSrc = require 'ff6.charstats'.characterStats
+
+-- wait is this for charstast or for sprites?
+local jobsForChars = table{
+	'BlackMage',	-- 'terra',
+	'Thief',		-- 'locke',
+	'Samurai',		-- 'cyan',
+	'Ninja',		-- 'shadow',
+	'Engineer',		-- 'edgar',
+	'Monk',			-- 'sabin',
+	'RuneKnight',	-- 'celes',
+	'BlueMage',		-- 'strago',
+	'Artist',		-- 'relm',
+	'Gambler',		-- 'setzer',
+	'Geomancer',	-- 'mog',
+	'Trainer',		-- 'gau',
+	'Mime',			-- 'gogo',
+	'Berserker',	-- 'umaro',
+	'WhiteMage',	-- 'banon',
+	'HolyKnight',	-- 'leo',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+	'Knight',
+}
 
 local numChars = 0x2F
 local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	local sprite = spritesForChars[1+charIndex]
-
-	local job
-	for _,findjob in ipairs(jobs) do
-		if findjob.sprite == sprite then
-			job = findjob
-			break
-		end
-	end
---else trace('failed to find job for charBaselineStats #'..charIndex)
 
 	local ch = table.union(
 		{},
@@ -214,7 +256,7 @@ local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 			sprite = sprite,
 			move = 4,
 			jump = 3,
-			job = job,
+			job = jobs![jobsForChars![1+charIndex]],
 
 			-- equip fields are converted to items[] at bottom of items.lua
 		}
@@ -225,10 +267,12 @@ local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	ch.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
 	ch.paletteOffset = palIndex << 4
 
+--[[
 	if job then
 		job.palette = ch.palette
 		job.paletteOffset = ch.paletteOffset
 	end
+--]]
 
 	return ch
 end):setmetatable(nil)

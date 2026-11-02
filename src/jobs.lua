@@ -20,6 +20,7 @@ when you get Banon:
 	WhiteMage
 when you get Celes:
 	RuneKnight (Runic) ... makes the TunnelArm scene make more sense
+	TimeMage (time grey spells)
 when you get Shadow:
 	Ninja
 when you get Cyan:
@@ -46,7 +47,6 @@ WoR Umaro:
 WoR Gogo:
 	Mime
 
-Celes			TimeMage (time grey spells)
 Merchant		Oracle/Mystic (attribute grey spells)
 Soldier			Knight
 Soldier			Dragoon
@@ -139,48 +139,48 @@ local jobs = table{
 	-- phys
 
 	{
-		name='Knight',
-		sprite = 'soldier',
+		name = 'Knight',
+		--sprite = 'soldier',
 		primarySkill = 'Jump',
 		skills = {'X-Jump', 'Knight Rider'},	-- or TODO I could do Knight = weapon/armor breaks like FFT, and dragoon be jumping
 	},
 	{
-		name='Thief',
-		sprite = 'locke',
+		name = 'Thief',
+		--sprite = 'locke',
 		primarySkill = 'Steal',
 		skills = {'Capture', 'Raise Steal Rate'},
 	},
 	{
-		name='Monk',
-		sprite = 'sabin',
+		name = 'Monk',
+		--sprite = 'sabin',
 		primarySkill = 'Blitz',
 	},
 	{
-		name='Samurai',
-		sprite = 'cyan',
+		name = 'Samurai',
+		--sprite = 'cyan',
 		primarySkill = 'SwdTech',
 	},
 	{
-		name='Berzerker',
-		sprite = 'umaro',
+		name = 'Berserker',
+		--sprite = 'umaro',
 		skills = {'X-Fight'},
 		attributes = {'Berzerk'},
 	},
 	{
 		name = 'Ninja',
-		sprite = 'shadow',
+		--sprite = 'shadow',
 		primarySkill = 'Throw',
 		skills = {'Two Swords', 'Sniper Sight'},
 	},
 	{
 		name = 'Engineer',
-		sprite = 'edgar',
+		--sprite = 'edgar',
 		primarySkill = 'Tools',
 		skills = {},
 	},
 	{
-		name='HolyKnight',
-		sprite = 'leo',
+		name = 'HolyKnight',
+		--sprite = 'leo',
 		primarySkill = 'Shock',
 		skills = {'Raise Phys Damage', 'Raise Magic Damage'},
 	},
@@ -188,130 +188,129 @@ local jobs = table{
 	-- alt
 
 	{
-		name='Chemist',
-		sprite = 'merchant',
+		name = 'Chemist',
+		--sprite = 'merchant',
 		primarySkill = 'Item',
 	},
 	{
-		name='BlueMage',
-		sprite = 'strago',
+		name = 'BlueMage',
+		--sprite = 'strago',
 		primarySkill = 'Blue Magic',
 	},
 	{
-		name='Artist',
-		sprite = 'relm',
+		name = 'Artist',
+		--sprite = 'relm',
 		primarySkill = 'Sketch',
 		skills = {'Control'},
 	},
 	{
-		name='Trainer',
-		sprite = 'gau',
+		name = 'Trainer',
+		--sprite = 'gau',
 		primarySkill = 'Rage',
 		skills = {'Leap', 'Raise Vigor'},
 	},
 	{
-		name='Gambler',
-		sprite = 'setzer',
+		name = 'Gambler',
+		--sprite = 'setzer',
 		primarySkill = 'Luck',
 		skills = {'GP Rain'},	 -- heh, heh, golden shower ....
 	},
 	{
-		name='Dancer',
-		sprite = 'mog',
-		primarySkill = 'Dance',
+		name = 'Dancer',
+		--sprite = 'mog',
+--		primarySkill = 'Dance',
 	},
 	{
-		name='Mime',
-		sprite = 'gogo',
+		name = 'Mime',
+		--sprite = 'gogo',
 		primarySkill = 'Mimic',
 	},
 
 	-- magic
 
 	{
-		name='BlackMage',
-		sprite = 'terra',
+		name = 'BlackMage',
+		--sprite = 'terra',
 		primarySkill = 'Black Magic',
 	},
 	{
-		name='WhiteMage',	-- banon
-		sprite = 'banon',
+		name = 'WhiteMage',	-- banon
+		--sprite = 'banon',
 		primarySkill = 'White Magic',
 		skills = {'Health'},
 	},
 	{
-		name='TimeMage',
-		sprite = 'celes',
+		name = 'TimeMage',
+		--sprite = 'celes',
 		primarySkill = 'Time Magic',
 		skills = {'Runic'},	-- "Time Magic"
 	},
 	{
-		name='Oracle',		-- merchant
-		sprite = 'merchant',
+		name = 'Oracle',		-- merchant
+		--sprite = 'merchant',
 		primarySkill = 'Grey Magic',
 	},
 	{
-		name='Summoner',		-- kefka
-		sprite = 'kefka',
+		name = 'Summoner',		-- kefka
+		--sprite = 'kefka',
 		primarySkill = 'Summon',
 		skills = {'Spells Cost Half'},
 	},
 
---[[
 	{
-		name='Geomancer',
-		sprite = 'mog',
+		name = 'Geomancer',
+		--sprite = 'mog',
 		primarySkill = 'Geomancy',
 	},
---]]
---[[
 	{
-		name='Dragoon',
-		sprite = 'soldier',
+		name = 'Dragoon',
+		--sprite = 'soldier',
 		primarySkill = 'Jump',
 	},
---]]
---[[
 	{
-		name='Archer',
-		sprite = '...',
-		primarySkill = '...',
+		name = 'Archer',
+		--sprite = '...',
+--		primarySkill = '...',
 	},
---]]
---[[
 	{
-		name='RuneKnight',
-		sprite = 'celes',
+		name = 'RuneKnight',
+		--sprite = 'celes',
 		primarySkill = 'Runic',
 	},
---]]
-
 
 	-- joke
 
 	{
-		name='Imp',			-- imp
-		sprite = 'imp',
-		attributes={'Imp'},
+		name = 'Imp',			-- imp
+		--sprite = 'imp',
+		attributes = {'Imp'},
 	},
 	{
-		name='Esper',		-- morphed terra
-		sprite = 'morphed_terra',
+		name = 'Esper',		-- morphed terra
+		--sprite = 'morphed_terra',
 		primarySkill = 'Morph',
 		skills = {'Spells Cost One'},
 	},
 	{
-		name='Ghost',		-- ghost
-		sprite = 'ghost',
+		name = 'Ghost',		-- ghost
+		--sprite = 'ghost',
 		primarySkill = 'Possess',
 		undead=true,
 	},
 	{
-		name='Magitek',
-		sprite = 'leo',	-- sprite plz?
+		name = 'Magitek',
+		--sprite = 'leo',	-- sprite plz?
 		primarySkill = 'Magitek',
 	},
 }:mapi(|jobDesc| (Job:subclass(jobDesc))):setmetatable(nil)
+
+local characterPaletteIndexes = require 'ff6.charstats'.characterPaletteIndexes
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+for i,job in ipairs(jobs) do
+	local palIndex = 7 & characterPaletteIndexes![i]
+	job.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
+	job.paletteOffset = palIndex << 4
+end
 
 applyNamedFields(jobs)
 
