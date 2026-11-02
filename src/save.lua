@@ -29,7 +29,7 @@ local numTimers = 4
 
 -- save the number here separately so i have to manually update this,
 -- so that adding new jobs doesn't automatically corrupt save files
-local numJobsSaved = 24
+local numJobsSaved = 28
 
 -- same as jobs, hardcode the # here so i don't accidentally bump it and corrupt the files
 local numSkillsSaved = 573
@@ -269,7 +269,7 @@ xpcall(||do
     {
       name="jobInfo",
       ofs=0,
-      count=24,
+      count=28,
       fields={
         {name="jp", ofs=0, size=2},
         {name="jpTotal", ofs=2, size=2},
@@ -277,11 +277,11 @@ xpcall(||do
       size=4,
     },
   },
-  size=96,
+  size=112,
 },
 {
   name="skillsUnlocked",
-  ofs=7926,
+  ofs=8438,
   count=32,
   fields={
     {
@@ -296,7 +296,7 @@ xpcall(||do
   },
   size=72,
 },
-{name="done", ofs=10230, size=0},
+{name="done", ofs=10742, size=0},
 -- END AUTOGEN --
 
 		}
@@ -899,6 +899,9 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 		for i=1,Client.maxTeamSize do
 			reportstructbegin('entJobInfo', Client.maxTeamSize)
 			local ent = self.ents[i]
+			if numJobsSaved ~= #jobs then
+				print('!!! WARNING !!! only saving '..numJobsSaved..' out of '..#jobs..' jobs')
+			end
 			for j=1,numJobsSaved do
 				reportstructbegin('jobInfo', numJobsSaved)
 				local job = jobs[j]

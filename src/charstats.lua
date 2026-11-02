@@ -192,22 +192,22 @@ local charStatsSrc = require 'ff6.charstats'.characterStats
 
 -- wait is this for charstast or for sprites?
 local jobsForChars = table{
-	'BlackMage',	-- 'terra',
-	'Thief',		-- 'locke',
-	'Samurai',		-- 'cyan',
-	'Ninja',		-- 'shadow',
-	'Engineer',		-- 'edgar',
-	'Monk',			-- 'sabin',
-	'RuneKnight',	-- 'celes',
-	'BlueMage',		-- 'strago',
-	'Artist',		-- 'relm',
-	'Gambler',		-- 'setzer',
-	'Geomancer',	-- 'mog',
-	'Trainer',		-- 'gau',
-	'Mime',			-- 'gogo',
-	'Berserker',	-- 'umaro',
-	'WhiteMage',	-- 'banon',
-	'HolyKnight',	-- 'leo',
+	'BlackMage',	-- terra	pal 2
+	'Thief',		-- locke	pal 1
+	'Samurai',		-- cyan		pal 4
+	'Ninja',		-- shadow	pal 4
+	'Engineer',		-- edgar	pal 0
+	'Monk',			-- sabin	pal 0
+	'RuneKnight',	-- celes	pal 0
+	'BlueMage',		-- strago	pal 3
+	'Artist',		-- relm		pal 3
+	'Gambler',		-- setzer	pal 4
+	'Geomancer',	-- mog		pal 5
+	'Trainer',		-- gau		pal 3
+	'Mime',			-- gogo		pal 3
+	'Berserker',	-- umaro	pal 5
+	'WhiteMage',	-- banon	pal 3
+	'HolyKnight',	-- leo		pal 0
 	'Knight',
 	'Knight',
 	'Knight',

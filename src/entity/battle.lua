@@ -257,7 +257,7 @@ BattleEnt.init = |:,args|do
 	}
 --]]
 	self.jobInfo = args.jobInfo or {}
-	-- [[ prep all jobs immediately or nah?
+	--[[ prep all jobs immediately or nah?
 	-- I think it is FFT rules to populate a job with 100-200 random jp when it is first usable
 	for _,job in ipairs(jobs) do
 		--self.jobInfo[job.name] ??= {}

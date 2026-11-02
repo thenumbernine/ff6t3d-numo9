@@ -1,6 +1,7 @@
 local range = require 'ext.range'
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
+local fork = require 'util'.fork
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 
 -- the event script glue layer and battle script glue layer have some overlaps...
@@ -646,6 +647,21 @@ mapFlagIndex.falconFlags = mapFlagIndex.falcon_terra
 mapFlagIndex.blackjackFlags = mapFlagIndex.blackjack_terra
 mapFlagIndex.timer = mapFlagIndex.timer1
 
+local unlockJob=|jobName|do
+	for i=1,14 do
+		client.ents[i]:getJobInfo(jobName).unlocked = true
+	end
+
+	fork(||do
+		local Window = require 'window'
+		Window{
+			client = self.client,
+			lines = {'Unlocked Job: '..jobName},
+			ok = |:| self:close(),
+		}
+	end)
+end
+
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
 mapFlagSet = |flagIndex, value, silent|do
@@ -679,81 +695,47 @@ end
 	if value then
 		if flagIndex == mapFlagIndex!.charAvail_terra then
 			-- got terra? unlock BlackMage and Chemist
-			for i=1,14 do
-				client.ents[i]:getJobInfo'BlackMage'.unlocked = true
-				client.ents[i]:getJobInfo'Chemist'.unlocked = true
-			end
+			unlockJob'BlackMage'
+			unlockJob'Chemist'
 		elseif flagIndex == mapFlagIndex!.charAvail_locke then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Thief'.unlocked = true
-				client.ents[i]:getJobInfo'Archer'.unlocked = true
-			end
+			unlockJob'Thief'
+			unlockJob'Archer'
 		elseif flagIndex == mapFlagIndex!.charAvail_edgar then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Engineer'.unlocked = true
-				client.ents[i]:getJobInfo'Knight'.unlocked = true
-			end
+			unlockJob'Engineer'
+			unlockJob'Knight'
 		elseif flagIndex == mapFlagIndex!.charAvail_sabin then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Monk'.unlocked = true
-			end
+			unlockJob'Monk'
 		elseif flagIndex == mapFlagIndex!.ReturnersHideout_BanonJoined then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'WhiteMage'.unlocked = true
-			end
+			unlockJob'WhiteMage'
 		elseif flagIndex == mapFlagIndex!.charAvail_celes then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'TimeMage'.unlocked = true
-				client.ents[i]:getJobInfo'RuneKnight'.unlocked = true
-			end
+			unlockJob'TimeMage'
+			unlockJob'RuneKnight'
 		elseif flagIndex == mapFlagIndex!.charAvail_shadow then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Ninja'.unlocked = true
-			end
+			unlockJob'Ninja'
 		elseif flagIndex == mapFlagIndex!.charAvail_cyan then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Samurai'.unlocked = true
-				client.ents[i]:getJobInfo'Dragoon'.unlocked = true
-			end
+			unlockJob'Samurai'
+			unlockJob'Dragoon'
 		elseif flagIndex == mapFlagIndex!.charAvail_gau then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Trainer'.unlocked = true
-				--client.ents[i]:getJobInfo'BeastMaster'.unlocked = true
-			end
+			unlockJob'Trainer'
+			--unlockJob'BeastMaster'
 		elseif flagIndex == mapFlagIndex!.charAvail_setzer then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Gambler'.unlocked = true
-			end
+			unlockJob'Gambler'
 		elseif flagIndex == mapFlagIndex!.Narshe_afterKefkaBattle then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Summoner'.unlocked = true
-			end
+			unlockJob'Summoner'
 		elseif flagIndex == mapFlagIndex!.charAvail_mog then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Dancer'.unlocked = true
-				client.ents[i]:getJobInfo'Geomancer'.unlocked = true
-			end
+			unlockJob'Dancer'
+			unlockJob'Geomancer'
 		elseif flagIndex == mapFlagIndex!.Thamasa_StragoAndRelmNamed then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'BlueMage'.unlocked = true
-			end
+			unlockJob'BlueMage'
 		elseif flagIndex == mapFlagIndex!.EsperCave_Ultros then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Artist'.unlocked = true
-				client.ents[i]:getJobInfo'Oracle'.unlocked = true
-			end
+			unlockJob'Artist'
+			unlockJob'Oracle'
 		elseif flagIndex == mapFlagIndex!.Thamasa_LeosGrave then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'HolyKnight'.unlocked = true
-			end
+			unlockJob'HolyKnight'
 		elseif flagIndex == mapFlagIndex!.charAvail_umaro then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Berserker'.unlocked = true
-			end
+			unlockJob'Berserker'
 		elseif flagIndex == mapFlagIndex!.charAvail_umaro then
-			for i=1,14 do
-				client.ents[i]:getJobInfo'Mime'.unlocked = true
-			end
+			unlockJob'Mime'
 		end
 		-- Calculator
 	end
@@ -1579,7 +1561,7 @@ end
 	and newStage.originalName
 	then
 		-- popup window, show the name, close it after a while, don't interfere with input...
-		require 'util'.fork(||do
+		fork(||do
 			local Window = require 'window'
 			local win = Window{
 				client = client,
