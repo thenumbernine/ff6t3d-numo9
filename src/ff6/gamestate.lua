@@ -51,7 +51,7 @@ mapFlagBytes = {}
 
 -- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
 mapFlagIndex = {
-	intro_terra = 1,	-- 1 is used for intro tritoch
+	intro_terra = 1,	-- set in arvis' house when you regain control
 	intro_locke = 3,
 	intro_edgar = 4,
 	intro_sabin = 5,
@@ -654,9 +654,11 @@ local unlockJob=|jobName|do
 
 	fork(||do
 		local Window = require 'window'
+		local s = 'Unlocked Job: '..jobName
+print(s)
 		Window{
-			client = self.client,
-			lines = {'Unlocked Job: '..jobName},
+			client = client,
+			lines = {s},
 			ok = |:| self:close(),
 		}
 	end)
@@ -693,13 +695,13 @@ end
 	-- at certain story points unlock certain jobs
 	-- (wouldn't hurt to popup dialog and announce they are unlocked too...)
 	if value then
-		if flagIndex == mapFlagIndex!.charAvail_terra then
+		--if flagIndex == mapFlagIndex!.charAvail_terra then	-- when the intro cutscene starts
+		if flagIndex == mapFlagIndex!.intro_terra then			-- in Arvis' house when you are finally given control
 			-- got terra? unlock BlackMage and Chemist
 			unlockJob'BlackMage'
 			unlockJob'Chemist'
-		elseif flagIndex == mapFlagIndex!.charAvail_locke then
+		elseif flagIndex == mapFlagIndex!.charAvail_locke then	-- right as Locke walks in the door
 			unlockJob'Thief'
-			unlockJob'Archer'
 		elseif flagIndex == mapFlagIndex!.charAvail_edgar then
 			unlockJob'Engineer'
 			unlockJob'Knight'
@@ -712,6 +714,7 @@ end
 			unlockJob'RuneKnight'
 		elseif flagIndex == mapFlagIndex!.charAvail_shadow then
 			unlockJob'Ninja'
+			unlockJob'Archer'
 		elseif flagIndex == mapFlagIndex!.charAvail_cyan then
 			unlockJob'Samurai'
 			unlockJob'Dragoon'

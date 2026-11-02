@@ -258,7 +258,7 @@ doAttack = |attackIndex|do
 
 	-- TODO battle:aiBehavior_moveToAndAttackTargets(getTargetIter(nextAttackTargets))
 
-	local performSkill = |tile, enemy|do
+	local go = |tile, enemy|do
 		--local skills = require 'skills'
 -- TODO what about spell targetting...
 -- especially Escape / targets-self spells ...
@@ -283,13 +283,13 @@ doAttack = |attackIndex|do
 	-- otherwise just do a counterattack?
 	-- only counterattack if our charge timer is full/done?
 	if ctx()!.call == 'act' then
-		battle:aiBehavior_moveAndRun(ent, performSkill)
+		battle:aiBehavior_moveAndRun(ent, go)
 	else
 		-- counterattack?
 		local attacker = ctx().attacker	-- optional for react() only
 		-- will attacker always be there?
 		if attacker then
-			performSkill(attacker.standPos, attacker)
+			go(attacker.standPos, attacker)
 		end
 	end
 end
@@ -323,20 +323,20 @@ print('useItem', ...)
 	local battle = ctx()!.battle
 	local ent = ctx()!.currentEnt
 
-	local performSkill = |tile, enemy|do
+	local go = |tile, enemy|do
 		battle:userItemOnTile(ent, item, tile)
 		ent.acted = true
 	end
 
 	-- and TODO allow this to target self/friendlies for items
 	if ctx()!.call == 'act' then
-		battle:aiBehavior_moveAndRun(ent, performSkill)
+		battle:aiBehavior_moveAndRun(ent, go)
 	else
 		-- counterattack?
 		local attacker = ctx().attacker	-- optional for react() only
 		-- will attacker always be there?
 		if attacker then
-			performSkill(attacker.standPos, attacker)
+			go(attacker.standPos, attacker)
 		end
 	end
 end

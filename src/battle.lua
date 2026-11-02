@@ -319,7 +319,7 @@ print('Battle.checkEndBattle '..tostring(ent.name)..' gave common drop '..tostri
 		end
 	end
 
---[[ now giving it per-action
+--[[ don't give at end of battle anymore.  now giving it per-action
 	if self.jpGiven and self.jpGiven > 0 then
 		self:tellClients(self.winningClients, 'Got '..self.jpGiven..' JP!', true)
 		for _,ent in ipairs(self.winningEnts) do
@@ -675,103 +675,6 @@ end
 -- keep track of recursion / don't allow counters to counters
 Battle.entPerformSkillDepth = 0
 
---[[
-skillInst
-	ent = BattleEnt who is responding
-	actingEnt = ent that performed the action
-	...the rest match those passed to action:performSkill()
---]]
-Battle.entPerformSkillPreResponse = |:, skillInst|
-	-- basic premise: get a response.  if it's cancel then bail out early.
-	skillInst!.ent:getAttributeMethodValue('performSkillPreResponse', skillInst)
-
--- skillInst are same as with entPerformSkillPreResponse
-Battle.entPerformSkillPostResponse = |:, skillInst|
-	skillInst!.ent:getAttributeMethodValue('performSkillPostResponse', skillInst)
-
-
---[[
-used to be Battle:unitPerformAction
-now it blocks.
-calls skill:performSkill
---]]
-Battle.performSkill = |:, skillInst| do
---print('Battle.performSkill')
-	local ent = skillInst!.ent
-	local tile = skillInst!.tile:clone()
-
-	self.entPerformSkillDepth += 1
-
-	ent:lookAt(tile + .5)
-
-	local reactionResponse
-	for _,reactingEnt in ipairs(self.ents) do
-		if not reactingEnt.hidden
-		and not reactingEnt:hasAttribute'RemovedFromBattle'
-		then
-			-- can people counter their own abilities?
-			-- sure!
-			-- but the real question is ... order precedence?
-			-- how about (TODO) using CT rather than just cycling through armies/ents
-			-- and then, cycle through each ent's attributes in (priority) order
-			-- if it returns non-nil then we no longer process this ents attributes
-			-- if it returns the string 'cancel' specifically then cancel the action
-			local reactSkilInst = skillInst:clone()
-			reactSkilInst.actingEnt = ent
-			reactSkilInst.ent = reactingEnt
-			reactionResponse = self:entPerformSkillPreResponse(reactSkilInst)
-			if reactionResponse == 'cancel' then break end
-		end
-		if reactionResponse == 'cancel' then break end
-	end
-
-	-- TODO make sure the skill is counted as run even if a counter cancels it (runic, hamedo, etc)
-	local menuResponse
-	if reactionResponse ~= 'cancel' then
---print('calling skill:performSkill...')
-		local skillPerformSkillResponse = skillInst:performSkill()
---print('Battle.performSkill skillPerformSkillResponse', skillPerformSkillResponse)
-		if skillPerformSkillResponse == 'cancel' then
-			menuResponse = 'cancel'
---print('Battle.performSkill setting menuRespons', menuResponse)
-		end
-	end
-
-	-- if we're at the bottom of our recursion stack ...
-	if self.entPerformSkillDepth == 1 then
-		-- push/pop again
-
-		for _,reactingEnt in ipairs(self.ents) do
-			if not reactingEnt.hidden
-			and not reactingEnt:hasAttribute'RemovedFromBattle'
-			then
-				local reactSkilInst = skillInst:clone()
-				reactSkilInst.actingEnt = ent
-				reactSkilInst.ent = reactingEnt
-				reactionResponse = self:entPerformSkillPostResponse(reactSkilInst)
-				if reactionResponse == 'cancel' then break end
-			end
-			if reactionResponse == 'cancel' then break end
-		end
-
-		-- now that the skill is done, clear any flags (i.e. 'tookdamage')
-		for _,ent in ipairs(self.ents) do
-			ent.tookDamage = nil
-		end
-		-- TODO battleRefreshUnitWin maybe
-	end
-
-	self.entPerformSkillDepth -= 1
-
-	-- let the client asking to do a skill know if the menu cancelled
-	-- TODO don't mix up reactionResponse == cancel with menuResponse == cancel
-	-- or do? are they the same?
-	if menuResponse == 'cancel' then
---print('Battle.performSkill returning menuResponse', menuResponse)
-		return menuResponse
-	end
-end
-
 Battle.chooseRandomAction = |:|do
 	local ent = self.currentEnt
 	coroutine.yield()
@@ -858,7 +761,10 @@ end
 			end
 			--]]
 
-			self:performSkill(skillInst)
+			-- run1 is choosing subskills
+			-- run2 is choosing tile
+			-- run3 is handling any pre and post responses
+			self:run3(skillInst)
 
 			-- this is coroutines' downfall:
 			-- if we call endTurn beforehand in any of those functions ... then we gotta check explicitly here
@@ -873,7 +779,7 @@ end
 					'battleSetHiliteTiles',
 					serverConn:validateBattleIndex(self),
 					nil,
-					nil
+					src/ff6/monster-battle-script-env.luasrc/ff6/monster-battle-script-env.luanil
 				}
 			end
 			--]]
@@ -1233,7 +1139,7 @@ Battle.entGetPotentialActions = |:,ent|do
 		local skill = ent[skillField]
 		if skill
 		and skill.type == 'active'	-- yeah this?
-		and skill.performSkill
+		--and skill.performSkill
 		then
 			usableSkills:insertUnique(skill)
 		end
@@ -1300,7 +1206,7 @@ Battle.attackTile = |:, skillInst|do
 		then
 			local skillInst = skills.Fight{ent=ent}
 			skillInst.tile = attacker.standPos
-			self:performSkill(skillInst)
+			skillInst:run3()	-- run3 = handle pre and post responses
 		end
 	end
 
@@ -1391,7 +1297,7 @@ Battle.castSpellHandleFightOrSpecial = |:,skillInst|do
 			setmetatable(skillInst, skills.Fight)
 		end
 
-		self:performSkill(skillInst)
+		skillInst:run3()	-- run3 = handle pre and post responses
 		return true
 	end
 end

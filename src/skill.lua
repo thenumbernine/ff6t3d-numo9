@@ -191,12 +191,12 @@ Skill.run2 = |:,args|do
 			-- which then called Battle:entPerformActionInMenu
 			-- which then called Battle:entPerformActionNewThread
 			fork(||do
-				-- which then called Battle:entPerformAction .. which I renamed to Battle:performSkill
+				-- which then called Skill.run3
 				-- which then called netcom battleCurrentEntPerformedAction
 
 				-- have a unit act via a skill object
 				-- maybe performSkil should set .acted? idk...
-				local battlePerformSkillResponse = battle:performSkill(self)
+				local battlePerformSkillResponse = self:run3()
 
 --print('client turn battlePerformSkillResponse', battlePerformSkillResponse)
 				if battlePerformSkillResponse == 'cancel' then
@@ -208,6 +208,90 @@ Skill.run2 = |:,args|do
 		end,
 	}
 end
+
+--[[
+handles pre-response and post-response
+--]]
+Skill.run3 = |:| do
+--print('Skill.run3')
+	local ent = self!.ent
+	local tile = self!.tile:clone()
+	local battle = self!.battle
+
+	battle.entPerformSkillDepth += 1
+
+	ent:lookAt(tile + .5)
+
+	local reactionResponse
+	for _,reactingEnt in ipairs(battle.ents) do
+		if not reactingEnt.hidden
+		and not reactingEnt:hasAttribute'RemovedFromBattle'
+		then
+			-- can people counter their own abilities?
+			-- sure!
+			-- but the real question is ... order precedence?
+			-- how about (TODO) using CT rather than just cycling through armies/ents
+			-- and then, cycle through each ent's attributes in (priority) order
+			-- if it returns non-nil then we no longer process this ents attributes
+			-- if it returns the string 'cancel' specifically then cancel the action
+			local reactSkillInst = self:clone()
+			reactSkillInst.actingEnt = ent
+			reactSkillInst.ent = reactingEnt
+			reactionResponse = ent:getAttributeMethodValue('performSkillPreResponse', reactSkillInst)
+			if reactionResponse == 'cancel' then break end
+		end
+		if reactionResponse == 'cancel' then break end
+	end
+
+	-- TODO make sure the skill is counted as run even if a counter cancels it (runic, hamedo, etc)
+	local menuResponse
+	if reactionResponse ~= 'cancel' then
+--print('calling Skill:performSkill...')
+		local skillPerformSkillResponse = self:performSkill()
+
+--print('Skill.run3 skillPerformSkillResponse', skillPerformSkillResponse)
+		if skillPerformSkillResponse == 'cancel' then
+			menuResponse = 'cancel'
+--print('Skill.run3 setting menuRespons', menuResponse)
+		end
+	end
+
+	-- if we're at the bottom of our recursion stack ...
+	if battle.entPerformSkillDepth == 1 then
+		-- push/pop again
+
+		for _,reactingEnt in ipairs(battle.ents) do
+			if not reactingEnt.hidden
+			and not reactingEnt:hasAttribute'RemovedFromBattle'
+			then
+				local reactSkillInst = self:clone()
+				reactSkillInst.actingEnt = ent
+				reactSkillInst.ent = reactingEnt
+				reactionResponse = ent:getAttributeMethodValue('performSkillPostResponse', reactSkillInst)
+				if reactionResponse == 'cancel' then break end
+			end
+			if reactionResponse == 'cancel' then break end
+		end
+
+		-- now that the skill is done, clear any flags (i.e. 'tookdamage')
+		for _,ent in ipairs(battle.ents) do
+			ent.tookDamage = nil
+		end
+		-- TODO battleRefreshUnitWin maybe
+	end
+
+	battle.entPerformSkillDepth -= 1
+
+	-- let the client asking to do a skill know if the menu cancelled
+	-- TODO don't mix up reactionResponse == cancel with menuResponse == cancel
+	-- or do? are they the same?
+	if menuResponse == 'cancel' then
+--print('Skill.run3 returning menuResponse', menuResponse)
+		return menuResponse
+	end
+end
+
+
 
 -- returns {horz, vert} the range of the spell
 Skill.getTargetRange = |:| table.union({}, self.range or {0,0})

@@ -1387,7 +1387,8 @@ waitForFade = ||do
 	fadeThread = nil
 end
 
-clearOverlay = ||'clearOverlay'
+-- cmd $a2 - clear overlay tiles ... what does it mean by overlay?  layer3? sprites? z-level?
+clearOverlay = ||print'clearOverlay'
 
 -- arg is 242-248 ... aka 0xf2-0xf8 ... hmm
 shakeScreen = |arg|do

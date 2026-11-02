@@ -124,6 +124,7 @@ BattleWindow.refresh = |:|do
 
 						currentEnt.acted = true
 
+						-- TODO only give it upon end-of-action and only if it hit anyone
 						local jp = 5 * ((battle.jpGiven or 0) + 1)	-- how much jp?
 						currentEnt:addJP(jp, currentEnt.job)
 

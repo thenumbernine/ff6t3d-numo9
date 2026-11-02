@@ -1106,11 +1106,11 @@ BattleEnt.addJP = |:, deltaJP, targetJob| do
 
 				fork(||do
 					local Window = require 'window'
+					local s = (self.name or '')..' '..(job.name or '')..' is now level '..jobNewLevel..'!'
+print(s)
 					Window{
 						client = self.client,
-						lines = {
-							(self.name or '')..' '..(job.name or '')..' is now level '..jobNewLevel..'!',
-						},
+						lines = {s},
 						ok = |:| self:close(),
 					}
 				end)
