@@ -1500,14 +1500,9 @@ end
 
 Battle.stealFrom = |:, skillInst|do
 	local target = skillInst.targetEnt
-	local thief = skillInst.ent
 
 	local targetClient = target?.army?.client
-	local thiefClient = thief?.army?.client
-	if not thiefClient then
-print('thief had no client - returning')
-		return
-	end
+	local thiefClient = skillInst.client
 
 	-- if the monster doesn't have any items then bail ...
 	local targetItems = table()
@@ -1528,7 +1523,7 @@ print('Battle.stealFrom - target has no items')
 
 	-- TODO check target.rareSteal, target.commonSteal
 
-	local chance = thief:stat'level' - target:stat'level' + 50
+	local chance = skillInst.ent:stat'level' - target:stat'level' + 50
 print('Battle.stealFrom chance', chance)
 	if chance < 0 then
 print('Battle.stealFrom chance is negative')
@@ -1537,7 +1532,7 @@ print('Battle.stealFrom chance is negative')
 	end
 
 	if chance < 128 then
-		chance = thief:getAttributeMethodModifier{method='modifyStealRate', value=chance}
+		chance = skillInst.ent:getAttributeMethodModifier{method='modifyStealRate', value=chance}
 print('Battle.stealFrom modified chance', chance)
 		if chance == false then
 			self:tellAllClients("couldn't steal!")
@@ -1599,7 +1594,7 @@ print("Battle.stealFrom couldn't steal!")
 	end
 
 	-- and say something too
-	thief:runAnim'attack'
+	skillInst.ent:runAnim'attack'
 
 	local targetedEnts = table{target}
 	local hitEnts = table{target}
@@ -1611,7 +1606,7 @@ print("Battle.stealFrom couldn't steal!")
 	self:handleAIReact{
 		skillInst = skillInst,
 		skillName = 'Steal',	-- TODO capture as well?
-		attacker = thief,	-- skillInst.ent
+		attacker = skillInst.ent,
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,
 	}

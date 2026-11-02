@@ -119,9 +119,9 @@ mapFlagIndex = {
 	Nikeah_CyanAndHooker = 67,
 	Nikeah_travelToNarshe = 68,
 	Narshe_after3fork = 69,
-	Narshe_afterKefkaBattle = 70,
+	Narshe_afterKefkaBattle = 70,	--  only set once in event-script, never read
 	Narshe_followTerra = 71,
-	FigaroCastle_gotEdgar = 72,	-- "SabinWandering" in everything8215/ff6tools, but seems this is the determining whether we have access to "go to kohlingen?"
+	FigaroCastle_gotEdgar = 72,	-- "SabinWandering" in everything8215/ff6tools, but seems this is the determining whether we have access to "go to kohlingen?" ... maybe it's can-wander and can-go-to-kohlingen?
 	FigaroCastle_EdgarAndSabin = 73,
 	SouthFigaro_SabinAndDuncansWife = 74,
 	Kohlingen_Rachel = 75,
@@ -292,10 +292,12 @@ mapFlagIndex = {
 	NarsheCaves_3Way_DoBattle = 303,
 	NarsheGuards4 = 304,
 	NarsheGuards5 = 305,
-
+	Narshe_KefkaBattle_Started = 306,	-- only used in map22
 	somethingAboutSavePoints_307 = 307,
 	howToRideChocobo = 308,
 	Narshe_Whelk = 309,
+
+	Narshe_afterKefkaBattle2 = 313,	-- set same as 70, only used in map22, but this is read in map22 start
 
 	-- 318-328 are used by kefka narshe battle soldier npcs 9-20
 	Narshe_KefkaBattle_Soldier1 = 318,
@@ -571,6 +573,8 @@ mapFlagIndex = {
 	-- hmm
 	npcAlwaysOn = 768,
 
+	-- 797 is set to false after the narshe-kefka battle ends & you're in Arvis's house ... also in map109 & map110
+
 	falcon_terra = 904,
 	falcon_locke = 905,
 	falcon_shadow = 906,
@@ -623,6 +627,20 @@ mapFlagIndex = {
 	NarsheCaves_3Way_EvilNPC5 = 1550,
 	NarsheCaves_3Way_EvilNPC6 = 1551,
 	--NarsheCaves_3Way_something = 1552, -- = true upon segment start
+
+	--maybe for name collision's sake I should separate NPC flags and event flags?
+	Narshe_KefkaBattle_Soldier12Alive = 1564,
+	Narshe_KefkaBattle_Soldier1Alive = 1565,
+	Narshe_KefkaBattle_Soldier2Alive = 1566,
+	Narshe_KefkaBattle_Soldier3Alive = 1567,
+	Narshe_KefkaBattle_Soldier4Alive = 1568,
+	Narshe_KefkaBattle_Soldier5Alive = 1569,
+	Narshe_KefkaBattle_Soldier6Alive = 1570,
+	Narshe_KefkaBattle_Soldier7Alive = 1571,
+	Narshe_KefkaBattle_Soldier8Alive = 1572,
+	Narshe_KefkaBattle_Soldier9Alive = 1573,
+	Narshe_KefkaBattle_Soldier10Alive = 1574,
+	Narshe_KefkaBattle_Soldier11Alive = 1575,
 
 	Narshe_GuardsAtFrontEntrance = 1578,
 
@@ -705,7 +723,7 @@ end
 			unlockJob'Chemist'
 		elseif flagIndex == mapFlagIndex!.charAvail_locke then	-- right as Locke walks in the door
 			unlockJob'Thief'
-		elseif flagIndex == mapFlagIndex!.charAvail_edgar then
+		elseif flagIndex == mapFlagIndex!.charAvail_edgar then	-- init and avail is same time, when Kefka goes to visit Edgar
 			unlockJob'Engineer'
 			unlockJob'Knight'
 		elseif flagIndex == mapFlagIndex!.charAvail_sabin then

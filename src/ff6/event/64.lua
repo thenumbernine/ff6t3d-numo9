@@ -101,7 +101,7 @@ map.npc[10]=||do
 	objIncHP(4, math.huge)
 	objIncMP(4, math.huge)
 	objStatusAnd(4, 0x0000)
-	mapFlagSet(756, true)
+	mapFlagSet(756, true)	-- charAvail_edgar
 	charSetParty(4, 1)
 	objOptEquip(4)
 	eventBattle{eventBattleOptionsIndex=84, background=55}

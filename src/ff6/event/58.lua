@@ -49,8 +49,8 @@ map.npc[0]=||do
 		objIncHP(4, math.huge)
 		createObj(4)
 		charSetParty(4, 1)
-		mapFlagSet(740, true)
-		mapFlagSet(756, true)
+		mapFlagSet(740, true)	-- charInit_edgar
+		mapFlagSet(756, true)	-- charAvail_edgar
 		objSetVisible(0, false)
 		partySetChars(4, 255, 255, 255)
 		charSetParty(0, 0)

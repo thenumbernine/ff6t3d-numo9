@@ -292,6 +292,8 @@ skills:insert(Skill:subclass{
 	job = jobs!.Engineer,
 	type = 'active',
 	price = 300,
+	canUseSubSkill = canUseItemSkill,	-- grey out missing
+	--canSeeSubSkill = canUseItemSkill,	-- hide missing
 	subskills =
 		-- put autocrossbow first
 		table{170, 163, 164, 165, 166, 167, 168, 169}
@@ -334,7 +336,7 @@ skills:insert(Skill:subclass{
 				-- TODO HERE filter out calc's missed from hitEnts
 
 				if #hitEnts > 0 then
-					self:showGiveJP(skillInst)
+					self.battle:showGiveJP(self)
 				end
 
 				-- run any AI counters
@@ -350,8 +352,6 @@ skills:insert(Skill:subclass{
 				}
 			end,
 		}),
-	--canUseSubSkill = canUseItemSkill,	-- grey out missing
-	canSeeSubSkill = canUseItemSkill,	-- hide missing
 })
 
 skills:insert(Skill:subclass{
