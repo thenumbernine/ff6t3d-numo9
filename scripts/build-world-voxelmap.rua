@@ -1029,14 +1029,14 @@ do
 	print("gen region", regionIndex, "with orientation", region.rot)
 	for j=0,255 do
 		for i=0,255 do
-			local srcindex = tc8(i, j)
-			local battleProps = battlemap[srcindex]
-			local tileProps = tilepropmap + srcindex
 
-			local x,y,z, srctile = i, j, 0
+			local x,y,z = i, j, 0
 
 			-- read our srctile from the section remapper
-			srctile = srctile or map0tiles[srcindex]
+			local srci = i
+			local srcj = 255-j
+			local srcindex = tc8(srci, srcj)
+			local srctile = map0tiles[srcindex]
 
 			-- convert ff6's 44 tile to numo9's 55 tile
 			local tile55 = tc5(srctile&0xf, (srctile>>4)&0xf)
@@ -1054,7 +1054,7 @@ do
 			local normal = region.normal
 			local alt = 0
 			-- how come gen.alt modifies vox ....
-			alt = gen.alt(i, j, i, j, vox, region)
+			alt = gen.alt(i, j, srci, srcj, vox, region)
 			alt = math.max(alt, 0)
 			for k=0,alt  do
 				local x2 = x + normal.x * k
@@ -1063,9 +1063,13 @@ do
 				assert.le(0, x2) assert.lt(x2, flatworldSize.x)
 				assert.le(0, y2) assert.lt(y2, flatworldSize.y)
 				assert.le(0, z2) assert.lt(z2, flatworldSize.z)
-				local v = gen.gen and gen.gen(k, vox, alt, i, j) or vox
-				-- apply x-scale to change from LHS to RHS
+				local v = gen.gen and gen.gen(k, vox, alt, srci, srcj) or vox
+
+				-- apply x-scale to change from LHS to RHS ... ?
+				v = BlobVoxelMap:voxelRotateAngleAxis(v, 2, 1).intval
 				v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
+				v = BlobVoxelMap:voxelRotateAngleAxis(v, 2, 3).intval
+
 				flatworldVox.v[3 + x2 + flatworldSize.x * (y2 + flatworldSize.y * z2)] = v
 			end
 		end

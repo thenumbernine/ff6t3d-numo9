@@ -744,6 +744,7 @@ local voxelmapNameForIndex = {
 	"Narshe North Caves",			-- 25
 	"Narshe West Caves",			-- 26
 	"Colosseum",					-- 27
+	"World of Balance FlatWorld",	-- 28
 }
 local voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
