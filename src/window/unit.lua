@@ -1,10 +1,20 @@
 local vec2 = require 'vec.vec2'
 local jobs = require 'jobs'
 local getJobLevelForTotalJP = require 'util'.getJobLevelForTotalJP
+local skillIcons = require 'util'.skillIcons
+local colors = require 'util'.colors
 local Window = require 'window'
 local UI = require 'ui'
 local Army = require 'army'
 local skills = require 'skills'
+
+
+local skillIconForFieldName = {
+	skillCommand = skillIcons.command,
+	skillPassive1 = skillIcons.reaction,
+	skillPassive2 = skillIcons.passive,
+	skillPassive3 = skillIcons.movement,
+}
 
 local padright = |s,n,ch| (s..(ch or ' '):rep(n-#s))
 
@@ -46,83 +56,86 @@ UnitWindow.refresh = |:|do
 				client = client,
 			}
 
-			local skillFieldIcons = {
-				skillCommand = 'Cmd',
-				skillPassive1 = '  1',
-				skillPassive2 = '  2',
-				skillPassive3 = '  3',
-			}
-
 			local refreshSkillFieldWin
 			refreshSkillFieldWin = || do
 				skillFieldWin:setLines(
 					table{
 						{
-							text = 'Pri: '..(ent.job?.primarySkill?.name or ''),
+							text = skillIcons.command
+								..': '
+								--..(skillIcons[ent.job?.primarySkill?.type] or ' ')
+								..(ent.job?.primarySkill?:getName() or '')
+							,
 							cantSelect = true,
 							disabled = ||true,
 						},
 					}:append(
-						ent.skillFields:mapi(|skillField| {
-							text = skillFieldIcons[skillField]..': '..(ent[skillField] and ent[skillField].name or '-'),
-							onSelect = || do
-								local nullSkill = {name = '-None-'}
-								local skillList = table{nullSkill}
+						ent.skillFields:mapi(|skillField| do
+							local skill = ent[skillField]
+							return {
+								text = skillIconForFieldName[skillField]
+									..': '
+									--..(skillIcons[skill?.type] or ' ')
+									..(skill and skill.name or '-'),
+								onSelect = || do
+									local nullSkill = {name = '-None-'}
+									local skillList = table{nullSkill}
 
-								for _,job in ipairs(jobs) do
-									local jobInfo = ent.jobInfo[job.name]
-									if jobInfo and jobInfo.unlocked then
-										for _,skill in ipairs(job.skills) do
+									for _,job in ipairs(jobs) do
+										local jobInfo = ent.jobInfo[job.name]
+										if jobInfo and jobInfo.unlocked then
+											for _,skill in ipairs(job.skills) do
 
-											-- see if we have it equipped anywhere.  if so, hide it.
-											local alreadyEquipped
-											for _,otherSkillField in ipairs(ent.skillFields) do
-												if ent[otherSkillField] == skill then
-													alreadyEquipped = true
-													break
+												-- see if we have it equipped anywhere.  if so, hide it.
+												local alreadyEquipped
+												for _,otherSkillField in ipairs(ent.skillFields) do
+													if ent[otherSkillField] == skill then
+														alreadyEquipped = true
+														break
+													end
 												end
-											end
-											if not alreadyEquipped then
-												if ent:canSetSkill(skillField, skill) then
+												if not alreadyEquipped then
+													if ent:canSetSkill(skillField, skill) then
 
-													-- only don't put the primary if it's of our current job cuz its already automatically set?
-													--if skill ~= job.primarySkill
-													-- skill equipment restrictions?
-													-- or 'canSetSkill' maybe, like 'canEquip'?
-													--and skillField:sub(6) == skill.type
-													--then
-													if ent.skillsUnlocked[skill.index] then
-														skillList:insert(skill)
-													end
-													--[[ subskills is a FFT thing
-													if skill.subskills then
-														for _,subskill in ipairs(skill.subskills) do
-															skillList:insert(subskill)
+														-- only don't put the primary if it's of our current job cuz its already automatically set?
+														--if skill ~= job.primarySkill
+														-- skill equipment restrictions?
+														-- or 'canSetSkill' maybe, like 'canEquip'?
+														--and skillField:sub(6) == skill.type
+														--then
+														if ent.skillsUnlocked[skill.index] then
+															skillList:insert(skill)
 														end
+														--[[ subskills is a FFT thing
+														if skill.subskills then
+															for _,subskill in ipairs(skill.subskills) do
+																skillList:insert(subskill)
+															end
+														end
+														--]]
 													end
-													--]]
 												end
 											end
 										end
 									end
-								end
 
-								local skillListWin
-								skillListWin = Window{
-									client = client,
-									lines = skillList:mapi(|skill| do
-										return {
-											text = skill.name,
-											onSelect = ||do
-												ent:setSkill(skillField, skill ~= nullSkill and skill or nil)
-												skillListWin:close()
-												refreshSkillFieldWin()
-											end,
-										}
-									end),
-								}
-							end,
-						})
+									local skillListWin
+									skillListWin = Window{
+										client = client,
+										lines = skillList:mapi(|skill| do
+											return {
+												text = skill.name,
+												onSelect = ||do
+													ent:setSkill(skillField, skill ~= nullSkill and skill or nil)
+													skillListWin:close()
+													refreshSkillFieldWin()
+												end,
+											}
+										end),
+									}
+								end,
+							}
+						end)
 					)
 				)
 
@@ -150,18 +163,72 @@ UnitWindow.refresh = |:|do
 						local jobInfo = ent.jobInfo[job.name]
 						if jobInfo and jobInfo.unlocked then
 							local jobLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
+
+							-- decide job status & color (and star in the name?)
+							local complete
+							local color
+							-- job still locked by prerequisites? show it grey
+							if not jobInfo.unlocked then
+								color = colors.grey
+							else
+								-- if any job in it is not ulnocked and costs less jp than the job has then show the job green...
+								local skillsLeft
+								for _,skill in ipairs(skills) do
+									if skill.job == job then	-- hmmmm why don't I have this order reversed, job.skills[] instead of skills[].job?
+										if not ent.skillsUnlocked[skill.index] then
+											if jobInfo.jp >= (skill.price or 0) then
+												-- can buy a skill in it? show it green
+												color = colors.green
+												goto gotColor
+											else
+												skillsLeft = true
+											end
+										end
+										if skill.subskills then
+											for _,subskill in ipairs(skill.subskills) do
+												if not ent.skillsUnlocked[subskill.index] then
+													if jobInfo.jp >= (subskill.price or 0) then
+														-- can buy a skill in it? show it green
+														color = colors.green
+														goto gotColor
+													else
+														skillsLeft = true
+													end
+												end
+											end
+										end
+									end
+								end
+
+								-- still skills remaining to buy that you don't have JP yet for? show white
+								if skillsLeft then
+									color = colors.white
+								else
+									-- bought all jobs? show ... yellow? and with a star in the name too?
+									complete = true
+									color = colors.yellow
+								end
+::gotColor::
+							end
+
 							return {
-								text = padright('('..jobLevel..') '..jobInfo.jp..': '..job.name, 10 + 6 + 6 + 4),	-- 10 letter names + 2 8x8 tiles x 3 chars wide ... plus 6 for the jp #
+								-- TODO star if all skills are learned
+								text = padright(
+									(complete and '*' or '')
+									..'(Lvl.'..jobLevel..') '..jobInfo.jp..': '..job.name,
+									10 + 6 + 6 + 4
+								),	-- 10 letter names + 2 8x8 tiles x 3 chars wide ... plus 6 for the jp #
 								onDraw = |:, x, y, sel|do
 									drawJob(
 										ent,
 										job,
-										((jobWin.border.min.x + 1) << 3) + (20<<3) + ((y % 3) << 4),
+										((jobWin.border.min.x + 1) << 3) + (24<<3) + ((y % 3) << 4),
 										y,
 										sel and 'cheer' or 'stand'
 									)
 								end,
 								disabled = || not jobInfo.unlocked,	-- can you unlock job skills on a job that's not unlocked?
+								color = || color,
 								onSelect = ||do
 									-- open skills window
 
@@ -175,9 +242,16 @@ UnitWindow.refresh = |:|do
 													local addSkill=|skill|do
 														local price = skill.price or 0
 														lines:insert{
-															text = price..': '..skill.name,
+															text = price..': '
+																..(skillIcons[skill.type] or ' ')
+																..skill.name,
 															-- if it's already learned then disable it
 															disabled = || ent.skillsUnlocked[skill.index],
+															color = |:,disabled|do
+																if disabled then return colors.grey end
+																if jobInfo.jp >= price then return colors.green end
+																return colors.white
+															end,
 															cantSelect = ent.skillsUnlocked[skill.index],
 															onSelect = ||do
 																-- see if we have the jp, if so then subtract and unlock
@@ -229,12 +303,12 @@ UnitWindow.refresh = |:|do
 				if jobInfo and jobInfo.unlocked then
 					local jobLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
 					return {
-						text = padright('('..jobLevel..') '..job.name, 10 + 6 + 4),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
+						text = padright('(Lvl.'..jobLevel..') '..job.name, 10 + 6 + 4),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
 						onDraw = |:, x, y, sel|do
 							drawJob(
 								ent,
 								job,
-								((jobWin.border.min.x + 1) << 3) + (14<<3) + ((y % 3) << 4),
+								((jobWin.border.min.x + 1) << 3) + (18<<3) + ((y % 3) << 4),
 								y,
 								sel and 'cheer' or 'stand'
 							)

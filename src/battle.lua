@@ -1129,7 +1129,7 @@ Battle.entGetPotentialActions = |:,ent|do
 	for _,skillField in ipairs(BattleEnt.skillFields) do
 		local skill = ent[skillField]
 		if skill
-		and skill.type == 'active'	-- yeah this?
+		and skill.type == 'command'	-- yeah this?
 		--and skill.performSkill
 		then
 			usableSkills:insertUnique(skill)

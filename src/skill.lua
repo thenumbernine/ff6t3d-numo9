@@ -10,7 +10,11 @@ local Window = require 'window'
 --[[
 skill:
 	name = skill name,
-	type = 'passive' | 'active', <- just says whether it equpis in skillCommand vs otherwise
+	type =
+		'command'
+		| 'reaction'
+		| 'passive'
+		| 'movement'
 	job = the name of the job this skill is associated with.  required for subskills.  used to select which job skills table to refer to off of each ent.
 
 	subskills (optional) = table{
@@ -46,7 +50,7 @@ Skill.__concat = string.concat
 
 -- static method (`self` is the class), but then with the parent-skill-instance
 -- used for selecting subskill before instanciating it.
-Skill.getName = |:, parentSkillInst| self.name
+Skill.getName = |:, parentSkillInst| self.displayName or self.name
 
 --[[
 I should've done this from the beginning

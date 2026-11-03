@@ -551,7 +551,7 @@ local attributeClasses = table{
 
 	-- skill-specific attributes:
 
-		-- active
+		-- command
 
 	{
 		name = 'Morphed',

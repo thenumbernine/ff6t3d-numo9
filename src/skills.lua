@@ -30,6 +30,7 @@ local ItemSkill = Skill:subclass{
 			..(select(2, parentSkillInst.client.backpack
 				:findi(nil, |entry| entry.item == skillClass.item)
 			)?.count or 0),
+	type = 'command',
 	price = 100,
 
 	getTargetTiles = |:| self.item:getTargetTiles(self),
@@ -49,7 +50,7 @@ local canUseItemSkill = |:, skillClass, ent|
 local createSkillForSpellIndexes = |actionName, job, spellInfo| Skill:subclass{
 	name = actionName,
 	job = job,
-	type = 'active',
+	type = 'command',
 	price = 200,
 	subskills = table(spellInfo):mapi(|info| do
 		local i, price = table.unpack(info)
@@ -73,7 +74,7 @@ local createJumpSkill = |name, job, numJumps, area, price| do
 	return Skill:subclass{
 		name = name,
 		job = job,
-		type = 'active',
+		type = 'command',
 		price = price,
 		getTargetRange = |:| {8,8},
 		getTargetArea = |:| area,
@@ -111,7 +112,7 @@ this way we can overwrite it with whatever comes next (ie the child class)
 
 skills:insert(Skill:subclass{
 	name = 'Fight',
-	type = 'active',
+	type = 'command',
 	range = {1,3},
 	performSkill = |:| do
 		-- TODO lookup weapon-props (need to extract weaponProps bin)
@@ -123,7 +124,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{	-- always allow defend?
 	name = 'Defend',
-	type = 'active',
+	type = 'command',
 	-- run = set 'Defending' attribute
 })
 
@@ -131,7 +132,7 @@ skills:insert(Skill:subclass{	-- always allow defend?
 skills:insert(Skill:subclass{
 	name = 'X-Fight',
 	job = jobs!.Samurai,
-	type = 'active',
+	type = 'command',
 	price = 1000,
 	getTargetRange = |:| {1,3},
 	performSkill = |:| do
@@ -152,7 +153,7 @@ skills:insert(createJumpSkill('X-Jump', jobs!.Dragoon, 4, {2,99}, 1000))
 skills:insert(Skill:subclass{
 	name = 'Item',
 	job = jobs!.Chemist,
-	type = 'active',
+	type = 'command',
 	price = 100,
 --[[ useInBattle items:
 "🪄Fire Rod"	-- 53
@@ -191,6 +192,8 @@ skills:insert(Skill:subclass{
 		:mapi(|item| ItemSkill:subclass{
 			name = item.displayName,
 			item = item,
+			type = 'command',
+			price = 100,
 			getTargetRange = |:| {1,99},
 			performSkill = |:| do
 				self.ent:runAnim'handsup'
@@ -210,7 +213,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name='Steal',
 	job = jobs!.Thief,
-	type = 'active',
+	type = 'command',
 	price = 150,
 
 	getTargetTiles = |:|
@@ -233,7 +236,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name='Capture',
 	job = jobs!.Thief,
-	type = 'active',
+	type = 'command',
 	price = 300,
 
 	getTargetTiles = |:|
@@ -268,6 +271,7 @@ for i,spell in ipairs(spells) do
 			getName = |skillClass, parentSkillInst|
 				spell.displayName..(spell.cost and ' ('..spell.cost..')' or '')
 			,
+			type = 'command',
 			price = 100,
 			spell = spell,
 
@@ -326,7 +330,7 @@ skills:insert(createSkillForSpellIndexes('Grey Magic', jobs!.Oracle, {
 	{"🔵Bserk",		300},	-- 33
 	{"🔵Muddle",	400},	-- 30
 	{"🔵Dispel",	700},	-- 44
-	-- Paralyze?  isn't Stop?
+	-- Paralyze, i.e. Dont-Act
 	{"🔵Sleep",		350},	-- 29
 	{"🔴Break",		580},	-- 12
 	{"🔵Vanish",	500},	-- 38	... is there no spell in FFT that does this?
@@ -340,7 +344,7 @@ skills:insert(createSkillForSpellIndexes('Time Magic', jobs!.TimeMage, {
 	{"🔵Slow",		80},	-- 25
 	{"🔵Slow 2",	520},	-- 40
 	{"🔵Stop",		330},	-- 32
-	-- Don't Move ... versus Paralyze?
+	-- Don't Move
 	{"🔵Float",		200},	-- 34
 	{"🔵Rflect",	300},	-- 36
 	{"🔵Quick",		800},	-- 43
@@ -524,7 +528,7 @@ skills:insert(Skill:subclass{
 	-- er ... need more callbacks: "Morph" goes to "Revert" when you have the attribute set
 	name='Morph',
 	job = jobs!.BlackMage, -- terra is set to BlackMage so ... but I should assoc this iwth job 'Esper'?
-	type = 'active',
+	type = 'command',
 	price = 300,
 	getName = |skillClass, parentSkillInst|
 		parentSkillInst.ent:hasAttribute'Morphed'
@@ -539,7 +543,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name = 'Throw',
 	job = jobs!.Ninja,
-	type = 'active',
+	type = 'command',
 	price = 300,
 --[[ throwable items:
 "🔪Dirk"	-- 0
@@ -622,6 +626,8 @@ skills:insert(Skill:subclass{
 		:mapi(|item| ItemSkill:subclass{
 			name = item.displayName,
 			item = item,
+			type = 'command',
+			price = 100,
 			--getTargetRange = |:| {self.ent:stat'move', self.ent:stat'jump'},
 			--getTargetArea = |:| item.area or {0,1},
 			performSkill = |:| do
@@ -639,7 +645,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name = 'Tools',
 	job = jobs!.Engineer,
-	type = 'active',
+	type = 'command',
 	price = 300,
 	canUseSubSkill = canUseItemSkill,	-- grey out missing
 	--canSeeSubSkill = canUseItemSkill,	-- hide missing
@@ -650,6 +656,8 @@ skills:insert(Skill:subclass{
 		:mapi(|item| ItemSkill:subclass{
 			name = item.displayName,
 			item = item,
+			type = 'command',
+			price = 100,
 
 			-- [[ necessary? don't exist?
 			getAreaGenerator = |:| item:getAreaGenerator(self),
@@ -706,7 +714,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name = 'GP Rain',
 	job = jobs!.Gambler,
-	type = 'active',
+	type = 'command',
 	price = 300,
 	getTargetRange = |:| {3,3},
 	getTargetArea = |:| {2,2},
@@ -730,7 +738,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name = 'Runic',
 	job = jobs!.TimeMage,	-- celes is set to time mage, so meh? but i should put Runic somewhere else, like Magitek? MagiKnight?
-	type = 'active',
+	type = 'command',
 	price = 300,
 	-- make sure the horz range here lines up with the horz range in Attributes.Runic
 	getTargetArea = |:| {2,99},
@@ -742,7 +750,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name = 'Possess',	-- TODO charm target .. and dont kill the ghost (like that one other monster skill)
 	job = jobs!.Ghost,
-	type = 'active',
+	type = 'command',
 	price = 300,
 	rangeExcludesCaster = true,
 	getTargetRange = |:| {1,99},
@@ -829,13 +837,13 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name = 'Counter',	-- Black Belt
 	job = jobs!.Samurai,
-	type = 'passive',
+	type = 'reaction',
 	price = 300,
 	attributes = {'Counter'},
 })
 
 skills:insert(Skill:subclass{
-	name = 'Knight Rider',
+	name = 'Knight Rider',	-- True Knight
 	type = 'passive',
 	price = 300,
 	attributes = {'KnightRider'},
@@ -845,7 +853,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name = 'Leap',
 	job = jobs!.Trainer,
-	type = 'active',
+	type = 'command',
 	price = 300,
 	performSkill = |:|do
 		self.battle?:setGauLeapFlags()	-- TODO this should be written as `self.battle:setGauLeapFlags?()`
@@ -866,7 +874,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name='Sketch',
 	job = jobs!.Artist,
-	type = 'active',
+	type = 'command',
 	price = 300,
 	range = {3, 99},
 	performSkill = |:|do
@@ -901,7 +909,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name = 'Rage',
 	job = jobs!.Trainer,
-	type = 'active',
+	type = 'command',
 	price = 300,
 	subskills = range(0,255)
 	:mapi(|monsterIndex|do
@@ -939,11 +947,36 @@ skills:insert(Skill:subclass{
 })
 
 -- TODO:
-skills:insert(Skill:subclass{name='Control', job = jobs!.Artist, type='active', price=300})
-skills:insert(Skill:subclass{name='Mimic', job = jobs!.Mime, type='active', price=300})
-skills:insert(Skill:subclass{name='X Magic', job = jobs!.TimeMage, type='active', price=300})
-skills:insert(Skill:subclass{name='Health', job = jobs!.WhiteMage, type='active', price=300})
-skills:insert(Skill:subclass{name='Shock', job = jobs!.HolyKnight, type='active', price=300})
+skills:insert(Skill:subclass{
+	name='Control',
+	job = jobs!.Artist,
+	type = 'command',
+	price=300,
+})
+skills:insert(Skill:subclass{
+	name='Mimic',
+	job = jobs!.Mime,
+	type = 'command',
+	price=300,
+})
+skills:insert(Skill:subclass{
+	name='X Magic',
+	job = jobs!.TimeMage,
+	type = 'command',
+	price=300,
+})
+skills:insert(Skill:subclass{
+	name='Health',
+	job = jobs!.WhiteMage,
+	type = 'command',
+	price=300,
+})
+skills:insert(Skill:subclass{
+	name='Shock',
+	job = jobs!.HolyKnight,
+	type = 'command',
+	price=300,
+})
 
 --[[
 artifact skills turned fft...

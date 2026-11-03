@@ -1045,12 +1045,12 @@ end
 
 -- same idea as 'canEquip' (rename to canSetEquip? meh?)
 BattleEnt.canSetSkill = |:, field, skill| do
-	if skill.type == 'active' then
+	if skill.type == 'command' then
 		return field == 'skillCommand'
-	elseif skill.type == 'passive' then
+	else --if skill.type == 'passive' then	-- reaction, passive, movement
 		return field ~= 'skillCommand'
-	else
-		return true
+	--else
+	--	return true
 	end
 end
 

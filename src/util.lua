@@ -178,6 +178,13 @@ local unicodeToGame = {
 	['🔵'] = 149,	-- grey magic
 }
 
+local skillIcons = {
+	command = string.char(185),
+	reaction = string.char(186),
+	passive = string.char(187),
+	movement = string.char(188),
+}
+
 return {
 	dt = dt,
 	applyNamedFields = applyNamedFields,
@@ -196,4 +203,5 @@ return {
 	rgba_4ch_to_5551 = rgba_4ch_to_5551,
 	getJobLevelForTotalJP = getJobLevelForTotalJP,
 	unicodeToGame = unicodeToGame,
+	skillIcons = skillIcons,
 }
