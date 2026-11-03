@@ -138,16 +138,11 @@ BattleWindow.refresh = |:|do
 	-- TODO just key for name?  but then can't stack attributes...
 	if currentEnt.vehicle == 'magitek' then
 		addSkill(skills.Magitek)
-		addSkill(skills.Item)
 	else
 		addSkill(skills.Fight)
-
 		for _,skillClass in ipairs(battle:entGetPotentialActions(currentEnt)) do
 			addSkill(skillClass)
 		end
-
-		-- it's already added in Battle:entGetPotentialActions but meh
-		addSkill(skills.Item)
 	end
 
 --[[ TODO pick up ... move-find ... always enabled?

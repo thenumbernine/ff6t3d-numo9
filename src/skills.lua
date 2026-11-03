@@ -46,18 +46,24 @@ local canUseItemSkill = |:, skillClass, ent|
 -- spell-centric subskills
 
 -- createSkillForSpellIndexes needs a job name for what job it looks up to see if its spells exist
-local createSkillForSpellIndexes = |actionName, job, spellIndexes| Skill:subclass{
+local createSkillForSpellIndexes = |actionName, job, spellInfo| Skill:subclass{
 	name = actionName,
 	job = job,
 	type = 'active',
 	price = 200,
-	subskills = table(spellIndexes):mapi(|i| do
+	subskills = table(spellInfo):mapi(|info| do
+		local i, price = table.unpack(info)
 		if type(i) == 'string' then
 			i = (table.findi(spells, nil, |spell| spell.name == i)
 				or error("couldn't find spell "..i)
 			) - 1	-- findi is 1-based, skillForSpell is 0-based
 		end
-		return skillForSpell[i]
+		local cl = skillForSpell[i]
+		if price then
+			cl = cl:subclass()
+			cl.price = price
+		end
+		return cl
 	end),
 	canUseSubSkill = |:, subskillClass, ent| ent:canUseSpell(subskillClass.spell),
 }
@@ -121,6 +127,7 @@ skills:insert(Skill:subclass{	-- always allow defend?
 	-- run = set 'Defending' attribute
 })
 
+-- or would this be a Ninja job?
 skills:insert(Skill:subclass{
 	name = 'X-Fight',
 	job = jobs!.Samurai,
@@ -138,14 +145,47 @@ skills:insert(Skill:subclass{
 })
 
 -- dragoon job?
-skills:insert(createJumpSkill('Jump', jobs!.Knight, 1, nil, 300))
-skills:insert(createJumpSkill('X-Jump', jobs!.Knight, 4, {2,99}, 1000))
+-- TODO all the vert and horz jumps...
+skills:insert(createJumpSkill('Jump', jobs!.Dragoon, 1, nil, 300))
+skills:insert(createJumpSkill('X-Jump', jobs!.Dragoon, 4, {2,99}, 1000))
 
 skills:insert(Skill:subclass{
 	name = 'Item',
 	job = jobs!.Chemist,
 	type = 'active',
 	price = 100,
+--[[ useInBattle items:
+"🪄Fire Rod"	-- 53
+"🪄Ice Rod"	-- 54
+"🪄Thunder Rod"	-- 55
+"🪄Poison Rod"	-- 56
+"🪄Pearl Rod"	-- 57
+"🪄Gravity Rod"	-- 58
+"🛡️Flame Shld"	-- 96
+"🛡️Ice Shld"	-- 97
+"🛡️Thunder Shld"	-- 98
+"Tonic"	-- 232
+"Potion"	-- 233
+"X-Potion"	-- 234
+"Tincture"	-- 235
+"Ether"	-- 236
+"X-Ether"	-- 237
+"Elixir"	-- 238
+"Megalixir"	-- 239
+"Fenix Down"	-- 240
+"Revivify"	-- 241
+"Antidote"	-- 242
+"Eyedrop"	-- 243
+"Soft"	-- 244
+"Remedy"	-- 245
+"Green Cherry"	-- 248
+"Magicite"	-- 249
+"Super Ball"	-- 250
+"Echo Screen"	-- 251
+"Smoke Bomb"	-- 252
+"Warp Stone"	-- 253
+"Dried Meat"	-- 254
+--]]
 	subskills =
 		table.filteri(items, |item| item.useInBattle)
 		:mapi(|item| ItemSkill:subclass{
@@ -245,223 +285,239 @@ end
 
 -- TODO Imp should go in BlackMage (not grey magic or wherever)
 skills:insert(createSkillForSpellIndexes('Black Magic', jobs!.BlackMage, {
-	"🔴Fire",		-- 0
-	"🔴Fire 2",		-- 5
-	"🔴Fire 3",		-- 9
-	"🔴Ice",		-- 1
-	"🔴Ice 2",		-- 6
-	"🔴Ice 3",		-- 10
-	"🔴Bolt",		-- 2
-	"🔴Bolt 2",		-- 7
-	"🔴Bolt 3",		-- 11
-	"🔴Poison",		-- 3
-	"🔵Imp",		-- 35
-	"🔴Doom",		-- 13
-	"🔴Flare",		-- 15
+	{"🔴Fire",		50},		-- 0
+	{"🔴Fire 2",	200},		-- 5
+	{"🔴Fire 3",	480},		-- 9
+	-- Fire 4?
+	{"🔴Bolt",		50},		-- 2
+	{"🔴Bolt 2",	200},		-- 7
+	{"🔴Bolt 3",	480},	-- 11
+	-- Bolt 4?
+	{"🔴Ice",		50},		-- 1
+	{"🔴Ice 2",		200},		-- 6
+	{"🔴Ice 3",		480},		-- 10
+	-- Ice 4?
+	{"🔴Poison",	150},		-- 3
+	{"🔵Imp",		500},		-- 35
+	{"🔴Doom",		600},		-- 13
+	{"🔴Flare",		900},		-- 15
+}))
 
+skills:insert(createSkillForSpellIndexes('Dimension Magic', jobs!.Regulator, {
 	-- "Dimension Magic" in FFT:
-	"🔴Bio",		-- 8		... FFT this is not for vanilla jobs
-	"🔴X-Zone",		-- 18		... not FFT
-	"🔴Merton",		-- 23
-	"🔴W Wind",		-- 22
-	"🔴Quake",		-- 21
-	"🔴Meteor",		-- 19
-	"🔴Ultima",		-- 20		... in FFT this spell is contagious, you learn it by being targeted with it
+	{"🔴Bio",		1000},		-- 8	... FFT, not playable jobs, and there's no JP assoc with this
+	{"🔴Meteor",	1500},		-- 19
+	{"🔴X-Zone",	2000},		-- 18	... not FFT
+	{"🔴Merton",	2000},		-- 23
+	{"🔴W Wind",	3000},		-- 22
+	{"🔴Quake",		3000},		-- 21
+	{"🔴Ultima",	5000},		-- 20	... in FFT this spell is contagious, you learn it by being targeted with it
+	-- add some worse stuff?  "Fallen One" "Evil Toot" etc?
 }))
 
 skills:insert(createSkillForSpellIndexes('Grey Magic', jobs!.Oracle, {
-	"Flash",		-- 126 ... er ... "Blind"
-	"🔵Osmose",		-- 41
-	"🔴Drain",		-- 4
+	{"Flash",		200},			-- 126 ... er ... same as "Blind 2"?
+	{"🔵Osmose",	200},	-- 41
+	{"🔴Drain",		350},	-- 4
 	-- Faith up
 	-- Faith down
-	"ChokeSmoke",	-- 166 ... Zombie ... ChokeSmoke (can target dead)? Soul Out (cannot target dead)?
-	"🔵Mute",		-- 27
-	"🔵Bserk",		-- 33
-	"🔵Muddle",		-- 30
+	{"ChokeSmoke",	300},	-- 166 ... Zombie ... ChokeSmoke (can target dead)? Soul Out (cannot target dead)?
+	{"🔵Mute",		170},	-- 27
+	{"🔵Bserk",		300},	-- 33
+	{"🔵Muddle",	400},	-- 30
+	{"🔵Dispel",	700},	-- 44
 	-- Paralyze?  isn't Stop?
-	"🔵Sleep",		-- 29
-	"🔴Break",		-- 12
-	"🔵Vanish",		-- 38
-	"🔵Rasp",		-- 26
+	{"🔵Sleep",		350},	-- 29
+	{"🔴Break",		580},	-- 12
+	{"🔵Vanish",	500},	-- 38	... is there no spell in FFT that does this?
+	{"🔵Rasp",		100},	-- 26	.. same?
 }))
 
 -- TODO demi,quartr, (west wind?) should go into Time Magic (not black magic)
 skills:insert(createSkillForSpellIndexes('Time Magic', jobs!.TimeMage, {
-	"🔵Haste",		-- 31
-	"🔵Haste2",		-- 39
-	"🔵Slow",		-- 25
-	"🔵Slow 2",		-- 40
-	"🔵Stop",		-- 32
+	{"🔵Haste",		100},	-- 31
+	{"🔵Haste2",	550},	-- 39
+	{"🔵Slow",		80},	-- 25
+	{"🔵Slow 2",	520},	-- 40
+	{"🔵Stop",		330},	-- 32
 	-- Don't Move ... versus Paralyze?
-	"🔵Float",		-- 34
-	"🔵Rflect",		-- 36
-	"🔴Demi",		-- 16
-	"🔴Quartr",		-- 17
-	"🔴Meteor",		-- 19
-	"🔵Quick",		-- 43
-	"🔵Warp",		-- 42	-- FF6 only...
+	{"🔵Float",		200},	-- 34
+	{"🔵Rflect",	300},	-- 36
+	{"🔵Quick",		800},	-- 43
+	{"🔴Demi",		250},	-- 16
+	{"🔴Quartr",	550},	-- 17
+	{"🔴Meteor",	1500},	-- 19
+	{"🔵Warp",		600},	-- 42	-- FF6 only... wait is this equivalent with Teleport?
 }))
 
 skills:insert(createSkillForSpellIndexes('White Magic', jobs!.WhiteMage, {
-	"⚪Cure",		-- 45
-	"⚪Cure 2",		-- 46
-	"⚪Cure 3",		-- 47
-	"⚪Life",		-- 48
-	"⚪Life 2",		-- 49
-	"⚪Life 3",		-- 53
-	"⚪Regen",		-- 52
-	"🔵Safe",		-- 28
-	"🔵Shell",		-- 37
-	"⚪Antdot",		-- 50
-	"⚪Remedy",		-- 51
-	"🔴Pearl",		-- 14	"Holy"
-	"🔵Dispel",		-- 44
-	"🔵Scan",		-- 24	--FF6 only...
+	{"⚪Cure",		50},	-- 45
+	{"⚪Cure 2",	180},	-- 46
+	{"⚪Cure 3",	400},	-- 47
+	-- Cure 4?
+	{"⚪Life",		180},	-- 48
+	{"⚪Life 2",	500},	-- 49
+	{"⚪Life 3",	800},	-- 53
+	{"⚪Regen",		300},	-- 52
+	{"🔵Safe",		70},	-- 28 aka Protect
+	-- Safe 2? aka Protect 2? protect-on-all?
+	{"🔵Shell",		70},	-- 37
+	-- shell 2? shell-on-all?
+	-- wall?
+	{"⚪Antdot",	280},	-- 50 aka Esuna
+	{"⚪Remedy",	400},	-- 51	not in FFT?
+	{"🔴Pearl",		600},	-- 14	"Holy"
+	--{"🔵Scan",		10},	-- 24	--FF6 only ... really for TRPG, this shouldn't be a skill...
 }))
+
+-- should I make this like FFT Samurai where you need the sword to do the skill?
 skills:insert(createSkillForSpellIndexes('SwdTech', jobs!.Samurai, {
-	"Dispatch",			-- 85 ... wait is 85 also "Joker Doom" ?
-	"Retort",			-- 86
-	"Slash",			-- 87
-	"Quadra Slam",		-- 88
-	"Empowerer",		-- 89
-	"Stunner",			-- 90
-	"Quadra Slice",		-- 91
-	"Cleave",			-- 92
+	{"Dispatch",		100},	-- 85 ... Ashura ... wait is 85 also "Joker Doom" ?
+	{"Retort",			200},	-- 86 ... Kotetsu
+	{"Slash",			300},	-- 87 ... Forged
+	{"Quadra Slam",		400},	-- 88 ... Tempest
+	{"Empowerer",		500},	-- 89 ... Murasame
+	{"Stunner",			600},	-- 90 ... Aura
+	{"Quadra Slice",	700},	-- 91 ... Strato
+	{"Cleave",			800},	-- 92 ... Sky Render
 }))
+
 skills:insert(createSkillForSpellIndexes('Blitz', jobs!.Monk, {
-	"Pummel",			-- 93
-	"AuraBolt",			-- 94
-	"Suplex",			-- 95
-	"Fire Dance",		-- 96
-	"Mantra",			-- 97
-	"Air Blade",		-- 98
-	"Spiraler",			-- 99
-	"Bum Rush",			-- 100
+	{"Pummel",			150},	-- 93
+	{"AuraBolt",		300},	-- 94
+	{"Suplex",			300},	-- 95
+	{"Fire Dance",		500},	-- 96
+	{"Mantra",			500},	-- 97
+	{"Air Blade",		800},	-- 98
+	{"Spiraler",		600},	-- 99
+	{"Bum Rush",		1200},	-- 100
 }))
+
 skills:insert(createSkillForSpellIndexes('Blue Magic', jobs!.BlueMage, {
-	"Condemned",		-- 139
-	"Roulette",			-- 140
-	"CleanSweep",		-- 141
-	"Aqua Rake",		-- 142
-	"Aero",				-- 143
-	"Blow Fish",		-- 144
-	"Big Guard",		-- 145
-	"Revenge",			-- 146
-	"Pearl Wind",		-- 147
-	"L.5 Doom",			-- 148 -- \
-	"L.4 Flare",		-- 149
-	"L.3 Muddle",		-- 150     calculator?
-	"Reflect???",		-- 151
-	"L? Pearl",			-- 152 -- /
-	"Step Mine",		-- 153
-	"ForceField",		-- 154
-	"Dischord",			-- 155
-	"Sour Mouth",		-- 156
-	"Pep Up",			-- 157
-	"Rippler",			-- 158
-	"Stone",			-- 159
-	"Quasar",			-- 160
-	"GrandTrain",		-- 161
-	"Exploder",			-- 162
+	{"Condemned",		100},	-- 139
+	{"Roulette",		100},	-- 140
+	{"CleanSweep",		100},	-- 141
+	{"Aqua Rake",		100},	-- 142
+	{"Aero",			100},	-- 143
+	{"Blow Fish",		100},	-- 144
+	{"Big Guard",		100},	-- 145
+	{"Revenge",			100},	-- 146
+	{"Pearl Wind",		100},	-- 147
+	{"L.5 Doom",		100},	-- 148 -- \
+	{"L.4 Flare",		100},	-- 149
+	{"L.3 Muddle",		100},	-- 150     calculator?
+	{"Reflect???",		100},	-- 151
+	{"L? Pearl",		100},	-- 152 -- /
+	{"Step Mine",		100},	-- 153
+	{"ForceField",		100},	-- 154
+	{"Dischord",		100},	-- 155
+	{"Sour Mouth",		100},	-- 156
+	{"Pep Up",			100},	-- 157
+	{"Rippler",			100},	-- 158
+	{"Stone",			100},	-- 159
+	{"Quasar",			100},	-- 160
+	{"GrandTrain",		100},	-- 161
+	{"Exploder",		100},	-- 162
 }))
 skills:insert(createSkillForSpellIndexes('Luck', jobs!.Gambler, {
-	"Lagomorph",		-- 254
-	"7-Flush",			-- 129
-	"Chocobop",			-- 127
-	"H-Bomb",			-- 128
-	"Sun Flare",		-- 67 ... Bahamut summon...
+	{"Lagomorph",		50},	-- 254
+	{"Chocobop",		100},	-- 127
+	{"7-Flush",			200},	-- 129
+	{"H-Bomb",			500},	-- 128
+	{"Sun Flare",		700},	-- 67 ... Bahamut summon...
 	--TODO "Summon" i.e. random summon...
 	--TODO Joker Doom ... but that shares an attack # with "Dispatch" ...
 }))
 skills:insert(createSkillForSpellIndexes('Geomancy', jobs!.Geomancer, {
 	-- wind song
-	"Wind Slash",		-- 101
-	"Sun Bath",			-- 102
-	"Plasma",			-- 112
-	"Cokatrice",		-- 117
+	{"Wind Slash",		100},	-- 101
+	{"Sun Bath",		100},	-- 102
+	{"Plasma",			100},	-- 112
+	{"Cokatrice",		100},	-- 117
 
 	-- forest suite
-	"Rage",				-- 103
-	"Harvester",		-- 104
-	"Elf Fire",			-- 107
-	"Wombat",			-- 118
+	{"Rage",			100},	-- 103
+	{"Harvester",		100},	-- 104
+	{"Elf Fire",		100},	-- 107
+	{"Wombat",			100},	-- 118
 
 	-- desert aria
-	"Sand Storm",		-- 105
-	"Antlion",			-- 106
-	"Wind Slash",		-- 101
-	"Kitty",			-- 119
+	{"Sand Storm",		100},	-- 105
+	{"Antlion",			100},	-- 106
+	{"Wind Slash",		100},	-- 101
+	{"Kitty",			100},	-- 119
 
 	-- love sonata
-	"Elf Fire",			-- 107
-	"Specter",			-- 108
-	"Snare",			-- 113
-	"Tapir",			-- 120
+	{"Elf Fire",		100},	-- 107
+	{"Specter",			100},	-- 108
+	{"Snare",			100},	-- 113
+	{"Tapir",			100},	-- 120
 
 	-- earth blues
-	"Land Slide",		-- 109
-	"Sonic Boom",		-- 110
-	"Sun Bath",			-- 102
-	"Whump",			-- 121
+	{"Land Slide",		100},	-- 109
+	{"Sonic Boom",		100},	-- 110
+	{"Sun Bath",		100},	-- 102
+	{"Whump",			100},	-- 121
 
 	-- water rondo
-	"El Nino",			-- 111
-	"Plasma",			-- 112
-	"Specter",			-- 108
-	"Wild Bear",		-- 122
+	{"El Nino",			100},	-- 111
+	{"Plasma",			100},	-- 112
+	{"Specter",			100},	-- 108
+	{"Wild Bear",		100},	-- 122
 
 	-- dusk requiem
-	"Cave In",			-- 114
-	"Snare",			-- 113
-	"Elf Fire",			-- 107
-	"Pois. Frog",		-- 123
+	{"Cave In",			100},	-- 114
+	{"Snare",			100},	-- 113
+	{"Elf Fire",		100},	-- 107
+	{"Pois. Frog",		100},	-- 123
 
 	-- snowman jazz
-	"Snowball",			-- 115
-	"Surge",			-- 116
-	"Snare",			-- 113
-	"Ice Rabbit",		-- 124
+	{"Snowball",		100},	-- 115
+	{"Surge",			100},	-- 116
+	{"Snare",			100},	-- 113
+	{"Ice Rabbit",		100},	-- 124
 }))
 
 skills:insert(createSkillForSpellIndexes('Summon', jobs!.Summoner, {
-	"Bolt Fist",		-- 54
-	"Inferno",			-- 55
-	"Gem Dust",			-- 56
-	"Hope Song",		-- 57
-	"Earth Aura",		-- 58
-	"Demon Eye",		-- 59
-	"Chaos Wing",		-- 60
-	"Sea Song",			-- 61
-	"Cat Rain",			-- 62
-	"Sonic Dive",		-- 63
-	"Tri-Dazer",		-- 64
-	"Atom Edge",		-- 65
-	"True Edge",		-- 66
-	"Sun Flare",		-- 67
-	"Justice",			-- 68
-	"Purifier",			-- 69
-	"Metamorph",		-- 70
-	"Life Guard",		-- 71
-	"Wall",				-- 72
-	"Ruby Power",		-- 73
-	"Fader",			-- 74
-	"Reviver",			-- 75
-	"Earth Wall",		-- 76
-	"Heal Horn",		-- 77
-	"Moon Song",		-- 78
-	"Group Hug",		-- 79
-	"Rebirth",			-- 80
+	{"Bolt Fist",	300},	-- 54
+	{"Inferno",		300},	-- 55
+	{"Gem Dust",	300},	-- 56
+	{"Hope Song",	300},	-- 57
+	{"Earth Aura",	300},	-- 58
+	{"Demon Eye",	300},	-- 59
+	{"Chaos Wing",	300},	-- 60
+	{"Sea Song",	300},	-- 61
+	{"Cat Rain",	300},	-- 62
+	{"Sonic Dive",	300},	-- 63
+	{"Tri-Dazer",	300},	-- 64
+	{"Atom Edge",	300},	-- 65
+	{"True Edge",	300},	-- 66
+	{"Sun Flare",	300},	-- 67
+	{"Justice",		300},	-- 68
+	{"Purifier",	300},	-- 69
+	{"Metamorph",	300},	-- 70
+	{"Life Guard",	300},	-- 71
+	{"Wall",		300},	-- 72
+	{"Ruby Power",	300},	-- 73
+	{"Fader",		300},	-- 74
+	{"Reviver",		300},	-- 75
+	{"Earth Wall",	300},	-- 76
+	{"Heal Horn",	300},	-- 77
+	{"Moon Song",	300},	-- 78
+	{"Group Hug",	300},	-- 79
+	{"Rebirth",		300},	-- 80
 }))
+
+-- wait are these even learn-able?
 skills:insert(createSkillForSpellIndexes('Magitek', jobs!.Magitek, {
-	"Fire Beam",		-- 131
-	"Bolt Beam",		-- 132
-	"Ice Beam",			-- 133
-	134, 				-- "Bio Blast", but 125 is also "Bio Blast" so use the number here.
-	"Heal Force",		-- 135
-	"Confuser",			-- 136
-	"X-fer",			-- 137
-	"TekMissile",		-- 138
+	{"Fire Beam"},		-- 131
+	{"Bolt Beam"},		-- 132
+	{"Ice Beam"},			-- 133
+	{134}, 				-- "Bio Blast", but 125 is also "Bio Blast" so use the number here.
+	{"Heal Force"},		-- 135
+	{"Confuser"},			-- 136
+	{"X-fer"},			-- 137
+	{"TekMissile"},		-- 138
 }))
 
 skills:insert(Skill:subclass{
@@ -485,6 +541,82 @@ skills:insert(Skill:subclass{
 	job = jobs!.Ninja,
 	type = 'active',
 	price = 300,
+--[[ throwable items:
+"🔪Dirk"	-- 0
+"🔪MithrilKnife"	-- 1
+"🔪Guardian"	-- 2
+"🔪Air Lancet"	-- 3
+"🔪ThiefKnife"	-- 4
+"🔪Assassin"	-- 5
+"🔪Man Eater"	-- 6
+"🔪SwordBreaker"	-- 7
+"🔪Graedus"	-- 8
+"🗡️MithrilBlade"	-- 10
+"🗡️RegalCutlass"	-- 11
+"🗡️Rune Edge"	-- 12
+"🗡️Flame Sabre"	-- 13
+"🗡️Blizzard"	-- 14
+"🗡️ThunderBlade"	-- 15
+"🗡️Epee"	-- 16
+"🗡️Break Blade"	-- 17
+"🗡️Drainer"	-- 18
+"🗡️Enhancer"	-- 19
+"🗡️Crystal"	-- 20
+"🗡️Falchion"	-- 21
+"🗡️Soul Sabre"	-- 22
+"🗡️Ogre Nix"	-- 23
+"🗡️Excalibur"	-- 24
+"🗡️Scimitar"	-- 25
+"🗡️Illumina"	-- 26
+"🗡️Ragnarok"	-- 27
+"⚔️Mithril Pike"	-- 29
+"⚔️Trident"	-- 30
+"⚔️Stout Spear"	-- 31
+"⚔️Partisan"	-- 32
+"⚔️Pearl Lance"	-- 33
+"⚔️Gold Lance"	-- 34
+"⚔️Aura Lance"	-- 35
+"⚔️Imp Halberd"	-- 36
+"🔪Imperial"	-- 37
+"🔪Kodachi"	-- 38
+"🔪Blossom"	-- 39
+"🔪Hardened"	-- 40
+"🔪Striker"	-- 41
+"🔪Stunner"	-- 42
+"🔱Ashura"	-- 43
+"🔱Kotetsu"	-- 44
+"🔱Forged"	-- 45
+"🔱Tempest"	-- 46
+"🔱Murasame"	-- 47
+"🔱Aura"	-- 48
+"🔱Strato"	-- 49
+"🔱Sky Render"	-- 50
+"🪄Heal Rod"	-- 51
+"🪄Mithril Rod"	-- 52
+"🪄Poison Rod"	-- 56
+"🪄Pearl Rod"	-- 57
+"🪄Gravity Rod"	-- 58
+"🪄Punisher"	-- 59
+"🪄Magus Rod"	-- 60
+"𖣘Shuriken"	-- 65
+"𖣘Ninja Star"	-- 66
+"𖣘Tack Star"	-- 67
+"♦Full Moon"	-- 69
+"♦Boomerang"	-- 71
+"♦Rising Sun"	-- 72
+"♦Hawk Eye"	-- 73
+"♦Sniper"	-- 75
+"♦Wing Edge"	-- 76
+"🃏Cards"	-- 77
+"🃏Darts"	-- 78
+"🃏Doom Darts"	-- 79
+"🃏Trump"	-- 80
+"📏Fire Skean"	-- 171
+"📏Water Edge"	-- 172
+"📏Bolt Edge"	-- 173
+"📏Inviz Edge"	-- 174
+"📏Shadow Edge"	-- 175
+--]]
 	subskills =
 		table.filteri(items, |item| item.throwable)
 		:mapi(|item| ItemSkill:subclass{

@@ -29,11 +29,17 @@ local numTimers = 4
 
 -- save the number here separately so i have to manually update this,
 -- so that adding new jobs doesn't automatically corrupt save files
-local numJobsSaved = 28
+local numJobsSaved = 29
+if numJobsSaved < #jobs then
+	print('!!! WARNING !!! only saving '..numJobsSaved..' out of '..#jobs..' jobs')
+end
 
 -- same as jobs, hardcode the # here so i don't accidentally bump it and corrupt the files
-local numSkillsSaved = 573
+local numSkillsSaved = 580
 local numSkillUnlockBytes = math.ceil(numSkillsSaved/8)
+if numSkillsSaved < #skills then
+	print('!!! WARNING !!! only saving '..numSkillsSaved..' out of '..#skills..' skills')
+end
 
 
 --[[
@@ -269,7 +275,7 @@ xpcall(||do
     {
       name="jobInfo",
       ofs=0,
-      count=28,
+      count=29,
       fields={
         {name="jp", ofs=0, size=2},
         {name="jpTotal", ofs=2, size=2},
@@ -277,26 +283,26 @@ xpcall(||do
       size=4,
     },
   },
-  size=112,
+  size=116,
 },
 {
   name="skillsUnlocked",
-  ofs=8438,
+  ofs=8566,
   count=32,
   fields={
     {
       name="bytes",
       ofs=0,
-      count=72,
+      count=73,
       fields={
         {name="i", ofs=0, size=1},
       },
       size=1,
     },
   },
-  size=72,
+  size=73,
 },
-{name="done", ofs=10742, size=0},
+{name="done", ofs=10902, size=0},
 -- END AUTOGEN --
 
 		}
@@ -899,9 +905,6 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 		for i=1,Client.maxTeamSize do
 			reportstructbegin('entJobInfo', Client.maxTeamSize)
 			local ent = self.ents[i]
-			if numJobsSaved ~= #jobs then
-				print('!!! WARNING !!! only saving '..numJobsSaved..' out of '..#jobs..' jobs')
-			end
 			for j=1,numJobsSaved do
 				reportstructbegin('jobInfo', numJobsSaved)
 				local job = jobs[j]
@@ -935,11 +938,7 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 				for skillIndex in pairs(ent.skillsUnlocked) do
 					local by = (skillIndex - 1) >> 3
 					local bi = (skillIndex - 1) & 7
-					if by >= numSkillUnlockBytes then
-						print('!!! WARNING !!! saving skillIndex '..skillIndex..' needs byte '..by..' when we only have '..numSkillUnlockBytes)
-					else
-						skillsUnlockedBytes[1+by] |= 1 << bi
-					end
+					skillsUnlockedBytes[1+by] |= 1 << bi
 				end
 			end
 			for by=0,numSkillUnlockBytes-1 do

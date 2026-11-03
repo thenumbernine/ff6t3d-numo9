@@ -1136,8 +1136,8 @@ Battle.entGetPotentialActions = |:,ent|do
 		end
 	end
 
-	-- everyone gets item
-	usableSkills:insertUnique(skills.Item)
+	-- everyone gets item?
+	--usableSkills:insertUnique(skills.Item)
 
 	return usableSkills
 end

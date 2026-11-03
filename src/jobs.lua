@@ -13,8 +13,9 @@ local jobs = table{
 
 	{
 		name = 'Knight',
-		primarySkill = 'Jump',
-		skills = {'X-Jump', 'Knight Rider'},	-- or TODO I could do Knight = weapon/armor breaks like FFT, and dragoon be jumping
+		-- TODO breaks
+		--primarySkill = 'Jump',
+		--skills = {'X-Jump', 'Knight Rider'},	-- or TODO I could do Knight = weapon/armor breaks like FFT, and dragoon be jumping
 	},
 	{
 		name = 'Thief',
@@ -127,11 +128,19 @@ local jobs = table{
 		primarySkill = 'Runic',
 	},
 
+	-- me just splitting off the OP black mage spells into a new job
+	-- FFT has these under "Dimension Magic",and that's used by a dude whose job is "Regulator" so....
+	{
+		name = 'Regulator',
+		primarySkill = 'Dimension Magic',
+	},
+
 	-- joke
 
 	{
 		name = 'Imp',			-- imp
 		attributes = {'Imp'},
+		--primarySkill = "🔵Imp",
 	},
 	{
 		name = 'Esper',		-- morphed terra

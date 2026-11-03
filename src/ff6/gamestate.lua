@@ -756,6 +756,7 @@ end
 			unlockJob'Oracle'
 		elseif flagIndex == mapFlagIndex!.Thamasa_LeosGrave then
 			unlockJob'HolyKnight'
+			unlockJob'Regulator'
 		elseif flagIndex == mapFlagIndex!.charAvail_umaro then
 			unlockJob'Berserker'
 		elseif flagIndex == mapFlagIndex!.charAvail_umaro then

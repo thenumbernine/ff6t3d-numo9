@@ -13,7 +13,8 @@ local getDirFromFF6 = gameState!.getDirFromFF6
 local vehicleNames = gameState!.vehicleNames
 local stageEnv = require 'ff6.stage-env'
 
-local mixingIn3DStages = true
+-- still needs some voxels to be set to passthru
+--local mixingIn3DStages = true
 
 return |stageArgs|do
 	for mapIndex=0,414 do
