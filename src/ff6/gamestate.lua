@@ -1472,7 +1472,7 @@ end
 
 		-- in with the new...
 		-- (this trusts heavily that Stage.onload only builds these entities...)
-		if newStage.onload then newStage:onload() end
+		if newStage.onload then newStage:onload'reload' end
 
 		for _,layerPos in pairs(newStage.layersPos) do layerPos:set(0,0) end
 		for _,layerVel in pairs(newStage.layersVel) do layerVel:set(0,0) end
@@ -1694,7 +1694,7 @@ ff6CastSpell = |args|do
 		args.battle:attackTile(skillInst)
 	else
 		local spellIndex = table.findi(spells, args.spell)
-		local skillClass = require 'util'.skillForSpell[spellIndex]
+		local skillClass = require 'util'.skillForSpell[spellIndex-1]
 		setmetatable(args, skillClass)
 		if args.noDelay then
 			args.battle:castSpellNow(args)

@@ -13,6 +13,8 @@ local getDirFromFF6 = gameState!.getDirFromFF6
 local vehicleNames = gameState!.vehicleNames
 local stageEnv = require 'ff6.stage-env'
 
+local mixingIn3DStages = true
+
 return |stageArgs|do
 	for mapIndex=0,414 do
 
@@ -22,7 +24,10 @@ return |stageArgs|do
 		assert.eq(stageArg.class, 'World')
 		stageArg.class = nil
 
-		if mapIndex == 0 then
+		local _2Dto3D = |:,...|...
+		if mapIndex == 0
+		and mixingIn3DStages	-- flag for using vanilla or not
+		then
 			local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 			local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 			local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
@@ -33,13 +38,37 @@ return |stageArgs|do
 			stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
 			stageArg.drawBackground = Stage.drawBackground_sky
 			stageArg.useSunlight = true
+			-- standPos's are -1 for tilemaps (NPC, Treasure) ... (cuz they have no voxels)
+			-- 	but need to be 0 for the world voxelmap
+			-- pos's are 0 for tilemaps (Door, TouchTrigger)
+			--  but need to be 1 for world voxelmap
+			_2Dto3D = |:,x,y,z| (x,y,z+1)
 		else
 			stageArg.makeAutogenTilemaps = true
 			stageArg.voxelmapCullSideFlags = 0
 			stageArg.drawBackground = Stage.drawBackground_black
 		end
 
-		stageArg.onload = |stage|do
+		-- Stage only calls this upon load, not upon changing stages
+		-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
+		stageArg.onload = |stage, reload|do
+			-- only for 3D stages, provide remapping
+			stage._2Dto3D = _2Dto3D
+
+			local convertPosAndSize=|soPos, soSize|do
+				local pos2D = vec3(soPos)
+				local pos3D = vec3(_2Dto3D(stage, pos2D:unpack()))
+				-- TODO if there's piecewise mappings then this won't transform very well...
+				local size3D
+				if soSize then
+					local size2D = vec3(soSize)
+					local posmax2D = pos2D + size2D - 1
+					local posmax3D = vec3(_2Dto3D(stage, posmax2D:unpack()))
+					size3D = posmax3D - pos3D + 1
+				end
+				return pos3D, size3D
+			end
+
 			local npcs = table()
 			stage.npcs = npcs
 			local doors = table()
@@ -55,7 +84,7 @@ return |stageArgs|do
 				so.class = nil
 				so.stage = stage
 				if cl == 'NPC' then
-					so.standPos = vec3(table.unpack(so.standPos))
+					so.standPos = convertPosAndSize(so.standPos)
 
 					so.anim = anims[so.animIndex]
 					so.animIndex = nil
@@ -88,7 +117,7 @@ return |stageArgs|do
 						ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
 					end
 				elseif cl == 'Treasure' then
-					so.standPos = vec3(table.unpack(so.standPos))
+					so.standPos = convertPosAndSize(so.standPos)
 					local soItems = so.items
 					if soItems then
 						so.items = table()
@@ -108,8 +137,9 @@ return |stageArgs|do
 					t.draw = ||do end
 					treasures:insert(t)
 				elseif cl == 'TouchTrigger' then
-					so.pos = vec3(table.unpack(so.pos))
-					so.size = vec3(table.unpack(so.size))
+					-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
+					-- this means z will be 0 instead of -1 for tilemaps
+					so.pos, so.size = convertPosAndSize(so.pos, so.size)
 
 					local touchIndex = so!.touchIndex
 					so.touchIndex = nil
@@ -120,8 +150,7 @@ return |stageArgs|do
 
 					doors:insert(TouchTrigger(so))
 				elseif cl == 'Door' then
-					so.pos = vec3(table.unpack(so.pos))
-					so.size = vec3(table.unpack(so.size))
+					so.pos, so.size = convertPosAndSize(so.pos, so.size)
 
 					-- notice doorInfo.pos is not flipped (i.e. in original game coords) so setMap() can flip it
 					local doorInfo = so.doorInfo
@@ -171,7 +200,7 @@ return |stageArgs|do
 					-- save for debugging
 					door.doorInfo = doorInfo
 				else
-					error'idk'
+					error('idk what kind of class is '..tostring(cl))
 				end
 			end
 		end
