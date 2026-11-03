@@ -216,7 +216,7 @@ UnitWindow.refresh = |:|do
 								text = padright(
 									(complete and '*' or '')
 									..'(Lvl.'..jobLevel..') '..jobInfo.jp..': '..job.name,
-									10 + 6 + 6 + 4
+									30
 								),	-- 10 letter names + 2 8x8 tiles x 3 chars wide ... plus 6 for the jp #
 								onDraw = |:, x, y, sel|do
 									drawJob(
@@ -303,7 +303,7 @@ UnitWindow.refresh = |:|do
 				if jobInfo and jobInfo.unlocked then
 					local jobLevel = getJobLevelForTotalJP(jobInfo.jpTotal)
 					return {
-						text = padright('(Lvl.'..jobLevel..') '..job.name, 10 + 6 + 4),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
+						text = padright('(Lvl.'..jobLevel..') '..job.name, 24),	-- 10 letter names + 2 8x8 tiles x 3 chars wide
 						onDraw = |:, x, y, sel|do
 							drawJob(
 								ent,

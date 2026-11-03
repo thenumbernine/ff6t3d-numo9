@@ -38,7 +38,11 @@ UI.drawWindow = |:,b|do
 	-- drawbrush doesnt run on the gpu because it depends on a lua function
 	-- however you can get around this with blitbrush() which will draw to a tilemap, which will run on the gpu
 	-- but if all I'm doing is this 9-patch then meh no need just yet
-	spr(centerSprite, x+8, y+8, 1, 1, 0, w-2, h-2)
+	--blend(1)	-- average
+	--blend(2)	-- subtract ... doesnt subtract enuf from white text so it interrupts too much
+	--blend(3)	-- subtract-then-half
+	--spr(centerSprite, x, y, 1, 1, 0, w, h)	-- whole window region
+	spr(centerSprite, x+8, y+8, 1, 1, 0, w-2, h-2)	-- center area only
 	spr(upperSprite, x+8, y, 1, 1, 0, w-2, 1)
 	spr(upperSprite, x+8, y+(h-1)*8, 1, 1, 5, w-2, 1)
 	spr(upperSprite, x, y+8, 1, 1, 6, 1, h-2)
@@ -47,6 +51,7 @@ UI.drawWindow = |:,b|do
 	spr(upperLeftSprite, x+(w-1)*8, y, 1, 1, 1)
 	spr(upperLeftSprite, x, y+(h-1)*8, 1, 1, 5)
 	spr(upperLeftSprite, x+(w-1)*8, y+(h-1)*8, 1, 1, 4)
+	--blend(-1)
 	--]]
 end
 
