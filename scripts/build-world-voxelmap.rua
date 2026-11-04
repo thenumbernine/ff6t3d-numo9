@@ -6,21 +6,27 @@ require 'vec-ffi'
 -- load ROM relative to exec path
 local ff6
 local infn = ...
-if infn then
-	infn = path(infn)
-	assert(infn:exists(), "failed to find "..infn)
-	ff6 = require 'ff6'((assert(path(infn):read())))
-end
 
--- then chdir to the script's location
-path(arg[0]):getdir():cd()
+-- TODO find whats going the slowest and defer it. I think it's script parsing
+timer('load ff6', ||do
 
-assert.eq(not infn, not ff6)
-if not infn then
-	infn = path'../../../ff6/ff3usa.sfc'
-	assert(infn:exists(), "failed to find default file "..infn)
-	ff6 = require 'ff6'((assert(infn:read())))
-end
+	if infn then
+		infn = path(infn)
+		assert(infn:exists(), "failed to find "..infn)
+		ff6 = require 'ff6'((assert(path(infn):read())))
+	end
+
+	-- then chdir to the script's location
+	path(arg[0]):getdir():cd()
+
+	assert.eq(not infn, not ff6)
+	if not infn then
+		infn = path'../../../ff6/ff3usa.sfc'
+		assert(infn:exists(), "failed to find default file "..infn)
+		ff6 = require 'ff6'((assert(infn:read())))
+	end
+
+end)
 
 --[[
 weird require indexing but this is my current numo9 files relative to the projects path
@@ -41,58 +47,14 @@ local voxelmapDir = path'world-voxelmaps'
 voxelmapDir:mkdir(true)
 
 
-local tc4 = |x,y| (x|(y<<4))
+local tc4 = |x,y| ((x&0xf)|((y&0xf)<<4))
 local tc5 = |x,y| ((x<<1)|(y<<6))
-local tc8 = |x,y| (x|(y<<8))
+local tc8 = |x,y| ((x&0xff)|((y&0xff)<<8))
 
 local map0 = assert(ff6.getMap(0))
 local map0width, map0height = map0!.layerSizes![1]:unpack()
 local map0volume = map0width * map0height
 local map0tiles = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
-
-local WorldTileProps_arr = ffi.typeof('$[?]', ff6.WorldTileProps)
-local tilepropmap = WorldTileProps_arr(map0volume)
-do
-	ffi.fill(tilepropmap, ffi.sizeof(tilepropmap))
-	local src = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
-	for i=0,map0volume-1 do	-- map size
-		tilepropmap[i] = map0.tilePropsData[src[i]]
-	end
-end
-
--- I can convert the 32x32 random battle sections + tilepropmap tile types into a 256x256 -> 8 bits of wht battle group +
-local battlemap = ffi.new('uint16_t[?]', map0volume)
-for y=0,255 do
-	for x=0,255 do
-		local dstindex = tc8(x,y)
-		local sectorIndex = ((x >> 5) & 7) | (((y >> 5) & 7) << 3)
-		local sectorBattles = ff6.worldSectorRandomBattlesPerTerrain + sectorIndex
-		-- now decide which of the 4 map types we're in
-		-- TODO how does the ff6 do that?
-		local tileprops = tilepropmap[dstindex]
-
-		-- inverse-map of "BattleBGGroupTbl" in src/field/battle.asm of everything8215's disasm
-		local terrain
-		if tileprops.battleBG == 0	-- field WoB
-		or tileprops.battleBG == 4	-- ???
-		or tileprops.battleBG == 6	-- ???
-		or tileprops.battleBG == 7	-- ???
-		then
-			terrain = 0
-		elseif tileprops.battleBG == 3	-- forest WoB
-		or tileprops.battleBG == 1		-- forest WoR
-		then
-			terrain = 1
-		elseif tileprops.battleBG == 2 then	-- desert WoB
-			terrain = 2
-		elseif tileprops.battleBG == 5 then	-- field WoR
-			terrain = 3
-		end
-		battlemap[dstindex] = sectorBattles.s[terrain]
-		--local encounterRate = (ff6.worldSectorRandomBattleEncounterRatesPerTerrain[sectorIndex] >> (terrain << 1)) & 3
-		--battlemap[dstindex] |= encounterRate << 8	-- this value is barely ever used, and half the time it is used it looks like a mistake.  except maybe the first 3 sectors you walk through.
-	end
-end
 
 -- see if we've done heat diffusion / poisson / whatever on the mountain to get smoothed vertex heights:
 local vertexAltImg
@@ -114,24 +76,70 @@ end
 local voxels = {
 	clear = 0xffffffff,
 	grass = tc5(8,1),	-- tc5(15,10), tc5(2,15)	-- wow I expected more green grass tiles ...
-	forest = tc5(14,4)	-- forest-center tile
-		| (15 << 10),	-- mesh 15 = + mesh used with trees
+
+-- old one based on +
+--	forest = tc5(14,4)	-- forest-center tile
+--		| (15 << 10),	-- mesh 15 = + mesh used with trees
+-- new one based on #
+	forest = 0x751c,
+	forest_border = 0x77c8,
+
+-- lower left tree becomes 0x6fc6
+
 	ocean = tc5(6,0),
 }
 
 local genForTile = {}		-- key is 4+4 bit tile index
 
+-- TODO also add new entries into the tile props for each of new tile types?
+-- or just use the tilemap for tileprops even for the voxelmap?
+-- hmmm
+--
+-- tc4(5,3)==53 (ul red house, lr blue house) maps to 210 (red & blue house) with grass (24) ground
+-- tc4(6,3)==54 (ll red house, ul blue house, tree right) maps same, or 210? with grass (24) ground
+-- tc4(5,4)==69 (opera) maps to 226 with grass (24) ground
+-- tc4(6,4)==70 (ur blue house, tree left) maps to 227 with grass (24) ground
+
+-- tc4(7,3)==55, tc4(8,3)==56, tc4(7,4)==71, tc4(8,4)==72 (figaro castle) maps to 212, 213, 228, 229 with desert (30) ground
+-- 151, 152, 167, 168 (doma castle) maps to 212, 213, 228, 229 with grass (24) ground
+
+-- tc4(9,3)==57 (ll tree, top below lr) maps to 243 tree with grass (24) ground on offset + == voxel 0x6fc6
+-- tc4(10,3)==58 (lr tree, top below ll) maps to 243 tree " " " == voxel 0x80006fc6
+-- tc4(11,3)==59 (ll tree) maps to 243 tree " " " == voxel 0x6fc6
+-- tc4(12,3)==60 (lr tree) maps to 243 " " " == voxel 0x80006fc6
+-- tc4(9,4)==73 (ll tree, ur tree) maps to 243 tree on # == voxel 0x73c6
+-- tc4(10,4)==74 (lr tree, ul tree) maps to 243 tree on # == voxel 0x800073c6
+-- tc4(11,4)==75 (top below lr) maps to grass 24
+-- tc4(12,4)==76 (top below ll) maps to grass 24
+-- tc4(11,5)==107 (ll tree, ur tree) maps to 243 tree on # == voxel 0x73c6
+-- tc4(12,5)==108 (ul tree, lr tree) maps to 243 tree on # ... one is rotated == voxel 0x800073c6
+-- forest tc4(13..15,3..5)==77,78,79, 93,94,95, 109,110,111 maps to 244 doublue-tree on # == voxel 0x751c
+
+local is_forest = |tile|do
+	local tileprops = ff6.WoBTileProps[tile]
+	return tileprops.battleBG == 3	-- forest WoB
+		or tileprops.battleBG == 1	-- forest WoR
+end
+
 -- setup defaults
 for i=0,255 do
 	genForTile[i] = {}
 	local tileprops = ff6.WoBTileProps[i]
-	if tileprops.battleBG == 3	-- forest WoB
-	or tileprops.battleBG == 1	-- forest WoR
-	then
+	if is_forest(i) then
 		genForTile[i] = {
 			alt = || 1,	-- forest
 			gen = |k, vox, alt, srci, srcj| do
 				if k == 0 then return voxels.grass end
+
+				-- if a neighbor up down left right is not forest then return forest_border
+				if not is_forest(map0tiles[tc8(srci-1,srcj)])
+				or not is_forest(map0tiles[tc8(srci+1,srcj)])
+				or not is_forest(map0tiles[tc8(srci,srcj-1)])
+				or not is_forest(map0tiles[tc8(srci,srcj+1)])
+				then
+					return voxels.forest_border
+				end
+
 				return voxels.forest
 			end,
 		}
@@ -171,6 +179,18 @@ for _,k in ipairs{
 	genForTile[k].alt = || 1
 end
 
+-- trees
+genForTile[tc4(9,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x6fc6}
+genForTile[tc4(10,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x80006fc6}
+genForTile[tc4(11,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x6fc6}
+genForTile[tc4(12,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x80006fc6}
+genForTile[tc4(9,4)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x73c6}
+genForTile[tc4(10,4)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x800073c6}
+genForTile[tc4(11,4)] = { alt = || 0, gen = || voxels.grass }
+genForTile[tc4(12,4)] = { alt = || 0, gen = || voxels.grass }
+genForTile[tc4(11,5)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x73c6}
+genForTile[tc4(12,5)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x800073c6}
+
 -- caves
 for _,k in ipairs{tc4(1,4), tc4(3,4)} do
 	genForTile[k] = {
@@ -196,23 +216,84 @@ end
 
 -- towns and castles.  TODO use a billboard sprite
 for _,k in ipairs{
-	tc4(5,3), tc4(6,3), tc4(6,4),	-- towns
-	tc4(5,4),					-- opera house
-	tc4(7,3), tc4(8,3), tc4(7,4), tc4(8,4),	-- desert Figaro
+--	tc4(5,3), tc4(6,3), tc4(6,4),	-- towns
+--	tc4(5,4),					-- opera house
+--	tc4(7,3), tc4(8,3), tc4(7,4), tc4(8,4),	-- desert Figaro
 	tc4(2,5), tc4(3,5), tc4(2,6), tc4(3,6),	-- doma? vector? idk?
-	tc4(7,9), tc4(8,9), tc4(7,10), tc4(8,10),	-- grass Figaro
+--	tc4(7,9), tc4(8,9), tc4(7,10), tc4(8,10),	-- grass Figaro
 } do
 	genForTile[k] = {
 		alt = || 1,
 		gen = |k, vox, alt, srci, srcj| do
 			if k == 0 then return voxels.grass end
+			-- [[
 			return (vox & 0x3ff)	-- maintain tex
 				| (2 << 10)		-- billboard voxel
 				| (20 << 26)	-- xyz-aligned billboard orientation
+			--]]
 		end,
 	}
 end
 
+-- red house blue house
+genForTile[tc4(5,3)] = {
+	alt = || 1,
+	gen = |k| k == 0 and voxels.grass or 0x7744,
+}
+-- red house blue house, tree
+genForTile[tc4(6,3)] = {
+	alt = || 1,
+	gen = |k| k == 0 and voxels.grass or 0x7744,
+}
+-- blue house, tree
+genForTile[tc4(6,4)] = {
+	alt = || 1,
+	gen = |k| k == 0 and voxels.grass or 0x08006fca,
+}
+
+-- opera house
+genForTile[tc4(5,4)] = {
+	alt = || 1,
+	gen = |k| k == 0 and voxels.grass or 0x5000090a,
+}
+
+-- grass figaro
+genForTile[tc4(7,9)] = {
+	alt = || 2,
+	gen = |k| (({voxels.grass, 0x00002b8a, 0x84002b4a})[k+1]),
+}
+genForTile[tc4(7,10)] = {
+	alt = || 2,
+	gen = |k| (({voxels.grass, 0x0c002b8a, 0x04002b4a})[k+1]),
+}
+genForTile[tc4(8,9)] = {
+	alt = || 2,
+	gen = |k| (({voxels.grass, 0x04002b8a, 0x08002b4a})[k+1]),
+}
+genForTile[tc4(8,10)] = {
+	alt = || 2,
+	gen = |k| (({voxels.grass, 0x08002b8a, 0x88002b4a})[k+1]),
+}
+
+-- desert figaro
+genForTile[tc4(7,3)] = {
+	alt = || 2,
+	gen = |k| (({voxels.desert, 0x00002b8a, 0x84002b4a})[k+1]),
+}
+genForTile[tc4(7,4)] = {
+	alt = || 2,
+	gen = |k| (({voxels.desert, 0x0c002b8a, 0x04002b4a})[k+1]),
+}
+genForTile[tc4(8,3)] = {
+	alt = || 2,
+	gen = |k| (({voxels.desert, 0x04002b8a, 0x08002b4a})[k+1]),
+}
+genForTile[tc4(8,4)] = {
+	alt = || 2,
+	gen = |k| (({voxels.desert, 0x08002b8a, 0x88002b4a})[k+1]),
+}
+
+-- TODO vector
 
 local getMountainAlt = |i, j, srci, srcj, vox, region| do
 	local a = tonumber(vertexAltImg.buffer[srci + 257 * srcj])
@@ -793,6 +874,55 @@ for _,k in ipairs{
 end
 
 
+--[=====[
+
+local WorldTileProps_arr = ffi.typeof('$[?]', ff6.WorldTileProps)
+local tilepropmap = WorldTileProps_arr(map0volume)
+do
+	ffi.fill(tilepropmap, ffi.sizeof(tilepropmap))
+	local src = ffi.cast('uint8_t*', map0!.layouts![1]!.data)
+	for i=0,map0volume-1 do	-- map size
+		tilepropmap[i] = map0.tilePropsData[src[i]]
+	end
+end
+
+
+-- I can convert the 32x32 random battle sections + tilepropmap tile types into a 256x256 -> 8 bits of wht battle group +
+local battlemap = ffi.new('uint16_t[?]', map0volume)
+for y=0,255 do
+	for x=0,255 do
+		local dstindex = tc8(x,y)
+		local sectorIndex = ((x >> 5) & 7) | (((y >> 5) & 7) << 3)
+		local sectorBattles = ff6.worldSectorRandomBattlesPerTerrain + sectorIndex
+		-- now decide which of the 4 map types we're in
+		-- TODO how does the ff6 do that?
+		local tileprops = tilepropmap[dstindex]
+
+		-- inverse-map of "BattleBGGroupTbl" in src/field/battle.asm of everything8215's disasm
+		local terrain
+		if tileprops.battleBG == 0	-- field WoB
+		or tileprops.battleBG == 4	-- ???
+		or tileprops.battleBG == 6	-- ???
+		or tileprops.battleBG == 7	-- ???
+		then
+			terrain = 0
+		elseif tileprops.battleBG == 3	-- forest WoB
+		or tileprops.battleBG == 1		-- forest WoR
+		then
+			terrain = 1
+		elseif tileprops.battleBG == 2 then	-- desert WoB
+			terrain = 2
+		elseif tileprops.battleBG == 5 then	-- field WoR
+			terrain = 3
+		end
+		battlemap[dstindex] = sectorBattles.s[terrain]
+		--local encounterRate = (ff6.worldSectorRandomBattleEncounterRatesPerTerrain[sectorIndex] >> (terrain << 1)) & 3
+		--battlemap[dstindex] |= encounterRate << 8	-- this value is barely ever used, and half the time it is used it looks like a mistake.  except maybe the first 3 sectors you walk through.
+	end
+end
+
+
+
 local worldSize = 144	-- size of world, without air
 local cubePadding = 9
 -- TODO add padding z-layers, so each size is 144+2*epsilon
@@ -1005,80 +1135,6 @@ print'writing voxelmap5.vox'
 voxelmapDir'voxelmap5.vox':write(dstVoxStr)
 
 
-do
-	--maybe jumping into 6 separate sides is a bit of a rush, lets do a single one first
-	local flatworldSize = vec3i(256, 256, cubePadding)
-	local flatworldVox = vector('uint32_t', flatworldSize:volume() + 3)
-	flatworldVox.v[0], flatworldVox.v[1], flatworldVox.v[2] = flatworldSize:unpack()
-	for i=0,flatworldSize:volume()-1 do
-		flatworldVox.v[3+i] = 0xffffffff
-	end
-
-	-- original full world
-	local region = {
-		x = 0,
-		y = 0,
-		w = 256,
-		h = 256,
-		dst = |i,j| (i,255-j,0),
-		normal = vec3i(0,0,1),
-		rot = 0,	-- our identity rotation
-	}
-
-	-- repeat with flatworld
-	print("gen region", regionIndex, "with orientation", region.rot)
-	for j=0,255 do
-		for i=0,255 do
-
-			local x,y,z = i, j, 0
-
-			-- read our srctile from the section remapper
-			local srci = i
-			local srcj = 255-j
-			local srcindex = tc8(srci, srcj)
-			local srctile = map0tiles[srcindex]
-
-			-- convert ff6's 44 tile to numo9's 55 tile
-			local tile55 = tc5(srctile&0xf, (srctile>>4)&0xf)
-
-			-- look up our generator
-			local gen = genForTile![srctile]
-
-			assert.le(0, x)	assert.lt(x, flatworldSize.x)
-			assert.le(0, y)	assert.lt(y, flatworldSize.y)
-			assert.le(0, z)	assert.lt(z, flatworldSize.z)
-
-			-- use 55 tile as our default voxel type
-			local vox = tile55 -- TODO use Voxel type?
-
-			local normal = region.normal
-			local alt = 0
-			-- how come gen.alt modifies vox ....
-			alt = gen.alt(i, j, srci, srcj, vox, region)
-			alt = math.max(alt, 0)
-			for k=0,alt  do
-				local x2 = x + normal.x * k
-				local y2 = y + normal.y * k
-				local z2 = z + normal.z * k
-				assert.le(0, x2) assert.lt(x2, flatworldSize.x)
-				assert.le(0, y2) assert.lt(y2, flatworldSize.y)
-				assert.le(0, z2) assert.lt(z2, flatworldSize.z)
-				local v = gen.gen and gen.gen(k, vox, alt, srci, srcj) or vox
-
-				-- apply x-scale to change from LHS to RHS ... ?
-				v = BlobVoxelMap:voxelRotateAngleAxis(v, 2, 1).intval
-				v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
-				v = BlobVoxelMap:voxelRotateAngleAxis(v, 2, 3).intval
-
-				flatworldVox.v[3 + x2 + flatworldSize.x * (y2 + flatworldSize.y * z2)] = v
-			end
-		end
-	end
-	local flatworldVoxStr = flatworldVox:dataToStr()
-	voxelmapDir'voxelmap-flatworld.vox':write(flatworldVoxStr)
-end
-
-
 -- now
 -- for each side, rotate
 -- and then spit out that side to a 144x144x1 voxelmap file
@@ -1207,6 +1263,82 @@ orientation = BlobVoxelMap.orientationMul[16+1][orientation+1]
 print('saving face 5 with orientation ', orientation, 'inv', BlobVoxelMap.orientationInv[orientation+1])
 	-- orientation == 10
 	saveTopFace(5)		-- south pole is #12 - opera and crescent mountain
+end
+
+--]=====]
+
+
+do
+	--maybe jumping into 6 separate sides is a bit of a rush, lets do a single one first
+	local flatworldSize = vec3i(256, 256, 7)
+	local flatworldVox = vector('uint32_t', flatworldSize:volume() + 3)
+	flatworldVox.v[0], flatworldVox.v[1], flatworldVox.v[2] = flatworldSize:unpack()
+	for i=0,flatworldSize:volume()-1 do
+		flatworldVox.v[3+i] = 0xffffffff
+	end
+
+	-- original full world
+	local region = {
+		x = 0,
+		y = 0,
+		w = 256,
+		h = 256,
+		dst = |i,j| (i,255-j,0),
+		normal = vec3i(0,0,1),
+		rot = 0,	-- our identity rotation
+	}
+
+	-- repeat with flatworld
+	print('gen flatworld')
+	for j=0,255 do
+		for i=0,255 do
+
+			local x,y,z = i, j, 0
+
+			-- read our srctile from the section remapper
+			local srci = i
+			local srcj = 255-j
+			local srcindex = tc8(srci, srcj)
+			local srctile = map0tiles[srcindex]
+
+			-- convert ff6's 44 tile to numo9's 55 tile
+			local tile55 = tc5(srctile&0xf, (srctile>>4)&0xf)
+
+			-- look up our generator
+			local gen = genForTile![srctile]
+
+			assert.le(0, x)	assert.lt(x, flatworldSize.x)
+			assert.le(0, y)	assert.lt(y, flatworldSize.y)
+			assert.le(0, z)	assert.lt(z, flatworldSize.z)
+
+			-- use 55 tile as our default voxel type
+			local vox = tile55 -- TODO use Voxel type?
+
+			local normal = region.normal
+			local alt = 0
+			-- how come gen.alt modifies vox ....
+			alt = gen.alt(i, j, srci, srcj, vox, region)
+			alt = math.max(alt, 0)
+			for k=0,alt  do
+				local x2 = x + normal.x * k
+				local y2 = y + normal.y * k
+				local z2 = z + normal.z * k
+				assert.le(0, x2) assert.lt(x2, flatworldSize.x)
+				assert.le(0, y2) assert.lt(y2, flatworldSize.y)
+				assert.le(0, z2) assert.lt(z2, flatworldSize.z)
+				local v = gen.gen and gen.gen(k, vox, alt, srci, srcj) or vox
+
+				-- convert our x-mirror voxelmap flag to a y-mirror transform
+				v = BlobVoxelMap:voxelRotateAngleAxis(v, 2, 1).intval
+				v = BlobVoxelMap:voxelRotateOrientationL(v, 32).intval
+				v = BlobVoxelMap:voxelRotateAngleAxis(v, 2, 3).intval
+
+				flatworldVox.v[3 + x2 + flatworldSize.x * (y2 + flatworldSize.y * z2)] = v
+			end
+		end
+	end
+	local flatworldVoxStr = flatworldVox:dataToStr()
+	voxelmapDir'voxelmap-flatworld.vox':write(flatworldVoxStr)
 end
 
 print'done'

@@ -39,10 +39,27 @@ Client.drawJob = |ent, job, x,y, seq, palBlob, palOfs|do
 	)
 	if not frame then return end
 
+-- [[ using a temp palette
+	local paletteBlobIndexForName = require 'blobs'!.paletteBlobIndexForName
+	local palette = paletteBlobIndexForName!['old quantized world map']
+	local animIndex = table.findi(anims, ent.anim)
+	for i=0,15 do
+		local rgb = job.colors[i]
+			or pal(
+				i
+				| ((require 'ff6.charstats'!.characterPaletteIndexes?[animIndex] or 8) << 4)
+				| (paletteBlobIndexForName!['Characters #1'] << 8)
+			)
+		pal(i | (palette << 8), rgb)
+	end
+	local paletteOffset = 0
+--]]
+--[[
 	local palette = job.palette or palBlob or 0
 	local paletteOffset = job.paletteOffset or palOfs or 0
-	poke(ramaddr'paletteBlobIndex', palette)
+--]]
 
+	poke(ramaddr'paletteBlobIndex', palette)
 	spr(
 		frame.spriteIndex,
 		x, y,	-- x, y
