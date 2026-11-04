@@ -939,7 +939,9 @@ Client.render = |:|do
 	if stage and self.useSunlight then
 		local vehicle = clientEnt and (clientEnt.vehicle or clientEnt.eventVehicle)
 		local inAirship = vehicle == 'airship'
-		if inAirship then
+		if inAirship
+		or require 'util'.mixingIn3DStages
+		then
 			-- on whole stage
 			Lights:makeSunLight(
 				-- TODO this is big enough for vanilla, but too small for voxelmap

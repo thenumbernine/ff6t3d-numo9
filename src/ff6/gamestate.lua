@@ -1242,6 +1242,7 @@ refreshViewForVehicle=||do
 	if not army then return end
 	local leader = army.leader
 	if not leader then return end	-- load will call set ent effect flags which will cause refresh view, but shortly after it'll assign leader and correctly call this
+
 	local vehicle = leader.vehicle or leader.eventVehicle
 	local view = client.view
 	if vehicle == 'airship' then
@@ -1256,6 +1257,14 @@ refreshViewForVehicle=||do
 				end
 			end
 		end
+	-- [[
+	elseif client.stage?.originalIndex == 0
+	and require 'util'.mixingIn3DStages
+	then
+		view.tiltUpAngle = 55
+		view.distBase = 5
+		view.altBase = 7
+	--]]
 	else
 		-- align to 90
 		view.destAngle = math.round(view.destAngle / 90) * 90
@@ -1475,17 +1484,18 @@ end
 		-- (this trusts heavily that Stage.onload only builds these entities...)
 		if newStage.onload then newStage:onload'reload' end
 
-		for _,layerPos in pairs(newStage.layersPos) do layerPos:set(0,0) end
-		for _,layerVel in pairs(newStage.layersVel) do layerVel:set(0,0) end
+		for _,layerPos in pairs(newStage.layersPos or {}) do layerPos:set(0,0) end
+		for _,layerVel in pairs(newStage.layersVel or {}) do layerVel:set(0,0) end
 	end
 
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
-	local yFlippedDestStandPos = vec3(
+	local yFlippedDestStandPos = vec3(newStage:_2Dto3D(
 		destPos.x,
 		newStage.size.y-1-destPos.y,
-		-1)
+		-1
+	))
 
 	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 
@@ -1579,8 +1589,10 @@ end
 			end
 		end
 		-- but don't clear airship/raft here, because too often in the script it'll set vehicle then setmap (without vehicle)
-		refreshViewForVehicle()
+		--refreshViewForVehicle()
 	end
+	-- this function now has tilt based on mixingIn3DStages so just always call it...
+	refreshViewForVehicle()
 
 	if args.showDestName
 	and newStage.originalName

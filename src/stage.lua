@@ -84,8 +84,11 @@ Stage.getBlock = |:, x, y, z| do
 
 	-- TODO subclass and put in that function
 	-- these are based on sheet 29 <-> for the world stages only
-	if self.voxelmapIndex >= voxelmapIndexForName['World of Balance Cube Side 1']
-	and self.voxelmapIndex <= voxelmapIndexForName['World of Balance Cube South Pole']
+	if (
+		self.voxelmapIndex >= voxelmapIndexForName['World of Balance Cube Side 1']
+		and self.voxelmapIndex <= voxelmapIndexForName['World of Balance Cube South Pole']
+	)
+	or self.voxelmapIndex == voxelmapIndexForName!["World of Balance FlatWorld"]
 	then
 		local tile = block & 0x3ff
 		-- forests:
@@ -98,6 +101,10 @@ Stage.getBlock = |:, x, y, z| do
 		or tile == 0x15a
 		or tile == 0x15c
 		or tile == 0x15e
+		-- trees
+		or tile == 0xd2 or tile == 0xd4 or tile == 0xd6 or tile == 0xd8
+		or tile == 0x112 or tile == 0x114 or tile == 0x116 or tile == 0x118
+		or tile == 0x156 or tile == 0x158
 		-- caves:
 		or tile == 0x102
 		or tile == 0x106
@@ -119,10 +126,9 @@ Stage.getBlock = |:, x, y, z| do
 		or tile == 0x28e
 		or tile == 0x290
 		-- transparent billboard towns and castles
-		or tile == 0x344
-		or tile == 0x346
-		or tile == 0x384
-		or tile == 0x386
+		or tile == 0x344 or tile == 0x346 or tile == 0x348 or tile == 0x34a
+		or tile == 0x384 or tile == 0x386 or tile == 0x388 or tile == 0x38a
+		or tile == 0x3c6 or tile == 0x3c8 or tile == 0x3ca
 		then
 			-- allow traversal into them so you can enter the stage
 			return 0xffffffff

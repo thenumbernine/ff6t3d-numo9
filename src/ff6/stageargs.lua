@@ -13,8 +13,7 @@ local getDirFromFF6 = gameState!.getDirFromFF6
 local vehicleNames = gameState!.vehicleNames
 local stageEnv = require 'ff6.stage-env'
 
--- still needs some voxels to be set to passthru
---local mixingIn3DStages = true
+require 'util'.mixingIn3DStages = true
 
 return |stageArgs|do
 	for mapIndex=0,414 do
@@ -27,7 +26,7 @@ return |stageArgs|do
 
 		local _2Dto3D = |:,...|...
 		if mapIndex == 0
-		and mixingIn3DStages	-- flag for using vanilla or not
+		and require 'util'.mixingIn3DStages	-- flag for using vanilla or not
 		then
 			local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 			local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
