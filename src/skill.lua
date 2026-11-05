@@ -13,7 +13,7 @@ skill:
 	type =
 		'command'
 		| 'reaction'
-		| 'passive'
+		| 'support'
 		| 'movement'
 	job = the name of the job this skill is associated with.  required for subskills.  used to select which job skills table to refer to off of each ent.
 

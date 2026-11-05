@@ -610,21 +610,6 @@ local attributeClasses = table{
 		-- passive actions
 
 	{
-		name = 'TwoSwords',
-		modifyDamageDealt = |:, args| do
-			if not args.spell then
-				local equipHandCount = 0
-				local equipHandFields = {'equipLHand', 'equipRHand'}
-				for _,equipField in ipairs(equipHandFields) do
-					if args.ent[equipField] then equipHandCount = equipHandCount + 1 end
-				end
-				if equipHandCount == #equipHandFields then
-					return math.ceil(args.value * 3 / 4)
-				end
-			end
-		end,
-	},
-	{
 		name = 'SpellsCostHalf',
 		modifySpellCost = |:, args| args.value - math.floor(args.value / 2),
 	},
@@ -682,7 +667,7 @@ local attributeClasses = table{
 		end,
 	},
 	{
-		name = 'KnightRider',
+		name = 'True Knight',
 		adjustPointsResponse = |:, ent, args| do
 			-- if the skill targets an ally that has low life
 			-- then switch places with the target ...

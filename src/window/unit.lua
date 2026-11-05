@@ -12,7 +12,7 @@ local skills = require 'skills'
 local skillIconForFieldName = {
 	skillCommand = skillIcons.command,
 	skillPassive1 = skillIcons.reaction,
-	skillPassive2 = skillIcons.passive,
+	skillPassive2 = skillIcons.support,
 	skillPassive3 = skillIcons.movement,
 }
 
@@ -173,29 +173,14 @@ UnitWindow.refresh = |:|do
 							else
 								-- if any job in it is not ulnocked and costs less jp than the job has then show the job green...
 								local skillsLeft
-								for _,skill in ipairs(skills) do
-									if skill.job == job then
-										if not ent.skillsUnlocked[skill.index] then
-											if jobInfo.jp >= (skill.price or 0) then
-												-- can buy a skill in it? show it green
-												color = colors.green
-												goto gotColor
-											else
-												skillsLeft = true
-											end
-										end
-										if skill.subskills then
-											for _,subskill in ipairs(skill.subskills) do
-												if not ent.skillsUnlocked[subskill.index] then
-													if jobInfo.jp >= (subskill.price or 0) then
-														-- can buy a skill in it? show it green
-														color = colors.green
-														goto gotColor
-													else
-														skillsLeft = true
-													end
-												end
-											end
+								for _,skill in ipairs(job.allSkills) do
+									if not ent.skillsUnlocked[skill.index] then
+										if jobInfo.jp >= (skill.price or 0) then
+											-- can buy a skill in it? show it green
+											color = colors.green
+											goto gotColor
+										else
+											skillsLeft = true
 										end
 									end
 								end
@@ -237,42 +222,32 @@ UnitWindow.refresh = |:|do
 										client = client,
 										refresh = ||do
 											local lines = table()
-											for _,skill in ipairs(skills) do
-												if skill.job == job then
-													local addSkill=|skill|do
-														local price = skill.price or 0
-														lines:insert{
-															text = price..': '
-																..(skillIcons[skill.type] or ' ')
-																..skill.name,
-															-- if it's already learned then disable it
-															disabled = || ent.skillsUnlocked[skill.index],
-															color = |:,disabled|do
-																if disabled then return colors.grey end
-																if jobInfo.jp >= price then return colors.green end
-																return colors.white
-															end,
-															cantSelect = ent.skillsUnlocked[skill.index],
-															onSelect = ||do
-																-- see if we have the jp, if so then subtract and unlock
-																if jobInfo.jp >= price then
-																	jobInfo.jp -= price
-																	ent.skillsUnlocked[skill.index] = true
+											for _,skill in ipairs(job.allSkills) do
+												local price = skill.price or 0
+												lines:insert{
+													text = price..': '
+														..(skillIcons[skill.type] or ' ')
+														..skill.name,
+													-- if it's already learned then disable it
+													disabled = || ent.skillsUnlocked[skill.index],
+													color = |:,disabled|do
+														if disabled then return colors.grey end
+														if jobInfo.jp >= price then return colors.green end
+														return colors.white
+													end,
+													cantSelect = ent.skillsUnlocked[skill.index],
+													onSelect = ||do
+														-- see if we have the jp, if so then subtract and unlock
+														if jobInfo.jp >= price then
+															jobInfo.jp -= price
+															ent.skillsUnlocked[skill.index] = true
 
-																	jobWin:refresh()	-- since it has jp on it
-																	skillWin:refresh()	-- since it has jp on it
-																	self:refresh()
-																end
-															end,
-														}
-													end
-													addSkill(skill)
-													if skill.subskills then
-														for _,subskill in ipairs(skill.subskills) do
-															addSkill(subskill)
+															jobWin:refresh()	-- since it has jp on it
+															skillWin:refresh()	-- since it has jp on it
+															self:refresh()
 														end
-													end
-												end
+													end,
+												}
 											end
 
 											skillWin:setLines(lines)

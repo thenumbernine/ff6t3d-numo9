@@ -115,6 +115,11 @@ Battle.runBattleTicks = |:|do
 		if #self.turnReadyEnts > 0 then
 			local ent = self.turnReadyEnts:remove(1)
 
+			if ent.isDefending then
+				ent.isDefending = nil
+				ent.seq = nil
+			end
+
 			-- cam recenter on current ent on their turn
 			--self.view.targetPos:set(ent.standPos:unpack())
 
@@ -1135,6 +1140,8 @@ Battle.entGetPotentialActions = |:,ent|do
 			usableSkills:insertUnique(skill)
 		end
 	end
+
+	usableSkills:insertUnique(skills.Defend)
 
 	-- everyone gets item?
 	--usableSkills:insertUnique(skills.Item)

@@ -288,6 +288,11 @@ print('Calc: dealDamage weapon=',weapon and weapon.name,' spell=',spell and spel
 	-- TODO set this to 'true' when a client uses a weapon in battle as an item, thus casting its spell
 	local spellFromUseAsItem = false
 
+	-- "back row" for phys attack is gonna mean the phys attack is >1 tile away
+	-- (but negate for throw/projectile ofc)
+	-- (but I wonder if that correlates with the 'weapon.undefendable' flag?)
+	local defenderIsInBackRow = vec2.distL1(defender.standPos, attacker.standPos) > 1
+
 	local undefendable = (weapon and weapon.undefendable) or (spell and spell.undefendable)
 
 	local healing = (weapon and weapon.specialAction == 'recover hp') or (spell and spell.cures)
@@ -457,7 +462,7 @@ print('Calc: defense',dmg)
 
 			if not undefendable and not spellFromUseAsItem then
 
-				if not attackIsMagic and defenderIsDefending then dmg = math.floor(dmg / 2) end
+				if not attackIsMagic and defender.isDefending then dmg = math.floor(dmg / 2) end
 print('Calc: defending phys',dmg)
 				if not attackIsMagic and defenderIsInBackRow then dmg = math.floor(dmg / 2) end
 print('Calc: back row',dmg)

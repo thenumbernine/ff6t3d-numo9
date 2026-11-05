@@ -139,6 +139,8 @@ BattleEnt.allSkillFields = table{
 	'skillPrimary'
 }:append(BattleEnt.skillFields)
 
+local equipAndSkillFields = table(BattleEnt.equipFields):append(BattleEnt.allSkillFields)
+
 BattleEnt.genders = table{'male', 'female', 'monster'}
 
 --[=[ TODO hmm monsters ...
@@ -497,7 +499,7 @@ BattleEnt.stat = |:, statField| do
 	self:getStatInitValue(fv)
 	fv.valueType = type(fv.value)
 
-	for _,equipField in ipairs(self.equipFields) do
+	for _,equipField in ipairs(equipAndSkillFields) do
 		fv.equipField = equipField
 		fv.equip = self[equipField]
 		if fv.equip then
@@ -505,6 +507,7 @@ BattleEnt.stat = |:, statField| do
 			BattleEnt:getStatAccum(fv)
 		end
 	end
+
 	-- clear temp state vars
 	fv.equipField = nil
 	fv.equip = nil
@@ -523,7 +526,7 @@ BattleEnt.stat = |:, statField| do
 	-- should 'baseValue' be the value from all equip before any modifiers?
 	-- or should it be the value of the char before equip?
 	local baseValue = fv.value
-	for _,equipField in ipairs(self.equipFields) do
+	for _,equipField in ipairs(equipAndSkillFields) do
 		local equip = self[equipField]
 		local modifiers = equip and equip.calcUnitStat and equip.calcUnitStat[fv.statField]
 		if modifiers then
@@ -819,6 +822,32 @@ BattleEnt.getAttributeMethodModifierApply = |:, args| do
 			if type(args.value) ~= 'number' then break end
 		end
 	end
+
+	-- I don't want to always allocate an Attribute just to calculate an equipment or skill modifier, so also check those here too:
+
+	for _,equipField in ipairs(self.equipFields) do
+		local equip = self[equipField]
+		local method = equip?[methodName]
+		if method then
+			-- somehow, on the other side of this method call, 'attribute' is turned into a string (an error string at that: 'C Stack Overflow')
+			-- ... so how does this happen? especially when we're not calling a C function?
+			local newValue = (method(equip, args))
+			if newValue ~= nil then args.value = newValue end	-- can't use "or value" since we want to allow 'false'
+			if type(args.value) ~= 'number' then break end
+		end
+	end
+
+	for _,skillField in ipairs(self.skillFields) do
+		local skill = self[skillField]
+		local method = skill?[methodName]
+		if method then
+			-- somehow, on the other side of this method call, 'attribute' is turned into a string (an error string at that: 'C Stack Overflow')
+			-- ... so how does this happen? especially when we're not calling a C function?
+			local newValue = (method(skill, args))
+			if newValue ~= nil then args.value = newValue end	-- can't use "or value" since we want to allow 'false'
+			if type(args.value) ~= 'number' then break end
+		end
+	end
 end
 
 --[[
@@ -1047,7 +1076,7 @@ end
 BattleEnt.canSetSkill = |:, field, skill| do
 	if skill.type == 'command' then
 		return field == 'skillCommand'
-	else --if skill.type == 'passive' then	-- reaction, passive, movement
+	else --if skill.type == 'passive' then	-- reaction, support, movement
 		return field ~= 'skillCommand'
 	--else
 	--	return true

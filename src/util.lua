@@ -181,7 +181,7 @@ local unicodeToGame = {
 local skillIcons = {
 	command = string.char(185),
 	reaction = string.char(186),
-	passive = string.char(187),
+	support = string.char(187),
 	movement = string.char(188),
 }
 

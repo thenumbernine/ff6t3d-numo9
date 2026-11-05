@@ -17,20 +17,56 @@ in general colors are:
 8,9,10,11 = clothes
 --]]
 local vec3 = require 'vec.vec3'
+local applyNamedFields = require 'util'.applyNamedFields
 local skills = require 'skills'
 local Job = require 'job'
-local applyNamedFields = require 'util'.applyNamedFields
-local rgba_4ch_to_5551 = require 'util'.rgba_4ch_to_5551
+local Skill = require 'skill'
 
 local jobs = table{
 
 	-- phys
 
+	--[[ Squire?
+	{
+		name = 'Squire',
+		primarySkill = 'Basic Skill',
+		subskills = {
+			'Accumulate',
+			'Dash',
+			'Throw Stone',
+			'Heal',
+		},
+		skills = {
+			'Counter Tackle',
+			'Equip Axe',
+			'Monster Skill',
+			'Defend',		-- everyone gets it or just Squire?
+			'Gained JP Up',
+			'Move +1',
+		},
+	},
+	--]]
+
 	{
 		name = 'Knight',
 		-- TODO breaks
-		--primarySkill = 'Jump',
-		--skills = {'X-Jump', 'Knight Rider'},	-- or TODO I could do Knight = weapon/armor breaks like FFT, and dragoon be jumping
+		skills = {
+			'True Knight',
+--[[
+			'Head Break',
+			'Armor Break',
+			'Shield Break',
+			'Weapon Break',
+			'Magic Break',
+			'Speed Break',
+			'Power Break',
+			'Mind Break',
+			'Weapon Guard',
+			'Equip Armor',
+			'Equip Shield',
+			'Equip Sword',
+--]]
+		},
 	},
 	{
 		name = 'Thief',
@@ -43,10 +79,18 @@ local jobs = table{
 	{
 		name = 'Monk',
 		primarySkill = 'Blitz',
+		skills = {
+			'Counter',
+			'Raise Phys Damage',
+		},
 	},
 	{
 		name = 'Samurai',
 		primarySkill = 'SwdTech',
+		skills = {
+			'X-Fight',
+			'Two Hands',
+		}
 	},
 	{
 		name = 'Berserker',
@@ -56,17 +100,25 @@ local jobs = table{
 	{
 		name = 'Ninja',
 		primarySkill = 'Throw',
-		skills = {'Two Swords', 'Sniper Sight'},
+		skills = {
+			'Two Swords',
+			'Sniper Sight',
+		},
 	},
 	{
 		name = 'Engineer',
 		primarySkill = 'Tools',
-		skills = {},
+		skills = {
+			'Raise Vigor',
+		},
 	},
 	{
 		name = 'HolyKnight',
 		primarySkill = 'Shock',
-		skills = {'Raise Phys Damage', 'Raise Magic Damage'},
+		skills = {
+			'Raise Phys Damage',
+			'Raise Magic Damage',
+		},
 	},
 
 	-- alt
@@ -74,20 +126,37 @@ local jobs = table{
 	{
 		name = 'Chemist',
 		primarySkill = 'Item',
+--[[ FFT skills:
+		skills = {
+			'Auto Potion',(reaction)
+			'Throw Item',(support)
+			'Maintenance',(support)
+			'Equip Change',(support)
+			'Move-Find Item',(movement)
+		},
+--]]
 	},
 	{
 		name = 'BlueMage',
 		primarySkill = 'Blue Magic',
+		skills = {
+			'Spells Cost Half',
+		},
 	},
 	{
 		name = 'Artist',
 		primarySkill = 'Sketch',
-		skills = {'Control'},
+		skills = {
+			'Control',
+		},
 	},
 	{
 		name = 'Trainer',
 		primarySkill = 'Rage',
-		skills = {'Leap', 'Raise Vigor'},
+		skills = {
+			'Leap',
+			'Raise Vigor',
+		},
 	},
 	{
 		name = 'Gambler',
@@ -108,16 +177,23 @@ local jobs = table{
 	{
 		name = 'BlackMage',
 		primarySkill = 'Black Magic',
+		skills = {
+			'Morph',	-- or Esper class and give it to Terra up front anyways?
+			'Spells Cost One',
+			'Raise Magic Damage',
+			'X-Magic',
+		},
 	},
 	{
 		name = 'WhiteMage',	-- banon
 		primarySkill = 'White Magic',
-		skills = {'Health'},
+		skills = {
+			'Health',
+		},
 	},
 	{
 		name = 'TimeMage',
 		primarySkill = 'Time Magic',
-		skills = {'Runic'},	-- "Time Magic"
 	},
 	{
 		name = 'Oracle',		-- merchant
@@ -136,10 +212,32 @@ local jobs = table{
 	{
 		name = 'Dragoon',
 		primarySkill = 'Jump',
+		skills = {
+			'X-Jump',
+		},
 	},
 	{
 		name = 'Archer',
---		primarySkill = '...',
+--[[
+		primarySkill = 'Charge',
+		(subskills={
+			'Charge +1',
+			'Charge +2',
+			'Charge +3',
+			'Charge +4',
+			'Charge +5',
+			'Charge +7',
+			'Charge +10',
+			'Charge +20',
+		}),
+		skills = {
+			'Speed Save',
+			'Arrow Guard',
+			'Equip Crossbow',
+			'Concentrate',
+			'Jump +1',
+		},
+--]]
 	},
 	{
 		name = 'RuneKnight',
@@ -168,7 +266,7 @@ local jobs = table{
 	{
 		name = 'Ghost',		-- ghost
 		primarySkill = 'Possess',
-		undead=true,
+		undead = true,
 	},
 	{
 		name = 'Magitek',
@@ -236,6 +334,7 @@ for i,job in ipairs(jobs) do
 	job.colors[10] = job.colors[8] *.75
 	job.colors[11] = job.colors[10] * .5
 
+	local rgba_4ch_to_5551 = require 'util'.rgba_4ch_to_5551
 	job.colors = job.colors
 		:map(|c| c:map(|x| math.floor(255 * x)))
 		:map(|c| rgba_4ch_to_5551(c.x, c.y, c.z, 255))
@@ -249,13 +348,37 @@ applyNamedFields(jobs)
 
 -- map from name to skills
 for _,job in ipairs(jobs) do
-	job.skills = table(job.skills):mapi(|skillName| skills![skillName])
+	job.skills = table(job.skills):mapi(|skill| do
+		if type(skill) == 'string' then
+			skill = skills![skill]
+		end
+		assert(Skill:isa(skill))
+		return skill
+	end)
+
 	if job.primarySkill then
-		job.primarySkill = skills![job.primarySkill]
+		if type(job.primarySkill) == 'string' then
+			job.primarySkill = skills![job.primarySkill]
+		end
+		assert(Skill:isa(job.primarySkill))
 		if not job.skills:findi(job.primarySkill) then
 			job.skills:insert(1, job.primarySkill)
 		end
 	end
+
+	-- skills + subskills:
+	job.allSkills = table()
+	local addAllSkills
+	addAllSkills = |skills|do
+		for _,skill in ipairs(skills) do
+			assert.is(skill, Skill)
+			job.allSkills:insert(skill)
+			if skill.subskills then
+				addAllSkills(skill.subskills)
+			end
+		end
+	end
+	addAllSkills(job.skills)
 end
 
 -- assign jobs here too
