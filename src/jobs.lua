@@ -74,6 +74,14 @@ local jobs = table{
 		skills = {
 			'Capture',
 			'Raise Steal Rate',
+--[[
+			'Caution',
+			'Gilgame Heart',
+			'Catch',
+			'Secret Hunt',
+			'Move +2',
+			'Jump +2',
+--]]
 		},
 	},
 	{
@@ -82,6 +90,11 @@ local jobs = table{
 		skills = {
 			'Counter',
 			'Raise Phys Damage',
+--[[
+			'HP Restore',
+			'Hamedo',
+			'Martial Arts', -- wait this lets another class use Monk right? so this should just be 'Blitz' ?
+--]]
 		},
 	},
 	{
@@ -182,6 +195,10 @@ local jobs = table{
 			'Spells Cost One',
 			'Raise Magic Damage',
 			'X-Magic',
+--[[
+			'Counter Magic',
+			'Magic AttackUp',
+--]]
 		},
 	},
 	{
@@ -189,20 +206,47 @@ local jobs = table{
 		primarySkill = 'White Magic',
 		skills = {
 			'Health',
+--[[
+			'Regenerator',
+			'Magic DefendUp',
+--]]
 		},
 	},
 	{
 		name = 'TimeMage',
 		primarySkill = 'Time Magic',
+--[[
+		skills = {
+			'Critical Quick',
+			'MP Switch',
+			'Short Charge',
+			'Teleport',
+			'Float',
+		},
+--]]
 	},
+--[[
+	Mediator?
+--]]
 	{
 		name = 'Oracle',		-- merchant
 		primarySkill = 'Grey Magic',
+--[[
+		skills = {
+			'Absorb Used MP',	-- is this Runic?
+			'Defense Up',
+			'Any Weather',
+			'Move-MP Up',		-- what's this vs MP Restore?
+		},
+--]]
 	},
 	{
 		name = 'Summoner',		-- kefka
 		primarySkill = 'Summon',
-		skills = {'Spells Cost Half'},
+		skills = {
+			--'MP Restore',	-- is this Tintinabar for MP?
+			'Spells Cost Half',
+		},
 	},
 
 	{
@@ -234,7 +278,7 @@ local jobs = table{
 			'Speed Save',
 			'Arrow Guard',
 			'Equip Crossbow',
-			'Concentrate',
+			'Concentrate',	-- wait is this use-primary-skill in 2nd class?
 			'Jump +1',
 		},
 --]]

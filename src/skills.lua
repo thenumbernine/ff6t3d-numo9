@@ -817,7 +817,7 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{
 	name = 'Spells Cost One',
 	type = 'support',
-	price = 300,
+	price = 2000,
 	attributes = {'SpellsCostOne'},
 })
 
