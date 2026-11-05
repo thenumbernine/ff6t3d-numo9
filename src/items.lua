@@ -266,7 +266,6 @@ local makeFlagSection = require 'dbgen'.makeFlagSection
 local buildRangeFromTargetingFlags = require 'dbgen'.buildRangeFromTargetingFlags
 local Item = require 'item'
 -- items goes after charstats...
-local charBaselineStats = require 'charstats'.charBaselineStats
 local battleAnims = require 'battleanims'
 
 --[[
@@ -322,10 +321,9 @@ local equipmentClassName = table{
 }
 
 	-- first 14 chars jobs.
+local jobsForChars = require 'charstats'.jobsForChars
 local equipSection = makeFlagSection(
-	table(charBaselineStats)
-	:sub(1,16)	-- some baselines have no jobs, and those will screw up the flags section, so omit them
-	:mapi(|char| char!.job!.name)
+	table.sub(jobsForChars, 1, 16)	-- some baselines have no jobs, and those will screw up the flags section, so omit them
 )
 
 local itemFlagModifiers = {
@@ -458,6 +456,7 @@ local getItem = |index|do
 end
 require 'dbgen'.getItem = getItem
 
+local charBaselineStats = require 'charstats'.charBaselineStats
 for _,char in ipairs(charBaselineStats) do
 	for _,field in ipairs(equipFields) do
 		if char[field] then	-- equipEsper is missing

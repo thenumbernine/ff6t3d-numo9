@@ -17,6 +17,7 @@ in general colors are:
 8,9,10,11 = clothes
 --]]
 local vec3 = require 'vec.vec3'
+local skills = require 'skills'
 local Job = require 'job'
 local applyNamedFields = require 'util'.applyNamedFields
 local rgba_4ch_to_5551 = require 'util'.rgba_4ch_to_5551
@@ -34,7 +35,10 @@ local jobs = table{
 	{
 		name = 'Thief',
 		primarySkill = 'Steal',
-		skills = {'Capture', 'Raise Steal Rate'},
+		skills = {
+			'Capture',
+			'Raise Steal Rate',
+		},
 	},
 	{
 		name = 'Monk',
@@ -200,30 +204,33 @@ end
 local characterPaletteIndexes = require 'ff6.charstats'.characterPaletteIndexes
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 for i,job in ipairs(jobs) do
-	local palIndex = 7 & characterPaletteIndexes![i]
-
 	-- instead of a palette + offset ... how about storing a hash of palette indexes to colors, and overwrite when you change jobs
 	local randomColor = || vec3():map(||math.random())
 	job.colors = table()
 
+	--[[
 	job.colors[3] = hsv2rgb(vec3(	-- eyes
 		math.random(),	-- hue
 		1,				-- sat
 		.1				-- val
 	))
-
 	job.colors[4] = hsv2rgb(vec3(	-- hair
 		math.random() * 10/255 + 10/255,		-- hue is 10-20
 		math.random() * 155/255 + 100/255,		-- sat is 100-255
 		math.random() * 180/255 + 20/255		-- val is 20-200
 	))
 	job.colors[5] = job.colors[4] * .5
+	--]]
 
 --	job.colors[6] = randomColor():unit())			-- skin
 --	job.colors[7] = job.colors[6] * .5)
 
 	-- clothes
-	job.colors[8] = hsv2rgb(vec3(math.random(), math.random() * .5 + .5, math.random() * .5 + .5))
+	job.colors[8] = hsv2rgb(vec3(
+		i/#jobs,				-- hue
+		((i+.5)/#jobs*4)%1,		-- sat
+		1						-- val
+	))
 	job.colors[9] = job.colors[8] * .5
 --	job.colors[10] = randomColor()
 	job.colors[10] = job.colors[8] *.75
@@ -233,10 +240,29 @@ for i,job in ipairs(jobs) do
 		:map(|c| c:map(|x| math.floor(255 * x)))
 		:map(|c| rgba_4ch_to_5551(c.x, c.y, c.z, 255))
 
+--	local palIndex = 7 & characterPaletteIndexes![i]
 --	job.palette = paletteBlobIndexForName!['Characters #1'] + (palIndex >> 4)
 --	job.paletteOffset = palIndex << 4
 end
 
 applyNamedFields(jobs)
+
+-- map from name to skills
+for _,job in ipairs(jobs) do
+	job.skills = table(job.skills):mapi(|skillName| skills![skillName])
+	if job.primarySkill then
+		job.primarySkill = skills![job.primarySkill]
+		if not job.skills:findi(job.primarySkill) then
+			job.skills:insert(1, job.primarySkill)
+		end
+	end
+end
+
+-- assign jobs here too
+local charBaselineStats = require 'charstats'.charBaselineStats
+local jobsForChars = require 'charstats'.jobsForChars
+for charIndex,ch in ipairs(charBaselineStats) do
+	ch.job = jobs![jobsForChars![charIndex]]
+end
 
 return jobs

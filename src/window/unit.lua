@@ -174,7 +174,7 @@ UnitWindow.refresh = |:|do
 								-- if any job in it is not ulnocked and costs less jp than the job has then show the job green...
 								local skillsLeft
 								for _,skill in ipairs(skills) do
-									if skill.job == job then	-- hmmmm why don't I have this order reversed, job.skills[] instead of skills[].job?
+									if skill.job == job then
 										if not ent.skillsUnlocked[skill.index] then
 											if jobInfo.jp >= (skill.price or 0) then
 												-- can buy a skill in it? show it green

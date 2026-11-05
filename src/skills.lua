@@ -2,8 +2,7 @@ local range = require 'ext.range'
 local applyNamedFields = require 'util'.applyNamedFields
 local calc = require 'calc'
 local Skill = require 'skill'
--- skills goes after jobs and items and spells...
-local jobs = require 'jobs'
+-- skills goes after items and spells...
 local items = require 'items'
 local spells = require 'spells'
 -- spells defines dbgen.getSpell, so require after ...
@@ -47,9 +46,9 @@ local canUseItemSkill = |:, skillClass, ent|
 -- spell-centric subskills
 
 -- createSkillForSpellIndexes needs a job name for what job it looks up to see if its spells exist
-local createSkillForSpellIndexes = |actionName, job, spellInfo| Skill:subclass{
+local createSkillForSpellIndexes = |actionName, jobName, spellInfo| Skill:subclass{
 	name = actionName,
-	job = job,
+	job = jobName,
 	type = 'command',
 	price = 200,
 	subskills = table(spellInfo):mapi(|info| do
@@ -69,11 +68,11 @@ local createSkillForSpellIndexes = |actionName, job, spellInfo| Skill:subclass{
 	canUseSubSkill = |:, subskillClass, ent| ent:canUseSpell(subskillClass.spell),
 }
 
-local createJumpSkill = |name, job, numJumps, area, price| do
+local createJumpSkill = |name, jobName, numJumps, area, price| do
 	area ??= {0,1}
 	return Skill:subclass{
 		name = name,
-		job = job,
+		job = jobName,
 		type = 'command',
 		price = price,
 		getTargetRange = |:| {8,8},
@@ -131,7 +130,7 @@ skills:insert(Skill:subclass{	-- always allow defend?
 -- or would this be a Ninja job?
 skills:insert(Skill:subclass{
 	name = 'X-Fight',
-	job = jobs!.Samurai,
+	job = 'Samurai',
 	type = 'command',
 	price = 1000,
 	getTargetRange = |:| {1,3},
@@ -147,12 +146,12 @@ skills:insert(Skill:subclass{
 
 -- dragoon job?
 -- TODO all the vert and horz jumps...
-skills:insert(createJumpSkill('Jump', jobs!.Dragoon, 1, nil, 300))
-skills:insert(createJumpSkill('X-Jump', jobs!.Dragoon, 4, {2,99}, 1000))
+skills:insert(createJumpSkill('Jump', 'Dragoon', 1, nil, 300))
+skills:insert(createJumpSkill('X-Jump', 'Dragoon', 4, {2,99}, 1000))
 
 skills:insert(Skill:subclass{
 	name = 'Item',
-	job = jobs!.Chemist,
+	job = 'Chemist',
 	type = 'command',
 	price = 100,
 --[[ useInBattle items:
@@ -212,7 +211,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name='Steal',
-	job = jobs!.Thief,
+	job = 'Thief',
 	type = 'command',
 	price = 150,
 
@@ -235,7 +234,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name='Capture',
-	job = jobs!.Thief,
+	job = 'Thief',
 	type = 'command',
 	price = 300,
 
@@ -288,7 +287,7 @@ end
 -- createSkillForSpellIndexes spell indexes are 0-based
 
 -- TODO Imp should go in BlackMage (not grey magic or wherever)
-skills:insert(createSkillForSpellIndexes('Black Magic', jobs!.BlackMage, {
+skills:insert(createSkillForSpellIndexes('Black Magic', 'BlackMage', {
 	{"🔴Fire",		50},		-- 0
 	{"🔴Fire 2",	200},		-- 5
 	{"🔴Fire 3",	480},		-- 9
@@ -307,7 +306,7 @@ skills:insert(createSkillForSpellIndexes('Black Magic', jobs!.BlackMage, {
 	{"🔴Flare",		900},		-- 15
 }))
 
-skills:insert(createSkillForSpellIndexes('Dimension Magic', jobs!.Regulator, {
+skills:insert(createSkillForSpellIndexes('Dimension Magic', 'Regulator', {
 	-- "Dimension Magic" in FFT:
 	{"🔴Bio",		1000},		-- 8	... FFT, not playable jobs, and there's no JP assoc with this
 	{"🔴Meteor",	1500},		-- 19
@@ -319,7 +318,7 @@ skills:insert(createSkillForSpellIndexes('Dimension Magic', jobs!.Regulator, {
 	-- add some worse stuff?  "Fallen One" "Evil Toot" etc?
 }))
 
-skills:insert(createSkillForSpellIndexes('Grey Magic', jobs!.Oracle, {
+skills:insert(createSkillForSpellIndexes('Grey Magic', 'Oracle', {
 	{"Flash",		200},			-- 126 ... er ... same as "Blind 2"?
 	{"🔵Osmose",	200},	-- 41
 	{"🔴Drain",		350},	-- 4
@@ -338,7 +337,7 @@ skills:insert(createSkillForSpellIndexes('Grey Magic', jobs!.Oracle, {
 }))
 
 -- TODO demi,quartr, (west wind?) should go into Time Magic (not black magic)
-skills:insert(createSkillForSpellIndexes('Time Magic', jobs!.TimeMage, {
+skills:insert(createSkillForSpellIndexes('Time Magic', 'TimeMage', {
 	{"🔵Haste",		100},	-- 31
 	{"🔵Haste2",	550},	-- 39
 	{"🔵Slow",		80},	-- 25
@@ -354,7 +353,7 @@ skills:insert(createSkillForSpellIndexes('Time Magic', jobs!.TimeMage, {
 	{"🔵Warp",		600},	-- 42	-- FF6 only... wait is this equivalent with Teleport?
 }))
 
-skills:insert(createSkillForSpellIndexes('White Magic', jobs!.WhiteMage, {
+skills:insert(createSkillForSpellIndexes('White Magic', 'WhiteMage', {
 	{"⚪Cure",		50},	-- 45
 	{"⚪Cure 2",	180},	-- 46
 	{"⚪Cure 3",	400},	-- 47
@@ -375,7 +374,7 @@ skills:insert(createSkillForSpellIndexes('White Magic', jobs!.WhiteMage, {
 }))
 
 -- should I make this like FFT Samurai where you need the sword to do the skill?
-skills:insert(createSkillForSpellIndexes('SwdTech', jobs!.Samurai, {
+skills:insert(createSkillForSpellIndexes('SwdTech', 'Samurai', {
 	{"Dispatch",		100},	-- 85 ... Ashura ... wait is 85 also "Joker Doom" ?
 	{"Retort",			200},	-- 86 ... Kotetsu
 	{"Slash",			300},	-- 87 ... Forged
@@ -386,7 +385,7 @@ skills:insert(createSkillForSpellIndexes('SwdTech', jobs!.Samurai, {
 	{"Cleave",			800},	-- 92 ... Sky Render
 }))
 
-skills:insert(createSkillForSpellIndexes('Blitz', jobs!.Monk, {
+skills:insert(createSkillForSpellIndexes('Blitz', 'Monk', {
 	{"Pummel",			150},	-- 93
 	{"AuraBolt",		300},	-- 94
 	{"Suplex",			300},	-- 95
@@ -397,7 +396,7 @@ skills:insert(createSkillForSpellIndexes('Blitz', jobs!.Monk, {
 	{"Bum Rush",		1200},	-- 100
 }))
 
-skills:insert(createSkillForSpellIndexes('Blue Magic', jobs!.BlueMage, {
+skills:insert(createSkillForSpellIndexes('Blue Magic', 'BlueMage', {
 	{"Condemned",		100},	-- 139
 	{"Roulette",		100},	-- 140
 	{"CleanSweep",		100},	-- 141
@@ -423,7 +422,7 @@ skills:insert(createSkillForSpellIndexes('Blue Magic', jobs!.BlueMage, {
 	{"GrandTrain",		100},	-- 161
 	{"Exploder",		100},	-- 162
 }))
-skills:insert(createSkillForSpellIndexes('Luck', jobs!.Gambler, {
+skills:insert(createSkillForSpellIndexes('Luck', 'Gambler', {
 	{"Lagomorph",		50},	-- 254
 	{"Chocobop",		100},	-- 127
 	{"7-Flush",			200},	-- 129
@@ -432,7 +431,7 @@ skills:insert(createSkillForSpellIndexes('Luck', jobs!.Gambler, {
 	--TODO "Summon" i.e. random summon...
 	--TODO Joker Doom ... but that shares an attack # with "Dispatch" ...
 }))
-skills:insert(createSkillForSpellIndexes('Geomancy', jobs!.Geomancer, {
+skills:insert(createSkillForSpellIndexes('Geomancy', 'Geomancer', {
 	-- wind song
 	{"Wind Slash",		100},	-- 101
 	{"Sun Bath",		100},	-- 102
@@ -482,7 +481,7 @@ skills:insert(createSkillForSpellIndexes('Geomancy', jobs!.Geomancer, {
 	{"Ice Rabbit",		100},	-- 124
 }))
 
-skills:insert(createSkillForSpellIndexes('Summon', jobs!.Summoner, {
+skills:insert(createSkillForSpellIndexes('Summon', 'Summoner', {
 	{"Bolt Fist",	300},	-- 54
 	{"Inferno",		300},	-- 55
 	{"Gem Dust",	300},	-- 56
@@ -513,7 +512,7 @@ skills:insert(createSkillForSpellIndexes('Summon', jobs!.Summoner, {
 }))
 
 -- wait are these even learn-able?
-skills:insert(createSkillForSpellIndexes('Magitek', jobs!.Magitek, {
+skills:insert(createSkillForSpellIndexes('Magitek', 'Magitek', {
 	{"Fire Beam"},		-- 131
 	{"Bolt Beam"},		-- 132
 	{"Ice Beam"},			-- 133
@@ -527,7 +526,7 @@ skills:insert(createSkillForSpellIndexes('Magitek', jobs!.Magitek, {
 skills:insert(Skill:subclass{
 	-- er ... need more callbacks: "Morph" goes to "Revert" when you have the attribute set
 	name='Morph',
-	job = jobs!.BlackMage, -- terra is set to BlackMage so ... but I should assoc this iwth job 'Esper'?
+	job = 'BlackMage', -- terra is set to BlackMage so ... but I should assoc this iwth job 'Esper'?
 	type = 'command',
 	price = 300,
 	getName = |skillClass, parentSkillInst|
@@ -542,7 +541,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Throw',
-	job = jobs!.Ninja,
+	job = 'Ninja',
 	type = 'command',
 	price = 300,
 --[[ throwable items:
@@ -644,7 +643,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Tools',
-	job = jobs!.Engineer,
+	job = 'Engineer',
 	type = 'command',
 	price = 300,
 	canUseSubSkill = canUseItemSkill,	-- grey out missing
@@ -713,7 +712,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'GP Rain',
-	job = jobs!.Gambler,
+	job = 'Gambler',
 	type = 'command',
 	price = 300,
 	getTargetRange = |:| {3,3},
@@ -737,7 +736,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Runic',
-	job = jobs!.TimeMage,	-- celes is set to time mage, so meh? but i should put Runic somewhere else, like Magitek? MagiKnight?
+	job = 'TimeMage',	-- celes is set to time mage, so meh? but i should put Runic somewhere else', like Magitek? MagiKnight?
 	type = 'command',
 	price = 300,
 	-- make sure the horz range here lines up with the horz range in Attributes.Runic
@@ -749,7 +748,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Possess',	-- TODO charm target .. and dont kill the ghost (like that one other monster skill)
-	job = jobs!.Ghost,
+	job = 'Ghost',
 	type = 'command',
 	price = 300,
 	rangeExcludesCaster = true,
@@ -772,7 +771,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Two Swords',
-	job = jobs!.Samurai,
+	job = 'Samurai',
 	type = 'passive',
 	price = 300,
 	attributes = {'TwoSwords'},
@@ -780,7 +779,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Spells Cost Half',
-	job = jobs!.BlueMage,
+	job = 'BlueMage',
 	type = 'passive',
 	price = 300,
 	attributes = {'SpellsCostHalf'},
@@ -788,7 +787,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Spells Cost One',
-	job = jobs!.BlackMage,
+	job = 'BlackMage',
 	type = 'passive',
 	price = 300,
 	attributes = {'SpellsCostOne'},
@@ -796,7 +795,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Raise Steal Rate',
-	job = jobs!.Thief,
+	job = 'Thief',
 	type = 'passive',
 	price = 300,
 	attributes = {'RaiseStealRate'},
@@ -804,7 +803,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Raise Magic Damage',
-	job = jobs!.BlackMage,
+	job = 'BlackMage',
 	type = 'passive',
 	price = 300,
 	attributes = {'RaiseMagicDamage'},
@@ -812,7 +811,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Raise Phys Damage',
-	job = jobs!.Monk,
+	job = 'Monk',
 	type = 'passive',
 	price = 300,
 	attributes = {'RaisePhysDamage'},
@@ -820,7 +819,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Sniper Sight',
-	job = jobs!.Ninja,
+	job = 'Ninja',
 	type = 'passive',
 	price = 300,
 	attributes = {'SniperSight'},
@@ -828,7 +827,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Raise Vigor',
-	job = jobs!.Engineer,
+	job = 'Engineer',
 	type = 'passive',
 	price = 300,
 	attributes = {'RaiseVigor'},
@@ -836,7 +835,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name = 'Counter',	-- Black Belt
-	job = jobs!.Samurai,
+	job = 'Samurai',
 	type = 'reaction',
 	price = 300,
 	attributes = {'Counter'},
@@ -852,7 +851,7 @@ skills:insert(Skill:subclass{
 -- TODO condition for when to even allow this ... only on veldt...
 skills:insert(Skill:subclass{
 	name = 'Leap',
-	job = jobs!.Trainer,
+	job = 'Trainer',
 	type = 'command',
 	price = 300,
 	performSkill = |:|do
@@ -873,7 +872,7 @@ skills:insert(Skill:subclass{
 
 skills:insert(Skill:subclass{
 	name='Sketch',
-	job = jobs!.Artist,
+	job = 'Artist',
 	type = 'command',
 	price = 300,
 	range = {3, 99},
@@ -908,7 +907,7 @@ skills:insert(Skill:subclass{
 -- and on performSkill, Gau should run on autopilot?
 skills:insert(Skill:subclass{
 	name = 'Rage',
-	job = jobs!.Trainer,
+	job = 'Trainer',
 	type = 'command',
 	price = 300,
 	subskills = range(0,255)
@@ -949,31 +948,31 @@ skills:insert(Skill:subclass{
 -- TODO:
 skills:insert(Skill:subclass{
 	name='Control',
-	job = jobs!.Artist,
+	job = 'Artist',
 	type = 'command',
 	price=300,
 })
 skills:insert(Skill:subclass{
 	name='Mimic',
-	job = jobs!.Mime,
+	job = 'Mime',
 	type = 'command',
 	price=300,
 })
 skills:insert(Skill:subclass{
 	name='X Magic',
-	job = jobs!.TimeMage,
+	job = 'TimeMage',
 	type = 'command',
 	price=300,
 })
 skills:insert(Skill:subclass{
 	name='Health',
-	job = jobs!.WhiteMage,
+	job = 'WhiteMage',
 	type = 'command',
 	price=300,
 })
 skills:insert(Skill:subclass{
 	name='Shock',
-	job = jobs!.HolyKnight,
+	job = 'HolyKnight',
 	type = 'command',
 	price=300,
 })
@@ -1029,17 +1028,6 @@ do
 end
 
 applyNamedFields(skills)
-
--- map from name to skills
-for _,job in ipairs(jobs) do
-	job.skills = table(job.skills):mapi(|skillName| skills![skillName])
-	if job.primarySkill then
-		job.primarySkill = skills![job.primarySkill]
-		if not job.skills:findi(job.primarySkill) then
-			job.skills:insert(1, job.primarySkill)
-		end
-	end
-end
 
 for _,item in ipairs(items) do
 	if item.casts then

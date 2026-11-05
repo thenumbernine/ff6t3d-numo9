@@ -1,9 +1,9 @@
 -- require these at least once for their initial setup.
-require 'jobs'					-- first?
 require 'charstats'				-- needs to go before items, because items uses job list for flags
 require 'items'					-- bottom of items will map charBaselineStats.equip* to items
 require 'spells'				-- goes before skills
 require 'skills'				-- bottom of skills will map jobs.skills to skills[] and map item.cast*  to spells[]
+require 'jobs'					-- first? (why not after skills job.skills can assign to them)
 --require 'attributes' here?
 require 'monsterstats'			-- needs to go after items and skills and spells
 require 'autotile'				-- setup FC API autotile

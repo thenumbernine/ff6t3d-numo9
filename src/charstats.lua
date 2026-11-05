@@ -8,12 +8,12 @@ local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local applyNamedFields = require 'util'.applyNamedFields
 local equipFields = require 'util'.equipFields
-local jobs = require 'jobs'
 
 
 local charNames = require 'ff6.charstats'.charNames
 
 -- names of npc/character sprites
+-- (matches src/anims.lua names?)
 -- 1-based
 local spritesForChars = {
 	'terra',
@@ -183,14 +183,7 @@ local spritesForChars = {
 	'small_bird_left',
 }
 
-
--- 1-based, table from ff6.characterPaletteIndexes at 0x02ce2b - 0x02ced0
--- matches spritesForChars
--- NOTICE this is only good for battle palettes
-local characterPaletteIndexes = require 'ff6.charstats'.characterPaletteIndexes
-local charStatsSrc = require 'ff6.charstats'.characterStats
-
--- wait is this for charstast or for sprites?
+-- used in jobs.lua and in items.lua for building char-to-job equipflags
 local jobsForChars = table{
 	'BlackMage',	-- terra	pal 2
 	'Thief',		-- locke	pal 1
@@ -242,6 +235,13 @@ local jobsForChars = table{
 	'Knight',
 }
 
+
+-- 1-based, table from ff6.characterPaletteIndexes at 0x02ce2b - 0x02ced0
+-- matches spritesForChars
+-- NOTICE this is only good for battle palettes
+local characterPaletteIndexes = require 'ff6.charstats'.characterPaletteIndexes
+local charStatsSrc = require 'ff6.charstats'.characterStats
+
 local numChars = 0x2F
 local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 	local sprite = spritesForChars[1+charIndex]
@@ -256,8 +256,8 @@ local charBaselineStats = range(0,numChars-1):mapi(|charIndex|do
 			sprite = sprite,
 			move = 4,
 			jump = 3,
-			job = jobs![jobsForChars![1+charIndex]],
 
+			-- .job is assigned in jobs.lua
 			-- equip fields are converted to items[] at bottom of items.lua
 		}
 	)
@@ -306,4 +306,5 @@ return {
 	hpOnLevelUp = hpOnLevelUp,
 	mpOnLevelUp = mpOnLevelUp,
 	expForLevelUp = expForLevelUp,
+	jobsForChars = jobsForChars,
 }
