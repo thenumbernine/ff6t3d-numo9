@@ -52,8 +52,40 @@ return |stageArgs|do
 		-- Stage only calls this upon load, not upon changing stages
 		-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
 		stageArg.onload = |stage, reload|do
-			-- only for 3D stages, provide remapping
-			stage._2Dto3D = _2Dto3D
+			-- tweak further our voxelmap stages to act like autogen stages
+			local AutogenStage = require 'ff6.autogen-stage'
+			if not AutogenStage:isa(stage) then
+				stage._2Dto3D = _2Dto3D	-- provide object remapping
+
+				-- stil keep track of aux for tile props stuff
+				local mapAuxInfo = require 'ff6.autogen-stage-aux'
+				stage.aux = mapAuxInfo![1+stage!.originalIndex]
+
+				-- (this is in AutogenStage ctor but not (voxelmap) Stage ctor...)
+				stage.randomBattleIndex = stageArg.randomBattleIndex
+				stage.worldRandomBattles = stageArg.worldRandomBattles
+
+				-- (same as AutogenStage:init)
+				-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
+				if stage.randomBattleIndex then
+					stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_nonWorld
+				elseif stage.worldRandomBattles then
+					-- mapIndex = 0 or 1
+					assert(stage.originalIndex == 0 or stage.originalIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(stage.originalIndex))
+					stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_world
+				end
+
+				-- step handles random battles
+				stage.doRandomBattleIndex = AutogenStage.doRandomBattleIndex
+				stage.doRandomBattle = AutogenStage.doRandomBattle
+				stage.onClientStep = AutogenStage.onClientStep
+				stage.blocksMovement = AutogenStage.blocksMovement
+				stage.getTile = AutogenStage.getTile
+				stage.setTile = AutogenStage.setTile	-- setting tile will also set props, and those determine passability for now, so do this for now
+				stage.getTilePropsForTile55 = AutogenStage.getTilePropsForTile55
+				stage.getTileProps = AutogenStage.getTileProps
+				stage.canWanderOnto = AutogenStage.canWanderOnto
+			end
 
 			local convertPosAndSize=|soPos, soSize|do
 				local pos2D = vec3(soPos)

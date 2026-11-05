@@ -16,6 +16,7 @@ in general colors are:
 6,7 = skin
 8,9,10,11 = clothes
 --]]
+local vec3 = require 'vec.vec3'
 local Job = require 'job'
 local applyNamedFields = require 'util'.applyNamedFields
 local rgba_4ch_to_5551 = require 'util'.rgba_4ch_to_5551
@@ -171,24 +172,63 @@ local jobs = table{
 	},
 }:mapi(|jobDesc| (Job:subclass(jobDesc))):setmetatable(nil)
 
+local huepts = {
+	vec3(1,0,0),
+	vec3(1,1,0),
+	vec3(0,1,0),
+	vec3(0,1,1),
+	vec3(0,0,1),
+	vec3(1,0,1)
+}
+
+local function hsv2rgb(hsv)
+	local h = (hsv.x % 1) * #huepts
+	local ih = math.floor(h)
+	local fh = h - ih
+	local hueL = huepts[1 + ih]
+	local hueR = huepts[1 + ((ih+1) % #huepts)]
+	local hcrgb = hueL * (1 - fh) + hueR * fh
+
+	local s = math.clamp(hsv.y, 0, 1)   -- s interpolates the value from grey
+	local hscrgb = (1 - s) + hcrgb * s
+
+	local v = math.clamp(hsv.z, 0, 1)   -- v interpolates the value from black
+	return hscrgb * v
+end
+
+
 local characterPaletteIndexes = require 'ff6.charstats'.characterPaletteIndexes
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 for i,job in ipairs(jobs) do
 	local palIndex = 7 & characterPaletteIndexes![i]
 
 	-- instead of a palette + offset ... how about storing a hash of palette indexes to colors, and overwrite when you change jobs
-	local vec3 = require 'vec.vec3'
 	local randomColor = || vec3():map(||math.random())
 	job.colors = table()
-	job.colors[3] = randomColor():unit() * .1		-- eyes
-	job.colors[4] = randomColor():unit() * .3 + .7	-- hair
+
+	job.colors[3] = hsv2rgb(vec3(	-- eyes
+		math.random(),	-- hue
+		1,				-- sat
+		.1				-- val
+	))
+
+	job.colors[4] = hsv2rgb(vec3(	-- hair
+		math.random() * 10/255 + 10/255,		-- hue is 10-20
+		math.random() * 155/255 + 100/255,		-- sat is 100-255
+		math.random() * 180/255 + 20/255		-- val is 20-200
+	))
 	job.colors[5] = job.colors[4] * .5
+
 --	job.colors[6] = randomColor():unit())			-- skin
 --	job.colors[7] = job.colors[6] * .5)
-	job.colors[8] = randomColor()
+
+	-- clothes
+	job.colors[8] = hsv2rgb(vec3(math.random(), math.random() * .5 + .5, math.random() * .5 + .5))
 	job.colors[9] = job.colors[8] * .5
-	job.colors[10] = randomColor()
+--	job.colors[10] = randomColor()
+	job.colors[10] = job.colors[8] *.75
 	job.colors[11] = job.colors[10] * .5
+
 	job.colors = job.colors
 		:map(|c| c:map(|x| math.floor(255 * x)))
 		:map(|c| rgba_4ch_to_5551(c.x, c.y, c.z, 255))

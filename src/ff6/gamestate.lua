@@ -1491,11 +1491,14 @@ end
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
-	local yFlippedDestStandPos = vec3(newStage:_2Dto3D(
+	local yFlippedDestStandPos = vec3(
 		destPos.x,
 		newStage.size.y-1-destPos.y,
 		-1
-	))
+	)
+	if newStage._2Dto3D then
+		yFlippedDestStandPos = vec3(newStage:_2Dto3D(yFlippedDestStandPos:unpack()))
+	end
 
 	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 
