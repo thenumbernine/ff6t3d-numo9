@@ -2,10 +2,10 @@
 ff6/battleAnims[]
 everything8215/ff6/src/data/attack_anim_prop.asm:
 
-; 0: FIRE
-; 1: BLIZZARD
-; 2: THUNDER
-; 3: POISON
+; 0: FIRE		(check)
+; 1: BLIZZARD	(check)
+; 2: THUNDER	(check)
+; 3: POISON		(check)
 ; 4: DRAIN
 ; 5: FIRA
 ; 6: BLIZZARA
