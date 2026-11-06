@@ -1687,4 +1687,29 @@ Battle.useItemOnTile = |:, skillInst| do
 	}
 end
 
+-- hack for testing
+local battleAnimThreads
+testBattleAnim=|i|do
+	local client = require'ff6.gamestate'!.client
+	if battleAnimThreads then
+		for _,th in ipairs(battleAnimThreads) do
+			client.drawThreads:remove(th)
+		end
+	end
+	local battleAnim = require 'battleanims'[i]
+	if not battleAnim then return end
+	battleAnimThreads = battle.ents:mapi(|e|
+		client:fork(||do
+			while true do
+				battleAnim:run(
+					client,
+					e.pos:unpack()
+				)
+				sleep(.5)
+			end
+		end)
+	)
+end
+
+
 return Battle

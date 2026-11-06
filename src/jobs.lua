@@ -103,6 +103,10 @@ local jobs = table{
 		skills = {
 			'X-Fight',
 			'Two Hands',
+--[[
+			'Equip Katana',
+			'Walk on Water',
+--]]
 		}
 	},
 	{
@@ -116,6 +120,11 @@ local jobs = table{
 		skills = {
 			'Two Swords',
 			'Sniper Sight',
+--[[
+			'Sunken State',
+			'Abandon',
+			'Move in Water',
+--]]
 		},
 	},
 	{
@@ -179,6 +188,19 @@ local jobs = table{
 	{
 		name = 'Dancer',
 --		primarySkill = 'Dance',
+--[[
+Bard skills:
+(R) MA Save          450
+(R) Face Up          500
+
+Dancer skills:
+(R) A Save           550
+(R) Brave Up         500
+
+Both skills:
+(M) Move +3         1000
+(M) Fly             1200
+--]]
 	},
 	{
 		name = 'Mime',
@@ -227,6 +249,12 @@ local jobs = table{
 	},
 --[[
 	Mediator?
+	skills = {
+		Finger Guard,
+		Equip Gun,
+		Train,
+		Monster Talk,
+	}
 --]]
 	{
 		name = 'Oracle',		-- merchant
@@ -252,12 +280,25 @@ local jobs = table{
 	{
 		name = 'Geomancer',
 		primarySkill = 'Geomancy',
+--[[
+		skills = {
+			'Counter Flood',
+			'Attack Up',
+			'Any Ground',
+			'Move on Lava',
+		},
+--]]
 	},
 	{
 		name = 'Dragoon',
 		primarySkill = 'Jump',
 		skills = {
 			'X-Jump',
+--[[
+			'Dragon Spirit',
+			'Equip Spear',
+			'Ignore Height',
+--]]
 		},
 	},
 	{
@@ -316,6 +357,23 @@ local jobs = table{
 		name = 'Magitek',
 		primarySkill = 'Magitek',
 	},
+--[[
+Calculator
+
+(E) CT               250
+(E) Level            350
+(E) Exp              200
+(E) Height           250
+(E) Prime Number     300
+(E) 5                200
+(E) 4                400
+(E) 3                600
+(R) Distribute       200
+(R) Damage Split     300
+(S) Gained Exp UP    350
+(M) Move-Get Exp     400
+(M) Move-Get Jp      360
+--]]
 }:mapi(|jobDesc| (Job:subclass(jobDesc))):setmetatable(nil)
 
 local huepts = {

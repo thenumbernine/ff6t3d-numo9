@@ -1,5 +1,6 @@
 --[[
-from everything8215/ff6/src/data/attack_anim_prop.asm:
+ff6/battleAnims[]
+everything8215/ff6/src/data/attack_anim_prop.asm:
 
 ; 0: FIRE
 ; 1: BLIZZARD
@@ -602,6 +603,7 @@ BattleAnimEffect.draw = |animeffect, frameIndex|do
 end
 
 
+BattleAnimEffect.billboardXOfs = 0
 BattleAnimEffect.run = |:, client, x, y, z|do
 	local effect = self.effect
 
@@ -621,7 +623,10 @@ BattleAnimEffect.run = |:, client, x, y, z|do
 			-- right-align with sprite
 			-- TODO what about sprite flip?
 			-- TODO figure out alignment with flip and with our weird billboard coordinate system
-			mattrans(-2, -effect.height, .1)
+			mattrans(-2 - self.billboardXOfs, -effect.height, .1)
+
+-- fire sprite: offset 26 back...
+
 			matscale(1/16, 1/16, 1/16)
 			local result = self:draw(frameIndex)
 --trace('drawBattleAnim', effectNo, frameIndex, 'result', result)
@@ -638,9 +643,6 @@ BattleAnimEffect.run = |:, client, x, y, z|do
 		end
 	end
 end
-
-
-
 
 
 local battleAnimSize = 0xe
@@ -681,36 +683,48 @@ I would think 'script' references 'set', but I don't see it, so maybe the action
 --]]
 local battleAnims = range(0,numBattleAnims-1):mapi(|animIndex|do
 	local animAddr = battleAnimBlobAddr + battleAnimSize * animIndex
-	return setmetatable({
-		effects = range(0,2):mapi(|effectNo,_,t| do
-			local effectIndex = peekw(animAddr + (effectNo << 1))
-			if effectIndex == 0xffff then return end
-			local dontRunScript = effectIndex & 0xffff ~= 0
-			effectIndex &= 0x7fff
+	local effects = range(0,2):mapi(|effectNo,_,t| do
+		local effectIndex = peekw(animAddr + (effectNo << 1))
+		if effectIndex == 0xffff then return end
+		local dontRunScript = effectIndex & 0xffff ~= 0
+		effectIndex &= 0x7fff
 
-			local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
-			if palette == 0xff then palette = 0 end	-- so TODO idk what to do with this palette
-			assert.le(0, palette, 'palette')
-			assert.lt(palette, numBattleAnimPalettes, 'palette')
-			local paletteIndex = palette << 3
-			local paletteOffset = paletteIndex & 0xff
-			local paletteBlobIndex = (paletteIndex >> 8)
-				+ paletteBlobIndexForName!['Battle Animations #1']
+		local palette = peek(animAddr + 6 + effectNo)	-- palette * 8 = color offset into sheets 14-21
+		if palette == 0xff then palette = 0 end	-- so TODO idk what to do with this palette
+		assert.le(0, palette, 'palette')
+		assert.lt(palette, numBattleAnimPalettes, 'palette')
+		local paletteIndex = palette << 3
+		local paletteOffset = paletteIndex & 0xff
+		local paletteBlobIndex = (paletteIndex >> 8)
+			+ paletteBlobIndexForName!['Battle Animations #1']
 
-			return setmetatable({
-				--number = effectNo,	-- 0-2
-				--index = effectIndex,
-				effect = battleAnimEffects![effectIndex],	-- animeffect.effect always exists
-				dontRunScript = dontRunScript,
-				paletteBlobIndex = paletteBlobIndex,	-- palette index in the cart file
-				paletteOffset = paletteOffset,			-- palette offset in the palette blob in the cart file
-			}, BattleAnimEffect), effectNo
-		end),
+		return setmetatable({
+			--number = effectNo,	-- 0-2
+			--index = effectIndex,
+			effect = battleAnimEffects![effectIndex],	-- animeffect.effect always exists
+			dontRunScript = dontRunScript,
+			paletteBlobIndex = paletteBlobIndex,	-- palette index in the cart file
+			paletteOffset = paletteOffset,			-- palette offset in the palette blob in the cart file
+		}, BattleAnimEffect), effectNo
+	end)
+
+	local battleAnim = setmetatable({
+		effects = effects,
 		sound = peek(animAddr + 9),
 		--unknown10 = peek(animAddr + 0xa),
 		--unknown11 = peekw(animAddr + 0xb),
 		wait = peek(animAddr + 0xd),
-	}, BattleAnim), animIndex
+	}, BattleAnim)
+
+	for _,effect in pairs(effects) do
+		effect.battleAnim = battleAnim
+	end
+
+	return battleAnim, animIndex
 end):setmetatable(nil)
+
+-- try to bake in some spell anim scripts
+battleAnims[0].effects[0].billboardXOfs = -26/16	-- Fire:
+battleAnims[2].effects[0].billboardXOfs = -64/16	-- Bolt:
 
 return battleAnims

@@ -15,6 +15,7 @@ local fork = require 'util'.fork
 local colors = require 'util'.colors
 local spells = require 'spells'
 local Text = require 'entity.text'
+local vec2 = require 'vec.vec2'
 
 --singleton of damage calculations
 local Calc = class()
