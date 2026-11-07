@@ -1,6 +1,8 @@
 local env = setmetatable({}, {__index=_G})
 setfenv(1, env)
 
+local vec2 = require 'vec.vec2'
+
 contextPerThread = {}
 ctx=||contextPerThread![coroutine.running()]
 
@@ -39,26 +41,104 @@ numThreadsForAnim = {
 
 jumpStep=||do end
 
-setSpeedAndAlign=|speed, align|do end
+setSpeedAndAlign=|animSpeed, imageAlignment|do
+--print('setSpeedAndAlign', animSpeed, imageAlignment)
+	ctx().animSpeed = 1 + (0xf & (animSpeed >> 4))
+	ctx().imageAlignment = 7 & (imageAlignment >> 5)
+	yield()
+end
+
+-- TODO mapping from speed to frame-delay
+setAnimSpeed=|animSpeed|do
+	-- TODO remapping
+	ctx().animSpeed = animSpeed
+end
+
+magitekMode=||do
+	local ent = ctx().ent
+	if not ent then return end
+	local vehicle = ent.vehicle or ent.eventVehicle
+	return vehicle == 'magitek'
+end
+
+baseXOfs = 0
+baseYOfs = 0
+baseZOfs = .1
+baseFrameDelay = 1
+zScale = .1
+
+--[[ imageAlignment values:
+BOTTOM     = 0 ; bottom of attacker/target
+CENTER     = 1 ; center of attacker/target
+TOP        = 2 ; top of attacker/target
+UNUSED     = 3 ; center of attacker/target (unused)
+FRONT_NEAR = 4 ; front of attacker/target (near, 16/24 pixels away)
+SCREEN     = 5 ; center of screen
+FRONT_FAR  = 6 ; front of attacker/target (far, 32/24 pixels away)
+CHAR       = 7 ; character
+--]]
+alignInfos = {
+			-- bottom
+	[0]={x=-3, y=0, z=0, sx=0, sy=-1},
+			-- center
+	[1]={
+		x = 0,
+		y = 0,
+		z = 1,
+		sx = -.5,
+		-- this should be half the target's sprite's height, whatever that is
+		-- characters will be 1.5 tall, so meh
+		sy = -1,
+	},
+			-- top
+	[2]={x=0, y=0, z=0, sx=0, sy=-1},
+
+	[3]={x=0, y=0, z=0, sx=0, sy=0},
+
+			-- front near
+	[4]={x=1, y=0, z=0, sx=.5, sy=-1},
+			-- screen center
+	[5]={x=0, y=0, z=0, sx=-.5, sy=-1},
+			-- front near
+	[6]={x=2, y=0, z=0, sx=.5, sy=-1},
+			-- char ... does that mean attacker?
+	[7]={x=0, y=0, z=0, sx=-.5, sy=-1},
+}
 
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local Lights = require 'numo9.lights'
 showFrame=|frameIndex|do
-	frameIndex += ctx().frameIndexOffset
+	local ctxObj = ctx()
+	frameIndex += ctxObj.frameIndexOffset
 
-	local client = ctx().client
-	local animeffect = ctx().animeffect
+	local client = ctxObj.client
+	local animeffect = ctxObj.animeffect
+	local colorMath = ctxObj.colorMath
+
+	local imageAlignment = ctxObj.imageAlignment
+	local alignInfo = alignInfos[imageAlignment]
 
 	local effect = animeffect.effect
 	local view = client.view
 
-	local x,y,z = ctx().ent.pos:unpack()
+	local x,y,z
+	if imageAlignment == 5 then -- screen center
+		x,y,z = view.center:unpack()
+	else
+		x,y,z = ctxObj.ent.pos:unpack()
+	end
 
-	for i=1,effect.animSpeed do
+	for i=1,ctxObj.animSpeed*baseFrameDelay do
 --print('...drawing animFrame', frameIndex, 'screenFrame', i)
 		local pushHD2DFlags = peek(ramaddr'HD2DFlags')
 		poke(ramaddr'HD2DFlags', 0)
+
+		-- colorMath when we want to do multiply blend for Fire Beam == 131
+		if colorMath == 0x120402 then
+			blend(0)
+		end
+
 		matpush()
 		mattrans(x,y,z)
 		matscale(
@@ -68,22 +148,24 @@ showFrame=|frameIndex|do
 		)
 		matrot(math.rad(view.angle + 90), 0, 0, 1)
 		matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
-		-- right-align with sprite
-		-- TODO what about sprite flip?
-		-- TODO figure out alignment with flip and with our weird billboard coordinate system
+		-- TODO atm left-align of effect matches center of target
+		-- i think in snes left-align of effect matches left-align of target
+		-- how big will the target sprite be?
+		-- wait does this just cancel out the effect.width/2 offset?
 		mattrans(
-			-2 + ctx().billboardXOfs,
-			-effect.height,
-			.1
+			baseXOfs + ctxObj.billboardXOfs + alignInfo.x + alignInfo.sx * effect.width,
+			baseYOfs + ctxObj.billboardYOfs + alignInfo.y + alignInfo.sy * effect.height,
+			alignInfo.z + baseZOfs + zScale * animeffect.effectNo
 		)
 
 -- fire sprite: offset 26 back...
 
 		matscale(1/16, 1/16, 1/16)
-		local result = animeffect:draw(frameIndex)
---print('drawBattleAnim', animeffect.effectNo, frameIndex, 'result', result)
+		animeffect:draw(frameIndex)
 		matpop()
 		poke(ramaddr'HD2DFlags', pushHD2DFlags)
+
+		blend(-1)
 
 		-- also add a light or something?
 		-- but only if it's not daytime?
@@ -95,10 +177,70 @@ showFrame=|frameIndex|do
 	end
 end
 
+-- y-down
+local dirs = {
+	[0] = vec2(-1, 1),
+	vec2(0, 1),
+	vec2(1, 1),
+	vec2(-1, 0),
+	vec2(1, 0),
+	vec2(-1, -1),
+	vec2(0, -1),
+	vec2(1, -1),
+}
+
 -- is 'ent' ever nto ctx().ent ?
-move=|ent, dir, dist|do
-	ctx().billboardXOfs = dist/16
+-- move-by or move-to?
+move=|ent, dirIndex, dist|do
+	local dir = dirs[dirIndex & 7]
+	dist *= 1/16
+	ctx().billboardXOfs = dir.x * dist
+	ctx().billboardYOfs = dir.y * dist
 end
+
+polarMove=|r,theta|do end
+
+waitForScanline=|| yield()
+
+setBlend=|colorMathAndMainLayers, subLayers|do
+--[[ what a weird function
+--colorMathFlags
+; math flags
+	ADD				= $0000
+	FULL			= $0000
+	FIXED_CLR		= $0000
+	ALWAYS_MAIN		= $0000
+	ALWAYS_SUB		= $0000
+	SUBSCREEN		= $0002
+	INSIDE_SUB		= $0010
+	OUTSIDE_SUB		= $0020
+	NEVER_SUB		= $0030
+	INSIDE_MAIN		= $0040
+	OUTSIDE_MAIN	= $0080
+	NEVER_MAIN		= $00c0
+
+	HALF			= $4000
+	SUB				= $8000
+; layers
+	BG1				= $0100
+	BG2				= $0200
+	BG3				= $0400
+	BG4				= $0800
+	SPRITE			= $1000
+	BACK			= $2000
+-- subLayers
+--]]
+	--local addVsSub = 1 & (colorMathAndMainLayers >> 15)
+	--local addVsSubLayersAffected = 0x7f & (colorMathAndMainLayers >> 8)
+	--local fixedColor = 1 & (colorMathAndMainLayers >> 1)
+	-- everything8215/ff6/src/btlgfx/anim_cmd.asm SetColorMathHDMA
+	ctx().colorMath = colorMathAndMainLayers | (subLayers << 16)
+end
+
+-- does this mean "is the monster on the left" ?
+-- i see when it is false we are flipping a register so i guess that's hflip
+-- so I guess that happens when monsters are on the right?
+isLeft=||true
 
 use8x8BG1Tiles=||do end
 quadraSlamSlice=||do end
@@ -148,7 +290,6 @@ loadBG3AnimPal=|i|do end
 moveSpriteTo=|x,y|do end
 loadChar1AnimPal=|i|do end
 moveInWideSineWave=|speed|do end
-isLeft=||do end -- gotoForLRDir=|lfunc, rfunc|do end
 updateRainbowGradient=|arg|do end
 copyMonsterToCharPalettes=||do end
 useCharPalsForMonsterSpriteData=||do end
@@ -233,7 +374,6 @@ playSoundChing=||do end
 panCenter=||do end
 setAttackerSprite=|l,r|do end
 setTargetSprite=|l,r|do end
-setAnimSpeed=|speed|do end
 moveToAttacker_84=||do end
 showFrameAndJumpFwdWithWeapon=|arg|do end
 animationIsHflipped=||do end
@@ -241,6 +381,7 @@ setDirAndMove=|dir, move|do end
 showThread=|i|do end
 setThreadSpriteTilePriorityTo=|i|do end
 moveThreadToAttackerThreadPos=||do end
+setVecFromTargetCenterToAttacker=||do end
 moveAlongVec=|speed, fn|do end
 setVectorOffset=|arg|do end
 setVecFromAttackerToRandomLocOnTarget=||do end
@@ -321,7 +462,6 @@ setAllObjsSpriteData=|arg|do end
 setFixedDrawOrder=|arg|do end
 setTargetPos=|x,y|do end
 moveCircleToAttackingCharacter=||do end
-setBlend=|colors,layers|do end
 scrollBG=|x,y|do end
 fireDanceUpdate=|arg|do end
 bumRushUpdate=|x,y,destOfs|do end
@@ -339,11 +479,15 @@ calcVelJump=||do end
 moveCharAlongVecUntil=|x,y,fn|true
 cmd_e6=||do end
 calcVecFromAttackerToTarget=||do end
-polarMove=|r,theta|do end
 moveRandomly=|dx,dy|do end
 setBGScreenPos=|arg|do end
 moveToPolar=|r,theta|do end
 endScript=||do end
 setThreadLayer=||do end
+setSpriteLayerPriority=||do end
+rotateTriangle2D=||do end
+rotateTriangle3D=||do end
+targetSetVisible=|tf|do end
+magitekAction=|a,b,c|do end
 
 return env

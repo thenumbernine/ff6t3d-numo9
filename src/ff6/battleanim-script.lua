@@ -13914,7 +13914,6 @@ BattleAnimEffect[222]=||do
 		changeSprite2PaletteSub{func='add', intensity=0x04, red=true, green=true, blue=true}
 		showFrame(0)
 	end
-	endScript()
 end
 -- 🔴Ice 0
 BattleAnimEffect[220]=||do

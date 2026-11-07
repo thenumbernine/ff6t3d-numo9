@@ -38,8 +38,8 @@ local dataBlobNameForIndex = {
 	'battleAnimGraphicsSets2bpp',		-- 3
 	'battleAnimGraphicsSets3bpp',		-- 4
 	'battleAnimFrame16x16Tiles',		-- 5
-	'battleAnimScriptOffsets',			-- 6
-	'battleAnimScripts',				-- 7
+	'battleAnimScriptOffsets',			-- 6 ... no longer used
+	'battleAnimScripts',				-- 7 ... no longer used
 	'worldTilePropLayout',				-- 8	-- this is for cube-world's 6 sides 6x144x144xU32
 	'monsterSprites',					-- 9
 
