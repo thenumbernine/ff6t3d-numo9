@@ -32,6 +32,24 @@ numThreadsForAnim = {
 	[0x17] = 2,
 }
 
+-- how to do this ... same as monster battle scripts? ctx() obj?
+threadIndex=0	-- use this
+gotoForThread=|...|do end	-- instead of this
+
+attackerIndex=0	-- use this
+gotoForAttacker=|...|do end	-- instead of this
+
+targetIndex=0
+gotoForTarget=|...|do end
+
+battleTypeTest=||0	--0==normal, 1==backOrSide34, 2==pincerOrSide12
+gotoForBattleType=|normalCB, backOrSide34CB, pincerOrSide12CB|do end
+
+swdTechHitIndex=0
+gotoForSwdtechHit=|...|do end
+
+jumpStep=||do end
+
 setSpeedAndAlign=|speed, align|do end
 
 showFrame=|cmd|do end
@@ -79,7 +97,7 @@ showEsperAttackCursorSprite=|i|do end
 loadSpriteAndAnimPal=|i|do end
 loadBG1AnimPal=|i|do end
 loadBG3AnimPal=|i|do end
-jumpBasedOnAttackType=|args|do end
+
 moveSpriteTo=|x,y|do end
 loadChar1AnimPal=|i|do end
 moveInWideSineWave=|speed|do end
@@ -135,7 +153,7 @@ shockWave=||do end
 loadExtraEsperPalette=||do end
 purifier=||do end
 updateSpriteLayerPriorityBasedOnAttacker=||do end
-setTargetSpriteTilePriority()
+setTargetSpriteTilePriority=||do end
 alignBottomOfThreadWithBottomOfTarget=||do end
 lqpearl=||do end
 disableBattleMenu=||do end
@@ -166,7 +184,6 @@ setKefkaHeadShakeEnabled=||do end
 clearTargetMonsterSpritePriority=||do end
 playSoundChing=||do end
 panCenter=||do end
-jumpStep=|fn|do end
 setAttackerSprite=|l,r|do end
 setTargetSprite=|l,r|do end
 move=|ent, dir, dist|do end
@@ -204,11 +221,10 @@ setScrollHDMA=|i,j|do end
 updateScrollWave=|x|do end
 setThreadVisible=|bg,visible|do end
 setMosaic=|arg|do end
-moveAlongVecInArc=|speed, fn|do end
+moveAlongVecInArcUntil=|speed|do end
 unpauseLayer=|layer|do end
 moveCircleToTarget=||do end
 moveThreadToThisThreadPos=|i|do end
-gotoForSwdtechHit=|...|do end
 quadraSlamSlice=||do end
 setAttackingCharacterDirectionToFace=|dir|do end
 resetPositionOffsetsForAttackingCharacter=||do end
@@ -274,14 +290,14 @@ attackerSetVisible=|arg|do end
 moveVecMonsterFwd=|a,b|do end
 moveVecMonsterBack=|a,b|do end
 calcVelJump=||do end
-moveCharAlongVecUntil=|x,y,fn|do true end
+moveCharAlongVecUntil=|x,y,fn|true
 cmd_e6=||do end
 calcVecFromAttackerToTarget=||do end
 polarMove=|r,theta|do end
 moveRandomly=|dx,dy|do end
 setBGScreenPos=|arg|do end
-endScript=||do end
 moveToPolar=|r,theta|do end
+endScript=||do end
 
 BattleAnimEffect = {}
 

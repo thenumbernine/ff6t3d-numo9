@@ -294,10 +294,8 @@ BattleAnimEffect[647]=||do
 			showFrame(31)
 		end
 		targetSetVisible(false)
-	else
-		endScript()
 	end
-end -- return
+end
 -- CONTROL 1
 BattleAnimEffect[646]=||do
 -- CONTROL 1
@@ -308,9 +306,9 @@ BattleAnimEffect[646]=||do
 		playSound(0xfc)
 		setAnimSpeed(5)
 		for i=1,8 do
-			set monster hflip
+			setMonsterFlip(1)
 			showFrame(15)
-			set monster hflip
+			setMonsterFlip(1)
 			showFrame(15)
 		end
 		setAttackerSprite(0, 0)
@@ -319,7 +317,6 @@ BattleAnimEffect[646]=||do
 			showFrame(15)
 		end
 		setAttackerSprite(0, 0)
-		endScript()
 	end
 end
 BattleAnimEffect[645]=||do
@@ -697,7 +694,6 @@ BattleAnimEffect[287]=||do
 	clearFixedColorValueHDMAData()
 	_105549()
 	_102ca0()
-	endScript()
 end
 -- MOVE_FORWARD_64 0
 BattleAnimEffect[636]=||do
@@ -1084,12 +1080,14 @@ BattleAnimEffect[618]=||do
 	playSoundDefault()
 	moveToAttacker_84()
 	setVecFromAttackerToTarget()
-	showFrame(0)
-	moveAlongVecInArc(8, _1006c8)
+	repeat
+		showFrame(0)
+	until moveAlongVecInArcUntil(8)
 	setTargetSprite(22, 22)
 	move(target, 3, 0x08)
-	showFrame(0)
-	moveAlongVecInArc(8, _1006d1)
+	repeat
+		showFrame(0)
+	until moveAlongVecInArcUntil(8)
 	for i=1,5 do
 		move(target, 3, 0x01)
 		move(currentEnt, 3, 1)
@@ -1310,10 +1308,10 @@ BattleAnimEffect[609]=||do
 	end
 	if not attackHit() then return endScript() end
 	for i=1,8 do
-		set monster hflip
+		setMonsterFlip(1)
 		showFrame(31)
 		showFrame(31)
-		set monster hflip
+		setMonsterFlip(1)
 		showFrame(31)
 		showFrame(31)
 	end
@@ -1421,9 +1419,9 @@ BattleAnimEffect[477]=||do
 	setAttackerSprite(7, 7)
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
-::_1008cb::
-	showFrame(31)
-	moveCharAlongVecUntil(12, 16, _1008cb)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(12, 16)
 	setAttackerSprite(0, 0)
 	move(currentEnt, 1, 5)
 	unpauseLayer(128)
@@ -1465,9 +1463,9 @@ BattleAnimEffect[602]=||do
 	setAttackerSprite(7, 7)
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
-::_100911::
-	showFrame(31)
-	moveCharAlongVecUntil(4, 16, _100911)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(4, 16)
 	setAttackerSprite(7, 7)
 	showFrame(31)
 	showFrame(31)
@@ -1498,9 +1496,9 @@ BattleAnimEffect[551]=||do
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(20, 20)
-::_100941::
-	showFrame(15)
-	moveCharAlongVecUntil(12, 0, _100941)
+	repeat
+		showFrame(15)
+	until moveCharAlongVecUntil(12, 0)
 	playSound(0xdb)
 	for i=1,8 do
 		move(target, 3, 0x02)
@@ -1528,9 +1526,9 @@ BattleAnimEffect[600]=||do
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
 	updateCharacterActionBasedOnVectorDirectionArmsUp()
-::_10096c::
-	showFrame(31)
-	moveCharAlongVecUntil(12, 32, _10096c)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(12, 32)
 	resetPositionOffsetsForAttackingCharacter()
 	setAttackerSprite(20, 20)
 	endScript()
@@ -1544,9 +1542,9 @@ BattleAnimEffect[601]=||do
 	setAttackerSprite(0, 0)
 	calcVecFromAttackerToTarget()
 	updateCharacterActionBasedOnVectorDirectionArmsUp()
-::_100983::
-	showFrame(31)
-	moveCharAlongVecUntil(12, 32, _100983)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(12, 32)
 	restoreAttackerPosAndResetOffsets()
 	attackerAction(0)
 	setAttackerSprite(0, 0)
@@ -1594,15 +1592,17 @@ BattleAnimEffect[526]=||do
 	moveToAttacker_84()
 	move(currentEnt, 3, 24)
 	setVecFromAttackerToTarget()
-	superball(96, 8, 128)
-	showFrame(0)
-	moveAlongVecInArc(4, _1009c8)
+	repeat
+		superball(96, 8, 128)
+		showFrame(0)
+	until moveAlongVecInArcUntil(4)
 	setTargetColorPalToAnimPal()
 	showFrame(0)
 	setTargetColorPaletteToNormal()
-	superball(96, 8, 128)
-	showFrame(0)
-	moveAlongVecInArc(4, _1009d6)
+	repeat
+		superball(96, 8, 128)
+		showFrame(0)
+	until moveAlongVecInArcUntil(4)
 	endScript()
 end
 -- MOVE_FORWARD_8 0
@@ -1627,207 +1627,200 @@ BattleAnimEffect[18]=||do
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
 	setVecFromAttackerToTarget()
-	return gotoForThread(_1009f9, _100a6a, _100acd, _100b31)
-end
-_1009f9=||do
-	setFixedDrawOrder(1)
-	_107019()
-	setAttackerSprite(18, 19)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	setAttackerSprite(4, 6)
-	playSoundDefault()
-	showFrame(0)
-	moveAlongVec(6, 3)
-	playSound(0xf3)
-	setAttackerSprite(0, 0)
-	showFrame(0)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 6, 4)
-	showFrame(0)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 6, 4)
-	showFrame(1)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 6, 3)
-	showFrame(1)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 6, 2)
-	showFrame(1)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 6, 1)
-	showFrame(2)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 6, 1)
-	showFrame(2)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 6, 1)
-	showFrame(2)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 1, 2)
-	showFrame(1)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 1, 2)
-	showFrame(1)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 1, 3)
-	showFrame(1)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 1, 3)
-	showFrame(0)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 1, 3)
-	showFrame(0)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 1, 3)
-	showFrame(0)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 1, 3)
-	showFrame(3)
-	move(currentEnt, 4, 2)
-	move(currentEnt, 1, 3)
-	showFrame(3)
-	setDiceGraphics(0x01)
-	for i=1,65 do
+	if threadIndex == 0 then
+		setFixedDrawOrder(1)
+		_107019()
+		setAttackerSprite(18, 19)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		setAttackerSprite(4, 6)
+		playSoundDefault()
 		showFrame(0)
-	end
-	_107040()
-	endScript()
-end
-_100a6a=||do
-	if not currentEntHasSteppedForwardToAttack() then
-		move(currentEnt, 3, 24)
-		for i=1,12 do
-			showFrame(31)
+		moveAlongVec(6, 3)
+		playSound(0xf3)
+		setAttackerSprite(0, 0)
+		showFrame(0)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 6, 4)
+		showFrame(0)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 6, 4)
+		showFrame(1)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 6, 3)
+		showFrame(1)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 6, 2)
+		showFrame(1)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 6, 1)
+		showFrame(2)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 6, 1)
+		showFrame(2)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 6, 1)
+		showFrame(2)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 1, 2)
+		showFrame(1)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 1, 2)
+		showFrame(1)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 1, 3)
+		showFrame(1)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 1, 3)
+		showFrame(0)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 1, 3)
+		showFrame(0)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 1, 3)
+		showFrame(0)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 1, 3)
+		showFrame(3)
+		move(currentEnt, 4, 2)
+		move(currentEnt, 1, 3)
+		showFrame(3)
+		setDiceGraphics(0x01)
+		for i=1,65 do
+			showFrame(0)
+		end
+		_107040()
+	elseif threadIndex == 1 then
+		if not currentEntHasSteppedForwardToAttack() then
+			move(currentEnt, 3, 24)
+			for i=1,12 do
+				showFrame(31)
+			end
+		end
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(1)
+		moveAlongVec(6, 3)
+		showFrame(2)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 6, 5)
+		showFrame(2)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 6, 4)
+		showFrame(2)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 6, 3)
+		showFrame(3)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 6, 2)
+		showFrame(3)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 6, 1)
+		showFrame(3)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 6, 1)
+		showFrame(0)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 6, 1)
+		showFrame(0)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 1, 2)
+		showFrame(0)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 1, 3)
+		showFrame(1)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 1, 3)
+		showFrame(1)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 1, 4)
+		showFrame(1)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 1, 4)
+		showFrame(2)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 1, 5)
+		showFrame(2)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 1, 5)
+		showFrame(2)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 1, 5)
+		showFrame(2)
+		setDiceGraphics(0x02)
+		for i=1,65 do
+			showFrame(0)
+		end
+	elseif threadIndex == 2 then
+		if not currentEntHasSteppedForwardToAttack() then
+			move(currentEnt, 3, 24)
+			for i=1,12 do
+				showFrame(31)
+			end
+		end
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(2)
+		moveAlongVec(6, 3)
+		showFrame(0)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 6, 4)
+		showFrame(0)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 6, 4)
+		showFrame(0)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 6, 3)
+		showFrame(1)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 6, 2)
+		showFrame(1)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 6, 1)
+		showFrame(1)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 6, 1)
+		showFrame(0)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 6, 1)
+		showFrame(0)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 1, 2)
+		showFrame(0)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 1, 2)
+		showFrame(1)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 1, 3)
+		showFrame(1)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 1, 3)
+		showFrame(1)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 1, 4)
+		showFrame(0)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 1, 4)
+		showFrame(0)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 1, 4)
+		showFrame(0)
+		move(currentEnt, 3, 1)
+		move(currentEnt, 1, 4)
+		setDiceGraphics(0x00)
+		for i=1,65 do
+			showFrame(0)
 		end
 	end
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(1)
-	moveAlongVec(6, 3)
-	showFrame(2)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 6, 5)
-	showFrame(2)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 6, 4)
-	showFrame(2)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 6, 3)
-	showFrame(3)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 6, 2)
-	showFrame(3)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 6, 1)
-	showFrame(3)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 6, 1)
-	showFrame(0)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 6, 1)
-	showFrame(0)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 1, 2)
-	showFrame(0)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 1, 3)
-	showFrame(1)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 1, 3)
-	showFrame(1)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 1, 4)
-	showFrame(1)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 1, 4)
-	showFrame(2)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 1, 5)
-	showFrame(2)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 1, 5)
-	showFrame(2)
-	move(currentEnt, 4, 1)
-	move(currentEnt, 1, 5)
-	showFrame(2)
-	setDiceGraphics(0x02)
-	for i=1,65 do
-		showFrame(0)
-	end
-end -- return
-_100acd=||do
-	if not currentEntHasSteppedForwardToAttack() then
-		move(currentEnt, 3, 24)
-		for i=1,12 do
-			showFrame(31)
-		end
-	end
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(2)
-	moveAlongVec(6, 3)
-	showFrame(0)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 6, 4)
-	showFrame(0)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 6, 4)
-	showFrame(0)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 6, 3)
-	showFrame(1)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 6, 2)
-	showFrame(1)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 6, 1)
-	showFrame(1)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 6, 1)
-	showFrame(0)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 6, 1)
-	showFrame(0)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 1, 2)
-	showFrame(0)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 1, 2)
-	showFrame(1)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 1, 3)
-	showFrame(1)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 1, 3)
-	showFrame(1)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 1, 4)
-	showFrame(0)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 1, 4)
-	showFrame(0)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 1, 4)
-	showFrame(0)
-	move(currentEnt, 3, 1)
-	move(currentEnt, 1, 4)
-	setDiceGraphics(0x00)
-	for i=1,65 do
-		showFrame(0)
-	end
-	endScript()
 end
-_100b31=||do
-	endScript()
-end
+
 -- MOVE_FORWARD_SLOW 0
 BattleAnimEffect[590]=||do
 -- MOVE_FORWARD_SLOW 0
@@ -2217,45 +2210,39 @@ BattleAnimEffect[574]=||do
 	_105f25()
 	setThreadFacingDirToMatchAttacker()
 	move(currentEnt, 1, 8)
-	return gotoForThread(_100dc7, _100db2, _100da4, _100d9f)
-end
-_100d9f=||do
-	move(currentEnt, 4, 16)
-	return _101018()
-end
-_100da4=||do
-	move(currentEnt, 3, 16)
-	setAnimSpeed(4)
-	showFrame(0)
-	showFrame(1)
-	showFrame(2)
-	showFrame(3)
-	showFrame(4)
-	showFrame(5)
-	showFrame(6)
-	showFrame(1)
-	showFrame(0)
-	endScript()
-end
-_100db2=||do
-	move(target, 1, 0x10)
-	validateMonsterEntry(1)
-	for i=1,4 do
-		move(target, 6, 0x04)
+	if threadIndex == 1 then
+		move(target, 1, 0x10)
+		validateMonsterEntry(1)
+		for i=1,4 do
+			move(target, 6, 0x04)
+			showFrame(0)
+		end
+		setAnimSpeed(4)
+		showFrame(1)
+		showFrame(2)
+		showFrame(3)
+		showFrame(4)
+		showFrame(5)
+		showFrame(6)
+		showFrame(1)
+		showFrame(0)
+	elseif threadIndex == 2
+	or threadIndex == 3
+	then
+		if threadIndex == 2 then
+			move(currentEnt, 3, 16)
+		end
+		setAnimSpeed(4)
+		showFrame(0)
+		showFrame(1)
+		showFrame(2)
+		showFrame(3)
+		showFrame(4)
+		showFrame(5)
+		showFrame(6)
+		showFrame(1)
 		showFrame(0)
 	end
-	setAnimSpeed(4)
-	showFrame(1)
-	showFrame(2)
-	showFrame(3)
-	showFrame(4)
-	showFrame(5)
-	showFrame(6)
-	showFrame(1)
-	showFrame(0)
-end
-_100dc7=||do
-	endScript()
 end
 -- SAND_EXIT 0
 BattleAnimEffect[575]=||do
@@ -2522,97 +2509,94 @@ BattleAnimEffect[569]=||do
 	setFixedDrawOrder(1)
 	moveToAttacker_84()
 	setVecFromAttackerToTarget()
-	return gotoForThread(_100f70, _100fed, _100fed, _100fed, _100fed, _100fed, _100fed, _100fed)
-end
-_100f70=||do
-	playSoundDefault()
-	setAttackerSprite(7, 7)
-	transformIntoMagicite()
-	showFrame(0)
-	moveAlongVec(1, 5)
-	moveToTargetPos()
-	setAttackerSprite(0, 0)
-	move(currentEnt, 5, 16)
-	playSoundDefault()
-	for i=1,65 do
-		moveRandomly(31, 31)
-		showFrame(31)
-	end
-	unpauseLayer(64)
-	for i=1,65 do
-		moveRandomly(31, 31)
-		showFrame(31)
-	end
-	playSound(0x47)
-	move(currentEnt, 2, 16)
-	moveRandomly(0, 0)
-	showFrame(31)
-	showFrame(8)
-	move(currentEnt, 6, 4)
-	move(currentEnt, 3, 2)
-	showFrame(31)
-	showFrame(8)
-	move(currentEnt, 6, 3)
-	move(currentEnt, 3, 2)
-	showFrame(31)
-	showFrame(8)
-	move(currentEnt, 6, 2)
-	move(currentEnt, 3, 2)
-	showFrame(31)
-	showFrame(8)
-	move(currentEnt, 6, 2)
-	move(currentEnt, 3, 2)
-	showFrame(31)
-	showFrame(8)
-	move(currentEnt, 1, 2)
-	move(currentEnt, 3, 2)
-	showFrame(31)
-	showFrame(8)
-	move(currentEnt, 1, 2)
-	move(currentEnt, 3, 2)
-	showFrame(31)
-	showFrame(8)
-	move(currentEnt, 1, 3)
-	move(currentEnt, 3, 2)
-	showFrame(31)
-	showFrame(8)
-	move(currentEnt, 1, 4)
-	move(currentEnt, 3, 2)
-	showFrame(31)
-	showFrame(8)
-	for i=1,32 do
-		showFrame(31)
-		showFrame(8)
-	end
-	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionWalking()
-	transformIntoMagicite()
-	repeat
-		showFrame(8)
-	until moveCharAlongVecUntil(1, 0)
-	attackerAction(0)
-	setAttackerSprite(6, 6)
-	for i=1,16 do
-		move(currentEnt, 4, 1)
-		showFrame(8)
-		showFrame(8)
-		showFrame(8)
-	end
-	setAttackerSprite(0, 0)
-	endScript()
-end
-_100fed=||do
-	setAnimSpeed(4)
-	for i=1,6 do
-		moveToFirstThread()
+	if threadIndex == 0 then
+		playSoundDefault()
+		setAttackerSprite(7, 7)
+		transformIntoMagicite()
 		showFrame(0)
-		showFrame(1)
-		showFrame(2)
-		showFrame(3)
-		showFrame(4)
-		showFrame(5)
-		showFrame(6)
-		showFrame(7)
+		moveAlongVec(1, 5)
+		moveToTargetPos()
+		setAttackerSprite(0, 0)
+		move(currentEnt, 5, 16)
+		playSoundDefault()
+		for i=1,65 do
+			moveRandomly(31, 31)
+			showFrame(31)
+		end
+		unpauseLayer(64)
+		for i=1,65 do
+			moveRandomly(31, 31)
+			showFrame(31)
+		end
+		playSound(0x47)
+		move(currentEnt, 2, 16)
+		moveRandomly(0, 0)
+		showFrame(31)
+		showFrame(8)
+		move(currentEnt, 6, 4)
+		move(currentEnt, 3, 2)
+		showFrame(31)
+		showFrame(8)
+		move(currentEnt, 6, 3)
+		move(currentEnt, 3, 2)
+		showFrame(31)
+		showFrame(8)
+		move(currentEnt, 6, 2)
+		move(currentEnt, 3, 2)
+		showFrame(31)
+		showFrame(8)
+		move(currentEnt, 6, 2)
+		move(currentEnt, 3, 2)
+		showFrame(31)
+		showFrame(8)
+		move(currentEnt, 1, 2)
+		move(currentEnt, 3, 2)
+		showFrame(31)
+		showFrame(8)
+		move(currentEnt, 1, 2)
+		move(currentEnt, 3, 2)
+		showFrame(31)
+		showFrame(8)
+		move(currentEnt, 1, 3)
+		move(currentEnt, 3, 2)
+		showFrame(31)
+		showFrame(8)
+		move(currentEnt, 1, 4)
+		move(currentEnt, 3, 2)
+		showFrame(31)
+		showFrame(8)
+		for i=1,32 do
+			showFrame(31)
+			showFrame(8)
+		end
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		transformIntoMagicite()
+		repeat
+			showFrame(8)
+		until moveCharAlongVecUntil(1, 0)
+		attackerAction(0)
+		setAttackerSprite(6, 6)
+		for i=1,16 do
+			move(currentEnt, 4, 1)
+			showFrame(8)
+			showFrame(8)
+			showFrame(8)
+		end
+		setAttackerSprite(0, 0)
+	elseif threadIndex < 8 then
+		setAnimSpeed(4)
+		for i=1,6 do
+			moveToFirstThread()
+			showFrame(0)
+			showFrame(1)
+			showFrame(2)
+			showFrame(3)
+			showFrame(4)
+			showFrame(5)
+			showFrame(6)
+			showFrame(7)
+		end
 	end
 end
 -- EVENT_BAHAMUT 1, EVENT_ZONESEEK 1, EVENT_FENRIR 1, EVENT_TERRATO 1, EVENT_SHIVA 1, EVENT_KIRIN 1, EVENT_BISMARK 1, EVENT_CARBUNKL 1, EVENT_PHANTOM 1, KEFKA_LEO_SMOKE 1, GESTAHL_LIGHTNING 1, GESTAHL_BLACK_MAGIC 1
@@ -2628,41 +2612,36 @@ BattleAnimEffect[558]=||do
 	_105f25()
 	setThreadFacingDirToMatchAttacker()
 	move(currentEnt, 1, 32)
-	return gotoForThread(_10103e, _101024, _101016, _101011)
-end
-_101011=||do
-	move(currentEnt, 4, 16)
-	return _101018()
-end
-_101016=||do
-	move(currentEnt, 3, 16)
-	return _101018()
-end
-_101018=||do
-	setAnimSpeed(4)
-	showFrame(0)
-	showFrame(1)
-	showFrame(2)
-	showFrame(3)
-	showFrame(4)
-	showFrame(5)
-	showFrame(6)
-	showFrame(1)
-	showFrame(0)
-	endScript()
-end
-_101024=||do
-	move(target, 1, 0x20)
-	validateMonsterEntry(1)
-	for i=1,4 do
-		move(target, 6, 0x04)
-		showFrame(0)
-	end
-	for i=1,4 do
-		move(target, 6, 0x04)
+	if threadIndex == 1 then
+		move(target, 1, 0x20)
+		validateMonsterEntry(1)
+		for i=1,4 do
+			move(target, 6, 0x04)
+			showFrame(0)
+		end
+		for i=1,4 do
+			move(target, 6, 0x04)
+			showFrame(1)
+		end
+		setAnimSpeed(4)
+		showFrame(2)
+		showFrame(3)
+		showFrame(4)
+		showFrame(5)
+		showFrame(6)
 		showFrame(1)
+		showFrame(0)
+		return endScript()
+	elseif threadIndex == 2 then
+		move(currentEnt, 3, 16)
+	elseif threadIndex == 3 then
+		move(currentEnt, 4, 16)
+	else
+		return
 	end
 	setAnimSpeed(4)
+	showFrame(0)
+	showFrame(1)
 	showFrame(2)
 	showFrame(3)
 	showFrame(4)
@@ -2670,10 +2649,7 @@ _101024=||do
 	showFrame(6)
 	showFrame(1)
 	showFrame(0)
-	endScript()
-end -- return
-_10103e=||do
-	endScript()
+	return endScript()
 end
 -- WATER_EXIT 0
 BattleAnimEffect[559]=||do
@@ -2831,130 +2807,122 @@ BattleAnimEffect[549]=||do
 	setVectorOffset(0)
 	updateSpriteLayerPriorityBasedOnTarget()
 	setTargetSpriteTilePriority()
-	return gotoForAttacker(_101107, _101120, _101137, _10114e, _101164)
-end
-_101107=||do
-	playSoundDefault()
-	updateVecWave()
-	showFrame(0)
-	moveAlongVec(2, 5)
-	updateVecWave()
-	waitForScanline(160)
-	setBlend(258, 18)
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,32 do
-		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+	if attackerIndex == 0 then
+		playSoundDefault()
+		updateVecWave()
 		showFrame(0)
-	end
-end -- return
-_101120=||do
-	playSoundDefault()
-	updateVecWave()
-	showFrame(1)
-	moveAlongVec(2, 5)
-	updateVecWave()
-	setBlend(258, 18)
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,32 do
-		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+		moveAlongVec(2, 5)
+		updateVecWave()
+		waitForScanline(160)
+		setBlend(258, 18)
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		for i=1,32 do
+			changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(0)
+		end
+	elseif attackerIndex == 1 then
+		playSoundDefault()
+		updateVecWave()
 		showFrame(1)
-	end
-	return endScript()
-end
-_101137=||do
-	playSoundDefault()
-	updateVecWave()
-	showFrame(2)
-	moveAlongVec(2, 5)
-	updateVecWave()
-	setBlend(258, 18)
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,32 do
-		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+		moveAlongVec(2, 5)
+		updateVecWave()
+		setBlend(258, 18)
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		for i=1,32 do
+			changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(1)
+		end
+	elseif attackerIndex == 2 then
+		playSoundDefault()
+		updateVecWave()
 		showFrame(2)
-	end
-	return endScript()
-end
-_10114e=||do
-	playSoundDefault()
-	updateVecWave()
-	showFrame(3)
-	moveAlongVec(2, 5)
-	updateVecWave()
-	setBlend(258, 18)
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,32 do
-		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+		moveAlongVec(2, 5)
+		updateVecWave()
+		setBlend(258, 18)
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		for i=1,32 do
+			changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(2)
+		end
+	elseif attackerIndex == 3 then
+		playSoundDefault()
+		updateVecWave()
 		showFrame(3)
+		moveAlongVec(2, 5)
+		updateVecWave()
+		setBlend(258, 18)
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		for i=1,32 do
+			changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(3)
+		end
+	else
+		return
 	end
-	return endScript()
 end
-_101164=||do
-	return endScript()
-end
+
 -- ⚪Cure 3 0
 BattleAnimEffect[548]=||do
 -- ⚪Cure 3 0
 	setSpeedAndAlign(0, 32)
 	circleReset()
 	polarMove(48, 0)
-	return gotoForThread(_10117c, _1011a7, _101175, _101175)
-end
-_101175=||do
-	for i=1,65 do
+	if threadIndex == 0 then
+		setFixedDrawOrder(1)
+		playSoundDefault()
 		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		polarMove(0, -128)
+		for i=1,17 do
+			polarMove(0, -6)
+			showFrame(0)
+		end
+		for i=1,17 do
+			polarMove(0, -6)
+			showFrame(1)
+		end
+		for i=1,17 do
+			polarMove(0, -6)
+			showFrame(2)
+		end
+		for i=1,17 do
+			polarMove(0, -6)
+			showFrame(3)
+		end
+		playSound(0x7d)
+	elseif threadIndex == 1 then
+		for i=1,17 do
+			-- unknown/nop 0x80 0x65
+			polarMove(0, -6)
+			showFrame(0)
+		end
+		for i=1,17 do
+			-- unknown/nop 0x80 0x65
+			polarMove(0, -6)
+			showFrame(1)
+		end
+		for i=1,17 do
+			-- unknown/nop 0x80 0x65
+			polarMove(0, -6)
+			showFrame(2)
+		end
+		for i=1,17 do
+			-- unknown/nop 0x80 0x65
+			polarMove(0, -6)
+			showFrame(3)
+		end
+		return
+	elseif threadIndex == 2
+	or threadIndex == 3
+	then
+		for i=1,65 do
+			showFrame(31)
+		end
+	else
+		return
 	end
-	return _1011cb()
-end
-_10117c=||do
-	setFixedDrawOrder(1)
-	playSoundDefault()
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	polarMove(0, -128)
-	for i=1,17 do
-		polarMove(0, -6)
-		showFrame(0)
-	end
-	for i=1,17 do
-		polarMove(0, -6)
-		showFrame(1)
-	end
-	for i=1,17 do
-		polarMove(0, -6)
-		showFrame(2)
-	end
-	for i=1,17 do
-		polarMove(0, -6)
-		showFrame(3)
-	end
-	playSound(0x7d)
-	return _1011cb()
-end
-_1011a7=||do
-	for i=1,17 do
-		-- unknown/nop 0x80 0x65
-		polarMove(0, -6)
-		showFrame(0)
-	end
-	for i=1,17 do
-		-- unknown/nop 0x80 0x65
-		polarMove(0, -6)
-		showFrame(1)
-	end
-	for i=1,17 do
-		-- unknown/nop 0x80 0x65
-		polarMove(0, -6)
-		showFrame(2)
-	end
-	for i=1,17 do
-		-- unknown/nop 0x80 0x65
-		polarMove(0, -6)
-		showFrame(3)
-	end
-end
-_1011cb=||do
+
 	setAnimSpeed(3)
 	for i=1,6 do
 		moveRandomly(31, 31)
@@ -3071,7 +3039,7 @@ BattleAnimEffect[307]=||do
 	circleSeProps(128, 128, 0, 33023, 255, 0)
 	circleMoveToAttacker()
 	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	setAllObjsSpriteData(32)
 	setBGScreenPos(129)
 	showFrame(0)
@@ -3158,7 +3126,6 @@ BattleAnimEffect[538]=||do
 	_102ca0()
 	setCharColorPalUpdates(false)
 	restoreCharPals()
-	endScript()
 end
 -- Purifier 2
 BattleAnimEffect[175]=||do
@@ -3228,107 +3195,98 @@ BattleAnimEffect[537]=||do
 	end
 	setCharColorPalUpdates(true)
 	showFrame(31)
-	return gotoForThread(_1013a4, _1013c5, _1013f9)
-end
-_1013a4=||do
-	showFrame(31)
-	showFrame(31)
-	purifier()
-	purifierInvizEdge()
-	setPalette(0x06)
-	move(currentEnt, 1, 16)
-	move(currentEnt, 6, 32)
-	move(currentEnt, 6, 32)
-	move(currentEnt, 6, 32)
-	move(currentEnt, 6, 32)
-	for i=1,16 do
+	if threadIndex == 0 then
 		showFrame(31)
-	end
-	for i=1,16 do
-		move(currentEnt, 1, 8)
-		showFrame(2)
-	end
-	for i=1,169 do
-		showFrame(2)
-	end
-	endScript()
-end
-_1013c5=||do
-	showFrame(31)
-	loadExtraEsperPalette()
-	setPalette(0x07)
-	move(currentEnt, 7, 8)
-	showFrame(31)
-	move(currentEnt, 0, 32)
-	move(currentEnt, 0, 32)
-	move(currentEnt, 0, 32)
-	move(currentEnt, 0, 32)
-	for i=1,16 do
 		showFrame(31)
-	end
-	for i=1,16 do
+		purifier()
+		purifierInvizEdge()
+		setPalette(0x06)
+		move(currentEnt, 1, 16)
+		move(currentEnt, 6, 32)
+		move(currentEnt, 6, 32)
+		move(currentEnt, 6, 32)
+		move(currentEnt, 6, 32)
+		for i=1,16 do
+			showFrame(31)
+		end
+		for i=1,16 do
+			move(currentEnt, 1, 8)
+			showFrame(2)
+		end
+		for i=1,169 do
+			showFrame(2)
+		end
+		return endScript()
+	elseif threadIndex == 1 then
+		showFrame(31)
+		loadExtraEsperPalette()
+		setPalette(0x07)
 		move(currentEnt, 7, 8)
-		showFrame(0)
-	end
-	for i=1,89 do
-		showFrame(0)
-		showFrame(0)
-	end
-	setThreadSpriteTilePriorityTo(0)
-	for i=1,24 do
-		showFrame(0)
-		showFrame(0)
-	end
-	setThreadSpriteTilePriorityTo(3)
-	for i=1,24 do
-		showFrame(0)
-		showFrame(0)
-	end
-	for i=1,16 do
-		move(currentEnt, 0, 8)
-		showFrame(0)
-	end
-end
-_1013f9=||do
-	move(currentEnt, 3, 8)
-	showFrame(31)
-	showFrame(31)
-	move(currentEnt, 2, 32)
-	move(currentEnt, 2, 32)
-	move(currentEnt, 2, 32)
-	move(currentEnt, 2, 32)
-	for i=1,16 do
 		showFrame(31)
+		move(currentEnt, 0, 32)
+		move(currentEnt, 0, 32)
+		move(currentEnt, 0, 32)
+		move(currentEnt, 0, 32)
+		for i=1,16 do
+			showFrame(31)
+		end
+		for i=1,16 do
+			move(currentEnt, 7, 8)
+			showFrame(0)
+		end
+		for i=1,89 do
+			showFrame(0)
+			showFrame(0)
+		end
+		setThreadSpriteTilePriorityTo(0)
+		for i=1,24 do
+			showFrame(0)
+			showFrame(0)
+		end
+		setThreadSpriteTilePriorityTo(3)
+		for i=1,24 do
+			showFrame(0)
+			showFrame(0)
+		end
+		for i=1,16 do
+			move(currentEnt, 0, 8)
+			showFrame(0)
+		end
+	elseif threadIndex == 2 then
+		move(currentEnt, 3, 8)
+		showFrame(31)
+		showFrame(31)
+		move(currentEnt, 2, 32)
+		move(currentEnt, 2, 32)
+		move(currentEnt, 2, 32)
+		move(currentEnt, 2, 32)
+		for i=1,16 do
+			showFrame(31)
+		end
+		for i=1,16 do
+			move(currentEnt, 5, 8)
+			showFrame(1)
+		end
+		for i=1,137 do
+			showFrame(1)
+			showFrame(1)
+		end
+		for i=1,16 do
+			move(currentEnt, 2, 8)
+			showFrame(1)
+		end
 	end
-	for i=1,16 do
-		move(currentEnt, 5, 8)
-		showFrame(1)
-	end
-	for i=1,137 do
-		showFrame(1)
-		showFrame(1)
-	end
-	for i=1,16 do
-		move(currentEnt, 2, 8)
-		showFrame(1)
-	end
-	endScript()
 end
 -- Tek Laser 0
 BattleAnimEffect[358]=||do
 -- Tek Laser 0
 	setSpeedAndAlign(48, 32)
 	playSound(0x85)
-	return gotoForThread(_101426, _10142a, _10142a)
-end
-_101426=||do
-	for animFrameOfs=0,19 do
-		showFrame(0)
+	if threadIndex == 0 then
+		for animFrameOfs=0,19 do
+			showFrame(0)
+		end
 	end
-	endScript()
-end
-_10142a=||do
-	endScript()
 end
 -- Tek Laser 1
 BattleAnimEffect[357]=||do
@@ -3391,77 +3349,66 @@ BattleAnimEffect[524]=||do
 	setVecFromAttackerToTarget()
 	move(currentEnt, 3, 32)
 	setVectorOffset(0)
-	return gotoForThread(_1014ba, _101488, _101492, _10149c, _1014a6, _1014b0)
-end
-_101488=||do
-	for i=1,2 do
-		showFrame(31)
-	end
-	showFrame(1)
-	showFrame(2)
-	moveAlongVec(16, 4)
-	endScript()
-end
-_101492=||do
-	for i=1,4 do
-		showFrame(31)
-	end
-	showFrame(2)
-	showFrame(3)
-	moveAlongVec(16, 4)
-end
-_101492=||do
-	for i=1,6 do
-		showFrame(31)
-	end
-	showFrame(3)
-	showFrame(4)
-	moveAlongVec(16, 4)
-	endScript()
-end
-_10149c=||do
-	for i=1,8 do
-		showFrame(31)
-	end
-	showFrame(4)
-	showFrame(5)
-	moveAlongVec(16, 4)
-	endScript()
-end
-_1014a6=||do
-	for i=1,10 do
-		showFrame(31)
-	end
-	showFrame(5)
-	showFrame(6)
-	moveAlongVec(16, 4)
-	endScript()
-end
-_1014ba=||do
-	playSoundDefault()
-	showFrame(0)
-	showFrame(1)
-	moveAlongVec(16, 4)
-	waitForScanline(160)
-	setBlend(258, 18)
-	playSound(0x19)
-	circleSeProps(128, 128, 0, 33023, 255, 0)
-	moveCircleToTarget()
-	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-	for i=1,25 do
-		circleMoveAndResize(0, 0, 2)
-		circleUpdate()
+	if threadIndex == 0 then
+		playSoundDefault()
 		showFrame(0)
+		showFrame(1)
+		moveAlongVec(16, 4)
+		waitForScanline(160)
+		setBlend(258, 18)
+		playSound(0x19)
+		circleSeProps(128, 128, 0, 33023, 255, 0)
+		moveCircleToTarget()
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		for i=1,25 do
+			circleMoveAndResize(0, 0, 2)
+			circleUpdate()
+			showFrame(0)
+		end
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		for i=1,16 do
+			circleMoveAndResize(0, 0, 2)
+			circleUpdate()
+			changeSprite2PaletteSub{func='add', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(0)
+		end
+	elseif threadIndex == 1 then
+		for i=1,2 do
+			showFrame(31)
+		end
+		showFrame(1)
+		showFrame(2)
+		moveAlongVec(16, 4)
+	elseif threadIndex == 2 then
+		for i=1,4 do
+			showFrame(31)
+		end
+		showFrame(2)
+		showFrame(3)
+		moveAlongVec(16, 4)
+	elseif threadIndex == 3 then
+		for i=1,6 do
+			showFrame(31)
+		end
+		showFrame(3)
+		showFrame(4)
+		moveAlongVec(16, 4)
+	elseif threadIndex == 4 then
+		for i=1,8 do
+			showFrame(31)
+		end
+		showFrame(4)
+		showFrame(5)
+		moveAlongVec(16, 4)
+	elseif threadIndex == 5 then
+		for i=1,10 do
+			showFrame(31)
+		end
+		showFrame(5)
+		showFrame(6)
+		moveAlongVec(16, 4)
 	end
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,16 do
-		circleMoveAndResize(0, 0, 2)
-		circleUpdate()
-		changeSprite2PaletteSub{func='add', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(0)
-	end
-	endScript()
 end
 -- GrandTrain 1
 BattleAnimEffect[203]=||do
@@ -3596,7 +3543,7 @@ BattleAnimEffect[393]=||do
 	showFrame(1)
 	showFrame(0)
 	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	lqpearl()
 	playSound(0x85)
 	setAnimSpeed(4)
@@ -3675,33 +3622,28 @@ end
 BattleAnimEffect[434]=||do
 -- Big Guard 0
 	setSpeedAndAlign(0, 32)
-	return gotoForThread(_101626, _101630, _101641, _101641)
-end
-_101626=||do
-	playSoundDefault()
-	for animFrameOfs=0,9 do
-		showFrame(0)
-		showFrame(0)
-		showFrame(0)
-		showFrame(0)
+	if threadIndex == 0 then
+		playSoundDefault()
+		for animFrameOfs=0,9 do
+			showFrame(0)
+			showFrame(0)
+			showFrame(0)
+			showFrame(0)
+		end
+	elseif threadIndex == 1 then
+		move(currentEnt, 2, 8)
+		for i=1,29 do
+			showFrame(31)
+		end
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		for i=1,65 do
+			rotatePalette(13335)
+			showFrame(0)
+		end
 	end
-	endScript()
 end
-_101630=||do
-	move(currentEnt, 2, 8)
-	for i=1,29 do
-		showFrame(31)
-	end
-	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-	for i=1,65 do
-		rotatePalette(13335)
-		showFrame(0)
-	end
-end -- return
-_101641=||do
-	endScript()
-end
+
 BattleAnimEffect[386]=||do
 	setSpeedAndAlign(32, 32)
 	for i=1,21 do
@@ -4002,68 +3944,59 @@ BattleAnimEffect[201]=||do
 -- 🔴Bio 0
 	setSpeedAndAlign(0, 32)
 	playSoundDefault()
-	return gotoForThread(_101838, _101844, _101843, _101843)
-end
-_101838=||do
-	setThreadSpriteTilePriorityTo(3)
-	setAnimSpeed(6)
-	showFrame(0)
-	showFrame(1)
-	showFrame(2)
-	showFrame(3)
-	showFrame(4)
-	showFrame(5)
-	showFrame(6)
-	endScript()
-end
-_101843=||do
-	endScript()
-end
-_101844=||do
-	waitForScanline(160)
-	setBlend(0, 0)
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-	waitForScanline(160)
-	setScrollHDMA(0, 0x06)
-	initScrollWave(129, 196)
-	setAnimSpeed(2)
-	for i=1,17 do
-		updateScrollWave(196)
+	if threadIndex == 0 then
+		setThreadSpriteTilePriorityTo(3)
+		setAnimSpeed(6)
 		showFrame(0)
-		showFrame(0)
+		showFrame(1)
+		showFrame(2)
+		showFrame(3)
+		showFrame(4)
+		showFrame(5)
+		showFrame(6)
+	elseif threadIndex == 1 then
+		waitForScanline(160)
+		setBlend(0, 0)
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		waitForScanline(160)
+		setScrollHDMA(0, 0x06)
+		initScrollWave(129, 196)
+		setAnimSpeed(2)
+		for i=1,17 do
+			updateScrollWave(196)
+			showFrame(0)
+			showFrame(0)
+		end
+		waitForScanline(160)
+		setBlend(258, 18)
+		for i=1,4 do
+			changeSprite2PaletteSub{func='add', intensity=0x04, red=true, green=true, blue=true}
+			updateScrollWave(196)
+			showFrame(0)
+			changeSprite2PaletteSub{func='add', intensity=0x04, red=true, green=true, blue=true}
+			showFrame(0)
+		end
+		waitForScanline(160)
+		setScrollHDMA(0, 0x03)
+		clear_BG1_HDMA_scrolldata()
 	end
-	waitForScanline(160)
-	setBlend(258, 18)
-	for i=1,4 do
-		changeSprite2PaletteSub{func='add', intensity=0x04, red=true, green=true, blue=true}
-		updateScrollWave(196)
-		showFrame(0)
-		changeSprite2PaletteSub{func='add', intensity=0x04, red=true, green=true, blue=true}
-		showFrame(0)
-	end
-	waitForScanline(160)
-	setScrollHDMA(0, 0x03)
-	clear_BG1_HDMA_scrolldata()
-end -- return
+end
 -- WATER_SPLASH_SPRITE 0
 BattleAnimEffect[547]=||do
 -- WATER_SPLASH_SPRITE 0
 	setSpeedAndAlign(0, 32)
 	moveSpriteTo(96, 96)
 	move(currentEnt, 3, 8)
-	return gotoForThread(_10189e, _101893, _10188e, _101889)
-end
-_101889=||do
-	move(currentEnt, 4, 16)
-	return _101893()
-end
-_10188e=||do
-	move(currentEnt, 3, 16)
-	return _101893()
-end
-_101893=||do
+	if threadIndex == 1 then
+	elseif threadIndex == 2 then
+		move(currentEnt, 3, 16)
+	elseif threadIndex == 3 then
+		move(currentEnt, 4, 16)
+	else
+		return
+	end
 	setAnimSpeed(5)
 	showFrame(0)
 	showFrame(1)
@@ -4074,9 +4007,6 @@ _101893=||do
 	showFrame(6)
 	showFrame(1)
 	showFrame(0)
-	endScript()
-end
-_10189e=||do
 	endScript()
 end
 -- WATER_SPLASH_BG1 1
@@ -4115,22 +4045,16 @@ BattleAnimEffect[228]=||do
 	move(currentEnt, 6, 32)
 	move(currentEnt, 6, 32)
 	move(currentEnt, 6, 32)
-	return gotoForThread(_1018d4, _1018dc, _1018e2)
-end
-_1018d4=||do
-	playSoundDefault()
-	moveToPolar(0x40, 0x00)
-	return _1018e5()
-end
-_1018dc=||do
-	moveToPolar(0x40, 0x55)
-	return _1018e5()
-end
-_1018e2=||do
-	moveToPolar(0x40, 0xaa)
-	return _1018e5()
-end
-_1018e5=||do
+	if threadIndex == 0 then
+		playSoundDefault()
+		moveToPolar(0x40, 0x00)
+	elseif threadIndex == 1 then
+		moveToPolar(0x40, 0x55)
+	elseif threadIndex == 2 then
+		moveToPolar(0x40, 0xaa)
+	else
+		return
+	end
 	for i=1,161 do
 		moveToPolar(0x00, 0x04)
 		move(currentEnt, 1, 1)
@@ -4266,7 +4190,7 @@ BattleAnimEffect[224]=||do
 	showFrame(31)
 	alignBottomOfThreadWithBottomOfTarget()
 	move(currentEnt, 1, 16)
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	updateSpriteLayerPriorityBasedOnTarget()
 	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
 	waitForScanline(160)
@@ -4292,63 +4216,56 @@ BattleAnimEffect[196]=||do
 	for i=1,5 do
 		move(currentEnt, 7, 32)
 	end
-	return gotoForThread(_1019f0, _1019d5, _1019dd, _1019e6)
-end
-_1019d5=||do
-	showFrame(31)
-	for i=1,20 do
-		move(currentEnt, 0, 8)
-		showFrame(1)
-	end
-	endScript()
-end
-_1019dd=||do
-	showFrame(31)
-	showFrame(31)
-	for i=1,20 do
-		move(currentEnt, 0, 8)
-		showFrame(2)
-	end
-end -- return
-_1019e6=||do
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	for i=1,20 do
-		move(currentEnt, 0, 8)
-		showFrame(3)
-	end
-	endScript()
-end
-_1019f0=||do
-	playSoundDefault()
-	for i=1,20 do
-		move(currentEnt, 0, 8)
+	if threadIndex == 0 then
+		playSoundDefault()
+		for i=1,20 do
+			move(currentEnt, 0, 8)
+			showFrame(0)
+		end
+		setAnimSpeed(4)
+		changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=false, blue=false}
+		waitForScanline(160)
+		setBlend(0, 0)
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		setThreadLayer(1)
+		updateSpriteLayerPriorityBasedOnTarget()
 		showFrame(0)
+		showFrame(1)
+		showFrame(2)
+		showFrame(3)
+		showFrame(4)
+		showFrame(5)
+		setAnimSpeed(2)
+		waitForScanline(160)
+		setBlend(258, 18)
+		move(currentEnt, 6, 16)
+		for i=1,8 do
+			changeSprite2PaletteSub{func='add', intensity=0x04, red=true, green=true, blue=true}
+			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=false, blue=false}
+			showFrame(6)
+		end
+	elseif threadIndex == 1 then
+		showFrame(31)
+		for i=1,20 do
+			move(currentEnt, 0, 8)
+			showFrame(1)
+		end
+	elseif threadIndex == 2 then
+		showFrame(31)
+		showFrame(31)
+		for i=1,20 do
+			move(currentEnt, 0, 8)
+			showFrame(2)
+		end
+	elseif threadIndex == 3 then
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		for i=1,20 do
+			move(currentEnt, 0, 8)
+			showFrame(3)
+		end
 	end
-	setAnimSpeed(4)
-	changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=false, blue=false}
-	waitForScanline(160)
-	setBlend(0, 0)
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-	updateSpriteLayerPriorityBasedOnTarget()
-	showFrame(0)
-	showFrame(1)
-	showFrame(2)
-	showFrame(3)
-	showFrame(4)
-	showFrame(5)
-	setAnimSpeed(2)
-	waitForScanline(160)
-	setBlend(258, 18)
-	move(currentEnt, 6, 16)
-	for i=1,8 do
-		changeSprite2PaletteSub{func='add', intensity=0x04, red=true, green=true, blue=true}
-		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=false, blue=false}
-		showFrame(6)
-	end
-	endScript()
 end
 -- 🔵Sleep 1
 BattleAnimEffect[237]=||do
@@ -4375,23 +4292,18 @@ BattleAnimEffect[168]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	move(currentEnt, 6, 16)
-	return gotoForThread(_101a47, _101a50, _101a4e, _101a4d)
-end
-_101a47=||do
-	playSoundDefault()
-	for i=1,65 do
-		showFrame(0)
+	if threadIndex == 0 then
+		playSoundDefault()
+		for i=1,65 do
+			showFrame(0)
+		end
+		return endScript()
+	elseif threadIndex == 1 then
+	elseif threadIndex == 2 then
+		move(currentEnt, 3, 8)
+	elseif threadIndex == 3 then
+		return
 	end
-	endScript()
-end
-_101a4d=||do
-	endScript()
-end
-_101a4e=||do
-	move(currentEnt, 3, 8)
-	return _101a50()
-end
-_101a50=||do
 	move(currentEnt, 4, 8)
 	move(currentEnt, 1, 8)
 	for animFrameOfs=0,5 do
@@ -4408,7 +4320,7 @@ _101a50=||do
 		move(currentEnt, 1, 1)
 		showFrame(1)
 	end
-end -- return
+end
 -- 🔵Slow 2 1
 BattleAnimEffect[214]=||do
 -- 🔵Slow 2 1
@@ -4456,49 +4368,41 @@ BattleAnimEffect[211]=||do
 	if not attackHit() then return endScript() end
 	moveToAttacker_84()
 	setVecFromAttackerToTarget()
-	return gotoForThread(_101aac, _101acd, _101ad6, _101adf)
-end
-_101aac=||do
-	playSoundDefault()
-	updateVecWave()
-	showFrame(3)
-	moveAlongVec(2, 5)
-	updateVecWave()
-	showFrame(4)
-	move(currentEnt, 5, 8)
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-	for i=1,65 do
+	if threadIndex == 0 then
+		playSoundDefault()
+		updateVecWave()
+		showFrame(3)
+		moveAlongVec(2, 5)
+		updateVecWave()
+		showFrame(4)
+		move(currentEnt, 5, 8)
+		showFrame(5)
+		showFrame(6)
 		showFrame(7)
+		for i=1,65 do
+			showFrame(7)
+		end
+		setAnimSpeed(4)
+		showFrame(7)
+		showFrame(6)
+		showFrame(5)
+		move(currentEnt, 2, 8)
+		showFrame(4)
+		showFrame(3)
+		showFrame(2)
+		showFrame(1)
+		showFrame(0)
+	elseif threadIndex == 1 then
+		updateVecWave()
+		showFrame(2)
+		moveAlongVec(2, 5)
+		updateVecWave()
+	elseif threadIndex == 2 then
+		updateVecWave()
+		showFrame(1)
+		moveAlongVec(2, 5)
+		updateVecWave()
 	end
-	setAnimSpeed(4)
-	showFrame(7)
-	showFrame(6)
-	showFrame(5)
-	move(currentEnt, 2, 8)
-	showFrame(4)
-	showFrame(3)
-	showFrame(2)
-	showFrame(1)
-	showFrame(0)
-end -- return
-_101acd=||do
-	updateVecWave()
-	showFrame(2)
-	moveAlongVec(2, 5)
-	updateVecWave()
-	return endScript()
-end
-_101ad6=||do
-	updateVecWave()
-	showFrame(1)
-	moveAlongVec(2, 5)
-	updateVecWave()
-	return endScript()
-end
-_101adf=||do
-	endScript()
 end
 -- Step Mine 1
 BattleAnimEffect[167]=||do
@@ -4610,23 +4514,17 @@ BattleAnimEffect[543]=||do
 	setSpeedAndAlign(0, 0)
 	setThreadSpriteTilePriorityTo(0)
 	playSoundDefault()
-	return gotoForThread(_101b7f, _101b85, _101b8d, _101ba0)
-end
-_101b7f=||do
-	moveRandomly(0, 15)
-	return _101b92()
-end
-_101b85=||do
-	moveRandomly(0, 15)
-	move(currentEnt, 3, 16)
-	return _101b92()
-end
-_101b8d=||do
-	moveRandomly(0, 15)
-	move(currentEnt, 4, 16)
-	return _101b92()
-end
-_101b92=||do
+	if threadIndex == 0 then
+		moveRandomly(0, 15)
+	elseif threadIndex == 1 then
+		moveRandomly(0, 15)
+		move(currentEnt, 3, 16)
+	elseif threadIndex == 2 then
+		moveRandomly(0, 15)
+		move(currentEnt, 4, 16)
+	else
+		return
+	end
 	playSoundDefault()
 	for animFrameOfs=0,10 do
 		-- unknown/nop 0x80 0x65
@@ -4636,10 +4534,6 @@ _101b92=||do
 		-- unknown/nop 0x80 0x65
 		showFrame(0)
 	end
-	return endScript()
-end
-_101ba0=||do
-	endScript()
 end
 -- H-Bomb 0
 BattleAnimEffect[541]=||do
@@ -4714,19 +4608,15 @@ BattleAnimEffect[539]=||do
 	setSpeedAndAlign(0, 0)
 	setFixedDrawOrder(1)
 	playSoundDefault()
-	return gotoForThread(_101c26, _101c2b)
-end
-_101c26=||do
-	move(currentEnt, 1, 5)
-	return _101c31()
-end
-_101c2b=||do
-	setSpriteLayerPriority1
-	move(currentEnt, 4, 32)
-	move(currentEnt, 6, 8)
-	return _101c31()
-end
-_101c31=||do
+	if threadIndex == 0 then
+		move(currentEnt, 1, 5)
+	elseif threadIndex == 1 then
+		setSpriteLayerPriority(1)
+		move(currentEnt, 4, 32)
+		move(currentEnt, 6, 8)
+	else
+		return
+	end
 	for i=1,8 do
 		move(currentEnt, 4, 32)
 	end
@@ -4750,7 +4640,6 @@ _101c31=||do
 		waitAndIncFrame(2, 3)
 		showFrame(0)
 	end
-	endScript()
 end
 BattleAnimEffect[536]=||do
 	setSpeedAndAlign(0, 32)
@@ -4828,48 +4717,39 @@ BattleAnimEffect[531]=||do
 	waitAndIncFrame(2, 4)
 	showFrame(0)
 	moveAlongVec(6, 6)
-	return gotoForThread(_101cd8, _101ce8, _101cf4, _101d00)
-end
-_101cd8=||do
-	playSoundDefault()
-	unpauseLayer(128)
-	for i=1,16 do
-		move(currentEnt, 0, 1)
-		waitAndIncFrame(2, 4)
-		showFrame(0)
+	if targetIndex == 0 then
+		playSoundDefault()
+		unpauseLayer(128)
+		for i=1,16 do
+			move(currentEnt, 0, 1)
+			waitAndIncFrame(2, 4)
+			showFrame(0)
+		end
+	elseif targetIndex == 1 then
+		for i=1,16 do
+			move(currentEnt, 2, 1)
+			waitAndIncFrame(2, 4)
+			showFrame(0)
+		end
+	elseif targetIndex == 2 then
+		for i=1,16 do
+			move(currentEnt, 5, 1)
+			waitAndIncFrame(2, 4)
+			showFrame(0)
+		end
+	elseif targetIndex == 3 then
+		for i=1,16 do
+			move(currentEnt, 7, 1)
+			waitAndIncFrame(2, 4)
+			showFrame(0)
+		end
+	else
+		return
 	end
-	return _101d09()
-end
-_101ce8=||do
-	for i=1,16 do
-		move(currentEnt, 2, 1)
-		waitAndIncFrame(2, 4)
-		showFrame(0)
-	end
-	return _101d09()
-end
-_101cf4=||do
-	for i=1,16 do
-		move(currentEnt, 5, 1)
-		waitAndIncFrame(2, 4)
-		showFrame(0)
-	end
-	return _101d09()
-end
-_101d00=||do
-	for i=1,16 do
-		move(currentEnt, 7, 1)
-		waitAndIncFrame(2, 4)
-		showFrame(0)
-	end
-	return _101d09()
-end
-_101d09=||do
 	for i=1,33 do
 		waitAndIncFrame(2, 4)
 		showFrame(0)
 	end
-	endScript()
 end
 -- Soul Out 1
 BattleAnimEffect[534]=||do
@@ -4879,61 +4759,51 @@ BattleAnimEffect[534]=||do
 	setBlend(258, 18)
 	updateSpriteLayerPriorityBasedOnTarget()
 	setTargetSpriteTilePriority()
-	return gotoForTarget(_101d28, _101d39, _101d4a, _101d5b, _101d6b)
-end
-_101d28=||do
-	for i=1,32 do
-		move(currentEnt, 3, 1)
-		showFrame(0)
+	if threadIndex == 0 then
+		for i=1,32 do
+			move(currentEnt, 3, 1)
+			showFrame(0)
+		end
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		for i=1,32 do
+			move(currentEnt, 3, 1)
+			changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(0)
+		end
+	elseif threadIndex == 1 then
+		for i=1,32 do
+			move(currentEnt, 3, 1)
+			showFrame(1)
+		end
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		for i=1,32 do
+			move(currentEnt, 3, 1)
+			changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(1)
+		end
+	elseif threadIndex == 2 then
+		for i=1,32 do
+			move(currentEnt, 3, 1)
+			showFrame(2)
+		end
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		for i=1,32 do
+			move(currentEnt, 3, 1)
+			changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(2)
+		end
+	elseif threadIndex == 3 then
+		for i=1,32 do
+			move(currentEnt, 3, 1)
+			showFrame(3)
+		end
+		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
+		for i=1,32 do
+			move(currentEnt, 3, 1)
+			changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(3)
+		end
 	end
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,32 do
-		move(currentEnt, 3, 1)
-		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(0)
-	end
-	endScript()
-end
-_101d39=||do
-	for i=1,32 do
-		move(currentEnt, 3, 1)
-		showFrame(1)
-	end
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,32 do
-		move(currentEnt, 3, 1)
-		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(1)
-	end
-end -- return
-_101d4a=||do
-	for i=1,32 do
-		move(currentEnt, 3, 1)
-		showFrame(2)
-	end
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,32 do
-		move(currentEnt, 3, 1)
-		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(2)
-	end
-	endScript()
-end
-_101d5b=||do
-	for i=1,32 do
-		move(currentEnt, 3, 1)
-		showFrame(3)
-	end
-	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,32 do
-		move(currentEnt, 3, 1)
-		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(3)
-	end
-	endScript()
-end
-_101d6b=||do
-	endScript()
 end
 -- Shock Wave 0
 BattleAnimEffect[529]=||do
@@ -4945,79 +4815,68 @@ BattleAnimEffect[529]=||do
 	setVectorOffset(0)
 	move(currentEnt, 3, 32)
 	move(currentEnt, 3, 8)
-	return gotoForThread(_101d85, _101db7, _101dc1, _101dcb, _101dd5, _101ddf)
-end
-_101d85=||do
-	waitForScanline(160)
-	setBlend(514, 16)
-	unpauseLayer(128)
-	playSoundDefault()
-	showFrame(3)
-	showFrame(4)
-	moveAlongVec(16, 6)
-	moveToTargetPos()
-	shockWave()
-	move(currentEnt, 3, 32)
-	playSound(0x62)
-	setAnimSpeed(5)
-	showFrame(3)
-	showFrame(4)
-	showFrame(5)
-	showFrame(6)
-	setTargetSprite(22, 22)
-	waitForScanline(160)
-	setBlend(258, 18)
-	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-	for animFrameOfs=0,6 do
+	if threadIndex == 0 then
+		waitForScanline(160)
+		setBlend(514, 16)
+		unpauseLayer(128)
+		playSoundDefault()
+		showFrame(3)
+		showFrame(4)
+		moveAlongVec(16, 6)
+		moveToTargetPos()
+		shockWave()
+		move(currentEnt, 3, 32)
+		playSound(0x62)
+		setAnimSpeed(5)
+		showFrame(3)
+		showFrame(4)
+		showFrame(5)
+		showFrame(6)
+		setTargetSprite(22, 22)
+		waitForScanline(160)
+		setBlend(258, 18)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		for animFrameOfs=0,6 do
+			showFrame(0)
+		end
+		setTargetSprite(0, 0)
+	elseif threadIndex == 1 then
+		for i=1,2 do
+			showFrame(31)
+		end
+		showFrame(4)
+		showFrame(3)
+		moveAlongVec(16, 4)
+	elseif threadIndex == 2 then
+		for i=1,4 do
+			showFrame(31)
+		end
+		showFrame(3)
+		showFrame(2)
+		moveAlongVec(16, 4)
+	elseif threadIndex == 3 then
+		for i=1,6 do
+			showFrame(31)
+		end
+		showFrame(2)
+		showFrame(1)
+		moveAlongVec(16, 4)
+	elseif threadIndex == 4 then
+		for i=1,8 do
+			showFrame(31)
+		end
+		showFrame(1)
 		showFrame(0)
+		moveAlongVec(16, 4)
+	elseif threadIndex == 5 then
+		for i=1,10 do
+			showFrame(31)
+		end
+		showFrame(0)
+		showFrame(0)
+		moveAlongVec(16, 4)
 	end
-	setTargetSprite(0, 0)
-	endScript()
-end
-_101db7=||do
-	for i=1,2 do
-		showFrame(31)
-	end
-	showFrame(4)
-	showFrame(3)
-	moveAlongVec(16, 4)
-end -- return
-_101dc1=||do
-	for i=1,4 do
-		showFrame(31)
-	end
-	showFrame(3)
-	showFrame(2)
-	moveAlongVec(16, 4)
-	endScript()
-end
-_101dcb=||do
-	for i=1,6 do
-		showFrame(31)
-	end
-	showFrame(2)
-	showFrame(1)
-	moveAlongVec(16, 4)
-	endScript()
-end
-_101dd5=||do
-	for i=1,8 do
-		showFrame(31)
-	end
-	showFrame(1)
-	showFrame(0)
-	moveAlongVec(16, 4)
-	endScript()
-end
-_101ddf=||do
-	for i=1,10 do
-		showFrame(31)
-	end
-	showFrame(0)
-	showFrame(0)
-	moveAlongVec(16, 4)
-	endScript()
 end
 -- Phantasm 0
 BattleAnimEffect[527]=||do
@@ -5130,49 +4989,46 @@ end
 BattleAnimEffect[522]=||do
 -- Cold Dust 0
 	setSpeedAndAlign(0, 32)
-	return gotoForThread(_101e96, _101eb2, _101eb2, _101eb2, _101eb2, _101eb2)
-end
-_101e96=||do
-	playSoundDefault()
-	moveToAttacker_84()
-	for i=1,5 do
-		setFixedDrawOrder(1)
-		setAttackerSprite(7, 7)
+	if threadIndex == 0 then
+		playSoundDefault()
+		moveToAttacker_84()
+		for i=1,5 do
+			setFixedDrawOrder(1)
+			setAttackerSprite(7, 7)
+			showFrame(3)
+			move(currentEnt, 3, 8)
+		end
+		gravBombCalcVec()
 		showFrame(3)
-		move(currentEnt, 3, 8)
+		moveVecGravBomb(8, 3)
+		playSound(0x18)
+		unpauseLayer(128)
+		setAttackerSprite(0, 0)
+	elseif threadIndex < 6 then
+		setAnimSpeed(4)
+		for i=1,2 do
+			moveToFirstThread()
+			showFrame(3)
+			showFrame(2)
+			showFrame(1)
+			showFrame(0)
+		end
+		moveToTargetPos()
+		move(currentEnt, 5, 16)
+		for i=1,8 do
+			showFrame(31)
+		end
+		playSound(0x1e)
+		setAnimSpeed(6)
+		for i=1,5 do
+			moveRandomly(31, 31)
+			showFrame(4)
+			showFrame(5)
+			showFrame(6)
+			showFrame(7)
+		end
 	end
-	gravBombCalcVec()
-	showFrame(3)
-	moveVecGravBomb(8, 3)
-	playSound(0x18)
-	unpauseLayer(128)
-	setAttackerSprite(0, 0)
-	endScript()
 end
-_101eb2=||do
-	setAnimSpeed(4)
-	for i=1,2 do
-		moveToFirstThread()
-		showFrame(3)
-		showFrame(2)
-		showFrame(1)
-		showFrame(0)
-	end
-	moveToTargetPos()
-	move(currentEnt, 5, 16)
-	for i=1,8 do
-		showFrame(31)
-	end
-	playSound(0x1e)
-	setAnimSpeed(6)
-	for i=1,5 do
-		moveRandomly(31, 31)
-		showFrame(4)
-		showFrame(5)
-		showFrame(6)
-		showFrame(7)
-	end
-end -- return
 -- Sneeze 0
 BattleAnimEffect[521]=||do
 -- Sneeze 0
@@ -5284,49 +5140,43 @@ BattleAnimEffect[514]=||do
 	setSpeedAndAlign(0, 0)
 	setThreadSpriteTilePriorityTo(0)
 	move(currentEnt, 3, 16)
-	return gotoForThread(_101f69, _101f6b, _101f6b, _101f6b, _101f6b, _101f6b)
-end
-_101f69=||do
-	playSoundDefault()
-	return _101f6b()
-end
-_101f6b=||do
-	_101f78()
-	_101f78()
-	_101f78()
-	_101f78()
-	endScript()
-end
-_101f78=||do
-	moveRandomly(31, 0)
-	-- unknown/nop 0x80 0x65
-	showFrame(0)
-	-- unknown/nop 0x80 0x65
-	showFrame(0)
-	-- unknown/nop 0x80 0x65
-	showFrame(1)
-	-- unknown/nop 0x80 0x65
-	showFrame(1)
-	-- unknown/nop 0x80 0x65
-	showFrame(2)
-	-- unknown/nop 0x80 0x65
-	showFrame(2)
-	-- unknown/nop 0x80 0x65
-	showFrame(3)
-	-- unknown/nop 0x80 0x65
-	showFrame(3)
-	for i=1,10 do
-		move(currentEnt, 6, 16)
-		-- unknown/nop 0x80 0x65
-		showFrame(3)
-		-- unknown/nop 0x80 0x65
-		showFrame(3)
+	if threadIndex == 0 then
+		playSoundDefault()
 	end
-	move(currentEnt, 1, 32)
-	move(currentEnt, 1, 32)
-	move(currentEnt, 1, 32)
-	move(currentEnt, 1, 32)
-	move(currentEnt, 1, 32)
+	if threadIndex >= 6 then
+		return
+	end
+	for i=1,4 do
+		moveRandomly(31, 0)
+		-- unknown/nop 0x80 0x65
+		showFrame(0)
+		-- unknown/nop 0x80 0x65
+		showFrame(0)
+		-- unknown/nop 0x80 0x65
+		showFrame(1)
+		-- unknown/nop 0x80 0x65
+		showFrame(1)
+		-- unknown/nop 0x80 0x65
+		showFrame(2)
+		-- unknown/nop 0x80 0x65
+		showFrame(2)
+		-- unknown/nop 0x80 0x65
+		showFrame(3)
+		-- unknown/nop 0x80 0x65
+		showFrame(3)
+		for i=1,10 do
+			move(currentEnt, 6, 16)
+			-- unknown/nop 0x80 0x65
+			showFrame(3)
+			-- unknown/nop 0x80 0x65
+			showFrame(3)
+		end
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 32)
+	end
 end
 -- ANTIDOTE 0, SOFT 0
 BattleAnimEffect[512]=||do
@@ -5351,265 +5201,228 @@ end
 BattleAnimEffect[515]=||do
 -- REVIVIFY 0, EYEDROP 0
 	setSpeedAndAlign(0, 0)
-	return gotoForThread(_101fce, _102009, _10203a, _102083, _1020cc, _102115)
-end
-_101fce=||do
-	playSoundDefault()
-	unpauseLayer(128)
-	move(currentEnt, 6, 32)
-	move(currentEnt, 6, 32)
-	for i=1,32 do
-		move(currentEnt, 1, 2)
-		showFrame(0)
+	if threadIndex == 0 then
+		playSoundDefault()
+		unpauseLayer(128)
+		move(currentEnt, 6, 32)
+		move(currentEnt, 6, 32)
+		for i=1,32 do
+			move(currentEnt, 1, 2)
+			showFrame(0)
+		end
+		for i=1,8 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 3, 1)
+			showFrame(0)
+		end
+		for i=1,8 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 3, 1)
+			showFrame(1)
+		end
+		for i=1,8 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 3, 1)
+			showFrame(2)
+		end
+		for i=1,8 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 3, 1)
+			showFrame(3)
+		end
+	elseif threadIndex == 1 then
+		for i=1,32 do
+			showFrame(31)
+		end
+		for i=1,8 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 4, 1)
+			showFrame(0)
+		end
+		for i=1,8 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 4, 1)
+			showFrame(1)
+		end
+		for i=1,8 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 4, 1)
+			showFrame(2)
+		end
+		for i=1,8 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 4, 1)
+			showFrame(3)
+		end
+	elseif threadIndex == 2 then
+		for i=1,32 do
+			showFrame(31)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 0, 1)
+			showFrame(0)
+			eyedropUpdate(32, 4, 128)
+			showFrame(0)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 0, 1)
+			showFrame(1)
+			eyedropUpdate(32, 4, 128)
+			showFrame(1)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 0, 1)
+			showFrame(2)
+			eyedropUpdate(32, 4, 128)
+			showFrame(2)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 0, 1)
+			showFrame(3)
+			eyedropUpdate(32, 4, 128)
+			showFrame(3)
+		end
+	elseif threadIndex == 3 then
+		for i=1,32 do
+			showFrame(31)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 2, 1)
+			showFrame(0)
+			eyedropUpdate(32, 4, 128)
+			showFrame(0)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 2, 1)
+			showFrame(1)
+			eyedropUpdate(32, 4, 128)
+			showFrame(1)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 2, 1)
+			showFrame(2)
+			eyedropUpdate(32, 4, 128)
+			showFrame(2)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 2, 1)
+			showFrame(3)
+			eyedropUpdate(32, 4, 128)
+			showFrame(3)
+		end
+	elseif threadIndex == 4 then
+		for i=1,32 do
+			showFrame(31)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 5, 1)
+			showFrame(0)
+			eyedropUpdate(32, 4, 128)
+			showFrame(0)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 5, 1)
+			showFrame(1)
+			eyedropUpdate(32, 4, 128)
+			showFrame(1)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 5, 1)
+			showFrame(2)
+			eyedropUpdate(32, 4, 128)
+			showFrame(2)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 5, 1)
+			showFrame(3)
+			eyedropUpdate(32, 4, 128)
+			showFrame(3)
+		end
+	elseif threadIndex == 5 then
+		for i=1,32 do
+			showFrame(31)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 7, 1)
+			showFrame(0)
+			eyedropUpdate(32, 4, 128)
+			showFrame(0)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 7, 1)
+			showFrame(1)
+			eyedropUpdate(32, 4, 128)
+			showFrame(1)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 7, 1)
+			showFrame(2)
+			eyedropUpdate(32, 4, 128)
+			showFrame(2)
+		end
+		for i=1,4 do
+			eyedropUpdate(32, 4, 128)
+			move(currentEnt, 7, 1)
+			showFrame(3)
+			eyedropUpdate(32, 4, 128)
+			showFrame(3)
+		end
 	end
-	for i=1,8 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 3, 1)
-		showFrame(0)
-	end
-	for i=1,8 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 3, 1)
-		showFrame(1)
-	end
-	for i=1,8 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 3, 1)
-		showFrame(2)
-	end
-	for i=1,8 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 3, 1)
-		showFrame(3)
-	end
-	endScript()
-end
-_102009=||do
-	for i=1,32 do
-		showFrame(31)
-	end
-	for i=1,8 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 4, 1)
-		showFrame(0)
-	end
-	for i=1,8 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 4, 1)
-		showFrame(1)
-	end
-	for i=1,8 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 4, 1)
-		showFrame(2)
-	end
-	for i=1,8 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 4, 1)
-		showFrame(3)
-	end
-end -- return
-_10203a=||do
-	for i=1,32 do
-		showFrame(31)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 0, 1)
-		showFrame(0)
-		eyedropUpdate(32, 4, 128)
-		showFrame(0)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 0, 1)
-		showFrame(1)
-		eyedropUpdate(32, 4, 128)
-		showFrame(1)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 0, 1)
-		showFrame(2)
-		eyedropUpdate(32, 4, 128)
-		showFrame(2)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 0, 1)
-		showFrame(3)
-		eyedropUpdate(32, 4, 128)
-		showFrame(3)
-	end
-	endScript()
-end
-_102083=||do
-	for i=1,32 do
-		showFrame(31)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 2, 1)
-		showFrame(0)
-		eyedropUpdate(32, 4, 128)
-		showFrame(0)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 2, 1)
-		showFrame(1)
-		eyedropUpdate(32, 4, 128)
-		showFrame(1)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 2, 1)
-		showFrame(2)
-		eyedropUpdate(32, 4, 128)
-		showFrame(2)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 2, 1)
-		showFrame(3)
-		eyedropUpdate(32, 4, 128)
-		showFrame(3)
-	end
-	endScript()
-end
-_1020cc=||do
-	for i=1,32 do
-		showFrame(31)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 5, 1)
-		showFrame(0)
-		eyedropUpdate(32, 4, 128)
-		showFrame(0)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 5, 1)
-		showFrame(1)
-		eyedropUpdate(32, 4, 128)
-		showFrame(1)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 5, 1)
-		showFrame(2)
-		eyedropUpdate(32, 4, 128)
-		showFrame(2)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 5, 1)
-		showFrame(3)
-		eyedropUpdate(32, 4, 128)
-		showFrame(3)
-	end
-	endScript()
-end
-_102115=||do
-	for i=1,32 do
-		showFrame(31)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 7, 1)
-		showFrame(0)
-		eyedropUpdate(32, 4, 128)
-		showFrame(0)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 7, 1)
-		showFrame(1)
-		eyedropUpdate(32, 4, 128)
-		showFrame(1)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 7, 1)
-		showFrame(2)
-		eyedropUpdate(32, 4, 128)
-		showFrame(2)
-	end
-	for i=1,4 do
-		eyedropUpdate(32, 4, 128)
-		move(currentEnt, 7, 1)
-		showFrame(3)
-		eyedropUpdate(32, 4, 128)
-		showFrame(3)
-	end
-	endScript()
 end
 -- FENIX_DOWN 0
 BattleAnimEffect[511]=||do
 -- FENIX_DOWN 0
 	setSpeedAndAlign(64, 32)
 	move(currentEnt, 3, 16)
-	return gotoForThread(_102184, _102199, _102199, _102199, _102199, _10216f)
-end
-_10216f=||do
+	if threadIndex == 0 then
+		playSoundDefault()
+	end
 	moveRandomly(31, 15)
 	move(currentEnt, 6, 25)
-	_1021ac()
-	_1021ac()
-	_1021ac()
+	for i=1,3 do
+		move(currentEnt, 1, 1)
+		showFrame(3)
+		move(currentEnt, 1, 1)
+		showFrame(2)
+		move(currentEnt, 1, 1)
+		showFrame(1)
+		move(currentEnt, 1, 1)
+		showFrame(0)
+		move(currentEnt, 1, 1)
+		showFrame(0)
+		move(currentEnt, 1, 1)
+		showFrame(1)
+		move(currentEnt, 1, 1)
+		showFrame(2)
+		move(currentEnt, 1, 1)
+		showFrame(3)
+		move(currentEnt, 1, 1)
+		showFrame(4)
+		move(currentEnt, 1, 1)
+		showFrame(4)
+	end
 	showFrame(5)
 	showFrame(6)
 	showFrame(7)
 	showFrame(8)
-	playSound(0xff)
-	endScript()
-end
-_102184=||do
-	playSoundDefault()
-	moveRandomly(31, 15)
-	move(currentEnt, 6, 25)
-	_1021ac()
-	_1021ac()
-	_1021ac()
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-	showFrame(8)
-end -- return
-_102199=||do
-	moveRandomly(31, 15)
-	move(currentEnt, 6, 25)
-	_1021ac()
-	_1021ac()
-	_1021ac()
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-	showFrame(8)
-	endScript()
-end
-_1021ac=||do
-	move(currentEnt, 1, 1)
-	showFrame(3)
-	move(currentEnt, 1, 1)
-	showFrame(2)
-	move(currentEnt, 1, 1)
-	showFrame(1)
-	move(currentEnt, 1, 1)
-	showFrame(0)
-	move(currentEnt, 1, 1)
-	showFrame(0)
-	move(currentEnt, 1, 1)
-	showFrame(1)
-	move(currentEnt, 1, 1)
-	showFrame(2)
-	move(currentEnt, 1, 1)
-	showFrame(3)
-	move(currentEnt, 1, 1)
-	showFrame(4)
-	move(currentEnt, 1, 1)
-	showFrame(4)
+	if threadIndex == 5 then
+		playSound(0xff)
+	end
 end
 -- MEGALIXIR 0
 BattleAnimEffect[518]=||do
@@ -5617,19 +5430,25 @@ BattleAnimEffect[518]=||do
 	setSpeedAndAlign(0, 32)
 	setThreadSpriteTilePriorityTo(0)
 	circleReset()
-	return gotoForThread(_1021da, _102205, _102214, _102214)
-end
-_1021da=||do
-	playSoundDefault()
-	moveToPolar(0x28, 0x00)
-	for i=1,65 do
-		moveToPolar(0x00, 0xfc)
-		updateRotatingSpriteLayerPriority()
-		waitAndIncFrame(4, 8)
-		-- unknown/nop 0x80 0x65
-		showFrame(0)
+	if threadIndex == 0 then
+		playSoundDefault()
+		moveToPolar(0x28, 0x00)
+		for i=1,65 do
+			moveToPolar(0x00, 0xfc)
+			updateRotatingSpriteLayerPriority()
+			waitAndIncFrame(4, 8)
+			-- unknown/nop 0x80 0x65
+			showFrame(0)
+		end
+	elseif threadIndex == 1 then
+		moveToPolar(0x28, 0x80)
+		for i=1,65 do
+			moveToPolar(0x00, 0xfc)
+			updateRotatingSpriteLayerPriority()
+			waitAndIncFrame(4, 8)
+			showFrame(0)
+		end
 	end
-	endScript()
 end
 -- ELIXIR 0
 BattleAnimEffect[510]=||do
@@ -5637,28 +5456,20 @@ BattleAnimEffect[510]=||do
 	setSpeedAndAlign(0, 32)
 	setThreadSpriteTilePriorityTo(0)
 	circleReset()
-	return gotoForThread(_1021fd, _102205, _102214, _102214)
-end
-_1021fd=||do
-	playSoundDefault()
-	moveToPolar(0x28, 0x00)
-	return _102208()
-end
-_102205=||do
-	moveToPolar(0x28, 0x80)
-	return _102208()
-end
-_102208=||do
+	if threadIndex == 0 then
+		playSoundDefault()
+		moveToPolar(0x28, 0x00)
+	elseif threadIndex == 1 then
+		moveToPolar(0x28, 0x80)
+	else
+		return
+	end
 	for i=1,65 do
 		moveToPolar(0x00, 0xfc)
 		updateRotatingSpriteLayerPriority()
 		waitAndIncFrame(4, 8)
 		showFrame(0)
 	end
-	endScript()
-end
-_102214=||do
-	endScript()
 end
 -- X_POTION 2, X_ETHER 2, REVIVIFY 2, EYEDROP 2
 BattleAnimEffect[519]=||do
@@ -5700,29 +5511,24 @@ end
 BattleAnimEffect[509]=||do
 -- X_POTION 0, X_ETHER 0
 	setSpeedAndAlign(64, 32)
-	return gotoForThread(_10225c, _10225c, _10225c, _102273)
-end
-_10225c=||do
-	setThreadFacingDirToMatchAttacker()
-	move(currentEnt, 5, 16)
-	for i=1,2 do
-		moveRandomly(31, 31)
-		playSoundDefault()
-		showFrame(0)
-		showFrame(1)
-		showFrame(2)
-		showFrame(3)
-		showFrame(4)
-		showFrame(5)
-		move(currentEnt, 2, 8)
-		showFrame(6)
-		showFrame(7)
-		move(currentEnt, 5, 8)
+	if threadIndex < 3 then
+		setThreadFacingDirToMatchAttacker()
+		move(currentEnt, 5, 16)
+		for i=1,2 do
+			moveRandomly(31, 31)
+			playSoundDefault()
+			showFrame(0)
+			showFrame(1)
+			showFrame(2)
+			showFrame(3)
+			showFrame(4)
+			showFrame(5)
+			move(currentEnt, 2, 8)
+			showFrame(6)
+			showFrame(7)
+			move(currentEnt, 5, 8)
+		end
 	end
-	endScript()
-end
-_102273=||do
-	endScript()
 end
 -- POTION 0, ETHER 0
 BattleAnimEffect[508]=||do
@@ -5731,22 +5537,21 @@ BattleAnimEffect[508]=||do
 	setThreadSpriteTilePriorityTo(0)
 	setThreadFacingDirToMatchAttacker()
 	move(currentEnt, 5, 16)
-	gotoForThread(_102284, _102284, _102284, _102297)
-	for i=1,2 do
-		moveRandomly(31, 31)
-		playSoundDefault()
-		showFrame(0)
-		showFrame(1)
-		move(currentEnt, 2, 8)
-		showFrame(2)
-		showFrame(3)
-		showFrame(4)
-		showFrame(5)
-		showFrame(6)
-		move(currentEnt, 5, 8)
+	if threadIndex < 3 then
+		for i=1,2 do
+			moveRandomly(31, 31)
+			playSoundDefault()
+			showFrame(0)
+			showFrame(1)
+			move(currentEnt, 2, 8)
+			showFrame(2)
+			showFrame(3)
+			showFrame(4)
+			showFrame(5)
+			showFrame(6)
+			move(currentEnt, 5, 8)
+		end
 	end
-::_102297::
-	endScript()
 end
 -- TONIC 0, TINCTURE 0
 BattleAnimEffect[507]=||do
@@ -5772,12 +5577,8 @@ end
 BattleAnimEffect[506]=||do
 -- THROW_INVIZ_EDGE 1
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _1022b6 end
-	_107067()
-::_1022b6::
-	goto _1048f5
-::_1022b6::
-	return BattleAnimEffect[504](objIndex)
+	if not currentEntHasSteppedForwardToAttack() then _107067() end
+	return _1048f5()
 end
 -- THROW_SHADOW_EDGE 0
 BattleAnimEffect[504]=||do
@@ -5786,75 +5587,72 @@ BattleAnimEffect[504]=||do
 	use8x8BG1Tiles()
 	purifierInvizEdge()
 	circleReset()
-	gotoForThread(_1022c8, _1022d9, _1022df, _1022e5)
-::_1022c8::
-	waitForScanline(160)
-	setBlend(16642, 2)
-	if currentEntHasSteppedForwardToAttack() then goto _1022d3 end
-	_107019()
-::_1022d3::
-	moveToPolar(0x20, 0x00)
-	goto _1022f0
-::_1022d9::
-	moveToPolar(0x20, 0x40)
-	goto _1022e8
-::_1022df::
-	moveToPolar(0x20, 0x80)
-	goto _1022e8
-::_1022e5::
-	moveToPolar(0x20, 0xc0)
-::_1022e8::
-	if currentEntHasSteppedForwardToAttack() then goto _1022ee end
-	for i=1,8 do
-		move(currentEnt, 3, 3)
-::_1022ee::
+	if threadIndex == 0 then
+		waitForScanline(160)
+		setBlend(16642, 2)
+		if not currentEntHasSteppedForwardToAttack() then
+			_107019()
+		end
+		moveToPolar(0x20, 0x00)
+	else
+		if threadIndex == 1 then
+			moveToPolar(0x20, 0x40)
+		elseif threadIndex == 2 then
+			moveToPolar(0x20, 0x80)
+		elseif threadIndex == 3 then
+			moveToPolar(0x20, 0xc0)
+		else
+			return
+		end
+		if not currentEntHasSteppedForwardToAttack() then
+			move(currentEnt, 3, 3)
+		end
 		showFrame(31)
+		for i=1,7 do
+			move(currentEnt, 3, 3)
+			showFrame(31)
+		end
 	end
-::_1022f0::
-	gotoForTarget(_1022fb, _102307, _102313, _10231f, _102306)
-::_1022fb::
-	setPalette(0x04)
-	for i=1,129 do
-		moveToPolar(0x00, 0xfc)
-		updateRotatingSpriteLayerPriority()
-		showFrame(0)
+	if targetIndex == 0 then
+		setPalette(0x04)
+		for i=1,129 do
+			moveToPolar(0x00, 0xfc)
+			updateRotatingSpriteLayerPriority()
+			showFrame(0)
+		end
+	elseif targetIndex == 1 then
+		setPalette(0x05)
+		for i=1,129 do
+			moveToPolar(0x00, 0xfc)
+			updateRotatingSpriteLayerPriority()
+			showFrame(1)
+		end
+	elseif targetIndex == 2 then
+		setPalette(0x06)
+		for i=1,129 do
+			moveToPolar(0x00, 0xfc)
+			updateRotatingSpriteLayerPriority()
+			showFrame(2)
+		end
+	elseif targetIndex == 3 then
+		setPalette(0x07)
+		for i=1,129 do
+			moveToPolar(0x00, 0xfc)
+			updateRotatingSpriteLayerPriority()
+			showFrame(3)
+		end
 	end
-::_102306::
-	endScript()
 end
-::_102307::
-setPalette(0x05)
-for i=1,129 do
-	moveToPolar(0x00, 0xfc)
-	updateRotatingSpriteLayerPriority()
-	showFrame(1)
-end
-end -- return
-::_102313::
-setPalette(0x06)
-for i=1,129 do
-	moveToPolar(0x00, 0xfc)
-	updateRotatingSpriteLayerPriority()
-	showFrame(2)
-end
-endScript()
-::_10231f::
-setPalette(0x07)
-for i=1,129 do
-	moveToPolar(0x00, 0xfc)
-	updateRotatingSpriteLayerPriority()
-	showFrame(3)
-end
-endScript()
+
 -- Bolt Edge 2, THROW_BOLT_EDGE 2
 BattleAnimEffect[505]=||do
 -- Bolt Edge 2, THROW_BOLT_EDGE 2
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _102333 end
-	for i=1,8 do
-		showFrame(9)
+	if not currentEntHasSteppedForwardToAttack() then
+		for i=1,8 do
+			showFrame(9)
+		end
 	end
-::_102333::
 	moveThreadToThisThreadPos(3)
 	for i=1,13 do
 		showFrame(9)
@@ -5870,9 +5668,9 @@ end
 BattleAnimEffect[503]=||do
 -- Bolt Edge 1, THROW_BOLT_EDGE 1
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _102347 end
-	_107067()
-::_102347::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	playSoundDefault()
 	moveThreadToThisThreadPos(1)
 	for animFrameOfs=0,7 do
@@ -5884,11 +5682,11 @@ BattleAnimEffect[503]=||do
 end
 BattleAnimEffect[501]=||do
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _10235a end
-	for i=1,8 do
-		showFrame(31)
+	if not currentEntHasSteppedForwardToAttack() then
+		for i=1,8 do
+			showFrame(31)
+		end
 	end
-::_10235a::
 	changeBackgroundPaletteAddAbs{intensity=0x00, red=false, green=false, blue=true}
 	for i=1,8 do
 		changeBackgroundPaletteAdd{func='add', intensity=0x02, red=false, green=false, blue=true}
@@ -5914,9 +5712,9 @@ BattleAnimEffect[502]=||do
 -- THROW_WATER_EDGE 1
 	setSpeedAndAlign(0, 160)
 	setFixedDrawOrder(1)
-	if currentEntHasSteppedForwardToAttack() then goto _102384 end
-	_107067()
-::_102384::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	moveThreadToThisThreadPos(1)
 	playSoundDefault()
 	for i=1,8 do
@@ -5935,9 +5733,9 @@ BattleAnimEffect[649]=||do
 -- Water Edge 1
 	setSpeedAndAlign(0, 160)
 	setFixedDrawOrder(1)
-	if currentEntHasSteppedForwardToAttack() then goto _1023a2 end
-	_107067()
-::_1023a2::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	moveThreadToThisThreadPos(1)
 	playSoundDefault()
 	for i=1,8 do
@@ -5949,9 +5747,9 @@ BattleAnimEffect[649]=||do
 		showFrame(0)
 	end
 	playSound(0xff)
-	if currentEntHasSteppedForwardToAttack() then goto _1023bb end
-	_10708e()
-::_1023bb::
+	if not currentEntHasSteppedForwardToAttack() then
+		_10708e()
+	end
 	endScript()
 end
 -- Fire Skean 1, THROW_FIRE_SKEAN 1
@@ -5959,9 +5757,9 @@ BattleAnimEffect[500]=||do
 -- Fire Skean 1, THROW_FIRE_SKEAN 1
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	if currentEntHasSteppedForwardToAttack() then goto _1023c5 end
-	_107067()
-::_1023c5::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	playSoundDefault()
 	changeBackgroundPaletteSubAbs{intensity=0x00, red=false, green=true, blue=true}
 	for i=1,8 do
@@ -5987,9 +5785,9 @@ BattleAnimEffect[475]=||do
 	move(currentEnt, 1, 8)
 	attackerPriority(0)
 	calcVecFromAttackerToTarget()
-::_1023ea::
-	showFrame(0)
-	moveCharAlongVecUntil(8, 0, _1023ea)
+	repeat
+		showFrame(0)
+	until moveCharAlongVecUntil(8, 0)
 	attackerPriority(48)
 	setAttackerSprite(55, 55)
 	showFrame(31)
@@ -6009,8 +5807,9 @@ BattleAnimEffect[460]=||do
 	move(currentEnt, 1, 8)
 	playSound(0x5b)
 	setVectorOffset(0)
-	showFrame(0)
-	moveAlongVecInArc(8, _102407)
+	repeat
+		showFrame(0)
+	until moveAlongVecInArcUntil(8)
 	playSoundDefault()
 	changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
 	for i=1,8 do
@@ -6035,44 +5834,43 @@ BattleAnimEffect[487]=||do
 	else
 		moveSpriteTo(8, 96)
 	end
-	gotoForThread(_10243f, _102456, _102467)
-::_10243f::
-	playSoundDefault()
-	waitForScanline(160)
-	setBlend(514, 16)
-	for i=1,129 do
-		move(currentEnt, 3, 2)
-		evilTootFader()
-		use8x8BG1Tiles()
-		showFrame(4)
-		showFrame(0)
-		moveInNarrowVertSineWave(4)
-		showFrame(0)
+	if threadIndex == 0 then
+		playSoundDefault()
+		waitForScanline(160)
+		setBlend(514, 16)
+		for i=1,129 do
+			move(currentEnt, 3, 2)
+			evilTootFader()
+			use8x8BG1Tiles()
+			showFrame(4)
+			showFrame(0)
+			moveInNarrowVertSineWave(4)
+			showFrame(0)
+		end
+	elseif threadIndex == 1 then
+		for i=1,129 do
+			move(currentEnt, 6, 1)
+			move(currentEnt, 3, 2)
+			evilTootFader()
+			use8x8BG1Tiles()
+			showFrame(4)
+			showFrame(0)
+			moveInNarrowVertSineWave(4)
+			showFrame(1)
+		end
+	elseif threadIndex == 2 then
+		for i=1,129 do
+			move(currentEnt, 1, 1)
+			move(currentEnt, 3, 2)
+			evilTootFader()
+			use8x8BG1Tiles()
+			showFrame(4)
+			showFrame(0)
+			moveInNarrowVertSineWave(4)
+			showFrame(2)
+		end
 	end
-	endScript()
 end
-for i=1,129 do
-	move(currentEnt, 6, 1)
-	move(currentEnt, 3, 2)
-	evilTootFader()
-	use8x8BG1Tiles()
-	showFrame(4)
-	showFrame(0)
-	moveInNarrowVertSineWave(4)
-	showFrame(1)
-end
-end -- return
-for i=1,129 do
-	move(currentEnt, 1, 1)
-	move(currentEnt, 3, 2)
-	evilTootFader()
-	use8x8BG1Tiles()
-	showFrame(4)
-	showFrame(0)
-	moveInNarrowVertSineWave(4)
-	showFrame(2)
-end
-endScript()
 -- Fader 1
 BattleAnimEffect[499]=||do
 -- Fader 1
@@ -6090,7 +5888,6 @@ BattleAnimEffect[499]=||do
 	else
 		moveSpriteTo(48, 128)
 	end
-::_102499::
 	playSoundDefault()
 	for i=1,32 do
 		changeSprite2PaletteSub{func='sub', intensity=0x01, red=true, green=true, blue=true}
@@ -6199,12 +5996,13 @@ BattleAnimEffect[495]=||do
 end
 BattleAnimEffect[492]=||do
 	setSpeedAndAlign(0, 32)
-	jumpBasedOnAttackType{normal=$10253d, backOrSide34=$102544, pincerOrSide12=$10254b}
-	moveSpriteTo(208, 80)
-	goto _10254f
-	moveSpriteTo(48, 80)
-	goto _10254f
-	moveSpriteTo(128, 80)
+	if battleTypeTest() == 0 then		-- normal
+		moveSpriteTo(208, 80)
+	elseif battleTypeTest() == 1 then	-- back or side 34
+		moveSpriteTo(48, 80)
+	elseif battleTypeTest() == 2 then	-- pincer or side 12
+		moveSpriteTo(128, 80)
+	end
 	for i=1,5 do
 		move(currentEnt, 6, 32)
 	end
@@ -6221,12 +6019,13 @@ end
 BattleAnimEffect[493]=||do
 -- Metamorph 2
 	setSpeedAndAlign(0, 32)
-	jumpBasedOnAttackType{normal=$102569, backOrSide34=$102570, pincerOrSide12=$102577}
-	moveSpriteTo(208, 96)
-	goto _10257b
-	moveSpriteTo(48, 96)
-	goto _10257b
-	moveSpriteTo(128, 96)
+	if battleTypeTest() == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleTypeTest() == 1 then
+		moveSpriteTo(48, 96)
+	elseif battleTypeTest() == 2 then
+		moveSpriteTo(128, 96)
+	end
 	for i=1,13 do
 		showFrame(9)
 	end
@@ -6267,8 +6066,7 @@ BattleAnimEffect[494]=||do
 		changeBackgroundPaletteSub{func='sub', intensity=0x01, red=false, green=true, blue=true}
 		showFrame(15)
 	end
-	_105549()
-	endScript()
+	return _105549()
 end
 -- Earth Wall 0
 BattleAnimEffect[490]=||do
@@ -6277,13 +6075,13 @@ BattleAnimEffect[490]=||do
 	for i=1,9 do
 		showFrame(31)
 	end
-	jumpBasedOnAttackType{normal=$1025c5, backOrSide34=$1025cc, pincerOrSide12=$1025d3}
-	moveSpriteTo(208, 80)
-	goto _1025d7
-	moveSpriteTo(48, 80)
-	goto _1025d7
-	moveSpriteTo(128, 80)
-::_1025d7::
+	if battleTypeTest() == 0 then
+		moveSpriteTo(208, 80)
+	elseif battleTypeTest() == 1 then
+		moveSpriteTo(48, 80)
+	elseif battleTypeTest() == 2 then
+		moveSpriteTo(128, 80)
+	end
 	_1025de()
 	_1025de()
 	endScript()
@@ -6304,13 +6102,13 @@ BattleAnimEffect[491]=||do
 	setFixedDrawOrder(1)
 	_105516()
 	playSoundDefault()
-	jumpBasedOnAttackType{normal=$1025fd, backOrSide34=$102604, pincerOrSide12=$10260b}
-	moveSpriteTo(208, 112)
-	goto _10260f
-	moveSpriteTo(48, 112)
-	goto _10260f
-	moveSpriteTo(128, 112)
-::_10260f::
+	if battleTypeTest() == 0 then
+		moveSpriteTo(208, 112)
+	elseif battleTypeTest() == 1 then
+		moveSpriteTo(48, 112)
+	elseif battleTypeTest() == 2 then
+		moveSpriteTo(128, 112)
+	end
 	changeSprite2PaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
 	changeSprite1PaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
 	for i=1,32 do
@@ -6321,8 +6119,7 @@ BattleAnimEffect[491]=||do
 	for i=1,65 do
 		showFrame(0)
 	end
-	_105549()
-	endScript()
+	return _105549()
 end
 -- Cat Rain 0
 BattleAnimEffect[488]=||do
@@ -6332,8 +6129,7 @@ BattleAnimEffect[488]=||do
 	for i=1,72 do
 		showFrame(31)
 	end
-	goto _103f39
-	return BattleAnimEffect[489](objIndex)
+	return _103f39()
 end
 -- Cat Rain 1
 BattleAnimEffect[489]=||do
@@ -6393,33 +6189,29 @@ BattleAnimEffect[486]=||do
 	setFixedDrawOrder(1)
 	moveToAttacker_84()
 	setVecFromAttackerToTarget()
-	gotoForThread(_1026a1, _1026ac, _1026b5, _1026be)
-::_1026a1::
-	playSoundDefault()
-	updateVecWave()
-	showFrame(0)
-	moveAlongVec(2, 5)
-	updateVecWave()
-	endScript()
+	if threadIndex == 0 then
+		playSoundDefault()
+		updateVecWave()
+		showFrame(0)
+		moveAlongVec(2, 5)
+		updateVecWave()
+	elseif threadIndex == 1 then
+		updateVecWave()
+		showFrame(1)
+		moveAlongVec(2, 5)
+		updateVecWave()
+	elseif threadIndex == 2 then
+		updateVecWave()
+		showFrame(2)
+		moveAlongVec(2, 5)
+		updateVecWave()
+	elseif threadIndex == 3 then
+		updateVecWave()
+		showFrame(3)
+		moveAlongVec(2, 5)
+		updateVecWave()
+	end
 end
-::_1026ac::
-updateVecWave()
-showFrame(1)
-moveAlongVec(2, 5)
-updateVecWave()
-end -- return
-::_1026b5::
-updateVecWave()
-showFrame(2)
-moveAlongVec(2, 5)
-updateVecWave()
-endScript()
-::_1026be::
-updateVecWave()
-showFrame(3)
-moveAlongVec(2, 5)
-updateVecWave()
-endScript()
 -- Shrapnel 0
 BattleAnimEffect[482]=||do
 -- Shrapnel 0
@@ -6436,7 +6228,7 @@ BattleAnimEffect[482]=||do
 	resetFrameOffset()
 	playSound(0x8b)
 	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	setTargetSprite(22, 22)
 	for animFrameOfs=0,11 do
 		move(target, 3, 0x03)
@@ -6472,9 +6264,9 @@ BattleAnimEffect[478]=||do
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
-::_10277b::
-	showFrame(31)
-	moveCharAlongVecUntil(8, 32, _10277b)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(8, 32)
 	resetPositionOffsetsForAttackingCharacter()
 	setFixedDrawOrder(1)
 	playSoundDefault()
@@ -6494,9 +6286,9 @@ BattleAnimEffect[478]=||do
 	setAttackerSprite(55, 55)
 	restoreAttackerPos()
 	calcVecFromAttackerToTarget()
-::_1027a3::
-	showFrame(31)
-	moveCharAlongVecUntil(8, 32, _1027a3)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(8, 32)
 	setAttackerSprite(0, 0)
 	restoreAttackerPosAndResetOffsets()
 	enableEchoSprites(1)
@@ -6514,9 +6306,9 @@ BattleAnimEffect[476]=||do
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
-::_1027c2::
-	showFrame(15)
-	moveCharAlongVecUntil(8, 32, _1027c2)
+	repeat
+		showFrame(15)
+	until moveCharAlongVecUntil(8, 32)
 	playSoundDefault()
 	setFixedDrawOrder(1)
 	moveThreadToThisThreadPos(1)
@@ -6607,19 +6399,16 @@ BattleAnimEffect[459]=||do
 	setSpeedAndAlign(0, 0)
 	setThreadSpriteTilePriorityTo(2)
 	circleReset()
-	gotoForThread(_102868, _102870, _102876, _10287c, _1028bc, _1028bc)
-::_102868::
-	playSoundDefault()
-	moveToPolar(0x40, 0x00)
-	goto _10287f
-::_102870::
-	moveToPolar(0x40, 0x40)
-	goto _10287f
-::_102876::
-	moveToPolar(0x40, 0x80)
-	goto _10287f
-::_10287c::
-	moveToPolar(0x40, 0xc0)
+	if threadIndex == 0 then
+		playSoundDefault()
+		moveToPolar(0x40, 0x00)
+	elseif threadIndex == 1 then
+		moveToPolar(0x40, 0x40)
+	elseif threadIndex == 2 then
+		moveToPolar(0x40, 0x80)
+	elseif threadIndex == 3 then
+		moveToPolar(0x40, 0xc0)
+	end
 	for i=1,65 do
 		moveToPolar(0x00, 0xfc)
 		updateRotatingSpriteLayerPriority()
@@ -6658,8 +6447,6 @@ BattleAnimEffect[459]=||do
 		showFrame(4)
 		move(currentEnt, 6, 16)
 	end
-::_1028bc::
-	endScript()
 end
 -- Back Blade 2
 BattleAnimEffect[461]=||do
@@ -6669,9 +6456,9 @@ BattleAnimEffect[461]=||do
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
-::_1028c6::
-	showFrame(9)
-	moveCharAlongVecUntil(8, 32, _1028c6)
+	repeat
+		showFrame(9)
+	until moveCharAlongVecUntil(8, 32)
 	setFixedDrawOrder(1)
 	playSoundDefault()
 	setCharColorPalUpdates(true)
@@ -6706,9 +6493,9 @@ BattleAnimEffect[456]=||do
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
-::_102902::
-	showFrame(31)
-	moveCharAlongVecUntil(6, 32, _102902)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(6, 32)
 	setFixedDrawOrder(1)
 	showThread(1)
 	setAttackerSprite(18, 6)
@@ -6794,14 +6581,16 @@ BattleAnimEffect[457]=||do
 	setAttackerSprite(7, 7)
 	playSoundDefault()
 	setVectorOffset(0)
-	waitAndIncFrame(2, 5)
-	showFrame(0)
-	moveAlongVecInArc(8, _10298f)
+	repeat
+		waitAndIncFrame(2, 5)
+		showFrame(0)
+	until moveAlongVecInArcUntil(8)
 	setAttackerSprite(0, 0)
 	move(target, 3, 0x08)
-	waitAndIncFrame(2, 5)
-	showFrame(0)
-	moveAlongVecInArc(8, _10299b)
+	repeat
+		waitAndIncFrame(2, 5)
+		showFrame(0)
+	until moveAlongVecInArcUntil(8)
 	resetFrameOffset()
 	for i=1,5 do
 		move(target, 3, 0x01)
@@ -6884,22 +6673,23 @@ BattleAnimEffect[453]=||do
 	setSpeedAndAlign(0, 0)
 	setFixedDrawOrder(1)
 	move(currentEnt, 5, 16)
-	gotoForThread(_102a37, _102a29, _102a39, _102a42)
-::_102a29::
-	move(currentEnt, 6, 32)
-	setSpriteLayerPriority1
+	if threadIndex == 3 then
+		return
+	elseif threadIndex == 1 then
+		move(currentEnt, 6, 32)
+		setSpriteLayerPriority(1)
+		_102a43()
+		_102a43()
+		_102a43()
+		return endScript()
+	end
+	if threadIndex == 0 then
+		playSoundDefault()
+	end
 	_102a43()
 	_102a43()
 	_102a43()
-	endScript()
 end
-::_102a37::
-playSoundDefault()
-::_102a39::
-_102a43()
-_102a43()
-_102a43()
-end -- return
 _102a43=||do
 	moveRandomly(31, 31)
 	for i=1,5 do
@@ -7030,54 +6820,52 @@ BattleAnimEffect[446]=||do
 	setFixedDrawOrder(1)
 	setThreadSpriteTilePriorityTo(0)
 	move(currentEnt, 5, 16)
-	gotoForThread(_102b17, _102b00, _102b16, _102b16)
-::_102b00::
-	playSoundDefault()
-	moveRandomly(31, 31)
-	setAnimSpeed(4)
-	for animFrameOfs=0,3 do
-		showFrame(0)
+	if threadIndex == 1 then
+		playSoundDefault()
+		moveRandomly(31, 31)
+		setAnimSpeed(4)
+		for animFrameOfs=0,3 do
+			showFrame(0)
+		end
+		playSoundDefault()
+		moveRandomly(31, 31)
+		setAnimSpeed(4)
+		for animFrameOfs=0,3 do
+			showFrame(0)
+		end
+	elseif threadIndex == 0 then
+		playSoundDefault()
+		moveRandomly(31, 31)
+		setAnimSpeed(4)
+		for animFrameOfs=0,3 do
+			showFrame(0)
+		end
+		moveRandomly(31, 31)
+		playSoundDefault()
+		setAnimSpeed(4)
+		for animFrameOfs=0,3 do
+			showFrame(0)
+		end
+		for i=1,5 do
+			showFrame(31)
+		end
+		playSound(0xcc)
+		move(currentEnt, 2, 16)
+		moveRandomly(0, 0)
+		setAnimSpeed(2)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		if isLeft() then
+			for i=1,33 do
+				showFrame(0)
+			end
+		else
+			for i=1,33 do
+				showFrame(1)
+			end
+		end
 	end
-	playSoundDefault()
-	moveRandomly(31, 31)
-	setAnimSpeed(4)
-	for animFrameOfs=0,3 do
-		showFrame(0)
-	end
-::_102b16::
-	endScript()
 end
-::_102b17::
-playSoundDefault()
-moveRandomly(31, 31)
-setAnimSpeed(4)
-for animFrameOfs=0,3 do
-	showFrame(0)
-end
-moveRandomly(31, 31)
-playSoundDefault()
-setAnimSpeed(4)
-for animFrameOfs=0,3 do
-	showFrame(0)
-end
-for i=1,5 do
-	showFrame(31)
-end
-playSound(0xcc)
-move(currentEnt, 2, 16)
-moveRandomly(0, 0)
-setAnimSpeed(2)
-updateSpriteLayerPriorityBasedOnTarget()
-set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-gotoForLRDir(_102b44, _102b49)
-for i=1,33 do
-	showFrame(0)
-end
-end -- return
-for i=1,33 do
-	showFrame(1)
-end
-endScript()
 -- BLIZZARD_FIST 1
 BattleAnimEffect[444]=||do
 -- BLIZZARD_FIST 1
@@ -7566,60 +7354,55 @@ end
 BattleAnimEffect[428]=||do
 	setSpeedAndAlign(0, 160)
 	moveSpriteTo(128, 72)
-	_102e71()
-	_102e71()
-	_102e71()
-	endScript()
-end
-_102e71=||do
-	randomizeVectorAngle()
-	gotoForThread(_102e78, _102e9f)
-::_102e78::
-	polarMove(255, 0)
-	for i=1,8 do
-		polarMove(248, 0)
-		showFrame(4)
+	for i=1,3 do
+		randomizeVectorAngle()
+		if threadIndex == 0 then
+			polarMove(255, 0)
+			for i=1,8 do
+				polarMove(248, 0)
+				showFrame(4)
+			end
+			for i=1,8 do
+				polarMove(248, 0)
+				showFrame(3)
+			end
+			for i=1,8 do
+				polarMove(250, 0)
+				showFrame(2)
+			end
+			for i=1,8 do
+				polarMove(252, 0)
+				showFrame(1)
+			end
+			for i=1,8 do
+				polarMove(254, 0)
+				showFrame(0)
+			end
+		elseif threadIndex == 1 then
+			polarMove(180, 0)
+			for i=1,8 do
+				polarMove(252, 0)
+				showFrame(4)
+			end
+			for i=1,8 do
+				polarMove(252, 0)
+				showFrame(3)
+			end
+			for i=1,8 do
+				polarMove(252, 0)
+				showFrame(2)
+			end
+			for i=1,8 do
+				polarMove(253, 0)
+				showFrame(1)
+			end
+			for i=1,8 do
+				polarMove(254, 0)
+				showFrame(0)
+			end
+		end
 	end
-	for i=1,8 do
-		polarMove(248, 0)
-		showFrame(3)
-	end
-	for i=1,8 do
-		polarMove(250, 0)
-		showFrame(2)
-	end
-	for i=1,8 do
-		polarMove(252, 0)
-		showFrame(1)
-	end
-	for i=1,8 do
-		polarMove(254, 0)
-		showFrame(0)
-	end
 end
-::_102e9f::
-polarMove(180, 0)
-for i=1,8 do
-	polarMove(252, 0)
-	showFrame(4)
-end
-for i=1,8 do
-	polarMove(252, 0)
-	showFrame(3)
-end
-for i=1,8 do
-	polarMove(252, 0)
-	showFrame(2)
-end
-for i=1,8 do
-	polarMove(253, 0)
-	showFrame(1)
-end
-for i=1,8 do
-	polarMove(254, 0)
-	showFrame(0)
-end
-end -- return
 -- S. Cross 1
 BattleAnimEffect[429]=||do
 -- S. Cross 1
@@ -7851,9 +7634,9 @@ _1030ae=||do
 end
 BattleAnimEffect[425]=||do
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _1030c1 end
-	_107019()
-::_1030c1::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	endScript()
 end
 BattleAnimEffect[424]=||do
@@ -8277,7 +8060,7 @@ BattleAnimEffect[404]=||do
 	setTargetSprite(22, 70)
 	playSound(0x94)
 	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	setAnimSpeed(5)
 	for animFrameOfs=0,2 do
 		showFrame(0)
@@ -8296,18 +8079,17 @@ BattleAnimEffect[402]=||do
 		move(currentEnt, 6, 32)
 	end
 	circleReset()
-	gotoForThread(_103394, _10339a, _1033a0, _1033a6)
-::_103394::
-	moveToPolar(0x30, 0x00)
-	goto _1033a9
-::_10339a::
-	moveToPolar(0x30, 0x40)
-	goto _1033a9
-::_1033a0::
-	moveToPolar(0x30, 0x80)
-	goto _1033a9
-::_1033a6::
-	moveToPolar(0x30, 0xc0)
+	if threadIndex == 0 then
+		moveToPolar(0x30, 0x00)
+	elseif threadIndex == 1 then
+		moveToPolar(0x30, 0x40)
+	elseif threadIndex == 2 then
+		moveToPolar(0x30, 0x80)
+	elseif threadIndex == 3 then
+		moveToPolar(0x30, 0xc0)
+	else
+		return
+	end
 	for i=1,40 do
 		moveToPolar(0x00, 0x08)
 		move(currentEnt, 1, 4)
@@ -8319,15 +8101,13 @@ BattleAnimEffect[402]=||do
 		updateRotatingSpriteLayerPriority()
 		showFrame(0)
 	end
-	gotoForThread(_1033c6, _1033ce, _1033ce, _1033ce)
-::_1033c6::
-	changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
-	for i=1,32 do
-		changeBackgroundPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(31)
+	if threadIndex == 0 then
+		changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
+		for i=1,32 do
+			changeBackgroundPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(31)
+		end
 	end
-::_1033ce::
-	endScript()
 end
 -- Rippler 1
 BattleAnimEffect[403]=||do
@@ -8424,46 +8204,43 @@ BattleAnimEffect[395]=||do
 -- Step Mine 0
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	gotoForThread(_103475, _103480, _10348b, _103496, _10349f, _1034aa)
-::_103475::
-	playSoundDefault()
-	move(currentEnt, 6, 16)
-	for i=1,48 do
-		showFrame(31)
-	end
-	goto _1034b2
-::_103480::
-	move(currentEnt, 6, 8)
-	move(currentEnt, 3, 16)
-	for i=1,40 do
-		showFrame(31)
-	end
-	goto _1034b2
-::_10348b::
-	move(currentEnt, 1, 8)
-	move(currentEnt, 3, 16)
-	for i=1,32 do
-		showFrame(31)
-	end
-	goto _1034b2
-::_103496::
-	move(currentEnt, 1, 16)
-	for i=1,24 do
-		showFrame(31)
-	end
-	goto _1034b2
-::_10349f::
-	move(currentEnt, 1, 8)
-	move(currentEnt, 4, 16)
-	for i=1,16 do
-		showFrame(31)
-	end
-	goto _1034b2
-::_1034aa::
-	move(currentEnt, 6, 8)
-	move(currentEnt, 4, 16)
-	for i=1,8 do
-		showFrame(31)
+	if threadIndex == 0 then
+		playSoundDefault()
+		move(currentEnt, 6, 16)
+		for i=1,48 do
+			showFrame(31)
+		end
+	elseif threadIndex == 1 then
+		move(currentEnt, 6, 8)
+		move(currentEnt, 3, 16)
+		for i=1,40 do
+			showFrame(31)
+		end
+	elseif threadIndex == 2 then
+		move(currentEnt, 1, 8)
+		move(currentEnt, 3, 16)
+		for i=1,32 do
+			showFrame(31)
+		end
+	elseif threadIndex == 3 then
+		move(currentEnt, 1, 16)
+		for i=1,24 do
+			showFrame(31)
+		end
+	elseif threadIndex == 4 then
+		move(currentEnt, 1, 8)
+		move(currentEnt, 4, 16)
+		for i=1,16 do
+			showFrame(31)
+		end
+	elseif threadIndex == 5 then
+		move(currentEnt, 6, 8)
+		move(currentEnt, 4, 16)
+		for i=1,8 do
+			showFrame(31)
+		end
+	else
+		return
 	end
 	for i=1,20 do
 		move(currentEnt, 6, 8)
@@ -8473,71 +8250,65 @@ BattleAnimEffect[395]=||do
 	move(currentEnt, 4, 20)
 	move(currentEnt, 4, 20)
 	move(currentEnt, 4, 20)
-	gotoForThread(_1034cd, _1034f4, _103501, _103510, _10351f, _10352d)
-::_1034cd::
-	move(currentEnt, 4, 8)
-	for i=1,20 do
-		move(currentEnt, 1, 8)
-		move(currentEnt, 3, 4)
-		showFrame(0)
+	if threadIndex == 0 then
+		move(currentEnt, 4, 8)
+		for i=1,20 do
+			move(currentEnt, 1, 8)
+			move(currentEnt, 3, 4)
+			showFrame(0)
+		end
+		playSound(0x6b)
+		changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
+		setTargetSprite(22, 70)
+		for i=1,8 do
+			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
+			move(currentEnt, 1, 8)
+			move(currentEnt, 3, 4)
+			showFrame(0)
+		end
+		setTargetSprite(0, 0)
+		for i=1,12 do
+			move(currentEnt, 1, 8)
+			move(currentEnt, 3, 4)
+			showFrame(0)
+		end
+	elseif threadIndex == 1 then
+		move(currentEnt, 4, 32)
+		move(currentEnt, 6, 24)
+		for i=1,40 do
+			move(currentEnt, 1, 8)
+			move(currentEnt, 3, 4)
+			showFrame(1)
+		end
+	elseif threadIndex == 2 then
+		move(currentEnt, 7, 32)
+		move(currentEnt, 7, 8)
+		move(currentEnt, 6, 16)
+		for i=1,40 do
+			move(currentEnt, 1, 8)
+			move(currentEnt, 3, 4)
+			showFrame(2)
+		end
+	elseif threadIndex == 3 then
+		move(currentEnt, 6, 16)
+		move(currentEnt, 6, 32)
+		move(currentEnt, 7, 32)
+		for i=1,40 do
+			move(currentEnt, 1, 8)
+			move(currentEnt, 3, 4)
+			showFrame(3)
+		end
+	elseif threadIndex == 4 then
+		move(currentEnt, 7, 24)
+		move(currentEnt, 6, 32)
+		move(currentEnt, 6, 32)
+		for i=1,40 do
+			move(currentEnt, 1, 8)
+			move(currentEnt, 3, 4)
+			showFrame(4)
+		end
 	end
-	playSound(0x6b)
-	changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
-	setTargetSprite(22, 70)
-	for i=1,8 do
-		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
-		move(currentEnt, 1, 8)
-		move(currentEnt, 3, 4)
-		showFrame(0)
-	end
-	setTargetSprite(0, 0)
-	for i=1,12 do
-		move(currentEnt, 1, 8)
-		move(currentEnt, 3, 4)
-		showFrame(0)
-	end
-	endScript()
 end
-::_1034f4::
-move(currentEnt, 4, 32)
-move(currentEnt, 6, 24)
-for i=1,40 do
-	move(currentEnt, 1, 8)
-	move(currentEnt, 3, 4)
-	showFrame(1)
-end
-end -- return
-::_103501::
-move(currentEnt, 7, 32)
-move(currentEnt, 7, 8)
-move(currentEnt, 6, 16)
-for i=1,40 do
-	move(currentEnt, 1, 8)
-	move(currentEnt, 3, 4)
-	showFrame(2)
-end
-endScript()
-::_103510::
-move(currentEnt, 6, 16)
-move(currentEnt, 6, 32)
-move(currentEnt, 7, 32)
-for i=1,40 do
-	move(currentEnt, 1, 8)
-	move(currentEnt, 3, 4)
-	showFrame(3)
-end
-endScript()
-::_10351f::
-move(currentEnt, 7, 24)
-move(currentEnt, 6, 32)
-move(currentEnt, 6, 32)
-for i=1,40 do
-	move(currentEnt, 1, 8)
-	move(currentEnt, 3, 4)
-	showFrame(4)
-end
-::_10352d::
-endScript()
 -- Blow Fish 0
 BattleAnimEffect[392]=||do
 -- Blow Fish 0
@@ -8548,43 +8319,45 @@ BattleAnimEffect[392]=||do
 	move(currentEnt, 4, 32)
 	move(currentEnt, 4, 32)
 	move(currentEnt, 6, 16)
-	gotoForThread(_103545, _103564, _103545, _103564)
-::_103545::
-	playSoundDefault()
-	moveRandomly(0, 31)
-	for i=1,16 do
-		move(currentEnt, 3, 8)
-		showFrame(0)
+	if threadIndex == 0
+	or threadIndex == 2
+	then
+		playSoundDefault()
+		moveRandomly(0, 31)
+		for i=1,16 do
+			move(currentEnt, 3, 8)
+			showFrame(0)
+		end
+		setTargetSprite(22, 70)
+		for i=1,2 do
+			move(target, 4, 0x02)
+			setTargetColorPalToAnimPal()
+			showFrame(0)
+			move(target, 3, 0x02)
+			setTargetColorPaletteToNormal()
+			showFrame(0)
+		end
+		setTargetSprite(0, 0)
+	elseif threadIndex == 1
+	or threadIndex == 3
+	then
+		setTargetSprite(22, 70)
+		moveRandomly(0, 31)
+		for i=1,16 do
+			move(currentEnt, 3, 8)
+			showFrame(1)
+		end
+		for i=1,2 do
+			move(target, 4, 0x02)
+			setTargetColorPalToAnimPal()
+			showFrame(1)
+			move(target, 3, 0x02)
+			setTargetColorPaletteToNormal()
+			showFrame(1)
+		end
+		setTargetSprite(0, 0)
 	end
-	setTargetSprite(22, 70)
-	for i=1,2 do
-		move(target, 4, 0x02)
-		setTargetColorPalToAnimPal()
-		showFrame(0)
-		move(target, 3, 0x02)
-		setTargetColorPaletteToNormal()
-		showFrame(0)
-	end
-	setTargetSprite(0, 0)
-	endScript()
 end
-::_103564::
-setTargetSprite(22, 70)
-moveRandomly(0, 31)
-for i=1,16 do
-	move(currentEnt, 3, 8)
-	showFrame(1)
-end
-for i=1,2 do
-	move(target, 4, 0x02)
-	setTargetColorPalToAnimPal()
-	showFrame(1)
-	move(target, 3, 0x02)
-	setTargetColorPaletteToNormal()
-	showFrame(1)
-end
-setTargetSprite(0, 0)
-end -- return
 BattleAnimEffect[400]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
@@ -8620,29 +8393,27 @@ BattleAnimEffect[390]=||do
 	for animFrameOfs=0,25 do
 		showFrame(0)
 	end
-	gotoForThread(_1035b9, _1035c4)
-::_1035b9::
-	playSound(0x85)
-	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-	for animFrameOfs=0,14 do
-		showFrame(0)
+	if threadIndex == 0 then
+		playSound(0x85)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		for animFrameOfs=0,14 do
+			showFrame(0)
+		end
+	elseif threadIndex == 1 then
+		setAnimSpeed(2)
+		setTargetSprite(22, 70)
+		for i=1,16 do
+			setTargetColorPalToAnimPal()
+			showFrame(1)
+			move(target, 3, 0x02)
+			setTargetColorPaletteToNormal()
+			showFrame(1)
+			move(target, 4, 0x02)
+		end
+		setTargetSprite(0, 0)
 	end
-	endScript()
 end
-::_1035c4::
-setAnimSpeed(2)
-setTargetSprite(22, 70)
-for i=1,16 do
-	setTargetColorPalToAnimPal()
-	showFrame(1)
-	move(target, 3, 0x02)
-	setTargetColorPaletteToNormal()
-	showFrame(1)
-	move(target, 4, 0x02)
-end
-setTargetSprite(0, 0)
-end -- return
 -- L.5 Doom 0
 BattleAnimEffect[389]=||do
 -- L.5 Doom 0
@@ -8699,50 +8470,53 @@ BattleAnimEffect[381]=||do
 	setFixedDrawOrder(1)
 	moveToAttacker_84()
 	setVecFromAttackerToTarget()
-	gotoForThread(_10363c, _10364d, _103656, _10365f)
-::_10363c::
-	playSoundDefault()
-	showFrame(3)
-	moveAlongVecInArc(8, _10363e)
-	setTargetSprite(22, 70)
-	showFrame(3)
-	moveAlongVecInArc(8, _103645)
-	setTargetSprite(0, 0)
-	endScript()
+	if threadIndex == 0 then
+		playSoundDefault()
+		repeat
+			showFrame(3)
+		until moveAlongVecInArcUntil(8)
+		setTargetSprite(22, 70)
+		repeat
+			showFrame(3)
+		until moveAlongVecInArcUntil(8)
+		setTargetSprite(0, 0)
+	elseif threadIndex == 1 then
+		repeat
+			showFrame(2)
+		until moveAlongVecInArcUntil(8)
+		repeat
+			showFrame(2)
+		until moveAlongVecInArcUntil(8)
+	elseif threadIndex == 2 then
+		repeat
+			showFrame(1)
+		until moveAlongVecInArcUntil(8)
+		repeat
+			showFrame(1)
+		until moveAlongVecInArcUntil(8)
+	elseif threadIndex == 3 then
+		repeat
+			showFrame(0)
+		until moveAlongVecInArcUntil(8)
+		repeat
+			showFrame(0)
+		until moveAlongVecInArcUntil(8)
+	end
 end
-::_10364d::
-showFrame(2)
-moveAlongVecInArc(8, _10364d)
-showFrame(2)
-moveAlongVecInArc(8, _103651)
-end -- return
-::_103656::
-showFrame(1)
-moveAlongVecInArc(8, _103656)
-showFrame(1)
-moveAlongVecInArc(8, _10365a)
-endScript()
-::_10365f::
-showFrame(0)
-moveAlongVecInArc(8, _10365f)
-showFrame(0)
-moveAlongVecInArc(8, _103663)
-endScript()
 BattleAnimEffect[378]=||do
 	setSpeedAndAlign(0, 32)
 	moveSpriteTo(80, 96)
 	polarInit()
-	gotoForThread(_103677, _10367f, _103685)
-::_103677::
-	playSoundDefault()
-	polarMove(112, -128)
-	goto _103688
-::_10367f::
-	polarMove(112, -43)
-	goto _103688
-::_103685::
-	polarMove(112, 42)
-::_103688::
+	if threadIndex == 0 then
+		playSoundDefault()
+		polarMove(112, -128)
+	elseif threadIndex == 1 then
+		polarMove(112, -43)
+	elseif threadIndex == 2 then
+		polarMove(112, 42)
+	else
+		return
+	end
 	setAnimSpeed(5)
 	for animFrameOfs=0,2 do
 		polarMove(0, 0)
@@ -8836,28 +8610,26 @@ BattleAnimEffect[380]=||do
 -- RUN_AWAY 0
 	setSpeedAndAlign(0, 32)
 	playSoundDefault()
-	if not magitekMode() then goto _103742 else goto _10372d end
-::_10372d::
-	magitekAction(1, 0, 0)
-	attackerAction(3)
-	for i=1,139 do
-		move(currentEnt, 4, 1)
-		move(attacker, 4, 0x01)
-		showFrame(31)
+	if magitekMode() then
+		magitekAction(1, 0, 0)
+		attackerAction(3)
+		for i=1,139 do
+			move(currentEnt, 4, 1)
+			move(attacker, 4, 0x01)
+			showFrame(31)
+		end
+		attackerAction(0)
+		magitekAction(0, 0, 0)
+	else
+		attackerAction(3)
+		for i=1,43 do
+			move(currentEnt, 4, 3)
+			move(attacker, 4, 0x03)
+			showFrame(31)
+		end
+		attackerAction(0)
 	end
-	attackerAction(0)
-	magitekAction(0, 0, 0)
-	endScript()
 end
-::_103742::
-attackerAction(3)
-for i=1,43 do
-	move(currentEnt, 4, 3)
-	move(attacker, 4, 0x03)
-	showFrame(31)
-end
-attackerAction(0)
-end -- return
 -- Megazerk 1
 BattleAnimEffect[376]=||do
 -- Megazerk 1
@@ -9153,47 +8925,45 @@ BattleAnimEffect[368]=||do
 	moveRandomly(0, 0)
 	setAnimSpeed(2)
 	playSound(0x0b)
-	gotoForThread(_10391a, _103927, _103934, _103941, _103950, _103950)
-	for animFrameOfs=0,3 do
-		move(currentEnt, 0, 4)
-		showFrame(6)
-		move(currentEnt, 0, 4)
-		showFrame(6)
-		move(currentEnt, 0, 4)
-		showFrame(6)
+	if threadIndex == 0 then
+		for animFrameOfs=0,3 do
+			move(currentEnt, 0, 4)
+			showFrame(6)
+			move(currentEnt, 0, 4)
+			showFrame(6)
+			move(currentEnt, 0, 4)
+			showFrame(6)
+		end
+	elseif threadIndex == 1 then
+		for animFrameOfs=0,3 do
+			move(currentEnt, 2, 4)
+			showFrame(6)
+			move(currentEnt, 2, 4)
+			showFrame(6)
+			move(currentEnt, 2, 4)
+			showFrame(6)
+		end
+	elseif threadIndex == 2 then
+		for animFrameOfs=0,3 do
+			move(currentEnt, 5, 4)
+			showFrame(6)
+			move(currentEnt, 5, 4)
+			showFrame(6)
+			move(currentEnt, 5, 4)
+			showFrame(6)
+		end
+	elseif threadIndex == 3 then
+		for animFrameOfs=0,3 do
+			move(currentEnt, 7, 4)
+			showFrame(6)
+			move(currentEnt, 7, 4)
+			showFrame(6)
+			move(currentEnt, 7, 4)
+			showFrame(6)
+		end
+		playSound(0xff)
 	end
-	endScript()
 end
-for animFrameOfs=0,3 do
-	move(currentEnt, 2, 4)
-	showFrame(6)
-	move(currentEnt, 2, 4)
-	showFrame(6)
-	move(currentEnt, 2, 4)
-	showFrame(6)
-end
-end -- return
-for animFrameOfs=0,3 do
-	move(currentEnt, 5, 4)
-	showFrame(6)
-	move(currentEnt, 5, 4)
-	showFrame(6)
-	move(currentEnt, 5, 4)
-	showFrame(6)
-end
-endScript()
-for animFrameOfs=0,3 do
-	move(currentEnt, 7, 4)
-	showFrame(6)
-	move(currentEnt, 7, 4)
-	showFrame(6)
-	move(currentEnt, 7, 4)
-	showFrame(6)
-end
-playSound(0xff)
-endScript()
-::_103950::
-endScript()
 BattleAnimEffect[367]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
@@ -9358,11 +9128,14 @@ end
 BattleAnimEffect[359]=||do
 	setSpeedAndAlign(48, 160)
 	setFixedDrawOrder(1)
-	jumpBasedOnAttackType{normal=$103a5f, backOrSide34=$103a66, pincerOrSide12=$103a6a}
-	moveSpriteTo(192, 80)
-	goto _103a6a
-	moveSpriteTo(64, 80)
-::_103a6a::
+	if threadIndex == 0 then
+		moveSpriteTo(192, 80)
+	elseif threadIndex == 1 then
+		moveSpriteTo(64, 80)
+	elseif threadIndex == 2 then
+	else
+		return
+	end
 	move(currentEnt, 2, 8)
 	showFrame(0)
 	showFrame(1)
@@ -9383,11 +9156,14 @@ BattleAnimEffect[360]=||do
 	setSpeedAndAlign(0, 160)
 	moveThreadToThisThreadPos(1)
 	playSoundDefault()
-	jumpBasedOnAttackType{normal=$103a87, backOrSide34=$103a8e, pincerOrSide12=$103a92}
-	moveSpriteTo(192, 80)
-	goto _103a92
-	moveSpriteTo(64, 80)
-::_103a92::
+	if threadIndex == 0 then
+		moveSpriteTo(192, 80)
+	elseif threadIndex == 1 then
+		moveSpriteTo(64, 80)
+	elseif threadIndex == 2 then
+	else
+		return
+	end
 	changeSprite2PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
 	changeSprite3PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
 	for i=1,16 do
@@ -9418,17 +9194,44 @@ BattleAnimEffect[361]=||do
 -- Diffuser 2
 	setSpeedAndAlign(0, 160)
 	moveThreadToThisThreadPos(3)
-	jumpBasedOnAttackType{normal=$103ac5, backOrSide34=$103acc, pincerOrSide12=$103ad0}
-	moveSpriteTo(192, 80)
-	goto _103ad0
-	moveSpriteTo(64, 80)
+	if threadIndex == 0 then
+		moveSpriteTo(192, 80)
+	elseif threadIndex == 1 then
+		moveSpriteTo(64, 80)
+	elseif threadIndex == 2 then
+	else
+		return
+	end
 	for i=1,16 do
 		showFrame(0)
 		setThreadVisible(3, false) -- 80
 	end
 	setThreadVisible(3, true) -- 64
-	_103ae8()
-	_103ae8()
+	for j=1,2 do
+		for i=1,4 do
+			changeBackgroundPaletteAddAbs{intensity=0x0f, red=true, green=true, blue=true}
+			showFrame(0)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(0)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(1)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(1)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(2)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(2)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(0)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(0)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(1)
+			showFrame(1)
+			showFrame(2)
+			showFrame(2)
+		end
+	end
 	for i=1,6 do
 		showFrame(0)
 		showFrame(0)
@@ -9439,69 +9242,44 @@ BattleAnimEffect[361]=||do
 	end
 	endScript()
 end
-_103ae8=||do
-	for i=1,4 do
-		changeBackgroundPaletteAddAbs{intensity=0x0f, red=true, green=true, blue=true}
-		showFrame(0)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(0)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(1)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(1)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(2)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(2)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(0)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(0)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(1)
-		showFrame(1)
-		showFrame(2)
-		showFrame(2)
-	end
-end
 -- Atomic Ray 0
 BattleAnimEffect[355]=||do
 -- Atomic Ray 0
 	setSpeedAndAlign(16, 0)
 	setThreadSpriteTilePriorityTo(0)
 	setFixedDrawOrder(1)
-	gotoForThread(_103b19, _103b41, _103b41, _103b52)
-::_103b19::
-	playSoundDefault()
-	_103b53()
-	_103b53()
-	setTargetSprite(22, 70)
-	_103b53()
-	move(currentEnt, 1, 32)
-	move(currentEnt, 1, 32)
-	playSound(0x85)
-	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-	setAnimSpeed(2)
-	for animFrameOfs=0,13 do
-		setTargetColorPalToAnimPal()
-		showFrame(0)
-		setTargetColorPaletteToNormal()
-		showFrame(0)
-		showFrame(0)
+	if threadIndex == 0 then
+		playSoundDefault()
+		_103b53()
+		_103b53()
+		setTargetSprite(22, 70)
+		_103b53()
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 32)
+		playSound(0x85)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAnimSpeed(2)
+		for animFrameOfs=0,13 do
+			setTargetColorPalToAnimPal()
+			showFrame(0)
+			setTargetColorPaletteToNormal()
+			showFrame(0)
+			showFrame(0)
+		end
+		setTargetSprite(0, 0)
+	elseif threadIndex == 1
+	or threadIndex == 2
+	then
+		move(currentEnt, 4, 16)
+		_103b53()
+		move(currentEnt, 3, 16)
+		_103b53()
+		move(currentEnt, 4, 31)
+		_103b53()
+		move(currentEnt, 3, 31)
 	end
-	setTargetSprite(0, 0)
-	endScript()
 end
-::_103b41::
-move(currentEnt, 4, 16)
-_103b53()
-move(currentEnt, 3, 16)
-_103b53()
-move(currentEnt, 4, 31)
-_103b53()
-move(currentEnt, 3, 31)
-end -- return
 _103b53=||do
 	moveRandomly(15, 0)
 	for animFrameOfs=0,7 do
@@ -9515,45 +9293,39 @@ BattleAnimEffect[354]=||do
 	setFixedDrawOrder(1)
 	move(currentEnt, 5, 16)
 	setThreadSpriteTilePriorityTo(0)
-	gotoForThread(_103b7a, _103b6c, _103b7c, _103b85)
-::_103b6c::
-	move(currentEnt, 6, 32)
-	setSpriteLayerPriority1
-	_103b86()
-	_103b86()
-	_103b86()
-	endScript()
-end
-::_103b7a::
-playSoundDefault()
-::_103b7c::
-_103b86()
-_103b86()
-_103b86()
-end -- return
-_103b86=||do
-	moveRandomly(31, 31)
-	for i=1,5 do
-		move(currentEnt, 7, 32)
+	if threadIndex == 1 then
+		move(currentEnt, 6, 32)
+		setSpriteLayerPriority(1)
+	elseif threadIndex == 0 then
+		playSoundDefault()
+	elseif threadIndex == 2 then
+	else
+		return
 	end
-	for i=1,20 do
-		move(currentEnt, 0, 8)
-		showFrame(0)
+	for i=1,3 do
+		moveRandomly(31, 31)
+		for i=1,5 do
+			move(currentEnt, 7, 32)
+		end
+		for i=1,20 do
+			move(currentEnt, 0, 8)
+			showFrame(0)
+		end
+		setTargetSprite(22, 70)
+		setTargetColorPalToAnimPal()
+		showFrame(1)
+		setTargetColorPaletteToNormal()
+		showFrame(1)
+		setTargetColorPalToAnimPal()
+		showFrame(1)
+		setTargetColorPaletteToNormal()
+		for animFrameOfs=0,4 do
+			showFrame(2)
+			showFrame(2)
+			showFrame(2)
+		end
+		setTargetSprite(0, 0)
 	end
-	setTargetSprite(22, 70)
-	setTargetColorPalToAnimPal()
-	showFrame(1)
-	setTargetColorPaletteToNormal()
-	showFrame(1)
-	setTargetColorPalToAnimPal()
-	showFrame(1)
-	setTargetColorPaletteToNormal()
-	for animFrameOfs=0,4 do
-		showFrame(2)
-		showFrame(2)
-		showFrame(2)
-	end
-	setTargetSprite(0, 0)
 end
 -- Exploder 0
 BattleAnimEffect[352]=||do
@@ -9616,37 +9388,41 @@ BattleAnimEffect[350]=||do
 	endScript()
 end
 _103bfc=||do
-	gotoForThread(_103c09, _103c18, _103c27, _103c09, _103c18, _103c27)
-::_103c09::
-	moveRandomly(63, 0)
-	for i=1,10 do
-		move(currentEnt, 6, 16)
-		showFrame(0)
+	if threadIndex == 0
+	or threadIndex == 3
+	then
+		moveRandomly(63, 0)
+		for i=1,10 do
+			move(currentEnt, 6, 16)
+			showFrame(0)
+		end
+		for i=1,10 do
+			move(currentEnt, 1, 16)
+		end
+	elseif threadIndex == 1
+	or threadIndex == 4
+	then
+		moveRandomly(63, 0)
+		for i=1,10 do
+			move(currentEnt, 6, 16)
+			showFrame(1)
+		end
+		for i=1,10 do
+			move(currentEnt, 1, 16)
+		end
+	elseif threadIndex == 2
+	or threadIndex == 5
+	then
+		moveRandomly(63, 0)
+		for i=1,10 do
+			move(currentEnt, 6, 16)
+			showFrame(2)
+		end
+		for i=1,10 do
+			move(currentEnt, 1, 16)
+		end
 	end
-	for i=1,10 do
-		move(currentEnt, 1, 16)
-	end
 end
-::_103c18::
-moveRandomly(63, 0)
-for i=1,10 do
-	move(currentEnt, 6, 16)
-	showFrame(1)
-end
-for i=1,10 do
-	move(currentEnt, 1, 16)
-end
-end -- return
-::_103c27::
-moveRandomly(63, 0)
-for i=1,10 do
-	move(currentEnt, 6, 16)
-	showFrame(2)
-end
-for i=1,10 do
-	move(currentEnt, 1, 16)
-end
-return
 -- X-fer 2
 BattleAnimEffect[351]=||do
 -- X-fer 2
@@ -9672,27 +9448,26 @@ BattleAnimEffect[351]=||do
 		circleUpdate()
 		showFrame(0)
 	end
-	if attackHit() then goto _103c77 end
-	for i=1,57 do
-		waitAndIncFrame(4, 3)
-		move(currentEnt, 6, 4)
-		waitForScanline(216)
-		circleUpdate()
-		showFrame(0)
+	if not attackHit() then
+		for i=1,57 do
+			waitAndIncFrame(4, 3)
+			move(currentEnt, 6, 4)
+			waitForScanline(216)
+			circleUpdate()
+			showFrame(0)
+		end
+	else
+		setMainScreenDesignation(30)
+		for i=1,57 do
+			waitAndIncFrame(4, 3)
+			move(currentEnt, 6, 4)
+			waitForScanline(216)
+			circleUpdate()
+			showFrame(0)
+		end
+		targetSetVisible(true)
 	end
-	endScript()
 end
-::_103c77::
-setMainScreenDesignation(30)
-for i=1,57 do
-	waitAndIncFrame(4, 3)
-	move(currentEnt, 6, 4)
-	waitForScanline(216)
-	circleUpdate()
-	showFrame(0)
-end
-targetSetVisible(true)
-end -- return
 -- Confuser 2
 BattleAnimEffect[348]=||do
 -- Confuser 2
@@ -9819,49 +9594,47 @@ BattleAnimEffect[346]=||do
 	setSpeedAndAlign(0, 32)
 	playSound(0xa2)
 	setThreadSpriteTilePriorityTo(2)
-	gotoForThread(_103d6c, _103d7e, _103d7e, _103d7e, _103d7e, _103d7e)
-::_103d6c::
-	playSoundDefault()
-	moveToAttacker_84()
-	setFixedDrawOrder(1)
-	gravBombCalcVec()
-	showFrame(4)
-	moveVecGravBomb(8, 3)
-	unpauseLayer(128)
-	for i=1,129 do
-		showFrame(31)
+	if threadIndex == 0 then
+		playSoundDefault()
+		moveToAttacker_84()
+		setFixedDrawOrder(1)
+		gravBombCalcVec()
+		showFrame(4)
+		moveVecGravBomb(8, 3)
+		unpauseLayer(128)
+		for i=1,129 do
+			showFrame(31)
+		end
+	elseif threadIndex < 6 then
+		setAnimSpeed(3)
+		for i=1,2 do
+			moveToFirstThread()
+			showFrame(4)
+			showFrame(3)
+			showFrame(2)
+			showFrame(1)
+			showFrame(0)
+		end
+		moveToTargetPos()
+		move(currentEnt, 5, 16)
+		for i=1,32 do
+			showFrame(31)
+		end
+		setThreadSpriteTilePriorityTo(3)
+		setAnimSpeed(4)
+		for i=1,5 do
+			moveRandomly(31, 31)
+			showFrame(5)
+			showFrame(6)
+			showFrame(7)
+			showFrame(8)
+			showFrame(9)
+			showFrame(10)
+			showFrame(11)
+			showFrame(12)
+		end
 	end
-	endScript()
 end
-::_103d7e::
-setAnimSpeed(3)
-for i=1,2 do
-	moveToFirstThread()
-	showFrame(4)
-	showFrame(3)
-	showFrame(2)
-	showFrame(1)
-	showFrame(0)
-end
-moveToTargetPos()
-move(currentEnt, 5, 16)
-for i=1,32 do
-	showFrame(31)
-end
-setThreadSpriteTilePriorityTo(3)
-setAnimSpeed(4)
-for i=1,5 do
-	moveRandomly(31, 31)
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-	showFrame(8)
-	showFrame(9)
-	showFrame(10)
-	showFrame(11)
-	showFrame(12)
-end
-end -- return
 BattleAnimEffect[345]=||do
 	setSpeedAndAlign(32, 32)
 	setThreadSpriteTilePriorityTo(2)
@@ -9919,9 +9692,9 @@ BattleAnimEffect[340]=||do
 	magitekAction(1, 0, 0)
 	attackerAction(4)
 	calcVecFromAttackerToTarget()
-::_103e09::
-	showFrame(15)
-	moveCharAlongVecUntil(2, 0, _103e09)
+	repeat
+		showFrame(15)
+	until moveCharAlongVecUntil(2, 0)
 	setFixedDrawOrder(1)
 	playSoundDefault()
 	attackerAction(0)
@@ -9971,22 +9744,20 @@ end
 BattleAnimEffect[333]=BattleAnimEffect[342]:=||do
 -- Fire Beam 0, Bolt Beam 0, Ice Beam 0
 	setSpeedAndAlign(0, 32)
-	gotoForThread(_103e5a, _103e61, _103e66)
-::_103e5a::
-	playSound(0x85)
-	move(currentEnt, 3, 1)
-	goto _103e68
-::_103e61::
-	move(currentEnt, 3, 9)
-	goto _103e68
-::_103e66::
-	move(currentEnt, 3, 17)
-::_103e68::
+	if threadIndex == 0 then
+		playSound(0x85)
+		move(currentEnt, 3, 1)
+	elseif threadIndex == 1 then
+		move(currentEnt, 3, 9)
+	elseif threadIndex == 2 then
+		move(currentEnt, 3, 17)
+	else
+		return
+	end
 	setAnimSpeed(3)
 	for animFrameOfs=0,4 do
 		showFrame(0)
 	end
-	endScript()
 end
 -- Fire Beam 2, Ice Beam 2
 BattleAnimEffect[332]=||do
@@ -10007,57 +9778,53 @@ BattleAnimEffect[343]=||do
 	setSpeedAndAlign(0, 192)
 	waitForScanline(160)
 	setBlend(1282, 18)
-	goto _103e8d
-	return BattleAnimEffect[331](objIndex)
+	moveToAttacker_84()
+	magitekAction(1, 0, 0)
+	attackerAction(4)
+	calcVecFromAttackerToTarget()
+	repeat
+		showFrame(15)
+	until moveCharAlongVecUntil(2, 0)
+	setFixedDrawOrder(1)
+	playSoundDefault()
+	attackerAction(0)
+	magitekAction(2, 0, 0)
+	for i=1,4 do
+		move(currentEnt, 3, 32)
+	end
+	move(currentEnt, 0, 8)
+	unpauseLayer(64)
+	for i=1,8 do
+		rotatePalette(12567)
+		showFrame(0)
+		rotatePalette(12567)
+		showFrame(0)
+		rotatePalette(12567)
+		showFrame(0)
+		rotatePalette(12567)
+		showFrame(0)
+	end
+	unpauseLayer(32)
+	for i=1,16 do
+		showFrame(15)
+	end
+	setFixedDrawOrder(0)
+	setAnimSpeed(2)
+	magitekAction(1, 0, 0)
+	attackerAction(3)
+	showFrame(15)
+	cmd_e6()
+	showFrame(2)
+	showFrame(3)
+	showFrame(0)
+	attackerAction(0)
+	magitekAction(0, 0, 0)
 end
 -- Fire Beam 1
 BattleAnimEffect[331]=||do
 -- Fire Beam 1
 	setSpeedAndAlign(0, 192)
 end
-::_103e8d::
-moveToAttacker_84()
-magitekAction(1, 0, 0)
-attackerAction(4)
-calcVecFromAttackerToTarget()
-::_103e95::
-showFrame(15)
-moveCharAlongVecUntil(2, 0, _103e95)
-setFixedDrawOrder(1)
-playSoundDefault()
-attackerAction(0)
-magitekAction(2, 0, 0)
-for i=1,4 do
-	move(currentEnt, 3, 32)
-end
-move(currentEnt, 0, 8)
-unpauseLayer(64)
-for i=1,8 do
-	rotatePalette(12567)
-	showFrame(0)
-	rotatePalette(12567)
-	showFrame(0)
-	rotatePalette(12567)
-	showFrame(0)
-	rotatePalette(12567)
-	showFrame(0)
-end
-unpauseLayer(32)
-for i=1,16 do
-	showFrame(15)
-end
-setFixedDrawOrder(0)
-setAnimSpeed(2)
-magitekAction(1, 0, 0)
-attackerAction(3)
-showFrame(15)
-cmd_e6()
-showFrame(2)
-showFrame(3)
-showFrame(0)
-attackerAction(0)
-magitekAction(0, 0, 0)
-end -- return
 -- Snare 1
 BattleAnimEffect[338]=||do
 -- Snare 1
@@ -10080,60 +9847,62 @@ BattleAnimEffect[338]=||do
 		showFrame(0)
 	end
 	set_BG12_mask_register(51)
-	if attackHit() then goto _103f1b end
-	for i=1,128 do
-		showFrame(0)
+	if not attackHit() then
+		for i=1,128 do
+			showFrame(0)
+		end
+		set_BG12_mask_register(60)
+		for i=1,31 do
+			circleMoveAndResize(0, 0, -2)
+			circleUpdate()
+			showFrame(0)
+		end
+		return endScript()
+	else
+		for i=1,128 do
+			move(target, 1, 0x01)
+			showFrame(0)
+		end
+		targetSetVisible(true)
+		set_BG12_mask_register(60)
+		for i=1,31 do
+			circleMoveAndResize(0, 0, -2)
+			circleUpdate()
+			showFrame(0)
+		end
+		for i=1,4 do
+			move(target, 6, 0x20)
+		end
 	end
-	set_BG12_mask_register(60)
-	for i=1,31 do
-		circleMoveAndResize(0, 0, -2)
-		circleUpdate()
-		showFrame(0)
-	end
-	endScript()
 end
-for i=1,128 do
-	move(target, 1, 0x01)
-	showFrame(0)
-end
-targetSetVisible(true)
-set_BG12_mask_register(60)
-for i=1,31 do
-	circleMoveAndResize(0, 0, -2)
-	circleUpdate()
-	showFrame(0)
-end
-for i=1,4 do
-	move(target, 6, 0x20)
-end
-end -- return
 -- ⚪Cure 2 0, Pearl Wind 0, HEALTH 0, DRIED_MEAT 0, RENAME_CARD 0
 BattleAnimEffect[339]=||do
 -- ⚪Cure 2 0, Pearl Wind 0, HEALTH 0, DRIED_MEAT 0, RENAME_CARD 0
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-::_103f39::
-	gotoForThread(_103f42, _103f49, _103f52, _103f5e)
-::_103f42::
-	playSoundDefault()
-	move(currentEnt, 3, 12)
-	goto _103f58
-	for i=1,4 do
-		showFrame(31)
+	return _103f39()
+end
+_103f39=||do
+	if threadIndex == 0 then
+		playSoundDefault()
+		move(currentEnt, 3, 12)
+	elseif threadIndex == 1 then
+		for i=1,4 do
+			showFrame(31)
+		end
+		move(currentEnt, 6, 12)
+	elseif threadIndex == 2 then
+		for i=1,8 do
+			showFrame(31)
+		end
+		move(currentEnt, 4, 12)
+	else
+		return
 	end
-	move(currentEnt, 6, 12)
-	goto _103f58
-	for i=1,8 do
-		showFrame(31)
-	end
-	move(currentEnt, 4, 12)
-::_103f58::
 	setAnimSpeed(4)
 	for animFrameOfs=0,12 do
 		showFrame(0)
 	end
-::_103f5e::
-	endScript()
 end
 -- Kitty 0
 BattleAnimEffect[336]=||do
@@ -10219,7 +9988,6 @@ BattleAnimEffect[335]=||do
 			circleUpdate()
 			showFrame(0)
 		end
-		endScript()
 	else
 		circleSeProps(96, 240, 0, 8447, 255, 0)
 		showFrame(0)
@@ -10297,27 +10065,25 @@ end
 BattleAnimEffect[329]=||do
 -- Ice Rabbit 0
 	setSpeedAndAlign(32, 32)
-	gotoForThread(_104057, _104060, _104067, _10406e)
-::_104057::
-	playSound(0x2a)
-	move(currentEnt, 4, 4)
-	move(currentEnt, 6, 12)
-	goto _104072
-::_104060::
-	move(currentEnt, 1, 4)
-	move(currentEnt, 4, 12)
-	goto _104072
-::_104067::
-	move(currentEnt, 3, 4)
-	move(currentEnt, 1, 12)
-	goto _104072
-::_10406e::
-	move(currentEnt, 6, 4)
-	move(currentEnt, 3, 12)
+	if threadIndex == 0 then
+		playSound(0x2a)
+		move(currentEnt, 4, 4)
+		move(currentEnt, 6, 12)
+	elseif threadIndex == 1 then
+		move(currentEnt, 1, 4)
+		move(currentEnt, 4, 12)
+	elseif threadIndex == 2 then
+		move(currentEnt, 3, 4)
+		move(currentEnt, 1, 12)
+	elseif threadIndex == 3 then
+		move(currentEnt, 6, 4)
+		move(currentEnt, 3, 12)
+	else
+		return
+	end
 	for animFrameOfs=0,5 do
 		showFrame(0)
 	end
-	endScript()
 end
 -- Pois. Frog 1
 BattleAnimEffect[326]=||do
@@ -10398,21 +10164,22 @@ BattleAnimEffect[325]=||do
 	for i=1,96 do
 		showFrame(31)
 	end
-	gotoForThread(_1040ef, _1040f6, _1040ff, _10410f)
-::_1040ef::
-	playSound(0x7d)
-	move(currentEnt, 3, 8)
-	goto _104105
-	for i=1,4 do
-		showFrame(31)
+	if threadIndex == 0 then
+		playSound(0x7d)
+		move(currentEnt, 3, 8)
+	elseif threadIndex == 1 then
+		for i=1,4 do
+			showFrame(31)
+		end
+		move(currentEnt, 4, 8)
+	elseif threadIndex == 2 then
+		for i=1,8 do
+			showFrame(31)
+		end
+		move(currentEnt, 1, 8)
+	else
+		return
 	end
-	move(currentEnt, 4, 8)
-	goto _104105
-	for i=1,8 do
-		showFrame(31)
-	end
-	move(currentEnt, 1, 8)
-::_104105::
 	setAnimSpeed(4)
 	for animFrameOfs=0,6 do
 		showFrame(0)
@@ -10420,8 +10187,6 @@ BattleAnimEffect[325]=||do
 	for animFrameOfs=0,6 do
 		showFrame(0)
 	end
-::_10410f::
-	endScript()
 end
 -- Whump 0
 BattleAnimEffect[321]=||do
@@ -10430,15 +10195,16 @@ BattleAnimEffect[321]=||do
 	move(currentEnt, 6, 16)
 	move(currentEnt, 3, 16)
 	moveRandomly(15, 15)
-	goto _10411e
-	return BattleAnimEffect[319](objIndex)
+	return _10411e()
 end
 -- Wombat 0
 BattleAnimEffect[319]=||do
 -- Wombat 0
 	setSpeedAndAlign(0, 0)
 	showFrame(0)
-::_10411e::
+	return _10411e()
+end
+_10411e=||do
 	_105f25()
 	setFixedDrawOrder(1)
 	for i=1,8 do
@@ -10621,37 +10387,34 @@ BattleAnimEffect[313]=||do
 	setFixedDrawOrder(1)
 	move(currentEnt, 5, 16)
 	setThreadSpriteTilePriorityTo(2)
-	gotoForThread(_104238, _104234, _104238)
-::_104234::
-	move(currentEnt, 6, 32)
-	setSpriteLayerPriority1
-::_104238::
+	if threadIndex == 1 then
+		move(currentEnt, 6, 32)
+		setSpriteLayerPriority(1)
+	elseif threadIndex >= 3 then
+		return
+	end
 	playSoundDefault()
-	_104244()
-	_104244()
-	_104244()
-	endScript()
-end
-_104244=||do
-	moveRandomly(31, 31)
-	for i=1,5 do
-		move(currentEnt, 7, 32)
-	end
-	for i=1,20 do
-		move(currentEnt, 0, 8)
-		showFrame(0)
-	end
-	setTargetColorPalToAnimPal()
-	showFrame(1)
-	setTargetColorPaletteToNormal()
-	showFrame(1)
-	setTargetColorPalToAnimPal()
-	showFrame(1)
-	setTargetColorPaletteToNormal()
-	for animFrameOfs=0,3 do
-		showFrame(2)
-		showFrame(2)
-		showFrame(2)
+	for i=1,3 do
+		moveRandomly(31, 31)
+		for i=1,5 do
+			move(currentEnt, 7, 32)
+		end
+		for i=1,20 do
+			move(currentEnt, 0, 8)
+			showFrame(0)
+		end
+		setTargetColorPalToAnimPal()
+		showFrame(1)
+		setTargetColorPaletteToNormal()
+		showFrame(1)
+		setTargetColorPalToAnimPal()
+		showFrame(1)
+		setTargetColorPaletteToNormal()
+		for animFrameOfs=0,3 do
+			showFrame(2)
+			showFrame(2)
+			showFrame(2)
+		end
 	end
 end
 -- Cave In 0, Lode Stone 0
@@ -10661,23 +10424,20 @@ BattleAnimEffect[312]=||do
 	setFixedDrawOrder(1)
 	setThreadSpriteTilePriorityTo(2)
 	move(currentEnt, 3, 32)
-	gotoForThread(_104273, _10427d, _104287)
-::_104273::
-	_1043a0()
-	_1043a0()
-	_1042de()
-	endScript()
+	if threadIndex == 0 then
+		_1043a0()
+		_1043a0()
+		_1042de()
+	elseif threadIndex == 1 then
+		_1042de()
+		_104291()
+		_1043a0()
+	elseif threadIndex == 2 then
+		_1043a0()
+		_1042de()
+		_1042de()
+	end
 end
-::_10427d::
-_1042de()
-_104291()
-_1043a0()
-end -- return
-::_104287::
-_1043a0()
-_1042de()
-_1042de()
-endScript()
 _104291=||do
 	playSoundDefault()
 	moveRandomly(63, 0)
@@ -10910,69 +10670,65 @@ BattleAnimEffect[311]=||do
 	setSpeedAndAlign(0, 0)
 	setFixedDrawOrder(1)
 	circleReset()
-	gotoForThread(_10444a, _104442, _104426)
-::_104426::
-	changeBackgroundPaletteSubAbs{intensity=0x00, red=true, green=true, blue=false}
-	for i=1,16 do
-		changeBackgroundPaletteSub{func='add', intensity=0x01, red=true, green=true, blue=false}
-		rotatePalette{numcolors=7, offset=1, speed=1, paletteIndex=1}
-		showFrame(31)
+	if threadIndex == 2 then
+		changeBackgroundPaletteSubAbs{intensity=0x00, red=true, green=true, blue=false}
+		for i=1,16 do
+			changeBackgroundPaletteSub{func='add', intensity=0x01, red=true, green=true, blue=false}
+			rotatePalette{numcolors=7, offset=1, speed=1, paletteIndex=1}
+			showFrame(31)
+		end
+		for i=1,161 do
+			rotatePalette{numcolors=7, offset=1, speed=1, paletteIndex=1}
+			showFrame(31)
+		end
+		for i=1,16 do
+			changeBackgroundPaletteSub{func='sub', intensity=0x01, red=true, green=true, blue=false}
+			rotatePalette{numcolors=7, offset=1, speed=1, paletteIndex=1}
+			showFrame(31)
+		end
+		return endScript()
+	elseif threadIndex == 1 then
+		playSoundDefault()
+		moveToPolar(0x60, 0x40)
+	elseif threadIndex == 0 then
+		for i=1,8 do
+			showFrame(31)
+		end
+		moveToPolar(0x60, 0xc0)
+	else
+		return
 	end
-	for i=1,161 do
-		rotatePalette{numcolors=7, offset=1, speed=1, paletteIndex=1}
-		showFrame(31)
+	updateRotatingSpriteLayerPriority()
+	moveToPolar(0x00, 0x00)
+	showFrame(0)
+	showFrame(0)
+	showFrame(0)
+	showFrame(0)
+	showFrame(1)
+	showFrame(1)
+	showFrame(1)
+	showFrame(1)
+	showFrame(2)
+	showFrame(2)
+	showFrame(2)
+	showFrame(2)
+	for j=1,2 do
+		for i=1,32 do
+			updateRotatingSpriteLayerPriority()
+			moveToPolar(0x00, 0x04)
+			showFrame(3)
+		end
+		moveToPolar(0x00, 0x80)
 	end
-	for i=1,16 do
-		changeBackgroundPaletteSub{func='sub', intensity=0x01, red=true, green=true, blue=false}
-		rotatePalette{numcolors=7, offset=1, speed=1, paletteIndex=1}
-		showFrame(31)
+	for j=1,2 do
+		for i=1,32 do
+			updateRotatingSpriteLayerPriority()
+			moveToPolar(0x00, 0x04)
+			move(currentEnt, 6, 3)
+			showFrame(3)
+		end
+		moveToPolar(0x00, 0x80)
 	end
-	endScript()
-end
-::_104442::
-playSoundDefault()
-moveToPolar(0x60, 0x40)
-goto _104451
-for i=1,8 do
-	showFrame(31)
-end
-moveToPolar(0x60, 0xc0)
-::_104451::
-updateRotatingSpriteLayerPriority()
-moveToPolar(0x00, 0x00)
-showFrame(0)
-showFrame(0)
-showFrame(0)
-showFrame(0)
-showFrame(1)
-showFrame(1)
-showFrame(1)
-showFrame(1)
-showFrame(2)
-showFrame(2)
-showFrame(2)
-showFrame(2)
-_10446f()
-_10446f()
-_10447c()
-_10447c()
-end -- return
-_10446f=||do
-	for i=1,32 do
-		updateRotatingSpriteLayerPriority()
-		moveToPolar(0x00, 0x04)
-		showFrame(3)
-	end
-	moveToPolar(0x00, 0x80)
-end
-_10447c=||do
-	for i=1,32 do
-		updateRotatingSpriteLayerPriority()
-		moveToPolar(0x00, 0x04)
-		move(currentEnt, 6, 3)
-		showFrame(3)
-	end
-	moveToPolar(0x00, 0x80)
 end
 -- El Nino 0
 BattleAnimEffect[309]=||do
@@ -10983,8 +10739,24 @@ BattleAnimEffect[309]=||do
 	for i=1,16 do
 		showFrame(31)
 	end
-	gotoForThread(_10496c, _104973, _10497a, _104527)
-	return BattleAnimEffect[310](objIndex)
+	if threadIndex == 0 then
+		move(currentEnt, 4, 4)
+		move(currentEnt, 6, 12)
+	elseif threadIndex == 1 then
+		move(currentEnt, 1, 4)
+		move(currentEnt, 4, 12)
+	elseif threadIndex == 2 then
+		move(currentEnt, 3, 4)
+		move(currentEnt, 1, 12)
+	else
+		return
+	end
+	for animFrameOfs=0,3 do
+		showFrame(0)
+	end
+	for animFrameOfs=0,3 do
+		showFrame(0)
+	end
 end
 -- El Nino 1
 BattleAnimEffect[310]=||do
@@ -11059,8 +10831,6 @@ BattleAnimEffect[310]=||do
 	setThreadVisible(1, true) -- 128
 	setBGScreenPos(129)
 	showFrame(0)
-::_104527::
-	endScript()
 end
 -- Sonic Boom 0, Shimsham 0
 BattleAnimEffect[308]=||do
@@ -11069,35 +10839,36 @@ BattleAnimEffect[308]=||do
 	moveToAttacker_84()
 	setVecFromAttackerToTarget()
 	setVectorOffset(8)
-	gotoForThread(_104535, _104549, _10455b)
-::_104535::
-	playSound(0x62)
+	if threadIndex == 0 then
+		playSound(0x62)
+		waitAndIncFrame(1, 7)
+		showFrame(0)
+		moveAlongVec(8, 6)
+		resetFrameOffset()
+		playSoundDefault()
+		setAnimSpeed(4)
+		for animFrameOfs=0,22 do
+			showFrame(0)
+		end
+		return endScript()
+	elseif threadIndex == 1 then
+		waitAndIncFrame(1, 7)
+		showFrame(0)
+		moveAlongVec(8, 6)
+		resetFrameOffset()
+		for i=1,8 do
+			setTargetColorPalToAnimPal()
+			showFrame(31)
+			setTargetColorPaletteToNormal()
+			showFrame(31)
+		end
+	elseif threadIndex == 2 then
+	else
+		return
+	end
 	waitAndIncFrame(1, 7)
 	showFrame(0)
 	moveAlongVec(8, 6)
-	resetFrameOffset()
-	playSoundDefault()
-	setAnimSpeed(4)
-	for animFrameOfs=0,22 do
-		showFrame(0)
-	end
-	endScript()
-end
-::_104549::
-waitAndIncFrame(1, 7)
-showFrame(0)
-moveAlongVec(8, 6)
-resetFrameOffset()
-for i=1,8 do
-	setTargetColorPalToAnimPal()
-	showFrame(31)
-	setTargetColorPaletteToNormal()
-	showFrame(31)
-end
-::_10455b::
-waitAndIncFrame(1, 7)
-showFrame(0)
-moveAlongVec(8, 6)
 end -- return
 -- Land Slide 0
 BattleAnimEffect[306]=||do
@@ -11106,30 +10877,35 @@ BattleAnimEffect[306]=||do
 	setThreadVisible(1, false) -- 160
 	setThreadSpriteTilePriorityTo(2)
 	move(currentEnt, 3, 32)
-	gotoForThread(_10457c, _10459c, _104588, _104592, _104592, _104588, _10459c, _10457e)
-::_10457c::
-	playSoundDefault()
-::_10457e::
-	_1045a6()
-	_10467a()
-	_104600()
-	endScript()
+	if threadIndex == 0 then
+		playSoundDefault()
+	end
+	if threadIndex == 0
+	or threadIndex == 7
+	then
+		_1045a6()
+		_10467a()
+		_104600()
+	elseif threadIndex == 2
+	or threadIndex == 5
+	then
+		_10462d()
+		_1045d3()
+		_10467a()
+	elseif threadIndex == 3
+	or threadIndex == 4
+	then
+		_1045d3()
+		_104600()
+		_1046b7()
+	elseif threadIndex == 1
+	or threadIndex == 6
+	then
+		_1046b7()
+		_10462d()
+		_104600()
+	end
 end
-::_104588::
-_10462d()
-_1045d3()
-_10467a()
-end -- return
-::_104592::
-_1045d3()
-_104600()
-_1046b7()
-endScript()
-::_10459c::
-_1046b7()
-_10462d()
-_104600()
-endScript()
 _1045a6=||do
 	moveRandomly(63, 0)
 	for i=1,5 do
@@ -11346,8 +11122,7 @@ end
 BattleAnimEffect[305]=||do
 -- Specter 0
 	setSpeedAndAlign(32, 32)
-	goto _104763
-	return BattleAnimEffect[304](objIndex)
+	return _104763()
 end
 -- Specter 1
 BattleAnimEffect[304]=||do
@@ -11424,59 +11199,60 @@ BattleAnimEffect[300]=||do
 -- Elf Fire 0, Fire Wall 0
 	setSpeedAndAlign(32, 32)
 	setThreadSpriteTilePriorityTo(0)
-::_104763::
+	return _104763()
+end
+_104763=||do
 	setFixedDrawOrder(1)
 	circleReset()
-	gotoForThread(_104778, _104787, _104794, _1047a1, _1047ae, _1047bb, _1047c8, _1047d5)
-::_104778::
-	playSoundDefault()
-	moveToPolar(0x40, 0x00)
-	_1047df()
-	_1047ec()
-	_104808()
-	endScript()
+	if threadIndex == 0 then
+		playSoundDefault()
+		moveToPolar(0x40, 0x00)
+		_1047df()
+		_1047ec()
+		_104808()
+		return endScript()
+	elseif threadIndex == 1 then
+		moveToPolar(0x40, 0x2f)
+		_104808()
+		_104808()
+		_1047f9()
+		return
+	elseif threadIndex == 2 then
+		moveToPolar(0x40, 0x3d)
+		_1047ec()
+		_1047f9()
+		_104808()
+		return endScript()
+	elseif threadIndex == 3 then
+		moveToPolar(0x40, 0x68)
+		_1047ec()
+		_1047df()
+		_1047f9()
+		return endScript()
+	elseif threadIndex == 4 then
+		moveToPolar(0x40, 0x82)
+		_1047ec()
+		_1047df()
+		_1047f9()
+		return endScript()
+	elseif threadIndex == 5 then
+		moveToPolar(0x40, 0xa0)
+		_104808()
+		_1047df()
+		_1047f9()
+		return endScript()
+	elseif threadIndex == 6 then
+		moveToPolar(0x40, 0xc6)
+		_1047ec()
+		_1047df()
+		_104808()
+		return endScript()
+	elseif threadIndex == 7 then
+		_1047df()
+		_1047ec()
+		_104808()
+	end
 end
-::_104787::
-moveToPolar(0x40, 0x2f)
-_104808()
-_104808()
-_1047f9()
-end -- return
-::_104794::
-moveToPolar(0x40, 0x3d)
-_1047ec()
-_1047f9()
-_104808()
-endScript()
-::_1047a1::
-moveToPolar(0x40, 0x68)
-_1047ec()
-_1047df()
-_1047f9()
-endScript()
-::_1047ae::
-moveToPolar(0x40, 0x82)
-_1047ec()
-_1047df()
-_1047f9()
-endScript()
-::_1047bb::
-moveToPolar(0x40, 0xa0)
-_104808()
-_1047df()
-_1047f9()
-endScript()
-::_1047c8::
-moveToPolar(0x40, 0xc6)
-_1047ec()
-_1047df()
-_104808()
-endScript()
-::_1047d5::
-_1047df()
-_1047ec()
-_104808()
-endScript()
 _1047df=||do
 	for i=1,16 do
 		moveToPolar(0x01, 0x01)
@@ -11529,28 +11305,28 @@ BattleAnimEffect[299]=||do
 		rotatePalette(12822)
 		showFrame(0)
 	end
-	if attackHit() then goto _10483d end
+	if not attackHit() then
+		for i=1,128 do
+			rotatePalette(12822)
+			showFrame(0)
+		end
+		return endScript()
+	end
 	for i=1,128 do
+		rotatePalette(12822)
+		move(target, 1, 0x01)
+		showFrame(0)
+		setThreadVisible(1, false) -- 160
+	end
+	targetSetVisible(true)
+	for i=1,32 do
+		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
 		rotatePalette(12822)
 		showFrame(0)
 	end
-	endScript()
-end
-for i=1,128 do
-	rotatePalette(12822)
-	move(target, 1, 0x01)
-	showFrame(0)
-	setThreadVisible(1, false) -- 160
-end
-targetSetVisible(true)
-for i=1,32 do
-	changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
-	rotatePalette(12822)
-	showFrame(0)
-end
-for i=1,4 do
-	move(target, 6, 0x20)
-end
+	for i=1,4 do
+		move(target, 6, 0x20)
+	end
 end -- return
 -- Sand Storm 1, BabaBreath 1
 BattleAnimEffect[298]=||do
@@ -11664,7 +11440,9 @@ end
 BattleAnimEffect[294]=||do
 -- Rage 1
 	setSpeedAndAlign(0, 32)
-::_1048f5::
+	return _1048f5()
+end
+_1048f5=||do
 	setFixedDrawOrder(1)
 	setAllObjsSpriteData(32)
 	waitForScanline(160)
@@ -11736,29 +11514,27 @@ BattleAnimEffect[292]=||do
 -- Sun Bath 0
 	setSpeedAndAlign(32, 32)
 	setFixedDrawOrder(1)
-	gotoForThread(_10496c, _104973, _10497a, _104981)
-::_10496c::
-	move(currentEnt, 4, 4)
-	move(currentEnt, 6, 12)
-	goto _104985
-::_104973::
-	move(currentEnt, 1, 4)
-	move(currentEnt, 4, 12)
-	goto _104985
-::_10497a::
-	move(currentEnt, 3, 4)
-	move(currentEnt, 1, 12)
-	goto _104985
-::_104981::
-	move(currentEnt, 6, 4)
-	move(currentEnt, 3, 12)
-	for animFrameOfs=0,3 do
-		showFrame(0)
+	if threadIndex == 0 then
+		move(currentEnt, 4, 4)
+		move(currentEnt, 6, 12)
+	elseif threadIndex == 1 then
+		move(currentEnt, 1, 4)
+		move(currentEnt, 4, 12)
+	elseif threadIndex == 2 then
+		move(currentEnt, 3, 4)
+		move(currentEnt, 1, 12)
+	elseif threadIndex == 3 then
+		move(currentEnt, 6, 4)
+		move(currentEnt, 3, 12)
+	else
+		return
 	end
 	for animFrameOfs=0,3 do
 		showFrame(0)
 	end
-	endScript()
+	for animFrameOfs=0,3 do
+		showFrame(0)
+	end
 end
 BattleAnimEffect[291]=||do
 	setSpeedAndAlign(0, 32)
@@ -11766,13 +11542,13 @@ BattleAnimEffect[291]=||do
 end
 BattleAnimEffect[290]=||do
 	setSpeedAndAlign(0, 32)
-	jumpBasedOnAttackType{normal=$10499b, backOrSide34=$1049a2, pincerOrSide12=$1049a9}
-	moveSpriteTo(208, 96)
-	goto _1049ad
-	moveSpriteTo(48, 96)
-	goto _1049ad
-	moveSpriteTo(128, 96)
-::_1049ad::
+	if battleType == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 96)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 96)
+	end
 	setThreadSpriteTilePriorityTo(0)
 	changeSprite1PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
 	changeBackgroundPaletteSubAbs{intensity=0x00, red=true, green=true, blue=false}
@@ -11810,13 +11586,13 @@ BattleAnimEffect[289]=||do
 	setFixedDrawOrder(1)
 	_105516()
 	playSoundDefault()
-	jumpBasedOnAttackType{normal=$1049ef, backOrSide34=$1049f6, pincerOrSide12=$1049fd}
-	moveSpriteTo(208, 96)
-	goto _104a01
-	moveSpriteTo(48, 96)
-	goto _104a01
-	moveSpriteTo(128, 96)
-::_104a01::
+	if battleType == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 96)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 96)
+	end
 	setFixedDrawOrder(0)
 	showFrame(15)
 	moonSongCharm()
@@ -11852,8 +11628,7 @@ BattleAnimEffect[289]=||do
 	waitForScanline(160)
 	clear_BG1_HDMA_scrolldata()
 	setScrollHDMA(0, 0x03)
-	_105549()
-	endScript()
+	return _105549()
 end
 BattleAnimEffect[288]=||do
 	setSpeedAndAlign(0, 32)
@@ -11882,13 +11657,17 @@ BattleAnimEffect[285]=||do
 	end
 	showFrame(31)
 	sonicDive()
-	jumpBasedOnAttackType{normal=$104a80, backOrSide34=$104a80, pincerOrSide12=$104a6e}
-	if isLeft() then
-		setTargetPos(120, 76)
-	else
-		setTargetPos(136, 76)
+	if battleType == 2 then
+		if isLeft() then
+			setTargetPos(120, 76)
+		else
+			setTargetPos(136, 76)
+		end
+	elseif battleType == 1
+	or battleType == 2
+	then
+		setTargetPos(128, 76)
 	end
-	--skipped: setTargetPos(128, 76)
 	setVecFromAttackerToTarget()
 	showFrame(31)
 	moveAlongVecAndGoto(5, _104a84)
@@ -11968,8 +11747,7 @@ BattleAnimEffect[282]=||do
 	showFrame(15)
 	waitForScanline(160)
 	setBlend(0, 0)
-	_105549()
-	endScript()
+	return _105549()
 end
 -- Chaos Wing 2
 BattleAnimEffect[283]=||do
@@ -12108,7 +11886,6 @@ BattleAnimEffect[280]=||do
 		showFrame(9)
 		setBGScreenPos(67)
 		showFrame(9)
-		endScript()
 	else
 		circleSeProps(77, 202, 0, 33023, 222, 0)
 		setThreadVisible(3, false) -- 80
@@ -12179,8 +11956,7 @@ BattleAnimEffect[281]=||do
 		showFrame(31)
 	end
 	setThreadVisible(1, true) -- 128
-	_105549()
-	endScript()
+	return _105549()
 end
 -- Group Hug 1
 BattleAnimEffect[277]=||do
@@ -12242,8 +12018,7 @@ BattleAnimEffect[274]=||do
 	for i=1,193 do
 		showFrame(31)
 	end
-	goto _103f39
-	return BattleAnimEffect[275](objIndex)
+	return _103f39()
 end
 -- Reviver 2
 BattleAnimEffect[275]=||do
@@ -12291,12 +12066,13 @@ end
 BattleAnimEffect[271]=||do
 -- Rebirth 2
 	setSpeedAndAlign(0, 32)
-	jumpBasedOnAttackType{normal=$104d1e, backOrSide34=$104d25, pincerOrSide12=$104d2c}
-	moveSpriteTo(208, 96)
-	goto _104d30
-	moveSpriteTo(48, 96)
-	goto _104d30
-	moveSpriteTo(128, 96)
+	if battleType == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 96)
+	else
+		moveSpriteTo(128, 96)
+	end
 	for animFrameOfs=0,2 do
 		showFrame(0)
 		showFrame(0)
@@ -12344,12 +12120,13 @@ BattleAnimEffect[273]=||do
 	moveSpriteTo(128, 96)
 	setThreadSpriteTilePriorityTo(3)
 	setAllObjsSpriteData(32)
-	jumpBasedOnAttackType{normal=$104d80, backOrSide34=$104d87, pincerOrSide12=$104d8e}
-	moveSpriteTo(208, 96)
-	goto _104d92
-	moveSpriteTo(48, 96)
-	goto _104d92
-	moveSpriteTo(128, 96)
+	if battleType == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 96)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 96)
+	end
 	for i=1,14 do
 		showFrame(31)
 	end
@@ -12506,13 +12283,13 @@ BattleAnimEffect[264]=||do
 	for i=1,25 do
 		showFrame(15)
 	end
-	jumpBasedOnAttackType{normal=$104e9e, backOrSide34=$104ea5, pincerOrSide12=$104eac}
-	moveSpriteTo(208, 96)
-	goto _104eb0
-	moveSpriteTo(48, 96)
-	goto _104eb0
-	moveSpriteTo(128, 96)
-::_104eb0::
+	if battleType == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 96)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 96)
+	end
 	move(currentEnt, 6, 9)
 	move(currentEnt, 3, 3)
 	for i=1,4 do
@@ -12533,13 +12310,13 @@ BattleAnimEffect[265]=||do
 	setAllObjsSpriteData(32)
 	setThreadSpriteTilePriorityTo(2)
 	playSoundDefault()
-	jumpBasedOnAttackType{normal=$104ed2, backOrSide34=$104ed9, pincerOrSide12=$104ee0}
-	moveSpriteTo(208, 96)
-	goto _104ee4
-	moveSpriteTo(48, 96)
-	goto _104ee4
-	moveSpriteTo(128, 96)
-::_104ee4::
+	if battleType == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 96)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 96)
+	end
 	waitForScanline(160)
 	setBlend(512, 0)
 	changeSprite1PaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
@@ -12694,85 +12471,84 @@ BattleAnimEffect[263]=||do
 	setSpeedAndAlign(0, 160)
 	changeSprite2PaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
 	changeSprite1PaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
-	gotoForThread(_104fcd, _104fdc, _105001)
-::_104fcd::
-	move(currentEnt, 1, 2)
-	move(currentEnt, 2, 2)
-	for i=1,127 do
-		showFrame(31)
+	if threadIndex == 0 then
+		move(currentEnt, 1, 2)
+		move(currentEnt, 2, 2)
+		for i=1,127 do
+			showFrame(31)
+		end
+		setAnimSpeed(2)
+		for animFrameOfs=0,8 do
+			showFrame(1)
+		end
+	elseif threadIndex == 1 then
+		for i=1,5 do
+			move(currentEnt, 1, 32)
+		end
+		move(currentEnt, 1, 16)
+		move(currentEnt, 4, 1)
+		setThreadSpriteTilePriorityTo(0)
+		for i=1,40 do
+			move(currentEnt, 6, 2)
+			move(currentEnt, 3, 1)
+			showFrame(11)
+			move(currentEnt, 6, 2)
+			move(currentEnt, 4, 1)
+			showFrame(11)
+		end
+		for i=1,39 do
+			showFrame(11)
+		end
+		for i=1,129 do
+			showFrame(11)
+		end
+		for i=1,32 do
+			showFrame(11)
+		end
+	elseif threadIndex == 2 then
+		for i=1,5 do
+			move(currentEnt, 1, 32)
+		end
+		move(currentEnt, 1, 16)
+		move(currentEnt, 4, 1)
+		move(currentEnt, 7, 8)
+		for i=1,20 do
+			move(currentEnt, 6, 2)
+			move(currentEnt, 3, 1)
+			showFrame(31)
+			move(currentEnt, 6, 2)
+			move(currentEnt, 4, 1)
+			showFrame(31)
+		end
+		for i=1,20 do
+			move(currentEnt, 6, 2)
+			move(currentEnt, 3, 1)
+			changeSprite2PaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
+			changeSprite1PaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(0)
+			move(currentEnt, 6, 2)
+			move(currentEnt, 4, 1)
+			changeSprite2PaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
+			changeSprite1PaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(0)
+		end
+		for i=1,32 do
+			showFrame(0)
+		end
+		for i=1,6 do
+			move(currentEnt, 1, 1)
+			showFrame(0)
+		end
+		for i=1,129 do
+			showFrame(0)
+		end
+		for i=1,32 do
+			changeSprite2PaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
+			changeSprite1PaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
+			showFrame(0)
+		end
 	end
-	setAnimSpeed(2)
-	for animFrameOfs=0,8 do
-		showFrame(1)
-	end
-	endScript()
 end
-for i=1,5 do
-	move(currentEnt, 1, 32)
-end
-move(currentEnt, 1, 16)
-move(currentEnt, 4, 1)
-setThreadSpriteTilePriorityTo(0)
-for i=1,40 do
-	move(currentEnt, 6, 2)
-	move(currentEnt, 3, 1)
-	showFrame(11)
-	move(currentEnt, 6, 2)
-	move(currentEnt, 4, 1)
-	showFrame(11)
-end
-for i=1,39 do
-	showFrame(11)
-end
-for i=1,129 do
-	showFrame(11)
-end
-for i=1,32 do
-	showFrame(11)
-end
-end -- return
-for i=1,5 do
-	move(currentEnt, 1, 32)
-end
-move(currentEnt, 1, 16)
-move(currentEnt, 4, 1)
-move(currentEnt, 7, 8)
-for i=1,20 do
-	move(currentEnt, 6, 2)
-	move(currentEnt, 3, 1)
-	showFrame(31)
-	move(currentEnt, 6, 2)
-	move(currentEnt, 4, 1)
-	showFrame(31)
-end
-for i=1,20 do
-	move(currentEnt, 6, 2)
-	move(currentEnt, 3, 1)
-	changeSprite2PaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
-	changeSprite1PaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
-	showFrame(0)
-	move(currentEnt, 6, 2)
-	move(currentEnt, 4, 1)
-	changeSprite2PaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
-	changeSprite1PaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
-	showFrame(0)
-end
-for i=1,32 do
-	showFrame(0)
-end
-for i=1,6 do
-	move(currentEnt, 1, 1)
-	showFrame(0)
-end
-for i=1,129 do
-	showFrame(0)
-end
-for i=1,32 do
-	changeSprite2PaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
-	changeSprite1PaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
-	showFrame(0)
-end
-endScript()
 -- Hope Song 2
 BattleAnimEffect[258]=||do
 -- Hope Song 2
@@ -12892,32 +12668,36 @@ BattleAnimEffect[257]=||do
 		move(currentEnt, 4, 32)
 		move(currentEnt, 4, 32)
 	end
-	gotoForThread(_10514e, _105158, _105162, _10516c, _105162, _105158)
-	for i=1,129 do
-		moveInWideSineWave(0x04)
-		move(currentEnt, 3, 3)
-		showFrame(0)
+	if threadIndex == 0 then
+		for i=1,129 do
+			moveInWideSineWave(0x04)
+			move(currentEnt, 3, 3)
+			showFrame(0)
+		end
+	elseif threadIndex == 1
+	or threadIndex == 5
+	then
+		for i=1,129 do
+			moveInWideSineWave(0x04)
+			move(currentEnt, 3, 3)
+			showFrame(1)
+		end
+	elseif threadIndex == 2
+	or threadIndex == 4
+	then
+		for i=1,129 do
+			moveInWideSineWave(0x04)
+			move(currentEnt, 3, 3)
+			showFrame(2)
+		end
+	elseif threadIndex == 3 then
+		for i=1,129 do
+			moveInWideSineWave(0x04)
+			move(currentEnt, 3, 3)
+			showFrame(3)
+		end
 	end
-	endScript()
 end
-for i=1,129 do
-	moveInWideSineWave(0x04)
-	move(currentEnt, 3, 3)
-	showFrame(1)
-end
-end -- return
-for i=1,129 do
-	moveInWideSineWave(0x04)
-	move(currentEnt, 3, 3)
-	showFrame(2)
-end
-endScript()
-for i=1,129 do
-	moveInWideSineWave(0x04)
-	move(currentEnt, 3, 3)
-	showFrame(3)
-end
-endScript()
 -- Hope Song 1
 BattleAnimEffect[259]=||do
 -- Hope Song 1
@@ -12926,13 +12706,13 @@ BattleAnimEffect[259]=||do
 	setAllObjsSpriteData(32)
 	_105516()
 	playSoundDefault()
-	jumpBasedOnAttackType{normal=$105189, backOrSide34=$105190, pincerOrSide12=$105197}
-	moveSpriteTo(208, 96)
-	goto _10519b
-	moveSpriteTo(48, 96)
-	goto _10519b
-	moveSpriteTo(128, 96)
-::_10519b::
+	if battleType == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 96)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 96)
+	end
 	changeSprite2PaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
 	for i=1,16 do
 		changeSprite2PaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
@@ -12941,8 +12721,7 @@ BattleAnimEffect[259]=||do
 	for i=1,161 do
 		showFrame(0)
 	end
-	_105549()
-	endScript()
+	return _105549()
 end
 -- Gem Dust 1
 BattleAnimEffect[254]=||do
@@ -13080,13 +12859,13 @@ BattleAnimEffect[252]=||do
 	for i=1,49 do
 		showFrame(15)
 	end
-	jumpBasedOnAttackType{normal=$10527f, backOrSide34=$105286, pincerOrSide12=$10528d}
-	moveSpriteTo(208, 96)
-	goto _105291
-	moveSpriteTo(48, 96)
-	goto _105291
-	moveSpriteTo(128, 96)
-::_105291::
+	if battleType == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 96)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 96)
+	end
 	setThreadVisible(1, true) -- 128
 	move(currentEnt, 6, 16)
 	showFrame(0)
@@ -13128,12 +12907,13 @@ BattleAnimEffect[253]=||do
 	setBlend(1282, 18)
 	playSoundDefault()
 	changeBackgroundPaletteAddAbs{intensity=0x00, red=false, green=false, blue=true}
-	jumpBasedOnAttackType{normal=$1052d8, backOrSide34=$1052df, pincerOrSide12=$1052e6}
-	moveSpriteTo(208, 96)
-	goto _1052ea
-	moveSpriteTo(48, 96)
-	goto _1052ea
-	moveSpriteTo(128, 96)
+	if battleType == 0 then
+		moveSpriteTo(208, 96)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 96)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 96)
+	end
 	for i=1,16 do
 		changeBackgroundPaletteAdd{func='add', intensity=0x02, red=false, green=false, blue=true}
 		showFrame(31)
@@ -13360,13 +13140,13 @@ BattleAnimEffect[594]=||do
 	playSoundDefault()
 	setThreadSpriteTilePriorityTo(2)
 	changeBackgroundPaletteSubAbs{intensity=0x00, red=true, green=true, blue=false}
-	jumpBasedOnAttackType{normal=$10545f, backOrSide34=$105466, pincerOrSide12=$10546d}
-	moveSpriteTo(208, 112)
-	goto _105471
-	moveSpriteTo(48, 112)
-	goto _105471
-	moveSpriteTo(128, 112)
-::_105471::
+	if battleType == 0 then
+		moveSpriteTo(208, 112)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 112)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 112)
+	end
 	changeSprite1PaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
 	for i=1,16 do
 		changeSprite1PaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
@@ -13389,13 +13169,13 @@ BattleAnimEffect[593]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	setAllObjsSpriteData(32)
-	jumpBasedOnAttackType{normal=$105497, backOrSide34=$10549e, pincerOrSide12=$1054a5}
-	moveSpriteTo(208, 112)
-	goto _1054a9
-	moveSpriteTo(48, 112)
-	goto _1054a9
-	moveSpriteTo(128, 112)
-::_1054a9::
+	if battleType == 0 then
+		moveSpriteTo(208, 112)
+	elseif battleType == 1 then
+		moveSpriteTo(48, 112)
+	elseif battleType == 2 then
+		moveSpriteTo(128, 112)
+	end
 	move(currentEnt, 3, 17)
 	move(currentEnt, 0, 3)
 	for i=1,65 do
@@ -13653,8 +13433,7 @@ BattleAnimEffect[239]=||do
 	_105677()
 	initScrollWave(65, 192)
 	updateScrollWave(194)
-	_105549()
-	endScript()
+	return _105549()
 end
 _105677=||do
 	for i=1,8 do
@@ -13769,105 +13548,107 @@ BattleAnimEffect[215]=||do
 -- 🔴Flare 0
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	gotoForThread(_1057ab, _10572f, _10576e, _10572f, _10576e, _10576d, _10576d, _10576d)
-	for i=1,32 do
-		showFrame(31)
+	if threadIndex == 1
+	or threadIndex == 3
+	then
+		for i=1,32 do
+			showFrame(31)
+		end
+		_1057e2()
+		_1057e2()
+		_1057e2()
+		_1057e2()
+		_1057e2()
+		move(currentEnt, 5, 32)
+		for i=1,8 do
+			moveRandomly(63, 63)
+			showFrame(6)
+			showFrame(7)
+			showFrame(8)
+			showFrame(9)
+			showFrame(10)
+			showFrame(11)
+			showFrame(12)
+			showFrame(13)
+			showFrame(14)
+		end
+		move(currentEnt, 2, 32)
+		moveRandomly(0, 0)
+		for i=1,65 do
+			showFrame(31)
+		end
+		playSound(0x13)
+		_105842()
+		_105842()
+		_105842()
+		_105842()
+		_105842()
+	elseif threadIndex == 2
+	or threadIndex == 4
+	then
+		for i=1,32 do
+			showFrame(31)
+		end
+		_1057e2()
+		_1057e2()
+		_1057e2()
+		_1057e2()
+		_1057e2()
+		move(currentEnt, 5, 16)
+		for i=1,8 do
+			moveRandomly(31, 31)
+			showFrame(6)
+			showFrame(7)
+			showFrame(8)
+			showFrame(9)
+			showFrame(10)
+			showFrame(11)
+			showFrame(12)
+			showFrame(13)
+			showFrame(14)
+		end
+		move(currentEnt, 2, 16)
+		moveRandomly(0, 0)
+		for i=1,65 do
+			showFrame(31)
+		end
+		_105842()
+		_105842()
+		_105842()
+		_105842()
+		_105842()
+	elseif threadIndex == 0 then
+		playSound(0x31)
+		changeBackgroundPaletteSubAbs{intensity=0x00, red=false, green=true, blue=true}
+		for i=1,32 do
+			changeBackgroundPaletteSub{func='add', intensity=0x01, red=false, green=true, blue=true}
+			showFrame(31)
+		end
+		_105812()
+		_105812()
+		_105812()
+		_105812()
+		_105812()
+		playSound(0x89)
+		setAnimSpeed(3)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		for animFrameOfs=0,12 do
+			setTargetColorPalToAnimPal()
+			showFrame(0)
+			setTargetColorPaletteToNormal()
+			showFrame(0)
+		end
+		setAnimSpeed(2)
+		for i=1,193 do
+			showFrame(15)
+		end
+		for i=1,32 do
+			changeBackgroundPaletteSub{func='sub', intensity=0x01, red=false, green=true, blue=true}
+			showFrame(15)
+		end
 	end
-	_1057e2()
-	_1057e2()
-	_1057e2()
-	_1057e2()
-	_1057e2()
-	move(currentEnt, 5, 32)
-	for i=1,8 do
-		moveRandomly(63, 63)
-		showFrame(6)
-		showFrame(7)
-		showFrame(8)
-		showFrame(9)
-		showFrame(10)
-		showFrame(11)
-		showFrame(12)
-		showFrame(13)
-		showFrame(14)
-	end
-	move(currentEnt, 2, 32)
-	moveRandomly(0, 0)
-	for i=1,65 do
-		showFrame(31)
-	end
-	playSound(0x13)
-	_105842()
-	_105842()
-	_105842()
-	_105842()
-	_105842()
-::_10576d::
-	endScript()
 end
-for i=1,32 do
-	showFrame(31)
-end
-_1057e2()
-_1057e2()
-_1057e2()
-_1057e2()
-_1057e2()
-move(currentEnt, 5, 16)
-for i=1,8 do
-	moveRandomly(31, 31)
-	showFrame(6)
-	showFrame(7)
-	showFrame(8)
-	showFrame(9)
-	showFrame(10)
-	showFrame(11)
-	showFrame(12)
-	showFrame(13)
-	showFrame(14)
-end
-move(currentEnt, 2, 16)
-moveRandomly(0, 0)
-for i=1,65 do
-	showFrame(31)
-end
-_105842()
-_105842()
-_105842()
-_105842()
-_105842()
-end -- return
-::_1057ab::
-playSound(0x31)
-changeBackgroundPaletteSubAbs{intensity=0x00, red=false, green=true, blue=true}
-for i=1,32 do
-	changeBackgroundPaletteSub{func='add', intensity=0x01, red=false, green=true, blue=true}
-	showFrame(31)
-end
-_105812()
-_105812()
-_105812()
-_105812()
-_105812()
-playSound(0x89)
-setAnimSpeed(3)
-updateSpriteLayerPriorityBasedOnTarget()
-set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-for animFrameOfs=0,12 do
-	setTargetColorPalToAnimPal()
-	showFrame(0)
-	setTargetColorPaletteToNormal()
-	showFrame(0)
-end
-setAnimSpeed(2)
-for i=1,193 do
-	showFrame(15)
-end
-for i=1,32 do
-	changeBackgroundPaletteSub{func='sub', intensity=0x01, red=false, green=true, blue=true}
-	showFrame(15)
-end
-endScript()
 _1057e2=||do
 	randomizeVectorAngle()
 	polarMove(176, 0)
@@ -13956,60 +13737,57 @@ BattleAnimEffect[234]=||do
 -- 🔴Bolt 3 0, Giga Volt 0
 	setSpeedAndAlign(16, 0)
 	setFixedDrawOrder(1)
-	gotoForThread(_10588c, _10587a, _105882)
-::_10587a::
-	showFrame(31)
-	move(currentEnt, 4, 13)
-	for animFrameOfs=0,8 do
+	if threadIndex == 1 then
+		showFrame(31)
+		move(currentEnt, 4, 13)
+		for animFrameOfs=0,8 do
+			showFrame(0)
+		end
+	elseif threadIndex == 2 then
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		move(currentEnt, 3, 13)
+		for animFrameOfs=0,8 do
+			showFrame(0)
+		end
+	elseif threadIndex == 0 then
+		playSoundDefault()
+		changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
+		setAnimSpeed(2)
 		showFrame(0)
+		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
+		showFrame(1)
+		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
+		showFrame(2)
+		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
+		showFrame(3)
+		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
+		setTargetColorPalToAnimPal()
+		showFrame(4)
+		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
+		setTargetColorPaletteToNormal()
+		showFrame(5)
+		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
+		setTargetColorPalToAnimPal()
+		showFrame(6)
+		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
+		setTargetColorPaletteToNormal()
+		showFrame(7)
+		changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
+		setTargetColorPalToAnimPal()
+		showFrame(8)
+		setTargetColorPaletteToNormal()
+		showFrame(9)
+		setAnimSpeed(3)
+		updateSpriteLayerPriorityBasedOnTarget()
+		showFrame(10)
+		setThreadLayer(1)
+		for animFrameOfs=0,12 do
+			showFrame(0)
+		end
 	end
-	endScript()
 end
-::_105882::
-showFrame(31)
-showFrame(31)
-showFrame(31)
-move(currentEnt, 3, 13)
-for animFrameOfs=0,8 do
-	showFrame(0)
-end
-end -- return
-::_10588c::
-playSoundDefault()
-changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
-setAnimSpeed(2)
-showFrame(0)
-changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
-showFrame(1)
-changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
-showFrame(2)
-changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
-showFrame(3)
-changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
-setTargetColorPalToAnimPal()
-showFrame(4)
-changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
-setTargetColorPaletteToNormal()
-showFrame(5)
-changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
-setTargetColorPalToAnimPal()
-showFrame(6)
-changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
-setTargetColorPaletteToNormal()
-showFrame(7)
-changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=true, blue=true}
-setTargetColorPalToAnimPal()
-showFrame(8)
-setTargetColorPaletteToNormal()
-showFrame(9)
-setAnimSpeed(3)
-updateSpriteLayerPriorityBasedOnTarget()
-showFrame(10)
-set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
-for animFrameOfs=0,12 do
-	showFrame(0)
-end
-endScript()
 -- 🔴Break 1
 BattleAnimEffect[227]=||do
 -- 🔴Break 1
@@ -14042,10 +13820,25 @@ BattleAnimEffect[226]=||do
 -- 🔴Break 0
 	setSpeedAndAlign(0, 32)
 	circleReset()
-	gotoForThread(_105926, _10592d, _105934, _10593b, _105942, _105949, _105950, _105957)
-	return _105909(objIndex)
-end
-_105909=||do
+	if threadIndex == 0 then
+		polarMove(80, 0)
+	elseif threadIndex == 1 then
+		polarMove(80, 32)
+	elseif threadIndex == 2 then
+		polarMove(80, 64)
+	elseif threadIndex == 3 then
+		polarMove(80, 96)
+	elseif threadIndex == 4 then
+		polarMove(80, -128)
+	elseif threadIndex == 5 then
+		polarMove(80, -96)
+	elseif threadIndex == 6 then
+		polarMove(80, -64)
+	elseif threadIndex == 7 then
+		polarMove(80, -32)
+	else
+		return
+	end
 	for i=1,7 do
 		polarMove(0, 8)
 		showFrame(3)
@@ -14063,38 +13856,6 @@ _105909=||do
 		showFrame(0)
 	end
 end
-::_105926::
-polarMove(80, 0)
-_105909()
-end -- return
-::_10592d::
-polarMove(80, 32)
-_105909()
-endScript()
-::_105934::
-polarMove(80, 64)
-_105909()
-endScript()
-::_10593b::
-polarMove(80, 96)
-_105909()
-endScript()
-::_105942::
-polarMove(80, -128)
-_105909()
-endScript()
-::_105949::
-polarMove(80, -96)
-_105909()
-endScript()
-::_105950::
-polarMove(80, -64)
-_105909()
-endScript()
-::_105957::
-polarMove(80, -32)
-_105909()
-endScript()
 -- 🔴Ice 2 0, N. Cross 0
 BattleAnimEffect[222]=||do
 -- 🔴Ice 2 0, N. Cross 0
@@ -14134,7 +13895,7 @@ BattleAnimEffect[222]=||do
 	showFrame(23)
 	updateSpriteLayerPriorityBasedOnTarget()
 	showFrame(23)
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	waitForScanline(160)
 	playSound(0x37)
 	setBlend(258, 16)
@@ -14169,7 +13930,7 @@ BattleAnimEffect[220]=||do
 	setTargetColorPalToAnimPal()
 	playSound(0x18)
 	updateSpriteLayerPriorityBasedOnTarget()
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	showFrame(0)
 	showFrame(0)
 	showFrame(1)
@@ -14254,18 +14015,15 @@ end
 BattleAnimEffect[216]=||do
 -- 🔴X-Zone 0
 	setSpeedAndAlign(0, 160)
-	if attackHit() then goto _105a37 end
-	endScript()
-end
-::_105a37::
-clearTargetMonsterSpritePriority()
-for i=1,38 do
-	showFrame(31)
-end
-for i=1,19 do
-	showFrame(31)
-end
-targetSetVisible(true)
+	if not attackHit() then return endScript() end
+	clearTargetMonsterSpritePriority()
+	for i=1,38 do
+		showFrame(31)
+	end
+	for i=1,19 do
+		showFrame(31)
+	end
+	targetSetVisible(true)
 end -- return
 -- 🔴X-Zone 2
 BattleAnimEffect[210]=||do
@@ -14412,108 +14170,92 @@ BattleAnimEffect[206]=||do
 	for i=1,17 do
 		showFrame(31)
 	end
-	gotoForThread(_105b4f, _105b4f, _105b4f, _105b6b, _105b6b, _105b6b)
-::_105b4f::
-	_105b7b()
-	_105b7b()
-	_105b7b()
-	_105b7b()
-	_105b7b()
-	_105b7b()
-	_105b7b()
-	_105b7b()
-	_105b7b()
-	endScript()
-end
-::_105b6b::
-_105bc3()
-_105bc3()
-_105bc3()
-_105bc3()
-_105bc3()
-end -- return
-_105b7b=||do
-	randomizeVectorAngle()
-	move(currentEnt, 2, 8)
-	for i=1,2 do
-		polarMove(8, 0)
-		showFrame(0)
-	end
-	for i=1,2 do
-		polarMove(8, 0)
-		showFrame(1)
-	end
-	for i=1,2 do
-		polarMove(8, 0)
-		showFrame(2)
-	end
-	for i=1,2 do
-		polarMove(8, 0)
-		showFrame(3)
-	end
-	for i=1,2 do
-		polarMove(8, 0)
-		showFrame(4)
-	end
-	for i=1,2 do
-		polarMove(16, 0)
-		showFrame(5)
-	end
-	move(currentEnt, 5, 4)
-	for i=1,2 do
-		polarMove(16, 0)
-		showFrame(6)
-	end
-	move(currentEnt, 5, 4)
-	for i=1,3 do
-		polarMove(16, 0)
-		showFrame(7)
-	end
-	for i=1,3 do
-		polarMove(16, 0)
-		showFrame(8)
-	end
-end
-_105bc3=||do
-	randomizeVectorAngle()
-	move(currentEnt, 2, 8)
-	for i=1,2 do
-		polarMove(4, 0)
-		showFrame(0)
-	end
-	for i=1,2 do
-		polarMove(4, 0)
-		showFrame(1)
-	end
-	for i=1,2 do
-		polarMove(6, 0)
-		showFrame(2)
-	end
-	for i=1,3 do
-		polarMove(6, 0)
-		showFrame(3)
-	end
-	for i=1,3 do
-		polarMove(8, 0)
-		showFrame(4)
-	end
-	for i=1,3 do
-		polarMove(8, 0)
-		showFrame(5)
-	end
-	move(currentEnt, 5, 4)
-	for i=1,4 do
-		polarMove(12, 0)
-		showFrame(6)
-	end
-	move(currentEnt, 5, 4)
-	for i=1,4 do
-		polarMove(12, 0)
-		showFrame(7)
-	end
-	for i=1,4 do
-		polarMove(12, 0)
-		showFrame(8)
+	if threadIndex < 3 then
+		for i=1,9 do
+			randomizeVectorAngle()
+			move(currentEnt, 2, 8)
+			for i=1,2 do
+				polarMove(8, 0)
+				showFrame(0)
+			end
+			for i=1,2 do
+				polarMove(8, 0)
+				showFrame(1)
+			end
+			for i=1,2 do
+				polarMove(8, 0)
+				showFrame(2)
+			end
+			for i=1,2 do
+				polarMove(8, 0)
+				showFrame(3)
+			end
+			for i=1,2 do
+				polarMove(8, 0)
+				showFrame(4)
+			end
+			for i=1,2 do
+				polarMove(16, 0)
+				showFrame(5)
+			end
+			move(currentEnt, 5, 4)
+			for i=1,2 do
+				polarMove(16, 0)
+				showFrame(6)
+			end
+			move(currentEnt, 5, 4)
+			for i=1,3 do
+				polarMove(16, 0)
+				showFrame(7)
+			end
+			for i=1,3 do
+				polarMove(16, 0)
+				showFrame(8)
+			end
+		end
+	elseif threadIndex < 6 then
+		for i=1,5 do
+			randomizeVectorAngle()
+			move(currentEnt, 2, 8)
+			for i=1,2 do
+				polarMove(4, 0)
+				showFrame(0)
+			end
+			for i=1,2 do
+				polarMove(4, 0)
+				showFrame(1)
+			end
+			for i=1,2 do
+				polarMove(6, 0)
+				showFrame(2)
+			end
+			for i=1,3 do
+				polarMove(6, 0)
+				showFrame(3)
+			end
+			for i=1,3 do
+				polarMove(8, 0)
+				showFrame(4)
+			end
+			for i=1,3 do
+				polarMove(8, 0)
+				showFrame(5)
+			end
+			move(currentEnt, 5, 4)
+			for i=1,4 do
+				polarMove(12, 0)
+				showFrame(6)
+			end
+			move(currentEnt, 5, 4)
+			for i=1,4 do
+				polarMove(12, 0)
+				showFrame(7)
+			end
+			for i=1,4 do
+				polarMove(12, 0)
+				showFrame(8)
+			end
+		end
 	end
 end
 -- 🔴Poison 0
@@ -14530,22 +14272,107 @@ end
 BattleAnimEffect[205]=||do
 -- 🔴Doom 0, Roulette 0
 	setSpeedAndAlign(0, 64)
-	if attackHit() then goto _105c1a end
-	endScript()
+	if not attackHit() then return endScript() end
+	playSoundDefault()
+	setFixedDrawOrder(1)
+	setThreadSpriteTilePriorityTo(2)
+	if threadIndex < 4 then
+		move(currentEnt, 6, 16)
+		move(currentEnt, 4, 4)
+	elseif threadIndex == 4 then
+	else
+		return
+	end
+	for i=1,161 do
+		move(currentEnt, 6, 1)
+		showFrame(0)
+	end
 end
-::_105c1a::
-playSoundDefault()
-setFixedDrawOrder(1)
-setThreadSpriteTilePriorityTo(2)
-gotoForTarget(_105c2b, _105c2b, _105c2b, _105c2b, _105c2f)
-::_105c2b::
-move(currentEnt, 6, 16)
-move(currentEnt, 4, 4)
-for i=1,161 do
-	move(currentEnt, 6, 1)
-	showFrame(0)
+-- 🔴Doom 1, Roulette 1
+BattleAnimEffect[60]=||do
+-- 🔴Doom 1, Roulette 1
+	setSpeedAndAlign(0, 32)
+	if not attackHit() then return endScript() end
+	setTargetSpriteTilePriority()
+	if threadIndex == 4 then
+		moveThreadToThisThreadPos(1)
+		setThreadVisible(1, false) -- 160
+		for i=1,89 do
+			move(currentEnt, 6, 1)
+			showFrame(15)
+		end
+		_105c36()
+		moveThreadToThisThreadPos(1)
+		setThreadVisible(1, false) -- 160
+		showFrame(15)
+	elseif threadIndex == 0 then
+		setBGScreenPos(129)
+		showFrame(15)
+		setBGScreenPos(130)
+		showFrame(15)
+		setBGScreenPos(131)
+		showFrame(15)
+		for i=1,89 do
+			move(currentEnt, 6, 1)
+			showFrame(0)
+		end
+		_105c36()
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 25)
+		showFrame(15)
+	elseif threadIndex == 1 then
+		setBGScreenPos(129)
+		showFrame(15)
+		setBGScreenPos(130)
+		showFrame(15)
+		setBGScreenPos(131)
+		showFrame(15)
+		for i=1,89 do
+			move(currentEnt, 6, 1)
+			showFrame(1)
+		end
+		_105c36()
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 25)
+		showFrame(15)
+	elseif threadIndex == 2 then
+		setBGScreenPos(129)
+		showFrame(15)
+		setBGScreenPos(130)
+		showFrame(15)
+		setBGScreenPos(131)
+		showFrame(15)
+		for i=1,89 do
+			move(currentEnt, 6, 1)
+			showFrame(2)
+		end
+		_105c36()
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 25)
+		showFrame(15)
+	elseif threadIndex == 3 then
+		setBGScreenPos(129)
+		showFrame(15)
+		setBGScreenPos(130)
+		showFrame(15)
+		setBGScreenPos(131)
+		showFrame(15)
+		for i=1,89 do
+			move(currentEnt, 6, 1)
+			showFrame(3)
+		end
+		_105c36()
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 32)
+		move(currentEnt, 1, 25)
+		showFrame(15)
+	else
+		return
+	end
 end
-end -- return
 _105c36=||do
 	setThreadVisible(1, false) -- 160
 	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
@@ -14557,96 +14384,7 @@ _105c36=||do
 	setAllObjsSpriteData(48)
 	setThreadVisible(1, true) -- 128
 end
--- 🔴Doom 1, Roulette 1
-BattleAnimEffect[60]=||do
--- 🔴Doom 1, Roulette 1
-	setSpeedAndAlign(0, 32)
-	if attackHit() then goto _105c4d end
-	endScript()
-end
-::_105c4d::
-setTargetSpriteTilePriority()
-gotoForTarget(_105c6d, _105c87, _105ca1, _105cbb, _105c5a)
-::_105c5a::
-moveThreadToThisThreadPos(1)
-setThreadVisible(1, false) -- 160
-for i=1,89 do
-	move(currentEnt, 6, 1)
-	showFrame(15)
-end
-_105c36()
-moveThreadToThisThreadPos(1)
-setThreadVisible(1, false) -- 160
-showFrame(15)
-end -- return
-::_105c6d::
-setBGScreenPos(129)
-showFrame(15)
-setBGScreenPos(130)
-showFrame(15)
-setBGScreenPos(131)
-showFrame(15)
-for i=1,89 do
-	move(currentEnt, 6, 1)
-	showFrame(0)
-end
-_105c36()
-move(currentEnt, 1, 32)
-move(currentEnt, 1, 32)
-move(currentEnt, 1, 25)
-showFrame(15)
-endScript()
-::_105c87::
-setBGScreenPos(129)
-showFrame(15)
-setBGScreenPos(130)
-showFrame(15)
-setBGScreenPos(131)
-showFrame(15)
-for i=1,89 do
-	move(currentEnt, 6, 1)
-	showFrame(1)
-end
-_105c36()
-move(currentEnt, 1, 32)
-move(currentEnt, 1, 32)
-move(currentEnt, 1, 25)
-showFrame(15)
-endScript()
-::_105ca1::
-setBGScreenPos(129)
-showFrame(15)
-setBGScreenPos(130)
-showFrame(15)
-setBGScreenPos(131)
-showFrame(15)
-for i=1,89 do
-	move(currentEnt, 6, 1)
-	showFrame(2)
-end
-_105c36()
-move(currentEnt, 1, 32)
-move(currentEnt, 1, 32)
-move(currentEnt, 1, 25)
-showFrame(15)
-endScript()
-::_105cbb::
-setBGScreenPos(129)
-showFrame(15)
-setBGScreenPos(130)
-showFrame(15)
-setBGScreenPos(131)
-showFrame(15)
-for i=1,89 do
-	move(currentEnt, 6, 1)
-	showFrame(3)
-end
-_105c36()
-move(currentEnt, 1, 32)
-move(currentEnt, 1, 32)
-move(currentEnt, 1, 25)
-showFrame(15)
-endScript()
+
 -- 🔴Bolt 0
 BattleAnimEffect[198]=||do
 -- 🔴Bolt 0
@@ -14672,11 +14410,11 @@ BattleAnimEffect[198]=||do
 	showFrame(8)
 	setTargetColorPaletteToNormal()
 	showFrame(9)
-	setSpriteLayerPriority1
+	setSpriteLayerPriority(1)
 	showFrame(10)
 	showFrame(11)
 	showFrame(12)
-	setSpriteLayerPriority0
+	setSpriteLayerPriority(0)
 	showFrame(13)
 	showFrame(14)
 	showFrame(15)
@@ -14708,7 +14446,7 @@ BattleAnimEffect[199]=||do
 	showFrame(26)
 	setTargetColorPaletteToNormal()
 	setAnimSpeed(5)
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	updateSpriteLayerPriorityBasedOnTarget()
 	showFrame(0)
 	showFrame(1)
@@ -14731,7 +14469,7 @@ BattleAnimEffect[194]=||do
 	showFrame(3)
 	setTargetColorPalToAnimPal()
 	showFrame(4)
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	updateSpriteLayerPriorityBasedOnTarget()
 	move(currentEnt, 3, 10)
 	showFrame(0)
@@ -14747,48 +14485,47 @@ BattleAnimEffect[193]=||do
 -- 🔴Fire 0, Blaze 0
 	setSpeedAndAlign(64, 0)
 	setThreadSpriteTilePriorityTo(0)
-	gotoForThread(_105d58, _105d5e, _105d65)
-::_105d58::
-	playSoundDefault()
-	setTargetColorPalToAnimPal()
-	move(currentEnt, 4, 26)
-	for animFrameOfs=0,3 do
-		showFrame(0)
-		setTargetColorPaletteToNormal()
+	if threadIndex == 0
+	or threadIndex == 1
+	then
+		if threadIndex == 0 then
+			playSoundDefault()
+			setTargetColorPalToAnimPal()
+			move(currentEnt, 4, 26)
+		end
+		for animFrameOfs=0,3 do
+			showFrame(0)
+			setTargetColorPaletteToNormal()
+		end
+	elseif threadIndex == 2 then
+		move(currentEnt, 3, 26)
+		for animFrameOfs=0,3 do
+			showFrame(0)
+		end
 	end
-	endScript()
 end
-::_105d65::
-move(currentEnt, 3, 26)
-for animFrameOfs=0,3 do
-	showFrame(0)
-end
-end -- return
 -- 🔵Dispel 0
 BattleAnimEffect[190]=||do
 -- 🔵Dispel 0
 	setSpeedAndAlign(0, 32)
 	_105f25()
 	circleReset()
-	gotoForThread(_105d80, _105d88, _105d8e, _105d94, _105d9a, _105da0)
-::_105d80::
-	setFixedDrawOrder(1)
-	moveToPolar(0x28, 0x00)
-	goto _105da3
-::_105d88::
-	moveToPolar(0x28, 0x2a)
-	goto _105da3
-::_105d8e::
-	moveToPolar(0x28, 0x54)
-	goto _105da3
-::_105d94::
-	moveToPolar(0x28, 0x7e)
-	goto _105da3
-::_105d9a::
-	moveToPolar(0x28, 0xa8)
-	goto _105da3
-::_105da0::
-	moveToPolar(0x28, 0xd2)
+	if threadIndex == 0 then
+		setFixedDrawOrder(1)
+		moveToPolar(0x28, 0x00)
+	elseif threadIndex == 1 then
+		moveToPolar(0x28, 0x2a)
+	elseif threadIndex == 2 then
+		moveToPolar(0x28, 0x54)
+	elseif threadIndex == 3 then
+		moveToPolar(0x28, 0x7e)
+	elseif threadIndex == 4 then
+		moveToPolar(0x28, 0xa8)
+	elseif threadIndex == 5 then
+		moveToPolar(0x28, 0xd2)
+	else
+		return
+	end
 	for i=1,65 do
 		moveToPolar(0x00, 0xfa)
 		updateRotatingSpriteLayerPriority()
@@ -14803,7 +14540,6 @@ BattleAnimEffect[190]=||do
 		waitAndIncFrame(4, 3)
 		showFrame(0)
 	end
-	endScript()
 end
 -- 🔵Dispel 1
 BattleAnimEffect[191]=||do
@@ -14841,45 +14577,42 @@ end
 BattleAnimEffect[188]=||do
 -- 🔵Warp 1, WARP_STONE 1
 	setSpeedAndAlign(64, 32)
-	if attackHit() then goto _105df8 end
-	endScript()
-end
-::_105df8::
-playSound(0x00) panCenter()
-showFrame(15)
-setMosaic(0x13)
-showFrame(15)
-setMosaic(0x23)
-showFrame(15)
-setMosaic(0x33)
-showFrame(15)
-setMosaic(0x43)
-showFrame(15)
-setMosaic(0x53)
-showFrame(15)
-setMosaic(0x63)
-showFrame(15)
-setMosaic(0x73)
-showFrame(15)
-setMosaic(0x93)
-showFrame(15)
-setMosaic(0xa3)
-showFrame(15)
-setMosaic(0xb3)
-showFrame(15)
-setMosaic(0xc3)
-showFrame(15)
-setMosaic(0xd3)
-showFrame(15)
-setMosaic(0xe3)
-showFrame(15)
-setMosaic(0xf3)
-setAnimSpeed(3)
-for i=1,16 do
-	decrScreenBrightness()
+	if not attackHit() then return end
+	playSound(0x00) panCenter()
 	showFrame(15)
+	setMosaic(0x13)
+	showFrame(15)
+	setMosaic(0x23)
+	showFrame(15)
+	setMosaic(0x33)
+	showFrame(15)
+	setMosaic(0x43)
+	showFrame(15)
+	setMosaic(0x53)
+	showFrame(15)
+	setMosaic(0x63)
+	showFrame(15)
+	setMosaic(0x73)
+	showFrame(15)
+	setMosaic(0x93)
+	showFrame(15)
+	setMosaic(0xa3)
+	showFrame(15)
+	setMosaic(0xb3)
+	showFrame(15)
+	setMosaic(0xc3)
+	showFrame(15)
+	setMosaic(0xd3)
+	showFrame(15)
+	setMosaic(0xe3)
+	showFrame(15)
+	setMosaic(0xf3)
+	setAnimSpeed(3)
+	for i=1,16 do
+		decrScreenBrightness()
+		showFrame(15)
+	end
 end
-end -- return
 -- 🔵Vanish 1
 BattleAnimEffect[185]=||do
 -- 🔵Vanish 1
@@ -14898,11 +14631,8 @@ BattleAnimEffect[185]=||do
 	for animFrameOfs=0,6 do
 		showFrame(8)
 	end
-	if attackHit() then goto _105e46 end
-	endScript()
-end
-::_105e46::
-makeTargetVanish()
+	if not attackHit() then return end
+	makeTargetVanish()
 end -- return
 -- 🔵Quick 0
 BattleAnimEffect[189]=||do
@@ -15047,22 +14777,21 @@ BattleAnimEffect[179]=||do
 		showFrame(0)
 	end
 	setTargetSpriteTilePriority()
-	if attackHit() then goto _105f0e end
-	for i=1,45 do
-		circleMoveAndResize(0, 0, -1)
-		circleUpdate()
-		showFrame(0)
+	if not attackHit() then
+		for i=1,45 do
+			circleMoveAndResize(0, 0, -1)
+			circleUpdate()
+			showFrame(0)
+		end
+	else
+		makeTargetImp()
+		for i=1,45 do
+			circleMoveAndResize(0, 0, -1)
+			circleUpdate()
+			showFrame(0)
+		end
 	end
-	endScript()
 end
-::_105f0e::
-makeTargetImp()
-for i=1,45 do
-	circleMoveAndResize(0, 0, -1)
-	circleUpdate()
-	showFrame(0)
-end
-end -- return
 -- 🔵Float 0
 BattleAnimEffect[177]=||do
 -- 🔵Float 0
@@ -15072,14 +14801,11 @@ BattleAnimEffect[177]=||do
 	for animFrameOfs=0,7 do
 		showFrame(0)
 	end
-	endScript()
 end
 _105f25=||do
-	gotoForThread(_105f36, _105f38, _105f38, _105f38, _105f38, _105f38, _105f38, _105f38)
-::_105f36::
-	playSoundDefault()
-::_105f38::
-	return
+	if threadIndex == 0 then
+		playSoundDefault()
+	end
 end
 -- 🔵Stop 0
 BattleAnimEffect[174]=||do
@@ -15167,7 +14893,6 @@ BattleAnimEffect[173]=BattleAnimEffect[192]:=||do
 	setThreadVisible(3, true) -- 64
 	setBGScreenPos(65)
 	showFrame(9)
-	endScript()
 end
 -- 🔵Slow 1, 🔵Haste 1, 🔵Bserk 1, ⚪Antdot 1, ⚪Regen 1, Dispatch 1, Slash 1, Bum Rush 1, Dischord 1, X_POTION 1, X_ETHER 1, REVIVIFY 1, EYEDROP 1
 BattleAnimEffect[59]=||do
@@ -15175,41 +14900,40 @@ BattleAnimEffect[59]=||do
 	setSpeedAndAlign(0, 32)
 	updateSpriteLayerPriorityBasedOnTarget()
 	setTargetSpriteTilePriority()
-	gotoForTarget(_105fb3, _105fbe, _105fc9, _105fd4, _105fde)
-	for i=1,129 do
+	if threadIndex == 0 then
+		for i=1,129 do
+			showFrame(0)
+			targetSetVisible(false)
+		end
+		targetSetVisible(true)
 		showFrame(0)
-		targetSetVisible(false)
+		showFrame(0)
+	elseif threadIndex == 1 then
+		for i=1,129 do
+			showFrame(1)
+			targetSetVisible(false)
+		end
+		targetSetVisible(true)
+		showFrame(1)
+		showFrame(1)
+	elseif threadIndex == 2 then
+		for i=1,129 do
+			showFrame(2)
+			targetSetVisible(false)
+		end
+		targetSetVisible(true)
+		showFrame(2)
+		showFrame(2)
+	elseif threadIndex == 3 then
+		for i=1,129 do
+			showFrame(3)
+			targetSetVisible(false)
+		end
+		targetSetVisible(true)
+		showFrame(3)
+		showFrame(3)
 	end
-	targetSetVisible(true)
-	showFrame(0)
-	showFrame(0)
-	endScript()
 end
-for i=1,129 do
-	showFrame(1)
-	targetSetVisible(false)
-end
-targetSetVisible(true)
-showFrame(1)
-showFrame(1)
-end -- return
-for i=1,129 do
-	showFrame(2)
-	targetSetVisible(false)
-end
-targetSetVisible(true)
-showFrame(2)
-showFrame(2)
-endScript()
-for i=1,129 do
-	showFrame(3)
-	targetSetVisible(false)
-end
-targetSetVisible(true)
-showFrame(3)
-showFrame(3)
-::_105fde::
-endScript()
 _105fdf=||do
 	move(currentEnt, 3, 1)
 	changeSprite2PaletteSub{func='sub', intensity=0x01, red=true, green=true, blue=true}
@@ -15280,41 +15004,37 @@ BattleAnimEffect[170]=||do
 -- 🔵Muddle 0, L.3 Muddle 0, Confusion 0
 	setSpeedAndAlign(16, 64)
 	setThreadSpriteTilePriorityTo(2)
-	gotoForThread(_106056, _10606a, _10607c, _10608e)
-::_106056::
-	playSoundDefault()
-	polarInit()
-	moveToPolar(0x30, 0x40)
-	_1060c5()
-	_1060c5()
-	_1060a0()
-	_1060a0()
-	endScript()
+	if threadIndex == 0 then
+		playSoundDefault()
+		polarInit()
+		moveToPolar(0x30, 0x40)
+		_1060c5()
+		_1060c5()
+		_1060a0()
+		_1060a0()
+	elseif threadIndex == 1 then
+		polarInit()
+		moveToPolar(0x30, 0x80)
+		_1060c5()
+		_1060a0()
+		_1060a0()
+		_1060c5()
+	elseif threadIndex == 2 then
+		polarInit()
+		moveToPolar(0x30, 0xc0)
+		_1060a0()
+		_1060a0()
+		_1060c5()
+		_1060c5()
+	elseif threadIndex == 3 then
+		polarInit()
+		moveToPolar(0x30, 0x00)
+		_1060a0()
+		_1060c5()
+		_1060c5()
+		_1060a0()
+	end
 end
-::_10606a::
-polarInit()
-moveToPolar(0x30, 0x80)
-_1060c5()
-_1060a0()
-_1060a0()
-_1060c5()
-end -- return
-::_10607c::
-polarInit()
-moveToPolar(0x30, 0xc0)
-_1060a0()
-_1060a0()
-_1060c5()
-_1060c5()
-endScript()
-::_10608e::
-polarInit()
-moveToPolar(0x30, 0x00)
-_1060a0()
-_1060c5()
-_1060c5()
-_1060a0()
-endScript()
 _1060a0=||do
 	for i=1,4 do
 		showFrame(2)
@@ -15459,31 +15179,30 @@ BattleAnimEffect[164]=||do
 	setSpeedAndAlign(0, 32)
 	setThreadFacingDirToMatchAttacker()
 	setFixedDrawOrder(1)
-	gotoForThread(_1061ab, _1061b7, _1061c3, _1061cc)
-::_1061ab::
-	playSoundDefault()
-	for i=1,9 do
+	if threadIndex == 0 then
+		playSoundDefault()
+		for i=1,9 do
+			showFrame(31)
+		end
+		polarMove(0, 0)
+	elseif threadIndex == 1 then
 		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		polarMove(0, 64)
+	elseif threadIndex == 2 then
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		polarMove(0, -128)
+	elseif threadIndex == 3 then
+		polarMove(0, -64)
+	else
+		return
 	end
-	polarMove(0, 0)
-	goto _1061cf
-::_1061b7::
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	polarMove(0, 64)
-	goto _1061cf
-::_1061c3::
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	polarMove(0, -128)
-	goto _1061cf
-::_1061cc::
-	polarMove(0, -64)
 	for i=1,8 do
 		polarMove(1, 12)
 		showFrame(0)
@@ -15519,7 +15238,6 @@ BattleAnimEffect[164]=||do
 	for i=1,33 do
 		showFrame(4)
 	end
-	endScript()
 end
 -- 🔵Scan 0, Targetting 0
 BattleAnimEffect[162]=||do
@@ -15576,90 +15294,91 @@ end
 BattleAnimEffect[186]=||do
 -- 🔴Drain 0, 🔵Osmose 0, Raid 0
 	setSpeedAndAlign(0, 32)
-	gotoForThread(_106267, _106273, _10627d, _106287, _106291, _10629a)
-	for i=1,15 do
+	if threadIndex == 0 then
+		for i=1,15 do
+			showFrame(31)
+		end
+		playSoundDefault()
+		polarMove(124, 0)
+	elseif threadIndex == 1 then
+		for i=1,12 do
+			showFrame(31)
+		end
+		polarMove(124, 42)
+	elseif threadIndex == 2 then
+		for i=1,9 do
+			showFrame(31)
+		end
+		polarMove(124, 84)
+	elseif threadIndex == 3 then
+		for i=1,6 do
+			showFrame(31)
+		end
+		polarMove(124, 126)
+	elseif threadIndex == 4 then
 		showFrame(31)
-	end
-	playSoundDefault()
-	polarMove(124, 0)
-	goto _10629d
-	for i=1,12 do
 		showFrame(31)
-	end
-	polarMove(124, 42)
-	goto _10629d
-	for i=1,9 do
 		showFrame(31)
+		polarMove(124, -88)
+	elseif threadIndex == 5 then
+		polarMove(124, -46)
+	else
+		return
 	end
-	polarMove(124, 84)
-	goto _10629d
-	for i=1,6 do
-		showFrame(31)
-	end
-	polarMove(124, 126)
-	goto _10629d
-::_106291::
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	polarMove(124, -88)
-	goto _10629d
-::_10629a::
-	polarMove(124, -46)
 	for i=1,32 do
 		polarMove(252, 8)
 		showFrame(4)
 	end
-	gotoForThread(_1062b1, _1062bc, _1062c2, _1062c9, _1062d0, _1062d7)
-::_1062b1::
-	setVecFromTargetCenterToAttacker()
-	showFrame(4)
-	moveAlongVec(8, 3)
-	unpauseLayer(128)
-	setAttackerSprite(0, 0)
-	endScript()
+	if threadIndex == 0 then
+		setVecFromTargetCenterToAttacker()
+		showFrame(4)
+		moveAlongVec(8, 3)
+		unpauseLayer(128)
+		setAttackerSprite(0, 0)
+		return
+	elseif threadIndex == 1 then
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+	elseif threadIndex == 2 then
+		for i=1,6 do
+			showFrame(31)
+		end
+	elseif threadIndex == 3 then
+		for i=1,9 do
+			showFrame(31)
+		end
+	elseif threadIndex == 4 then
+		for i=1,12 do
+			showFrame(31)
+		end
+	elseif threadIndex == 5 then
+		for i=1,15 do
+			showFrame(31)
+		end
+	else
+		return
+	end
+	setAnimSpeed(3)
+	for i=1,2 do
+		moveToFirstThread()
+		showFrame(4)
+		showFrame(3)
+		showFrame(2)
+		showFrame(1)
+		showFrame(0)
+	end
+	moveToTargetPos()
+	moveToAttacker_84()
+	move(currentEnt, 5, 16)
+	setAnimSpeed(5)
+	for i=1,3 do
+		moveRandomly(31, 31)
+		showFrame(5)
+		showFrame(6)
+		showFrame(7)
+	end
 end
-::_1062bc::
-showFrame(31)
-showFrame(31)
-showFrame(31)
-goto _1062db
-for i=1,6 do
-	showFrame(31)
-end
-goto _1062db
-for i=1,9 do
-	showFrame(31)
-end
-goto _1062db
-for i=1,12 do
-	showFrame(31)
-end
-goto _1062db
-for i=1,15 do
-	showFrame(31)
-end
-::_1062db::
-setAnimSpeed(3)
-for i=1,2 do
-	moveToFirstThread()
-	showFrame(4)
-	showFrame(3)
-	showFrame(2)
-	showFrame(1)
-	showFrame(0)
-end
-moveToTargetPos()
-moveToAttacker_84()
-move(currentEnt, 5, 16)
-setAnimSpeed(5)
-for i=1,3 do
-	moveRandomly(31, 31)
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-end
-end -- return
 -- 🔴Drain 1, 🔵Osmose 1, Raid 1
 BattleAnimEffect[187]=||do
 -- 🔴Drain 1, 🔵Osmose 1, Raid 1
@@ -15692,43 +15411,43 @@ BattleAnimEffect[187]=||do
 end
 BattleAnimEffect[160]=||do
 	setSpeedAndAlign(0, 32)
-	gotoForThread(_10633c, _106356, _106356, _106356, _106356, _106356)
-::_10633c::
-	playSoundDefault()
-	moveToAttacker_84()
-	for i=1,5 do
-		setFixedDrawOrder(1)
-		setAttackerSprite(7, 7)
+	if threadIndex == 0 then
+		playSoundDefault()
+		moveToAttacker_84()
+		for i=1,5 do
+			setFixedDrawOrder(1)
+			setAttackerSprite(7, 7)
+			showFrame(4)
+			move(currentEnt, 3, 8)
+		end
+		gravBombCalcVec()
 		showFrame(4)
-		move(currentEnt, 3, 8)
+		moveVecGravBomb(8, 3)
+		unpauseLayer(128)
+		setAttackerSprite(0, 0)
+		return
+	elseif threadIndex >= 6 then
+		return
 	end
-	gravBombCalcVec()
-	showFrame(4)
-	moveVecGravBomb(8, 3)
-	unpauseLayer(128)
-	setAttackerSprite(0, 0)
-	endScript()
+	setAnimSpeed(4)
+	for i=1,2 do
+		moveToFirstThread()
+		showFrame(4)
+		showFrame(3)
+		showFrame(2)
+		showFrame(1)
+		showFrame(0)
+	end
+	moveToTargetPos()
+	move(currentEnt, 5, 16)
+	setAnimSpeed(6)
+	for i=1,5 do
+		moveRandomly(31, 31)
+		showFrame(5)
+		showFrame(6)
+		showFrame(7)
+	end
 end
-::_106356::
-setAnimSpeed(4)
-for i=1,2 do
-	moveToFirstThread()
-	showFrame(4)
-	showFrame(3)
-	showFrame(2)
-	showFrame(1)
-	showFrame(0)
-end
-moveToTargetPos()
-move(currentEnt, 5, 16)
-setAnimSpeed(6)
-for i=1,5 do
-	moveRandomly(31, 31)
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-end
-end -- return
 BattleAnimEffect[161]=||do
 	setSpeedAndAlign(0, 32)
 	playSound(0x34)
@@ -15759,139 +15478,129 @@ end
 BattleAnimEffect[155]=||do
 -- ⚪Life 3 0
 	setSpeedAndAlign(0, 32)
-	gotoForThread(_1063ab, _106400)
-::_1063ab::
-	setFixedDrawOrder(1)
-	playSoundDefault()
-	_1063b6()
-	_106451()
-	endScript()
-end
-_1063b6=||do
-	move(currentEnt, 7, 32)
-	showFrame(0)
-	showFrame(0)
-	showFrame(0)
-	showFrame(0)
-	showFrame(1)
-	showFrame(1)
-	showFrame(1)
-	showFrame(1)
-	showFrame(2)
-	showFrame(2)
-	showFrame(2)
-	showFrame(2)
-	showFrame(3)
-	showFrame(3)
-	showFrame(3)
-	showFrame(3)
-	showFrame(4)
-	showFrame(4)
-	showFrame(4)
-	showFrame(4)
-	for i=1,2 do
-		move(currentEnt, 0, 1)
-		showFrame(5)
-		move(currentEnt, 0, 1)
-		showFrame(5)
-		move(currentEnt, 0, 1)
-		showFrame(5)
-		move(currentEnt, 0, 1)
-		showFrame(5)
-		move(currentEnt, 0, 1)
-		showFrame(6)
-		move(currentEnt, 0, 1)
-		showFrame(6)
-		move(currentEnt, 0, 1)
-		showFrame(6)
-		move(currentEnt, 0, 1)
-		showFrame(6)
-		move(currentEnt, 0, 1)
-		showFrame(7)
-		move(currentEnt, 0, 1)
-		showFrame(7)
-		move(currentEnt, 0, 1)
-		showFrame(7)
-		move(currentEnt, 0, 1)
-		showFrame(7)
-		move(currentEnt, 0, 1)
-		showFrame(8)
-		move(currentEnt, 0, 1)
-		showFrame(8)
-		move(currentEnt, 0, 1)
-		showFrame(8)
-		move(currentEnt, 0, 1)
-		showFrame(8)
+	if threadIndex == 0 then
+		setFixedDrawOrder(1)
+		playSoundDefault()
+		move(currentEnt, 7, 32)
+		showFrame(0)
+		showFrame(0)
+		showFrame(0)
+		showFrame(0)
+		showFrame(1)
+		showFrame(1)
+		showFrame(1)
+		showFrame(1)
+		showFrame(2)
+		showFrame(2)
+		showFrame(2)
+		showFrame(2)
+		showFrame(3)
+		showFrame(3)
+		showFrame(3)
+		showFrame(3)
+		showFrame(4)
+		showFrame(4)
+		showFrame(4)
+		showFrame(4)
+		for i=1,2 do
+			move(currentEnt, 0, 1)
+			showFrame(5)
+			move(currentEnt, 0, 1)
+			showFrame(5)
+			move(currentEnt, 0, 1)
+			showFrame(5)
+			move(currentEnt, 0, 1)
+			showFrame(5)
+			move(currentEnt, 0, 1)
+			showFrame(6)
+			move(currentEnt, 0, 1)
+			showFrame(6)
+			move(currentEnt, 0, 1)
+			showFrame(6)
+			move(currentEnt, 0, 1)
+			showFrame(6)
+			move(currentEnt, 0, 1)
+			showFrame(7)
+			move(currentEnt, 0, 1)
+			showFrame(7)
+			move(currentEnt, 0, 1)
+			showFrame(7)
+			move(currentEnt, 0, 1)
+			showFrame(7)
+			move(currentEnt, 0, 1)
+			showFrame(8)
+			move(currentEnt, 0, 1)
+			showFrame(8)
+			move(currentEnt, 0, 1)
+			showFrame(8)
+			move(currentEnt, 0, 1)
+			showFrame(8)
+		end
+	elseif threadIndex == 1 then
+		move(currentEnt, 5, 32)
+		showFrame(0)
+		showFrame(0)
+		showFrame(0)
+		showFrame(0)
+		showFrame(1)
+		showFrame(1)
+		showFrame(1)
+		showFrame(1)
+		showFrame(2)
+		showFrame(2)
+		showFrame(2)
+		showFrame(2)
+		showFrame(3)
+		showFrame(3)
+		showFrame(3)
+		showFrame(3)
+		showFrame(4)
+		showFrame(4)
+		showFrame(4)
+		showFrame(4)
+		for i=1,2 do
+			move(currentEnt, 2, 1)
+			showFrame(5)
+			move(currentEnt, 2, 1)
+			showFrame(5)
+			move(currentEnt, 2, 1)
+			showFrame(5)
+			move(currentEnt, 2, 1)
+			showFrame(5)
+			move(currentEnt, 2, 1)
+			showFrame(6)
+			move(currentEnt, 2, 1)
+			showFrame(6)
+			move(currentEnt, 2, 1)
+			showFrame(6)
+			move(currentEnt, 2, 1)
+			showFrame(6)
+			move(currentEnt, 2, 1)
+			showFrame(7)
+			move(currentEnt, 2, 1)
+			showFrame(7)
+			move(currentEnt, 2, 1)
+			showFrame(7)
+			move(currentEnt, 2, 1)
+			showFrame(7)
+			move(currentEnt, 2, 1)
+			showFrame(8)
+			move(currentEnt, 2, 1)
+			showFrame(8)
+			move(currentEnt, 2, 1)
+			showFrame(8)
+			move(currentEnt, 2, 1)
+			showFrame(8)
+		end
+	else
+		return
 	end
-end
-::_106400::
-_106407()
-_106451()
-end -- return
-_106407=||do
-	move(currentEnt, 5, 32)
-	showFrame(0)
-	showFrame(0)
-	showFrame(0)
-	showFrame(0)
-	showFrame(1)
-	showFrame(1)
-	showFrame(1)
-	showFrame(1)
-	showFrame(2)
-	showFrame(2)
-	showFrame(2)
-	showFrame(2)
-	showFrame(3)
-	showFrame(3)
-	showFrame(3)
-	showFrame(3)
-	showFrame(4)
-	showFrame(4)
-	showFrame(4)
-	showFrame(4)
-	for i=1,2 do
-		move(currentEnt, 2, 1)
-		showFrame(5)
-		move(currentEnt, 2, 1)
-		showFrame(5)
-		move(currentEnt, 2, 1)
-		showFrame(5)
-		move(currentEnt, 2, 1)
-		showFrame(5)
-		move(currentEnt, 2, 1)
-		showFrame(6)
-		move(currentEnt, 2, 1)
-		showFrame(6)
-		move(currentEnt, 2, 1)
-		showFrame(6)
-		move(currentEnt, 2, 1)
-		showFrame(6)
-		move(currentEnt, 2, 1)
-		showFrame(7)
-		move(currentEnt, 2, 1)
-		showFrame(7)
-		move(currentEnt, 2, 1)
-		showFrame(7)
-		move(currentEnt, 2, 1)
-		showFrame(7)
-		move(currentEnt, 2, 1)
-		showFrame(8)
-		move(currentEnt, 2, 1)
-		showFrame(8)
-		move(currentEnt, 2, 1)
-		showFrame(8)
-		move(currentEnt, 2, 1)
-		showFrame(8)
-	end
-end
-_106451=||do
 	changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	showFrame(8)
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(0)
 	showFrame(31)
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(1)
 	for i=1,3 do
 		changeSprite2PaletteSub{func='add', intensity=0x02, red=true, green=true, blue=true}
 		showFrame(5)
@@ -15919,172 +15628,174 @@ _106451=||do
 		showFrame(8)
 	end
 	showFrame(15)
-	set thread layer (0 = sprite, 1 = BG1, 2 = BG3)
+	setThreadLayer(0)
 end
 -- ⚪Life 0, Fallen One 0
 BattleAnimEffect[154]=||do
 -- ⚪Life 0, Fallen One 0
 	setSpeedAndAlign(0, 32)
 	setThreadFacingDirToMatchAttacker()
-	gotoForThread(_106492, _1064c3, _1064c3, _1064c3, _1064c3, _1064c3)
-::_106492::
-	setFixedDrawOrder(1)
-	playSoundDefault()
-	move(currentEnt, 5, 32)
-	move(currentEnt, 5, 32)
-	move(currentEnt, 5, 32)
-	move(currentEnt, 5, 32)
-	polarMove(16, 8)
-	for i=1,64 do
-		move(currentEnt, 2, 2)
-		polarMove(0, 8)
-		showFrame(1)
+	if threadIndex == 0 then
+		setFixedDrawOrder(1)
+		playSoundDefault()
+		move(currentEnt, 5, 32)
+		move(currentEnt, 5, 32)
+		move(currentEnt, 5, 32)
+		move(currentEnt, 5, 32)
+		polarMove(16, 8)
+		for i=1,64 do
+			move(currentEnt, 2, 2)
+			polarMove(0, 8)
+			showFrame(1)
+		end
+		playSound(0x8d)
+		setAnimSpeed(5)
+		showFrame(2)
+		showFrame(2)
+		showFrame(3)
+		showFrame(3)
+		showFrame(4)
+		showFrame(4)
+		showFrame(5)
+		showFrame(5)
+		showFrame(6)
+		showFrame(6)
+		showFrame(7)
+		showFrame(7)
+		showFrame(8)
+		showFrame(9)
+		showFrame(10)
+		showFrame(11)
+		showFrame(12)
+		showFrame(13)
+		showFrame(14)
+		showFrame(15)
+		return
+	elseif threadIndex >= 6 then
+		return
 	end
-	playSound(0x8d)
-	setAnimSpeed(5)
-	showFrame(2)
-	showFrame(2)
-	showFrame(3)
-	showFrame(3)
-	showFrame(4)
-	showFrame(4)
-	showFrame(5)
-	showFrame(5)
-	showFrame(6)
-	showFrame(6)
-	showFrame(7)
-	showFrame(7)
-	showFrame(8)
-	showFrame(9)
-	showFrame(10)
-	showFrame(11)
-	showFrame(12)
-	showFrame(13)
-	showFrame(14)
-	showFrame(15)
-	endScript()
+	setAnimSpeed(7)
+	for i=1,4 do
+		moveToFirstThread()
+		showFrame(1)
+		showFrame(1)
+		showFrame(0)
+		showFrame(0)
+	end
 end
-::_1064c3::
-setAnimSpeed(7)
-for i=1,4 do
-	moveToFirstThread()
-	showFrame(1)
-	showFrame(1)
-	showFrame(0)
-	showFrame(0)
-end
-end -- return
 -- ⚪Life 2 0, THROW_ARISE 0
 BattleAnimEffect[113]=||do
 -- ⚪Life 2 0, THROW_ARISE 0
 	setSpeedAndAlign(0, 32)
 	setThreadFacingDirToMatchAttacker()
-	gotoForThread(_1064df, _106524, _106548, _106548, _106524, _106548)
-::_1064df::
-	setFixedDrawOrder(1)
-	playSoundDefault()
-	move(currentEnt, 5, 32)
-	move(currentEnt, 5, 32)
-	move(currentEnt, 5, 32)
-	move(currentEnt, 5, 32)
-	polarMove(16, 8)
-	for i=1,64 do
-		move(currentEnt, 2, 2)
-		polarMove(0, 8)
-		showFrame(1)
+	if threadIndex == 0 then
+		setFixedDrawOrder(1)
+		playSoundDefault()
+		move(currentEnt, 5, 32)
+		move(currentEnt, 5, 32)
+		move(currentEnt, 5, 32)
+		move(currentEnt, 5, 32)
+		polarMove(16, 8)
+		for i=1,64 do
+			move(currentEnt, 2, 2)
+			polarMove(0, 8)
+			showFrame(1)
+		end
+		setAnimSpeed(5)
+		showFrame(2)
+		showFrame(2)
+		showFrame(3)
+		showFrame(3)
+		showFrame(4)
+		showFrame(4)
+		showFrame(5)
+		showFrame(5)
+		showFrame(6)
+		showFrame(6)
+		showFrame(7)
+		showFrame(7)
+		polarMove(240, 0)
+		move(currentEnt, 5, 9)
+		moveRandomly(15, 15)
+		showFrame(8)
+		showFrame(9)
+		showFrame(10)
+		showFrame(11)
+		showFrame(12)
+		showFrame(13)
+		showFrame(14)
+		showFrame(15)
+		showFrame(5)
+		showFrame(6)
+		showFrame(7)
+		showFrame(5)
+		showFrame(6)
+		showFrame(7)
+		showFrame(8)
+		showFrame(9)
+		showFrame(10)
+		showFrame(11)
+		showFrame(12)
+		showFrame(13)
+		showFrame(14)
+		showFrame(15)
+	elseif threadIndex == 1
+	or threadIndex == 4
+	then
+		setAnimSpeed(7)
+		for i=1,4 do
+			moveToFirstThread()
+			showFrame(1)
+			showFrame(1)
+			showFrame(0)
+			showFrame(0)
+		end
+		setAnimSpeed(5)
+		move(currentEnt, 5, 16)
+		for i=1,2 do
+			moveRandomly(31, 31)
+			showFrame(5)
+			showFrame(6)
+			showFrame(7)
+			showFrame(5)
+			showFrame(6)
+			showFrame(7)
+			showFrame(8)
+			showFrame(9)
+			showFrame(10)
+			showFrame(11)
+			showFrame(12)
+			showFrame(13)
+			showFrame(14)
+			showFrame(15)
+		end
+	elseif threadIndex == 2
+	or threadIndex == 3
+	or threadIndex == 5
+	then
+		setAnimSpeed(7)
+		for i=1,4 do
+			moveToFirstThread()
+			showFrame(1)
+			showFrame(1)
+			showFrame(0)
+			showFrame(0)
+		end
+		setAnimSpeed(5)
+		move(currentEnt, 5, 32)
+		for i=1,2 do
+			moveRandomly(63, 63)
+			showFrame(8)
+			showFrame(9)
+			showFrame(10)
+			showFrame(11)
+			showFrame(12)
+			showFrame(13)
+			showFrame(14)
+			showFrame(15)
+		end
 	end
-	setAnimSpeed(5)
-	showFrame(2)
-	showFrame(2)
-	showFrame(3)
-	showFrame(3)
-	showFrame(4)
-	showFrame(4)
-	showFrame(5)
-	showFrame(5)
-	showFrame(6)
-	showFrame(6)
-	showFrame(7)
-	showFrame(7)
-	polarMove(240, 0)
-	move(currentEnt, 5, 9)
-	moveRandomly(15, 15)
-	showFrame(8)
-	showFrame(9)
-	showFrame(10)
-	showFrame(11)
-	showFrame(12)
-	showFrame(13)
-	showFrame(14)
-	showFrame(15)
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-	showFrame(8)
-	showFrame(9)
-	showFrame(10)
-	showFrame(11)
-	showFrame(12)
-	showFrame(13)
-	showFrame(14)
-	showFrame(15)
-	endScript()
 end
-::_106524::
-setAnimSpeed(7)
-for i=1,4 do
-	moveToFirstThread()
-	showFrame(1)
-	showFrame(1)
-	showFrame(0)
-	showFrame(0)
-end
-setAnimSpeed(5)
-move(currentEnt, 5, 16)
-for i=1,2 do
-	moveRandomly(31, 31)
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-	showFrame(8)
-	showFrame(9)
-	showFrame(10)
-	showFrame(11)
-	showFrame(12)
-	showFrame(13)
-	showFrame(14)
-	showFrame(15)
-end
-end -- return
-::_106548::
-setAnimSpeed(7)
-for i=1,4 do
-	moveToFirstThread()
-	showFrame(1)
-	showFrame(1)
-	showFrame(0)
-	showFrame(0)
-end
-setAnimSpeed(5)
-move(currentEnt, 5, 32)
-for i=1,2 do
-	moveRandomly(63, 63)
-	showFrame(8)
-	showFrame(9)
-	showFrame(10)
-	showFrame(11)
-	showFrame(12)
-	showFrame(13)
-	showFrame(14)
-	showFrame(15)
-end
-endScript()
 -- ⚪Remedy 0
 BattleAnimEffect[157]=||do
 -- ⚪Remedy 0
@@ -16166,33 +15877,30 @@ BattleAnimEffect[57]=||do
 -- GIL_TOSS 0
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _1065df end
-	move(currentEnt, 3, 24)
-	for i=1,8 do
-		showFrame(31)
+	if not currentEntHasSteppedForwardToAttack() then
+		move(currentEnt, 3, 24)
+		for i=1,8 do
+			showFrame(31)
+		end
 	end
-::_1065df::
-	if attackHit() then goto _1065e3 end
-	endScript()
-end
-::_1065e3::
-playSoundDefault()
-setVecFromAttackerToRandomLocOnTarget()
-setVectorOffset(8)
-showFrame(0)
-moveAlongVec(8, 3)
-for i=1,8 do
-	move(target, 4, 0x02)
+	if attackHit() then return endScript() end
+	playSoundDefault()
+	setVecFromAttackerToRandomLocOnTarget()
+	setVectorOffset(8)
 	showFrame(0)
-	move(target, 3, 0x02)
-	showFrame(0)
+	moveAlongVec(8, 3)
+	for i=1,8 do
+		move(target, 4, 0x02)
+		showFrame(0)
+		move(target, 3, 0x02)
+		showFrame(0)
+	end
 end
-end -- return
 BattleAnimEffect[58]=||do
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _1065fd end
-	_107019()
-::_1065fd::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	setAttackerSprite(18, 19)
 	showFrame(31)
 	showFrame(31)
@@ -16208,9 +15916,9 @@ BattleAnimEffect[143]=BattleAnimEffect[144]:=BattleAnimEffect[145]:=BattleAnimEf
 -- THROW_SWORD 0, THROW_KATANA 0, THROW_ROD 0, THROW_SPEAR 0, THROW_FULL_MOON 0
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _106615 end
-	_107019()
-::_106615::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	playSoundDefault()
 	setAttackerSprite(18, 19)
 	move(currentEnt, 1, 8)
@@ -16234,9 +15942,9 @@ BattleAnimEffect[633]=||do
 -- THROW_BOOMERANG 0
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _10663d end
-	_107019()
-::_10663d::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	playSoundDefault()
 	setAttackerSprite(18, 19)
 	setVecFromAttackerToTarget()
@@ -16262,9 +15970,9 @@ BattleAnimEffect[100]=BattleAnimEffect[141]:=BattleAnimEffect[142]:=||do
 -- THROW_THICK_KNIFE 0, THROW_THIN_KNIFE 0, THROW_HAWK_EYE 0
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _10666c end
-	_107019()
-::_10666c::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	playSoundDefault()
 	setAttackerSprite(18, 19)
 	setVecFromAttackerToTarget()
@@ -16295,12 +16003,12 @@ BattleAnimEffect[63]=BattleAnimEffect[137]:=BattleAnimEffect[138]:=BattleAnimEff
 	playSoundDefault()
 	_10671c()
 	_1066ec()
-	if dragonHornEffectIsActive() then goto _1066af end
-	_106753()
-	endScript()
+	if not dragonHornEffectIsActive() then
+		_106753()
+		return endScript()
+	end
+	return _1066ce()
 end
-::_1066af::
-goto _1066ce
 BattleAnimEffect[135]=BattleAnimEffect[136]:=||do
 	setSpeedAndAlign(0, 0)
 	showFrame(0)
@@ -16312,29 +16020,31 @@ BattleAnimEffect[135]=BattleAnimEffect[136]:=||do
 	move(currentEnt, 4, 11)
 	move(currentEnt, 1, 29)
 	_1066ec()
-	if dragonHornEffectIsActive() then goto _1066ce end
-	_106753()
-	endScript()
+	if not dragonHornEffectIsActive() then
+		_106753()
+		return endScript()
+	end
+	return _1066ce()
 end
-::_1066ce::
-setAttackerSprite(23, 23)
-for i=1,21 do
-	move(attacker, 6, 0x08)
-	showFrame(31)
-end
-attackerSetVisible(0)
-for i=1,9 do
-	showFrame(31)
-end
-setAttackerSprite(0, 0)
-enableEchoSprites(1)
-for i=1,21 do
-	move(attacker, 1, 0x08)
-end
-cmd_e6()
-showFrame(8)
-showFrame(2)
-use8x8BG1Tiles()
+_1066ce=||do
+	setAttackerSprite(23, 23)
+	for i=1,21 do
+		move(attacker, 6, 0x08)
+		showFrame(31)
+	end
+	attackerSetVisible(0)
+	for i=1,9 do
+		showFrame(31)
+	end
+	setAttackerSprite(0, 0)
+	enableEchoSprites(1)
+	for i=1,21 do
+		move(attacker, 1, 0x08)
+	end
+	cmd_e6()
+	showFrame(8)
+	showFrame(2)
+	use8x8BG1Tiles()
 end -- return
 _1066ec=||do
 	for i=1,4 do
@@ -16378,14 +16088,13 @@ _10671c=||do
 end
 _106725=||do
 	attackerSetVisible(0)
-	if currentEntHasSteppedForwardToAttack() then goto _10672d end
-	move(attacker, 3, 0x18)
-	move(currentEnt, 3, 24)
-::_10672d::
+	if not currentEntHasSteppedForwardToAttack() then
+		move(attacker, 3, 0x18)
+		move(currentEnt, 3, 24)
+	end
 	showFrame(31)
 	calcVelJump()
-::_10672f::
-	moveCharAlongVecUntil(8, 32, _10672f)
+	repeat until moveCharAlongVecUntil(8, 32)
 	setAttackerSprite(7, 7)
 	showFrame(31)
 	showFrame(31)
@@ -16436,19 +16145,19 @@ BattleAnimEffect[130]=||do
 		move(target, 3, 0x02)
 		showFrame(31)
 	end
-	if dragonHornEffectIsActive() then goto _10678e end
-	_106753()
-	endScript()
+	if not dragonHornEffectIsActive() then
+		_106753()
+		return endScript()
+	end
+	return _1066ce()
 end
-::_10678e::
-goto _1066ce
 BattleAnimEffect[133]=||do
 	showFrame(0)
 	showFrame(0)
 	attackerSetVisible(0)
-	if currentEntHasSteppedForwardToAttack() then goto _106799 end
-	move(attacker, 3, 0x18)
-::_106799::
+	if not currentEntHasSteppedForwardToAttack() then
+		move(attacker, 3, 0x18)
+	end
 	setAttackerSprite(7, 7)
 	move(attacker, 6, 0x20)
 	move(attacker, 6, 0x20)
@@ -16479,9 +16188,9 @@ BattleAnimEffect[481]=||do
 	setSpeedAndAlign(0, 32)
 	enableEchoSprites(129)
 	setFixedDrawOrder(1)
-	if currentEntHasSteppedForwardToAttack() then goto _1067d2 end
-	_107019()
-::_1067d2::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	playSound(0) panBasedOnSpriteX()
 	setAttackerSprite(20, 20)
 	for i=1,9 do
@@ -16502,9 +16211,9 @@ BattleAnimEffect[481]=||do
 		move(attacker, 1, 0x08)
 		move(attacker, 4, 0x02)
 	end
-	if currentEntHasSteppedForwardToAttack() then goto _1067fa end
-	move(attacker, 4, 0x18)
-::_1067fa::
+	if not currentEntHasSteppedForwardToAttack() then
+		move(attacker, 4, 0x18)
+	end
 	setFixedDrawOrder(0)
 	endScript()
 end
@@ -16577,9 +16286,9 @@ BattleAnimEffect[128]=||do
 	showThread(1)
 	moveToAttacker_84()
 	if animationIsHflipped() then setDirAndMove(3, 0x02) end
-	if currentEntHasSteppedForwardToAttack() then goto _106864 end
-	_107019()
-::_106864::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	setAttackerSprite(18, 19)
 	playSound(0x52)
 	move(currentEnt, 7, 9)
@@ -16664,9 +16373,9 @@ BattleAnimEffect[129]=||do
 end
 BattleAnimEffect[592]=||do
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _1068ea end
-	_107019()
-::_1068ea::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	setFixedDrawOrder(1)
 	playSoundDefault()
 	_106931()
@@ -16688,9 +16397,9 @@ BattleAnimEffect[592]=||do
 end
 BattleAnimEffect[127]=||do
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _106915 end
-	_107019()
-::_106915::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	setFixedDrawOrder(1)
 	playSoundDefault()
 	_106931()
@@ -16740,9 +16449,9 @@ end
 BattleAnimEffect[126]=||do
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _10696c end
-	_107019()
-::_10696c::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	playSound(0) panBasedOnSpriteX()
 	setAttackerSprite(7, 7)
 	setAnimSpeed(5)
@@ -16760,9 +16469,9 @@ BattleAnimEffect[125]=||do
 -- BLITZ 1
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _106986 end
-	_107067()
-::_106986::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	playSound(0) panBasedOnSpriteX()
 	setAttackerSprite(7, 7)
 	changeSprite2PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
@@ -16788,9 +16497,9 @@ BattleAnimEffect[124]=||do
 -- BUSHIDO 1
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	if currentEntHasSteppedForwardToAttack() then goto _1069ad end
-	_107067()
-::_1069ad::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	playSound(0) panBasedOnSpriteX()
 	setAttackerSprite(7, 7)
 	moveToAttacker_84()
@@ -16848,18 +16557,17 @@ BattleAnimEffect[323]=||do
 -- LEAP 0
 	setSpeedAndAlign(0, 0)
 	_107019()
-	if attackHit() then goto _106a1d end
-	endScript()
+	if not attackHit() then
+		return endScript()
+	end
+	playSoundDefault()
+	moveToAttacker_84()
+	setVecFromAttackerToTarget()
+	setVectorOffset(0)
+	setAttackerSprite(7, 7)
+	showFrame(31)
+	moveAlongVecAndGoto(6, _106a26)
 end
-::_106a1d::
-playSoundDefault()
-moveToAttacker_84()
-setVecFromAttackerToTarget()
-setVectorOffset(0)
-setAttackerSprite(7, 7)
-showFrame(31)
-moveAlongVecAndGoto(6, _106a26)
-end -- return
 -- MORPH 1
 BattleAnimEffect[121]=||do
 -- MORPH 1
@@ -16895,9 +16603,9 @@ end
 BattleAnimEffect[120]=||do
 -- LORE 1
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _106a6b end
-	_107067()
-::_106a6b::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	setFixedDrawOrder(1)
 	playSound(0) panBasedOnSpriteX()
 	initTriangle(0, 0, 0, 0)
@@ -16944,9 +16652,9 @@ BattleAnimEffect[119]=||do
 -- SUMMON 1
 	setSpeedAndAlign(0, 32)
 	changeSprite1PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
-	if currentEntHasSteppedForwardToAttack() then goto _106acc end
-	_107067()
-::_106acc::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	setAttackerSprite(7, 7)
 	playSound(0) panBasedOnSpriteX()
 	for i=1,8 do
@@ -16968,10 +16676,11 @@ BattleAnimEffect[118]=||do
 	setFixedDrawOrder(1)
 	setThreadSpriteTilePriorityTo(0)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _106af5 end
-	for i=1,8 do
-		move(currentEnt, 3, 3)
-		showFrame(31)
+	if not currentEntHasSteppedForwardToAttack() then
+		for i=1,8 do
+			move(currentEnt, 3, 3)
+			showFrame(31)
+		end
 	end
 	for i=1,32 do
 		updateEsperPreAnimationBallsPos()
@@ -16982,10 +16691,11 @@ end
 BattleAnimEffect[117]=||do
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _106b07 end
-	for i=1,8 do
-		move(currentEnt, 3, 3)
-		showFrame(31)
+	if not currentEntHasSteppedForwardToAttack() then
+		for i=1,8 do
+			move(currentEnt, 3, 3)
+			showFrame(31)
+		end
 	end
 	for i=1,33 do
 		whiteEffectMagicIntro()
@@ -16998,9 +16708,9 @@ BattleAnimEffect[115]=BattleAnimEffect[116]:=||do
 -- BLACK_MAGIC 1, WHITE_MAGIC 1
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	if currentEntHasSteppedForwardToAttack() then goto _106b17 end
-	_107067()
-::_106b17::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	playSound(0) panBasedOnSpriteX()
 	moveToAttacker_84()
 	setAttackerSprite(7, 7)
@@ -17026,9 +16736,9 @@ BattleAnimEffect[115]=BattleAnimEffect[116]:=||do
 end
 BattleAnimEffect[65]=||do
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _106b47 end
-	_107019()
-::_106b47::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	setAttackerSprite(7, 7)
 	endScript()
 end
@@ -17036,9 +16746,9 @@ BattleAnimEffect[114]=||do
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
 	if animationIsHflipped() then setDirAndMove(3, 0x02) end
-	if currentEntHasSteppedForwardToAttack() then goto _106b55 end
-	_107019()
-::_106b55::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	playSoundDefault()
 	setAttackerSprite(4, 6)
 	setAnimSpeed(4)
@@ -17086,7 +16796,20 @@ BattleAnimEffect[112]=BattleAnimEffect[147]:=BattleAnimEffect[148]:=BattleAnimEf
 	changeSprite2PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
 	showFrame(0)
 	setThreadVisible(1, false) -- 160
-	_107172()
+
+	setAttackerSprite(23, 7)
+	showFrame(15)
+	showFrame(15)
+	setAttackerSprite(55, 24)
+	showFrame(15)
+	showFrame(15)
+	setAttackerSprite(24, 55)
+	showFrame(15)
+	showFrame(15)
+	setAttackerSprite(7, 23)
+	showFrame(15)
+	showFrame(15)
+
 	setAttackerSprite(7, 7)
 	moveToAttacker_84()
 	move(currentEnt, 6, 32)
@@ -17142,9 +16865,9 @@ BattleAnimEffect[111]=||do
 	calcVecFromAttackerToTarget()
 	enableEchoSprites(129)
 	setAttackerSprite(7, 7)
-::_106c04::
-	showFrame(31)
-	moveCharAlongVecUntil(6, 32, _106c04)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(6, 32)
 	playSoundDefault()
 	bumRushInitPos()
 	setFixedDrawOrder(1)
@@ -17412,7 +17135,7 @@ BattleAnimEffect[106]=||do
 	move(currentEnt, 6, 32)
 	randomizeVectorAngleAndPosInitFireDanceSprites()
 	for i=1,129 do
-		fireDanceUpdate(127
+		fireDanceUpdate(127)
 		move(currentEnt, 3, 1)
 		showFrame(0)
 	end
@@ -17435,46 +17158,45 @@ BattleAnimEffect[105]=||do
 		showFrame(31)
 	end
 	setAttackerSprite(7, 7)
-	if attackHit() then goto _106e0c end
+	if not attackHit() then
+		setAttackerSprite(55, 55)
+		showFrame(31)
+		jumpBackAlongVec(0x08, 0x03)
+		setAttackerSprite(0, 0)
+		return endScript()
+	end
+	playSound(0x6a)
+	for i=1,22 do
+		move(attacker, 6, 0x08)
+		move(target, 6, 0x08)
+		showFrame(31)
+	end
+	for i=1,32 do
+		showFrame(31)
+	end
+	setMonsterFlip(2)
+	vflipTargetChar()
+	setAttackerSprite(20, 20)
+	for i=1,22 do
+		move(attacker, 1, 0x08)
+		move(target, 1, 0x08)
+		showFrame(31)
+	end
+	playSound(0x60)
+	for i=1,8 do
+		scrollBG(2, 1)
+		showFrame(31)
+		scrollBG(-2, -1)
+		showFrame(31)
+	end
+	scrollBG(0, 0)
+	setMonsterFlip(2)
+	vflipTargetChar()
 	setAttackerSprite(55, 55)
 	showFrame(31)
 	jumpBackAlongVec(0x08, 0x03)
 	setAttackerSprite(0, 0)
-	endScript()
 end
-::_106e0c::
-playSound(0x6a)
-for i=1,22 do
-	move(attacker, 6, 0x08)
-	move(target, 6, 0x08)
-	showFrame(31)
-end
-for i=1,32 do
-	showFrame(31)
-end
-set monster vflip
-vflipTargetChar()
-setAttackerSprite(20, 20)
-for i=1,22 do
-	move(attacker, 1, 0x08)
-	move(target, 1, 0x08)
-	showFrame(31)
-end
-playSound(0x60)
-for i=1,8 do
-	scrollBG(2, 1)
-	showFrame(31)
-	scrollBG(-2, -1)
-	showFrame(31)
-end
-scrollBG(0, 0)
-set monster vflip
-vflipTargetChar()
-setAttackerSprite(55, 55)
-showFrame(31)
-jumpBackAlongVec(0x08, 0x03)
-setAttackerSprite(0, 0)
-end -- return
 -- AuraBolt 1
 BattleAnimEffect[102]=||do
 -- AuraBolt 1
@@ -17558,9 +17280,9 @@ BattleAnimEffect[104]=||do
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
-::_106ec3::
-	showFrame(31)
-	moveCharAlongVecUntil(8, 32, _106ec3)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(8, 32)
 	setFixedDrawOrder(1)
 	unpauseLayer(64)
 	playSoundDefault()
@@ -17584,9 +17306,9 @@ BattleAnimEffect[101]=||do
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
-::_106ee7::
-	showFrame(31)
-	moveCharAlongVecUntil(8, 32, _106ee7)
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(8, 32)
 	setFixedDrawOrder(1)
 	unpauseLayer(128)
 	showThread(1)
@@ -17775,149 +17497,143 @@ BattleAnimEffect[89]=||do
 	endScript()
 end
 _107019=||do
-	if not magitekMode() then goto _107033 else goto _10701e end
-::_10701e::
-	magitekAction(1, 0, 0)
-	attackerAction(4)
-	for i=1,24 do
-		move(currentEnt, 3, 1)
-		move(attacker, 3, 0x01)
-		showFrame(31)
+	if magitekMode() then
+		magitekAction(1, 0, 0)
+		attackerAction(4)
+		for i=1,24 do
+			move(currentEnt, 3, 1)
+			move(attacker, 3, 0x01)
+			showFrame(31)
+		end
+		attackerAction(0)
+		magitekAction(0, 0, 0)
+	else
+		attackerAction(4)
+		for i=1,8 do
+			move(currentEnt, 3, 3)
+			move(attacker, 3, 0x03)
+			showFrame(31)
+		end
+		attackerAction(0)
 	end
-	attackerAction(0)
-	magitekAction(0, 0, 0)
 end
-::_107033::
-attackerAction(4)
-for i=1,8 do
-	move(currentEnt, 3, 3)
-	move(attacker, 3, 0x03)
-	showFrame(31)
-end
-attackerAction(0)
-end -- return
 _107040=||do
-	if not magitekMode() then goto _10705a else goto _107045 end
-::_107045::
-	magitekAction(1, 0, 0)
-	attackerAction(3)
-	for i=1,24 do
-		move(currentEnt, 4, 1)
-		move(attacker, 4, 0x01)
-		showFrame(31)
+	if magitekMode() then
+		magitekAction(1, 0, 0)
+		attackerAction(3)
+		for i=1,24 do
+			move(currentEnt, 4, 1)
+			move(attacker, 4, 0x01)
+			showFrame(31)
+		end
+		attackerAction(0)
+		magitekAction(0, 0, 0)
+	else
+		attackerAction(3)
+		for i=1,8 do
+			move(currentEnt, 4, 3)
+			move(attacker, 4, 0x03)
+			showFrame(31)
+		end
+		attackerAction(0)
 	end
-	attackerAction(0)
-	magitekAction(0, 0, 0)
 end
-::_10705a::
-attackerAction(3)
-for i=1,8 do
-	move(currentEnt, 4, 3)
-	move(attacker, 4, 0x03)
-	showFrame(31)
-end
-attackerAction(0)
-end -- return
 _107067=||do
-	if not magitekMode() then goto _107081 else goto _10706c end
-::_10706c::
-	magitekAction(1, 0, 0)
-	attackerAction(4)
-	for i=1,24 do
-		move(currentEnt, 3, 1)
-		move(attacker, 3, 0x01)
-		showFrame(15)
+	if magitekMode() then
+		magitekAction(1, 0, 0)
+		attackerAction(4)
+		for i=1,24 do
+			move(currentEnt, 3, 1)
+			move(attacker, 3, 0x01)
+			showFrame(15)
+		end
+		attackerAction(0)
+		magitekAction(0, 0, 0)
+	else
+		attackerAction(4)
+		for i=1,8 do
+			move(currentEnt, 3, 3)
+			move(attacker, 3, 0x03)
+			showFrame(15)
+		end
+		attackerAction(0)
 	end
-	attackerAction(0)
-	magitekAction(0, 0, 0)
 end
-::_107081::
-attackerAction(4)
-for i=1,8 do
-	move(currentEnt, 3, 3)
-	move(attacker, 3, 0x03)
-	showFrame(15)
-end
-attackerAction(0)
-end -- return
 _10708e=||do
-	if not magitekMode() then goto _1070a8 else goto _107093 end
-::_107093::
-	magitekAction(1, 0, 0)
-	attackerAction(3)
-	for i=1,24 do
-		move(currentEnt, 4, 1)
-		move(attacker, 4, 0x01)
-		showFrame(15)
+	if magitekMode() then
+		magitekAction(1, 0, 0)
+		attackerAction(3)
+		for i=1,24 do
+			move(currentEnt, 4, 1)
+			move(attacker, 4, 0x01)
+			showFrame(15)
+		end
+		attackerAction(0)
+		magitekAction(0, 0, 0)
+	else
+		attackerAction(3)
+		for i=1,8 do
+			move(currentEnt, 4, 3)
+			move(attacker, 4, 0x03)
+			showFrame(15)
+		end
+		attackerAction(0)
 	end
-	attackerAction(0)
-	magitekAction(0, 0, 0)
 end
-::_1070a8::
-attackerAction(3)
-for i=1,8 do
-	move(currentEnt, 4, 3)
-	move(attacker, 4, 0x03)
-	showFrame(15)
-end
-attackerAction(0)
-end -- return
 _107103=||do
-	if not magitekMode() then goto _107117 else goto _107108 end
-::_107108::
-	magitekAction(1, 0, 0)
-	for i=1,24 do
-		showFrameAndJumpFwdWithWeapon(0x00) 
+	if magitekMode() then
+		magitekAction(1, 0, 0)
+		for i=1,24 do
+			showFrameAndJumpFwdWithWeapon(0x00)
+			showFrame(0)
+		end
+		magitekAction(0, 0, 0)
+	else
+		showFrameAndJumpFwdWithWeapon(0x00)
+		showFrame(0)
+		showFrameAndJumpFwdWithWeapon(0x01)
+		showFrame(0)
+		showFrameAndJumpFwdWithWeapon(0x02)
+		showFrame(0)
+		showFrameAndJumpFwdWithWeapon(0x03)
+		showFrame(0)
+		showFrameAndJumpFwdWithWeapon(0x04)
+		showFrame(0)
+		showFrameAndJumpFwdWithWeapon(0x05)
+		showFrame(0)
+		showFrameAndJumpFwdWithWeapon(0x06)
+		showFrame(0)
+		showFrameAndJumpFwdWithWeapon(0x07)
 		showFrame(0)
 	end
-	magitekAction(0, 0, 0)
 end
-::_107117::
-showFrameAndJumpFwdWithWeapon(0x00) 
-showFrame(0)
-showFrameAndJumpFwdWithWeapon(0x01) 
-showFrame(0)
-showFrameAndJumpFwdWithWeapon(0x02) 
-showFrame(0)
-showFrameAndJumpFwdWithWeapon(0x03) 
-showFrame(0)
-showFrameAndJumpFwdWithWeapon(0x04) 
-showFrame(0)
-showFrameAndJumpFwdWithWeapon(0x05) 
-showFrame(0)
-showFrameAndJumpFwdWithWeapon(0x06) 
-showFrame(0)
-showFrameAndJumpFwdWithWeapon(0x07) 
-showFrame(0)
-end -- return
 _107130=||do
-	if not magitekMode() then goto _107144 else goto _107135 end
-::_107135::
-	magitekAction(1, 0, 0)
-	for i=1,24 do
-		showFrameAndJumpFwdWithWeapon(0x00) 
+	if magitekMode() then
+		magitekAction(1, 0, 0)
+		for i=1,24 do
+			showFrameAndJumpFwdWithWeapon(0x00)
+			showFrame(31)
+			magitekAction(0, 0, 0)
+		end
+	else
+		showFrameAndJumpFwdWithWeapon(0x00)
 		showFrame(31)
-		magitekAction(0, 0, 0)
+		showFrameAndJumpFwdWithWeapon(0x01)
+		showFrame(31)
+		showFrameAndJumpFwdWithWeapon(0x02)
+		showFrame(31)
+		showFrameAndJumpFwdWithWeapon(0x03)
+		showFrame(31)
+		showFrameAndJumpFwdWithWeapon(0x04)
+		showFrame(31)
+		showFrameAndJumpFwdWithWeapon(0x05)
+		showFrame(31)
+		showFrameAndJumpFwdWithWeapon(0x06)
+		showFrame(31)
+		showFrameAndJumpFwdWithWeapon(0x07)
+		showFrame(31)
 	end
 end
-::_107144::
-showFrameAndJumpFwdWithWeapon(0x00) 
-showFrame(31)
-showFrameAndJumpFwdWithWeapon(0x01) 
-showFrame(31)
-showFrameAndJumpFwdWithWeapon(0x02) 
-showFrame(31)
-showFrameAndJumpFwdWithWeapon(0x03) 
-showFrame(31)
-showFrameAndJumpFwdWithWeapon(0x04) 
-showFrame(31)
-showFrameAndJumpFwdWithWeapon(0x05) 
-showFrame(31)
-showFrameAndJumpFwdWithWeapon(0x06) 
-showFrame(31)
-showFrameAndJumpFwdWithWeapon(0x07) 
-showFrame(31)
-end -- return
 _10715d=||do
 	setAttackerSprite(23, 7)
 	showFrame(31)
@@ -17932,20 +17648,7 @@ _10715d=||do
 	showFrame(31)
 	showFrame(31)
 end
-_107172=||do
-	setAttackerSprite(23, 7)
-	showFrame(15)
-	showFrame(15)
-	setAttackerSprite(55, 24)
-	showFrame(15)
-	showFrame(15)
-	setAttackerSprite(24, 55)
-	showFrame(15)
-	showFrame(15)
-	setAttackerSprite(7, 23)
-	showFrame(15)
-	showFrame(15)
-end
+
 _107187=||do
 	setAttackerSprite(23, 7)
 	updateScrollWave(66)
@@ -18260,117 +17963,169 @@ BattleAnimEffect[469]=||do
 end
 BattleAnimEffect[467]=||do
 	setSpeedAndAlign(0, 128)
-	gotoForSwdtechHit(_1073ad, _1073fb, _107431, _10747a)
-::_1073ad::
-	attackDirPush()
-	moveToAttacker_84()
-	setVecFromAttackerToTarget()
-	doubleActionSpeed()
-	showFrame(1)
-	setVectorOffset(0)
-	showThread(1)
-	setAttackerSprite(18, 19)
-	move(currentEnt, 6, 8)
-	playSound(0x5b)
-	showFrame(31)
-	moveAlongVecAndGoto(6, _1073be)
-	unpauseLayer(128)
-	playSoundDefault()
-	showThread(1)
-	setAttackerSprite(18, 19)
-	attackerAction(0)
-	if animationIsHflipped() then setDirAndMove(3, 0x02) end
-	move(currentEnt, 7, 23)
-	showFrame(4)
-	showFrame(4)
-	showFrame(4)
-	showFrame(4)
-	setAttackerSprite(4, 6)
-	move(currentEnt, 6, 11)
-	move(currentEnt, 3, 21)
-	changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
-	showFrame(5)
-	showFrame(5)
-	showFrame(5)
-	showFrame(5)
-	showFrame(6)
-	showFrame(6)
-	showFrame(6)
-	showFrame(6)
-	move(currentEnt, 1, 23)
-	move(currentEnt, 3, 27)
-	for i=1,9 do
-		move(target, 1, 0x04)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(7)
-		move(target, 6, 0x04)
-		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		showFrame(7)
+	if swdtechHitIndex == 0 then
+		attackDirPush()
+		moveToAttacker_84()
+		setVecFromAttackerToTarget()
+		doubleActionSpeed()
+		showFrame(1)
+		setVectorOffset(0)
+		showThread(1)
+		setAttackerSprite(18, 19)
+		move(currentEnt, 6, 8)
+		playSound(0x5b)
+		showFrame(31)
+		moveAlongVecAndGoto(6, _1073be)
+		unpauseLayer(128)
+		playSoundDefault()
+		showThread(1)
+		setAttackerSprite(18, 19)
+		attackerAction(0)
+		if animationIsHflipped() then setDirAndMove(3, 0x02) end
+		move(currentEnt, 7, 23)
+		showFrame(4)
+		showFrame(4)
+		showFrame(4)
+		showFrame(4)
+		setAttackerSprite(4, 6)
+		move(currentEnt, 6, 11)
+		move(currentEnt, 3, 21)
+		changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
+		showFrame(5)
+		showFrame(5)
+		showFrame(5)
+		showFrame(5)
+		showFrame(6)
+		showFrame(6)
+		showFrame(6)
+		showFrame(6)
+		move(currentEnt, 1, 23)
+		move(currentEnt, 3, 27)
+		for i=1,9 do
+			move(target, 1, 0x04)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(7)
+			move(target, 6, 0x04)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
+			showFrame(7)
+		end
+		setAttackerSprite(0, 0)
+		return endScript()
+	elseif swdtechHitIndex == 1 then
+		enableEchoSprites(129)
+		move(currentEnt, 6, 8)
+		_107465()
+		changeBackgroundPaletteAddAbs{intensity=0x1f, red=false, green=true, blue=false}
+		attackerAction(0)
+		moveToAttacker_80_4f()
+		setAttackerSprite(18, 19)
+		move(currentEnt, 4, 26)
+		move(currentEnt, 1, 28)
+		showFrame(0)
+		showFrame(0)
+		move(currentEnt, 3, 18)
+		setAttackerSprite(4, 6)
+		showFrame(1)
+		showFrame(1)
+		showThread(0)
+		move(currentEnt, 6, 6)
+		showFrame(2)
+		showFrame(2)
+		if animationIsHflipped() then setDirAndMove(3, 0x02) end
+		for i=1,5 do
+			move(target, 3, 0x03)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=true, blue=false}
+			showFrame(3)
+			move(target, 4, 0x03)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=true, blue=false}
+			showFrame(3)
+		end
+		setAttackerSprite(0, 0)
+		return
+	elseif swdtechHitIndex == 2 then
+		move(currentEnt, 6, 8)
+		_107465()
+		changeBackgroundPaletteAddAbs{intensity=0x1f, red=false, green=false, blue=true}
+		attackerAction(0)
+		moveToAttacker_80_4f()
+		setAttackerSprite(18, 19)
+		move(currentEnt, 4, 26)
+		move(currentEnt, 1, 28)
+		showFrame(0)
+		showFrame(0)
+		move(currentEnt, 3, 18)
+		setAttackerSprite(4, 6)
+		showFrame(1)
+		showFrame(1)
+		showThread(0)
+		move(currentEnt, 6, 6)
+		showFrame(2)
+		showFrame(2)
+		if animationIsHflipped() then setDirAndMove(3, 0x02) end
+		for i=1,5 do
+			move(target, 3, 0x03)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=false, blue=true}
+			showFrame(3)
+			move(target, 4, 0x03)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=false, blue=true}
+			showFrame(3)
+		end
+		setAttackerSprite(0, 0)
+		return endScript()
+	elseif swdtechHitIndex == 3 then
+		showThread(1)
+		quadraSlamSlice()
+		move(currentEnt, 6, 8)
+		attackerAction(38)
+		showFrame(31)
+		quadraSlamSlice()
+		unpauseLayer(128)
+		for i=1,17 do
+			showFrame(31)
+		end
+		playSoundDefault()
+		enableEchoSprites(1)
+		changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=false, blue=false}
+		attackerAction(0)
+		moveToAttacker_80_4f()
+		setAttackerSprite(18, 19)
+		move(currentEnt, 4, 26)
+		move(currentEnt, 1, 28)
+		showFrame(0)
+		showFrame(0)
+		move(currentEnt, 3, 18)
+		setAttackerSprite(4, 6)
+		showFrame(1)
+		showFrame(1)
+		showThread(0)
+		move(currentEnt, 6, 6)
+		showFrame(2)
+		showFrame(2)
+		if animationIsHflipped() then setDirAndMove(3, 0x02) end
+		for i=1,5 do
+			move(target, 3, 0x03)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=false, blue=false}
+			showFrame(3)
+			move(target, 4, 0x03)
+			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=false, blue=false}
+			showFrame(3)
+		end
+		setAttackerSprite(0, 0)
+		attackDirPop()
+		quadraSlamSlice()
+		attackerAction(3)
+		showFrame(31)
+		quadraSlamSlice()
+		clearPosOffset()
+		attackerAction(38)
+		for i=1,9 do
+			showFrame(31)
+		end
+		attackerAction(0)
+		doubleActionSpeed()
+		showFrame(0)
 	end
-	setAttackerSprite(0, 0)
-	endScript()
 end
-::_1073fb::
-enableEchoSprites(129)
-move(currentEnt, 6, 8)
-_107465()
-changeBackgroundPaletteAddAbs{intensity=0x1f, red=false, green=true, blue=false}
-attackerAction(0)
-moveToAttacker_80_4f()
-setAttackerSprite(18, 19)
-move(currentEnt, 4, 26)
-move(currentEnt, 1, 28)
-showFrame(0)
-showFrame(0)
-move(currentEnt, 3, 18)
-setAttackerSprite(4, 6)
-showFrame(1)
-showFrame(1)
-showThread(0)
-move(currentEnt, 6, 6)
-showFrame(2)
-showFrame(2)
-if animationIsHflipped() then setDirAndMove(3, 0x02) end
-for i=1,5 do
-	move(target, 3, 0x03)
-	changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=true, blue=false}
-	showFrame(3)
-	move(target, 4, 0x03)
-	changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=true, blue=false}
-	showFrame(3)
-end
-setAttackerSprite(0, 0)
-end -- return
-::_107431::
-move(currentEnt, 6, 8)
-_107465()
-changeBackgroundPaletteAddAbs{intensity=0x1f, red=false, green=false, blue=true}
-attackerAction(0)
-moveToAttacker_80_4f()
-setAttackerSprite(18, 19)
-move(currentEnt, 4, 26)
-move(currentEnt, 1, 28)
-showFrame(0)
-showFrame(0)
-move(currentEnt, 3, 18)
-setAttackerSprite(4, 6)
-showFrame(1)
-showFrame(1)
-showThread(0)
-move(currentEnt, 6, 6)
-showFrame(2)
-showFrame(2)
-if animationIsHflipped() then setDirAndMove(3, 0x02) end
-for i=1,5 do
-	move(target, 3, 0x03)
-	changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=false, blue=true}
-	showFrame(3)
-	move(target, 4, 0x03)
-	changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=false, blue=true}
-	showFrame(3)
-end
-setAttackerSprite(0, 0)
-endScript()
 _107465=||do
 	showThread(1)
 	quadraSlamSlice()
@@ -18384,59 +18139,6 @@ _107465=||do
 	end
 	playSoundDefault()
 end
-::_10747a::
-showThread(1)
-quadraSlamSlice()
-move(currentEnt, 6, 8)
-attackerAction(38)
-showFrame(31)
-quadraSlamSlice()
-unpauseLayer(128)
-for i=1,17 do
-	showFrame(31)
-end
-playSoundDefault()
-enableEchoSprites(1)
-changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=false, blue=false}
-attackerAction(0)
-moveToAttacker_80_4f()
-setAttackerSprite(18, 19)
-move(currentEnt, 4, 26)
-move(currentEnt, 1, 28)
-showFrame(0)
-showFrame(0)
-move(currentEnt, 3, 18)
-setAttackerSprite(4, 6)
-showFrame(1)
-showFrame(1)
-showThread(0)
-move(currentEnt, 6, 6)
-showFrame(2)
-showFrame(2)
-if animationIsHflipped() then setDirAndMove(3, 0x02) end
-for i=1,5 do
-	move(target, 3, 0x03)
-	changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=false, blue=false}
-	showFrame(3)
-	move(target, 4, 0x03)
-	changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=false, blue=false}
-	showFrame(3)
-end
-setAttackerSprite(0, 0)
-attackDirPop()
-quadraSlamSlice()
-attackerAction(3)
-showFrame(31)
-quadraSlamSlice()
-clearPosOffset()
-attackerAction(38)
-for i=1,9 do
-	showFrame(31)
-end
-attackerAction(0)
-doubleActionSpeed()
-showFrame(0)
-end -- return
 -- Slash 0
 BattleAnimEffect[465]=||do
 -- Slash 0
@@ -18449,9 +18151,9 @@ BattleAnimEffect[465]=||do
 	move(currentEnt, 4, 27)
 	move(currentEnt, 1, 12)
 	playSound(0x5b)
-::_1074e6::
-	showFrame(0)
-	moveCharAlongVecUntil(8, 24, _1074e6)
+	repeat
+		showFrame(0)
+	until moveCharAlongVecUntil(8, 24)
 	unpauseLayer(64)
 	playSoundDefault()
 	initScrollWave(132, 70)
@@ -18524,9 +18226,9 @@ BattleAnimEffect[464]=||do
 	move(currentEnt, 7, 22)
 	move(currentEnt, 6, 8)
 	playSound(0x5b)
-::_107566::
-	showFrame(0)
-	moveCharAlongVecUntil(8, 24, _107566)
+	repeat
+		showFrame(0)
+	until moveCharAlongVecUntil(8, 24)
 	playSound(0x65)
 	unpauseLayer(128)
 	move(currentEnt, 6, 17)
@@ -18564,9 +18266,9 @@ BattleAnimEffect[463]=||do
 	setScrollHDMA(0, 0x06)
 	enableEchoSprites(129)
 	playSound(0x4c)
-::_1075a3::
-	showFrame(3)
-	moveCharAlongVecUntil(8, 24, _1075a3)
+	repeat
+		showFrame(3)
+	until moveCharAlongVecUntil(8, 24)
 	setFixedDrawOrder(1)
 	playSoundDefault()
 	initScrollWave(132, 71)
@@ -18611,20 +18313,22 @@ BattleAnimEffect[87]=||do
 	end
 	moveToAttacker_84()
 	setVecFromAttackerToTarget()
-	if currentEntHasSteppedForwardToAttack() then goto _1075ee end
-	move(currentEnt, 3, 24)
-::_1075ee::
+	if not currentEntHasSteppedForwardToAttack() then
+		move(currentEnt, 3, 24)
+	end
 	playSoundDefault()
 	move(currentEnt, 1, 4)
 	showFrame(1)
 	move(currentEnt, 3, 8)
 	showFrame(1)
 	setVectorOffset(0)
-	showFrame(1)
-	moveAlongVecInArc(8, _1075f8)
+	repeat
+		showFrame(1)
+	until moveAlongVecInArcUntil(8)
 	move(target, 3, 0x08)
-	showFrame(1)
-	moveAlongVecInArc(8, _1075fe)
+	repeat
+		showFrame(1)
+	until moveAlongVecInArcUntil(8)
 	for i=1,5 do
 		move(target, 3, 0x01)
 		move(currentEnt, 3, 1)
@@ -18638,9 +18342,9 @@ BattleAnimEffect[87]=||do
 end
 BattleAnimEffect[88]=||do
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _107619 end
-	_107019()
-::_107619::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	moveToAttacker_84()
 	setAttackerSprite(21, 21)
 	move(currentEnt, 3, 13)
@@ -18673,10 +18377,10 @@ BattleAnimEffect[84]=||do
 	moveToAttacker_84()
 	circleSeProps(0, 203, 1, 7679, 255, 0)
 	circleMoveToAttacker()
-	if currentEntHasSteppedForwardToAttack() then goto _10764a end
-	move(currentEnt, 3, 24)
-	circleMove(-24, 0)
-::_10764a::
+	if not currentEntHasSteppedForwardToAttack() then
+		move(currentEnt, 3, 24)
+		circleMove(-24, 0)
+	end
 	setThreadVisible(1, true) -- 128
 	showFrame(0)
 	setThreadVisible(1, false) -- 160
@@ -18703,9 +18407,9 @@ BattleAnimEffect[85]=||do
 -- DEBILITATOR 2
 	setSpeedAndAlign(0, 160)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _107676 end
-	move(currentEnt, 3, 24)
-::_107676::
+	if not currentEntHasSteppedForwardToAttack() then
+		move(currentEnt, 3, 24)
+	end
 	playSoundDefault()
 	setThreadVisible(3, false) -- 80
 	for i=1,71 do
@@ -18745,9 +18449,9 @@ end
 BattleAnimEffect[86]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	if currentEntHasSteppedForwardToAttack() then goto _1076c5 end
-	_107019()
-::_1076c5::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	moveToAttacker_84()
 	move(currentEnt, 2, 25)
 	for i=1,161 do
@@ -18758,18 +18462,18 @@ BattleAnimEffect[86]=||do
 end
 BattleAnimEffect[80]=||do
 	setSpeedAndAlign(0, 128)
-	if currentEntHasSteppedForwardToAttack() then goto _1076d6 end
-	_107019()
-::_1076d6::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	setAttackerSprite(21, 21)
 	moveToAttacker_84()
 	calcVecFromAttackerToTarget()
 	move(currentEnt, 3, 12)
 	move(currentEnt, 1, 5)
-::_1076df::
-	rotatePalette(47139)
-	showFrame(0)
-	moveCharAlongVecUntil(4, 32, _1076df)
+	repeat
+		rotatePalette(47139)
+		showFrame(0)
+	until moveCharAlongVecUntil(4, 32)
 	playSoundDefault()
 	for i=1,3 do
 		move(currentEnt, 4, 20)
@@ -18911,9 +18615,9 @@ BattleAnimEffect[75]=||do
 	setFixedDrawOrder(1)
 	waitForScanline(160)
 	setBlend(0, 0)
-	if currentEntHasSteppedForwardToAttack() then goto _1077fc end
-	_107067()
-::_1077fc::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107067()
+	end
 	playSoundDefault()
 	moveToAttacker_84()
 	setAttackerSprite(21, 21)
@@ -18936,12 +18640,12 @@ BattleAnimEffect[76]=||do
 -- AUTOCROSSBOW 0
 	setSpeedAndAlign(0, 32)
 	moveToAttacker_84()
-	if currentEntHasSteppedForwardToAttack() then goto _107824 end
-	for i=1,8 do
-		showFrame(31)
+	if not currentEntHasSteppedForwardToAttack() then
+		for i=1,8 do
+			showFrame(31)
+		end
+		move(currentEnt, 3, 8)
 	end
-	move(currentEnt, 3, 8)
-::_107824::
 	playSoundDefault()
 	setVecFromAttackerToRandomLocOnTarget()
 	setVectorOffset(16)
@@ -18960,9 +18664,9 @@ end
 BattleAnimEffect[82]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	if currentEntHasSteppedForwardToAttack() then goto _107844 end
-	_107019()
-::_107844::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	playSoundDefault()
 	moveToAttacker_84()
 	setAttackerSprite(21, 21)
@@ -19000,9 +18704,9 @@ end
 BattleAnimEffect[78]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	if currentEntHasSteppedForwardToAttack() then goto _10787d end
-	_107019()
-::_10787d::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	setAttackerSprite(21, 21)
 	moveToAttacker_84()
 	move(currentEnt, 3, 21)
@@ -19050,12 +18754,12 @@ BattleAnimEffect[74]=||do
 	setFixedDrawOrder(1)
 	circleSeProps(0, 203, 4, 32767, 222, 32)
 	circleMoveToAttacker()
-	if currentEntHasSteppedForwardToAttack() then goto _1078de end
-	circleMove(-24, 0)
-	for i=1,8 do
-		showFrame(9)
+	if not currentEntHasSteppedForwardToAttack() then
+		circleMove(-24, 0)
+		for i=1,8 do
+			showFrame(9)
+		end
 	end
-::_1078de::
 	playSoundDefault()
 	circleMove(-40, -5)
 	setScrollHDMA(2, 0x07)
@@ -19083,9 +18787,9 @@ BattleAnimEffect[74]=||do
 end
 BattleAnimEffect[73]=||do
 	setSpeedAndAlign(0, 32)
-	if currentEntHasSteppedForwardToAttack() then goto _107916 end
-	_107019()
-::_107916::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	moveToAttacker_84()
 	setAttackerSprite(21, 21)
 	move(currentEnt, 3, 12)
@@ -19098,31 +18802,33 @@ BattleAnimEffect[73]=||do
 end
 BattleAnimEffect[81]=||do
 	setSpeedAndAlign(0, 128)
-	if currentEntHasSteppedForwardToAttack() then goto _10792d end
-	_107019()
-::_10792d::
+	if not currentEntHasSteppedForwardToAttack() then
+		_107019()
+	end
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(21, 21)
 	moveToAttacker_84()
 	move(currentEnt, 1, 8)
 	move(currentEnt, 4, 2)
-	goto _107945
-	return BattleAnimEffect[79](objIndex)
+	return _107945()
 end
 BattleAnimEffect[79]=||do
 	showFrame(0)
-	jumpStep($10793d)
-	_107019()
+	while jumpStep() do
+		_107019()
+	end
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(21, 21)
 	moveToAttacker_84()
-::_107945::
+	return _107945()
+end
+_107945=||do
 	move(currentEnt, 3, 13)
 	move(currentEnt, 6, 16)
-::_107949::
-	rotatePalette(47139)
-	showFrame(0)
-	moveCharAlongVecUntil(4, 32, _107949)
+	repeat
+		rotatePalette(47139)
+		showFrame(0)
+	until moveCharAlongVecUntil(4, 32)
 	playSoundDefault()
 	for i=1,9 do
 		move(attacker, 3, 0x01)
@@ -19353,12 +19059,14 @@ BattleAnimEffect[152]=||do
 end
 BattleAnimEffect[2]=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107abc else goto _107ab8 end
-	for i=1,13 do
-		showFrame(15)
-	end
-	for i=1,7 do
-		showFrame(15)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(15)
+		end
+	else
+		for i=1,7 do
+			showFrame(15)
+		end
 	end
 	playSound(0) panBasedOnSpriteY()
 	setTargetSprite(22, 22)
@@ -19376,12 +19084,14 @@ BattleAnimEffect[2]=||do
 end
 BattleAnimEffect[3]=BattleAnimEffect[61]:=BattleAnimEffect[62]:=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107ae2 else goto _107ade end
-	for i=1,13 do
-		showFrame(15)
-	end
-	for i=1,7 do
-		showFrame(15)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(15)
+		end
+	else
+		for i=1,7 do
+			showFrame(15)
+		end
 	end
 	playSound(0) panBasedOnSpriteY()
 	setTargetSprite(22, 22)
@@ -19399,12 +19109,14 @@ BattleAnimEffect[3]=BattleAnimEffect[61]:=BattleAnimEffect[62]:=||do
 end
 BattleAnimEffect[4]=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107b08 else goto _107b04 end
-	for i=1,13 do
-		showFrame(15)
-	end
-	for i=1,7 do
-		showFrame(15)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(15)
+		end
+	else
+		for i=1,7 do
+			showFrame(15)
+		end
 	end
 	playSound(0) panBasedOnSpriteY()
 	setTargetSprite(22, 22)
@@ -19425,12 +19137,14 @@ BattleAnimEffect[4]=||do
 end
 BattleAnimEffect[5]=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107b31 else goto _107b2d end
-	for i=1,13 do
-		showFrame(15)
-	end
-	for i=1,7 do
-		showFrame(15)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(15)
+		end
+	else
+		for i=1,7 do
+			showFrame(15)
+		end
 	end
 	playSound(0) panBasedOnSpriteY()
 	setTargetSprite(22, 22)
@@ -19448,12 +19162,14 @@ BattleAnimEffect[5]=||do
 end
 BattleAnimEffect[6]=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107b57 else goto _107b53 end
-	for i=1,13 do
-		showFrame(15)
-	end
-	for i=1,7 do
-		showFrame(15)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(15)
+		end
+	else
+		for i=1,7 do
+			showFrame(15)
+		end
 	end
 	playSound(0) panBasedOnSpriteY()
 	setTargetSprite(22, 22)
@@ -19473,12 +19189,14 @@ end
 BattleAnimEffect[8]=||do
 -- Pummel 1, Revenge 1, MoogleRush 1
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107b7d else goto _107b79 end
-	for i=1,13 do
-		showFrame(15)
-	end
-	for i=1,7 do
-		showFrame(15)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(15)
+		end
+	else
+		for i=1,7 do
+			showFrame(15)
+		end
 	end
 	playSoundDefault()
 	setTargetSprite(22, 22)
@@ -19497,12 +19215,14 @@ BattleAnimEffect[8]=||do
 end
 BattleAnimEffect[9]=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107ba3 else goto _107b9f end
-	for i=1,13 do
-		showFrame(15)
-	end
-	for i=1,7 do
-		showFrame(15)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(15)
+		end
+	else
+		for i=1,7 do
+			showFrame(15)
+		end
 	end
 	playSound(0) panBasedOnSpriteY()
 	setTargetSprite(22, 22)
@@ -19521,12 +19241,14 @@ BattleAnimEffect[9]=||do
 end
 BattleAnimEffect[1]=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107bca else goto _107bc6 end
-	for i=1,13 do
-		showFrame(15)
-	end
-	for i=1,7 do
-		showFrame(15)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(15)
+		end
+	else
+		for i=1,7 do
+			showFrame(15)
+		end
 	end
 	playSound(0) panBasedOnSpriteY()
 	setTargetSprite(22, 22)
@@ -19546,12 +19268,14 @@ end
 BattleAnimEffect[0]=BattleAnimEffect[7]:=||do
 -- Retort 1, Quadra Slam 1, Quadra Slice 1
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107bf0 else goto _107bec end
-	for i=1,13 do
-		showFrame(15)
-	end
-	for i=1,7 do
-		showFrame(15)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(15)
+		end
+	else
+		for i=1,7 do
+			showFrame(15)
+		end
 	end
 	playSound(0) panBasedOnSpriteY()
 	setTargetSprite(22, 22)
@@ -19569,12 +19293,14 @@ BattleAnimEffect[0]=BattleAnimEffect[7]:=||do
 end
 BattleAnimEffect[10]=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107c16 else goto _107c12 end
-	for i=1,13 do
-		showFrame(31)
-	end
-	for i=1,24 do
-		showFrame(31)
+	if magitekMode() then
+		for i=1,13 do
+			showFrame(31)
+		end
+	else
+		for i=1,24 do
+			showFrame(31)
+		end
 	end
 	moveThreadToAttackerThreadPos()
 	move(currentEnt, 4, 16)
@@ -19591,12 +19317,14 @@ BattleAnimEffect[10]=||do
 end
 BattleAnimEffect[11]=BattleAnimEffect[14]:=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107c38 else goto _107c34 end
-	for i=1,15 do
-		showFrame(31)
-	end
-	for i=1,8 do
-		showFrame(31)
+	if magitekMode() then
+		for i=1,15 do
+			showFrame(31)
+		end
+	else
+		for i=1,8 do
+			showFrame(31)
+		end
 	end
 	moveThreadToAttackerThreadPos()
 	move(currentEnt, 4, 16)
@@ -19613,12 +19341,14 @@ BattleAnimEffect[11]=BattleAnimEffect[14]:=||do
 end
 BattleAnimEffect[12]=BattleAnimEffect[13]:=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107c5a else goto _107c56 end
-	for i=1,17 do
-		showFrame(31)
-	end
-	for i=1,9 do
-		showFrame(31)
+	if magitekMode() then
+		for i=1,17 do
+			showFrame(31)
+		end
+	else
+		for i=1,9 do
+			showFrame(31)
+		end
 	end
 	moveThreadToAttackerThreadPos()
 	move(currentEnt, 7, 16)
@@ -19634,12 +19364,14 @@ BattleAnimEffect[12]=BattleAnimEffect[13]:=||do
 end
 BattleAnimEffect[53]=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107c7a else goto _107c76 end
-	for i=1,15 do
-		showFrame(31)
-	end
-	for i=1,8 do
-		showFrame(31)
+	if magitekMode() then
+		for i=1,15 do
+			showFrame(31)
+		end
+	else
+		for i=1,8 do
+			showFrame(31)
+		end
 	end
 	moveThreadToAttackerThreadPos()
 	move(currentEnt, 6, 9)
@@ -19654,12 +19386,14 @@ BattleAnimEffect[53]=||do
 end
 BattleAnimEffect[52]=||do
 	setSpeedAndAlign(0, 32)
-	if not magitekMode() then goto _107c9a else goto _107c96 end
-	for i=1,15 do
-		showFrame(31)
-	end
-	for i=1,8 do
-		showFrame(31)
+	if magitekMode() then
+		for i=1,15 do
+			showFrame(31)
+		end
+	else
+		for i=1,8 do
+			showFrame(31)
+		end
 	end
 	moveThreadToAttackerThreadPos()
 	move(currentEnt, 4, 16)
