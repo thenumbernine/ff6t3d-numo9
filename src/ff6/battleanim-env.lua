@@ -1,6 +1,9 @@
 local env = setmetatable({}, {__index=_G})
 setfenv(1, env)
 
+contextPerThread = {}
+ctx=||contextPerThread![coroutine.running()]
+
 -- what about when one of these overlaps with another battle anim not in this list?
 numThreadsForAnim = {
 	[0x7d] = 3,
@@ -33,26 +36,70 @@ numThreadsForAnim = {
 }
 
 -- how to do this ... same as monster battle scripts? ctx() obj?
-threadIndex=0	-- use this
-gotoForThread=|...|do end	-- instead of this
-
-attackerIndex=0	-- use this
-gotoForAttacker=|...|do end	-- instead of this
-
-targetIndex=0
-gotoForTarget=|...|do end
-
-battleTypeTest=||0	--0==normal, 1==backOrSide34, 2==pincerOrSide12
-gotoForBattleType=|normalCB, backOrSide34CB, pincerOrSide12CB|do end
-
-swdTechHitIndex=0
-gotoForSwdtechHit=|...|do end
 
 jumpStep=||do end
 
 setSpeedAndAlign=|speed, align|do end
 
-showFrame=|cmd|do end
+local matpush = require 'numo9.matstack'.push
+local matpop = require 'numo9.matstack'.pop
+local Lights = require 'numo9.lights'
+showFrame=|frameIndex|do
+	frameIndex += ctx().frameIndexOffset
+
+	local client = ctx().client
+	local animeffect = ctx().animeffect
+
+	local effect = animeffect.effect
+	local view = client.view
+
+	local x,y,z = ctx().ent.pos:unpack()
+
+	for i=1,effect.animSpeed do
+--print('...drawing animFrame', frameIndex, 'screenFrame', i)
+		local pushHD2DFlags = peek(ramaddr'HD2DFlags')
+		poke(ramaddr'HD2DFlags', 0)
+		matpush()
+		mattrans(x,y,z)
+		matscale(
+			view.spriteZoomScale,
+			view.spriteZoomScale,
+			view.spriteZoomScale
+		)
+		matrot(math.rad(view.angle + 90), 0, 0, 1)
+		matrot(-math.rad(view.tiltUpAngle), 1, 0, 0)
+		-- right-align with sprite
+		-- TODO what about sprite flip?
+		-- TODO figure out alignment with flip and with our weird billboard coordinate system
+		mattrans(
+			-2 + ctx().billboardXOfs,
+			-effect.height,
+			.1
+		)
+
+-- fire sprite: offset 26 back...
+
+		matscale(1/16, 1/16, 1/16)
+		local result = animeffect:draw(frameIndex)
+--print('drawBattleAnim', animeffect.effectNo, frameIndex, 'result', result)
+		matpop()
+		poke(ramaddr'HD2DFlags', pushHD2DFlags)
+
+		-- also add a light or something?
+		-- but only if it's not daytime?
+		if not client.useSunlight then
+			Lights.makePointLight(x, y, z - 3)
+		end
+
+		yield()
+	end
+end
+
+-- is 'ent' ever nto ctx().ent ?
+move=|ent, dir, dist|do
+	ctx().billboardXOfs = dist/16
+end
+
 use8x8BG1Tiles=||do end
 quadraSlamSlice=||do end
 clearPosOffset=||do end
@@ -186,7 +233,6 @@ playSoundChing=||do end
 panCenter=||do end
 setAttackerSprite=|l,r|do end
 setTargetSprite=|l,r|do end
-move=|ent, dir, dist|do end
 setAnimSpeed=|speed|do end
 moveToAttacker_84=||do end
 showFrameAndJumpFwdWithWeapon=|arg|do end
@@ -298,7 +344,6 @@ moveRandomly=|dx,dy|do end
 setBGScreenPos=|arg|do end
 moveToPolar=|r,theta|do end
 endScript=||do end
-
-BattleAnimEffect = {}
+setThreadLayer=||do end
 
 return env

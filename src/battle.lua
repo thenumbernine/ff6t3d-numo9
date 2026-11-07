@@ -1661,7 +1661,7 @@ Battle.useItemOnTile = |:, skillInst| do
 			:mapi(|client|
 				client:fork(||do
 					for _,hitEnt in ipairs(hitEnts) do
-						skillInst.item.useBattleAnim:run(client, hitEnt.pos:unpack())
+						skillInst.item.useBattleAnim:run(client, hitEnt)
 						sleep(.5)
 					end
 				end)
@@ -1696,15 +1696,11 @@ testBattleAnim=|i|do
 			client.drawThreads:remove(th)
 		end
 	end
-	local battleAnim = require 'battleanims'[i]
-	if not battleAnim then return end
+	local battleAnim = require 'battleanims'![i]
 	battleAnimThreads = battle.ents:mapi(|e|
 		client:fork(||do
 			while true do
-				battleAnim:run(
-					client,
-					e.pos:unpack()
-				)
+				battleAnim:run(client, e)
 				sleep(.5)
 			end
 		end)

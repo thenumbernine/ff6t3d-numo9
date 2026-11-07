@@ -83,7 +83,7 @@ Spell.runAnim=|:, args|do
 		-- TODO how to get spell battle animation
 		-- TODO link spells to their anim data beforehand?
 		-- TODO extract anim data to tables beforehand?
-		self.battleAnim:run(args.client, hitEnt.pos:unpack())
+		self.battleAnim:run(args.client, hitEnt)
 
 		-- wait half a second or so between animations per ent
 		sleep(.5)
