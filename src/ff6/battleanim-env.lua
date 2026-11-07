@@ -43,15 +43,15 @@ jumpStep=||do end
 
 setSpeedAndAlign=|animSpeed, imageAlignment|do
 --print('setSpeedAndAlign', animSpeed, imageAlignment)
-	ctx().animSpeed = 1 + (0xf & (animSpeed >> 4))
+	ctx().animSpeed = 8 - (7 & (animSpeed >> 4))
 	ctx().imageAlignment = 7 & (imageAlignment >> 5)
 	yield()
 end
 
 -- TODO mapping from speed to frame-delay
 setAnimSpeed=|animSpeed|do
-	-- TODO remapping
-	ctx().animSpeed = animSpeed
+	-- already mapped to 1 + (7 & animSpeed)
+	ctx().animSpeed = 8 - (7 & (animSpeed-1))
 end
 
 magitekMode=||do
