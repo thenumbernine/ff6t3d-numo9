@@ -11,7 +11,7 @@
 -- editVoxelmap.voxelmapBlobIndex = 28
 -- editVoxelmap.sheetBlobIndex = 31
 -- editVoxelmap.paletteBlobIndex = 66
--- archive.paletteForSheet = {18,18,18,18,18, 18,18,18,0,1,   2,20,21,22,23, 24,25,26,27,28,  29,3,3,3,3, 3,3,3,11,12,  14,13,15,16,17}
+-- archive.paletteForSheet = {19,19,19,19,19, 19,19,19,19,19, 19,0,2,3,21, 22,23,24,25,26, 27,28,29,30,4, 4,4,4,4,4, 4,12,13,15,20, 16,17,18}
 -- codeBlobFormat = plain-lua
 
 require 'main'

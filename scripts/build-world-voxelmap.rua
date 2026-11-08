@@ -170,7 +170,7 @@ for _,k in ipairs{
 	genForTile[k].alt = || 0
 end
 
--- trees
+-- forest tiles ... I think coincides with forest-by-props above
 for _,k in ipairs{
 	tc4(13,3), tc4(14,3), tc4(15,3),
 	tc4(13,4), tc4(14,4), tc4(15,4),
@@ -179,17 +179,28 @@ for _,k in ipairs{
 	genForTile[k].alt = || 1
 end
 
--- trees
-genForTile[tc4(9,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x6fc6}
-genForTile[tc4(10,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x80006fc6}
-genForTile[tc4(11,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x6fc6}
-genForTile[tc4(12,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x80006fc6}
-genForTile[tc4(9,4)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x73c6}
-genForTile[tc4(10,4)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x800073c6}
+-- [[ trees
+genForTile[tc4( 9,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x88006fc6}
+genForTile[tc4(10,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x08006fc6}
+genForTile[tc4(11,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x88006fc6}
+genForTile[tc4(12,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x08006fc6}
+genForTile[tc4( 9,4)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x880073c6}
+genForTile[tc4(10,4)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x080073c6}
+genForTile[tc4(11,5)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x880073c6}
+genForTile[tc4(12,5)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x080073c6}
 genForTile[tc4(11,4)] = { alt = || 0, gen = || voxels.grass }
 genForTile[tc4(12,4)] = { alt = || 0, gen = || voxels.grass }
-genForTile[tc4(11,5)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x73c6}
-genForTile[tc4(12,5)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x800073c6}
+--]]
+--[[ trees but keeping the ground (so I can preview and align tree billboard bases with the tiles tree bases)
+genForTile[tc4( 9,3)] = { alt = || 1, gen = |k| k==1 and 0x88006fc6}
+genForTile[tc4(10,3)] = { alt = || 1, gen = |k| k==1 and 0x08006fc6}
+genForTile[tc4(11,3)] = { alt = || 1, gen = |k| k==1 and 0x88006fc6}
+genForTile[tc4(12,3)] = { alt = || 1, gen = |k| k==1 and 0x08006fc6}
+genForTile[tc4( 9,4)] = { alt = || 1, gen = |k| k==1 and 0x880073c6}
+genForTile[tc4(10,4)] = { alt = || 1, gen = |k| k==1 and 0x080073c6}
+genForTile[tc4(11,5)] = { alt = || 1, gen = |k| k==1 and 0x880073c6}
+genForTile[tc4(12,5)] = { alt = || 1, gen = |k| k==1 and 0x080073c6}
+--]]
 
 -- caves
 for _,k in ipairs{tc4(1,4), tc4(3,4)} do
@@ -257,41 +268,30 @@ genForTile[tc4(5,4)] = {
 	gen = |k| k == 0 and voxels.grass or 0x5000090a,
 }
 
--- grass figaro
-genForTile[tc4(7,9)] = {
-	alt = || 2,
-	gen = |k| (({voxels.grass, 0x00002b8a, 0x84002b4a})[k+1]),
-}
-genForTile[tc4(7,10)] = {
-	alt = || 2,
-	gen = |k| (({voxels.grass, 0x0c002b8a, 0x04002b4a})[k+1]),
-}
-genForTile[tc4(8,9)] = {
-	alt = || 2,
-	gen = |k| (({voxels.grass, 0x04002b8a, 0x08002b4a})[k+1]),
-}
-genForTile[tc4(8,10)] = {
-	alt = || 2,
-	gen = |k| (({voxels.grass, 0x08002b8a, 0x88002b4a})[k+1]),
-}
-
--- desert figaro
-genForTile[tc4(7,3)] = {
-	alt = || 2,
-	gen = |k| (({voxels.desert, 0x00002b8a, 0x84002b4a})[k+1]),
-}
-genForTile[tc4(7,4)] = {
-	alt = || 2,
-	gen = |k| (({voxels.desert, 0x0c002b8a, 0x04002b4a})[k+1]),
-}
-genForTile[tc4(8,3)] = {
-	alt = || 2,
-	gen = |k| (({voxels.desert, 0x04002b8a, 0x08002b4a})[k+1]),
-}
-genForTile[tc4(8,4)] = {
-	alt = || 2,
-	gen = |k| (({voxels.desert, 0x08002b8a, 0x88002b4a})[k+1]),
-}
+for _,info in ipairs{
+	{x=7, y=9, ground=voxels.grass},	-- doma (grass castle #1)
+	{x=7, y=3, ground=voxels.desert},	-- figaro (desert castle #1)
+} do
+	local x = info.x
+	local y = info.y
+	local ground = info.ground
+	genForTile[tc4(x,y+1)] = {
+		alt = || 2,
+		gen = |k| (({ground, 0x88002b88, 0x88002b48})[k+1]),
+	}
+	genForTile[tc4(x+1,y+1)] = {
+		alt = || 2,
+		gen = |k| (({ground, 0x0c002b8a, 0x0c002b4a})[k+1]),
+	}
+	genForTile[tc4(x,y)] = {
+		alt = || 2,
+		gen = |k| (({ground, 0x8c002b88, 0x8c002b48})[k+1]),
+	}
+	genForTile[tc4(x+1,y)] = {
+		alt = || 2,
+		gen = |k| (({ground, 0x08002b8a, 0x08002b4a})[k+1]),
+	}
+end
 
 -- TODO vector
 
