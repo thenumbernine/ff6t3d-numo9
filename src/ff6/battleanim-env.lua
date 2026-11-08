@@ -129,7 +129,7 @@ showFrame=|frameIndex|do
 		x,y,z = ctxObj.ent.pos:unpack()
 	end
 
-	for i=1,ctxObj.animSpeed*baseFrameDelay do
+	do--for i=1,ctxObj.animSpeed*baseFrameDelay do
 --print('...drawing animFrame', frameIndex, 'screenFrame', i)
 		local pushHD2DFlags = peek(ramaddr'HD2DFlags')
 		poke(ramaddr'HD2DFlags', 0)

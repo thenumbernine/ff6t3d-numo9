@@ -320,6 +320,140 @@ local equipmentClassName = table{
 	'armor',
 }
 
+--[[
+at rom address 0x110040:
+from everything8215/ff6/src/btlgfx/anim_cmd.asm
+bits 0-3 = throw animation:
+	0	= 312: THROW_THICK_KNIFE
+	1	= 313: THROW_THIN_KNIFE
+	2	= 314: THROW_SWORD
+	3	= 315: THROW_KATANA
+	4	= 316: THROW_ROD
+	5	= 317: THROW_SPEAR
+	6	= 318: THROW_HAWK_EYE
+	7	= 319: THROW_ARISE
+	8	= 320: THROW_FIRE_SKEAN
+	9	= 321: THROW_WATER_EDGE
+	10	= 322: THROW_BOLT_EDGE
+	11	= 323: THROW_INVIZ_EDGE
+	12	= 324: THROW_SHADOW_EDGE
+	13	= 325: THROW_FULL_MOON
+	14	= 326: THROW_BOOMERANG
+	15	= 327: THROW_UNUSED
+bits 4-6 = jump animation:
+	0	= 311: JUMP_UNUSED
+	1	= 304: JUMP_THICK_KNIFE
+	2	= 305: JUMP_THIN_KNIFE
+	3	= 306: JUMP_SWORD
+	4	= 307: JUMP_KATANA
+	5	= 308: JUMP_ROD
+	6	= 309: JUMP_SPEAR
+	7	= 310: JUMP_HAWK_EYE
+bit 7 = use fight animation when thrown
+--]]
+local itemJumpThrow = {
+	-- -1 == unarmed
+	[0]=33,	-- == 0x21.  for item 0 = dirk , etc items
+	[1]=33,
+	[2]=33,
+	[3]=33,
+	[4]=33,
+	[5]=33,
+	[6]=33,
+	[7]=16,
+	[8]=16,
+	[9]=33,
+	[10]=16,
+	[11]=16,
+	[12]=33,
+	[13]=16,
+	[14]=16,
+	[15]=16,
+	[16]=16,
+	[17]=16,
+	[18]=67,
+	[19]=33,
+	[20]=16,
+	[21]=33,
+	[22]=67,
+	[23]=50,
+	[24]=50,
+	[25]=50,
+	[26]=50,
+	[27]=67,
+	[28]=16,
+	[29]=101,
+	[30]=101,
+	[31]=101,
+	[32]=101,
+	[33]=101,
+	[34]=101,
+	[35]=101,
+	[36]=101,
+	[37]=33,
+	[38]=33,
+	[39]=33,
+	[40]=33,
+	[41]=33,
+	[42]=33,
+	[43]=33,
+	[44]=33,
+	[45]=33,
+	[46]=33,
+	[47]=67,
+	[48]=67,
+	[49]=67,
+	[50]=67,
+	[51]=84,
+	[52]=84,
+	[53]=84,
+	[54]=84,
+	[55]=84,
+	[56]=84,
+	[57]=84,
+	[58]=84,
+	[59]=84,
+	[60]=84,
+	[61]=1,
+	[62]=1,
+	[63]=1,
+	[64]=1,
+	[65]=129,
+	[66]=129,
+	[67]=129,
+	[68]=1,
+	[69]=13,
+	[70]=13,
+	[71]=14,
+	[72]=13,
+	[73]=118,
+	[74]=1,
+	[75]=118,
+	[76]=14,
+	[77]=129,
+	[78]=129,
+	[79]=129,
+	[80]=129,
+	[81]=129,
+	[82]=129,
+	[83]=1,
+	[84]=1,
+	[85]=1,
+	[86]=1,
+	[87]=1,
+	[88]=1,
+	[89]=1,
+	[90]=16,
+	[91]=16,
+	[171]=8,
+	[172]=9,
+	[173]=10,
+	[174]=11,
+	[175]=12,
+	[256]=48,	-- wait or is this unarmed?
+}
+
+
 	-- first 14 chars jobs.
 local jobsForChars = require 'charstats'.jobsForChars
 local equipSection = makeFlagSection(
@@ -396,30 +530,23 @@ local items = table.mapi(require 'ff6.items', |item, indexPlus1| do
 
 	-- use in menu only? rename card, sleeping bag, tent
 	-- give them battleAnims
+	-- TODO check out everything8215/ff6/src/btlgfx/anim_cmd.asm ItemAnimPtrs array of 32 uint16's per item
 	if index >= 232 and index <= 254 then
 		item.useBattleAnim = battleAnims[index-232+337]
 	elseif index == 402 then
 		item.useBattleAnim = battleAnims[402]
 	end
 
---[[ throw?
-; 312: THROW_THICK_KNIFE
-; 313: THROW_THIN_KNIFE
-; 314: THROW_SWORD
-; 315: THROW_KATANA
-; 316: THROW_ROD
-; 317: THROW_SPEAR
-; 318: THROW_HAWK_EYE
-; 319: THROW_ARISE
-; 320: THROW_FIRE_SKEAN
-; 321: THROW_WATER_EDGE
-; 322: THROW_BOLT_EDGE
-; 323: THROW_INVIZ_EDGE
-; 324: THROW_SHADOW_EDGE
-; 325: THROW_FULL_MOON
-; 326: THROW_BOOMERANG
-; 327: THROW_UNUSED
---]]
+	local throwJump = itemJumpThrow[index] or 0
+
+	local throwAnimIndex = throwJump & 15
+	item.throwBattleAnim = battleAnims[312 + throwAnimIndex]
+
+	local jumpAnimIndex = (throwJump >> 4) & 7
+	item.jumpBattleAnim = battleAnims[304 + (7 & (jumpAnimIndex - 1))]
+
+	item.useAttackForThrowBattleAnim = 0 ~= 0x80 & throwJump
+
 	return item
 end)
 :append((require 'ff6.espers'))

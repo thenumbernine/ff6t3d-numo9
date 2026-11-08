@@ -713,7 +713,7 @@ Battle.chooseRandomAction = |:|do
 		-- TODO - formaize the requests actions make on tiles and lists
 		-- so they can be more easily automated
 
-		local skillInst = {ent = ent}
+		local skillInst = skillClass{ent = ent}
 
 		if skillInst.subskills then
 			local subskillClass = table.pickRandom(skillInst.subskills)
@@ -769,7 +769,7 @@ end
 			-- run1 is choosing subskills
 			-- run2 is choosing tile
 			-- run3 is handling any pre and post responses
-			self:run3(skillInst)
+			skillInst:run3()
 
 			-- this is coroutines' downfall:
 			-- if we call endTurn beforehand in any of those functions ... then we gotta check explicitly here
@@ -1335,6 +1335,10 @@ Battle.castSpellNow = |:,skillInst|do
 	ent:resetSeq()
 	ent:runAnim'waitForCast'
 	ent:runAnim'cast'
+
+	if skillInst.initBattleAnim then
+		skillInst.initBattleAnim:run(skillInst.client, skillInst.ent)
+	end
 
 	if not skillInst.noCost then
 		-- pay for spell

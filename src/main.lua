@@ -34,10 +34,11 @@ HD2DFlags_useDoF = 0x80
 HD2DFlags = 0xff
 
 -- these don't look so great at the moment:
-HD2DFlags &= ~4				-- disable SSAO
-HD2DFlags &= ~0x40			-- disable HDR
-HD2DFlags &= ~0x80			-- disable DoF
+HD2DFlags &= ~HD2DFlags_useSSAO		-- disable SSAO
+HD2DFlags &= ~HD2DFlags_useHDR		-- disable HDR
+HD2DFlags &= ~HD2DFlags_useDoF		-- disable DoF
 
+useFlushHD2D = true
 
 poke(ramaddr'voxelmapCullSideFlags', 0xff)
 pokef(ramaddr'dofFocalDist', 9)

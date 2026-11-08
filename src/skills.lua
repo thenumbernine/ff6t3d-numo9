@@ -8,6 +8,7 @@ local spells = require 'spells'
 -- spells defines dbgen.getSpell, so require after ...
 local getSpell = require 'dbgen'.getSpell
 local monsterStats = require'monsterstats'.monsterStats
+local battleAnims = require 'battleanims'
 
 
 local skills = table()
@@ -45,27 +46,34 @@ local canUseItemSkill = |:, skillClass, ent|
 
 -- spell-centric subskills
 
--- createSkillForSpellIndexes needs a job name for what job it looks up to see if its spells exist
-local createSkillForSpellIndexes = |actionName, spellInfo| Skill:subclass{
-	name = actionName,
-	type = 'command',
-	price = 200,
-	subskills = table(spellInfo):mapi(|info| do
-		local i, price = table.unpack(info)
-		if type(i) == 'string' then
-			i = (table.findi(spells, nil, |spell| spell.name == i)
-				or error("couldn't find spell "..i)
-			) - 1	-- findi is 1-based, skillForSpell is 0-based
-		end
-		local cl = skillForSpell[i]
-		if price then
-			cl = cl:subclass()
-			cl.price = price
-		end
-		return cl
-	end),
-	canUseSubSkill = |:, subskillClass, ent| ent:canUseSpell(subskillClass.spell),
-}
+--[[
+args:
+	actionName = name for primary skill
+	initBattleAnimIndex = play on running any of the spells
+	spellInfo = one per subskill
+		indexes are 0-based
+--]]
+local createSkillForSpellIndexes = |args|
+	Skill:subclass{
+		name = args!.actionName,
+		type = 'command',
+		price = 200,
+		subskills = table(args!.spellInfo):mapi(|info| do
+			local i, price = table.unpack(info)
+			if type(i) == 'string' then
+				i = (table.findi(spells, nil, |spell| spell.name == i)
+					or error("couldn't find spell "..i)
+				) - 1	-- findi is 1-based, skillForSpell is 0-based
+			end
+			local cl = skillForSpell[i]:subclass()
+			cl.price = price or cl.price
+			if args.initBattleAnimIndex then
+				cl.initBattleAnim = battleAnims![args.initBattleAnimIndex]
+			end
+			return cl
+		end),
+		canUseSubSkill = |:, subskillClass, ent| ent:canUseSpell(subskillClass.spell),
+	}
 
 local createJumpSkill = |name, numJumps, area, price| do
 	area ??= {0,1}
@@ -76,6 +84,13 @@ local createJumpSkill = |name, numJumps, area, price| do
 		getTargetRange = |:| {8,8},
 		getTargetArea = |:| area,
 		performSkill = |:| do
+
+			-- TODO play item.jumpBattleAnim
+			-- per-hand?
+			-- is it jumping or landing animation?
+			-- 280 == JUMP_CMD
+			battleAnims[280]:run(self.client, self.ent)
+
 			-- show jump anim
 			-- flag the ent as removed-from-battle (i.e. invincible and invisible)
 			self.ent:setAttribute'Jumping'
@@ -88,6 +103,25 @@ local createJumpSkill = |name, numJumps, area, price| do
 					-- TODO as part of the counter revamp, only run counters if we're standing next to them after the skill resolves
 					for i=1,numJumps do
 						local targetEnt = table.pickRandom(targetEnts)
+
+						local weapons = table()
+						weapons:insert(self.ent.equipLHand)
+						weapons:insert(self.ent.equipLHand)
+						if #weapons == 0 then
+							-- 279 == JUMP_UNARMED
+							battleAnims[279]:run(self.client, targetEnt)
+						else
+							for _,item in ipairs(weapons) do
+								item.jumpBattleAnim?:run(self.client, targetEnt)
+							end
+						end
+
+						-- TODO 298 = JUMP_CHAR_MISS
+
+						-- then there's:
+						-- 295 == JUMP_MONSTER_UP
+						-- 297 == JUMP_MONSTER_DOWN
+						-- 299 == JUMP_MONSTER_MISS
 
 						local skillInst = self:clone()
 						skillInst.tile = targetEnt.standPos:clone()
@@ -123,13 +157,21 @@ skills:insert(Skill:subclass{
 skills:insert(Skill:subclass{	-- always allow defend?
 	name = 'Defend',
 	type = 'command',
-	run1 = ||do end,	-- no subskills
-	run2 = ||do end,	-- no tiles
-	run3 = ||do end,	-- no pre-post response?
+	run1 = |:, args|do
+		self:run2(args)
+	end,			-- no subskills
+	run2 = |:, args|do
+		self:run3()
+		args.done()
+	end,			-- no tiles
+	run3 = |:|do
+		self:performSkill()
+	end,	-- no pre-post response?
 	-- run = set 'Defending' attribute
 	performSkill =|:|do
-		self.ent.isDefending = true
-		self.ent.seq = 'ready'
+		local ent = self!.ent
+		ent.isDefending = true
+		ent.seq = 'ready'
 	end,
 })
 
@@ -160,51 +202,52 @@ skills:insert(Skill:subclass{
 	price = 100,
 	subskills = table{
 		-- FF6 useInBattle and useInMenu:
-		{"Tonic",				30},	-- 232 FFT Potion
-		{"Dried Meat",			100},	-- 254
-		{"Potion",				200},	-- 233 FFT Hi-Potion
-		{"X-Potion",			300},	-- 234 FFT X-Potion
-		{"Tincture",			300},	-- 235 FFT Ether
-		{"Ether",				400},	-- 236 FFT Hi-Ether
-		{"X-Ether",				800},	-- 237
-		{"Elixir",				900},	-- 238 FFT Elixir
-		{"Antidote",			70},	-- 242 FFT Antidote
-		{"Eyedrop",				80},	-- 243 FFT Eye Drop
-		{"Echo Screen",			120},	-- 251 FFT Echo Grass
-		{"Green Cherry",		200},	-- 248 FFT Maiden's Kiss
-		{"Soft",				250},	-- 244 FFT Soft
-		{"Revivify",			400},	-- 241 FFT Holy Water
-		{"Remedy",				700},	-- 245 FFT Remedy
-		{"Fenix Down",			90},	-- 240 FFT Phoenix Down
-		{"Warp Stone",			500},	-- 253
+		{itemName="Tonic",				price=30},		-- 232 FFT Potion
+		{itemName="Dried Meat",			price=100},		-- 254
+		{itemName="Potion",				price=200},		-- 233 FFT Hi-Potion
+		{itemName="X-Potion",			price=300},		-- 234 FFT X-Potion
+		{itemName="Tincture",			price=300},		-- 235 FFT Ether
+		{itemName="Ether",				price=400},		-- 236 FFT Hi-Ether
+		{itemName="X-Ether",			price=800},		-- 237
+		{itemName="Elixir",				price=900},		-- 238 FFT Elixir
+		{itemName="Antidote",			price=70},		-- 242 FFT Antidote
+		{itemName="Eyedrop",			price=80},		-- 243 FFT Eye Drop
+		{itemName="Echo Screen",		price=120},		-- 251 FFT Echo Grass
+		{itemName="Green Cherry",		price=200},		-- 248 FFT Maiden's Kiss
+		{itemName="Soft",				price=250},		-- 244 FFT Soft
+		{itemName="Revivify",			price=400},		-- 241 FFT Holy Water
+		{itemName="Remedy",				price=700},		-- 245 FFT Remedy
+		{itemName="Fenix Down",			price=90},		-- 240 FFT Phoenix Down
+		{itemName="Warp Stone",			price=500},		-- 253
 		-- FF6 useInBattle but not useInMenu
-		{"Megalixir",			1000},	-- 239
-		{"Magicite",			1000},	-- 249
-		{"Super Ball",			500},	-- 250
-		{"Smoke Bomb",			500},	-- 252
+		{itemName="Megalixir",			price=1000},	-- 239
+		{itemName="Magicite",			price=1000},	-- 249
+		{itemName="Super Ball",			price=500},		-- 250
+		{itemName="Smoke Bomb",			price=500},		-- 252
 		--[[ for these, instead of making them an Item usable skill,
 		-- make them menu items that consume to teach their respective use-in-battle skill
-		{"🪄Fire Rod",			300},	-- 53 FFT has cast-on-attack.  It doesn't let you use-to-cast, it just has % chance to cast on attack ...
-		{"🪄Ice Rod",			300},	-- 54
-		{"🪄Thunder Rod",		300},	-- 55
-		{"🪄Poison Rod",		500},	-- 56 ... consume to learn "Poison" ?
-		{"🪄Pearl Rod",			500},	-- 57 ... consume to learn "Pearl" ?
-		{"🪄Gravity Rod",		500},	-- 58 ... consume to learn "Quartr" ?
-		{"🛡️Flame Shld",		300},	-- 96 ... consume to learn "Fire 2" ?
-		{"🛡️Ice Shld",			100},	-- 97 ... consume to learn "Ice 2" ?
-		{"🛡️Thunder Shld",		100},	-- 98 ... consume to learn "Bolt 2" ?
+		{itemName="🪄Fire Rod",			price=300},		-- 53 FFT has cast-on-attack.  It doesn't let you use-to-cast, it just has % chance to cast on attack ...
+		{itemName="🪄Ice Rod",			price=300},		-- 54
+		{itemName="🪄Thunder Rod",		price=300},		-- 55
+		{itemName="🪄Poison Rod",		price=500},		-- 56 ... consume to learn "Poison" ?
+		{itemName="🪄Pearl Rod",		price=500},		-- 57 ... consume to learn "Pearl" ?
+		{itemName="🪄Gravity Rod",		price=500},		-- 58 ... consume to learn "Quartr" ?
+		{itemName="🛡️Flame Shld",		price=300},		-- 96 ... consume to learn "Fire 2" ?
+		{itemName="🛡️Ice Shld",			price=100},		-- 97 ... consume to learn "Ice 2" ?
+		{itemName="🛡️Thunder Shld",		price=100},		-- 98 ... consume to learn "Bolt 2" ?
 		--]]
 	}:mapi(|info| do
-		local item = items![info[1]]
-		local price = info[2]
+		local item = items![info.itemName]
 		return ItemSkill:subclass{
 			name = item.displayName,
 			item = item,
 			type = 'command',
-			price = price,
+			-- don't need battleAnim here, it is in item.useBattleAnim
+			price = info.price,
 			getTargetRange = |:| {1,99},
 			performSkill = |:| do
 				self.ent:runAnim'handsup'
+
 				if self.ent.army.client:removeItem(item) then
 					self.battle:useItemOnTile(self)
 				else
@@ -290,253 +333,302 @@ for i,spell in ipairs(spells) do
 	end
 end
 
--- createSkillForSpellIndexes spell indexes are 0-based
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'Black Magic',
+	initBattleAnimIndex = 284, -- BLACK_MAGIC
+	spellInfo = {
+		{"🔴Fire",		50},		-- 0
+		{"🔴Fire 2",	200},		-- 5
+		{"🔴Fire 3",	480},		-- 9
+		-- Fire 4?
+		{"🔴Bolt",		50},		-- 2
+		{"🔴Bolt 2",	200},		-- 7
+		{"🔴Bolt 3",	480},	-- 11
+		-- Bolt 4?
+		{"🔴Ice",		50},		-- 1
+		{"🔴Ice 2",		200},		-- 6
+		{"🔴Ice 3",		480},		-- 10
+		-- Ice 4?
+		{"🔴Poison",	150},		-- 3
+		{"🔵Imp",		500},		-- 35
+		{"🔴Doom",		600},		-- 13
+		{"🔴Flare",		900},		-- 15
+	}
+})
 
--- TODO Imp should go in BlackMage (not grey magic or wherever)
-skills:insert(createSkillForSpellIndexes('Black Magic', {
-	{"🔴Fire",		50},		-- 0
-	{"🔴Fire 2",	200},		-- 5
-	{"🔴Fire 3",	480},		-- 9
-	-- Fire 4?
-	{"🔴Bolt",		50},		-- 2
-	{"🔴Bolt 2",	200},		-- 7
-	{"🔴Bolt 3",	480},	-- 11
-	-- Bolt 4?
-	{"🔴Ice",		50},		-- 1
-	{"🔴Ice 2",		200},		-- 6
-	{"🔴Ice 3",		480},		-- 10
-	-- Ice 4?
-	{"🔴Poison",	150},		-- 3
-	{"🔵Imp",		500},		-- 35
-	{"🔴Doom",		600},		-- 13
-	{"🔴Flare",		900},		-- 15
-}))
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'Dimension Magic',
+	initBattleAnimIndex = 286, -- SUMMON
+	spellInfo = {
+		-- "Dimension Magic" in FFT:
+		{"🔴Bio",		1000},		-- 8	... FFT, not playable jobs, and there's no JP assoc with this
+		{"🔴Meteor",	1500},		-- 19
+		{"🔴X-Zone",	2000},		-- 18	... not FFT
+		{"🔴Merton",	2000},		-- 23
+		{"🔴W Wind",	3000},		-- 22
+		{"🔴Quake",		3000},		-- 21
+		{"🔴Ultima",	5000},		-- 20	... in FFT this spell is contagious, you learn it by being targeted with it
+		-- add some worse stuff?  "Fallen One" "Evil Toot" etc?
+	}
+})
 
-skills:insert(createSkillForSpellIndexes('Dimension Magic', {
-	-- "Dimension Magic" in FFT:
-	{"🔴Bio",		1000},		-- 8	... FFT, not playable jobs, and there's no JP assoc with this
-	{"🔴Meteor",	1500},		-- 19
-	{"🔴X-Zone",	2000},		-- 18	... not FFT
-	{"🔴Merton",	2000},		-- 23
-	{"🔴W Wind",	3000},		-- 22
-	{"🔴Quake",		3000},		-- 21
-	{"🔴Ultima",	5000},		-- 20	... in FFT this spell is contagious, you learn it by being targeted with it
-	-- add some worse stuff?  "Fallen One" "Evil Toot" etc?
-}))
-
-skills:insert(createSkillForSpellIndexes('Grey Magic', {
-	{"Flash",		200},			-- 126 ... er ... same as "Blind 2"?
-	{"🔵Osmose",	200},	-- 41
-	{"🔴Drain",		350},	-- 4
-	-- Faith up
-	-- Faith down
-	{"ChokeSmoke",	300},	-- 166 ... Zombie ... ChokeSmoke (can target dead)? Soul Out (cannot target dead)?
-	{"🔵Mute",		170},	-- 27
-	{"🔵Bserk",		300},	-- 33
-	{"🔵Muddle",	400},	-- 30
-	{"🔵Dispel",	700},	-- 44
-	-- Paralyze, i.e. Dont-Act
-	{"🔵Sleep",		350},	-- 29
-	{"🔴Break",		580},	-- 12
-	{"🔵Vanish",	500},	-- 38	... is there no spell in FFT that does this?
-	{"🔵Rasp",		100},	-- 26	.. same?
-}))
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'Grey Magic',
+	initBattleAnimIndex = 284, -- BLACK_MAGIC
+	spellInfo = {
+		{"Flash",		200},			-- 126 ... er ... same as "Blind 2"?
+		{"🔵Osmose",	200},	-- 41
+		{"🔴Drain",		350},	-- 4
+		-- Faith up
+		-- Faith down
+		{"ChokeSmoke",	300},	-- 166 ... Zombie ... ChokeSmoke (can target dead)? Soul Out (cannot target dead)?
+		{"🔵Mute",		170},	-- 27
+		{"🔵Bserk",		300},	-- 33
+		{"🔵Muddle",	400},	-- 30
+		{"🔵Dispel",	700},	-- 44
+		-- Paralyze, i.e. Dont-Act
+		{"🔵Sleep",		350},	-- 29
+		{"🔴Break",		580},	-- 12
+		{"🔵Vanish",	500},	-- 38	... is there no spell in FFT that does this?
+		{"🔵Rasp",		100},	-- 26	.. same?
+	}
+})
 
 -- TODO demi,quartr, (west wind?) should go into Time Magic (not black magic)
-skills:insert(createSkillForSpellIndexes('Time Magic', {
-	{"🔵Haste",		100},	-- 31
-	{"🔵Haste2",	550},	-- 39
-	{"🔵Slow",		80},	-- 25
-	{"🔵Slow 2",	520},	-- 40
-	{"🔵Stop",		330},	-- 32
-	-- Don't Move
-	{"🔵Float",		200},	-- 34
-	{"🔵Rflect",	300},	-- 36
-	{"🔵Quick",		800},	-- 43
-	{"🔴Demi",		250},	-- 16
-	{"🔴Quartr",	550},	-- 17
-	{"🔴Meteor",	1500},	-- 19
-	{"🔵Warp",		600},	-- 42	-- FF6 only... wait is this equivalent with Teleport?
-}))
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'Time Magic',
+	initBattleAnimIndex = 284, -- BLACK_MAGIC
+	spellInfo = {
+		{"🔵Haste",		100},	-- 31
+		{"🔵Haste2",	550},	-- 39
+		{"🔵Slow",		80},	-- 25
+		{"🔵Slow 2",	520},	-- 40
+		{"🔵Stop",		330},	-- 32
+		-- Don't Move
+		{"🔵Float",		200},	-- 34
+		{"🔵Rflect",	300},	-- 36
+		{"🔵Quick",		800},	-- 43
+		{"🔴Demi",		250},	-- 16
+		{"🔴Quartr",	550},	-- 17
+		{"🔴Meteor",	1500},	-- 19
+		{"🔵Warp",		600},	-- 42	-- FF6 only... wait is this equivalent with Teleport?
+	}
+})
 
-skills:insert(createSkillForSpellIndexes('White Magic', {
-	{"⚪Cure",		50},	-- 45
-	{"⚪Cure 2",	180},	-- 46
-	{"⚪Cure 3",	400},	-- 47
-	-- Cure 4?
-	{"⚪Life",		180},	-- 48
-	{"⚪Life 2",	500},	-- 49
-	{"⚪Life 3",	800},	-- 53
-	{"⚪Regen",		300},	-- 52
-	{"🔵Safe",		70},	-- 28 aka Protect
-	-- Safe 2? aka Protect 2? protect-on-all?
-	{"🔵Shell",		70},	-- 37
-	-- shell 2? shell-on-all?
-	-- wall?
-	{"⚪Antdot",	280},	-- 50 aka Esuna
-	{"⚪Remedy",	400},	-- 51	not in FFT?
-	{"🔴Pearl",		600},	-- 14	"Holy"
-	--{"🔵Scan",		10},	-- 24	--FF6 only ... really for TRPG, this shouldn't be a skill...
-}))
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'White Magic',
+	initBattleAnimIndex = 285, -- WHITE_MAGIC
+	spellInfo = {
+		{"⚪Cure",		50},	-- 45
+		{"⚪Cure 2",	180},	-- 46
+		{"⚪Cure 3",	400},	-- 47
+		-- Cure 4?
+		{"⚪Life",		180},	-- 48
+		{"⚪Life 2",	500},	-- 49
+		{"⚪Life 3",	800},	-- 53
+		{"⚪Regen",		300},	-- 52
+		{"🔵Safe",		70},	-- 28 aka Protect
+		-- Safe 2? aka Protect 2? protect-on-all?
+		{"🔵Shell",		70},	-- 37
+		-- shell 2? shell-on-all?
+		-- wall?
+		{"⚪Antdot",	280},	-- 50 aka Esuna
+		{"⚪Remedy",	400},	-- 51	not in FFT?
+		{"🔴Pearl",		600},	-- 14	"Holy"
+		--{"🔵Scan",		10},	-- 24	--FF6 only ... really for TRPG, this shouldn't be a skill...
+	}
+})
 
 -- should I make this like FFT Samurai where you need the sword to do the skill?
-skills:insert(createSkillForSpellIndexes('SwdTech', {
-	{"Dispatch",		100},	-- 85 ... Ashura ... wait is 85 also "Joker Doom" ?
-	{"Retort",			200},	-- 86 ... Kotetsu
-	{"Slash",			300},	-- 87 ... Forged
-	{"Quadra Slam",		400},	-- 88 ... Tempest
-	{"Empowerer",		500},	-- 89 ... Murasame
-	{"Stunner",			600},	-- 90 ... Aura
-	{"Quadra Slice",	700},	-- 91 ... Strato
-	{"Cleave",			800},	-- 92 ... Sky Render
-}))
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'SwdTech',
+	initBattleAnimIndex = 290, -- BUSHIDO
+	spellInfo = {
+		{"Dispatch",		100},	-- 85 ... Ashura ... wait is 85 also "Joker Doom" ?
+		{"Retort",			200},	-- 86 ... Kotetsu
+		{"Slash",			300},	-- 87 ... Forged
+		{"Quadra Slam",		400},	-- 88 ... Tempest
+		{"Empowerer",		500},	-- 89 ... Murasame
+		{"Stunner",			600},	-- 90 ... Aura
+		{"Quadra Slice",	700},	-- 91 ... Strato
+		{"Cleave",			800},	-- 92 ... Sky Render
+	}
+})
 
-skills:insert(createSkillForSpellIndexes('Blitz', {
-	{"Pummel",			150},	-- 93
-	{"AuraBolt",		300},	-- 94
-	{"Suplex",			300},	-- 95
-	{"Fire Dance",		500},	-- 96
-	{"Mantra",			500},	-- 97
-	{"Air Blade",		800},	-- 98
-	{"Spiraler",		600},	-- 99
-	{"Bum Rush",		1200},	-- 100
-}))
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'Blitz',
+	initBattleAnimIndex = 291, -- BLITZ
+	spellInfo = {
+		{"Pummel",			150},	-- 93
+		{"AuraBolt",		300},	-- 94
+		{"Suplex",			300},	-- 95
+		{"Fire Dance",		500},	-- 96
+		{"Mantra",			500},	-- 97
+		{"Air Blade",		800},	-- 98
+		{"Spiraler",		600},	-- 99
+		{"Bum Rush",		1200},	-- 100
+	}
+})
 
-skills:insert(createSkillForSpellIndexes('Blue Magic', {
-	{"Condemned",		100},	-- 139
-	{"Roulette",		100},	-- 140
-	{"CleanSweep",		100},	-- 141
-	{"Aqua Rake",		100},	-- 142
-	{"Aero",			100},	-- 143
-	{"Blow Fish",		100},	-- 144
-	{"Big Guard",		100},	-- 145
-	{"Revenge",			100},	-- 146
-	{"Pearl Wind",		100},	-- 147
-	{"L.5 Doom",		100},	-- 148 -- \
-	{"L.4 Flare",		100},	-- 149
-	{"L.3 Muddle",		100},	-- 150     calculator?
-	{"Reflect???",		100},	-- 151
-	{"L? Pearl",		100},	-- 152 -- /
-	{"Step Mine",		100},	-- 153
-	{"ForceField",		100},	-- 154
-	{"Dischord",		100},	-- 155
-	{"Sour Mouth",		100},	-- 156
-	{"Pep Up",			100},	-- 157
-	{"Rippler",			100},	-- 158
-	{"Stone",			100},	-- 159
-	{"Quasar",			100},	-- 160
-	{"GrandTrain",		100},	-- 161
-	{"Exploder",		100},	-- 162
-}))
-skills:insert(createSkillForSpellIndexes('Luck', {
-	{"Lagomorph",		50},	-- 254
-	{"Chocobop",		100},	-- 127
-	{"7-Flush",			200},	-- 129
-	{"H-Bomb",			500},	-- 128
-	{"Sun Flare",		700},	-- 67 ... Bahamut summon...
-	--TODO "Summon" i.e. random summon...
-	--TODO Joker Doom ... but that shares an attack # with "Dispatch" ...
-}))
-skills:insert(createSkillForSpellIndexes('Geomancy', {
-	-- wind song
-	{"Wind Slash",		100},	-- 101
-	{"Sun Bath",		100},	-- 102
-	{"Plasma",			100},	-- 112
-	{"Cokatrice",		100},	-- 117
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'Blue Magic',
+	initBattleAnimIndex = 287,	-- LORE
+	spellInfo = {
+		{"Condemned",		100},	-- 139
+		{"Roulette",		100},	-- 140
+		{"CleanSweep",		100},	-- 141
+		{"Aqua Rake",		100},	-- 142
+		{"Aero",			100},	-- 143
+		{"Blow Fish",		100},	-- 144
+		{"Big Guard",		100},	-- 145
+		{"Revenge",			100},	-- 146
+		{"Pearl Wind",		100},	-- 147
+		{"L.5 Doom",		100},	-- 148 -- \
+		{"L.4 Flare",		100},	-- 149
+		{"L.3 Muddle",		100},	-- 150     calculator?
+		{"Reflect???",		100},	-- 151
+		{"L? Pearl",		100},	-- 152 -- /
+		{"Step Mine",		100},	-- 153
+		{"ForceField",		100},	-- 154
+		{"Dischord",		100},	-- 155
+		{"Sour Mouth",		100},	-- 156
+		{"Pep Up",			100},	-- 157
+		{"Rippler",			100},	-- 158
+		{"Stone",			100},	-- 159
+		{"Quasar",			100},	-- 160
+		{"GrandTrain",		100},	-- 161
+		{"Exploder",		100},	-- 162
+	}
+})
 
-	-- forest suite
-	{"Rage",			100},	-- 103
-	{"Harvester",		100},	-- 104
-	{"Elf Fire",		100},	-- 107
-	{"Wombat",			100},	-- 118
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'Luck',
+	initBattleAnimIndex = 296,	-- GP_RAIN
+	spellInfo = {
+		{"Lagomorph",		50},	-- 254
+		{"Chocobop",		100},	-- 127
+		{"7-Flush",			200},	-- 129
+		{"H-Bomb",			500},	-- 128
+		{"Sun Flare",		700},	-- 67 ... Bahamut summon...
+		--TODO "Summon" i.e. random summon...
+		--TODO Joker Doom ... but that shares an attack # with "Dispatch" ...
+	}
+})
 
-	-- desert aria
-	{"Sand Storm",		100},	-- 105
-	{"Antlion",			100},	-- 106
-	{"Wind Slash",		100},	-- 101
-	{"Kitty",			100},	-- 119
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'Geomancy',
+	initBattleAnimIndex = 293, -- DANCE
+	spellInfo = {
+-- TODO don't learn the spells.
+-- learn the terrains
+-- then have the terrains cast random spells
+		-- wind song
+		{"Wind Slash",		100},	-- 101
+		{"Sun Bath",		100},	-- 102
+		{"Plasma",			100},	-- 112
+		{"Cokatrice",		100},	-- 117
 
-	-- love sonata
-	{"Elf Fire",		100},	-- 107
-	{"Specter",			100},	-- 108
-	{"Snare",			100},	-- 113
-	{"Tapir",			100},	-- 120
+		-- forest suite
+		{"Rage",			100},	-- 103
+		{"Harvester",		100},	-- 104
+		{"Elf Fire",		100},	-- 107
+		{"Wombat",			100},	-- 118
 
-	-- earth blues
-	{"Land Slide",		100},	-- 109
-	{"Sonic Boom",		100},	-- 110
-	{"Sun Bath",		100},	-- 102
-	{"Whump",			100},	-- 121
+		-- desert aria
+		{"Sand Storm",		100},	-- 105
+		{"Antlion",			100},	-- 106
+		{"Wind Slash",		100},	-- 101
+		{"Kitty",			100},	-- 119
 
-	-- water rondo
-	{"El Nino",			100},	-- 111
-	{"Plasma",			100},	-- 112
-	{"Specter",			100},	-- 108
-	{"Wild Bear",		100},	-- 122
+		-- love sonata
+		{"Elf Fire",		100},	-- 107
+		{"Specter",			100},	-- 108
+		{"Snare",			100},	-- 113
+		{"Tapir",			100},	-- 120
 
-	-- dusk requiem
-	{"Cave In",			100},	-- 114
-	{"Snare",			100},	-- 113
-	{"Elf Fire",		100},	-- 107
-	{"Pois. Frog",		100},	-- 123
+		-- earth blues
+		{"Land Slide",		100},	-- 109
+		{"Sonic Boom",		100},	-- 110
+		{"Sun Bath",		100},	-- 102
+		{"Whump",			100},	-- 121
 
-	-- snowman jazz
-	{"Snowball",		100},	-- 115
-	{"Surge",			100},	-- 116
-	{"Snare",			100},	-- 113
-	{"Ice Rabbit",		100},	-- 124
-}))
+		-- water rondo
+		{"El Nino",			100},	-- 111
+		{"Plasma",			100},	-- 112
+		{"Specter",			100},	-- 108
+		{"Wild Bear",		100},	-- 122
 
-skills:insert(createSkillForSpellIndexes('Summon', table{
-	-- esper name, spell name, jp
-	-- spells start at 54, espers start 1
-	{"Sraphim",		"Reviver",		1000},	-- #75. cure 18. FFT Moogle: Moogle Charm. cure 12
-	{"Shiva",		"Gem Dust",		200},	-- #56. MPwr 52 elem=ice. FFT: Glacial Shards. MDmg 24 elem=ice.
-	{"Ramuh",		"Bolt Fist",	200},	-- #54. MPwr 50 elem=bolt. FFT: Judgment Bolt. MDmg 24 elem=bolt.
-	{"Ifrit",		"Inferno",		200},	-- #55. MPwr 51 elem=fire. FFT: Infernal Blaze. MDmg 24 elem=fire.
-	{"Maduin",		"Chaos Wing",	300},	-- #60. MPwr 55.
-											--     FFT Titan: Gaia's Wrath. MDmg 28 elem=earth.
-	{"Golem",		"Earth Wall",	550},	-- #76 FFT: Earthen Wall
-	{"Carbunkl",	"Ruby Power",	350},	-- #73. Reflect-all. FFT: Ruby Light. Reflect-all.
-	{"Bahamut",		"Sun Flare",	1200},	-- #67. MPwr=92. FFT: Megaflare. MDmg 46.
-	{"Odin",		"Atom Edge",	2000},	-- #65 Doom-all. FFT: Zantetsuken. MDmg 40.
-	{"Raiden",		"True Edge",	2000},	-- #66. Doom-all.
-	{"Bismark",		"Sea Song",		850},	-- #61. MPwr 58 elem=water. FFT Leviathan: Tidal Wave. MDmg 38 elem=water.
-											--     FFT Salamander: Wyrmfire. MDmg 38 elem=fire.
-	{"Siren",		"Hope Song",	1000},	-- #57. Silence-all. FFT Silf: Whisepring Wind.  Silence-all.
-	{"Starlet",		"Group Hug",	1000},	-- #79. cure 34.  FFT Fairy: Fey Light.  cure 24.
-											--     FFT Lich 600: Descending Darkness, deals damage.
-											--     FFT Cyclops 1000: Climactic Fear. MDmg 50.
-											--     FFT Zodiac ----: Final Eclipse. MDmg 96.
-	{"Terrato",		"Earth Aura",	1000},	-- #58 ... "Earth-elemental attack"
-	{"Tritoch",		"Tri-Dazer",	1000},	-- #64. MPwr 110 elem=fire,ice,bolt.
-	{"Alexandr",	"Justice",		1200},	-- #68. MPwr 114
-	{"Crusader",	"Purifier",		2000},	-- #69. MPwr 190
-	{"Ragnarok",	"Metamorph",	1000},	-- #70. monster-to-item
+		-- dusk requiem
+		{"Cave In",			100},	-- 114
+		{"Snare",			100},	-- 113
+		{"Elf Fire",		100},	-- 107
+		{"Pois. Frog",		100},	-- 123
 
-	{"Stray",		"Cat Rain",		800},	-- #62. Confuse-all. same as FFT "Confuse 2" ?
-	{"ZoneSeek",	"Wall",			400},	-- #72. Shell-all.  same as FFT White Mage "Shell 2" ?
-	{"Shoat",		"Demon Eye",	800},	-- #59. Petrify-all.
-	{"Palidor",		"Sonic Dive",	600},	-- #63. Jump-all.
-	{"Kirin",		"Life Guard",	700},	-- #71. Regen-all.
-	{"Phantom",		"Fader",		1000},	-- #74. Clear-all.
-	{"Fenrir",		"Moon Song",	1000},	-- #78. Image-all.
-	{"Phoenix",		"Rebirth",		1000},	-- #80. Revive-all.
-	{"Unicorn",		"Heal Horn",	1000},	-- #77. remove Dark,Poison,Petrify,Mute,Confuse,Seizure,Sleep,Slow,Stop
-}:mapi(|info| {info[2], info[3]})	-- TODO separate skill for summons so we can associate with esper and summon?
-))
+		-- snowman jazz
+		{"Snowball",		100},	-- 115
+		{"Surge",			100},	-- 116
+		{"Snare",			100},	-- 113
+		{"Ice Rabbit",		100},	-- 124
+	}
+})
+
+skills:insert(createSkillForSpellIndexes{
+	actionName ='Summon',
+	initBattleAnimIndex = 286,	-- SUMMON
+	spellInfo = table{
+		-- esper name, spell name, jp
+		-- spells start at 54, espers start 1
+		{"Sraphim",		"Reviver",		1000},	-- #75. cure 18. FFT Moogle: Moogle Charm. cure 12
+		{"Shiva",		"Gem Dust",		200},	-- #56. MPwr 52 elem=ice. FFT: Glacial Shards. MDmg 24 elem=ice.
+		{"Ramuh",		"Bolt Fist",	200},	-- #54. MPwr 50 elem=bolt. FFT: Judgment Bolt. MDmg 24 elem=bolt.
+		{"Ifrit",		"Inferno",		200},	-- #55. MPwr 51 elem=fire. FFT: Infernal Blaze. MDmg 24 elem=fire.
+		{"Maduin",		"Chaos Wing",	300},	-- #60. MPwr 55.
+												--     FFT Titan: Gaia's Wrath. MDmg 28 elem=earth.
+		{"Golem",		"Earth Wall",	550},	-- #76 FFT: Earthen Wall
+		{"Carbunkl",	"Ruby Power",	350},	-- #73. Reflect-all. FFT: Ruby Light. Reflect-all.
+		{"Bahamut",		"Sun Flare",	1200},	-- #67. MPwr=92. FFT: Megaflare. MDmg 46.
+		{"Odin",		"Atom Edge",	2000},	-- #65 Doom-all. FFT: Zantetsuken. MDmg 40.
+		{"Raiden",		"True Edge",	2000},	-- #66. Doom-all.
+		{"Bismark",		"Sea Song",		850},	-- #61. MPwr 58 elem=water. FFT Leviathan: Tidal Wave. MDmg 38 elem=water.
+												--     FFT Salamander: Wyrmfire. MDmg 38 elem=fire.
+		{"Siren",		"Hope Song",	1000},	-- #57. Silence-all. FFT Silf: Whisepring Wind.  Silence-all.
+		{"Starlet",		"Group Hug",	1000},	-- #79. cure 34.  FFT Fairy: Fey Light.  cure 24.
+												--     FFT Lich 600: Descending Darkness, deals damage.
+												--     FFT Cyclops 1000: Climactic Fear. MDmg 50.
+												--     FFT Zodiac ----: Final Eclipse. MDmg 96.
+		{"Terrato",		"Earth Aura",	1000},	-- #58 ... "Earth-elemental attack"
+		{"Tritoch",		"Tri-Dazer",	1000},	-- #64. MPwr 110 elem=fire,ice,bolt.
+		{"Alexandr",	"Justice",		1200},	-- #68. MPwr 114
+		{"Crusader",	"Purifier",		2000},	-- #69. MPwr 190
+		{"Ragnarok",	"Metamorph",	1000},	-- #70. monster-to-item
+
+		{"Stray",		"Cat Rain",		800},	-- #62. Confuse-all. same as FFT "Confuse 2" ?
+		{"ZoneSeek",	"Wall",			400},	-- #72. Shell-all.  same as FFT White Mage "Shell 2" ?
+		{"Shoat",		"Demon Eye",	800},	-- #59. Petrify-all.
+		{"Palidor",		"Sonic Dive",	600},	-- #63. Jump-all.
+		{"Kirin",		"Life Guard",	700},	-- #71. Regen-all.
+		{"Phantom",		"Fader",		1000},	-- #74. Clear-all.
+		{"Fenrir",		"Moon Song",	1000},	-- #78. Image-all.
+		{"Phoenix",		"Rebirth",		1000},	-- #80. Revive-all.
+		{"Unicorn",		"Heal Horn",	1000},	-- #77. remove Dark,Poison,Petrify,Mute,Confuse,Seizure,Sleep,Slow,Stop
+	}:mapi(|info| {info[2], info[3]}),	-- TODO separate skill for summons so we can associate with esper and summon?
+})
 
 -- wait are these even learn-able?
-skills:insert(createSkillForSpellIndexes('Magitek', {
-	{"Fire Beam"},		-- 131
-	{"Bolt Beam"},		-- 132
-	{"Ice Beam"},		-- 133
-	{134}, 				-- "Bio Blast", but 125 is also "Bio Blast" so use the number here.
-	{"Heal Force"},		-- 135
-	{"Confuser"},		-- 136
-	{"X-fer"},			-- 137
-	{"TekMissile"},		-- 138
-}))
+skills:insert(createSkillForSpellIndexes{
+	actionName = 'Magitek',
+	initBattleAnimIndex = 256, -- STEP_FORWARD_MAGITEK
+	spellInfo = {
+		{"Fire Beam"},		-- 131
+		{"Bolt Beam"},		-- 132
+		{"Ice Beam"},		-- 133
+		{134}, 				-- "Bio Blast", but 125 is also "Bio Blast" so use the number here.
+		{"Heal Force"},		-- 135
+		{"Confuser"},		-- 136
+		{"X-fer"},			-- 137
+		{"TekMissile"},		-- 138
+	}
+})
 
 skills:insert(Skill:subclass{
 	-- er ... need more callbacks: "Morph" goes to "Revert" when you have the attribute set
@@ -549,6 +641,7 @@ skills:insert(Skill:subclass{
 		or skillClass.name
 	,
 	performSkill = |:| do
+		battleAnims[283]:run(self.client, self.ent)	-- MORPH
 		self.ent:toggleAttribute'Morphed'
 	end,
 })
@@ -558,80 +651,80 @@ skills:insert(Skill:subclass{
 	type = 'command',
 	price = 300,
 --[[ throwable items:
-"🔪Dirk"	-- 0
+"🔪Dirk"			-- 0
 "🔪MithrilKnife"	-- 1
-"🔪Guardian"	-- 2
-"🔪Air Lancet"	-- 3
-"🔪ThiefKnife"	-- 4
-"🔪Assassin"	-- 5
-"🔪Man Eater"	-- 6
+"🔪Guardian"		-- 2
+"🔪Air Lancet"		-- 3
+"🔪ThiefKnife"		-- 4
+"🔪Assassin"		-- 5
+"🔪Man Eater"		-- 6
 "🔪SwordBreaker"	-- 7
-"🔪Graedus"	-- 8
+"🔪Graedus"			-- 8
 "🗡️MithrilBlade"	-- 10
 "🗡️RegalCutlass"	-- 11
-"🗡️Rune Edge"	-- 12
-"🗡️Flame Sabre"	-- 13
-"🗡️Blizzard"	-- 14
+"🗡️Rune Edge"		-- 12
+"🗡️Flame Sabre"		-- 13
+"🗡️Blizzard"		-- 14
 "🗡️ThunderBlade"	-- 15
-"🗡️Epee"	-- 16
-"🗡️Break Blade"	-- 17
-"🗡️Drainer"	-- 18
-"🗡️Enhancer"	-- 19
-"🗡️Crystal"	-- 20
-"🗡️Falchion"	-- 21
-"🗡️Soul Sabre"	-- 22
-"🗡️Ogre Nix"	-- 23
-"🗡️Excalibur"	-- 24
-"🗡️Scimitar"	-- 25
-"🗡️Illumina"	-- 26
-"🗡️Ragnarok"	-- 27
-"⚔️Mithril Pike"	-- 29
-"⚔️Trident"	-- 30
-"⚔️Stout Spear"	-- 31
-"⚔️Partisan"	-- 32
-"⚔️Pearl Lance"	-- 33
-"⚔️Gold Lance"	-- 34
-"⚔️Aura Lance"	-- 35
-"⚔️Imp Halberd"	-- 36
-"🔪Imperial"	-- 37
-"🔪Kodachi"	-- 38
-"🔪Blossom"	-- 39
-"🔪Hardened"	-- 40
-"🔪Striker"	-- 41
-"🔪Stunner"	-- 42
-"🔱Ashura"	-- 43
-"🔱Kotetsu"	-- 44
-"🔱Forged"	-- 45
-"🔱Tempest"	-- 46
-"🔱Murasame"	-- 47
-"🔱Aura"	-- 48
-"🔱Strato"	-- 49
-"🔱Sky Render"	-- 50
-"🪄Heal Rod"	-- 51
-"🪄Mithril Rod"	-- 52
-"🪄Poison Rod"	-- 56
-"🪄Pearl Rod"	-- 57
-"🪄Gravity Rod"	-- 58
-"🪄Punisher"	-- 59
-"🪄Magus Rod"	-- 60
-"𖣘Shuriken"	-- 65
-"𖣘Ninja Star"	-- 66
-"𖣘Tack Star"	-- 67
-"♦Full Moon"	-- 69
-"♦Boomerang"	-- 71
-"♦Rising Sun"	-- 72
-"♦Hawk Eye"	-- 73
-"♦Sniper"	-- 75
-"♦Wing Edge"	-- 76
-"🃏Cards"	-- 77
-"🃏Darts"	-- 78
-"🃏Doom Darts"	-- 79
-"🃏Trump"	-- 80
-"📏Fire Skean"	-- 171
-"📏Water Edge"	-- 172
-"📏Bolt Edge"	-- 173
-"📏Inviz Edge"	-- 174
-"📏Shadow Edge"	-- 175
+"🗡️Epee"			-- 16
+"🗡️Break Blade"		-- 17
+"🗡️Drainer"			-- 18
+"🗡️Enhancer"		-- 19
+"🗡️Crystal"			-- 20
+"🗡️Falchion"		-- 21
+"🗡️Soul Sabre"		-- 22
+"🗡️Ogre Nix"		-- 23
+"🗡️Excalibur"		-- 24
+"🗡️Scimitar"		-- 25
+"🗡️Illumina"		-- 26
+"🗡️Ragnarok"		-- 27
+"⚔️Mithril Pike"		-- 29
+"⚔️Trident"			-- 30
+"⚔️Stout Spear"		-- 31
+"⚔️Partisan"			-- 32
+"⚔️Pearl Lance"		-- 33
+"⚔️Gold Lance"		-- 34
+"⚔️Aura Lance"		-- 35
+"⚔️Imp Halberd"		-- 36
+"🔪Imperial"		-- 37
+"🔪Kodachi"			-- 38
+"🔪Blossom"			-- 39
+"🔪Hardened"		-- 40
+"🔪Striker"			-- 41
+"🔪Stunner"			-- 42
+"🔱Ashura"			-- 43
+"🔱Kotetsu"			-- 44
+"🔱Forged"			-- 45
+"🔱Tempest"			-- 46
+"🔱Murasame"		-- 47
+"🔱Aura"			-- 48
+"🔱Strato"			-- 49
+"🔱Sky Render"		-- 50
+"🪄Heal Rod"		-- 51
+"🪄Mithril Rod"		-- 52
+"🪄Poison Rod"		-- 56
+"🪄Pearl Rod"		-- 57
+"🪄Gravity Rod"		-- 58
+"🪄Punisher"		-- 59
+"🪄Magus Rod"		-- 60
+"𖣘Shuriken"			-- 65
+"𖣘Ninja Star"		-- 66
+"𖣘Tack Star"		-- 67
+"♦Full Moon"		-- 69
+"♦Boomerang"		-- 71
+"♦Rising Sun"		-- 72
+"♦Hawk Eye"			-- 73
+"♦Sniper"			-- 75
+"♦Wing Edge"		-- 76
+"🃏Cards"			-- 77
+"🃏Darts"			-- 78
+"🃏Doom Darts"		-- 79
+"🃏Trump"			-- 80
+"📏Fire Skean"		-- 171
+"📏Water Edge"		-- 172
+"📏Bolt Edge"		-- 173
+"📏Inviz Edge"		-- 174
+"📏Shadow Edge"		-- 175
 --]]
 	subskills =
 		table.filteri(items, |item| item.throwable)
@@ -644,10 +737,19 @@ skills:insert(Skill:subclass{
 			--getTargetArea = |:| item.area or {0,1},
 			performSkill = |:| do
 				self.ent:runAnim'handsup'
-				for _,defender in ipairs(self.battle:entsAtStandPos(self.tile)) do
-					calc:physAttackWithWeapon(defender, self.ent, item)
+
+				-- TODO run on hit ents ...
+				-- and JP only if hit ents ...
+-- TODO if self.item.useAttackForThrowBattleAnim
+-- then use the attack battleAnim
+				if self.item.throwBattleAnim then
+					self.item.throwBattleAnim:run(self.client, self.ent)
 				end
-				self.ent.client:removeItem(item)
+
+				for _,defender in ipairs(self.battle:entsAtStandPos(self.tile)) do
+					calc:physAttackWithWeapon(defender, self.ent, self.item)
+				end
+				self.ent.client:removeItem(self.item)
 			end,
 		}),
 	--canUseSubSkill = canUseItemSkill,	-- grey out missing
@@ -662,64 +764,83 @@ skills:insert(Skill:subclass{
 	--canSeeSubSkill = canUseItemSkill,	-- hide missing
 	subskills =
 		-- put autocrossbow first
-		table{170, 163, 164, 165, 166, 167, 168, 169}
-		:mapi(|itemIndex| (( assert(items[1+itemIndex]) )) )
-		:mapi(|item| ItemSkill:subclass{
-			name = item.displayName,
-			item = item,
-			type = 'command',
-			price = 100,
+		table{
+			-- 170	"🏹AutoCrossbow"
+			{itemIndex=170, price=150, battleAnim=335},
+			-- 163	"🏹NoiseBlaster"
+			{itemIndex=163, price=300, battleAnim=328},
+			-- 164	"🏹Bio Blaster"
+			{itemIndex=164, price=300, battleAnim=329},
+			-- 165	"🏹Flash"
+			{itemIndex=165, price=500, battleAnim=330},
+			-- 166	"🏹Chain Saw"
+			{itemIndex=166, price=1000, battleAnim=331}, -- alt=336
+			-- 167	"🏹Debilitator"
+			{itemIndex=167, price=700, battleAnim=332},
+			-- 168	"🏹Drill"
+			{itemIndex=168, price=800, battleAnim=333},
+			-- 169	"🏹Air Anchor"
+			{itemIndex=169, price=900, battleAnim=334},
+		}:mapi(|info| do
+			local item = items![1+info.itemIndex]	-- 1-based
+			return ItemSkill:subclass{
+				name = item.displayName,
+				item = item,
+				type = 'command',
+				price = info.price,
+				battleAnim = battleAnims![info.battleAnim],	-- 0-based
 
-			-- [[ necessary? don't exist?
-			getAreaGenerator = |:| item:getAreaGenerator(self),
-			getTargetRange = |:| item:getTargetRange(self),
-			getTargetArea = |:| item:getTargetArea(self),
-			--]]
-			--[[
-			getTargetRange = |:| item.range,
-			getTargetArea = |:| item.area or {3,2},
-			--]]
+				getTargetTiles = |:| self.item:getTargetTiles(self),
+				getAreaGenerator = |:| self.item:getAreaGenerator(self),
+				getTargetRange = |:| self.item:getTargetRange(self),
+				getTargetArea = |:| self.item:getTargetArea(self),
 
-			performSkill = |:| do
-				self.ent:runAnim'attack'
+				performSkill = |:| do
+					self.ent:runAnim'attack'
 
-				local targetedEnts = self:getTargetedEnts()
+					local targetedEnts = self:getTargetedEnts()
 
-				local hitEnts = table(targetedEnts):filteri(|hitEnt|do
-					-- FIXME
-					local alliesOnly = false
-					local enemiesOnly = true
-					if alliesOnly and hitEnt.army ~= self.ent.army then return false end
-					if enemiesOnly and hitEnt.army == self.ent.army then return false end
-					return true
-				end)
+					targetedEnts = targetedEnts:filteri(|targetEnt|do
+						-- FIXME
+						local alliesOnly = false
+						local enemiesOnly = true
+						if alliesOnly and targetEnt.army ~= self.ent.army then return false end
+						if enemiesOnly and targetEnt.army == self.ent.army then return false end
+						return true
+					end)
 
-				-- TODO here, run the tool animation
-				-- but it's not in the spell list? hmm, where to find it ...
+					-- how to tell when to run an effect on one vs all?
+					for _,targetEnt in ipairs(targetedEnts) do
+						self.battleAnim:run(self.client, targetEnt)
+					end
 
-				for _,defender in ipairs(hitEnts) do
-					calc:physAttackWithWeapon(defender, self.ent, item)
-				end
+					local hitEnts = table()
+					for _,defender in ipairs(targetedEnts) do
+						if calc:physAttackWithWeapon(defender, self.ent, item) then
+							hitEnts:insert(defender)
+						end
+					end
 
-				-- TODO HERE filter out calc's missed from hitEnts
+					-- TODO HERE filter out calc's missed from hitEnts
 
-				if #hitEnts > 0 then
-					self.battle:showGiveJP(self)
-				end
+					if #hitEnts > 0 then
+						self.battle:showGiveJP(self)
+					end
 
-				-- run any AI counters
-				-- same as attackTile for physical attacks...
-				-- and Battle:castSpellNow
-				self.battle:handleAIReact{
-					skillInst = self,
-					skillName = self.name,
-					-- TODO some tools have spells? maybe?  Bio Blaster and Flash? idk
-					attacker = self.ent,
-					hitEnts = hitEnts,
-					targetedEnts = targetedEnts,
-				}
-			end,
-		}),
+					-- run any AI counters
+					-- same as attackTile for physical attacks...
+					-- and Battle:castSpellNow
+					self.battle:handleAIReact{
+						skillInst = self,
+						skillName = self.name,
+						-- TODO some tools have spells? maybe?  Bio Blaster and Flash? idk
+						attacker = self.ent,
+						hitEnts = hitEnts,
+						targetedEnts = targetedEnts,
+					}
+				end,
+			}
+		end),
 })
 
 skills:insert(Skill:subclass{
@@ -729,6 +850,8 @@ skills:insert(Skill:subclass{
 	getTargetRange = |:| {3,3},
 	getTargetArea = |:| {2,2},
 	performSkill = |:| do
+		battleAnims![296]:run(self.client, self.ent)	-- GP_RAIN
+
 		local area = self:getTargetArea()
 		-- TODO where is calcRangeTiles?
 		local tiles = self.battle:calcRangeTiles(self.tile, area[1], area[2])
@@ -752,6 +875,10 @@ skills:insert(Skill:subclass{
 	-- make sure the horz range here lines up with the horz range in Attributes.Runic
 	getTargetArea = |:| {2,99},
 	performSkill = |:| do
+		battleAnims![292]:run(self.client, self.ent)	-- RUNIC
+
+		-- TODO on absorb play 275 RUNIC_ABSORB
+
 		self.ent:setAttribute'Runic'
 	end,
 })
@@ -763,6 +890,7 @@ skills:insert(Skill:subclass{
 	rangeExcludesCaster = true,
 	getTargetRange = |:| {1,99},
 	performSkill = |:|do
+		battleAnims![278]:run(self.client, self.ent)	-- POSSESS
 		-- doom on whoever you targeted
 		for _,defender in ipairs(self:getTargetedEnts()) do
 			calc:killUnit(defender)
@@ -876,6 +1004,8 @@ skills:insert(Skill:subclass{
 	type = 'command',
 	price = 300,
 	performSkill = |:|do
+		battleAnims![301]:run(self.client, self.ent)	-- LEAP
+
 		self.battle?:setGauLeapFlags()	-- TODO this should be written as `self.battle:setGauLeapFlags?()`
 
 		-- also remove Gau from party and set his on-veldt flags
@@ -897,6 +1027,8 @@ skills:insert(Skill:subclass{
 	price = 300,
 	range = {3, 99},
 	performSkill = |:|do
+		battleAnims![300]:run(self.client, self.ent)	-- SKETCH
+
 		-- 1) do sketch battle-anim
 		-- 2) lookup monster sketch spells
 		local target = self:getTargetedEnts()[1]
@@ -969,6 +1101,7 @@ skills:insert(Skill:subclass{
 	name = 'Control',
 	type = 'command',
 	price = 300,
+	battleAnimIndex = 404,	-- CONTROL
 })
 skills:insert(Skill:subclass{
 	name = 'Mimic',
@@ -984,12 +1117,26 @@ skills:insert(Skill:subclass{
 	name = 'Health',
 	type = 'command',
 	price = 300,
+	battleAnimIndex = 302,	-- HEALTH
 })
 skills:insert(Skill:subclass{
 	name = 'Shock',
 	type = 'command',
 	price = 300,
 })
+skills:insert(Skill:subclass{
+	-- battleAnim 276: UMARO_THROW
+	name = 'Throw Party',
+	type = 'command',
+	price = 300,
+})
+skills:insert(Skill:subclass{
+	-- 277: UMARO_TACKLE
+	name = 'Tackle',
+	type = 'command',
+	price = 300,
+})
+
 
 --[[
 artifact skills turned fft...

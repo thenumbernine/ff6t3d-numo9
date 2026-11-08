@@ -135,7 +135,7 @@ Calc.physAttackWithWeapon = |:,defender, attacker, weapon, weaponField|do
 
 	if weapon and weapon.specialAction == 'wind' and math.random(2) == 2 then
 		self:runSpellNamed('Wind Slash', defender, attacker)
-		return
+		return true
 	end
 
 	local hit = self:dealDamage(defender, attacker, weapon, nil, nil, weaponField)

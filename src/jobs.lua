@@ -111,7 +111,10 @@ local jobs = table{
 	},
 	{
 		name = 'Berserker',
-		skills = {'X-Fight'},
+		skills = {
+			'Throw Party',
+			'Tackle',
+		},
 		attributes = {'Berzerk'},
 	},
 	{

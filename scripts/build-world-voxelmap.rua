@@ -269,27 +269,31 @@ genForTile[tc4(5,4)] = {
 }
 
 for _,info in ipairs{
-	{x=7, y=9, ground=voxels.grass},	-- doma (grass castle #1)
-	{x=7, y=3, ground=voxels.desert},	-- figaro (desert castle #1)
+	{srcx=7, srcy=3, dstx=4, dsty=13, ground=voxels.desert},	-- figaro (desert castle #1)
+	{srcx=7, srcy=9, dstx=4, dsty=13, ground=voxels.grass},		-- doma (grass castle #1)
+	{srcx=2, srcy=5, dstx=0, dsty=12, ground=voxels.grass},		-- vector (grass castle #2)
 } do
-	local x = info.x
-	local y = info.y
+	local srcx = info.srcx
+	local srcy = info.srcy
+	local dstx = info.dstx
+	local dsty = info.dsty
 	local ground = info.ground
-	genForTile[tc4(x,y+1)] = {
+	local mesh = 10 << 10
+	genForTile[tc4(srcx, srcy+1)] = {
 		alt = || 2,
-		gen = |k| (({ground, 0x88002b88, 0x88002b48})[k+1]),
+		gen = |k| (({ground, mesh | 0x88000000 | tc5(dstx,dsty+1), mesh | 0x88000000 | tc5(dstx,dsty)})[k+1]),
 	}
-	genForTile[tc4(x+1,y+1)] = {
+	genForTile[tc4(srcx+1, srcy+1)] = {
 		alt = || 2,
-		gen = |k| (({ground, 0x0c002b8a, 0x0c002b4a})[k+1]),
+		gen = |k| (({ground, mesh | 0x0c000000 | tc5(dstx+1,dsty+1), mesh | 0x0c000000 | tc5(dstx+1,dsty)})[k+1]),
 	}
-	genForTile[tc4(x,y)] = {
+	genForTile[tc4(srcx, srcy)] = {
 		alt = || 2,
-		gen = |k| (({ground, 0x8c002b88, 0x8c002b48})[k+1]),
+		gen = |k| (({ground, mesh | 0x8c000000 | tc5(dstx,dsty+1), mesh | 0x8c000000 | tc5(dstx,dsty)})[k+1]),
 	}
-	genForTile[tc4(x+1,y)] = {
+	genForTile[tc4(srcx+1, srcy)] = {
 		alt = || 2,
-		gen = |k| (({ground, 0x08002b8a, 0x08002b4a})[k+1]),
+		gen = |k| (({ground, mesh | 0x08000000 | tc5(dstx+1,dsty+1), mesh | 0x08000000 | tc5(dstx+1,dsty)})[k+1]),
 	}
 end
 

@@ -1049,10 +1049,15 @@ Client.render = |:|do
 
 	Lights:endFrame()	-- write out light count for flushHD2D to use
 
-	flushHD2D()	-- call flush before clearing HD2D flags
+	poke(ramaddr'cullFace', 0)
+	poke(ramaddr'HD2DFlags', HD2DFlags)
 
-	-- lighting done, turn it back off so the menu rendering doesn't mess with it.
-	poke(ramaddr'HD2DFlags', 0)
+	if useFlushHD2D then
+		flushHD2D()
+
+		-- lighting done, turn it back off so the menu rendering doesn't mess with it.
+		poke(ramaddr'HD2DFlags', 0)
+	end	-- call flush before clearing HD2D flags
 
 	-- should we store battles in stage?
 	-- should we draw battle borders at all?
@@ -1065,6 +1070,8 @@ Client.render = |:|do
 		end
 	end
 
+	cls(nil, true)
+
 -- [[ update menus.
 -- TODO
 -- shadows dont like menu cuz clearing the dpeth for menu rendering also clears shadows
@@ -1075,7 +1082,6 @@ Client.render = |:|do
 	matident(1)
 	matident(2)
 	matortho(0, UI.size.x * 8, UI.size.y * 8, 0)
-	cls(nil, true)
 
 	-- hmm hack for ff6 script fade at the moment...
 	if scene and scene.preDrawUI then scene:preDrawUI(client) end
@@ -1205,7 +1211,6 @@ Client.render = |:|do
 
 	-- end of update, after GUI, turn on DoF and HDR so the post pass will apply it (to everything except the GUI)
 	-- not needed anymore, only needs to be set before calling flushHD2D()
--- but things appear to still be broken...
 	--poke(ramaddr'HD2DFlags', HD2DFlags_lightingCastShadows | HD2DFlags_useDoF | HD2DFlags_useHDR)
 	--poke(ramaddr'HD2DFlags', HD2DFlags)
 end
