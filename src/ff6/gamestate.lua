@@ -3,6 +3,7 @@ local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local fork = require 'util'.fork
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local skills = require 'skills'
 
 -- the event script glue layer and battle script glue layer have some overlaps...
 -- maybe I should rename this to src/ff6/common or util or env-common something...
@@ -728,11 +729,17 @@ end
 			unlockJob'Knight'
 		elseif flagIndex == mapFlagIndex!.charAvail_sabin then
 			unlockJob'Monk'
+			-- now unlock Pummel for Sabin or else you can't get out of his intro battle
+			client.ents[6].skillsUnlocked[skills.Pummel.index] = true
 		elseif flagIndex == mapFlagIndex!.ReturnersHideout_BanonJoined then
 			unlockJob'WhiteMage'
 		elseif flagIndex == mapFlagIndex!.charAvail_celes then
 			unlockJob'TimeMage'
 			unlockJob'RuneKnight'
+			-- Celes needs Runic for the Tunnel Arm battle
+			-- but she doesn't need it right?
+			-- and you have time to learn it on your own ...
+			--client.ents[7].skillsUnlocked[skills.Runic.index] = true
 		elseif flagIndex == mapFlagIndex!.charAvail_shadow then
 			unlockJob'Ninja'
 			unlockJob'Archer'
@@ -751,6 +758,8 @@ end
 			unlockJob'Geomancer'
 		elseif flagIndex == mapFlagIndex!.Thamasa_StragoAndRelmNamed then
 			unlockJob'BlueMage'
+			-- before the Ultros battle, unlock Sketch for Relm
+			client.ents[9].skillsUnlocked[skills.Sketch.index] = true
 		elseif flagIndex == mapFlagIndex!.EsperCave_Ultros then
 			unlockJob'Artist'
 			unlockJob'Oracle'
