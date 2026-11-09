@@ -668,7 +668,7 @@ mapFlagIndex.falconFlags = mapFlagIndex.falcon_terra
 mapFlagIndex.blackjackFlags = mapFlagIndex.blackjack_terra
 mapFlagIndex.timer = mapFlagIndex.timer1
 
-local unlockJob=|jobName|do
+unlockJob=|jobName|do
 	for i=1,14 do
 		client.ents[i]:getJobInfo(jobName).unlocked = true
 	end
@@ -743,9 +743,11 @@ end
 		elseif flagIndex == mapFlagIndex!.charAvail_shadow then
 			unlockJob'Ninja'
 			unlockJob'Archer'
+		--[[ instead I put this in ff6.event.117 _0b0c75
 		elseif flagIndex == mapFlagIndex!.charAvail_cyan then
 			unlockJob'Samurai'
 			unlockJob'Dragoon'
+		--]]
 		elseif flagIndex == mapFlagIndex!.charAvail_gau then
 			unlockJob'Trainer'
 			--unlockJob'BeastMaster'

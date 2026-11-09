@@ -72,7 +72,8 @@ map.start=||do
 end
 
 -- used by map117 only
-local _0b0c75=||do
+local CyanIntro=||do
+	--_0b0c75
 	if mapFlagGet(11) then
 		dialog("This's an Imperial base.\nToo many soldiers…", {bottomOfScreen=true})
 	end
@@ -660,6 +661,12 @@ local _0b0c75=||do
 	changeBackgroundPalette{func=5, color=7, intensity=0}
 	fadeIn(16)
 	sleep(1/2)
+
+	-- here's me unlocking jobs here because there's no map-flag-setters I can wait for
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Samurai'
+	gameState.unlockJob'Dragoon'
+
 	_0ad015()
 	objSetVisible(26, true)
 	objSetVisible(25, true)
@@ -942,7 +949,7 @@ map.touch[0]=||do
 		objMove(objIndex, 1, 2)
 		objAction(objIndex, 9, false)
 	end}
-	return _0b0c75()
+	return CyanIntro()
 end
 
 map.touch[1]=||do
@@ -955,7 +962,7 @@ map.touch[1]=||do
 		objMove(objIndex, 1, 1)
 		objAction(objIndex, 9, false)
 	end}
-	return _0b0c75()
+	return CyanIntro()
 end
 
 map.touch[2]=||do
@@ -968,7 +975,7 @@ map.touch[2]=||do
 		objMove(objIndex, 1, 4)
 		objAction(objIndex, 9, false)
 	end}
-	return _0b0c75()
+	return CyanIntro()
 end
 
 map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[6]:=||do
