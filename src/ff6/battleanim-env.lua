@@ -215,7 +215,7 @@ end
 -- does this mean "is the monster on the left" ?
 -- i see when it is false we are flipping a register so i guess that's hflip
 -- so I guess that happens when monsters are on the right?
-isLeft=||true
+isLeft=||false
 
 waitAndIncFrame=|numFrames, x|do
 	local endFrame = x & 0xf

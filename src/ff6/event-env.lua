@@ -369,7 +369,7 @@ local charEntGetIndex=|e|(
 showPortraitForCharacter = |charIndex|print('showPortraitForCharacter', charIndex)
 
 setCharSwitchFlags=|cond|do
-	print('setCharSwitchFlags', cond)
+--print('setCharSwitchFlags', cond)
 	local client = gameState.client
 	for i=0,15 do
 		mapFlagSet(mapFlagIndex.charSwitchFlags+i, false, true)

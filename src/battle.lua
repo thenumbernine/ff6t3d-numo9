@@ -1149,7 +1149,7 @@ Battle.entGetPotentialActions = |:,ent|do
 	return usableSkills
 end
 
--- TODO bake into items[]
+-- TODO bake this into items[]
 local weaponAnimEffects = {
 	[0] = {equipRHand=36, equipLHand=36, weaponPal=35, hit=8, hitPal=54, initFn=0, sound=51},
 	[1] = {equipRHand=39, equipLHand=39, weaponPal=24, hit=62, hitPal=54, initFn=0, sound=20, hitIsSprite=true},
@@ -1260,49 +1260,100 @@ local getSwings = |attacker| do
 	return swings
 end
 
-Battle.attackTile = |:, skillInst|do
-	skillInst.ent:lookAt(skillInst.tile + .5)
 
-	skillInst.ent:runAnim'waitForAttack'
+local items = require 'items'
+local battleAnimEffects = require 'battleeffect'
+-- for blocking
+local battleAnimEnv = require 'ff6.battleanim-env'
+
+Battle.attackTile = |:, skillInst|do
+	local ent = skillInst.ent
+	local client = skillInst.client
+
+	ent:lookAt(skillInst.tile + .5)
+
+	ent:runAnim'waitForAttack'
 
 	local targetedEnts = table()
 	local hitEnts = table()
-	for _,swing in ipairs(getSwings(skillInst.ent)) do
+	for _,swing in ipairs(getSwings(ent)) do
+		-- needed still? or part of battleAnim?
+		ent:runAnim'attack'
 
--- TODO
---		local weaponAnimEffect = not next and weaponAnimEffects[0].equipLHand or weaponAnimEffects[swing.field]
---		battleAnimEffects[weaponAnimEffect]:run{pal=weaponAnimEffect.weaponPal}
+		local weaponAnimEffect
+		local ths = table()
+		if client.drawThreads then
+			local swingEffect
+			if not next(swing) then
+				weaponAnimEffect = weaponAnimEffects[0]
+				swingEffect = battleAnimEffects[weaponAnimEffect.equipLHand]
+			else
+				local itemIndex = table.findi(items, swing.weapon)
+				weaponAnimEffect = weaponAnimEffects?[itemIndex]
+				swingEffect = battleAnimEffects?[weaponAnimEffect?[swing.field]]
+			end
 
-		skillInst.ent:runAnim'attack'
+			if weaponAnimEffect then
+				ths:append(swingEffect:run(
+					false,	-- noScript
+					weaponAnimEffect.weaponPal,
+					0,				-- layer
+					skillInst.client,
+					ent,
+					ent
+				))
+			end
+		end
 
 		-- do the attack
 		for _,defender in ipairs(self:entsAtStandPos(skillInst.tile)) do
-			local hit = calc:physAttackWithWeapon(defender, skillInst.ent, swing.weapon, swing.field)
+			local hit = calc:physAttackWithWeapon(defender, ent, swing.weapon, swing.field)
 			targetedEnts:insertUnique(defender)
 			if hit then
 				hitEnts:insertUnique(defender)
+
+				if weaponAnimEffect then
+					ths:append(battleAnimEffects[weaponAnimEffect.hit]:run(
+						false,	-- noScript
+						weaponAnimEffect.hitPal,
+						0,				-- layer
+						skillInst.client,
+						ent,
+						ent
+					))
+				end
+			end
+		end
+
+		if #ths > 0 then
+			-- this should block and wait until the thread is done ...
+		--print('joining')
+			join(ths:unpack())
+		--print('clearing ctxs')
+			for _,th in ipairs(ths) do
+				battleAnimEnv.contextPerThread[th] = nil
 			end
 		end
 
 		-- pause here between swings, if this isn't the last
 	end	-- TODO can we counter each swing?  or does counter resolve after all swings
 
-	for _,ent in ipairs(hitEnts) do
-		if ent:stat'randomlyCounterAttacks'
+	for _,hitEnt in ipairs(hitEnts) do
+		if hitEnt:stat'randomlyCounterAttacks'
 			-- can't counterattack a teammate ... or can we?
 			-- also shouldn't this be a post-attack? in run3?
-		and ent.army ~= skillInst.ent.army
+		and hitEnt.army ~= ent.army
 			-- can't counterattack if dead or if unable to do a turn in any sense (petrify, stop, sleep, etc)
-		and self:entCanContinueTurn(ent)		-- rename this to "can do turn" or something?
+		and self:entCanContinueTurn(hitEnt)		-- rename this to "can do turn" or something?
 			-- can't counterattack if we're crazy ...
 			-- now this flag covers Zombie, Confuse, and Berzerk
 			-- however official ff6 counter will work with Berzerk ...
 			-- something to consider for furthering the AI side of things
-		and not ent:getAttributeField'chooseRandomAction'
+		and not hitEnt:getAttributeField'chooseRandomAction'
 		and math.random(4) == 4
 		then
-			local reactSkillInst = skills.Fight{ent=ent}
-			reactSkillInst.tile = skillInst.ent.standPos:clone()
+			local reactSkillInst = skills.Fight{ent=hitEnt}
+			reactSkillInst.tile = ent.standPos:clone()
 			reactSkillInst:run3()	-- run3 = handle pre and post responses
 		end
 	end
@@ -1317,7 +1368,7 @@ Battle.attackTile = |:, skillInst|do
 		--spell = spells.Battle, -- maybe? not needed by script tho.
 		skillInst = skillInst,
 		skillName = skillInst.name,
-		attacker = skillInst.ent,	-- skillInst.ent
+		attacker = skillInst.ent,
 		hitEnts = hitEnts,
 		targetedEnts = targetedEnts,
 	}
