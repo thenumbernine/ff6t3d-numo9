@@ -944,6 +944,7 @@ map.touch[0]=||do
 	end}
 	return _0b0c75()
 end
+
 map.touch[1]=||do
 	if mapFlagGet(738)	-- charInit_cyan
 	or mapFlagGet(337)	-- ImperialCamp_Scene1
@@ -956,6 +957,7 @@ map.touch[1]=||do
 	end}
 	return _0b0c75()
 end
+
 map.touch[2]=||do
 	if mapFlagGet(738)	-- charInit_cyan
 	or mapFlagGet(337)	-- ImperialCamp_Scene1
@@ -986,11 +988,13 @@ map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[6]:=||do
 		objSetDir(objIndex, 2)
 	end}
 end
+
 map.npc[10]=||do
 	if mapFlagGet(437) then return end
 	playSound(151)
 	mapFlagSet(437, true)
 end
+
 map.npc[13]=||do
 	dialog"Urrgh! The top won't open.[CLEAR]Right…\n[PROMPT] (Kick it)\n[PROMPT] (Hit it)\n[PROMPT] (Leave it)"
 	return callForDialogResult(
@@ -1169,11 +1173,13 @@ map.touch[21]=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=map.to
 	showLamp(11)
 	mapFlagSet(437, true)
 end
+
 map.touch[16]=map.touch[17]:=map.touch[18]:=map.touch[19]:=map.touch[20]:=||do
 	if mapFlagGet(437) then return end
 	showLamp(0)
 	mapFlagSet(437, true)
 end
+
 map.touch[14]=||do
 	if not mapFlagGet(432) then return end
 	playSound(106)
@@ -1187,6 +1193,7 @@ map.touch[14]=||do
 		objMove(objIndex, 0, 2)
 	end}
 end
+
 map.touch[15]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -1203,6 +1210,7 @@ map.touch[15]=||do
 		changeLayerPriority(0)
 	end}
 end
+
 map.touch[3]=map.npc[3]:=map.npc[12]:=||do
 	if mapFlagGet(43) then return end
 	setScreenLocked(true)
@@ -1370,6 +1378,7 @@ map.touch[3]=map.npc[3]:=map.npc[12]:=||do
 		objSetDir(objIndex, 2)
 	end}
 end
+
 map.touch[4]=||do
 	if mapFlagGet(44) then return end
 	setScreenLocked(true)
@@ -1502,6 +1511,7 @@ map.touch[4]=||do
 	mapFlagSet(44, true)
 	map.npc[5]()
 end
+
 map.touch[7]=map.touch[8]:=map.touch[9]:=||do
 	if not mapFlagGet(44) then return end
 	dialog"NO!!\nUnless we act now, Kefka'll use the poison to…"
@@ -1509,6 +1519,7 @@ map.touch[7]=map.touch[8]:=map.touch[9]:=||do
 		objMove(objIndex, 2, 1)
 	end}
 end
+
 map.touch[10]=map.touch[11]:=map.touch[12]:=map.touch[13]:=||do
 	if not mapFlagGet(44) then return end
 	if mapFlagGet(47) then return end
@@ -1517,6 +1528,7 @@ map.touch[10]=map.touch[11]:=map.touch[12]:=map.touch[13]:=||do
 		objMove(objIndex, 1, 1)
 	end}
 end
+
 map.npc[5]=||do
 	if not mapFlagGet(45) then
 		dialog"KEFKA: Unh? Silence!\nYou're history, bub…"
@@ -1603,6 +1615,22 @@ map.npc[5]=||do
 			objMove(objIndex, 3, 4)
 		end}
 	end
+end
+
+map.touch[5]=||do
+	if mapFlagGet(341) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 2)
+	end}
+	map.npc[7]()
+end
+
+map.touch[6]=||do
+	if mapFlagGet(341) then return end
+	objScript{objIndex=49, block=true, cb=|objIndex|do
+		objSetDir(objIndex, 0)
+	end}
+	map.npc[7]()
 end
 
 map.npc[7]=||do

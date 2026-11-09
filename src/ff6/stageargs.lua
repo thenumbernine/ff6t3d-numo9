@@ -177,17 +177,18 @@ return |stageArgs|do
 					t.draw = ||do end
 					treasures:insert(t)
 				elseif cl == 'TouchTrigger' then
+					local touchIndex = so!.touchIndex
+					so.touchIndex = nil
 					if not mapFuncs then
-						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(so.touchIndex)..' needs mapFuncs')
+						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(touchIndex)..' needs mapFuncs')
 					elseif not mapFuncs.touch then
-						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(so.touchIndex)..' needs mapFuncs.touch')
+						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(touchIndex)..' needs mapFuncs.touch')
+					elseif not mapFuncs.touch[touchIndex] then
+						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(touchIndex)..' needs mapFuncs.touch['..tostring(touchIndex)..']')
 					else
 						-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
 						-- this means z will be 0 instead of -1 for tilemaps
 						so.pos, so.size = convertPosAndSize(so.pos, so.size)
-
-						local touchIndex = so!.touchIndex
-						so.touchIndex = nil
 
 						-- if there's a touch-trigger then there has to be a script for it
 						local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
