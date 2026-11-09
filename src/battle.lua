@@ -1149,103 +1149,6 @@ Battle.entGetPotentialActions = |:,ent|do
 	return usableSkills
 end
 
--- TODO bake this into items[]
-local weaponAnimEffects = {
-	[0] = {equipRHand=36, equipLHand=36, weaponPal=35, hit=8, hitPal=54, initFn=0, sound=51},
-	[1] = {equipRHand=39, equipLHand=39, weaponPal=24, hit=62, hitPal=54, initFn=0, sound=20, hitIsSprite=true},
-	[2] = {equipRHand=39, equipLHand=39, weaponPal=24, hit=1, hitPal=54, initFn=0, sound=20, hitIsSprite=true},
-	[3] = {equipRHand=35, equipLHand=35, weaponPal=25, hit=1, hitPal=54, initFn=0, sound=20, hitIsSprite=true},
-	[4] = {equipRHand=38, equipLHand=38, weaponPal=25, hit=62, hitPal=54, initFn=0, sound=20, hitIsSprite=true},
-	[5] = {equipRHand=39, equipLHand=39, weaponPal=24, hit=1, hitPal=54, initFn=0, sound=20, hitIsSprite=true},
-	[6] = {equipRHand=39, equipLHand=39, weaponPal=33, hit=62, hitPal=55, initFn=0, sound=20, hitIsSprite=true},
-	[7] = {equipRHand=35, equipLHand=35, weaponPal=40, hit=62, hitPal=53, initFn=0, sound=20, hitIsSprite=true},
-	[8] = {equipRHand=41, equipLHand=41, weaponPal=24, hit=1, hitPal=50, initFn=0, sound=20, hitIsSprite=true},
-	[9] = {equipRHand=41, equipLHand=41, weaponPal=25, hit=1, hitPal=49, initFn=0, sound=20, hitIsSprite=true},
-	[10] = {equipRHand=90, equipLHand=90, weaponPal=24, hit=5, hitPal=51, initFn=0, sound=20, hitIsSprite=true},
-	[11] = {equipRHand=41, equipLHand=41, weaponPal=24, hit=1, hitPal=54, initFn=0, sound=36, hitIsSprite=true},
-	[12] = {equipRHand=41, equipLHand=41, weaponPal=24, hit=1, hitPal=54, initFn=0, sound=36, hitIsSprite=true},
-	[13] = {equipRHand=43, equipLHand=43, weaponPal=32, hit=1, hitPal=55, initFn=0, sound=36, hitIsSprite=true},
-	[14] = {equipRHand=44, equipLHand=44, weaponPal=41, hit=2, hitPal=52, initFn=0, sound=36, hitIsSprite=true},
-	[15] = {equipRHand=44, equipLHand=44, weaponPal=34, hit=3, hitPal=50, initFn=0, sound=36, hitIsSprite=true},
-	[16] = {equipRHand=42, equipLHand=42, weaponPal=32, hit=1, hitPal=55, initFn=0, sound=36, hitIsSprite=true},
-	[17] = {equipRHand=41, equipLHand=41, weaponPal=24, hit=1, hitPal=54, initFn=0, sound=36, hitIsSprite=true},
-	[18] = {equipRHand=41, equipLHand=41, weaponPal=42, hit=1, hitPal=54, initFn=0, sound=36, hitIsSprite=true},
-	[19] = {equipRHand=30, equipLHand=30, weaponPal=41, hit=4, hitPal=53, initFn=0, sound=36, hitIsSprite=true},
-	[20] = {equipRHand=43, equipLHand=43, weaponPal=24, hit=1, hitPal=54, initFn=0, sound=36, hitIsSprite=true},
-	[21] = {equipRHand=41, equipLHand=41, weaponPal=25, hit=1, hitPal=50, initFn=0, sound=36, hitIsSprite=true},
-	[22] = {equipRHand=91, equipLHand=91, weaponPal=24, hit=1, hitPal=54, initFn=0, sound=36, hitIsSprite=true},
-	[23] = {equipRHand=31, equipLHand=31, weaponPal=42, hit=0, hitPal=54, initFn=0, sound=36, hitIsSprite=true},
-	[24] = {equipRHand=31, equipLHand=31, weaponPal=29, hit=0, hitPal=54, initFn=0, sound=36, hitIsSprite=true},
-	[25] = {equipRHand=30, equipLHand=30, weaponPal=32, hit=2, hitPal=55, initFn=0, sound=36, hitIsSprite=true},
-	[26] = {equipRHand=97, equipLHand=97, weaponPal=42, hit=5, hitPal=50, initFn=0, sound=36, hitIsSprite=true},
-	[27] = {equipRHand=92, equipLHand=92, weaponPal=32, hit=1, hitPal=55, initFn=0, sound=36, hitIsSprite=true},
-	[28] = {equipRHand=30, equipLHand=30, weaponPal=32, hit=0, hitPal=55, initFn=0, sound=36, hitIsSprite=true},
-	[29] = {equipRHand=54, equipLHand=54, weaponPal=31, hit=0, hitPal=120, initFn=4, sound=36, hitIsSprite=true},
-	[30] = {equipRHand=45, equipLHand=45, weaponPal=42, hit=62, hitPal=54, initFn=0, sound=40, hitIsSprite=true},
-	[31] = {equipRHand=46, equipLHand=46, weaponPal=42, hit=62, hitPal=54, initFn=0, sound=40, hitIsSprite=true},
-	[32] = {equipRHand=45, equipLHand=45, weaponPal=24, hit=62, hitPal=54, initFn=0, sound=40, hitIsSprite=true},
-	[33] = {equipRHand=46, equipLHand=46, weaponPal=41, hit=61, hitPal=52, initFn=0, sound=40, hitIsSprite=true},
-	[34] = {equipRHand=46, equipLHand=46, weaponPal=34, hit=61, hitPal=50, initFn=0, sound=40, hitIsSprite=true},
-	[35] = {equipRHand=45, equipLHand=45, weaponPal=32, hit=5, hitPal=55, initFn=0, sound=40, hitIsSprite=true},
-	[36] = {equipRHand=93, equipLHand=93, weaponPal=43, hit=5, hitPal=51, initFn=0, sound=40, hitIsSprite=true},
-	[37] = {equipRHand=96, equipLHand=96, weaponPal=29, hit=5, hitPal=50, initFn=0, sound=40, hitIsSprite=true},
-	[38] = {equipRHand=34, equipLHand=33, weaponPal=24, hit=62, hitPal=54, initFn=0, sound=20, hitIsSprite=true},
-	[39] = {equipRHand=34, equipLHand=33, weaponPal=24, hit=62, hitPal=54, initFn=0, sound=20, hitIsSprite=true},
-	[40] = {equipRHand=34, equipLHand=33, weaponPal=41, hit=62, hitPal=53, initFn=0, sound=20, hitIsSprite=true},
-	[41] = {equipRHand=28, equipLHand=28, weaponPal=24, hit=3, hitPal=51, initFn=0, sound=20, hitIsSprite=true},
-	[42] = {equipRHand=28, equipLHand=28, weaponPal=34, hit=3, hitPal=50, initFn=0, sound=20, hitIsSprite=true},
-	[43] = {equipRHand=28, equipLHand=28, weaponPal=32, hit=3, hitPal=55, initFn=0, sound=20, hitIsSprite=true},
-	[44] = {equipRHand=28, equipLHand=28, weaponPal=25, hit=6, hitPal=54, initFn=0, sound=46},
-	[45] = {equipRHand=28, equipLHand=28, weaponPal=24, hit=6, hitPal=54, initFn=0, sound=46},
-	[46] = {equipRHand=28, equipLHand=28, weaponPal=24, hit=1, hitPal=54, initFn=0, sound=46},
-	[47] = {equipRHand=28, equipLHand=28, weaponPal=34, hit=5, hitPal=50, initFn=0, sound=46},
-	[48] = {equipRHand=29, equipLHand=29, weaponPal=24, hit=6, hitPal=54, initFn=0, sound=46},
-	[49] = {equipRHand=29, equipLHand=29, weaponPal=29, hit=0, hitPal=51, initFn=0, sound=46},
-	[50] = {equipRHand=29, equipLHand=29, weaponPal=34, hit=4, hitPal=50, initFn=0, sound=46},
-	[51] = {equipRHand=29, equipLHand=29, weaponPal=32, hit=3, hitPal=55, initFn=0, sound=46},
-	[52] = {equipRHand=40, equipLHand=40, weaponPal=25, hit=9, hitPal=48, initFn=0, sound=12, hitIsSprite=true},
-	[53] = {equipRHand=40, equipLHand=40, weaponPal=42, hit=9, hitPal=54, initFn=0, sound=12, hitIsSprite=true},
-	[54] = {equipRHand=40, equipLHand=40, weaponPal=45, hit=9, hitPal=52, initFn=0, sound=12, hitIsSprite=true},
-	[55] = {equipRHand=40, equipLHand=40, weaponPal=44, hit=9, hitPal=50, initFn=0, sound=12, hitIsSprite=true},
-	[56] = {equipRHand=40, equipLHand=40, weaponPal=37, hit=9, hitPal=55, initFn=0, sound=12, hitIsSprite=true},
-	[57] = {equipRHand=40, equipLHand=40, weaponPal=42, hit=9, hitPal=54, initFn=0, sound=12, hitIsSprite=true},
-	[58] = {equipRHand=40, equipLHand=40, weaponPal=44, hit=8, hitPal=51, initFn=0, sound=12, hitIsSprite=true},
-	[59] = {equipRHand=40, equipLHand=40, weaponPal=42, hit=8, hitPal=54, initFn=0, sound=12, hitIsSprite=true},
-	[60] = {equipRHand=95, equipLHand=95, weaponPal=32, hit=8, hitPal=54, initFn=0, sound=12, hitIsSprite=true},
-	[61] = {equipRHand=40, equipLHand=40, weaponPal=41, hit=8, hitPal=53, initFn=0, sound=12, hitIsSprite=true},
-	[62] = {equipRHand=22, equipLHand=22, weaponPal=37, hit=4, hitPal=55, initFn=0, sound=20, hitIsSprite=true},
-	[63] = {equipRHand=24, equipLHand=24, weaponPal=25, hit=4, hitPal=50, initFn=0, sound=20, hitIsSprite=true},
-	[64] = {equipRHand=23, equipLHand=23, weaponPal=37, hit=4, hitPal=53, initFn=0, sound=20, hitIsSprite=true},
-	[65] = {equipRHand=23, equipLHand=23, weaponPal=25, hit=4, hitPal=48, initFn=0, sound=20, hitIsSprite=true},
-	[66] = {equipRHand=47, equipLHand=47, weaponPal=24, hit=12, hitPal=24, initFn=129, sound=91},
-	[67] = {equipRHand=48, equipLHand=48, weaponPal=24, hit=13, hitPal=24, initFn=129, sound=91},
-	[68] = {equipRHand=47, equipLHand=47, weaponPal=46, hit=12, hitPal=24, initFn=129, sound=91},
-	[69] = {equipRHand=25, equipLHand=25, weaponPal=25, hit=8, hitPal=25, initFn=0, sound=90, hitIsSprite=true},
-	[70] = {equipRHand=21, equipLHand=21, weaponPal=28, hit=52, hitPal=28, initFn=130, sound=40},
-	[71] = {equipRHand=25, equipLHand=25, weaponPal=25, hit=8, hitPal=54, initFn=0, sound=90, hitIsSprite=true},
-	[72] = {equipRHand=15, equipLHand=15, weaponPal=24, hit=53, hitPal=24, initFn=130, sound=86},
-	[73] = {equipRHand=21, equipLHand=21, weaponPal=36, hit=52, hitPal=36, initFn=130, sound=40},
-	[74] = {equipRHand=26, equipLHand=26, weaponPal=29, hit=6, hitPal=50, initFn=0, sound=51},
-	[75] = {equipRHand=32, equipLHand=32, weaponPal=38, hit=8, hitPal=54, initFn=0, sound=51},
-	[76] = {equipRHand=26, equipLHand=26, weaponPal=37, hit=6, hitPal=52, initFn=0, sound=51},
-	[77] = {equipRHand=15, equipLHand=15, weaponPal=34, hit=53, hitPal=54, initFn=130, sound=91},
-	[78] = {equipRHand=16, equipLHand=16, weaponPal=24, hit=10, hitPal=54, initFn=129, sound=91},
-	[79] = {equipRHand=19, equipLHand=19, weaponPal=24, hit=11, hitPal=54, initFn=129, sound=91},
-	[80] = {equipRHand=17, equipLHand=17, weaponPal=25, hit=10, hitPal=54, initFn=129, sound=91},
-	[81] = {equipRHand=20, equipLHand=20, weaponPal=25, hit=11, hitPal=54, initFn=129, sound=91},
-	[82] = {equipRHand=18, equipLHand=18, weaponPal=30, hit=11, hitPal=54, initFn=129, sound=91},
-	[83] = {equipRHand=18, equipLHand=18, weaponPal=30, hit=11, hitPal=54, initFn=129, sound=91},
-	[84] = {equipRHand=94, equipLHand=94, weaponPal=24, hit=61, hitPal=54, initFn=0, sound=11, hitIsSprite=true},
-	[85] = {equipRHand=51, equipLHand=50, weaponPal=25, hit=7, hitPal=54, initFn=0, sound=11, hitIsSprite=true},
-	[86] = {equipRHand=49, equipLHand=49, weaponPal=25, hit=7, hitPal=49, initFn=0, sound=11, hitIsSprite=true},
-	[87] = {equipRHand=94, equipLHand=94, weaponPal=42, hit=61, hitPal=54, initFn=0, sound=11, hitIsSprite=true},
-	[88] = {equipRHand=51, equipLHand=50, weaponPal=24, hit=61, hitPal=51, initFn=0, sound=11, hitIsSprite=true},
-	[89] = {equipRHand=51, equipLHand=50, weaponPal=40, hit=7, hitPal=52, initFn=0, sound=11, hitIsSprite=true},
-	[90] = {equipRHand=49, equipLHand=49, weaponPal=32, hit=7, hitPal=55, initFn=0, sound=11, hitIsSprite=true},
-	[91] = {equipRHand=55, equipLHand=55, weaponPal=31, hit=0, hitPal=120, initFn=4, sound=36, hitIsSprite=true},
-	[92] = {equipRHand=56, equipLHand=56, weaponPal=31, hit=0, hitPal=120, initFn=3, sound=36, hitIsSprite=true},
-}
-
 local getSwings = |attacker| do
 	local swings = table()
 	for _,field in ipairs{'equipLHand', 'equipRHand'} do
@@ -1255,14 +1158,13 @@ local getSwings = |attacker| do
 		end
 	end
 	if #swings == 0 then	-- bare hands
-		swings:insert{}		-- empty object
+		swings:insert{field='equipLHand'}		-- empty object
 	end
 	return swings
 end
 
 
 local items = require 'items'
-local battleAnimEffects = require 'battleeffect'
 -- for blocking
 local battleAnimEnv = require 'ff6.battleanim-env'
 
@@ -1280,23 +1182,16 @@ Battle.attackTile = |:, skillInst|do
 		-- needed still? or part of battleAnim?
 		ent:runAnim'attack'
 
-		local weaponAnimEffect
+		local swingEffects
 		local ths = table()
 		if client.drawThreads then
-			local swingEffect
-			if not next(swing) then
-				weaponAnimEffect = weaponAnimEffects[0]
-				swingEffect = battleAnimEffects[weaponAnimEffect.equipLHand]
-			else
-				local itemIndex = table.findi(items, swing.weapon)
-				weaponAnimEffect = weaponAnimEffects?[itemIndex]
-				swingEffect = battleAnimEffects?[weaponAnimEffect?[swing.field]]
-			end
-
-			if weaponAnimEffect then
+			swingEffects = swing.weapon?.swingEffects
+				or items[256].swingEffects	-- I'm using 256 as my empty-item weaponAnimEffect, even tho I've already added something here like espers or something idk
+			local swingEffect = swingEffects[swing?.field]
+			if swingEffect then
 				ths:append(swingEffect:run(
 					false,	-- noScript
-					weaponAnimEffect.weaponPal,
+					swingEffects.swingPal,
 					0,				-- layer
 					skillInst.client,
 					ent,
@@ -1312,15 +1207,18 @@ Battle.attackTile = |:, skillInst|do
 			if hit then
 				hitEnts:insertUnique(defender)
 
-				if weaponAnimEffect then
-					ths:append(battleAnimEffects[weaponAnimEffect.hit]:run(
-						false,	-- noScript
-						weaponAnimEffect.hitPal,
-						0,				-- layer
-						skillInst.client,
-						ent,
-						ent
-					))
+				if swingEffects then
+					local hitEffect = swingEffects.hit
+					if hitEffect then
+						ths:append(hitEffect:run(
+							false,	-- noScript
+							swingEffects.hitPal,
+							0,				-- layer
+							skillInst.client,
+							ent,
+							ent
+						))
+					end
 				end
 			end
 		end
