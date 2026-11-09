@@ -89,7 +89,7 @@ local createJumpSkill = |name, numJumps, area, price| do
 			-- per-hand?
 			-- is it jumping or landing animation?
 			-- 280 == JUMP_CMD
-			battleAnims[280]:run(self.client, self.ent)
+			battleAnims[280]:run(self.client, self.ent, self.ent)
 
 			-- show jump anim
 			-- flag the ent as removed-from-battle (i.e. invincible and invisible)
@@ -109,10 +109,10 @@ local createJumpSkill = |name, numJumps, area, price| do
 						weapons:insert(self.ent.equipLHand)
 						if #weapons == 0 then
 							-- 279 == JUMP_UNARMED
-							battleAnims[279]:run(self.client, targetEnt)
+							battleAnims[279]:run(self.client, self.ent, targetEnt)
 						else
 							for _,item in ipairs(weapons) do
-								item.jumpBattleAnim?:run(self.client, targetEnt)
+								item.jumpBattleAnim?:run(self.client, self.ent, targetEnt)
 							end
 						end
 
@@ -640,7 +640,7 @@ skills:insert(Skill:subclass{
 		or skillClass.name
 	,
 	performSkill = |:| do
-		battleAnims[283]:run(self.client, self.ent)	-- MORPH
+		battleAnims[283]:run(self.client, self.ent, self.ent)	-- MORPH
 		self.ent:toggleAttribute'Morphed'
 	end,
 })
@@ -865,7 +865,7 @@ skills:insert(Skill:subclass{
 	getTargetRange = |:| {3,3},
 	getTargetArea = |:| {2,2},
 	performSkill = |:| do
-		battleAnims![296]:run(self.client, self.ent)	-- GP_RAIN
+		battleAnims![296]:run(self.client, self.ent, self.ent)	-- GP_RAIN
 
 		local area = self:getTargetArea()
 		-- TODO where is calcRangeTiles?
@@ -887,10 +887,9 @@ skills:insert(Skill:subclass{
 	name = 'Runic',
 	type = 'command',
 	price = 300,
-	-- make sure the horz range here lines up with the horz range in Attributes.Runic
-	getTargetArea = |:| {2,99},
+	getTargetArea = |:| {0,0},
 	performSkill = |:| do
-		battleAnims![292]:run(self.client, self.ent)	-- RUNIC
+		battleAnims![292]:run(self.client, self.ent, self.ent)	-- RUNIC
 
 		-- TODO on absorb play 275 RUNIC_ABSORB
 
@@ -905,7 +904,7 @@ skills:insert(Skill:subclass{
 	rangeExcludesCaster = true,
 	getTargetRange = |:| {1,99},
 	performSkill = |:|do
-		battleAnims![278]:run(self.client, self.ent)	-- POSSESS
+		battleAnims![278]:run(self.client, self.ent, self.ent)	-- POSSESS
 		-- doom on whoever you targeted
 		for _,defender in ipairs(self:getTargetedEnts()) do
 			calc:killUnit(defender)
@@ -1019,7 +1018,7 @@ skills:insert(Skill:subclass{
 	type = 'command',
 	price = 300,
 	performSkill = |:|do
-		battleAnims![301]:run(self.client, self.ent)	-- LEAP
+		battleAnims![301]:run(self.client, self.ent, self.ent)	-- LEAP
 
 		self.battle?:setGauLeapFlags()	-- TODO this should be written as `self.battle:setGauLeapFlags?()`
 
@@ -1042,7 +1041,7 @@ skills:insert(Skill:subclass{
 	price = 300,
 	range = {3, 99},
 	performSkill = |:|do
-		battleAnims![300]:run(self.client, self.ent)	-- SKETCH
+		battleAnims![300]:run(self.client, self.ent, self.ent)	-- SKETCH
 
 		-- 1) do sketch battle-anim
 		-- 2) lookup monster sketch spells
