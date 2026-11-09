@@ -33,13 +33,13 @@ local tilemapBlobIndexForName = table.map(tilemapBlobNameForIndex, |name,i| (i,n
 -- used by the game and by scripts/getblobs.rua
 local dataBlobNameForIndex = {
 	[0] = 'battleAnims',				-- 0
-	'battleAnimEffects',				-- 1
-	'battleAnimFrame16x16TileOffsets',	-- 2
-	'battleAnimGraphicsSets2bpp',		-- 3
-	'battleAnimGraphicsSets3bpp',		-- 4
-	'battleAnimFrame16x16Tiles',		-- 5
-	'battleAnimScriptOffsets',			-- 6 ... no longer used
-	'battleAnimScripts',				-- 7 ... no longer used
+	'battleAnimEffects',				-- 1	-- ... still needed just to read #frames, width, height (which i can put into a lua table...)
+	'battleAnimFrame16x16TileOffsets',	-- 2	-- NO LONGER USED
+	'battleAnimGraphicsSets2bpp',		-- 3	-- NO LONGER USED
+	'battleAnimGraphicsSets3bpp',		-- 4	-- NO LONGER USED
+	'battleAnimFrame16x16Tiles',		-- 5	-- NO LONGER USED
+	'battleAnimScriptOffsets',			-- 6	-- NO LONGER USED
+	'battleAnimScripts',				-- 7	-- NO LONGER USED
 	'worldTilePropLayout',				-- 8	-- this is for cube-world's 6 sides 6x144x144xU32
 	'monsterSprites',					-- 9
 
@@ -155,13 +155,13 @@ local sheetBlobNameForIndex = {
 	'Monsters #9',
 	'Monsters #10',			-- 23
 
-	'Battle Animations #1',	-- 24
-	'Battle Animations #2',
-	'Battle Animations #3',
-	'Battle Animations #4',
-	'Battle Animations #5',
-	'Battle Animations #6',
-	'Battle Animations #7',	-- 30
+	'Battle Animations #1',	-- 24	-- NO LONGER USED
+	'Battle Animations #2',			-- NO LONGER USED
+	'Battle Animations #3',			-- NO LONGER USED
+	'Battle Animations #4',			-- NO LONGER USED
+	'Battle Animations #5',			-- NO LONGER USED
+	'Battle Animations #6',			-- NO LONGER USED
+	'Battle Animations #7',	-- 30	-- NO LONGER USED
 
 	'World of Balance',		-- 31 ... very similar to genearted tileset 0, but with extra billboards for 3D voxel popups
 	'World of Ruin',		-- 32 ... identical to generated map sheet 1 but I reserve the right to add things to it
@@ -630,8 +630,189 @@ local sheetBlobNameForIndex = {
 	'generated map sheet layer=3_z=0_gfxs=28_71_0_0_gfxLayer3=7_anim=',	-- 491
 	'generated map sheet layer=3_z=0_gfxs=14_49_14_14_gfxLayer3=11_anim=4_0',	-- 492
 	'generated map sheet layer=3_z=0_gfxs=14_49_14_14_gfxLayer3=11_anim=4_640',	-- 493
+
+	-- now for animations...
+	'BattleAnimEffect0',		-- 494
+	'BattleAnimEffect1',		-- 495
+	'BattleAnimEffect2',		-- 496
+	'BattleAnimEffect3',		-- 497
+	'BattleAnimEffect4',		-- 498
+	'BattleAnimEffect5',		-- 499
+	'BattleAnimEffect6',		-- 500
+	'BattleAnimEffect7',		-- 501
+	'BattleAnimEffect8',		-- 502
+	'BattleAnimEffect9',		-- 503
+	'BattleAnimEffect10',		-- 504
+	'BattleAnimEffect11',		-- 505
+	'BattleAnimEffect12',		-- 506
+	'BattleAnimEffect13',		-- 507
+	'BattleAnimEffect14',		-- 508
+	'BattleAnimEffect15',		-- 509
+	'BattleAnimEffect16',		-- 510
+	'BattleAnimEffect17',		-- 511
+	'BattleAnimEffect18',		-- 512
+	'BattleAnimEffect19',		-- 513
+	'BattleAnimEffect20',		-- 514
+	'BattleAnimEffect21',		-- 515
+	'BattleAnimEffect22',		-- 516
+	'BattleAnimEffect23',		-- 517
+	'BattleAnimEffect24',		-- 518
+	'BattleAnimEffect25',		-- 519
+	'BattleAnimEffect26',		-- 520
+	'BattleAnimEffect27',		-- 521
+	'BattleAnimEffect28',		-- 522
+	'BattleAnimEffect29',		-- 523
+	'BattleAnimEffect30',		-- 524
+	'BattleAnimEffect31',		-- 525
+	'BattleAnimEffect32',		-- 526
+	'BattleAnimEffect33',		-- 527
+	'BattleAnimEffect34',		-- 528
+	'BattleAnimEffect35',		-- 529
+	'BattleAnimEffect36',		-- 530
+	'BattleAnimEffect37',		-- 531
+	'BattleAnimEffect38',		-- 532
+	'BattleAnimEffect39',		-- 533
+	'BattleAnimEffect40',		-- 534
+	'BattleAnimEffect41',		-- 535
+	'BattleAnimEffect42',		-- 536
+	'BattleAnimEffect43',		-- 537
+	'BattleAnimEffect44',		-- 538
+	'BattleAnimEffect45',		-- 539
+	'BattleAnimEffect46',		-- 540
+	'BattleAnimEffect47',		-- 541
+	'BattleAnimEffect48',		-- 542
+	'BattleAnimEffect49',		-- 543
+	'BattleAnimEffect50',		-- 544
+	'BattleAnimEffect51',		-- 545
+	'BattleAnimEffect52',		-- 546
+	'BattleAnimEffect53',		-- 547
+	'BattleAnimEffect54',		-- 548
+	'BattleAnimEffect55',		-- 549
+	'BattleAnimEffect56',		-- 550
+	'BattleAnimEffect57',		-- 551
+	'BattleAnimEffect58',		-- 552
+	'BattleAnimEffect59',		-- 553
+	'BattleAnimEffect60',		-- 554
+	'BattleAnimEffect61',		-- 555
+	'BattleAnimEffect62',		-- 556
+	'BattleAnimEffect63',		-- 557
+	'BattleAnimEffect64',		-- 558
+	'BattleAnimEffect65',		-- 559
+	'BattleAnimEffect66',		-- 560
+	'BattleAnimEffect67',		-- 561
+	'BattleAnimEffect68',		-- 562
+	'BattleAnimEffect69',		-- 563
+	'BattleAnimEffect70',		-- 564
+	'BattleAnimEffect71',		-- 565
+	'BattleAnimEffect72',		-- 566
+	'BattleAnimEffect73',		-- 567
+	'BattleAnimEffect74',		-- 568
+	'BattleAnimEffect75',		-- 569
+	'BattleAnimEffect76',		-- 570
+	'BattleAnimEffect77',		-- 571
+	'BattleAnimEffect78',		-- 572
+	'BattleAnimEffect79',		-- 573
+	'BattleAnimEffect80',		-- 574
+	'BattleAnimEffect81',		-- 575
+	'BattleAnimEffect82',		-- 576
+	'BattleAnimEffect83',		-- 577
+	'BattleAnimEffect84',		-- 578
+	'BattleAnimEffect85',		-- 579
+	'BattleAnimEffect86',		-- 580
+	'BattleAnimEffect87',		-- 581
+	'BattleAnimEffect88',		-- 582
+	'BattleAnimEffect89',		-- 583
+	'BattleAnimEffect90',		-- 584
+	'BattleAnimEffect91',		-- 585
+	'BattleAnimEffect92',		-- 586
+	'BattleAnimEffect93',		-- 587
+	'BattleAnimEffect94',		-- 588
+	'BattleAnimEffect95',		-- 589
+	'BattleAnimEffect96',		-- 590
+	'BattleAnimEffect97',		-- 591
+	'BattleAnimEffect98',		-- 592
+	'BattleAnimEffect99',		-- 593
+	'BattleAnimEffect100',		-- 594
+	'BattleAnimEffect101',		-- 595
+	'BattleAnimEffect102',		-- 596
+	'BattleAnimEffect103',		-- 597
+	'BattleAnimEffect104',		-- 598
+	'BattleAnimEffect105',		-- 599
+	'BattleAnimEffect106',		-- 600
+	'BattleAnimEffect107',		-- 601
+	'BattleAnimEffect108',		-- 602
+	'BattleAnimEffect109',		-- 603
+	'BattleAnimEffect110',		-- 604
+	'BattleAnimEffect111',		-- 605
+	'BattleAnimEffect112',		-- 606
+	'BattleAnimEffect113',		-- 607
+	'BattleAnimEffect114',		-- 608
+	'BattleAnimEffect115',		-- 609
+	'BattleAnimEffect116',		-- 610
+	'BattleAnimEffect117',		-- 611
+	'BattleAnimEffect118',		-- 612
+	'BattleAnimEffect119',		-- 613
+	'BattleAnimEffect120',		-- 614
+	'BattleAnimEffect121',		-- 615
+	'BattleAnimEffect122',		-- 616
+	'BattleAnimEffect123',		-- 617
+	'BattleAnimEffect124',		-- 618
+	'BattleAnimEffect125',		-- 619
+	'BattleAnimEffect126',		-- 620
+	'BattleAnimEffect127',		-- 621
+	'BattleAnimEffect128',		-- 622
+	'BattleAnimEffect129',		-- 623
+	'BattleAnimEffect130',		-- 624
+	'BattleAnimEffect131',		-- 625
+	'BattleAnimEffect132',		-- 626
+	'BattleAnimEffect133',		-- 627
+	'BattleAnimEffect134',		-- 628
+	'BattleAnimEffect135',		-- 629
+	'BattleAnimEffect136',		-- 630
+	'BattleAnimEffect137',		-- 631
+	'BattleAnimEffect138',		-- 632
+	'BattleAnimEffect139',		-- 633
+	'BattleAnimEffect140',		-- 634
+	'BattleAnimEffect141',		-- 635
+	'BattleAnimEffect142',		-- 636
+	'BattleAnimEffect143',		-- 637
+	'BattleAnimEffect144',		-- 638
+	'BattleAnimEffect145',		-- 639
+	'BattleAnimEffect146',		-- 640
+	'BattleAnimEffect147',		-- 641
+	'BattleAnimEffect148',		-- 642
+	'BattleAnimEffect149',		-- 643
+	'BattleAnimEffect150',		-- 644
+	'BattleAnimEffect151',		-- 645
+	'BattleAnimEffect152',		-- 646
+	'BattleAnimEffect153',		-- 647
+	'BattleAnimEffect154',		-- 648
+	'BattleAnimEffect155',		-- 649
+	'BattleAnimEffect156',		-- 650
+	'BattleAnimEffect157',		-- 651
+	'BattleAnimEffect158',		-- 652
+	'BattleAnimEffect159',		-- 653
+	'BattleAnimEffect160',		-- 654
+	'BattleAnimEffect161',		-- 655
+	'BattleAnimEffect162',		-- 656
+	'BattleAnimEffect163',		-- 657
+	'BattleAnimEffect164',		-- 658
+	'BattleAnimEffect165',		-- 659
+	'BattleAnimEffect166',		-- 660
+	'BattleAnimEffect167',		-- 661
+	'BattleAnimEffect168',		-- 662
+	'BattleAnimEffect169',		-- 663
+	'BattleAnimEffect170',		-- 664
+	'BattleAnimEffect171',		-- 665
+	'BattleAnimEffect172',		-- 666
+	'BattleAnimEffect173',		-- 667
+	'BattleAnimEffect174',		-- 668
+	'BattleAnimEffect175',		-- 669
 }
 local sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
+assert.eq(493, sheetBlobIndexForName!['generated map sheet layer=3_z=0_gfxs=14_49_14_14_gfxLayer3=11_anim=4_640'])
+assert.eq(494, sheetBlobIndexForName!['BattleAnimEffect0'])
+assert.eq(669, sheetBlobIndexForName!['BattleAnimEffect175'])
 
 local paletteBlobNameForIndex = {
 	[0] = 'generic',			-- 0 = I was using for handmade voxelmaps , then I used it in too many places...

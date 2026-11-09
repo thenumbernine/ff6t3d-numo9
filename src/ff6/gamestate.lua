@@ -3,7 +3,6 @@ local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local fork = require 'util'.fork
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
-local skills = require 'skills'
 
 -- the event script glue layer and battle script glue layer have some overlaps...
 -- maybe I should rename this to src/ff6/common or util or env-common something...
@@ -717,6 +716,7 @@ end
 	-- at certain story points unlock certain jobs
 	-- (wouldn't hurt to popup dialog and announce they are unlocked too...)
 	if value then
+		local skills = require 'skills'	-- loop if i put in global scope
 		--if flagIndex == mapFlagIndex!.charAvail_terra then	-- when the intro cutscene starts
 		if flagIndex == mapFlagIndex!.intro_terra then			-- in Arvis' house when you are finally given control
 			-- got terra? unlock BlackMage and Chemist

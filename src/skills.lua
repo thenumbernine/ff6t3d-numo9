@@ -738,17 +738,31 @@ skills:insert(Skill:subclass{
 			performSkill = |:| do
 				self.ent:runAnim'handsup'
 
+				local targetEnts = self.battle:entsAtStandPos(self.tile)
+				local hitEnts = table()
+				for _,defender in ipairs(targetEnts) do
+
 				-- TODO run on hit ents ...
 				-- and JP only if hit ents ...
 -- TODO if self.item.useAttackForThrowBattleAnim
 -- then use the attack battleAnim
-				if self.item.throwBattleAnim then
-					self.item.throwBattleAnim:run(self.client, self.ent)
+					if self.item.throwBattleAnim then
+						self.item.throwBattleAnim:run(
+							self.client,
+							self.ent,
+							defender
+						)
+					end
+
+					if calc:physAttackWithWeapon(defender, self.ent, self.item) then
+						hitEnts:insert(defender)
+					end
 				end
 
-				for _,defender in ipairs(self.battle:entsAtStandPos(self.tile)) do
-					calc:physAttackWithWeapon(defender, self.ent, self.item)
+				if #hitEnts > 0 then
+					self.battle:showGiveJP(self)
 				end
+
 				self.ent.client:removeItem(self.item)
 			end,
 		}),
@@ -811,7 +825,11 @@ skills:insert(Skill:subclass{
 
 					-- how to tell when to run an effect on one vs all?
 					for _,targetEnt in ipairs(targetedEnts) do
-						self.battleAnim:run(self.client, targetEnt)
+						self.battleAnim:run(
+							self.client,
+							self.ent,
+							targetEnt
+						)
 					end
 
 					local hitEnts = table()
@@ -820,8 +838,6 @@ skills:insert(Skill:subclass{
 							hitEnts:insert(defender)
 						end
 					end
-
-					-- TODO HERE filter out calc's missed from hitEnts
 
 					if #hitEnts > 0 then
 						self.battle:showGiveJP(self)

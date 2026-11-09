@@ -123,14 +123,14 @@ showFrame=|frameIndex|do
 	local view = client.view
 
 	local x,y,z
-	if imageAlignment == 5 then -- screen center
+	if imageAlignment == 5 then
+		-- screen center
 		x,y,z = view.center:unpack()
 	else
-		x,y,z = ctxObj.ent.pos:unpack()
+		x,y,z = ctxObj.pos3DX, ctxObj.pos3DY, ctxObj.pos3DZ
 	end
 
-	do--for i=1,ctxObj.animSpeed*baseFrameDelay do
---print('...drawing animFrame', frameIndex, 'screenFrame', i)
+	do --for i=1,ctxObj.animSpeed*baseFrameDelay do
 		local pushHD2DFlags = peek(ramaddr'HD2DFlags')
 		poke(ramaddr'HD2DFlags', 0)
 
@@ -153,8 +153,8 @@ showFrame=|frameIndex|do
 		-- how big will the target sprite be?
 		-- wait does this just cancel out the effect.width/2 offset?
 		mattrans(
-			baseXOfs + ctxObj.billboardXOfs + alignInfo.x + alignInfo.sx * effect.width,
-			baseYOfs + ctxObj.billboardYOfs + alignInfo.y + alignInfo.sy * effect.height,
+			baseXOfs + ctxObj.pos2DX + alignInfo.x + alignInfo.sx * effect.width,
+			baseYOfs + ctxObj.pos2DY + alignInfo.y + alignInfo.sy * effect.height,
 			alignInfo.z + baseZOfs + zScale * animeffect.effectNo
 		)
 
@@ -191,14 +191,20 @@ local dirs = {
 
 -- is 'ent' ever nto ctx().ent ?
 -- move-by or move-to?
+-- I think 'ctx().ent' is ... the animated sprite itself ...
+-- ... that means I need to make a few more temp objs...
 move=|ent, dirIndex, dist|do
 	local dir = dirs[dirIndex & 7]
 	dist *= 1/16
-	ctx().billboardXOfs = dir.x * dist
-	ctx().billboardYOfs = dir.y * dist
+	ctx().pos2DX = dir.x * dist
+	ctx().pos2DY = dir.y * dist
 end
 
-polarMove=|r,theta|do end
+polarMove=|r,th8|do
+	local th = th8/128*math.pi
+	ctx().pos2DX = r * math.cos(th)
+	ctx().pos2DY = r * math.sin(th)
+end
 
 waitForScanline=|| yield()
 
@@ -241,6 +247,98 @@ end
 -- i see when it is false we are flipping a register so i guess that's hflip
 -- so I guess that happens when monsters are on the right?
 isLeft=||true
+
+waitAndIncFrame=|numFrames, x|do
+	local endFrame = x & 0xf
+	local startFrame = (x >> 4) & 0xf
+	if startFrame > endFrame then
+print('!!! HERE !!!\n'..traceback())
+	end
+	for i=startFrame,endFrame do
+		ctx().frameIndexOffset = i
+		showFrame(0)
+		for j=1,numFrames do
+			yield()
+		end
+	end
+end
+
+resetFrameOffset=||do
+	ctx().frameIndexOffset = 0
+end
+
+moveToAttacker_85=||do
+	local ctxObj = ctx()
+	ctxObj.pos3DX, ctxObj.pos3DY, ctxObj.pos3DZ
+	= ctxObj.attacker.pos:unpack()
+end
+
+setVecFromAttackerToTarget=||do
+	local ctxObj = ctx()
+	ctxObj.moveDist = 0
+
+	local attackerPos = ctxObj.attacker.pos
+	ctxObj.from3DX, ctxObj.from3DY, ctxObj.from3DZ
+	= attackerPos:unpack()
+
+	local targetPos = ctxObj.target.pos
+	ctxObj.to3DX, ctxObj.to3DY, ctxObj.to3DZ
+	= targetPos:unpack()
+
+	ctxObj.pos3DX, ctxObj.pos3DY, ctxObj.pos3DZ
+	= ctxObj.from3DX, ctxObj.from3DY, ctxObj.from3DZ
+end
+
+setVecFromAttackerToRandomLocOnTarget=||do
+	local ctxObj = ctx()
+	ctxObj.moveDist = 0
+
+	local attackerPos = ctxObj.attacker.pos
+	ctxObj.from3DX, ctxObj.from3DY, ctxObj.from3DZ
+	= attackerPos:unpack()
+
+	local targetPos = ctxObj.target.pos
+	ctxObj.to3DX = targetPos.x + math.random() * 2 - 1
+	ctxObj.to3DY = targetPos.y + math.random() * 2 - 1
+	ctxObj.to3DZ = targetPos.z + math.random() * 2
+
+	ctxObj.pos3DX, ctxObj.pos3DY, ctxObj.pos3DZ
+	= ctxObj.from3DX, ctxObj.from3DY, ctxObj.from3DZ
+end
+
+-- is this our vector iteration counter?
+-- this just sets x pos?
+setVectorOffset=|x|do
+	local ctxObj = ctx()
+	ctxObj.pos2DX = x/16
+	ctxObj.pos2DY = 0
+end
+
+-- does this increment pos by delta?
+-- how does it know the counter?
+-- how does it know when to reset?
+moveAlongVecUntil=|speed, fn|do
+	local ctxObj = ctx()
+	local deltaX = ctxObj.to3DX - ctxObj.from3DX
+	local deltaY = ctxObj.to3DY - ctxObj.from3DY
+	local deltaZ = ctxObj.to3DZ - ctxObj.from3DZ
+	local dist = math.sqrt(deltaX^2 + deltaY^2 + deltaZ^2)
+	ctxObj.moveDist += speed/16
+	local done
+	if ctxObj.moveDist >= dist then
+		ctxObj.moveDist = dist
+		done = true
+	end
+	local frac = ctxObj.moveDist/math.max(dist, 1e-3)
+	ctxObj.pos3DX = math.mix(ctxObj.from3DX, ctxObj.to3DX, frac)
+	ctxObj.pos3DY = math.mix(ctxObj.from3DY, ctxObj.to3DY, frac)
+	ctxObj.pos3DZ = math.mix(ctxObj.from3DZ, ctxObj.to3DZ, frac)
+	return done
+end
+
+moveAlongVecInArcUntil=|speed, fn|do end
+jumpFwdAlongVecUntil=|speed, fn|do end
+jumpBackAlongVecUntil=|speed, fn|do end
 
 use8x8BG1Tiles=||do end
 quadraSlamSlice=||do end
@@ -317,7 +415,6 @@ disableStepBack=||do end
 updateRedYellowGradient=||do end
 moveTriangleToThreadPosition=||do end
 setVectorFromTriangleToTarget=||do end
-resetFrameOffset=||do end
 moveToAttacker_80_4f=||do end
 scrollBG3Random=|i|do end
 rippler=||do end
@@ -374,7 +471,6 @@ playSoundChing=||do end
 panCenter=||do end
 setAttackerSprite=|l,r|do end
 setTargetSprite=|l,r|do end
-moveToAttacker_84=||do end
 showFrameAndJumpFwdWithWeapon=|arg|do end
 animationIsHflipped=||do end
 setDirAndMove=|dir, move|do end
@@ -382,20 +478,13 @@ showThread=|i|do end
 setThreadSpriteTilePriorityTo=|i|do end
 moveThreadToAttackerThreadPos=||do end
 setVecFromTargetCenterToAttacker=||do end
-moveAlongVec=|speed, fn|do end
-setVectorOffset=|arg|do end
-setVecFromAttackerToRandomLocOnTarget=||do end
-setVecFromAttackerToTarget=||do end
 moveVecBoomerang=||do end
 boomerang=||do end
-waitAndIncFrame=|numFrames, x|do end
 setPalette=|x|do end
 setThreadFacingDirToMatchAttacker=||do end
 blockDrawOrder=|x|do end
 moveIfBlockFlipped=|x|do end
 flipTargetDir=|i,j|do end
-moveAlongVecAndGoto=|speed, fn|do end
-jumpBackAlongVec=|v, fn|do end
 hflipAnim=|i|do end
 rotatePalette=|arg|do end
 circleSeProps=|x,y,dr,rmax,p,q|do end
@@ -408,7 +497,6 @@ setScrollHDMA=|i,j|do end
 updateScrollWave=|x|do end
 setThreadVisible=|bg,visible|do end
 setMosaic=|arg|do end
-moveAlongVecInArcUntil=|speed|do end
 unpauseLayer=|layer|do end
 moveCircleToTarget=||do end
 moveThreadToThisThreadPos=|i|do end

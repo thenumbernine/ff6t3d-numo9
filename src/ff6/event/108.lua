@@ -5,8 +5,10 @@ local map = {touch={}, npc={}}
 ---------------- map108_ ----------------
 -- Returner's Hideout: Entrance
 
-local map109_npc4 = require 'ff6.event.109'.npc![4]
-local MakeNPCs_1_4_5 = require 'ff6.event.returners-hideout'!.MakeNPCs_1_4_5
+local returnersHideoutEnv = require 'ff6.event.returners-hideout'
+local MakeNPCs_1_4_5 = returnersHideoutEnv!.MakeNPCs_1_4_5
+local HeadedToNarshe = returnersHideoutEnv!.HeadedToNarshe
+local BanonsMeeting = returnersHideoutEnv!.BanonsMeeting
 
 -- called from map.npc[0]
 -- right after "Banon: I have a plan! Get everyone together"
@@ -172,7 +174,7 @@ map.npc[0]=||do
 				--_0afc8d
 				_0afba6()
 				mapFlagSet(606, true)
-				map109_npc4()
+				BanonsMeeting()
 				return
 			end
 			if mapFlagGet(432) then
@@ -300,7 +302,7 @@ map.npc[0]=||do
 			end
 			--_0afb99
 			_0afba6()
-			map109_npc4()
+			BanonsMeeting()
 			mapFlagSet(23, true)	-- ReturnersHideout_woundedReturner
 			mapFlagSet(606, true)
 		end,

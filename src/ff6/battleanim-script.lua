@@ -17,7 +17,7 @@ BattleAnimEffect[233]=||do
 	setScrollHDMA(0, 0x08)
 	showFrame(0)
 	setThreadVisible(1, false) -- 160
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 6, 32)
 	move(ctx().ent, 6, 32)
 	setTargetPos(100, 96)
@@ -50,12 +50,13 @@ BattleAnimEffect[233]=||do
 		showFrame(0)
 		moveThreadToVectorPosition()
 	end
-	moveTornadoToThreadPos()
-	tornadoUpdate(258)
-	rotatePalette(12567)
-	updateObjSpriteTilePriorityForTornado()
-	showFrame(0)
-	moveAlongVec(1, 13)
+	repeat
+		moveTornadoToThreadPos()
+		tornadoUpdate(258)
+		rotatePalette(12567)
+		updateObjSpriteTilePriorityForTornado()
+		showFrame(0)
+	until moveAlongVecUntil(1)
 	for i=1,97 do
 		tornadoUpdate(258)
 		rotatePalette(12567)
@@ -268,7 +269,7 @@ end
 BattleAnimEffect[648]=||do
 -- MONSTER_STEAL 1
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	initMonsterJumpPos()
 	showFrame(15)
 	calcVelJump()
@@ -286,15 +287,15 @@ BattleAnimEffect[647]=||do
 		showFrame(31)
 	end
 	for i=1,32 do
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(31)
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(31)
 	end
 	if attackHit() then
 		--_1001ed
 		for i=1,22 do
-			move(target, 3, 0x08)
+			move(ctx().target, 3, 0x08)
 			showFrame(31)
 		end
 		targetSetVisible(false)
@@ -512,11 +513,11 @@ BattleAnimEffect[640]=||do
 	setThreadFacingDirToMatchAttacker()
 	setFixedDrawOrder(1)
 	for i=1,5 do
-		move(target, 6, 0x20)
+		move(ctx().target, 6, 0x20)
 	end
 	validateMonsterEntry(1)
 	for i=1,160 do
-		move(target, 1, 0x01)
+		move(ctx().target, 1, 0x01)
 		showFrame(31)
 		showFrame(31)
 		showFrame(31)
@@ -703,8 +704,8 @@ end
 BattleAnimEffect[636]=||do
 -- MOVE_FORWARD_64 0
 	setSpeedAndAlign(0, 32)
-	move(target, 3, 0x20)
-	move(target, 3, 0x20)
+	move(ctx().target, 3, 0x20)
+	move(ctx().target, 3, 0x20)
 	showFrame(31)
 	endScript()
 end
@@ -712,8 +713,8 @@ end
 BattleAnimEffect[637]=||do
 -- MOVE_BACK_64 0
 	setSpeedAndAlign(0, 32)
-	move(target, 4, 0x20)
-	move(target, 4, 0x20)
+	move(ctx().target, 4, 0x20)
+	move(ctx().target, 4, 0x20)
 	showFrame(31)
 	endScript()
 end
@@ -835,10 +836,11 @@ end
 BattleAnimEffect[630]=||do
 	setSpeedAndAlign(0, 32)
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
-	showFrame(0)
-	moveAlongVec(8, 3)
+	repeat
+		showFrame(0)
+	until moveAlongVecUntil(8)
 	resetFrameOffset()
 	_10072f()
 	endScript()
@@ -861,7 +863,7 @@ BattleAnimEffect[628]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	showFrame(0)
 	showFrame(0)
 	showFrame(0)
@@ -869,9 +871,10 @@ BattleAnimEffect[628]=||do
 	showFrame(1)
 	showFrame(1)
 	setVecFromAttackerToTarget()
-	waitAndIncFrame(1, 3)
-	showFrame(2)
-	moveAlongVec(8, 6)
+	repeat
+		waitAndIncFrame(1, 3)
+		showFrame(2)
+	until moveAlongVecUntil(8)
 	resetFrameOffset()
 	_10072f()
 	endScript()
@@ -957,13 +960,14 @@ end
 BattleAnimEffect[625]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	playSoundDefault()
-	updateVecWave()
-	waitAndIncFrame(4, 2)
-	showFrame(0)
-	moveAlongVec(2, 8)
+	repeat
+		updateVecWave()
+		waitAndIncFrame(4, 2)
+		showFrame(0)
+	until moveAlongVecUntil(2)
 	resetFrameOffset()
 	updateVecWave()
 	showFrame(0)
@@ -980,13 +984,14 @@ end
 BattleAnimEffect[624]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	playSoundDefault()
-	updateVecWave()
-	waitAndIncFrame(4, 2)
-	showFrame(0)
-	moveAlongVec(2, 8)
+	repeat
+		updateVecWave()
+		waitAndIncFrame(4, 2)
+		showFrame(0)
+	until moveAlongVecUntil(2)
 	resetFrameOffset()
 	updateVecWave()
 	_10072f()
@@ -1082,25 +1087,25 @@ end
 BattleAnimEffect[618]=||do
 	setSpeedAndAlign(0, 32)
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	repeat
 		showFrame(0)
 	until moveAlongVecInArcUntil(8)
 	setTargetSprite(22, 22)
-	move(target, 3, 0x08)
+	move(ctx().target, 3, 0x08)
 	repeat
 		showFrame(0)
 	until moveAlongVecInArcUntil(8)
 	for i=1,5 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		move(ctx().ent, 3, 1)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		move(ctx().ent, 4, 1)
 		showFrame(15)
 	end
-	move(target, 4, 0x08)
+	move(ctx().target, 4, 0x08)
 	setTargetSprite(0, 0)
 	endScript()
 end
@@ -1139,11 +1144,12 @@ end
 BattleAnimEffect[614]=BattleAnimEffect[615]:=||do
 	setSpeedAndAlign(0, 32)
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
-	waitAndIncFrame(2, 4)
-	showFrame(0)
-	moveAlongVec(8, 6)
+	repeat
+		waitAndIncFrame(2, 4)
+		showFrame(0)
+	until moveAlongVecUntil(8)
 	resetFrameOffset()
 	_10072f()
 	endScript()
@@ -1152,9 +1158,9 @@ _10072f=||do
 	setAnimSpeed(2)
 	setTargetSprite(22, 22)
 	for i=1,4 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -1201,10 +1207,10 @@ BattleAnimEffect[611]=||do
 	move(ctx().ent, 4, 32)
 	for i=1,4 do
 		move(ctx().ent, 3, 8)
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(0)
 		move(ctx().ent, 3, 8)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(0)
 	end
 	move(ctx().ent, 1, 16)
@@ -1212,10 +1218,10 @@ BattleAnimEffect[611]=||do
 	move(ctx().ent, 4, 32)
 	for i=1,4 do
 		move(ctx().ent, 3, 8)
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(0)
 		move(ctx().ent, 3, 8)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(0)
 	end
 	setTargetSprite(0, 0)
@@ -1231,7 +1237,7 @@ BattleAnimEffect[219]=||do
 		showFrame(15)
 		waitForScanline(160)
 		setBG1TilemapLocation(0x2800)
-		moveToAttacker_84()
+		moveToAttacker_85()
 		sketch()
 		waitForScanline(160)
 		setMainScreenDesignation(23)
@@ -1275,7 +1281,7 @@ BattleAnimEffect[610]=||do
 -- SKETCH 2
 	setSpeedAndAlign(0, 0)
 	if not attackHit() then return endScript() end
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 3, 32)
 	move(ctx().ent, 3, 32)
 	move(ctx().ent, 4, 32)
@@ -1325,7 +1331,7 @@ BattleAnimEffect[608]=||do
 -- Engulf 0
 	setSpeedAndAlign(0, 32)
 	swapTargetAndAttacker()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	for i=1,32 do
 		move(attacker, 3, 0x03)
 		showFrame(31)
@@ -1343,7 +1349,7 @@ end -- return
 BattleAnimEffect[606]=||do
 -- Engulf 1
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 3, 32)
 	move(ctx().ent, 3, 32)
 	for i=1,129 do
@@ -1356,7 +1362,7 @@ BattleAnimEffect[607]=||do
 -- Engulf 2
 	setSpeedAndAlign(0, 32)
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 3, 32)
 	move(ctx().ent, 3, 32)
 	move(ctx().ent, 1, 1)
@@ -1421,7 +1427,7 @@ BattleAnimEffect[477]=||do
 	saveAttackingCharacterPosition()
 	playSoundDefault()
 	setAttackerSprite(7, 7)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	repeat
 		showFrame(31)
@@ -1465,7 +1471,7 @@ BattleAnimEffect[602]=||do
 	saveAttackingCharacterPosition()
 	playSoundDefault()
 	setAttackerSprite(7, 7)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	repeat
 		showFrame(31)
@@ -1497,7 +1503,7 @@ BattleAnimEffect[551]=||do
 	setSpeedAndAlign(0, 32)
 	saveAttackingCharacterPosition()
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(20, 20)
 	repeat
@@ -1505,9 +1511,9 @@ BattleAnimEffect[551]=||do
 	until moveCharAlongVecUntil(12, 0)
 	playSound(0xdb)
 	for i=1,8 do
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(15)
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(15)
 	end
 	setAttackerSprite(55, 55)
@@ -1527,7 +1533,7 @@ BattleAnimEffect[600]=||do
 -- CAPTURE_TO 0
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	updateCharacterActionBasedOnVectorDirectionArmsUp()
 	repeat
@@ -1563,16 +1569,16 @@ BattleAnimEffect[550]=||do
 	end
 	setAttackerSprite(7, 7)
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	repeat
 		showFrame(31)
 	until moveCharAlongVecUntil(8, 0)
 	playSound(0xa9)
 	for i=1,8 do
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(31)
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(31)
 	end
 	setAttackerSprite(55, 55)
@@ -1593,7 +1599,7 @@ BattleAnimEffect[526]=||do
 		showFrame(31)
 	end
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 3, 24)
 	setVecFromAttackerToTarget()
 	repeat
@@ -1613,7 +1619,7 @@ end
 BattleAnimEffect[595]=||do
 -- MOVE_FORWARD_8 0
 	setSpeedAndAlign(0, 32)
-	move(target, 3, 0x08)
+	move(ctx().target, 3, 0x08)
 	showFrame(31)
 	endScript()
 end
@@ -1621,7 +1627,7 @@ end
 BattleAnimEffect[596]=||do
 -- MOVE_BACK_8 0
 	setSpeedAndAlign(0, 32)
-	move(target, 4, 0x08)
+	move(ctx().target, 4, 0x08)
 	showFrame(31)
 	endScript()
 end
@@ -1629,7 +1635,7 @@ end
 BattleAnimEffect[18]=||do
 -- THREE_DICE 0, TWO_DICE 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	if ctx().threadIndex == 0 then
 		setFixedDrawOrder(1)
@@ -1641,8 +1647,9 @@ BattleAnimEffect[18]=||do
 		showFrame(31)
 		setAttackerSprite(4, 6)
 		playSoundDefault()
-		showFrame(0)
-		moveAlongVec(6, 3)
+		repeat
+			showFrame(0)
+		until moveAlongVecUntil(6)
 		playSound(0xf3)
 		setAttackerSprite(0, 0)
 		showFrame(0)
@@ -1706,8 +1713,9 @@ BattleAnimEffect[18]=||do
 		showFrame(31)
 		showFrame(31)
 		showFrame(31)
-		showFrame(1)
-		moveAlongVec(6, 3)
+		repeat
+			showFrame(1)
+		until moveAlongVecUntil(6)
 		showFrame(2)
 		move(ctx().ent, 4, 1)
 		move(ctx().ent, 6, 5)
@@ -1771,8 +1779,9 @@ BattleAnimEffect[18]=||do
 		showFrame(31)
 		showFrame(31)
 		showFrame(31)
-		showFrame(2)
-		moveAlongVec(6, 3)
+		repeat
+			showFrame(2)
+		until moveAlongVecUntil(6)
 		showFrame(0)
 		move(ctx().ent, 3, 1)
 		move(ctx().ent, 6, 4)
@@ -1832,19 +1841,19 @@ BattleAnimEffect[590]=||do
 	for i=1,8 do
 		showFrame(31)
 		showFrame(31)
-		move(target, 1, 0x01)
+		move(ctx().target, 1, 0x01)
 		showFrame(31)
 		showFrame(31)
-		move(target, 6, 0x01)
+		move(ctx().target, 6, 0x01)
 		showFrame(31)
 		showFrame(31)
-		move(target, 1, 0x01)
+		move(ctx().target, 1, 0x01)
 		showFrame(31)
 		showFrame(31)
-		move(target, 6, 0x01)
+		move(ctx().target, 6, 0x01)
 		showFrame(31)
 		showFrame(31)
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 	end
 	endScript()
 end
@@ -1855,19 +1864,19 @@ BattleAnimEffect[591]=||do
 	for i=1,8 do
 		showFrame(31)
 		showFrame(31)
-		move(target, 1, 0x01)
+		move(ctx().target, 1, 0x01)
 		showFrame(31)
 		showFrame(31)
-		move(target, 6, 0x01)
+		move(ctx().target, 6, 0x01)
 		showFrame(31)
 		showFrame(31)
-		move(target, 1, 0x01)
+		move(ctx().target, 1, 0x01)
 		showFrame(31)
 		showFrame(31)
-		move(target, 6, 0x01)
+		move(ctx().target, 6, 0x01)
 		showFrame(31)
 		showFrame(31)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 	end
 	endScript()
 end
@@ -2215,10 +2224,10 @@ BattleAnimEffect[574]=||do
 	setThreadFacingDirToMatchAttacker()
 	move(ctx().ent, 1, 8)
 	if ctx().threadIndex == 1 then
-		move(target, 1, 0x10)
+		move(ctx().target, 1, 0x10)
 		validateMonsterEntry(1)
 		for i=1,4 do
-			move(target, 6, 0x04)
+			move(ctx().target, 6, 0x04)
 			showFrame(0)
 		end
 		setAnimSpeed(4)
@@ -2257,7 +2266,7 @@ BattleAnimEffect[575]=||do
 	setFixedDrawOrder(1)
 	move(ctx().ent, 1, 8)
 	for i=1,4 do
-		move(target, 1, 0x04)
+		move(ctx().target, 1, 0x04)
 		showFrame(31)
 	end
 	targetSetVisible(true)
@@ -2272,7 +2281,7 @@ BattleAnimEffect[575]=||do
 	showFrame(6)
 	showFrame(1)
 	showFrame(0)
-	move(target, 6, 0x10)
+	move(ctx().target, 6, 0x10)
 	endScript()
 end
 -- Seize 1
@@ -2325,14 +2334,14 @@ BattleAnimEffect[572]=||do
 	circleReset()
 	moveToPolar(0x40, 0x80)
 	for i=1,20 do
-		move(target, 6, 0x08)
+		move(ctx().target, 6, 0x08)
 		moveToPolar(0x00, 0x06)
 		showFrame(31)
 	end
 	targetSetVisible(true)
 	showFrame(31)
 	for i=1,5 do
-		move(target, 1, 0x20)
+		move(ctx().target, 1, 0x20)
 	end
 	endScript()
 end
@@ -2345,7 +2354,7 @@ BattleAnimEffect[571]=||do
 	circleReset()
 	moveToPolar(0x40, 0x80)
 	for i=1,5 do
-		move(target, 6, 0x20)
+		move(ctx().target, 6, 0x20)
 	end
 	validateMonsterEntry(1)
 	_100e56()
@@ -2353,121 +2362,121 @@ BattleAnimEffect[571]=||do
 	endScript()
 end
 _100e56=||do
-	move(target, 1, 0x02)
-	move(target, 3, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
+	move(ctx().target, 1, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
+	move(ctx().target, 1, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 4, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 4, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
+	move(ctx().target, 1, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
+	move(ctx().target, 1, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x01)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x01)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x02)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x03)
 	showFrame(31)
-	move(target, 1, 0x02)
-	move(target, 3, 0x03)
+	move(ctx().target, 1, 0x02)
+	move(ctx().target, 3, 0x03)
 	showFrame(31)
 end
 -- TRANSFORM_MAGICITE 2
@@ -2511,14 +2520,15 @@ BattleAnimEffect[569]=||do
 -- TRANSFORM_MAGICITE 0
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	if ctx().threadIndex == 0 then
 		playSoundDefault()
 		setAttackerSprite(7, 7)
-		transformIntoMagicite()
-		showFrame(0)
-		moveAlongVec(1, 5)
+		repeat
+			transformIntoMagicite()
+			showFrame(0)
+		until moveAlongVecUntil(1)
 		moveToTargetPos()
 		setAttackerSprite(0, 0)
 		move(ctx().ent, 5, 16)
@@ -2617,14 +2627,14 @@ BattleAnimEffect[558]=||do
 	setThreadFacingDirToMatchAttacker()
 	move(ctx().ent, 1, 32)
 	if ctx().threadIndex == 1 then
-		move(target, 1, 0x20)
+		move(ctx().target, 1, 0x20)
 		validateMonsterEntry(1)
 		for i=1,4 do
-			move(target, 6, 0x04)
+			move(ctx().target, 6, 0x04)
 			showFrame(0)
 		end
 		for i=1,4 do
-			move(target, 6, 0x04)
+			move(ctx().target, 6, 0x04)
 			showFrame(1)
 		end
 		setAnimSpeed(4)
@@ -2664,7 +2674,7 @@ BattleAnimEffect[559]=||do
 	_105f25()
 	move(ctx().ent, 1, 32)
 	for i=1,8 do
-		move(target, 1, 0x04)
+		move(ctx().target, 1, 0x04)
 		showFrame(31)
 	end
 	targetSetVisible(true)
@@ -2679,7 +2689,7 @@ BattleAnimEffect[559]=||do
 	showFrame(6)
 	showFrame(1)
 	showFrame(0)
-	move(target, 6, 0x20)
+	move(ctx().target, 6, 0x20)
 	endScript()
 end
 -- SIDE_ENTRY 0, SIDE_ENTRY_INSTANT 0
@@ -2689,11 +2699,11 @@ BattleAnimEffect[556]=||do
 	setThreadFacingDirToMatchAttacker()
 	setFixedDrawOrder(1)
 	for i=1,8 do
-		move(target, 4, 0x20)
+		move(ctx().target, 4, 0x20)
 	end
 	validateMonsterEntry(1)
 	for i=1,16 do
-		move(target, 3, 0x10)
+		move(ctx().target, 3, 0x10)
 		showFrame(31)
 	end
 	endScript()
@@ -2705,13 +2715,13 @@ BattleAnimEffect[557]=||do
 	setThreadFacingDirToMatchAttacker()
 	setFixedDrawOrder(1)
 	for i=1,32 do
-		move(target, 4, 0x08)
+		move(ctx().target, 4, 0x08)
 		showFrame(31)
 	end
 	targetSetVisible(true)
 	showFrame(31)
 	for i=1,8 do
-		move(target, 3, 0x20)
+		move(ctx().target, 3, 0x20)
 	end
 	endScript()
 end
@@ -2722,13 +2732,13 @@ BattleAnimEffect[555]=||do
 	setThreadFacingDirToMatchAttacker()
 	setFixedDrawOrder(1)
 	for i=1,20 do
-		move(target, 6, 0x08)
+		move(ctx().target, 6, 0x08)
 		showFrame(31)
 	end
 	targetSetVisible(true)
 	showFrame(31)
 	for i=1,5 do
-		move(target, 1, 0x20)
+		move(ctx().target, 1, 0x20)
 	end
 	endScript()
 end
@@ -2739,11 +2749,11 @@ BattleAnimEffect[554]=||do
 	setThreadFacingDirToMatchAttacker()
 	setFixedDrawOrder(1)
 	for i=1,5 do
-		move(target, 6, 0x20)
+		move(ctx().target, 6, 0x20)
 	end
 	validateMonsterEntry(1)
 	for i=1,20 do
-		move(target, 1, 0x08)
+		move(ctx().target, 1, 0x08)
 		showFrame(31)
 	end
 	endScript()
@@ -2806,16 +2816,17 @@ BattleAnimEffect[549]=||do
 		return endScript()
 	end
 	attackerSetVisible(0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
 	updateSpriteLayerPriorityBasedOnTarget()
 	setTargetSpriteTilePriority()
 	if ctx().attackerIndex == 0 then
 		playSoundDefault()
-		updateVecWave()
-		showFrame(0)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(0)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 		waitForScanline(160)
 		setBlend(258, 18)
@@ -2826,9 +2837,10 @@ BattleAnimEffect[549]=||do
 		end
 	elseif ctx().attackerIndex == 1 then
 		playSoundDefault()
-		updateVecWave()
-		showFrame(1)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(1)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 		setBlend(258, 18)
 		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
@@ -2838,9 +2850,10 @@ BattleAnimEffect[549]=||do
 		end
 	elseif ctx().attackerIndex == 2 then
 		playSoundDefault()
-		updateVecWave()
-		showFrame(2)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(2)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 		setBlend(258, 18)
 		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
@@ -2850,9 +2863,10 @@ BattleAnimEffect[549]=||do
 		end
 	elseif ctx().attackerIndex == 3 then
 		playSoundDefault()
-		updateVecWave()
-		showFrame(3)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(3)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 		setBlend(258, 18)
 		changeSprite2PaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
@@ -2964,9 +2978,9 @@ BattleAnimEffect[443]=||do
 		showFrame(31)
 	end
 	for i=1,32 do
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(31)
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(31)
 	end
 	endScript()
@@ -3349,15 +3363,56 @@ end
 BattleAnimEffect[524]=||do
 -- HyperDrive 0
 	setSpeedAndAlign(0, 0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	move(ctx().ent, 3, 32)
 	setVectorOffset(0)
-	if ctx().threadIndex == 0 then
+	if ctx().threadIndex == 1 then
+		for i=1,2 do
+			showFrame(31)
+		end
+		repeat
+			showFrame(1)
+			showFrame(2)
+		until moveAlongVecUntil(16)
+	elseif ctx().threadIndex == 2 then
+		for i=1,4 do
+			showFrame(31)
+		end
+		repeat
+			showFrame(2)
+			showFrame(3)
+		until moveAlongVecUntil(16)
+	elseif ctx().threadIndex == 3 then
+		for i=1,6 do
+			showFrame(31)
+		end
+		repeat
+			showFrame(3)
+			showFrame(4)
+		until moveAlongVecUntil(16)
+	elseif ctx().threadIndex == 4 then
+		for i=1,8 do
+			showFrame(31)
+		end
+		repeat
+			showFrame(4)
+			showFrame(5)
+		until moveAlongVecUntil(16)
+	elseif ctx().threadIndex == 5 then
+		for i=1,10 do
+			showFrame(31)
+		end
+		repeat
+			showFrame(5)
+			showFrame(6)
+		until moveAlongVecUntil(16)
+	elseif ctx().threadIndex == 0 then
 		playSoundDefault()
-		showFrame(0)
-		showFrame(1)
-		moveAlongVec(16, 4)
+		repeat
+			showFrame(0)
+			showFrame(1)
+		until moveAlongVecUntil(16)
 		waitForScanline(160)
 		setBlend(258, 18)
 		playSound(0x19)
@@ -3377,41 +3432,6 @@ BattleAnimEffect[524]=||do
 			changeSprite2PaletteSub{func='add', intensity=0x02, red=true, green=true, blue=true}
 			showFrame(0)
 		end
-	elseif ctx().threadIndex == 1 then
-		for i=1,2 do
-			showFrame(31)
-		end
-		showFrame(1)
-		showFrame(2)
-		moveAlongVec(16, 4)
-	elseif ctx().threadIndex == 2 then
-		for i=1,4 do
-			showFrame(31)
-		end
-		showFrame(2)
-		showFrame(3)
-		moveAlongVec(16, 4)
-	elseif ctx().threadIndex == 3 then
-		for i=1,6 do
-			showFrame(31)
-		end
-		showFrame(3)
-		showFrame(4)
-		moveAlongVec(16, 4)
-	elseif ctx().threadIndex == 4 then
-		for i=1,8 do
-			showFrame(31)
-		end
-		showFrame(4)
-		showFrame(5)
-		moveAlongVec(16, 4)
-	elseif ctx().threadIndex == 5 then
-		for i=1,10 do
-			showFrame(31)
-		end
-		showFrame(5)
-		showFrame(6)
-		moveAlongVec(16, 4)
 	end
 end
 -- GrandTrain 1
@@ -4370,13 +4390,14 @@ BattleAnimEffect[211]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	if not attackHit() then return endScript() end
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	if ctx().threadIndex == 0 then
 		playSoundDefault()
-		updateVecWave()
-		showFrame(3)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(3)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 		showFrame(4)
 		move(ctx().ent, 5, 8)
@@ -4397,14 +4418,16 @@ BattleAnimEffect[211]=||do
 		showFrame(1)
 		showFrame(0)
 	elseif ctx().threadIndex == 1 then
-		updateVecWave()
-		showFrame(2)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(2)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 	elseif ctx().threadIndex == 2 then
-		updateVecWave()
-		showFrame(1)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(1)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 	end
 end
@@ -4412,7 +4435,7 @@ end
 BattleAnimEffect[167]=||do
 -- Step Mine 1
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	updateSpriteLayerPriorityBasedOnAttacker()
 	showFrame(0)
 	showFrame(0)
@@ -4632,11 +4655,11 @@ BattleAnimEffect[539]=||do
 	for i=1,8 do
 		move(ctx().ent, 3, 4)
 		waitAndIncFrame(2, 3)
-		move(target, 3, 0x03)
+		move(ctx().target, 3, 0x03)
 		showFrame(0)
 		move(ctx().ent, 3, 4)
 		waitAndIncFrame(2, 3)
-		move(target, 4, 0x03)
+		move(ctx().target, 4, 0x03)
 		showFrame(0)
 	end
 	for i=1,48 do
@@ -4714,13 +4737,14 @@ BattleAnimEffect[531]=||do
 -- Soul Out 0
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
 	playSound(0x7a)
-	waitAndIncFrame(2, 4)
-	showFrame(0)
-	moveAlongVec(6, 6)
+	repeat
+		waitAndIncFrame(2, 4)
+		showFrame(0)
+	until moveAlongVecUntil(6)
 	if ctx().targetIndex == 0 then
 		playSoundDefault()
 		unpauseLayer(128)
@@ -4814,7 +4838,7 @@ BattleAnimEffect[529]=||do
 -- Shock Wave 0
 	setSpeedAndAlign(16, 0)
 	setThreadSpriteTilePriorityTo(0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
 	move(ctx().ent, 3, 32)
@@ -4823,10 +4847,11 @@ BattleAnimEffect[529]=||do
 		waitForScanline(160)
 		setBlend(514, 16)
 		unpauseLayer(128)
-		playSoundDefault()
-		showFrame(3)
-		showFrame(4)
-		moveAlongVec(16, 6)
+		repeat
+			playSoundDefault()
+			showFrame(3)
+			showFrame(4)
+		until moveAlongVecUntil(16)
 		moveToTargetPos()
 		shockWave()
 		move(ctx().ent, 3, 32)
@@ -4849,37 +4874,42 @@ BattleAnimEffect[529]=||do
 		for i=1,2 do
 			showFrame(31)
 		end
-		showFrame(4)
-		showFrame(3)
-		moveAlongVec(16, 4)
+		repeat
+			showFrame(4)
+			showFrame(3)
+		until moveAlongVecUntil(16)
 	elseif ctx().threadIndex == 2 then
 		for i=1,4 do
 			showFrame(31)
 		end
-		showFrame(3)
-		showFrame(2)
-		moveAlongVec(16, 4)
+		repeat
+			showFrame(3)
+			showFrame(2)
+		until moveAlongVecUntil(16)
 	elseif ctx().threadIndex == 3 then
 		for i=1,6 do
 			showFrame(31)
 		end
-		showFrame(2)
-		showFrame(1)
-		moveAlongVec(16, 4)
+		repeat
+			showFrame(2)
+			showFrame(1)
+		until moveAlongVecUntil(16)
 	elseif ctx().threadIndex == 4 then
 		for i=1,8 do
 			showFrame(31)
 		end
-		showFrame(1)
-		showFrame(0)
-		moveAlongVec(16, 4)
+		repeat
+			showFrame(1)
+			showFrame(0)
+		until moveAlongVecUntil(16)
 	elseif ctx().threadIndex == 5 then
 		for i=1,10 do
 			showFrame(31)
 		end
-		showFrame(0)
-		showFrame(0)
-		moveAlongVec(16, 4)
+		repeat
+			showFrame(0)
+			showFrame(0)
+		until moveAlongVecUntil(16)
 	end
 end
 -- Phantasm 0
@@ -4995,7 +5025,7 @@ BattleAnimEffect[522]=||do
 	setSpeedAndAlign(0, 32)
 	if ctx().threadIndex == 0 then
 		playSoundDefault()
-		moveToAttacker_84()
+		moveToAttacker_85()
 		for i=1,5 do
 			setFixedDrawOrder(1)
 			setAttackerSprite(7, 7)
@@ -5037,17 +5067,18 @@ end
 BattleAnimEffect[521]=||do
 -- Sneeze 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	playSoundDefault()
 	setThreadSpriteTilePriorityTo(0)
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
 	rotatePalette(45335)
-	showFrame(0)
-	moveAlongVec(6, 3)
+	repeat
+		showFrame(0)
+	until moveAlongVecUntil(6)
 	for i=1,27 do
-		move(target, 6, 0x06)
-		move(target, 3, 0x04)
+		move(ctx().target, 6, 0x06)
+		move(ctx().target, 3, 0x04)
 		move(ctx().ent, 3, 6)
 		rotatePalette(12567)
 		showFrame(0)
@@ -5785,7 +5816,7 @@ end
 BattleAnimEffect[475]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 1, 8)
 	attackerPriority(0)
 	calcVecFromAttackerToTarget()
@@ -5806,7 +5837,7 @@ end
 BattleAnimEffect[460]=||do
 -- TigerBreak 1
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	move(ctx().ent, 1, 8)
 	playSound(0x5b)
@@ -5818,13 +5849,13 @@ BattleAnimEffect[460]=||do
 	changeBackgroundPaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
 	for i=1,8 do
 		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
-		move(target, 3, 0x04)
+		move(ctx().target, 3, 0x04)
 		showFrame(15)
 		changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
 		showFrame(15)
 	end
 	for i=1,4 do
-		move(target, 4, 0x08)
+		move(ctx().target, 4, 0x08)
 		showFrame(15)
 	end
 	endScript()
@@ -6191,28 +6222,32 @@ BattleAnimEffect[486]=||do
 -- Charm 0
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	if ctx().threadIndex == 0 then
 		playSoundDefault()
-		updateVecWave()
-		showFrame(0)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(0)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 	elseif ctx().threadIndex == 1 then
-		updateVecWave()
-		showFrame(1)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(1)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 	elseif ctx().threadIndex == 2 then
-		updateVecWave()
-		showFrame(2)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(2)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 	elseif ctx().threadIndex == 3 then
-		updateVecWave()
-		showFrame(3)
-		moveAlongVec(2, 5)
+		repeat
+			updateVecWave()
+			showFrame(3)
+		until moveAlongVecUntil(2)
 		updateVecWave()
 	end
 end
@@ -6235,9 +6270,9 @@ BattleAnimEffect[482]=||do
 	setThreadLayer(1)
 	setTargetSprite(22, 22)
 	for k=0,11+1 do ctx().frameIndexOffset=k
-		move(target, 3, 0x03)
+		move(ctx().target, 3, 0x03)
 		showFrame(0)
-		move(target, 4, 0x03)
+		move(ctx().target, 4, 0x03)
 		showFrame(0)
 	end
 	setTargetSprite(0, 0)
@@ -6265,7 +6300,7 @@ BattleAnimEffect[478]=||do
 	enableEchoSprites(129)
 	playSound(0x5b)
 	attackerPriority(48)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
 	repeat
@@ -6307,7 +6342,7 @@ BattleAnimEffect[476]=||do
 	waitForScanline(160)
 	setMainScreenDesignation(18)
 	playSound(0x5b)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
 	repeat
@@ -6457,7 +6492,7 @@ BattleAnimEffect[461]=||do
 -- Back Blade 2
 	setSpeedAndAlign(0, 0)
 	playSound(0x5b)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
 	repeat
@@ -6494,7 +6529,7 @@ end
 BattleAnimEffect[456]=||do
 	setSpeedAndAlign(0, 128)
 	playSound(0x5b)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
 	repeat
@@ -6534,10 +6569,10 @@ BattleAnimEffect[455]=||do
 		showFrame(0)
 	end
 	for i=1,8 do
-		move(target, 3, 0x03)
+		move(ctx().target, 3, 0x03)
 		move(ctx().ent, 0, 8)
 		showFrame(0)
-		move(target, 4, 0x03)
+		move(ctx().target, 4, 0x03)
 		move(ctx().ent, 0, 8)
 		showFrame(0)
 	end
@@ -6579,7 +6614,7 @@ BattleAnimEffect[457]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	setThreadSpriteTilePriorityTo(0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 3, 24)
 	setVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
@@ -6590,21 +6625,21 @@ BattleAnimEffect[457]=||do
 		showFrame(0)
 	until moveAlongVecInArcUntil(8)
 	setAttackerSprite(0, 0)
-	move(target, 3, 0x08)
+	move(ctx().target, 3, 0x08)
 	repeat
 		waitAndIncFrame(2, 5)
 		showFrame(0)
 	until moveAlongVecInArcUntil(8)
 	resetFrameOffset()
 	for i=1,5 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		move(ctx().ent, 3, 1)
 		showFrame(31)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		move(ctx().ent, 4, 1)
 		showFrame(31)
 	end
-	move(target, 4, 0x08)
+	move(ctx().target, 4, 0x08)
 	endScript()
 end
 BattleAnimEffect[98]=||do
@@ -6622,13 +6657,14 @@ BattleAnimEffect[454]=||do
 	attackDirPush()
 	playSound(0x5b)
 	showThread(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
 	if animationIsHflipped() then setDirAndMove(3, 0x02) end
 	setAttackerSprite(7, 7)
-	showFrame(15)
-	moveAlongVecAndGoto(8, _1029ce)
+	repeat
+		showFrame(15)
+	until jumpFwdAlongVecUntil(8)
 	setAttackerSprite(20, 20)
 	playSoundDefault()
 	for i=1,16 do
@@ -7095,14 +7131,15 @@ end
 BattleAnimEffect[436]=||do
 -- Disaster 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	for i=1,65 do
 		showFrame(31)
 	end
 	setVecFromAttackerToTarget()
-	updateVecWave()
-	showFrame(0)
-	moveAlongVec(2, 5)
+	repeat
+		updateVecWave()
+		showFrame(0)
+	until moveAlongVecUntil(2)
 	setTargetSprite(22, 70)
 	updateVecWave()
 	setAnimSpeed(4)
@@ -7206,7 +7243,7 @@ end
 BattleAnimEffect[430]=||do
 -- TERRA_TRITOCH 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setThreadSpriteTilePriorityTo(3)
 	for i=1,121 do
 		showFrame(31)
@@ -8031,9 +8068,9 @@ BattleAnimEffect[406]=||do
 	playSoundDefault()
 	setTargetSprite(22, 70)
 	for k=0,17+1 do ctx().frameIndexOffset=k
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(0)
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(0)
 	end
 	setTargetSprite(0, 0)
@@ -8055,11 +8092,12 @@ BattleAnimEffect[404]=||do
 	showFrame(31)
 	showFrame(31)
 	setAttackerSprite(4, 4)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
-	stone()
-	showFrame(0)
-	moveAlongVec(4, 5)
+	repeat
+		stone()
+		showFrame(0)
+	until moveAlongVecUntil(4)
 	setAttackerSprite(0, 0)
 	setTargetSprite(22, 70)
 	playSound(0x94)
@@ -8180,7 +8218,7 @@ BattleAnimEffect[396]=||do
 	setFixedDrawOrder(1)
 	move(ctx().ent, 6, 16)
 	_105f25()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	for i=1,16 do
 		move(ctx().ent, 1, 1)
 		showFrame(0)
@@ -8188,16 +8226,17 @@ BattleAnimEffect[396]=||do
 	showFrame(1)
 	showFrame(2)
 	setVecFromAttackerToTarget()
-	waitAndIncFrame(1, 3)
-	showFrame(2)
-	moveAlongVec(8, 6)
+	repeat
+		waitAndIncFrame(1, 3)
+		showFrame(2)
+	until moveAlongVecUntil(8)
 	resetFrameOffset()
 	playSound(0x85)
 	setTargetSprite(22, 70)
 	for i=1,8 do
-		move(target, 3, 0x03)
+		move(ctx().target, 3, 0x03)
 		showFrame(31)
-		move(target, 4, 0x03)
+		move(ctx().target, 4, 0x03)
 		showFrame(31)
 	end
 	setTargetSprite(0, 0)
@@ -8334,10 +8373,10 @@ BattleAnimEffect[392]=||do
 		end
 		setTargetSprite(22, 70)
 		for i=1,2 do
-			move(target, 4, 0x02)
+			move(ctx().target, 4, 0x02)
 			setTargetColorPalToAnimPal()
 			showFrame(0)
-			move(target, 3, 0x02)
+			move(ctx().target, 3, 0x02)
 			setTargetColorPaletteToNormal()
 			showFrame(0)
 		end
@@ -8352,10 +8391,10 @@ BattleAnimEffect[392]=||do
 			showFrame(1)
 		end
 		for i=1,2 do
-			move(target, 4, 0x02)
+			move(ctx().target, 4, 0x02)
 			setTargetColorPalToAnimPal()
 			showFrame(1)
-			move(target, 3, 0x02)
+			move(ctx().target, 3, 0x02)
 			setTargetColorPaletteToNormal()
 			showFrame(1)
 		end
@@ -8410,10 +8449,10 @@ BattleAnimEffect[390]=||do
 		for i=1,16 do
 			setTargetColorPalToAnimPal()
 			showFrame(1)
-			move(target, 3, 0x02)
+			move(ctx().target, 3, 0x02)
 			setTargetColorPaletteToNormal()
 			showFrame(1)
-			move(target, 4, 0x02)
+			move(ctx().target, 4, 0x02)
 		end
 		setTargetSprite(0, 0)
 	end
@@ -8472,7 +8511,7 @@ BattleAnimEffect[381]=||do
 -- Blaster 0
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	if ctx().threadIndex == 0 then
 		playSoundDefault()
@@ -8564,12 +8603,13 @@ BattleAnimEffect[379]=||do
 		rotateTriangle2D()
 		showFrame(0)
 	end
-	moveTriangleToThreadPosition()
-	modifyTriangle(0, 0, 0, 6)
-	rotatePalette(12567)
-	rotateTriangle2D()
-	showFrame(0)
-	moveAlongVec(2, 14)
+	repeat
+		moveTriangleToThreadPosition()
+		modifyTriangle(0, 0, 0, 6)
+		rotatePalette(12567)
+		rotateTriangle2D()
+		showFrame(0)
+	until moveAlongVecUntil(2)
 	for i=1,27 do
 		modifyTriangle(0, 0, 252, 6)
 		rotatePalette(12567)
@@ -8721,45 +8761,45 @@ BattleAnimEffect[375]=||do
 -- Lullaby 0
 	setSpeedAndAlign(16, 32)
 	for i=1,2 do
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(31)
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(31)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(31)
-		move(target, 4, 0x01)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		move(target, 3, 0x01)
-		showFrame(31)
-		move(target, 3, 0x01)
-		showFrame(31)
-		move(target, 3, 0x02)
-		showFrame(31)
-		move(target, 3, 0x02)
-		showFrame(31)
-		move(target, 3, 0x02)
-		showFrame(31)
-		move(target, 3, 0x02)
-		showFrame(31)
-		move(target, 3, 0x01)
-		showFrame(31)
-		move(target, 3, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(31)
 		showFrame(31)
 		showFrame(31)
 		showFrame(31)
 		showFrame(31)
-		move(target, 4, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(31)
-		move(target, 4, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(31)
-		move(target, 4, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(31)
-		move(target, 4, 0x02)
+		move(ctx().target, 3, 0x02)
+		showFrame(31)
+		move(ctx().target, 3, 0x02)
+		showFrame(31)
+		move(ctx().target, 3, 0x02)
+		showFrame(31)
+		move(ctx().target, 3, 0x01)
+		showFrame(31)
+		move(ctx().target, 3, 0x01)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		move(ctx().target, 4, 0x01)
+		showFrame(31)
+		move(ctx().target, 4, 0x01)
+		showFrame(31)
+		move(ctx().target, 4, 0x02)
+		showFrame(31)
+		move(ctx().target, 4, 0x02)
 		showFrame(31)
 	end
 	endScript()
@@ -9478,7 +9518,7 @@ BattleAnimEffect[348]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	circleSeProps(128, 128, 0, 32767, 255, 0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	circleMoveToAttacker()
 	showFrame(0)
 	setThreadVisible(3, false) -- 80
@@ -9600,7 +9640,7 @@ BattleAnimEffect[346]=||do
 	setThreadSpriteTilePriorityTo(2)
 	if ctx().threadIndex == 0 then
 		playSoundDefault()
-		moveToAttacker_84()
+		moveToAttacker_85()
 		setFixedDrawOrder(1)
 		gravBombCalcVec()
 		showFrame(4)
@@ -9692,7 +9732,7 @@ end
 BattleAnimEffect[340]=||do
 -- Bolt Beam 1
 	setSpeedAndAlign(0, 192)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	magitekAction(1, 0, 0)
 	attackerAction(4)
 	calcVecFromAttackerToTarget()
@@ -9782,7 +9822,7 @@ BattleAnimEffect[343]=||do
 	setSpeedAndAlign(0, 192)
 	waitForScanline(160)
 	setBlend(1282, 18)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	magitekAction(1, 0, 0)
 	attackerAction(4)
 	calcVecFromAttackerToTarget()
@@ -9864,7 +9904,7 @@ BattleAnimEffect[338]=||do
 		return endScript()
 	else
 		for i=1,128 do
-			move(target, 1, 0x01)
+			move(ctx().target, 1, 0x01)
 			showFrame(0)
 		end
 		targetSetVisible(true)
@@ -9875,7 +9915,7 @@ BattleAnimEffect[338]=||do
 			showFrame(0)
 		end
 		for i=1,4 do
-			move(target, 6, 0x20)
+			move(ctx().target, 6, 0x20)
 		end
 	end
 end
@@ -9929,7 +9969,7 @@ BattleAnimEffect[337]=||do
 	setSpeedAndAlign(16, 32)
 	setFixedDrawOrder(1)
 	setThreadSpriteTilePriorityTo(2)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	playSoundDefault()
 	move(ctx().ent, 3, 32)
 	showFrame(0)
@@ -9946,7 +9986,7 @@ BattleAnimEffect[334]=||do
 	setSpeedAndAlign(48, 32)
 	setFixedDrawOrder(1)
 	setThreadSpriteTilePriorityTo(2)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 3, 32)
 	playSoundDefault()
 	for i=1,4 do
@@ -10028,7 +10068,7 @@ BattleAnimEffect[330]=||do
 -- Lagomorph 1
 	setSpeedAndAlign(96, 32)
 	setFixedDrawOrder(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 3, 32)
 	for i=1,2 do
 		playSoundDefault()
@@ -10051,7 +10091,7 @@ BattleAnimEffect[328]=||do
 	playSoundDefault()
 	waitForScanline(160)
 	setBlend(0, 0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 3, 32)
 	for i=1,4 do
 		showFrame(0)
@@ -10124,7 +10164,7 @@ end
 BattleAnimEffect[324]=||do
 -- Tapir 1
 	setSpeedAndAlign(0, 0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setFixedDrawOrder(1)
 	move(ctx().ent, 3, 32)
 	changeSprite2PaletteAddAbs{intensity=0x1f, red=true, green=true, blue=true}
@@ -10326,9 +10366,9 @@ BattleAnimEffect[316]=||do
 		showFrame(31)
 	end
 	for i=1,16 do
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(31)
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(31)
 	end
 	endScript()
@@ -10840,14 +10880,15 @@ end
 BattleAnimEffect[308]=||do
 -- Sonic Boom 0, Shimsham 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(8)
 	if ctx().threadIndex == 0 then
 		playSound(0x62)
-		waitAndIncFrame(1, 7)
-		showFrame(0)
-		moveAlongVec(8, 6)
+		repeat
+			waitAndIncFrame(1, 7)
+			showFrame(0)
+		until moveAlongVecUntil(8)
 		resetFrameOffset()
 		playSoundDefault()
 		setAnimSpeed(4)
@@ -10856,9 +10897,10 @@ BattleAnimEffect[308]=||do
 		end
 		return endScript()
 	elseif ctx().threadIndex == 1 then
-		waitAndIncFrame(1, 7)
-		showFrame(0)
-		moveAlongVec(8, 6)
+		repeat
+			waitAndIncFrame(1, 7)
+			showFrame(0)
+		until moveAlongVecUntil(8)
 		resetFrameOffset()
 		for i=1,8 do
 			setTargetColorPalToAnimPal()
@@ -10870,9 +10912,10 @@ BattleAnimEffect[308]=||do
 	else
 		return
 	end
-	waitAndIncFrame(1, 7)
-	showFrame(0)
-	moveAlongVec(8, 6)
+	repeat
+		waitAndIncFrame(1, 7)
+		showFrame(0)
+	until moveAlongVecUntil(8)
 end -- return
 -- Land Slide 0
 BattleAnimEffect[306]=||do
@@ -11318,7 +11361,7 @@ BattleAnimEffect[299]=||do
 	end
 	for i=1,128 do
 		rotatePalette(12822)
-		move(target, 1, 0x01)
+		move(ctx().target, 1, 0x01)
 		showFrame(0)
 		setThreadVisible(1, false) -- 160
 	end
@@ -11329,7 +11372,7 @@ BattleAnimEffect[299]=||do
 		showFrame(0)
 	end
 	for i=1,4 do
-		move(target, 6, 0x20)
+		move(ctx().target, 6, 0x20)
 	end
 end -- return
 -- Sand Storm 1, BabaBreath 1
@@ -11673,8 +11716,9 @@ BattleAnimEffect[285]=||do
 		setTargetPos(128, 76)
 	end
 	setVecFromAttackerToTarget()
-	showFrame(31)
-	moveAlongVecAndGoto(5, _104a84)
+	repeat
+		showFrame(31)
+	until jumpFwdAlongVecUntil(5)
 	setAllObjsSpriteData(32)
 	for i=1,64 do
 		move(attacker, 3, 0x04)
@@ -13960,9 +14004,9 @@ BattleAnimEffect[218]=||do
 -- 🔴Merton 0
 	setSpeedAndAlign(0, 32)
 	for i=1,65 do
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(31)
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(31)
 	end
 	endScript()
@@ -15334,8 +15378,9 @@ BattleAnimEffect[186]=||do
 	end
 	if ctx().threadIndex == 0 then
 		setVecFromTargetCenterToAttacker()
-		showFrame(4)
-		moveAlongVec(8, 3)
+		repeat
+			showFrame(4)
+		until moveAlongVecUntil(8)
 		unpauseLayer(128)
 		setAttackerSprite(0, 0)
 		return
@@ -15372,7 +15417,7 @@ BattleAnimEffect[186]=||do
 		showFrame(0)
 	end
 	moveToTargetPos()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 5, 16)
 	setAnimSpeed(5)
 	for i=1,3 do
@@ -15387,7 +15432,7 @@ BattleAnimEffect[187]=||do
 -- 🔴Drain 1, 🔵Osmose 1, Raid 1
 	setSpeedAndAlign(0, 32)
 	playSound(0x34)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	updateSpriteLayerPriorityBasedOnAttacker()
 	circleSeProps(128, 128, 0, 8447, 255, 0)
 	showFrame(0)
@@ -15416,7 +15461,7 @@ BattleAnimEffect[160]=||do
 	setSpeedAndAlign(0, 32)
 	if ctx().threadIndex == 0 then
 		playSoundDefault()
-		moveToAttacker_84()
+		moveToAttacker_85()
 		for i=1,5 do
 			setFixedDrawOrder(1)
 			setAttackerSprite(7, 7)
@@ -15879,7 +15924,7 @@ end
 BattleAnimEffect[57]=||do
 -- GIL_TOSS 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		move(ctx().ent, 3, 24)
 		for i=1,8 do
@@ -15890,12 +15935,13 @@ BattleAnimEffect[57]=||do
 	playSoundDefault()
 	setVecFromAttackerToRandomLocOnTarget()
 	setVectorOffset(8)
-	showFrame(0)
-	moveAlongVec(8, 3)
-	for i=1,8 do
-		move(target, 4, 0x02)
+	repeat
 		showFrame(0)
-		move(target, 3, 0x02)
+	until moveAlongVecUntil(8)
+	for i=1,8 do
+		move(ctx().target, 4, 0x02)
+		showFrame(0)
+		move(ctx().target, 3, 0x02)
 		showFrame(0)
 	end
 end
@@ -15918,7 +15964,7 @@ end
 BattleAnimEffect[143]=BattleAnimEffect[144]:=BattleAnimEffect[145]:=BattleAnimEffect[146]:=BattleAnimEffect[632]:=||do
 -- THROW_SWORD 0, THROW_KATANA 0, THROW_ROD 0, THROW_SPEAR 0, THROW_FULL_MOON 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		_107019()
 	end
@@ -15927,14 +15973,15 @@ BattleAnimEffect[143]=BattleAnimEffect[144]:=BattleAnimEffect[145]:=BattleAnimEf
 	move(ctx().ent, 1, 8)
 	setVecFromAttackerToTarget()
 	setVectorOffset(8)
-	showFrame(1)
-	setAttackerSprite(4, 6)
-	moveAlongVec(8, 6)
+	repeat
+		showFrame(1)
+		setAttackerSprite(4, 6)
+	until moveAlongVecUntil(8)
 	playSound(0x94)
 	for i=1,8 do
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(1)
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(1)
 	end
 	setAttackerSprite(0, 0)
@@ -15944,7 +15991,7 @@ end
 BattleAnimEffect[633]=||do
 -- THROW_BOOMERANG 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		_107019()
 	end
@@ -15952,16 +15999,17 @@ BattleAnimEffect[633]=||do
 	setAttackerSprite(18, 19)
 	setVecFromAttackerToTarget()
 	setVectorOffset(8)
-	waitAndIncFrame(2, 6)
-	showFrame(0)
-	setAttackerSprite(4, 6)
-	moveAlongVec(8, 9)
-	playSound(0x94)
-	for i=1,8 do
-		move(target, 4, 0x02)
+	repeat
 		waitAndIncFrame(2, 6)
 		showFrame(0)
-		move(target, 3, 0x02)
+		setAttackerSprite(4, 6)
+	until moveAlongVecUntil(8)
+	playSound(0x94)
+	for i=1,8 do
+		move(ctx().target, 4, 0x02)
+		waitAndIncFrame(2, 6)
+		showFrame(0)
+		move(ctx().target, 3, 0x02)
 		waitAndIncFrame(2, 6)
 		showFrame(0)
 	end
@@ -15972,7 +16020,7 @@ end
 BattleAnimEffect[100]=BattleAnimEffect[141]:=BattleAnimEffect[142]:=||do
 -- THROW_THICK_KNIFE 0, THROW_THIN_KNIFE 0, THROW_HAWK_EYE 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		_107019()
 	end
@@ -15980,16 +16028,17 @@ BattleAnimEffect[100]=BattleAnimEffect[141]:=BattleAnimEffect[142]:=||do
 	setAttackerSprite(18, 19)
 	setVecFromAttackerToTarget()
 	setVectorOffset(8)
-	waitAndIncFrame(2, 3)
-	showFrame(1)
-	setAttackerSprite(4, 6)
-	moveAlongVec(8, 9)
-	playSound(0x94)
-	for i=1,8 do
-		move(target, 4, 0x02)
+	repeat
 		waitAndIncFrame(2, 3)
 		showFrame(1)
-		move(target, 3, 0x02)
+		setAttackerSprite(4, 6)
+	until moveAlongVecUntil(8)
+	playSound(0x94)
+	for i=1,8 do
+		move(ctx().target, 4, 0x02)
+		waitAndIncFrame(2, 3)
+		showFrame(1)
+		move(ctx().target, 3, 0x02)
 		waitAndIncFrame(2, 3)
 		showFrame(1)
 	end
@@ -15998,7 +16047,7 @@ BattleAnimEffect[100]=BattleAnimEffect[141]:=BattleAnimEffect[142]:=||do
 end
 BattleAnimEffect[63]=BattleAnimEffect[137]:=BattleAnimEffect[138]:=BattleAnimEffect[139]:=BattleAnimEffect[140]:=||do
 	setSpeedAndAlign(0, 0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	_106725()
 	setAttackerSprite(20, 20)
 	move(ctx().ent, 4, 11)
@@ -16015,7 +16064,7 @@ end
 BattleAnimEffect[135]=BattleAnimEffect[136]:=||do
 	setSpeedAndAlign(0, 0)
 	showFrame(0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	_106725()
 	playSoundDefault()
 	_106704()
@@ -16056,9 +16105,9 @@ _1066ec=||do
 		showFrame(0)
 	end
 	for i=1,8 do
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(0)
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(0)
 	end
 	for i=1,4 do
@@ -16143,9 +16192,9 @@ BattleAnimEffect[130]=||do
 	end
 	setAttackerSprite(20, 20)
 	for i=1,8 do
-		move(target, 4, 0x02)
+		move(ctx().target, 4, 0x02)
 		showFrame(31)
-		move(target, 3, 0x02)
+		move(ctx().target, 3, 0x02)
 		showFrame(31)
 	end
 	if not dragonHornEffectIsActive() then
@@ -16287,7 +16336,7 @@ BattleAnimEffect[128]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	showThread(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if animationIsHflipped() then setDirAndMove(3, 0x02) end
 	if not currentEntHasSteppedForwardToAttack() then
 		_107019()
@@ -16451,7 +16500,7 @@ _106931=||do
 end
 BattleAnimEffect[126]=||do
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		_107019()
 	end
@@ -16471,7 +16520,7 @@ end
 BattleAnimEffect[125]=||do
 -- BLITZ 1
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		_107067()
 	end
@@ -16505,7 +16554,7 @@ BattleAnimEffect[124]=||do
 	end
 	playSound(0) panBasedOnSpriteX()
 	setAttackerSprite(7, 7)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	circleSeProps(128, 128, 24, 6399, 255, 0)
 	circleMoveToAttacker()
 	move(ctx().ent, 4, 13)
@@ -16539,19 +16588,21 @@ end
 BattleAnimEffect[123]=||do
 	setSpeedAndAlign(0, 0)
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
 	setAttackerSprite(7, 7)
-	showFrame(31)
-	moveAlongVecAndGoto(10, _1069fe)
+	repeat
+		showFrame(31)
+	until jumpFwdAlongVecUntil(10)
 	setAttackerSprite(20, 20)
 	for i=1,9 do
 		showFrame(31)
 	end
 	setAttackerSprite(55, 55)
-	showFrame(31)
-	jumpBackAlongVec(0x0a, 0x03)
+	repeat
+		showFrame(31)
+	until jumpBackAlongVecUntil(10)
 	setAttackerSprite(0, 0)
 	endScript()
 end
@@ -16564,12 +16615,13 @@ BattleAnimEffect[323]=||do
 		return endScript()
 	end
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
 	setAttackerSprite(7, 7)
-	showFrame(31)
-	moveAlongVecAndGoto(6, _106a26)
+	repeat
+		showFrame(31)
+	until jumpFwdAlongVecUntil(6)
 end
 -- MORPH 1
 BattleAnimEffect[121]=||do
@@ -16579,7 +16631,7 @@ BattleAnimEffect[121]=||do
 	_107067()
 	setAttackerSprite(7, 7)
 	playSound(0) panBasedOnSpriteX()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	changeSprite2PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
 	for i=1,8 do
 		changeSprite2PaletteSub{func='sub', intensity=0x04, red=true, green=true, blue=true}
@@ -16619,7 +16671,7 @@ BattleAnimEffect[120]=||do
 	rotateTriangle2D()
 	showFrame(0)
 	setThreadVisible(1, false) -- 160
-	moveToAttacker_84()
+	moveToAttacker_85()
 	for i=1,8 do
 		changeSprite2PaletteSub{func='sub', intensity=0x04, red=true, green=true, blue=true}
 		rotatePalette(13335)
@@ -16678,7 +16730,7 @@ BattleAnimEffect[118]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	setThreadSpriteTilePriorityTo(0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		for i=1,8 do
 			move(ctx().ent, 3, 3)
@@ -16693,7 +16745,7 @@ BattleAnimEffect[118]=||do
 end
 BattleAnimEffect[117]=||do
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		for i=1,8 do
 			move(ctx().ent, 3, 3)
@@ -16715,7 +16767,7 @@ BattleAnimEffect[115]=BattleAnimEffect[116]:=||do
 		_107067()
 	end
 	playSound(0) panBasedOnSpriteX()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setAttackerSprite(7, 7)
 	changeSprite2PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
 	showFrame(0)
@@ -16747,7 +16799,7 @@ BattleAnimEffect[65]=||do
 end
 BattleAnimEffect[114]=||do
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if animationIsHflipped() then setDirAndMove(3, 0x02) end
 	if not currentEntHasSteppedForwardToAttack() then
 		_107019()
@@ -16814,7 +16866,7 @@ BattleAnimEffect[112]=BattleAnimEffect[147]:=BattleAnimEffect[148]:=BattleAnimEf
 	showFrame(15)
 
 	setAttackerSprite(7, 7)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 6, 32)
 	move(ctx().ent, 6, 32)
 	setTargetPos(128, 96)
@@ -16832,12 +16884,13 @@ BattleAnimEffect[112]=BattleAnimEffect[147]:=BattleAnimEffect[148]:=BattleAnimEf
 		moveThreadToVectorPosition()
 	end
 	attackerSetVisible(0)
-	moveTornadoToThreadPos()
-	tornadoUpdate(258)
-	rotatePalette(12823)
-	updateObjSpriteTilePriorityForTornado()
-	showFrame(0)
-	moveAlongVec(1, 13)
+	repeat
+		moveTornadoToThreadPos()
+		tornadoUpdate(258)
+		rotatePalette(12823)
+		updateObjSpriteTilePriorityForTornado()
+		showFrame(0)
+	until moveAlongVecUntil(1)
 	for i=1,129 do
 		tornadoUpdate(258)
 		rotatePalette(12823)
@@ -16864,7 +16917,7 @@ BattleAnimEffect[112]=BattleAnimEffect[147]:=BattleAnimEffect[148]:=BattleAnimEf
 end
 BattleAnimEffect[111]=||do
 	setSpeedAndAlign(0, 0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	enableEchoSprites(129)
 	setAttackerSprite(7, 7)
@@ -16991,7 +17044,7 @@ BattleAnimEffect[108]=||do
 -- Air Blade 0
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(16)
 	move(ctx().ent, 4, 16)
@@ -17016,35 +17069,36 @@ BattleAnimEffect[108]=||do
 	unpauseLayer(128)
 	setAttackerSprite(4, 6)
 	playSoundDefault()
-	showFrame(7)
-	moveAlongVec(8, 3)
+	repeat
+		showFrame(7)
+	until moveAlongVecUntil(8)
 	playSound(0x18)
 	setAnimSpeed(3)
 	move(ctx().ent, 3, 16)
 	showFrame(8)
-	move(target, 3, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(7)
-	move(target, 4, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(9)
-	move(target, 3, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(10)
-	move(target, 4, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(11)
-	move(target, 3, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(12)
-	move(target, 4, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(13)
-	move(target, 3, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(14)
-	move(target, 4, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(15)
-	move(target, 3, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(16)
-	move(target, 4, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(17)
-	move(target, 3, 0x02)
+	move(ctx().target, 3, 0x02)
 	showFrame(18)
-	move(target, 4, 0x02)
+	move(ctx().target, 4, 0x02)
 	showFrame(19)
 	showFrame(20)
 	showFrame(21)
@@ -17134,7 +17188,7 @@ BattleAnimEffect[106]=||do
 	for i=1,33 do
 		showFrame(31)
 	end
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 6, 32)
 	randomizeVectorAngleAndPosInitFireDanceSprites()
 	for i=1,129 do
@@ -17148,13 +17202,14 @@ end
 BattleAnimEffect[105]=||do
 -- Suplex 0
 	setSpeedAndAlign(0, 0)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
 	setAttackerSprite(7, 7)
 	playSound(0x5b)
-	showFrame(31)
-	moveAlongVecAndGoto(8, _106dee)
+	repeat
+		showFrame(31)
+	until jumpFwdAlongVecUntil(8)
 	setFixedDrawOrder(1)
 	setAttackerSprite(20, 20)
 	for i=1,9 do
@@ -17163,15 +17218,16 @@ BattleAnimEffect[105]=||do
 	setAttackerSprite(7, 7)
 	if not attackHit() then
 		setAttackerSprite(55, 55)
-		showFrame(31)
-		jumpBackAlongVec(0x08, 0x03)
+		repeat
+			showFrame(31)
+		until jumpBackAlongVecUntil(8)
 		setAttackerSprite(0, 0)
 		return endScript()
 	end
 	playSound(0x6a)
 	for i=1,22 do
 		move(attacker, 6, 0x08)
-		move(target, 6, 0x08)
+		move(ctx().target, 6, 0x08)
 		showFrame(31)
 	end
 	for i=1,32 do
@@ -17182,7 +17238,7 @@ BattleAnimEffect[105]=||do
 	setAttackerSprite(20, 20)
 	for i=1,22 do
 		move(attacker, 1, 0x08)
-		move(target, 1, 0x08)
+		move(ctx().target, 1, 0x08)
 		showFrame(31)
 	end
 	playSound(0x60)
@@ -17196,8 +17252,9 @@ BattleAnimEffect[105]=||do
 	setMonsterFlip(2)
 	vflipTargetChar()
 	setAttackerSprite(55, 55)
-	showFrame(31)
-	jumpBackAlongVec(0x08, 0x03)
+	repeat
+		showFrame(31)
+	until jumpBackAlongVecUntil(8)
 	setAttackerSprite(0, 0)
 end
 -- AuraBolt 1
@@ -17223,11 +17280,11 @@ BattleAnimEffect[102]=||do
 	showFrame(3)
 	showFrame(4)
 	showFrame(4)
-	move(target, 3, 0x05)
+	move(ctx().target, 3, 0x05)
 	showFrame(5)
-	move(target, 3, 0x05)
+	move(ctx().target, 3, 0x05)
 	showFrame(5)
-	move(target, 3, 0x05)
+	move(ctx().target, 3, 0x05)
 	showFrame(6)
 	showFrame(6)
 	showFrame(7)
@@ -17240,11 +17297,11 @@ BattleAnimEffect[102]=||do
 	showFrame(10)
 	showFrame(11)
 	showFrame(11)
-	move(target, 4, 0x05)
+	move(ctx().target, 4, 0x05)
 	showFrame(12)
-	move(target, 4, 0x05)
+	move(ctx().target, 4, 0x05)
 	showFrame(12)
-	move(target, 4, 0x05)
+	move(ctx().target, 4, 0x05)
 	showFrame(13)
 	showFrame(13)
 	endScript()
@@ -17280,7 +17337,7 @@ BattleAnimEffect[103]=||do
 end
 BattleAnimEffect[104]=||do
 	setSpeedAndAlign(0, 192)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
 	repeat
@@ -17306,7 +17363,7 @@ end
 BattleAnimEffect[101]=||do
 -- MoogleRush 0
 	setSpeedAndAlign(0, 128)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(7, 7)
 	repeat
@@ -17335,7 +17392,7 @@ BattleAnimEffect[473]=||do
 	attackDirPush()
 	enableEchoSprites(129)
 	showThread(1)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setTargetPos(16, 112)
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
@@ -17344,8 +17401,9 @@ BattleAnimEffect[473]=||do
 	move(ctx().ent, 1, 19)
 	move(ctx().ent, 4, 22)
 	playSound(0x5b)
-	showFrame(0)
-	moveAlongVecAndGoto(12, _106f26)
+	repeat
+		showFrame(0)
+	until jumpFwdAlongVecUntil(12)
 	setFixedDrawOrder(1)
 	setAttackerSprite(20, 20)
 	for i=1,17 do
@@ -17416,7 +17474,7 @@ BattleAnimEffect[471]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	setScrollHDMA(0, 0x06)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(16)
 	changeSprite2PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
@@ -17428,16 +17486,17 @@ BattleAnimEffect[471]=||do
 		showFrame(0)
 		showFrame(0)
 	end
-	showFrame(0)
-	changeSprite2PaletteSub{func='sub', intensity=0x04, red=true, green=true, blue=true}
-	moveAlongVec(4, 5)
+	repeat
+		showFrame(0)
+		changeSprite2PaletteSub{func='sub', intensity=0x04, red=true, green=true, blue=true}
+	until moveAlongVecUntil(4)
 	playSound(0x41)
 	for i=1,16 do
-		move(target, 3, 0x03)
+		move(ctx().target, 3, 0x03)
 		changeBackgroundPaletteSub{func='sub', intensity=0x01, red=true, green=true, blue=false}
 		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
 		showFrame(0)
-		move(target, 4, 0x03)
+		move(ctx().target, 4, 0x03)
 		changeBackgroundPaletteSub{func='sub', intensity=0x01, red=true, green=true, blue=false}
 		changeSprite2PaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
 		showFrame(0)
@@ -17453,7 +17512,7 @@ BattleAnimEffect[471]=||do
 end
 BattleAnimEffect[472]=||do
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	showThread(1)
 	setAttackerSprite(18, 19)
 	move(ctx().ent, 7, 22)
@@ -17678,7 +17737,7 @@ BattleAnimEffect[470]=||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	showThread(1)
 	if animationIsHflipped() then setDirAndMove(3, 0x02) end
 	setAttackerSprite(7, 7)
@@ -17802,13 +17861,14 @@ BattleAnimEffect[468]=||do
 	unpauseLayer(128)
 	enableEchoSprites(129)
 	attackDirPush()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	setVectorOffset(0)
 	move(ctx().ent, 6, 8)
 	setAttackerSprite(7, 7)
-	showFrame(31)
-	moveAlongVecAndGoto(8, _10729b)
+	repeat
+		showFrame(31)
+	until jumpFwdAlongVecUntil(8)
 	setFixedDrawOrder(0)
 	showFrame(31)
 	setFixedDrawOrder(1)
@@ -17838,17 +17898,17 @@ BattleAnimEffect[468]=||do
 	showFrame(3)
 	showFrame(3)
 	for i=1,3 do
-		move(target, 3, 0x06)
+		move(ctx().target, 3, 0x06)
 		showFrame(31)
 	end
 	for i=1,9 do
-		move(target, 3, 0x03)
+		move(ctx().target, 3, 0x03)
 		showFrame(31)
-		move(target, 4, 0x03)
+		move(ctx().target, 4, 0x03)
 		showFrame(31)
 	end
 	for i=1,3 do
-		move(target, 4, 0x06)
+		move(ctx().target, 4, 0x06)
 		showFrame(31)
 	end
 	move(ctx().ent, 6, 32)
@@ -17909,9 +17969,9 @@ BattleAnimEffect[468]=||do
 	end
 	setAttackerSprite(20, 20)
 	for i=1,9 do
-		move(target, 1, 0x03)
+		move(ctx().target, 1, 0x03)
 		showFrame(31)
-		move(target, 6, 0x03)
+		move(ctx().target, 6, 0x03)
 		showFrame(31)
 	end
 	setAttackerSprite(7, 7)
@@ -17968,7 +18028,7 @@ BattleAnimEffect[467]=||do
 	setSpeedAndAlign(0, 128)
 	if ctx().swdtechHitIndex == 0 then
 		attackDirPush()
-		moveToAttacker_84()
+		moveToAttacker_85()
 		setVecFromAttackerToTarget()
 		doubleActionSpeed()
 		showFrame(1)
@@ -17977,8 +18037,9 @@ BattleAnimEffect[467]=||do
 		setAttackerSprite(18, 19)
 		move(ctx().ent, 6, 8)
 		playSound(0x5b)
-		showFrame(31)
-		moveAlongVecAndGoto(6, _1073be)
+		repeat
+			showFrame(31)
+		until jumpFwdAlongVecUntil(6)
 		unpauseLayer(128)
 		playSoundDefault()
 		showThread(1)
@@ -18005,10 +18066,10 @@ BattleAnimEffect[467]=||do
 		move(ctx().ent, 1, 23)
 		move(ctx().ent, 3, 27)
 		for i=1,9 do
-			move(target, 1, 0x04)
+			move(ctx().target, 1, 0x04)
 			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
 			showFrame(7)
-			move(target, 6, 0x04)
+			move(ctx().target, 6, 0x04)
 			changeBackgroundPaletteAdd{func='sub', intensity=0x02, red=true, green=true, blue=true}
 			showFrame(7)
 		end
@@ -18036,10 +18097,10 @@ BattleAnimEffect[467]=||do
 		showFrame(2)
 		if animationIsHflipped() then setDirAndMove(3, 0x02) end
 		for i=1,5 do
-			move(target, 3, 0x03)
+			move(ctx().target, 3, 0x03)
 			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=true, blue=false}
 			showFrame(3)
-			move(target, 4, 0x03)
+			move(ctx().target, 4, 0x03)
 			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=true, blue=false}
 			showFrame(3)
 		end
@@ -18066,10 +18127,10 @@ BattleAnimEffect[467]=||do
 		showFrame(2)
 		if animationIsHflipped() then setDirAndMove(3, 0x02) end
 		for i=1,5 do
-			move(target, 3, 0x03)
+			move(ctx().target, 3, 0x03)
 			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=false, blue=true}
 			showFrame(3)
-			move(target, 4, 0x03)
+			move(ctx().target, 4, 0x03)
 			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=false, green=false, blue=true}
 			showFrame(3)
 		end
@@ -18106,10 +18167,10 @@ BattleAnimEffect[467]=||do
 		showFrame(2)
 		if animationIsHflipped() then setDirAndMove(3, 0x02) end
 		for i=1,5 do
-			move(target, 3, 0x03)
+			move(ctx().target, 3, 0x03)
 			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=false, blue=false}
 			showFrame(3)
-			move(target, 4, 0x03)
+			move(ctx().target, 4, 0x03)
 			changeBackgroundPaletteAdd{func='sub', intensity=0x04, red=true, green=false, blue=false}
 			showFrame(3)
 		end
@@ -18146,7 +18207,7 @@ end
 BattleAnimEffect[465]=||do
 -- Slash 0
 	setSpeedAndAlign(0, 128)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	setScrollHDMA(0, 0x06)
 	showThread(1)
@@ -18222,7 +18283,7 @@ BattleAnimEffect[466]=||do
 end
 BattleAnimEffect[464]=||do
 	setSpeedAndAlign(0, 128)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	showThread(1)
 	setAttackerSprite(18, 19)
@@ -18259,7 +18320,7 @@ end
 BattleAnimEffect[463]=||do
 -- Dispatch 0
 	setSpeedAndAlign(0, 128)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	showThread(1)
 	setAttackerSprite(4, 6)
@@ -18314,7 +18375,7 @@ BattleAnimEffect[87]=||do
 	for i=1,17 do
 		showFrame(31)
 	end
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setVecFromAttackerToTarget()
 	if not currentEntHasSteppedForwardToAttack() then
 		move(ctx().ent, 3, 24)
@@ -18328,19 +18389,19 @@ BattleAnimEffect[87]=||do
 	repeat
 		showFrame(1)
 	until moveAlongVecInArcUntil(8)
-	move(target, 3, 0x08)
+	move(ctx().target, 3, 0x08)
 	repeat
 		showFrame(1)
 	until moveAlongVecInArcUntil(8)
 	for i=1,5 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		move(ctx().ent, 3, 1)
 		showFrame(31)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		move(ctx().ent, 4, 1)
 		showFrame(31)
 	end
-	move(target, 4, 0x08)
+	move(ctx().target, 4, 0x08)
 	endScript()
 end
 BattleAnimEffect[88]=||do
@@ -18348,7 +18409,7 @@ BattleAnimEffect[88]=||do
 	if not currentEntHasSteppedForwardToAttack() then
 		_107019()
 	end
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setAttackerSprite(21, 21)
 	move(ctx().ent, 3, 13)
 	move(ctx().ent, 1, 5)
@@ -18377,7 +18438,7 @@ BattleAnimEffect[84]=||do
 	for i=1,41 do
 		showFrame(15)
 	end
-	moveToAttacker_84()
+	moveToAttacker_85()
 	circleSeProps(0, 203, 1, 7679, 255, 0)
 	circleMoveToAttacker()
 	if not currentEntHasSteppedForwardToAttack() then
@@ -18409,7 +18470,7 @@ end
 BattleAnimEffect[85]=||do
 -- DEBILITATOR 2
 	setSpeedAndAlign(0, 160)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		move(ctx().ent, 3, 24)
 	end
@@ -18455,7 +18516,7 @@ BattleAnimEffect[86]=||do
 	if not currentEntHasSteppedForwardToAttack() then
 		_107019()
 	end
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 2, 25)
 	for i=1,161 do
 		showFrame(0)
@@ -18469,7 +18530,7 @@ BattleAnimEffect[80]=||do
 		_107019()
 	end
 	setAttackerSprite(21, 21)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	calcVecFromAttackerToTarget()
 	move(ctx().ent, 3, 12)
 	move(ctx().ent, 1, 5)
@@ -18596,19 +18657,19 @@ BattleAnimEffect[80]=||do
 	endScript()
 end
 _1077d5=||do
-	move(target, 3, 0x01)
+	move(ctx().target, 3, 0x01)
 	rotatePalette(47139)
 end
 _1077db=||do
-	move(target, 4, 0x01)
+	move(ctx().target, 4, 0x01)
 	rotatePalette(47139)
 end
 _1077e1=||do
-	move(target, 3, 0x01)
+	move(ctx().target, 3, 0x01)
 	rotatePalette(47139)
 end
 _1077e7=||do
-	move(target, 4, 0x01)
+	move(ctx().target, 4, 0x01)
 	rotatePalette(47139)
 end
 -- AUTOCROSSBOW 1
@@ -18622,11 +18683,11 @@ BattleAnimEffect[75]=||do
 		_107067()
 	end
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setAttackerSprite(21, 21)
 	move(ctx().ent, 3, 11)
 	move(ctx().ent, 1, 4)
-	for i=1,numAnimThreads0 do
+	for i=1,ctx().numThreads do
 		waitAndIncFrame(2, 2)
 		showFrame(0)
 	end
@@ -18642,7 +18703,7 @@ end
 BattleAnimEffect[76]=||do
 -- AUTOCROSSBOW 0
 	setSpeedAndAlign(0, 32)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	if not currentEntHasSteppedForwardToAttack() then
 		for i=1,8 do
 			showFrame(31)
@@ -18652,13 +18713,14 @@ BattleAnimEffect[76]=||do
 	playSoundDefault()
 	setVecFromAttackerToRandomLocOnTarget()
 	setVectorOffset(16)
-	showFrame(2)
-	moveAlongVec(8, 3)
+	repeat
+		showFrame(2)
+	until moveAlongVecUntil(8)
 	for i=1,9 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 1)
 		move(ctx().ent, 3, 1)
 		showFrame(3)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 1)
 		move(ctx().ent, 4, 1)
 		showFrame(3)
 	end
@@ -18671,7 +18733,7 @@ BattleAnimEffect[82]=||do
 		_107019()
 	end
 	playSoundDefault()
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setAttackerSprite(21, 21)
 	move(ctx().ent, 5, 16)
 	for i=1,17 do
@@ -18697,9 +18759,9 @@ BattleAnimEffect[77]=||do
 -- NOISEBLASTER 0
 	setSpeedAndAlign(0, 32)
 	for i=1,33 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(31)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(31)
 	end
 	endScript()
@@ -18711,7 +18773,7 @@ BattleAnimEffect[78]=||do
 		_107019()
 	end
 	setAttackerSprite(21, 21)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 3, 21)
 	move(ctx().ent, 6, 13)
 	playSoundDefault()
@@ -18793,7 +18855,7 @@ BattleAnimEffect[73]=||do
 	if not currentEntHasSteppedForwardToAttack() then
 		_107019()
 	end
-	moveToAttacker_84()
+	moveToAttacker_85()
 	setAttackerSprite(21, 21)
 	move(ctx().ent, 3, 12)
 	move(ctx().ent, 6, 12)
@@ -18810,7 +18872,7 @@ BattleAnimEffect[81]=||do
 	end
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(21, 21)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	move(ctx().ent, 1, 8)
 	move(ctx().ent, 4, 2)
 	return _107945()
@@ -18822,7 +18884,7 @@ BattleAnimEffect[79]=||do
 	end
 	calcVecFromAttackerToTarget()
 	setAttackerSprite(21, 21)
-	moveToAttacker_84()
+	moveToAttacker_85()
 	return _107945()
 end
 _107945=||do
@@ -18836,20 +18898,20 @@ _107945=||do
 	for i=1,9 do
 		move(attacker, 3, 0x01)
 		move(ctx().ent, 3, 1)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		rotatePalette(47139)
 		showFrame(0)
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		rotatePalette(47139)
 		showFrame(0)
 	end
 	for i=1,9 do
 		move(attacker, 4, 0x01)
 		move(ctx().ent, 4, 1)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		rotatePalette(47139)
 		showFrame(0)
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		rotatePalette(47139)
 		showFrame(0)
 	end
@@ -19077,9 +19139,9 @@ BattleAnimEffect[2]=||do
 		showFrame(0)
 	end
 	for i=1,9 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -19102,9 +19164,9 @@ BattleAnimEffect[3]=BattleAnimEffect[61]:=BattleAnimEffect[62]:=||do
 		showFrame(0)
 	end
 	for i=1,9 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -19130,9 +19192,9 @@ BattleAnimEffect[4]=||do
 		showFrame(0)
 	end
 	for i=1,9 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -19155,9 +19217,9 @@ BattleAnimEffect[5]=||do
 		showFrame(0)
 	end
 	for i=1,9 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -19180,9 +19242,9 @@ BattleAnimEffect[6]=||do
 		showFrame(0)
 	end
 	for i=1,9 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -19208,9 +19270,9 @@ BattleAnimEffect[8]=||do
 		showFrame(0)
 	end
 	for i=1,9 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -19234,9 +19296,9 @@ BattleAnimEffect[9]=||do
 		showFrame(0)
 	end
 	for i=1,9 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -19259,9 +19321,9 @@ BattleAnimEffect[1]=||do
 		showFrame(0)
 	end
 	for i=1,9 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -19286,9 +19348,9 @@ BattleAnimEffect[0]=BattleAnimEffect[7]:=||do
 		showFrame(0)
 	end
 	for i=1,5 do
-		move(target, 3, 0x01)
+		move(ctx().target, 3, 0x01)
 		showFrame(15)
-		move(target, 4, 0x01)
+		move(ctx().target, 4, 0x01)
 		showFrame(15)
 	end
 	setTargetSprite(0, 0)
@@ -19310,8 +19372,9 @@ BattleAnimEffect[10]=||do
 	move(ctx().ent, 6, 24)
 	setVecFromAttackerToRandomLocOnTarget()
 	setVectorOffset(16)
-	showFrame(4)
-	moveAlongVec(6, 3)
+	repeat
+		showFrame(4)
+	until moveAlongVecUntil(6)
 	playSound(0x8e)
 	for i=1,17 do
 		showFrame(5)
@@ -19334,8 +19397,9 @@ BattleAnimEffect[11]=BattleAnimEffect[14]:=||do
 	move(ctx().ent, 6, 24)
 	setVecFromAttackerToRandomLocOnTarget()
 	setVectorOffset(16)
-	showFrame(4)
-	moveAlongVec(6, 3)
+	repeat
+		showFrame(4)
+	until moveAlongVecUntil(6)
 	playSound(0x8e)
 	for i=1,17 do
 		showFrame(5)
@@ -19357,8 +19421,9 @@ BattleAnimEffect[12]=BattleAnimEffect[13]:=||do
 	move(ctx().ent, 7, 16)
 	setVecFromAttackerToRandomLocOnTarget()
 	setVectorOffset(16)
-	showFrame(0)
-	moveAlongVec(6, 3)
+	repeat
+		showFrame(0)
+	until moveAlongVecUntil(6)
 	playSound(0x94)
 	for i=1,17 do
 		showFrame(4)
@@ -19818,23 +19883,23 @@ end
 _107f31=||do
 	for i=1,5 do
 		move(ctx().ent, 4, 1)
-		move(target, 3, 0x03)
+		move(ctx().target, 3, 0x03)
 		showFrame(0)
 		move(ctx().ent, 3, 1)
-		move(target, 4, 0x03)
+		move(ctx().target, 4, 0x03)
 		showFrame(0)
 		move(ctx().ent, 6, 3)
 		move(ctx().ent, 4, 1)
-		move(target, 3, 0x03)
+		move(ctx().target, 3, 0x03)
 		showFrame(1)
 		move(ctx().ent, 3, 1)
-		move(target, 3, 0x03)
+		move(ctx().target, 3, 0x03)
 		showFrame(1)
 		move(ctx().ent, 4, 1)
-		move(target, 4, 0x03)
+		move(ctx().target, 4, 0x03)
 		showFrame(2)
 		move(ctx().ent, 3, 1)
-		move(target, 4, 0x03)
+		move(ctx().target, 4, 0x03)
 		showFrame(2)
 		move(ctx().ent, 1, 3)
 	end

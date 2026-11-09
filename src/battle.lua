@@ -1337,7 +1337,11 @@ Battle.castSpellNow = |:,skillInst|do
 	ent:runAnim'cast'
 
 	if skillInst.initBattleAnim then
-		skillInst.initBattleAnim:run(skillInst.client, skillInst.ent)
+		skillInst.initBattleAnim:run(
+			skillInst.client,
+			skillInst.ent,
+			skillInst.ent	-- target?
+		)
 	end
 
 	if not skillInst.noCost then
@@ -1665,7 +1669,11 @@ Battle.useItemOnTile = |:, skillInst| do
 			:mapi(|client|
 				client:fork(||do
 					for _,hitEnt in ipairs(hitEnts) do
-						skillInst.item.useBattleAnim:run(client, hitEnt)
+						skillInst.item.useBattleAnim:run(
+							client,
+							skillInst.ent,
+							hitEnt
+						)
 						sleep(.5)
 					end
 				end)
@@ -1704,7 +1712,7 @@ testBattleAnim=|i|do
 	battleAnimThreads = battle.ents:mapi(|e|
 		client:fork(||do
 			while true do
-				battleAnim:run(client, e)
+				battleAnim:run(client, e, e)
 				sleep(.5)
 			end
 		end)
