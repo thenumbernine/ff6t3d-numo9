@@ -457,7 +457,12 @@ BattleAnim.run = |:, ...|do
 			join(ths:unpack())
 		--print('clearing ctxs')
 			for _,th in ipairs(ths) do
+				local ctx = battleAnimEnv.contextPerThread[th]
 				battleAnimEnv.contextPerThread[th] = nil
+				-- reset sequences
+				if ctx.attacker then ctx.attacker.seq = nil end
+				if ctx.target then ctx.target.seq = nil end
+				if ctx.ent then ctx.ent.seq = nil end
 			end
 		end
 	end

@@ -126,12 +126,13 @@ do
 	-- character = charStats entry
 	-- addr = TODO yet *another* script to implement
 	battleEventEnv.charAnim = |slot, character, addr|do end
+	battleEventEnv.execAnim = ||do end
+
 	battleEventEnv.monsterAnim = |slot, monster, addr|do end
 
 	battleEventEnv.attackAnim = |anim, attaacker, targets|do end
 
 	battleEventEnv.resetAnim = ||do end
-	battleEventEnv.execAnim = ||do end
 
 	-- one of these adds the character to the party mid-battle ...
 	-- flag 0x80 means remove from battle

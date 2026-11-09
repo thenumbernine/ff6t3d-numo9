@@ -1470,6 +1470,8 @@ BattleEnt.endBattle = |:|do
 	self.chargeAction = nil
 	-- reset attributes?
 	self:removeAttributes(self.attributes)
+	-- reset sequence ...
+	self.seq = nil
 end
 
 --[=[ no longer used

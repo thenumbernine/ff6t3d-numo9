@@ -294,9 +294,8 @@ skills:insert(Skill:subclass{
 	,
 
 	performSkill = |:| do
-		-- TODO fix this up.  don't call unitPerformSkill so we don't end up running reactions twice.  same with x-magic.
-		self.battle:unitPerformSkill(setmetatable(self:clone(), skills.Steal))
-		self.battle:unitPerformSkill(setmetatable(self:clone(), skills.Fight))
+		setmetatable(self:clone(), skills.Steal):performSkill()
+		setmetatable(self:clone(), skills.Fight):performSkill()
 	end,
 })
 

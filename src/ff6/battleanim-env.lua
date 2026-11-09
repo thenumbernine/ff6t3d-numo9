@@ -309,6 +309,13 @@ moveAlongVecInArcUntil=|speed, fn|do end
 jumpFwdAlongVecUntil=|speed, fn|do end
 jumpBackAlongVecUntil=|speed, fn|do end
 
+setAttackerSprite=|l,r|do
+	ctx().attacker?.seq = 'frame'..l
+end
+setTargetSprite=|l,r|do
+	ctx().target?.seq = 'frame'..l
+end
+
 use8x8BG1Tiles=||do end
 quadraSlamSlice=||do end
 clearPosOffset=||do end
@@ -438,8 +445,6 @@ setKefkaHeadShakeEnabled=||do end
 clearTargetMonsterSpritePriority=||do end
 playSoundChing=||do end
 panCenter=||do end
-setAttackerSprite=|l,r|do end
-setTargetSprite=|l,r|do end
 showFrameAndJumpFwdWithWeapon=|arg|do end
 animationIsHflipped=||do end
 setDirAndMove=|dir, move|do end
