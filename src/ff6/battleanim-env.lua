@@ -6,37 +6,6 @@ local vec2 = require 'vec.vec2'
 contextPerThread = {}
 ctx=||contextPerThread![coroutine.running()]
 
--- what about when one of these overlaps with another battle anim not in this list?
-numThreadsForAnim = {
-	[0x7d] = 3,
-	[0x7a] = 8,
-	[0x78] = 4,
-	[0x75] = 3,
-	[0x74] = 1,
-	[0x5b] = 3,
-	[0x56] = 3,
-	[0x53] = 6,
-	[0x4d] = 3,
-	[0x4c] = 8,
-	[0x4a] = 8,
-	[0x47] = 4,
-	[0x1e] = 6,
-	[0x20] = 6,
-	[0x31] = 3,
-	[0x1a] = 6,
-	[0x15] = 6,
-	[0x30] = 8,
-	[0x22] = 6,
-	[0x2e] = 6,
-	[0x21] = 6,
-	[0x14] = 6,
-	[0x1c] = 4,
-	[0x28] = 6,	-- = {1,6,3,2,2,1,1} ... meteor is weird
-	[0x18] = 6,
-	[0x25] = 3,
-	[0x17] = 2,
-}
-
 -- how to do this ... same as monster battle scripts? ctx() obj?
 
 jumpStep=||do end
@@ -113,13 +82,13 @@ showFrame=|frameIndex|do
 	frameIndex += ctxObj.frameIndexOffset
 
 	local client = ctxObj.client
-	local animeffect = ctxObj.animeffect
+	local effect = ctxObj.effect
+	local layer = ctxObj.layer
 	local colorMath = ctxObj.colorMath
 
 	local imageAlignment = ctxObj.imageAlignment
 	local alignInfo = alignInfos[imageAlignment]
 
-	local effect = animeffect.effect
 	local view = client.view
 
 	local x,y,z
@@ -155,13 +124,13 @@ showFrame=|frameIndex|do
 		mattrans(
 			baseXOfs + ctxObj.pos2DX + alignInfo.x + alignInfo.sx * effect.width,
 			baseYOfs + ctxObj.pos2DY + alignInfo.y + alignInfo.sy * effect.height,
-			alignInfo.z + baseZOfs + zScale * animeffect.effectNo
+			alignInfo.z + baseZOfs + zScale * layer
 		)
 
 -- fire sprite: offset 26 back...
 
 		matscale(1/16, 1/16, 1/16)
-		animeffect:draw(frameIndex)
+		effect:draw(frameIndex, ctxObj.paletteOffset, ctxObj.paletteBlobIndex)
 		matpop()
 		poke(ramaddr'HD2DFlags', pushHD2DFlags)
 

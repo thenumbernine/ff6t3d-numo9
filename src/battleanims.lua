@@ -4689,55 +4689,22 @@ local battleAnimEffectFrameInfo = {
 	}
 }
 
--- 0-based, doesn't include the palette or wait info, that is in the battleAnims[] and their .effect[]s
-local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
-	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
-	local numFrames = peek(effectAddr) & 0x3f
-	local width = peek(effectAddr + 4)
-	local height = peek(effectAddr + 5)
-	return {
-		numFrames = numFrames,
-		width = width,
-		height = height,
-	}, effectIndex
-end)
-
-local battleAnimPalBaseIndex = paletteBlobIndexForName!['Battle Animations #1']
 local battleAnimEffectSheetBaseIndex = sheetBlobIndexForName!.BattleAnimEffect0
 
--- alright now for battle animations and stuff
--- maybe this goes in its own file, idk
-
-local BattleAnimEffect = class()
-
-BattleAnimEffect.init = table.union
-
-BattleAnimEffect.draw = |animeffect, frameIndex|do
-	local effect = animeffect.effect
-
-	-- if we frame past the end just return false
-	if frameIndex < 0 or frameIndex >= effect.numFrames then return end
-
-	local effectFramesInfo = battleAnimEffectFrameInfo[animeffect.effectIndex]
-	if not effectFramesInfo then return end
-
-	local frameInfo = effectFramesInfo[frameIndex]
-	if not frameInfo then return end
-
-	local paletteOffset = animeffect.paletteOffset
-	local paletteBlobIndex = animeffect.paletteBlobIndex
+local BattleAnimFrame = class()
+BattleAnimFrame.draw = |:, paletteOffset, paletteBlobIndex|do
 	local pushpal = peek(ramaddr'paletteBlobIndex')
 	poke(ramaddr'paletteBlobIndex', paletteBlobIndex)
 
 	spr(
-		frameInfo.shx							-- spriteIndex
-		| (frameInfo.shy << 5)
-		| ((frameInfo.atlasOfs + battleAnimEffectSheetBaseIndex) << 10),
-		frameInfo.scx,							-- screen x
-		frameInfo.scy,							-- screen y
-		frameInfo.sx,							-- width in tiles
-		frameInfo.sy,							-- height in tiles
-		orientation2DForFlip[frameInfo.flip],	-- orientation 2D
+		self.shx							-- spriteIndex
+		| (self.shy << 5)
+		| ((self.atlasOfs + battleAnimEffectSheetBaseIndex) << 10),
+		self.scx,							-- screen x
+		self.scy,							-- screen y
+		self.sx,							-- width in tiles
+		self.sy,							-- height in tiles
+		orientation2DForFlip[self.flip],	-- orientation 2D
 		1,										-- scale x
 		1,										-- scale y
 		paletteOffset							-- palette offset
@@ -4746,136 +4713,226 @@ BattleAnimEffect.draw = |animeffect, frameIndex|do
 	poke(ramaddr'paletteBlobIndex', pushpal)
 end
 
+local BattleAnimEffect = class()
 
-local battleAnimSize = 0xe
-local numBattleAnims = 0x1bc
-assert.eq(battleAnimSize * numBattleAnims, blobsize('data', dataBlobIndexForName.battleAnims), 'battleAnimBlobSize')
-local battleAnimBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnims)	-- 0x1e[0x1bc] ... from game.battleAnims at addr $107fb2 (everything8215/ff6/src/data/attack_anim_prop.asm)
+BattleAnimEffect.numThreads = 1
+
+BattleAnimEffect.init = |:, args|do
+	self.index = args!.index
+	self.numFrames = args!.numFrames
+	self.width = args!.width
+	self.height = args!.height
+	self.script = args!.script
+	self.frames = args.frames
+	self.numThreads = args.numThreads
+
+	if self.frames then
+		for _,frame in pairs(self.frames) do
+			setmetatable(frame, BattleAnimFrame)
+		end
+	end
+end
+
+BattleAnimEffect.draw = |:, frameIndex, ...|do
+	if not self.frames then return end
+	local frameInfo = self.frames[frameIndex]
+	if not frameInfo then return end
+	frameInfo:draw(...)
+end
+
+BattleAnimEffect.run = |:,
+	noScript, paletteOffset, paletteBlobIndex, layer,
+	client, ent, target
+|do
+	local cb = self!.script
+	if noScript then
+		-- sometimes there will still be a script that has the iniital setSpeedAndAlign
+		local initBattleAnimFunc = cb
+		cb = ||do
+			local env = setmetatable({}, {__index=battleAnimEnv})
+			setfenv(1, env)
+			if initBattleAnimFunc then
+				initBattleAnimFunc()
+			else
+				setSpeedAndAlign(0, 0)
+			end
+			for i=0,self.numFrames-1 do
+				showFrame(i)
+			end
+		end
+	end
+
+	if not cb then
+print('!!! WARNING !!! missing BattleAnimEffect['..self.index..']')
+		return
+	end
+
+	local ths = table()
+	local numThreads = noScript and 1 or self.numThreads
+	for threadIndex=0,numThreads-1 do
+--print('creaeting thread', threadIndex)
+		local th = coroutine.create(cb)
+--print('inserting')
+		ths:insert(th)
+--print('creating ctx')
+		battleAnimEnv.contextPerThread[th] = {
+			-- BattleAnimEffect extrinsic
+			client = client,
+			numThreads = numThreads,
+			frameIndexOffset = 0,	-- anim_loop offsets this, then showFrame() adds this to the index
+			effect = self,
+			paletteOffset = paletteOffset,
+			paletteBlobIndex = paletteBlobIndex,
+			layer = layer,
+			pos2DX = 0,	-- set by move()
+			pos2DY = 0,
+			pos3DX = target.pos.x,
+			pos3DY = target.pos.y,
+			pos3DZ = target.pos.z,
+			-- vector ... 2D or 3D?
+			from3DX = 0,
+			from3DY = 0,
+			from3DZ = 0,
+			to3DX = 0,
+			to3DY = 0,
+			to3DZ = 0,
+			moveDist = 0,
+			-- BattleAnimEffect intrinsic
+			colorMath = 0,
+
+			-- TODO get rid of one of these...
+			target = target,
+			attacker = ent,
+			-- oh wait is this the animated sprite itself?
+			ent = ent,
+
+			threadIndex = threadIndex,
+			attackerIndex = 0,
+			targetIndex = 0,
+			battleTypeIndex = 0,	--0==normal, 1==backOrSide34, 2==pincerOrSide12
+			swdtechHitIndex = 0,
+		}
+		-- call setSpeedAndAlign...
+		local success, msg = coroutine.resume(th)
+		if not success then
+			print('BattleAnimEffect.run index='..self.index..' failed: '..tostring(msg))
+			print(traceback(th))
+			return
+		end
+--print('adding to client.drawThreads')
+		client.drawThreads.threads:insert(th)
+		--]]
+	end
+	return ths
+end
+
+-- what about when one of these overlaps with another battle anim not in this list?
+local numThreadsForAnim = {
+	[0x7d] = 3,
+	[0x7a] = 8,
+	[0x78] = 4,
+	[0x75] = 3,
+	[0x74] = 1,
+	[0x5b] = 3,
+	[0x56] = 3,
+	[0x53] = 6,
+	[0x4d] = 3,
+	[0x4c] = 8,
+	[0x4a] = 8,
+	[0x47] = 4,
+	[0x1e] = 6,
+	[0x20] = 6,
+	[0x31] = 3,
+	[0x1a] = 6,
+	[0x15] = 6,
+	[0x30] = 8,
+	[0x22] = 6,
+	[0x2e] = 6,
+	[0x21] = 6,
+	[0x14] = 6,
+	[0x1c] = 4,
+	[0x28] = 6,	-- = {1,6,3,2,2,1,1} ... meteor is weird
+	[0x18] = 6,
+	[0x25] = 3,
+	[0x17] = 2,
+}
+
+-- 0-based, doesn't include the palette or wait info, that is in the battleAnims[] and their .effect[]s
+local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
+	local effectAddr = battleAnimEffectBlobAddr + battleAnimEffectSize * effectIndex
+	local numFrames = peek(effectAddr) & 0x3f
+	local width = peek(effectAddr + 4)
+	local height = peek(effectAddr + 5)
+	return BattleAnimEffect{
+		index = effectIndex,
+		numFrames = numFrames,
+		numThreads = numThreadsForAnim[effectIndex],
+		frames = battleAnimEffectFrameInfo[effectIndex],
+		width = width,
+		height = height,
+		script = battleAnimFuncs![effectIndex],
+	}, effectIndex
+end)
+
+-- alright now for battle animations and stuff
+-- maybe this goes in its own file, idk
+
+
 
 local BattleAnim = class()
 BattleAnim.init = table.union
 
-local tprint=|...| print(coroutine.running(), ...)
 
 --[[
 how does this work.
 if all 3 effects dont have noScript set then they all run togheter, right?
 but if any does then ... it waits until the previous ones are done?
 --]]
-BattleAnim.run = |:, client, ent, target|do
---tprint('animeffect begin')
+BattleAnim.run = |:, ...|do
+--print('animeffect begin')
 	for noScriptIndex=0,1 do
 		local ths = table()
 		for effectNo=0,2 do
 			local animeffect = self.effects[effectNo]
---tprint('animeffect', animeffect, 'effectNo', effectNo)
+--print('animeffect', animeffect, 'effectNo', effectNo)
 			if animeffect then
-				local effectIndex = animeffect.effectIndex
---tprint('effectIndex', effectIndex)
---tprint('effect', animeffect.effect)
---tprint('noScript', animeffect.noScript)
---tprint('paletteBlobIndex', animeffect.paletteBlobIndex)
---tprint('paletteOffset', animeffect.paletteOffset)
---tprint('numThreads', numThreads)
-				local numThreads
-				if animeffect.noScript then
-					numThreads = 1
-				else
-					numThreads = battleAnimEnv.numThreadsForAnim[effectIndex] or 1
-				end
+				if (noScriptIndex == 1) == animeffect.noScript then
+					local effect = animeffect!.effect
+					local paletteOffset = animeffect!.paletteOffset
+					local paletteBlobIndex = animeffect!.paletteBlobIndex
+					local noScript = animeffect.noScript
+					local layer = effectNo	-- only used for billboard z / layer determination
 
-				local battleAnimFunc = battleAnimFuncs[effectIndex]
-				if animeffect.noScript then
-					-- sometimes there will still be a script that has the iniital setSpeedAndAlign
-					local initBattleAnimFunc = battleAnimFunc
-					battleAnimFunc = ||do
-						local env = setmetatable({}, {__index=battleAnimEnv})
-						setfenv(1, env)
-						if initBattleAnimFunc then
-							initBattleAnimFunc()
-						else
-							setSpeedAndAlign(0, 0)
-						end
-						for i=0,ctx().animeffect.effect.numFrames-1 do
-							showFrame(i)
-						end
-					end
-				end
-
-				if not battleAnimFunc then
-print('!!! WARNING !!! missing BattleAnimEffect['..effectIndex..']')
-				else
-					-- [=[
-					if (noScriptIndex == 1) == animeffect.noScript then
-					--]=]
-						for threadIndex=0,numThreads-1 do
---tprint('creaeting thread', threadIndex)
-							local th = coroutine.create(battleAnimFunc)
---tprint('inserting')
-							ths:insert(th)
---tprint('creating ctx')
-							battleAnimEnv.contextPerThread[th] = {
-								-- BattleAnimEffect extrinsic
-								client = client,
-								numThreads = numThreads,
-								frameIndexOffset = 0,	-- anim_loop offsets this, then showFrame() adds this to the index
-								animeffect = animeffect,
-								effectNo = effectNo,
-								pos2DX = 0,	-- set by move()
-								pos2DY = 0,
-								pos3DX = target.pos.x,
-								pos3DY = target.pos.y,
-								pos3DZ = target.pos.z,
-								-- vector ... 2D or 3D?
-								from3DX = 0,
-								from3DY = 0,
-								from3DZ = 0,
-								to3DX = 0,
-								to3DY = 0,
-								to3DZ = 0,
-								moveDist = 0,
-								-- BattleAnimEffect intrinsic
-								colorMath = 0,
-
-								-- TODO get rid of one of these...
-								target = target,
-								attacker = ent,
-								-- oh wait is this the animated sprite itself?
-								ent = ent,
-
-								threadIndex = threadIndex,
-								attackerIndex = 0,
-								targetIndex = 0,
-								battleTypeIndex = 0,	--0==normal, 1==backOrSide34, 2==pincerOrSide12
-								swdtechHitIndex = 0,
-							}
-							-- call setSpeedAndAlign...
-							local success, msg = coroutine.resume(th)
-							if not success then
-								print('BattleAnim.run effectIndex='..effectIndex..' failed: '..tostring(msg))
-								print(traceback(th))
-								return
-							end
---tprint('adding to client.drawThreads')
-							client.drawThreads.threads:insert(th)
-							--]]
-						end
-					end
+					ths:append(effect:run(
+						noScript,
+						paletteOffset,
+						paletteBlobIndex,
+						layer,
+						...
+					))
 				end
 			end
 		end
 		if #ths > 0 then
 			-- this should block and wait until the thread is done ...
-		--tprint('joining')
+		--print('joining')
 			join(ths:unpack())
-		--tprint('clearing ctxs')
+		--print('clearing ctxs')
 			for _,th in ipairs(ths) do
 				battleAnimEnv.contextPerThread[th] = nil
 			end
 		end
 	end
---tprint('animeffect done')
+--print('animeffect done')
 end
+
+local battleAnimSize = 0xe
+local numBattleAnims = 0x1bc
+assert.eq(battleAnimSize * numBattleAnims, blobsize('data', dataBlobIndexForName.battleAnims), 'battleAnimBlobSize')
+local battleAnimBlobAddr = blobaddr('data', dataBlobIndexForName.battleAnims)	-- 0x1e[0x1bc] ... from game.battleAnims at addr $107fb2 (everything8215/ff6/src/data/attack_anim_prop.asm)
+
+
+local battleAnimPalBaseIndex = paletteBlobIndexForName!['Battle Animations #1']
 
 --[[
 0-based, global scope
@@ -4919,7 +4976,7 @@ assert.lt(palette, numBattleAnimPalettes, 'palette')
 			local paletteOffset = paletteIndex & 0xff
 			local paletteBlobIndex = (paletteIndex >> 8) + battleAnimPalBaseIndex
 
-			return BattleAnimEffect{
+			return {
 				effectNo = effectNo,		-- 0-2
 				effectIndex = effectIndex,	-- 0-404 or so
 				noScript = noScript,

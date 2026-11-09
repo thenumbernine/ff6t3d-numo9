@@ -451,10 +451,10 @@ type==8 <-> "disabled"
 	and lower-right is 135, 58.5
 	--]]
 	local radius = 18
-	local tminBaseX = (viewX - radius) / sizeX
-	local tminBaseY = (viewY - radius) / sizeY
-	local tmaxBaseX = (viewX + radius) / sizeX
-	local tmaxBaseY = (viewY + radius) / sizeY
+	local tminBaseX = viewX - radius
+	local tminBaseY = viewY - radius
+	local tmaxBaseX = viewX + radius
+	local tmaxBaseY = viewY + radius
 
 	-- TODO only wrap for some stages ... world, serpent trench, lete river, leaving figaro castle on chocobo, etc
 
@@ -491,8 +491,8 @@ type==8 <-> "disabled"
 						local vel, parallax = layerscroll.vel, layerscroll.parallax
 						scrollX = vel[1] * t - (parallax[1] - 16) / 16 * viewX
 						scrollY = vel[2] * t - (parallax[2] - 16) / 16 * viewY
-						scrollX = (scrollX / sizeX) % 1
-						scrollY = (scrollY / sizeY) % 1
+						scrollX = scrollX % sizeX
+						scrollY = scrollY % sizeY
 					end
 				end
 
@@ -521,13 +521,13 @@ type==8 <-> "disabled"
 				layerPos.y += layerVel.y * dt
 
 				local sheetIndex = sheetBlobIndexOffsets[(self.animFrameIndex % numAnimFrames) + 1] + baseSheetIndex
-				for ty=math.floor(tminy),math.ceil(tmaxy) do
-					for tx=math.floor(tminx),math.ceil(tmaxx) do
+				for ty=math.floor(tminy / sizeY),math.ceil(tmaxy / sizeY) do
+					for tx=math.floor(tminx / sizeX),math.ceil(tmaxx / sizeX) do
 						matpush()
 						mattrans(
 							-- if layerInfo exists then layerPos should exist too
-							-layerPos.x + (tx + scrollX) * sizeX,
-							-layerPos.y + (ty + scrollY + 1) * sizeY,
+							-layerPos.x + (tx + math.floor(scrollX / sizeX)) * sizeX,
+							-layerPos.y + (ty + math.floor(scrollY / sizeY) + 1) * sizeY,
 							self.zOffset + (i-1) * self.zScale
 						)
 						matscale(1/16, -1/16, 1/16)
