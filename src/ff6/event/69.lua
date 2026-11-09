@@ -30,4 +30,4 @@ map.start=||do
 	playSong(24)
 end
 
-return env
+return map

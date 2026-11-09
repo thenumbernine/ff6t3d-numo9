@@ -108,7 +108,15 @@ return |stageArgs|do
 			local treasures = table()
 			stage.treasures = treasures
 
-			local mapFuncs = pcall(require, 'ff6.event.'..mapIndex) -> (|a,b| a and b)
+			--local mapFuncs = pcall(require, 'ff6.event.'..mapIndex) -> (|a,b| a and b)
+			local mapFuncs
+			xpcall(||do
+				mapFuncs = require('ff6.event.'..mapIndex)
+			end, |err|do
+				print('failed to require ff6.event.'..mapIndex)
+				print(err)
+				print(traceback())
+			end)
 
 			for _,so in ipairs(spawnObjs) do
 				so = table.union({}, so)
@@ -169,18 +177,24 @@ return |stageArgs|do
 					t.draw = ||do end
 					treasures:insert(t)
 				elseif cl == 'TouchTrigger' then
-					-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
-					-- this means z will be 0 instead of -1 for tilemaps
-					so.pos, so.size = convertPosAndSize(so.pos, so.size)
+					if not mapFuncs then
+						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(so.touchIndex)..' needs mapFuncs')
+					elseif not mapFuncs.touch then
+						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(so.touchIndex)..' needs mapFuncs.touch')
+					else
+						-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
+						-- this means z will be 0 instead of -1 for tilemaps
+						so.pos, so.size = convertPosAndSize(so.pos, so.size)
 
-					local touchIndex = so!.touchIndex
-					so.touchIndex = nil
+						local touchIndex = so!.touchIndex
+						so.touchIndex = nil
 
-					-- if there's a touch-trigger then there has to be a script for it
-					local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
-					so.onPlayerTouch = |...| stageEnv.mapTouch(touchCB, ...)
+						-- if there's a touch-trigger then there has to be a script for it
+						local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
+						so.onPlayerTouch = |...| stageEnv.mapTouch(touchCB, ...)
 
-					doors:insert(TouchTrigger(so))
+						doors:insert(TouchTrigger(so))
+					end
 				elseif cl == 'Door' then
 					so.pos, so.size = convertPosAndSize(so.pos, so.size)
 
