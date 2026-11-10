@@ -956,7 +956,7 @@ gauLeapFlag = setmetatable({}, {
 
 
 -- returns the first sortedObjs[] which is the current leader in event-script.
-eventGetLeader = ||sortedObjs[1]
+eventGetLeader = ||sortedObjs?[1]
 
 -- now use sortedObjs[1-4] for objIndexes 49-52
 -- this is my "SortObjs" method

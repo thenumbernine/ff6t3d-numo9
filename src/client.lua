@@ -19,9 +19,9 @@ local Army = require 'army'
 local UI = require 'ui'
 
 
-Lights.sunlight.lightCalcSides = 1
-Lights.MakeLight.lightCalcSides = 1
-Lights.MakeSpotLight.lightCalcSides = 1
+Lights.sunlight.lightCalcSides = 1 | 4
+Lights.MakeLight.lightCalcSides = 1 | 4
+Lights.MakeSpotLight.lightCalcSides = 1 | 4
 
 -- global for console's sake but meh
 useCullFace = true
