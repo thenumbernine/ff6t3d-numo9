@@ -833,7 +833,8 @@ objIsLeader=|objIndex|do
 	local obj = getObj(objIndex)
 	-- maybe this messes up inn beds and other stuff?
 	--if gameState.sortedObjs then return obj == gameState.sortedObjs[1] end
-	return obj == gameState.client.army.leader
+	--return obj == gameState.client.army.leader	-- worked well but failed on phantom train car jumping
+	return obj == (gameState.eventGetLeader() or gameState.client.army.leader)	-- this fixed phantom train car jumping
 		-- this too? looking at ramuh zozo scene
 		and not obj.hidden
 		and not obj.scriptDeleted

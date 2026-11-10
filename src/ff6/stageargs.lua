@@ -113,9 +113,11 @@ return |stageArgs|do
 			xpcall(||do
 				mapFuncs = require('ff6.event.'..mapIndex)
 			end, |err|do
-				print('failed to require ff6.event.'..mapIndex)
-				print(err)
-				print(traceback())
+				if not err:match'module.*not found$' then
+					print('failed to require ff6.event.'..mapIndex)
+					print(err)
+					print(traceback())
+				end
 			end)
 
 			for _,so in ipairs(spawnObjs) do

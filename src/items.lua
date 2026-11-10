@@ -355,8 +355,8 @@ bits 4-6 = jump animation:
 bit 7 = use fight animation when thrown
 --]]
 local itemJumpThrow = {
-	-- -1 == unarmed
-	[0]=33,	-- == 0x21.  for item 0 = dirk , etc items
+	-- ff6.itemJumpThrow[0] == 0 == unarmed
+	[0]=33,	-- ff6.itemJumpThrow[1] == 0x21.  for item 0 = dirk , etc items
 	[1]=33,
 	[2]=33,
 	[3]=33,
