@@ -1168,21 +1168,24 @@ Battle.attackTile = |:, skillInst|do
 		-- needed still? or part of battleAnim?
 		--ent:runAnim'attack'
 
-		local swingEffects
 		local swingTargetedEnts
+		if swing.weapon then
+			-- ask the skill? nah...
+			-- assume the skill will ask the item...
+			swingTargetedEnts = swing.weapon:getTargetedEnts(skillInst)
+		else
+			swingTargetedEnts = self:entsAtStandPos(skillInst.tile)
+		end
+
 		local ths = table()
+		local swingEffects
 		if client.drawThreads then
 			if swing.weapon then
 				swingEffects = swing.weapon.swingEffects
 
-				-- ask the skill? nah...
-				-- assume the skill will ask the item...
-				swingTargetedEnts = swing.weapon:getTargetedEnts(skillInst)
 			else
 				-- I'm using 256 as my empty-item weaponAnimEffect, even tho I've already added something here like espers or something idk
 				swingEffects = items[256].swingEffects
-
-				swingTargetedEnts = self:entsAtStandPos(skillInst.tile)
 			end
 			local swingEffect = swingEffects[swing?.field]
 			if swingEffect then

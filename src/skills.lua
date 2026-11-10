@@ -751,11 +751,18 @@ skills:insert(Skill:subclass{
 --]]
 	subskills =
 		table.filteri(items, |item| item.throwable)
-		:mapi(|item| ItemSkill:subclass{
+		:mapi(|item| Skill:subclass{
 			name = item.displayName,
+			getName = |skillClass, parentSkillInst|
+				skillClass.item.displayName..' x'
+					..(select(2, parentSkillInst.client.backpack
+						:findi(nil, |entry| entry.item == skillClass.item)
+					)?.count or 0),
 			item = item,
 			type = 'command',
 			price = 100,
+			range = {3,3},
+			area = {0,0},
 			--getTargetRange = |:| {self.ent:stat'move', self.ent:stat'jump'},
 			--getTargetArea = |:| item.area or {0,1},
 			performSkill = |:| do

@@ -664,7 +664,7 @@ local items = table.mapi(require 'ff6.items', |item, indexPlus1| do
 						vert = 3,
 					}
 					-- remove diagonals
-					tiles = tiles:filter(|tile| tile.x == ent.standPos.x or tile.y == ent.standPos.y)
+					tiles = tiles:filteri(|tile| tile.x == ent.standPos.x or tile.y == ent.standPos.y)
 					-- FF6 allows attack-self
 					-- but FFT does not...
 					-- because that means free JP ... hmmm
@@ -679,11 +679,11 @@ local items = table.mapi(require 'ff6.items', |item, indexPlus1| do
 							start = ent.standPos,
 							horz = 2,
 							vert = 3,
-						}:filter(|tile|
-							vec2.sub(tile, ent.standPos):unit():dot(
-								vec2.sub(targetPos, ent.standPos):unit()
+						}:filteri(|tile|(
+							(vec2(tile) - vec2(ent.standPos)):unit():dot(
+								(vec2(targetPos) - vec2(ent.standPos)):unit()
 							) >= .9
-						)
+						))
 					end
 				end
 			end
