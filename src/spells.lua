@@ -173,15 +173,16 @@ local spells = table.mapi(require 'ff6.spells', |spell,spellIndexPlus1| do
 
 	-- magitek actions:
 	-- (tempting to just port all spells to actions by hand....)
-	if spell.name == 'Fire Beam'	-- 131
-	or spell.name == 'Bolt Beam'	-- 132
-	or spell.name == 'Ice Beam'		-- 133
+	if spellIndex == 131	-- Fire Beam
+	or spellIndex == 132	-- Bolt Beam
+	or spellIndex == 133	-- Ice Beam
+	or spellIndex == 94		-- AuraBolt
 	then
 		spell.range = {3,3}
 		spell.rangeExcludesCaster = true
 		spell.getAreaGenerator = beamAreaGenerator
-	elseif spellIndex == 134					-- 'Bio Blast' for Magitek (not 'Bio Blast' for Tools)
-	or spellIndex == 136						-- Confuser
+	elseif spellIndex == 134	-- 'Bio Blast' for Magitek (not 'Bio Blast' for Tools)
+	or spellIndex == 136		-- Confuser
 	then
 		spell.rangeExcludesCaster = true
 		spell.getAreaGenerator = sprayAreaGenerator

@@ -305,9 +305,10 @@ moveAlongVecUntil=|speed, fn|do
 	return done
 end
 
-moveAlongVecInArcUntil=|speed, fn|do end
-jumpFwdAlongVecUntil=|speed, fn|do end
-jumpBackAlongVecUntil=|speed, fn|do end
+moveAlongVecInArcUntil=|speed, fn| true
+jumpFwdAlongVecUntil=|speed, fn| true
+jumpBackAlongVecUntil=|speed, fn| true
+moveCharAlongVecUntil=|x,y,fn| true
 
 setAttackerSprite=|l,r|do
 	ctx().attacker?.seq = 'frame'..l
@@ -538,7 +539,6 @@ attackerSetVisible=|arg|do end
 moveVecMonsterFwd=|a,b|do end
 moveVecMonsterBack=|a,b|do end
 calcVelJump=||do end
-moveCharAlongVecUntil=|x,y,fn|true
 cmd_e6=||do end
 calcVecFromAttackerToTarget=||do end
 moveRandomly=|dx,dy|do end

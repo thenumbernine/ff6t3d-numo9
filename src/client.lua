@@ -19,7 +19,11 @@ local Army = require 'army'
 local UI = require 'ui'
 
 
--- global for console's sake but  meh
+Lights.sunlight.lightCalcSides = 1
+Lights.MakeLight.lightCalcSides = 1
+Lights.MakeSpotLight.lightCalcSides = 1
+
+-- global for console's sake but meh
 useCullFace = true
 
 local epsilon = 1e-7
