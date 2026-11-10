@@ -946,13 +946,13 @@ Client.render = |:|do
 			Lights:makeSunLight(
 				-- TODO this is big enough for vanilla, but too small for voxelmap
 				-- how to override it...
-				stage.size:len(),		-- orthoSize
-				stage.size
+				self.sunlightOrthoSize or .5 * stage.size:len(),		-- orthoSize
+				view.center -- stage.size
 			)
 		else
 			-- on client only
 			Lights:makeSunLight(
-				3 * (view.distBase + view.altBase),		-- orthoSize
+				self.sunlightOrthoSize or 3 * (view.distBase + view.altBase),		-- orthoSize
 				view.center
 			)
 		end
