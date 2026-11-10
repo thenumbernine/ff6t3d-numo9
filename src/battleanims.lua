@@ -424,7 +424,8 @@ BattleAnim.init = table.union
 
 
 --[[
-how does this work.
+blocks.
+
 if all 3 effects dont have noScript set then they all run togheter, right?
 but if any does then ... it waits until the previous ones are done?
 --]]

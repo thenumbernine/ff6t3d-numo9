@@ -305,9 +305,12 @@ moveAlongVecUntil=|speed, fn|do
 	return done
 end
 
-moveAlongVecInArcUntil=|speed, fn| true
+moveAlongVecInArcUntil = moveAlongVecUntil -- TODO
+
+-- for attacker:
 jumpFwdAlongVecUntil=|speed, fn| true
 jumpBackAlongVecUntil=|speed, fn| true
+-- ... this too?
 moveCharAlongVecUntil=|x,y,fn| true
 
 setAttackerSprite=|l,r|do

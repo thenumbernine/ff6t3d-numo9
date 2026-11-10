@@ -17226,8 +17226,8 @@ BattleAnimEffect[105]=||do
 	end
 	playSound(0x6a)
 	for i=1,22 do
-		move(attacker, 6, 0x08)
-		move(ctx().target, 6, 0x08)
+		move(attacker, 6, 8)
+		move(ctx().target, 6, 8)
 		showFrame(31)
 	end
 	for i=1,32 do
@@ -17237,8 +17237,8 @@ BattleAnimEffect[105]=||do
 	vflipTargetChar()
 	setAttackerSprite(20, 20)
 	for i=1,22 do
-		move(attacker, 1, 0x08)
-		move(ctx().target, 1, 0x08)
+		move(attacker, 1, 8)
+		move(ctx().target, 1, 8)
 		showFrame(31)
 	end
 	playSound(0x60)

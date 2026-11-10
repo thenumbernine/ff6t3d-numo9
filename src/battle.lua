@@ -1149,20 +1149,6 @@ Battle.entGetPotentialActions = |:,ent|do
 	return usableSkills
 end
 
-local getSwings = |attacker| do
-	local swings = table()
-	for _,field in ipairs{'equipLHand', 'equipRHand'} do
-		local equip = attacker[field]
-		if equip and equip.type:lower() == 'weapon' then	-- TODO consensus on case ...
-			swings:insert{field=field, weapon=equip}
-		end
-	end
-	if #swings == 0 then	-- bare hands
-		swings:insert{field='equipLHand'}		-- empty object
-	end
-	return swings
-end
-
 
 local items = require 'items'
 -- for blocking
@@ -1178,15 +1164,26 @@ Battle.attackTile = |:, skillInst|do
 
 	local targetedEnts = table()
 	local hitEnts = table()
-	for _,swing in ipairs(getSwings(ent)) do
+	for _,swing in ipairs(ent:getSwings()) do
 		-- needed still? or part of battleAnim?
 		--ent:runAnim'attack'
 
 		local swingEffects
+		local swingTargetedEnts
 		local ths = table()
 		if client.drawThreads then
-			swingEffects = swing.weapon?.swingEffects
-				or items[256].swingEffects	-- I'm using 256 as my empty-item weaponAnimEffect, even tho I've already added something here like espers or something idk
+			if swing.weapon then
+				swingEffects = swing.weapon.swingEffects
+
+				-- ask the skill? nah...
+				-- assume the skill will ask the item...
+				swingTargetedEnts = swing.weapon:getTargetedEnts(skillInst)
+			else
+				-- I'm using 256 as my empty-item weaponAnimEffect, even tho I've already added something here like espers or something idk
+				swingEffects = items[256].swingEffects
+
+				swingTargetedEnts = self:entsAtStandPos(skillInst.tile)
+			end
 			local swingEffect = swingEffects[swing?.field]
 			if swingEffect then
 				ths:append(swingEffect:run(
@@ -1201,7 +1198,7 @@ Battle.attackTile = |:, skillInst|do
 		end
 
 		-- do the attack
-		for _,defender in ipairs(self:entsAtStandPos(skillInst.tile)) do
+		for _,defender in ipairs(swingTargetedEnts) do
 			local hit = calc:physAttackWithWeapon(defender, ent, swing.weapon, swing.field)
 			targetedEnts:insertUnique(defender)
 			if hit then

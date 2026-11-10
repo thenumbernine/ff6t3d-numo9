@@ -144,8 +144,32 @@ this way we can overwrite it with whatever comes next (ie the child class)
 skills:insert(Skill:subclass{
 	name = 'Fight',
 	type = 'command',
+
 	-- TODO change 'range' for the weapon.
+	-- two-swords first weapon or superset of both weapons?
+	--range = {1,3},
+	-- for ui prompt for attack target tile...
+	getTargetTiles = |:| do
+		local swings = self.ent:getSwings()
+		if swings[1].weapon then
+			return swings[1].weapon:getTargetTiles(self)
+		else
+			return Skill.getTargetTiles(self)
+		end
+	end,
+	getAreaGenerator = |:| do
+		local swings = self.ent:getSwings()
+		if swings[1].weapon then
+			return swings[1].weapon:getAreaGenerator(self)
+		else
+			return Skill.getAreaGenerator(self)
+		end
+	end,
+
+	-- this is only for bare-hands, otherwise it's overridden...
 	range = {1,3},
+	area = {0,0},
+
 	performSkill = |:| do
 		-- TODO lookup weapon-props (need to extract weaponProps bin)
 		-- and then the battle-anim associated with which hand is equipped

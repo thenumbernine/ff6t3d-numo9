@@ -943,20 +943,21 @@ Client.render = |:|do
 	if stage and self.useSunlight then
 		local vehicle = clientEnt and (clientEnt.vehicle or clientEnt.eventVehicle)
 		local inAirship = vehicle == 'airship'
-		if inAirship
-		or require 'util'.mixingIn3DStages
-		then
+		if inAirship then
+			Lights:makeSunLight(
+				.5 * stage.size:len(), 	-- orthoSize
+				view.center 		-- stage.size
+			)
+		elseif require 'util'.mixingIn3DStages then
 			-- on whole stage
 			Lights:makeSunLight(
-				-- TODO this is big enough for vanilla, but too small for voxelmap
-				-- how to override it...
-				self.sunlightOrthoSize or .5 * stage.size:len(),		-- orthoSize
+				32, 		-- orthoSize
 				view.center -- stage.size
 			)
 		else
 			-- on client only
 			Lights:makeSunLight(
-				self.sunlightOrthoSize or 3 * (view.distBase + view.altBase),		-- orthoSize
+				16,		-- orthoSize
 				view.center
 			)
 		end

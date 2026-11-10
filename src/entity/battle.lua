@@ -1584,4 +1584,21 @@ BattleEnt.moveToStage = |:,...|do
 	self.followLast = 0
 end
 
+BattleEnt.getSwings = |self| do
+	local swings = table()
+	for _,field in ipairs{'equipLHand', 'equipRHand'} do
+		local equip = self[field]
+		if equip
+		-- TODO consensus on case ...
+		and equip.type:lower() == 'weapon'
+		then
+			swings:insert{field=field, weapon=equip}
+		end
+	end
+	if #swings == 0 then	-- bare hands
+		swings:insert{field='equipLHand'}		-- empty weapon
+	end
+	return swings
+end
+
 return BattleEnt

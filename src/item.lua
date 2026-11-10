@@ -28,7 +28,7 @@ Item.getAreaGenerator = |:,skillInst|do
 end
 
 Item.getTargetTiles = |:,skillInst|do
-print('Item .getTargetTiles', self.name)
+--print('Item .getTargetTiles', self.name)
 	local ent = skillInst!.ent
 	local battle = skillInst!.battle
 
@@ -43,6 +43,20 @@ print('Item .getTargetTiles', self.name)
 	end
 
 	return tiles
+end
+
+-- battle per-swing calls weapon getTargetedEnts
+-- this is really same as Skill.getTargetedEnts
+-- except it checks the item's area-generator
+Item.getTargetedEnts = |:, skillInst| do
+	local areaGenerator = self:getAreaGenerator(skillInst)
+
+	-- uses .target or .tile
+	local tiles = areaGenerator(skillInst.target?.standPos or skillInst.tile)
+
+	local ents = skillInst.battle:entsOnTiles(tiles)	-- battlecommon
+
+	return ents, tiles
 end
 
 return Item

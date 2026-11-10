@@ -177,21 +177,27 @@ local spells = table.mapi(require 'ff6.spells', |spell,spellIndexPlus1| do
 	or spellIndex == 132	-- Bolt Beam
 	or spellIndex == 133	-- Ice Beam
 	or spellIndex == 94		-- AuraBolt
+	or spellIndex == 181	-- Tek Laser
 	then
+		-- beam area
 		spell.range = {3,3}
 		spell.rangeExcludesCaster = true
 		spell.getAreaGenerator = beamAreaGenerator
-	elseif spellIndex == 134	-- 'Bio Blast' for Magitek (not 'Bio Blast' for Tools)
+	elseif spellIndex == 125	-- Bio Blast (Tools)
+	or spellIndex == 134		-- Bio Blast (Magitek)
 	or spellIndex == 136		-- Confuser
 	then
+		-- spray area
 		spell.rangeExcludesCaster = true
 		spell.getAreaGenerator = sprayAreaGenerator
-	elseif spell.name == 'Heal Force' then
+	elseif spellIndex == 135 then -- Heal Force
 		spell.range = {1, 3}
 		spell.area = {0, 0}
-	elseif spell.name == 'TekMissile' then
+	elseif spellIndex == 138 then -- TekMissile
 		spell.area = {1, 1}
 		spell.enemiesOnly = false	-- this was 'true' from its targeting set in dbgen, disable so you can do splash damage to yourself.
+	elseif spellIndex == 95 then	-- Suplex
+		spell.area = {0, 0}
 	end
 
 	return spell

@@ -4336,6 +4336,7 @@ BattleAnimEffect.draw = |:, frameIndex, ...|do
 end
 
 
+-- doesn't block, just returns threads.
 BattleAnimEffect.run = |:,
 	noScript, palette, layer,
 	client, ent, target

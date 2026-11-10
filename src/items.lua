@@ -259,6 +259,7 @@ TODO put the numbers in the src/ff6/items.lua output?
 255	Empty
 
 --]]
+local vec2 = require 'vec.vec2'
 local applyNamedFields = require 'util'.applyNamedFields
 local equipFields = require 'util'.equipFields
 local unicodeToGame = require 'util'.unicodeToGame
@@ -620,11 +621,72 @@ local items = table.mapi(require 'ff6.items', |item, indexPlus1| do
 
 	-- only Tool? what about throwable items?
 	if item.type == 'Tool'
-	or item.throwable
-	or item.useInBattle
+	--or item.throwable	-- throwable skill uses a separate range in Throw skill
+	or item.useInBattle	-- this is items really
+	-- init Weapons as a base for Fight range/area
+	or item.type == 'Weapon'
 	then
 		for k,v in pairs(buildRangeFromTargetingFlags(item.targeting)) do
 			item[k] = v
+		end
+
+		if item.type == 'Weapon' then
+			-- default spells have vert range of 99
+			-- but weapons should just have 3 ...
+			item.range = {1,3}
+			-- spells vert area 1, weapons vert area 0
+			item.area = {0,0}
+
+			-- hmm should I store 'subtype' so I dont have to decode my unicode translations...
+			if item.name:match'^𖣘'	-- only throwable but I just disabled that...
+			or item.name:match'^♦'
+			or item.name:match'^🃏'
+			then
+				-- backrow should have range=3 area=0 or something
+				-- backrow happens to be set for:
+				-- - 🗡️Illumina (i just give it 2+ range above)
+				-- - 𖣘 all stars
+				-- - ♦ all misc except bone-club which does at random
+				-- - 🃏 all gambler stuff
+				-- - 🏹 most tools , but I don't want to do this for tools too
+				item.range = {2,3}
+				item.area = {0,0}
+			elseif item.name:match'^⚔️'
+			or item.name == "🗡️Illumina"	-- it's back-row but it's a sword not a flail/cards/darts/etc
+			then
+
+				item.getTargetTiles = |:, skillInst| do
+					local ent = skillInst!.ent
+					local battle = skillInst!.battle
+					local tiles = battle:calcTargetingTiles{
+						start = ent.standPos,
+						horz = 2,
+						vert = 3,
+					}
+					-- remove diagonals
+					tiles = tiles:filter(|tile| tile.x == ent.standPos.x or tile.y == ent.standPos.y)
+					-- FF6 allows attack-self
+					-- but FFT does not...
+					-- because that means free JP ... hmmm
+					tiles = tiles:filteri(|tile| tile ~= ent.standPos)
+					return tiles
+				end
+				item.getAreaGenerator = |:,skillInst|do
+					local ent = skillInst!.ent
+					local battle = skillInst!.battle
+					return |targetPos|do
+						return battle:calcTargetingTiles{
+							start = ent.standPos,
+							horz = 2,
+							vert = 3,
+						}:filter(|tile|
+							vec2.sub(tile, ent.standPos):unit():dot(
+								vec2.sub(targetPos, ent.standPos):unit()
+							) >= .9
+						)
+					end
+				end
+			end
 		end
 	end
 
