@@ -5,8 +5,6 @@ local map = {touch={}, npc={}}
 ---------------- map187_ ----------------
 -- Nikeah: Docks
 
-local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
-
 local docksEvents = require 'ff6.event.docks'
 local GetAway = docksEvents!.GetAway
 local _0a92ca = docksEvents!._0a92ca

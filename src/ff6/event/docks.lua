@@ -9,6 +9,8 @@ local commonEvents = require 'ff6.event.common'
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 local Return = commonEvents!.Return
 
+local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
+
 -- but this is south figaro & nikeah
 M.GetAway = ||do
 	dialog"What're ya doin'?\nGet away!"
