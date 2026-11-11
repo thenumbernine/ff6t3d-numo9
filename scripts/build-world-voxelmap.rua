@@ -74,7 +74,7 @@ end
 
 
 local voxels = {
-	clear = 0xffffffff,
+	empty = 0xffffffff,
 	grass = tc5(8,1),	-- tc5(15,10), tc5(2,15)	-- wow I expected more green grass tiles ...
 
 -- old one based on +
@@ -952,7 +952,7 @@ do
 					and (y >= cubePadding and y < cubePadding + worldSize)
 					and (z >= cubePadding and z < cubePadding + worldSize)
 					and voxels.ocean
-					or voxels.clear
+					or voxels.empty
 				i += 1
 			end
 		end

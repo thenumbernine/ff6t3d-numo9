@@ -2776,7 +2776,7 @@ return {
 	},
 	{
 		name="💍Peace Ring",
-		desc="Protects against “Berserk”,B“Muddle”",
+		desc="Protects against “Berserk”, “Muddle”",
 		type = "Accessory",
 		equipFlags = 0x3fff,
 		targeting = {targetUnit=true},
@@ -2787,7 +2787,7 @@ return {
 	},
 	{
 		name="💍Amulet",
-		desc="Protects against “Poison”, B“Dark”,  “Zombie”",
+		desc="Protects against “Poison”, “Dark”, “Zombie”",
 		type = "Accessory",
 		equipFlags = 0x3fff,
 		targeting = {targetUnit=true},
@@ -2812,7 +2812,7 @@ return {
 	},
 	{
 		name="💍Jewel Ring",
-		desc="Protects against “Dark”,B“Petrify”",
+		desc="Protects against “Dark”, “Petrify”",
 		type = "Accessory",
 		equipFlags = 0x3fff,
 		targeting = {targetUnit=true},
@@ -2823,7 +2823,7 @@ return {
 	},
 	{
 		name="💍Fairy Ring",
-		desc="Protects against “Poison”,B“Dark”",
+		desc="Protects against “Poison”, “Dark”",
 		type = "Accessory",
 		equipFlags = 0x3fff,
 		targeting = {targetUnit=true},

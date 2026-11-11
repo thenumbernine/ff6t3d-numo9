@@ -484,6 +484,8 @@ mapFlagIndex = {
 	-- 582 = used with airship, set in AirshipDeck(), set when you're on the airship?
 	--
 
+	WoB_UnusedUmaroCave = 633,
+
 	Mobliz_letterRead = 638,	-- maybe
 	--Mobliz_letterHidden = 648,	-- maybe
 

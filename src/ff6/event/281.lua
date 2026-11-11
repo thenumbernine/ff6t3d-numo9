@@ -12,7 +12,7 @@ local LandFromFall = require 'ff6.event.umaros-cave'!.LandFromFall
 
 map.touch[0]=||do
 	if mapFlagGet(437) then return end
-	mapFlagSet(633, true)
+	mapFlagSet(633, true)	-- WoB_UnusedUmaroCave
 	mapFlagSet(437, true)
 end
 

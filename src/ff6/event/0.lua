@@ -5,6 +5,8 @@ local map = {touch={}, npc={}}
 ---------------- map0_ ----------------
 -- WoB World Map
 
+local gameState = require 'ff6.gamestate'
+
 local ReturnWorld = require 'ff6.event.common'!.ReturnWorld
 
 map.touch[0]=||do	-- worldScript
@@ -50,6 +52,53 @@ map.touch[8]=||do	-- worldScript
 	end
 end
 
+local tc5 = |x,y| ((x<<1)|(y<<6))
+local voxels = {
+	empty = 0xffffffff,
+	grass = tc5(8,1),
+	desert = tc5(14,1),
+}
+
+local voxelmapSet = |voxelmapIndex, srcx, srcy, ...|do
+	local sizez = peekl(blobaddr('voxelmap', voxelmapIndex)+8)
+	for z=0,sizez-1 do
+		local vox = select(z+1, ...)
+		if type(vox) == 'string' then vox = voxels![vox] end
+		vset(voxelmapIndex, srcx, 255-srcy, z, vox or voxels.empty)
+	end
+end
+local voxelmapSetGrass = |voxelmapIndex, srcx, srcy, ...|
+	voxelmapSet(voxelmapIndex, srcx, srcy, 'grass', 'grass', ...)
+
+local voxelmapShowFigaroCastle = |voxelmapIndex, srcx, srcy|do
+	local mesh = 10 << 10
+	local dstx, dsty = 4, 13	-- Figaro tiles
+	voxelmapSet(voxelmapIndex, srcx+0, srcy+0,
+		'desert', 'desert',
+		0x88000000 | mesh | tc5(dstx+0,dsty+1),
+		0x88000000 | mesh | tc5(dstx+0,dsty+0))
+	voxelmapSet(voxelmapIndex, srcx+1, srcy+0,
+		'desert', 'desert',
+		0x0c000000 | mesh | tc5(dstx+1,dsty+1),
+		0x0c000000 | mesh | tc5(dstx+1,dsty+0))
+	voxelmapSet(voxelmapIndex, srcx+0, srcy+1,
+		'desert', 'desert',
+		0x8c000000 | mesh | tc5(dstx+0,dsty+1),
+		0x8c000000 | mesh | tc5(dstx+0,dsty+0))
+	voxelmapSet(voxelmapIndex, srcx+1, srcy+1,
+		'desert', 'desert',
+		0x08000000 | mesh | tc5(dstx+1,dsty+1),
+		0x08000000 | mesh | tc5(dstx+1,dsty+0))
+end
+
+local voxelmapRegionSetWater = |info, voxelmapIndex|do
+	for y=0,info.h-1 do
+		for x=0,info.w-1 do
+			voxelmapSet(voxelmapIndex, info.x+x, info.y+y, tc5(6,0))
+		end
+	end
+end
+
 -- this isn't the start event associated with map0.
 -- I think there is no start event.
 -- this is WorldMod for world 0:
@@ -64,6 +113,8 @@ map.start=||do
 				0x37,0x38,
 				0x47,0x48,
 			},
+			_3D = |info, voxelmapIndex|
+				voxelmapShowFigaroCastle(voxelmapIndex, info.x, info.y),
 		},
 		{	-- show figaro castle near kohlingen
 			mapFlag=0x10c,
@@ -73,6 +124,8 @@ map.start=||do
 				0x37,0x38,
 				0x47,0x48,
 			},
+			_3D = |info, voxelmapIndex|
+				voxelmapShowFigaroCastle(voxelmapIndex, info.x, info.y),
 		},
 		{	-- remove mountains blocking nikeah
 			mapFlag=0x044,
@@ -85,6 +138,18 @@ map.start=||do
 				0x18,0x18,0x18,0x19,0x06,
 				0x18,0x18,0x18,0x19,0x06,
 			},
+			_3D = |info, voxelmapIndex|do
+				for _,loc in ipairs{
+					{116, 47}, {117, 47}, {118, 47}, {119, 47}, {120, 47},
+					{116, 48}, {117, 48}, {118, 48}, {119, 48}, {120, 48},
+					{116, 49}, {117, 49}, {118, 49},
+					{116, 50}, {117, 50}, {118, 50},
+					{116, 51}, {117, 51}, {118, 51},
+					{116, 52}, {117, 52}, {118, 52},	-- this is grass anyways but it will be a slope
+				} do
+					voxelmapSetGrass(voxelmapIndex, loc[1], loc[2])
+				end
+			end,
 		},
 		{	-- show esper mountain
 			mapFlag=0x098,
@@ -94,27 +159,31 @@ map.start=||do
 				0x41,
 				0x18,
 			},
+			_3D = |info, voxelmapIndex|do
+				voxelmapSetGrass(voxelmapIndex, info.x, info.y, tc5(1,4))
+				voxelmapSetGrass(voxelmapIndex, info.x, info.y+1)
+			end,
 		},
 		{	-- hide floating continent (part 1)
 			mapFlag=0x09e,
 			x=168, y=170,
 			w=10, h=15,
 			data=table{6}:rep(10*15),
-			--.res    10 * 15, 6
+			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 2)
 			mapFlag=0x09e,
 			x=168, y=185,
 			w=10, h=8,
 			data=table{6}:rep(10*8),
-			--.res    10 * 8, 6
+			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 3)
 			mapFlag=0x09e,
 			x=178, y=180,
 			w=8, h=13,
 			data=table{6}:rep(8*13),
-			--.res    8 * 13, 6
+			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 4)
 			-- this is the part with the bridge
@@ -122,70 +191,85 @@ map.start=||do
 			x=166, y=193,
 			w=15, h=15,
 			data=table{
-				0x19,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,
-				0x8d,0x8e,0x8e,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,
-				0x19,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,
-				0x29,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,
+				0x19,0x06,0x06, 0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,
+				0x8d,0x8e,0x8e, 0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,
+				0x19,0x06,0x06, 0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,
+				0x29,0x06,0x06, 0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,0x06,
 			}:append(
 				table{6}:rep(15*11)
-				--.res    15 * 11, 6
 			),
+			_3D = |info, voxelmapIndex|do
+				for y=0,info.h-1 do
+					-- skip the first 2 cols
+					for x=3,info.w-1 do
+						voxelmapSet(voxelmapIndex, info.x+x, info.y+y, tc5(6,0))
+					end
+				end
+			end,
 		},
 		{	-- hide floating continent (part 5)
 			mapFlag=0x09e,
 			x=166, y=208,
 			w=8, h=15,
         	data=table{6}:rep(8*15),
-			--.res    8 * 15, 6
+			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 6)
 			mapFlag=0x09e,
 			x=167, y=223,
 			w=6, h=4,
 			data=table{6}:rep(6*4),
-			--.res    6 * 4, 6
+			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 7)
 			mapFlag=0x09e,
 			x=174, y=208,
 			w=12, h=12,
 			data=table{6}:rep(12*12),
-			--.res    12 * 12, 6
+			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 8)
 			mapFlag=0x09e,
 			x=181, y=193,
 			w=15, h=15,
         	data=table{6}:rep(15*15),
-			--.res    15 * 15, 6
+			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 9)
 			mapFlag=0x09e,
 			x=196, y=193,
 			w=1, h=4,
 			data=table{6}:rep(1*4),
-			--.res    1 * 4, 6
+			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 10)
 			mapFlag=0x09e,
         	x=181, y=208,
 			w=5, h=1,
         	data=table{6}:rep(1*5),
-			--.res    5 * 1, 6
+			_3D = voxelmapRegionSetWater,
 		},
 		{	-- unused WoB entrance to Umaro's cave
-			mapFlag=0x279,
+			mapFlag=0x279,	-- WoB_UnusedUmaroCave
 			x=112, y=6,
 			w=1, h=2,
 			data={
 				0x41,
 				0x18,
 			},
+			_3D = |info, voxelmapIndex|do
+				voxelmapSetGrass(voxelmapIndex, info.x, info.y, tc5(1,4))
+				voxelmapSetGrass(voxelmapIndex, info.x, info.y+1)
+			end,
 		},
 	} do
 		info.layer=1
 		if mapFlagGet(info.mapFlag) then
 			setMapLayer(info)
+			local voxelmapIndex = gameState.client.stage.voxelmapIndex
+			if voxelmapIndex then
+				info?:_3D(voxelmapIndex)
+			end
 		end
 	end
 end

@@ -22,13 +22,21 @@ UseItemWindow.refresh = |:|do
 			text = padleft('x'..entry.count, 4)..' '..item.displayName,
 			--disabled = || not item.useInMenu,	-- disable not needed if we're filtering them anyways
 			onSelect = || do
-				if client:removeItem(item) then
-					local calc = require 'calc'
-					calc:useItemOnUnit(ent, item, ent)
-					self:refresh()
-					self.statWin?:refresh()
-					self.armyWin?:refresh()
+				if item.onUseInMenu then
+					if client:countItem(item) > 0
+					and item:onUseInMenu(ent) ~= false
+					then
+						client:removeItem(item)
+					end
+				else
+					if client:removeItem(item) then
+						local calc = require 'calc'
+						calc:useItemOnUnit(ent, item, ent)
+					end
 				end
+				self:refresh()
+				self.statWin?:refresh()
+				self.armyWin?:refresh()
 			end,
 		},#t+1
 	end))

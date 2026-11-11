@@ -62,6 +62,8 @@ local jobs = table{
 			'Power Break',
 			'Mind Break',
 			'Weapon Guard',
+--]]
+--[[
 			'Equip Armor',
 			'Equip Shield',
 			'Equip Sword',
@@ -94,6 +96,7 @@ local jobs = table{
 			'HP Restore',
 			'Hamedo',
 			'Martial Arts', -- wait this lets another class use Monk right? so this should just be 'Blitz' ?
+			'Move-HP Up',	-- Tintinabar but in battle
 --]]
 		},
 	},
@@ -143,6 +146,60 @@ local jobs = table{
 		skills = {
 			'Raise Phys Damage',
 			'Raise Magic Damage',
+--[[
+Holy Knight / White Knight
+(A) Stasis Sword     100
+(A) Split Punch      400
+(A) Crush Punch      500
+(A) Lightning Stab   700
+(A) Holy Explosion   800
+(A) Wish               0
+
+Arc Knight / Divine Knight
+(A) Shellbust Stab   200
+(A) Blastar Punch    400
+(A) Hellcry Punch    500
+(A) Icewolf Bite     800
+
+Holy Swordsman / Lune Knight = Holy Knight + Divine Knight
+
+Dark Knight
+(A) Night Sword      100
+(A) Dark Sword       500
+
+Heaven Knight
+(A) Heaven Thunder   100
+(A) Asura            200
+(A) Diamond Sword    300
+(A) Hydragon Pit     400
+(A) Space Storage    500
+(A) Sky Demon        600
+
+Hell Knight
+(A) Heaven Bltback   100
+(A) Asura Back       200
+(A) Dia Swrd Back    300
+(A) Dragn Pit Back   400
+(A) Space Str Back   500
+(A) Sky Demon Back   600
+
+Temple Knight
+(A) Blind             50
+(A) Aspel            100
+(A) Drain            180
+(A) Faith            200
+(A) Innocent         200
+(A) Zombie           150
+(A) Silence           90
+(A) Berserk          200
+(A) Chicken          500
+(A) Confuse          200
+(A) Despair          300
+(A) Don't Act         50
+(A) Sleep            170
+(A) Break            300
+(A) Shock!           600
+--]]
 		},
 	},
 
@@ -267,7 +324,7 @@ Both skills:
 			'Absorb Used MP',	-- is this Runic?
 			'Defense Up',
 			'Any Weather',
-			'Move-MP Up',		-- what's this vs MP Restore?
+			'Move-MP Up',		-- Tintinabar but for MP
 		},
 --]]
 	},
@@ -275,8 +332,11 @@ Both skills:
 		name = 'Summoner',		-- kefka
 		primarySkill = 'Summon',
 		skills = {
-			--'MP Restore',	-- is this Tintinabar for MP?
 			'Spells Cost Half',
+			--[[
+			'MP Restore',	-- is this regen for MP?
+			'Half of MP',	-- Earrings
+			--]]
 		},
 	},
 

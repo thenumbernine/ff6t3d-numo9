@@ -215,6 +215,96 @@ skills:insert(Skill:subclass{
 	end,
 })
 
+
+--[[ TODO...
+local KnightBreakSkill = Skill:subclass()
+local KnightBreakEquipSkill = KnightBreakSkill:subclass()
+
+skills:insert(KnightBreakEquipSkill:subskill{
+	name = 'Head Break',
+	price = 300,
+	equipType = 'Headgear',
+	breakModifier = 45,
+})
+skills:insert(KnightBreakEquipSkill:subskill{
+	name = 'Armor Break',
+	price = 400,
+	equipType = 'Body',
+	breakModifier = 40,
+})
+skills:insert(KnightBreakEquipSkill:subskill{
+	name = 'Shield Break',
+	price = 300,
+	equipType = 'Shield',
+	breakModifier = 55,
+})
+skills:insert(KnightBreakEquipSkill:subskill{
+	name = 'Weapon Break',
+	price = 400,
+	equipType = 'Weapon',
+	breakModifier = 30,
+})
+skills:insert(KnightBreakSkill:subskill{
+	name = 'Magic Break',
+	price = 250,
+	onHitTarget = function(self, attacker, defender)
+		defender:adjustPoints(math.ceil(defender:stat('mpMax') / 2), true)
+	end,
+})
+skills:insert(KnightBreakSkill:subskill{
+	name = 'Speed Break',
+	price = 250,
+	onHitTarget = function(self, attacker, defender)
+		local statAttr = defender:setAttribute('Stat Modifier')
+		statAttr.speed = statAttr.speed - 2
+	end,
+})
+skills:insert(KnightBreakSkill:subclass{
+	name = 'Power Break',
+	price = 250,
+	onHitTarget = function(self, attacker, defender)
+		local statAttr = defender:setAttribute('Stat Modifier')
+		statAttr.physAttack = statAttr.physAttack - 3
+	end,
+})
+skills:insert(KnightBreakSkill:subclass{
+	name = 'Mind Break',
+	price = 250,
+	onHitTarget = function(self, attacker, defender)
+		local statAttr = defender.setAttribute('Stat Modifier')
+		statAttr.magicAttack = statAttr.magicAttack - 3
+	end,
+})
+skill:insert(Skill:subclass{
+	name = 'Weapon Guard',
+	price = 200,
+	type = 'reaction',
+})
+--]]
+--[[ TODO proper dilineation of equipment types...
+skill:insert(Skill:subclass{
+	name = 'Equip Armor',
+	price = 500,
+	type = 'Support',
+	equippable = {'Armor', 'Helmet'},	-- ??? helmet i think ..
+})
+skill:insert(Skill:subclass{
+	name = 'Equip Shield',
+	price = 250,
+	type = 'Support',
+	equippable = {'Shield'},
+})
+skill:insert(Skill:subclass{
+	name = 'Equip Sword',
+	price = 400,
+	type = 'Support',
+	equippable = {'Sword'},
+})
+--]]
+
+
+
+
 -- dragoon job?
 -- TODO all the vert and horz jumps...
 skills:insert(createJumpSkill('Jump', 1, nil, 300))
@@ -1040,6 +1130,7 @@ skills:insert(Skill:subclass{
 	name = 'True Knight',
 	type = 'support',
 	price = 300,
+	protectsPartyMembersNearFatal = true,
 	attributes = {'True Knight'},
 })
 
@@ -1234,6 +1325,39 @@ do
 end
 
 applyNamedFields(skills)
+
+-- for items that I turned into skills, make them equippable and use-in-menu
+-- (do this here so items is initialized)
+-- (but should I change the icon?)
+-- (and then I have to change all references)
+local skillIcons = require 'util'.skillIcons
+local itemTeachesSkill=|itemName, skillName|do
+	local item = items![itemName]
+	local skill = skills![skillName]
+	local skillIndex = skill!.index
+	item.displayName = skillIcons![skill.type]..item.displayName
+	item.type = 'Item'
+	item.useInMenu = true
+	item.onUseInMenu = |:, ent|do
+		if ent.skillsUnlocked[skillIndex] then return false end
+		ent.skillsUnlocked[skillIndex] = true
+	end
+	item.desc = 'Teaches skill “'..skillName..'”'
+end
+itemTeachesSkill('💍DragoonBoots', 'Jump')
+itemTeachesSkill('💍Thief Glove', 'Capture')
+itemTeachesSkill('💍Gauntlet', 'Two Hands')
+itemTeachesSkill('💍Genji Glove', 'Two Swords')
+itemTeachesSkill('💍Offering', 'X-Fight')
+itemTeachesSkill('💍Black Belt', 'Counter')
+itemTeachesSkill('💍Coin Toss', 'GP Rain')
+itemTeachesSkill('💍FakeMustache', 'Control')
+itemTeachesSkill('💍Gem Box', 'X-Magic')
+itemTeachesSkill('💍Dragon Horn', 'X-Jump')
+itemTeachesSkill('💍True Knight', 'True Knight')
+-- 💍MithrilGlove -> whatever does Safe on Near-Fatal
+-- 💍Barrier Ring -> whatever does Shell on Near-Fatal
+-- 💍Czarina Ring -> whatever does Safe+Shell on Near-Fatal
 
 for _,item in ipairs(items) do
 	if item.casts then
