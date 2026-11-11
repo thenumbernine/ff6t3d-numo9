@@ -42,7 +42,7 @@ return |stageArgs|do
 			-- 	but need to be 0 for the world voxelmap
 			-- pos's are 0 for tilemaps (Door, TouchTrigger)
 			--  but need to be 1 for world voxelmap
-			_2Dto3D = |:,x,y,z| (x,y,z+1)
+			_2Dto3D = |:,x,y,z| (x,y,z+2)
 		else
 			stageArg.makeAutogenTilemaps = true
 			stageArg.voxelmapCullSideFlags = 0

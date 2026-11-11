@@ -86,6 +86,8 @@ local voxels = {
 
 -- lower left tree becomes 0x6fc6
 
+	mountain = tc5(0,0),
+
 	ocean = tc5(6,0),
 }
 
@@ -127,9 +129,9 @@ for i=0,255 do
 	local tileprops = ff6.WoBTileProps[i]
 	if is_forest(i) then
 		genForTile[i] = {
-			alt = || 1,	-- forest
+			alt = || 2,	-- forest
 			gen = |k, vox, alt, srci, srcj| do
-				if k == 0 then return voxels.grass end
+				if k <= 1 then return voxels.grass end
 
 				-- if a neighbor up down left right is not forest then return forest_border
 				if not is_forest(map0tiles[tc8(srci-1,srcj)])
@@ -149,57 +151,79 @@ for i=0,255 do
 	-- easier to use all blocking minus water (there's less water tiles ... because mountains is the default filler tile)
 	-- TODO how come some waterfalls and rivers are still getting altitude?
 	elseif tileprops.blocksWalking == 1 then
-		genForTile[i].alt = || tileprops.airshipShadow
+		genForTile[i].alt = || 1+tileprops.airshipShadow
 	else
-		genForTile[i].alt = || 0
+		genForTile[i].alt = || 1
 	end
 end
 
--- all water has 0 alt
+for _,info in ipairs{
+	-- slope side tiles
+	{mesh=39, tiles={tc4(7,1), tc4(8, 6)}},				-- mesh3d 39 = slope up in x+ dir
+	{mesh=32, tiles={tc4(8,2), tc4(9,7), tc4(15, 11)}},	-- mesh3d 32 = slope up in y- dir
+	{mesh=31, tiles={tc4(9,1), tc4(10, 6)}},			-- mesh3d 31 = slop up in x- dir
+	{mesh=30, tiles={tc4(8,0), tc4(9,5), tc4(15, 9)}},	-- mesh3d 30 = slope up in y+ dir
+	-- 1 corner up slope in dialgonal direction
+	{mesh=22, tiles={tc4(7,0), tc4(8,4)}},
+	{mesh=33, tiles={tc4(9,0), tc4(10,4)}},
+	{mesh=34, tiles={tc4(9,2), tc4(10,6)}},
+	{mesh=35, tiles={tc4(7,2), tc4(8,6)}},
+	-- 3 corners up slope
+	{mesh=25, tiles={tc4(5,1), tc4(14,12)}},
+	{mesh=36, tiles={tc4(6,1), tc4(15,12)}},
+	{mesh=37, tiles={tc4(6,2), tc4(15,13)}},
+	{mesh=38, tiles={tc4(5,2), tc4(14,13)}},
+} do
+	for _,tile4 in ipairs(info.tiles) do
+		genForTile[tile4] = {
+			alt = || 1,
+			gen = |k, vox, alt, srci, srcj| k == 0 and voxels.mountain or (info.mesh << 10) | (vox & 0x3ff),
+		}
+	end
+end
+
+-- water has 0 alt
 for _,k in ipairs{
-	tc4(6,0), tc4(7,0), tc4(8,0), tc4(9,0),
-	tc4(7,1), tc4(9,1),
-	tc4(7,2), tc4(8,2), tc4(9,2),
-	tc4(8,5), tc4(9,5), tc4(10,5),
-	tc4(8,6), tc4(9,6), tc4(10,6),
-	tc4(4,7), tc4(5,7), tc4(6,7), tc4(8,7), tc4(9,7), tc4(10,7),
+	tc4(6,0),
+	tc4(9,6),
+	tc4(4,7), tc4(5,7), tc4(6,7),
 	tc4(4,8), tc4(5,8), tc4(6,8),
-	tc4(4,9), tc4(5,9), tc4(6,9), tc4(15,9),
-	tc4(15,11),
+	tc4(4,9), tc4(5,9), tc4(6,9),
 } do
 	genForTile[k].alt = || 0
 end
 
--- forest tiles ... I think coincides with forest-by-props above
+--[[ forest tiles ... I think coincides with forest-by-props above
 for _,k in ipairs{
 	tc4(13,3), tc4(14,3), tc4(15,3),
 	tc4(13,4), tc4(14,4), tc4(15,4),
 	tc4(13,5), tc4(14,5), tc4(15,5),
 } do
-	genForTile[k].alt = || 1
+	genForTile[k].alt = || 2
 end
+--]]
 
 -- [[ trees
-genForTile[tc4( 9,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x88006fc6}
-genForTile[tc4(10,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x08006fc6}
-genForTile[tc4(11,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x88006fc6}
-genForTile[tc4(12,3)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x08006fc6}
-genForTile[tc4( 9,4)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x880073c6}
-genForTile[tc4(10,4)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x080073c6}
-genForTile[tc4(11,5)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x880073c6}
-genForTile[tc4(12,5)] = { alt = || 1, gen = |k| k == 0 and voxels.grass or 0x080073c6}
-genForTile[tc4(11,4)] = { alt = || 0, gen = || voxels.grass }
-genForTile[tc4(12,4)] = { alt = || 0, gen = || voxels.grass }
+genForTile[tc4( 9,3)] = { alt = || 2, gen = |k| k <= 1 and voxels.grass or 0x88006fc6}
+genForTile[tc4(10,3)] = { alt = || 2, gen = |k| k <= 1 and voxels.grass or 0x08006fc6}
+genForTile[tc4(11,3)] = { alt = || 2, gen = |k| k <= 1 and voxels.grass or 0x88006fc6}
+genForTile[tc4(12,3)] = { alt = || 2, gen = |k| k <= 1 and voxels.grass or 0x08006fc6}
+genForTile[tc4( 9,4)] = { alt = || 2, gen = |k| k <= 1 and voxels.grass or 0x880073c6}
+genForTile[tc4(10,4)] = { alt = || 2, gen = |k| k <= 1 and voxels.grass or 0x080073c6}
+genForTile[tc4(11,5)] = { alt = || 2, gen = |k| k <= 1 and voxels.grass or 0x880073c6}
+genForTile[tc4(12,5)] = { alt = || 2, gen = |k| k <= 1 and voxels.grass or 0x080073c6}
+genForTile[tc4(11,4)] = { alt = || 1, gen = || voxels.grass }
+genForTile[tc4(12,4)] = { alt = || 1, gen = || voxels.grass }
 --]]
 --[[ trees but keeping the ground (so I can preview and align tree billboard bases with the tiles tree bases)
-genForTile[tc4( 9,3)] = { alt = || 1, gen = |k| k==1 and 0x88006fc6}
-genForTile[tc4(10,3)] = { alt = || 1, gen = |k| k==1 and 0x08006fc6}
-genForTile[tc4(11,3)] = { alt = || 1, gen = |k| k==1 and 0x88006fc6}
-genForTile[tc4(12,3)] = { alt = || 1, gen = |k| k==1 and 0x08006fc6}
-genForTile[tc4( 9,4)] = { alt = || 1, gen = |k| k==1 and 0x880073c6}
-genForTile[tc4(10,4)] = { alt = || 1, gen = |k| k==1 and 0x080073c6}
-genForTile[tc4(11,5)] = { alt = || 1, gen = |k| k==1 and 0x880073c6}
-genForTile[tc4(12,5)] = { alt = || 1, gen = |k| k==1 and 0x080073c6}
+genForTile[tc4( 9,3)] = { alt = || 2, gen = |k| k >= 2 and 0x88006fc6}
+genForTile[tc4(10,3)] = { alt = || 2, gen = |k| k >= 2 and 0x08006fc6}
+genForTile[tc4(11,3)] = { alt = || 2, gen = |k| k >= 2 and 0x88006fc6}
+genForTile[tc4(12,3)] = { alt = || 2, gen = |k| k >= 2 and 0x08006fc6}
+genForTile[tc4( 9,4)] = { alt = || 2, gen = |k| k >= 2 and 0x880073c6}
+genForTile[tc4(10,4)] = { alt = || 2, gen = |k| k >= 2 and 0x080073c6}
+genForTile[tc4(11,5)] = { alt = || 2, gen = |k| k >= 2 and 0x880073c6}
+genForTile[tc4(12,5)] = { alt = || 2, gen = |k| k >= 2 and 0x080073c6}
 --]]
 
 -- caves
@@ -220,7 +244,9 @@ for _,k in ipairs{tc4(1,4), tc4(3,4)} do
 		end,
 		--]]
 		-- [[  don't put a cap on top, allows movement in.
-		alt = || 1,
+		-- since my characters are 2 voxels high ...
+		alt = || 2,
+		gen = |k| k <= 1 and voxels.mountain,	-- else nil == default == cave
 		--]]
 	}
 end
@@ -234,9 +260,9 @@ for _,k in ipairs{
 --	tc4(7,9), tc4(8,9), tc4(7,10), tc4(8,10),	-- grass Figaro
 } do
 	genForTile[k] = {
-		alt = || 1,
+		alt = || 2,
 		gen = |k, vox, alt, srci, srcj| do
-			if k == 0 then return voxels.grass end
+			if k <= 1 then return voxels.grass end
 			-- [[
 			return (vox & 0x3ff)	-- maintain tex
 				| (2 << 10)		-- billboard voxel
@@ -248,24 +274,24 @@ end
 
 -- red house blue house
 genForTile[tc4(5,3)] = {
-	alt = || 1,
-	gen = |k| k == 0 and voxels.grass or 0x7744,
+	alt = || 2,
+	gen = |k| k <= 1 and voxels.grass or 0x7744,
 }
 -- red house blue house, tree
 genForTile[tc4(6,3)] = {
-	alt = || 1,
-	gen = |k| k == 0 and voxels.grass or 0x7744,
+	alt = || 2,
+	gen = |k| k <= 1 and voxels.grass or 0x7744,
 }
 -- blue house, tree
 genForTile[tc4(6,4)] = {
-	alt = || 1,
-	gen = |k| k == 0 and voxels.grass or 0x08006fca,
+	alt = || 2,
+	gen = |k| k <= 1 and voxels.grass or 0x08006fca,
 }
 
 -- opera house
 genForTile[tc4(5,4)] = {
-	alt = || 1,
-	gen = |k| k == 0 and voxels.grass or 0x5000090a,
+	alt = || 2,
+	gen = |k| k <= 1 and voxels.grass or 0x5000090a,
 }
 
 for _,info in ipairs{
@@ -277,23 +303,22 @@ for _,info in ipairs{
 	local srcy = info.srcy
 	local dstx = info.dstx
 	local dsty = info.dsty
-	local ground = info.ground
 	local mesh = 10 << 10
 	genForTile[tc4(srcx, srcy+1)] = {
-		alt = || 2,
-		gen = |k| (({ground, mesh | 0x88000000 | tc5(dstx,dsty+1), mesh | 0x88000000 | tc5(dstx,dsty)})[k+1]),
+		alt = || 3,
+		gen = |k| (({mesh | 0x88000000 | tc5(dstx,dsty+1), mesh | 0x88000000 | tc5(dstx,dsty)})[k-1] or info.ground),
 	}
 	genForTile[tc4(srcx+1, srcy+1)] = {
-		alt = || 2,
-		gen = |k| (({ground, mesh | 0x0c000000 | tc5(dstx+1,dsty+1), mesh | 0x0c000000 | tc5(dstx+1,dsty)})[k+1]),
+		alt = || 3,
+		gen = |k| (({mesh | 0x0c000000 | tc5(dstx+1,dsty+1), mesh | 0x0c000000 | tc5(dstx+1,dsty)})[k-1] or info.ground),
 	}
 	genForTile[tc4(srcx, srcy)] = {
-		alt = || 2,
-		gen = |k| (({ground, mesh | 0x8c000000 | tc5(dstx,dsty+1), mesh | 0x8c000000 | tc5(dstx,dsty)})[k+1]),
+		alt = || 3,
+		gen = |k| (({mesh | 0x8c000000 | tc5(dstx,dsty+1), mesh | 0x8c000000 | tc5(dstx,dsty)})[k-1] or info.ground),
 	}
 	genForTile[tc4(srcx+1, srcy)] = {
-		alt = || 2,
-		gen = |k| (({ground, mesh | 0x08000000 | tc5(dstx+1,dsty+1), mesh | 0x08000000 | tc5(dstx+1,dsty)})[k+1]),
+		alt = || 3,
+		gen = |k| (({mesh | 0x08000000 | tc5(dstx+1,dsty+1), mesh | 0x08000000 | tc5(dstx+1,dsty)})[k-1] or info.ground),
 	}
 end
 
@@ -304,9 +329,7 @@ local getMountainAlt = |i, j, srci, srcj, vox, region| do
 	local b = tonumber(vertexAltImg.buffer[(srci+1) + 257 * srcj])
 	local c = tonumber(vertexAltImg.buffer[(srci+1) + 257 * (srcj+1)])
 	local d = tonumber(vertexAltImg.buffer[srci + 257 * (srcj+1)])
-	--return math.min(a, b, c, d)
-	--return math.max(a, b, c, d) - 1
-	return math.max(a, b, c, d)
+	return 1 + math.max(a, b, c, d)
 end
 
 -- same as in scripts/mountains.rua
@@ -401,7 +424,7 @@ local mountainTileRemap = {
 	[tc5(14,15)] = tc5(11,1),
 	[tc5(15,15)] = tc5(11,1),
 
-	-- grass to water 1-corner
+	--[[ grass-to-water 1-corner
 	[tc5(7,5)] = tc5(5,2),
 	[tc5(6,5)] = tc5(6,2),
 	[tc5(6,6)] = tc5(6,1),
@@ -416,10 +439,14 @@ local mountainTileRemap = {
 	[tc5(1,15)] = tc5(6,2),
 	[tc5(1,14)] = tc5(6,1),
 	[tc5(0,14)] = tc5(5,1),
+	--]]
 }
 
 -- [===[
 local getMountainVoxel = |k, vox, alt, srci, srcj| do
+	if k == 0 then return voxels.mountain end
+	k -= 1
+	alt -= 1
 	-- replace mountaintops / peaks with quantized surface mesh
 	local indexes = corners:mapi(|corner| ( (srci + corner.x) + 257 * (srcj + corner.y) ) )
 	local alts = indexes:mapi(|index| tonumber(vertexAltImg.buffer[index]))
@@ -845,31 +872,6 @@ for _,k in ipairs{
 	tc4(15,14),
 	tc4(14,15),
 	tc4(15,15),
-} do
-	genForTile[k] = {
-		alt = getMountainAlt,
-		gen = getMountainVoxel,
-	}
-end
-
--- grass-to-water 1-corner
-for _,k in ipairs{
-	tc4(5,2),
-    tc4(6,2),
-    tc4(6,1),
-    tc4(5,1),
-	tc4(7,5),
-	tc4(6,5),
-	tc4(6,6),
-	tc4(7,6),
-	tc4(14,13),
-	tc4(15,13),
-	tc4(15,12),
-	tc4(14,12),
-	tc4(0,15),
-	tc4(1,15),
-	tc4(1,14),
-	tc4(0,14),
 } do
 	genForTile[k] = {
 		alt = getMountainAlt,
