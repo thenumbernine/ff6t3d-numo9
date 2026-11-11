@@ -164,15 +164,15 @@ for _,info in ipairs{
 	{mesh=31, tiles={tc4(9,1), tc4(10, 6)}},			-- mesh3d 31 = slop up in x- dir
 	{mesh=30, tiles={tc4(8,0), tc4(9,5), tc4(15, 9)}},	-- mesh3d 30 = slope up in y+ dir
 	-- 1 corner up slope in dialgonal direction
-	{mesh=22, tiles={tc4(7,0), tc4(8,4)}},
-	{mesh=33, tiles={tc4(9,0), tc4(10,4)}},
-	{mesh=34, tiles={tc4(9,2), tc4(10,6)}},
-	{mesh=35, tiles={tc4(7,2), tc4(8,6)}},
+	{mesh=22, tiles={tc4(7,0), tc4(8,5)}},
+	{mesh=33, tiles={tc4(9,0), tc4(10,5)}},
+	{mesh=34, tiles={tc4(9,2), tc4(10,7)}},
+	{mesh=35, tiles={tc4(7,2), tc4(8,7)}},
 	-- 3 corners up slope
-	{mesh=25, tiles={tc4(5,1), tc4(14,12)}},
-	{mesh=36, tiles={tc4(6,1), tc4(15,12)}},
-	{mesh=37, tiles={tc4(6,2), tc4(15,13)}},
-	{mesh=38, tiles={tc4(5,2), tc4(14,13)}},
+	{mesh=25, tiles={tc4(5,1), tc4(7,6), tc4(14,12), tc4(0,14)}},
+	{mesh=36, tiles={tc4(6,1), tc4(6,6), tc4(15,12), tc4(1,14)}},
+	{mesh=37, tiles={tc4(6,2), tc4(6,5), tc4(15,13), tc4(1,15)}},
+	{mesh=38, tiles={tc4(5,2), tc4(7,5), tc4(14,13), tc4(0,15)}},
 } do
 	for _,tile4 in ipairs(info.tiles) do
 		genForTile[tile4] = {
