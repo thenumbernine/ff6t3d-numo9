@@ -899,10 +899,10 @@ local paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,n
 local voxelmapNameForIndex = {
 	[0] = "Sabin's House",
 	"Thamasa",
-	"Orbonne Monestary",
-	"Temp Procedural World",
+	"Orbonne Monestary",				-- 2 ... maybe I'll get rid of this?
+	"Temp Procedural World",			-- 3 ... maybe I'll get rid of this?
 	"Figaro Castle Library",
-	"World of Balance Cube",			-- 5
+	"World of Balance Cube",			-- 5 ...
 	"World of Balance Cube Side 1",
 	"World of Balance Cube Side 2",
 	"World of Balance Cube Side 3",
@@ -917,15 +917,15 @@ local voxelmapNameForIndex = {
 	"Narshe Relic Shop",
 	"Narshe Inn",
 	"Narshe Elder's House",
-	"Narshe Treasure House",		-- 20
+	"Narshe Treasure House",			-- 20
 	"Narshe Arvis' House",
 	"Narshe Old Man's House",
-	"Narshe Tutorial House",		-- 23
+	"Narshe Tutorial House",			-- 23
 	'Narshe Intro Cliff',
-	"Narshe North Caves",			-- 25
-	"Narshe West Caves",			-- 26
-	"Colosseum",					-- 27
-	"World of Balance FlatWorld",	-- 28
+	"Narshe North Caves",				-- 25
+	"Narshe West Caves",				-- 26
+	"Colosseum",						-- 27
+	"World of Balance FlatWorld",		-- 28 <-> map #0
 }
 local voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)
 

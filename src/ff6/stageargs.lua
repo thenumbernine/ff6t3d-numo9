@@ -23,30 +23,30 @@ return |stageArgs|do
 		stageArg = table.union({}, stageArg)
 		assert.eq(stageArg.class, 'World')
 		stageArg.class = nil
+		stageArg.voxelmapCullSideFlags = 0
+		stageArg.makeAutogenTilemaps = true
+		stageArg.drawBackground = Stage.drawBackground_black
 
 		local _2Dto3D = |:,...|...
-		if mapIndex == 0
-		and require 'util'.mixingIn3DStages	-- flag for using vanilla or not
-		then
-			local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
-			local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
-			local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
-			-- try out our voxelmap world
-			stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
-			stageArg.sheet = sheetBlobIndexForName!['World of Balance']
-			stageArg.palette = paletteBlobIndexForName!['World of Balance']
-			stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-			stageArg.drawBackground = Stage.drawBackground_sky
-			stageArg.useSunlight = true
-			-- standPos's are -1 for tilemaps (NPC, Treasure) ... (cuz they have no voxels)
-			-- 	but need to be 0 for the world voxelmap
-			-- pos's are 0 for tilemaps (Door, TouchTrigger)
-			--  but need to be 1 for world voxelmap
-			_2Dto3D = |:,x,y,z| (x,y,z+2)
-		else
-			stageArg.makeAutogenTilemaps = true
-			stageArg.voxelmapCullSideFlags = 0
-			stageArg.drawBackground = Stage.drawBackground_black
+		if require 'util'.mixingIn3DStages then	-- flag for using vanilla or not
+			if mapIndex == 0 then
+				local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+				local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+				local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
+				-- try out our voxelmap world
+				stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
+				stageArg.sheet = sheetBlobIndexForName!['World of Balance']
+				stageArg.palette = paletteBlobIndexForName!['World of Balance']
+				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+				stageArg.makeAutogenTilemaps = false
+				stageArg.drawBackground = Stage.drawBackground_sky
+				stageArg.useSunlight = true
+				-- standPos's are -1 for tilemaps (NPC, Treasure) ... (cuz they have no voxels)
+				-- 	but need to be 0 for the world voxelmap
+				-- pos's are 0 for tilemaps (Door, TouchTrigger)
+				--  but need to be 1 for world voxelmap
+				_2Dto3D = |:,x,y,z| (x,y,z+2)
+			end
 		end
 
 		-- Stage only calls this upon load, not upon changing stages
