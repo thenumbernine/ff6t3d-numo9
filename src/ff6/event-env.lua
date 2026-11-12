@@ -12,6 +12,7 @@ local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local dirForIndex = require 'util'.dirForIndex
 local fork = require 'util'.fork
 local join = require 'util'.join
+local killed = require 'util'.killed
 local threads = require 'util'.threads
 local rgba_5551_to_4ch = require 'util'.rgba_5551_to_4ch
 local rgba_4ch_to_5551 = require 'util'.rgba_4ch_to_5551
@@ -754,6 +755,12 @@ print('objSetVisible', objIndex, visible)
 			-- if it's paused then I have to set this aside and restore it upon restoring visibility...
 			-- or add a condition to just not pump the hidden objects threads...
 			threads:remove(th)
+			killed[th] = true
+			-- but if we remove the thread then Celes wont walk back in the Crazy Mans house and instead the event gets stuck.
+			-- yup there are 3 "objSetVisible(objIndex, false)" ending objScript commands
+			-- those *do* need to kill their obj-script, as per 3-way-battle compat,
+			-- but also anything blocking on that script needs to be alerted
+			-- and luajit has no way to remotely kill threads, only from within the thread..
 			gameState.objScriptThreads[objIndex] = nil
 		end
 	end
@@ -898,7 +905,7 @@ end
 
 -- object-cmds and world-cmds 0x80-0x9f
 objMove = |objIndex, ff6dir, dist| do
---print('objMove objIndex='..tostring(objIndex)..' dir='..tostring(ff6dir)..'/'..tostring(ff6DirName[ff6dir])..' dist='..tostring(dist))
+--print(coroutine.running(), 'objMove objIndex='..tostring(objIndex)..' dir='..tostring(ff6dir)..'/'..tostring(ff6DirName[ff6dir])..' dist='..tostring(dist))
 	objSetDir(objIndex, ff6dir)
 	local obj = getObj(objIndex)
 	if not obj then return end
@@ -918,6 +925,7 @@ objMove = |objIndex, ff6dir, dist| do
 			end
 		end
 	end
+--print(coroutine.running(), 'objMove done')
 end
 
 local ff6MoveDiagName = {
@@ -951,9 +959,12 @@ local diags = {
 }
 -- object-cmds and world-cmds
 objMoveDiag = |objIndex, moveCmd| do
---print('objMoveDiag objIndex='..tostring(objIndex)..' moveCmd='..tostring(moveCmd)..'/'..tostring(ff6MoveDiagName[moveCmd]))
+--print(coroutine.running(), 'objMoveDiag objIndex='..tostring(objIndex)..' moveCmd='..tostring(moveCmd)..'/'..tostring(ff6MoveDiagName[moveCmd]))
 	local obj = getObj(objIndex)
-	if not obj then return end
+	if not obj then
+		print('no obj - bailing')
+		return
+	end
 	if not obj.scriptFreezeAnimation then
 		obj.seq = nil
 		obj.hflip = nil
@@ -963,7 +974,9 @@ objMoveDiag = |objIndex, moveCmd| do
 		obj.standPos:clone(),
 		obj.standPos + delta
 	}
+--print(coroutine.running(), 'objMoveDiag walkAlongPath begin')
 	obj:walkAlongPath(path, obj.seq)
+--print(coroutine.running(), 'objMoveDiag walkAlongPath end')
 
 	-- update everyone else once we're done walking ...
 	-- (i should do a separate thread and just update while the first thread exists and is updating the leader...)
@@ -974,6 +987,7 @@ objMoveDiag = |objIndex, moveCmd| do
 			end
 		end
 	end
+--print(coroutine.running(), 'objMoveDiag done')
 end
 
 -- object-cmds
@@ -999,15 +1013,17 @@ end
 -- event-cmds
 -- (should this be event-threads?  I think no...)
 objScript = |args|do
+--print(coroutine.running(), 'objScript begin')
 	local objIndex = args!.objIndex
 	local block = args.block
 	local th = fork(args!.cb, objIndex)
+--print(coroutine.running(), 'objScript created', th)
 	-- what if two are issued for the same object?
 	-- do we block until the first is finished?
 	local oldth = gameState.objScriptThreads[objIndex]
 	if oldth and coroutine.status(oldth) == 'suspended' then
 		threads:remove(oldth)
-		print('!!! WARNING !!! objScript', objIndex, 'called when the object already had a script')
+		print('!!! WARNING !!! objScript', objIndex, 'called when the object already had a script', oldth)
 	end
 
 	-- figaro castle, a npc that is wander-idle has its pos & dir set, and that makes it stop wandering
@@ -1024,9 +1040,11 @@ objScript = |args|do
 
 	gameState.objScriptThreads[objIndex] = th
 	if block then
+--print(coroutine.running(), 'objScript blocking on', th)
 		join(th)
 		gameState.objScriptThreads[objIndex] = nil
 	end
+--print(coroutine.running(), 'objScript done')
 end
 
 -- event cmd $35

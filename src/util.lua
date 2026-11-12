@@ -65,6 +65,9 @@ local sleep = |dt| do
 	repeat yield() until time() >= endTime
 end
 
+-- set keys here to kill any thread early
+local killed = setmetatable({}, {__mode = 'k'})
+
 local join = |...| do
 	-- hmm, busy wait isn't the best...
 	-- if you can control all resume operations then we could store this in a table associated with the thread
@@ -72,10 +75,19 @@ local join = |...| do
 	local threads = setmetatable({...}, table)
 	while #threads > 0 do
 		for i=#threads,1,-1 do
-			assert.type(threads[i], 'thread')
-			local status = coroutine.status(threads[i])
+			local th = threads[i]
+			assert.type(th, 'thread')
 			-- wait until thread is done
-			if status == 'dead' then
+			-- I could just do threads:findi() here
+			-- killed is faster?
+			-- I could make 'threads' a key-based table?
+			-- ... two birds with one stone...
+			-- ... iteration validation?
+			-- but as it is, killed[] and join() work irregardless of where the thread is being resume()'s
+			-- if I used that table then that constraint would be added: join() would be a function of the thread-pool.
+			if killed[th]
+			or coroutine.status(th) == 'dead'
+			then
 				threads:remove(i)
 			end
 		end
@@ -197,6 +209,7 @@ return {
 	fork = fork,
 	sleep = sleep,
 	join = join,
+	killed = killed,
 	colors = colors,
 	drawTextWithBorder = drawTextWithBorder,
 	rgba_5551_to_4ch = rgba_5551_to_4ch,
