@@ -1398,6 +1398,11 @@ and mapIndex == 0
 and destPos.x == 30 and destPos.y == 48
 then
 	destPos.y += 1
+elseif client.stage.originalIndex == 221	-- WoB Zozo
+and mapIndex == 0
+and destPos.x == 22 and destPos.y == 93
+then
+	destPos.y -= 1
 elseif client.stage.originalIndex == 396
 and mapIndex == 1
 and destPos.x == 76 and destPos.y == 240

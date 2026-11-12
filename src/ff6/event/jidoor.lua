@@ -17,7 +17,7 @@ end
 -- consolidated from a few matching functions
 M.InitSongIfNeeded=||do
 	if mapFlagGet(438) then return end
-	InitSong()
+	M.InitSong()
 end
 
 -- called by maps 207, 208, 209
