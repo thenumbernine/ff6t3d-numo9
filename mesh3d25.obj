@@ -64,13 +64,11 @@ vt 0 0.0625
 vt 0.0625 0.0625
 vt 0.0625 0
 # faces x-
-f 1 2 3
 f 3 4 1
 # faces x+
 f 5 8 7
 f 7 6 5
 # faces y-
-f 9 10 11
 f 11 12 9
 # faces y+
 f 13 16 15

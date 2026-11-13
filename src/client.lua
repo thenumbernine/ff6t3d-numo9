@@ -111,47 +111,69 @@ Client.skipWithX = |:,args| do
 	if args.finally then args.finally() end
 end
 
+local tileCorners = {
+	{.5, -.5},
+	{.5, .5},
+	{-.5, .5},
+	{-.5, -.5},
+}
 
 -- expects input to be integer'd
 Client.hiliteZEps = 1e-2
 local hiliteTileSurface = |stage, x,y,z, color| do
+	color = color or colors.white
 	local hiliteZEps = Client.hiliteZEps
 
-	color = color or colors.white
-	local a,b,c,d = stage:getBlockSurfacePlane(x,y,z)
-	if not a then
+	local ps, scaleX, rotZ = stage:getBlockSurfaceQuadrantPlanes(x,y,z)
+	if ps == false then return end
+
+	for i=1,4 do
 		-- default to z+ plane ...
 		-- ... but this is only hit for empty tiles right? in that case ... ?
-		a,b,c,d = 0,0,1,-.5
+		local a,b,c,d = 0,0,1,-.5
+		local p
+		if ps then	-- ps==nil means use default plane
+			p = ps[i]
+			if p then
+				local n = p.n
+				a,b,c,d = n.x, n.y, n.z, p.negDist
+			-- elseif p == false then keep its value, and use that to skip the next draw
+			end
+		end
+		if p ~= false then	-- p==false means no geometry on this side
+			local u1, v1 = table.unpack(tileCorners[i])
+			local u2, v2 = table.unpack(tileCorners[(i%4)+1])
+
+			if scaleX == 1 then
+				a = -a	-- a == normal.x
+				u1 = -u1
+				u2 = -u2
+			end
+			for i=0,rotZ-1 do
+				a, b = -b, a	-- a,b == normal. x,y
+				u1, v1 = -v1, u1
+				u2, v2 = -v2, u2
+			end
+
+
+			-- a x + b y + c z + d = 0
+			-- z = -(a x + b y + d) / c
+			local zL = -(a * u1 + b * v1 + d) / c
+			local zR = -(a * u2 + b * v2 + d) / c
+			local zC = -d / c
+
+			tri3d(
+				x + (u1 + .5),	y + (v1 + .5),	z + .5 + zL + hiliteZEps,
+				x + (u2 + .5),	y + (v2 + .5),	z + .5 + zR + hiliteZEps,
+				x + .5,			y + .5,			z + .5 + zC + hiliteZEps,
+				color)
+
+			line3d(
+				x + (u1 + .5), y + (v1 + .5), z + .5 + zL + hiliteZEps,
+				x + (u2 + .5), y + (v2 + .5), z + .5 + zR + hiliteZEps,
+				color, 2)
+		end
 	end
-	-- a x + b y + c z + d = 0
-	-- z = -(a x + b y + d) / c
-	local zLL = -(a * -.5 + b * -.5 + d) / c
-	local zRL = -(a *  .5 + b * -.5 + d) / c
-	local zLR = -(a * -.5 + b *  .5 + d) / c
-	local zRR = -(a *  .5 + b *  .5 + d) / c
-
-	tri3d(
-		x + 0, y + 0, z + .5 + zLL + hiliteZEps,
-		x + 1, y + 0, z + .5 + zRL + hiliteZEps,
-		x + 1, y + 1, z + .5 + zRR + hiliteZEps, color)
-	tri3d(
-		x + 1, y + 1, z + .5 + zRR + hiliteZEps,
-		x + 0, y + 1, z + .5 + zLR + hiliteZEps,
-		x + 0, y + 0, z + .5 + zLL + hiliteZEps, color)
-
-	line3d(
-		x    , y    , z + .5 + zLL + hiliteZEps,
-		x + 1, y    , z + .5 + zRL + hiliteZEps, color, 2)
-	line3d(
-		x + 1, y    , z + .5 + zRL + hiliteZEps,
-		x + 1, y + 1, z + .5 + zRR + hiliteZEps, color, 2)
-	line3d(
-		x + 1, y + 1, z + .5 + zRR + hiliteZEps,
-		x    , y + 1, z + .5 + zLR + hiliteZEps, color, 2)
-	line3d(
-		x    , y + 1, z + .5 + zLR + hiliteZEps,
-		x    , y    , z + .5 + zLL + hiliteZEps, color, 2)
 end
 
 -- static method (so Entity can use it)

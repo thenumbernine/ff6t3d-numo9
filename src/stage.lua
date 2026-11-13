@@ -164,31 +164,61 @@ Stage.getBlockType = |:, x, y, z| do
 	return blockTypes[block] or blockTypes.wall
 end
 
--- returns the `a b c d` coeffs of the plane stored in voxelPlanes associated with this block.
--- also rotates the normal according to the voxel orientation
--- if the block is not solid or has no plane then returns nothing.
--- if the block is solid with no plane found, or if the block has been rotated on its Y or X axis, returns `0 0 1 -1/2` corresponding with the z+ plane of a [-.5, .5]^3 cube.
-Stage.getBlockSurfacePlane = |:, x, y, z| do
+-- accepts floats but casts to ints
+-- returns the 4 planes associated with each tile's quadrants
+-- and the scaleX flag for flipping normals
+Stage.getBlockSurfaceQuadrantPlanes = |:, x, y ,z|do
 	local block = self:getBlock(x, y, z)
 	local blockType = blockTypes[block] or blockTypes.wall
-	if not blockType.solid then
-		-- empty, use no plane
-		return
-	end
+	if not blockType.solid then return false end	-- 'false' means 'empty'
 	local meshIndex = (block >> 10) & 0xffff
 	local rotZ = (block >> 26) & 3
 	local rotY = (block >> 28) & 3
 	local rotX = (block >> 30) & 1
 	local scaleX = (block >> 31) & 1
-	if rotX ~= 0 or rotY ~= 0 then
-		-- rotated pitch or roll, use z+ plane
-		return 0, 0, 1, -.5
-	end
-	local p = voxelPlanes[meshIndex]
-	if not p then
+	if rotX ~= 0 or rotY ~= 0 then return end	-- 'nil' means 'default'
+	return voxelPlanes[meshIndex], scaleX, rotZ
+end
+
+-- expects floats. uses them to determine surface quadrant and which plane to use
+-- returns the `a b c d` coeffs of the plane stored in voxelPlanes associated with this block.
+-- also rotates the normal according to the voxel orientation
+-- if the block is not solid or has no plane then returns nothing.
+-- if the block is solid with no plane found, or if the block has been rotated on its Y or X axis, returns `0 0 1 -1/2` corresponding with the z+ plane of a [-.5, .5]^3 cube.
+Stage.getBlockSurfacePlane = |:, x, y, z| do
+	local ps, scaleX, rotZ = self:getBlockSurfaceQuadrantPlanes(x,y,z)
+	if ps == false then return end	-- 'false' means 'empty'
+
+	if not ps then
 		-- solid but with no defined plane, use z+ plane
 		return 0, 0, 1, -.5
 	end
+
+	-- pick plane per side based on what quadrant were in
+	local ix = math.floor(x)
+	local iy = math.floor(y)
+	local fx = x - (ix + .5)
+	local fy = y - (iy + .5)
+	local p
+	if fy > -fx then
+		if fy < fx then
+			p = ps[1]
+		else -- fy > fx
+			p = ps[2]
+		end
+	else	-- fy <= -fx
+		if fy > fx then
+			p = ps[3]
+		else	-- fy < fx
+			p = ps[4]
+		end
+	end
+	if p == false then return end	-- 'false' means 'empty'
+	-- 'nil' means 'garbage so use default' (mabye i should just provide the default?)
+	if p == nil then
+		return 0, 0, 1, -.5
+	end
+
 	local nx, ny, nz = p.n:unpack()
 	if scaleX == 1 then nx = -nx end
 	for i=0,rotZ-1 do
@@ -306,8 +336,9 @@ Stage.canStand=|:, x,y,z| do
 	if not blockType.solid then return end
 	if blockType.cantStand then return end
 
-	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
 	-- if pos's voxel has a plane ...
+	-- TODO there's now 4 planes, and the build-voxelplanes.rua can output nils if there's no vtxs in a quadrant... maybe I shouldn't? So far no nils...
+	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
 	if not a then return end
 
 	-- then if the block above us is solid then this is no good

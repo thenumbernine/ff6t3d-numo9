@@ -9,7 +9,7 @@ local plane3d = require 'vec-ffi.create_plane'{ctype='double', dim=3}
 -- chdir to the ff6t3d dir
 path(arg[0]):getdir()'..':cd()
 
---[[
+-- [[
 local clipdir = path'clipmesh'
 clipdir:mkdir(true)
 --]]
@@ -87,7 +87,7 @@ local getBestPlane=|mesh|do
 									or p.n.z > bestP.n.z
 									then
 --print'using as best plane!'
-										bestP = p
+										bestP = p:clone()
 									end
 								end
 							end
@@ -136,6 +136,13 @@ local planesForBlocks = table.wrapfor(path:dir())
 			local mesh = OBJLoader:load(f.path)
 			mesh:scale(1/128, 1/128, 1/128)
 
+--[[
+print('mesh', f)
+for i,t in ipairs(mesh.tris) do
+	print('', 'tri', i, 'plane', plane3d():fromDirPt(vec3d(t.normal:unpack()), vec3d(t.com:unpack())))
+end
+--]]
+
 			--[[ one mesh per plane ... doesnt handle convex/concave 3-vs-1 z-level surfaces welll
 			local bestP = getBestPlane(mesh)
 --print('bestP', bestP)
@@ -153,24 +160,34 @@ local planesForBlocks = table.wrapfor(path:dir())
 						vec3d()
 					)
 				)
+				sideMesh:removeEmptyTris()
+				sideMesh:removeUnusedVtxs()
+
 				--sideMesh:fillHoles()	-- visual only, not necessary since this is just for plane calcs...
 				local thR = 2*math.pi*(i+.5)/4
 				sideMesh:clip(
-					plane3d():fromDirPt(
+					plane3d():fromDirPtUnit(
 						vec3d(math.cos(thR), math.sin(thR), 0),
 						vec3d()
 					)
 				)
+				sideMesh:removeEmptyTris()
+				sideMesh:removeUnusedVtxs()
 
-				--[=[
+				-- [=[
 				sideMesh.mtlFilenames = {'../mesh3d.mtl'}
 				OBJLoader:save(clipdir/(f:getext()..'-'..i..'.obj'), sideMesh)
 				--]=]
 
-				--sideMesh:fillHoles()	-- visual only, not necessary since this is just for plane calcs...
-				planeForSide[1+i] = getBestPlane(sideMesh)
+				if #sideMesh.tris == 0 then
+					planeForSide[1+i] = false	-- no tris = no plane, don't even use default
+					found = true
+				else
+					--sideMesh:fillHoles()	-- visual only, not necessary since this is just for plane calcs...
+					planeForSide[1+i] = getBestPlane(sideMesh)
 print(f..' side '..i..' has plane', planeForSide[1+i])
-				if planeForSide[1+i] then found = true end
+					if planeForSide[1+i] then found = true end
+				end
 			end
 			--]]
 		end
@@ -180,8 +197,10 @@ print(f..' side '..i..' has plane', planeForSide[1+i])
 			out:write'{\n'
 			for i=1,4 do
 				local p = planeForSide[i]
-				if not p then
+				if p == nil then
 					out:write'\t\tnil,\n'
+				elseif p == false then
+					out:write'\t\tfalse,\n'
 				else
 					if not math.isfinite(p.n.x)
 					or not math.isfinite(p.n.y)
@@ -190,7 +209,10 @@ print(f..' side '..i..' has plane', planeForSide[1+i])
 					then
 						print(f..' !!! GOT A NAN PLANE !!! You might want to manually specify the plane')
 					end
-					out:write('\t\t'..p..',\n')
+					out:write('\t\t{'
+						..'n=vec3('..table{p.n:unpack()}:concat', '..'), '
+						..'negDist='..p.negDist
+						..'},\n')
 				end
 			end
 			out:write'\t}'
