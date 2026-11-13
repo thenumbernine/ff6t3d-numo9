@@ -2,9 +2,100 @@
 -- extract upper bound planes of voxels automatically ...
 -- TODO this as a preprocess script, run across mesh3d*.obj's to generate a .lua file here for include'ing
 --for meshIndex=0,math.huge do
-local ObjLoader = require 'mesh.objloader'
+local OBJLoader = require 'mesh.objloader'
 local vec3d = require 'vec-ffi.vec3d'
 local plane3d = require 'vec-ffi.create_plane'{ctype='double', dim=3}
+
+--[[
+local clipdir = path'clipmesh'
+clipdir:mkdir(true)
+--]]
+
+local getBestPlane=|mesh|do
+	local bestP
+
+	-- how to find separating plane?
+	-- find plane through any 3 pts that all other pts are on one side of the plane
+	local epsilon = 1e-7
+
+	-- is it guaranteed that a tri is a separating plane?
+	-- no, it could also be a vertex + an edge
+	--for _,t in ipairs(self.tris) do
+	--for _,t in i
+	for i=0,#mesh.vtxs-3 do
+		local a = vec3d(mesh.vtxs.v[i].pos:unpack())
+		for j=i+1,#mesh.vtxs-2 do
+			local b = vec3d(mesh.vtxs.v[j].pos:unpack())
+			if (b - a):length() > epsilon then
+				for k=j+1,#mesh.vtxs-1 do
+					local c = vec3d(mesh.vtxs.v[k].pos:unpack())
+					if (c - a):length() > epsilon
+					and (c - b):length() > epsilon
+					then
+						local pn = (c - b):cross(b - a)	-- fromDirPt will normalize
+						local pnlen = pn:length()
+						if pnlen <= epsilon then
+--print('plane is degenerate')
+						else
+						-- TODO assert-unit option?
+							local p = plane3d():fromDirPtUnit(pn/pnlen, vec3d())
+							-- make sure normal is facing up
+							-- numo9 renderer doesn't enforce backface culling because it's primarily a sprite renderer
+							--  (maybe I should)
+							if p.n.z < 0 then
+								p.n = -p.n
+--print('flipping normal to', p.n)
+							end
+
+							-- now that we know the normal is pointing upwards,
+							-- enforce a maximum slope ... 60° ?
+							if p.n.z <= math.cos(math.rad(60)) then	-- no sideways faces
+--print('failed, normal', p.n, 'too low')
+							else
+								if math.abs(p.n.x) < epsilon then p.n.x = 0 end
+								if math.abs(p.n.y) < epsilon then p.n.y = 0 end
+								if p.n.z > 1 - epsilon then p.n.z = 1 end
+								p:setPt((a + b + c) / 3)
+								if math.abs(p.negDist) < epsilon then p.negDist = 0 end
+
+--print('vtxs', i, j, k, a, b, c, 'plane', p)
+
+								local failed
+								for l=0,#mesh.vtxs-1 do
+									local v = mesh.vtxs.v[l].pos
+									local dist = p:dist(v)
+--print('plane', p, 'dist', dist, 'indexes', i, j, k, a, b, c)
+									-- [[
+									if dist > epsilon then
+--print('...failed on vertex', v, 'dist', dist)
+										failed = true
+										--break
+									end
+									--]]
+								end
+								if not failed then
+--print('dividing plane', p, i, j, k, a, b, c)
+									-- this generates a lot of redundancies (108 top-planes found for the 24-vertex cube ...)
+									-- should I just grab the first?
+									-- or the furthest from origin?
+									-- or the closest to the origin?
+									-- or the highest z normal?
+									if not bestP
+									or p.n.z > bestP.n.z
+									then
+--print'using as best plane!'
+										bestP = p
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	return bestP
+end
 
 local out = assert(path'src/voxelplanes.lua':open'w')
 
@@ -15,11 +106,12 @@ local planesForBlocks = table.wrapfor(path:dir())
 	:filteri(|f| f.path:match'^mesh3d%d*%.obj$')
 	:mapi(|f| {f=f, meshIndex = tonumber((f.path:match'^mesh3d(%d*)%.obj$')) or 0})
 	:sort(|a,b| a.meshIndex < b.meshIndex)
-	:mapi(|p| do
-		local f = p.f
-		local meshIndex = p.meshIndex
+	:mapi(|entry| do
+		local f = entry.f
+		local meshIndex = entry.meshIndex
 
-		local bestP
+		--local bestP
+		local planeForSide = table()
 
 		-- scan through comments to see if the plane is defined
 		local found
@@ -29,106 +121,76 @@ local planesForBlocks = table.wrapfor(path:dir())
 				local a,b,c,d = rest:split'%s+':mapi(|x| (assert(tonumber(x)))):unpack()
 				assert(d, "error in surfacePlane predef comment: "..l)
 				found = true
-				bestP = plane3d(vec3d(a,b,c),d)
+				local p = plane3d(vec3d(a,b,c),d)
+				for i=1,4 do
+					planeForSide[i] = p:clone()
+				end
 				break
 			end
 		end
+
 		if not found then
-			local mesh = ObjLoader:load(f.path)
+			local mesh = OBJLoader:load(f.path)
 			mesh:scale(1/128, 1/128, 1/128)
 
-			-- how to find separating plane?
-			-- find plane through any 3 pts that all other pts are on one side of the plane
-			local epsilon = 1e-7
+			--[[ one mesh per plane ... doesnt handle convex/concave 3-vs-1 z-level surfaces welll
+			local bestP = getBestPlane(mesh)
+--print('bestP', bestP)
+			--]]
+			-- [[ one plane per side, made to handle those 3-vs-1 z-level surfaces
+			-- how to classify convex/concave voxels?
+			-- look at the slopes from the center to each of the 4 directions
+			for i=0,3 do
+--print(f..' side '..i)
+				local sideMesh = mesh:clone()
+				local thL = 2*math.pi*(i-.5)/4
+				sideMesh:clip(
+					plane3d():fromDirPt(
+						vec3d(math.cos(thL), math.sin(thL), 0),
+						vec3d()
+					)
+				)
+				--sideMesh:fillHoles()	-- visual only, not necessary since this is just for plane calcs...
+				local thR = 2*math.pi*(i+.5)/4
+				sideMesh:clip(
+					plane3d():fromDirPt(
+						vec3d(math.cos(thR), math.sin(thR), 0),
+						vec3d()
+					)
+				)
 
-			-- is it guaranteed that a tri is a separating plane?
-			-- no, it could also be a vertex + an edge
-			--for _,t in ipairs(self.tris) do
-			--for _,t in i
-			for i=0,#mesh.vtxs-3 do
-				local a = vec3d(mesh.vtxs.v[i].pos:unpack())
-				for j=i+1,#mesh.vtxs-2 do
-					local b = vec3d(mesh.vtxs.v[j].pos:unpack())
-					if (b - a):length() > epsilon then
-						for k=j+1,#mesh.vtxs-1 do
-							local c = vec3d(mesh.vtxs.v[k].pos:unpack())
-							if (c - a):length() > epsilon
-							and (c - b):length() > epsilon
-							then
-								local p = plane3d():fromDirPt(
-									(c - b):cross(b - a),	-- fromDirPt will normalize
-									vec3d(0,0,0))
-								-- make sure normal is facing up
-								-- numo9 renderer doesn't enforce backface culling because it's primarily a sprite renderer
-								--  (maybe I should)
-								if p.n.z < 0 then
-									p.n = -p.n
---print('flipping normal to', p.n)
-								end
+				--[=[
+				sideMesh.mtlFilenames = {'../mesh3d.mtl'}
+				OBJLoader:save(clipdir/(f:getext()..'-'..i..'.obj'), sideMesh)
+				--]=]
 
-								-- now that we know the normal is pointing upwards,
-								-- enforce a maximum slope ... 60' ?
-								if p.n.z <= math.cos(math.rad(60)) then	-- no sideways faces
---print('failed, normal', p.n, 'too low')
-								else
-									if math.abs(p.n.x) < epsilon then p.n.x = 0 end
-									if math.abs(p.n.y) < epsilon then p.n.y = 0 end
-									if p.n.z > 1 - epsilon then p.n.z = 1 end
-									p:setPt((a + b + c) / 3)
-									if math.abs(p.negDist) < epsilon then p.negDist = 0 end
-
---print('plane', p, 'vtxs', i, j, k, a, b, c)
-
---local dists = table()
-									local failed
-									for l=0,#mesh.vtxs-1 do
-										local v = mesh.vtxs.v[l].pos
-										local dist = p:dist(v)
---dists:insert(dist)
---print('plane', p, 'dist', dist, 'indexes', i, j, k, a, b, c)
-										-- [[
-										if dist > epsilon then
---print('...failed on vertex', v, 'dist', dist)
-											failed = true
-											--break
-										end
-										--]]
-									end
-									if not failed then
---print('dists', dists:sort():concat', ')
---print('dividing plane', p, i, j, k, a, b, c)
-										-- this generates a lot of redundancies (108 top-planes found for the 24-vertex cube ...)
-										-- should I just grab the first?
-										-- or the furthest from origin?
-										-- or the closest to the origin?
-										-- or the highest z normal?
-										if not bestP
-										or p.n.z > bestP.n.z
-										then
-											bestP = p
-										end
-									end
-								end
-							end
-						end
-					end
-				end
+				--sideMesh:fillHoles()	-- visual only, not necessary since this is just for plane calcs...
+				planeForSide[1+i] = getBestPlane(sideMesh)
+print(f..' side '..i..' has plane', planeForSide[1+i])
+				if planeForSide[1+i] then found = true end
 			end
+			--]]
 		end
 
 		out:write('\t['..meshIndex..'] = ')
-		if bestP then
---print('best plane', bestP)
-
-			if not math.isfinite(bestP.n.x)
-			or not math.isfinite(bestP.n.y)
-			or not math.isfinite(bestP.n.z)
-			or not math.isfinite(bestP.negDist)
-			then
-				print(f..' !!! GOT A NAN PLANE !!! You might want to manually specify the plane')
+		if found then
+			out:write'{\n'
+			for i=1,4 do
+				local p = planeForSide[i]
+				if not p then
+					out:write'\t\tnil,\n'
+				else
+					if not math.isfinite(p.n.x)
+					or not math.isfinite(p.n.y)
+					or not math.isfinite(p.n.z)
+					or not math.isfinite(p.negDist)
+					then
+						print(f..' !!! GOT A NAN PLANE !!! You might want to manually specify the plane')
+					end
+					out:write('\t\t'..p..',\n')
+				end
 			end
-
-			out:write('{n=vec3('..bestP.n.x..', '..bestP.n.y..', '..bestP.n.z..'), negDist='..bestP.negDist..'}')
+			out:write'\t}'
 		else
 			out:write('nil')
 		end
