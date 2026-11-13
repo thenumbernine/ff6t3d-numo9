@@ -214,10 +214,6 @@ Stage.getBlockSurfacePlane = |:, x, y, z| do
 		end
 	end
 	if p == false then return end	-- 'false' means 'empty'
-	-- 'nil' means 'garbage so use default' (mabye i should just provide the default?)
-	if p == nil then
-		return 0, 0, 1, -.5
-	end
 
 	local nx, ny, nz = p.n:unpack()
 	if scaleX == 1 then nx = -nx end

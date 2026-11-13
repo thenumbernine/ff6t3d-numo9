@@ -138,12 +138,27 @@ mesh texcoords are float [0,1] from ([-128, 127] + 1/2) / 256
 21 = thamasa square chimney
 22 = corner profile: 0,0,0,1.  edges x- and y- are on z=0, then x+ and y+ slope up to z=1 (1 corner up)
 23 = corner profile: 0,1,0,1.  center edge along x=y is at z=1, other two corners are at z=-1 (2 corners up saddle)
-24 = corner profile: 0,0,0,1.  `z=x+y+1`, same as 22 but with edge flipped so that 1/2 is empty and the other 1/2 is a slope from z=-1 to z=1 at the corner.
+24 = DON'T USE cuz the center is on edge, so walking is problematic.  corner profile: -,0,0,1.  `z=x+y`, 7/8 is empty and the other 1/8 is a slope from z=-1 to z=0 at the corner.
 25 = corner profile: 0,1,1,1.  slope from x-,y- at z- up to middle edge, fits with 24 to make a 2:1 slope along diagonal, also fits with one-corner-down.
 26 = tombstone for thamasa
 27 = quad + like 15 but offset, used for single trees in the world map
 28 = quad + like 15 but double, used for double trees in the world map
 29 = quad double + like 27, used for forests in the world map
+30 \
+31  = texture coords unchanged, slope in y- x- y+ dirs
+32 /
+33 \
+34  = 22 (1 up, 3 down) but rotated mesh but with texcoords not rotated
+35 /
+36 \
+37  = 25 (3 up, 1 down) but rotated mesh but with texcoords not rotated
+38 /
+39 = texcordos unchanged slope in x+ dir(why didn't mesh #1 work again? )
+40 \
+41  \_ like 25,36,37,38 but without top clipped, so that there is one continuous plane, and so you don't need a cap of tile 25 on top.
+42  /
+43 /
+
 
 TODO MAYBE one like 23 saddle but with top quad's edges flipped so low has the folding edge, not high.
 

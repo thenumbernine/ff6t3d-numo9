@@ -1,6 +1,10 @@
 # slope from x=-y <-> z=-1 to x+,y+ <-> z=1
 # vtxs: [0,64]^2 x [-64,64]
 # texcoords: (16x16)/256
+# DON'T USE THIS for anything that can be walked on
+# instead use something that has this mesh appended above it,
+# so that per 1x1 horz tile there is only 1 mesh
+# -- so nothing gets split along the z plane at the tile center
 mtllib mesh3d.mtl
 usemtl m
 v 64 -64 -64

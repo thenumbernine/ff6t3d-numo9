@@ -185,40 +185,36 @@ end
 				else
 					--sideMesh:fillHoles()	-- visual only, not necessary since this is just for plane calcs...
 					planeForSide[1+i] = getBestPlane(sideMesh)
+						-- ok no more 'default plane'
+						-- either provide a plane or don't use a plane
+						or plane3d(vec3d(0, 0, 1), -.5)
 print(f..' side '..i..' has plane', planeForSide[1+i])
-					if planeForSide[1+i] then found = true end
 				end
 			end
 			--]]
 		end
 
 		out:write('\t['..meshIndex..'] = ')
-		if found then
-			out:write'{\n'
-			for i=1,4 do
-				local p = planeForSide[i]
-				if p == nil then
-					out:write'\t\tnil,\n'
-				elseif p == false then
-					out:write'\t\tfalse,\n'
-				else
-					if not math.isfinite(p.n.x)
-					or not math.isfinite(p.n.y)
-					or not math.isfinite(p.n.z)
-					or not math.isfinite(p.negDist)
-					then
-						print(f..' !!! GOT A NAN PLANE !!! You might want to manually specify the plane')
-					end
-					out:write('\t\t{'
-						..'n=vec3('..table{p.n:unpack()}:concat', '..'), '
-						..'negDist='..p.negDist
-						..'},\n')
+		out:write'{\n'
+		for i=1,4 do
+			local p = planeForSide[i]
+			if p == false then
+				out:write'\t\tfalse,\n'
+			else
+				if not math.isfinite(p.n.x)
+				or not math.isfinite(p.n.y)
+				or not math.isfinite(p.n.z)
+				or not math.isfinite(p.negDist)
+				then
+					print(f..' !!! GOT A NAN PLANE !!! You might want to manually specify the plane')
 				end
+				out:write('\t\t{'
+					..'n=vec3('..table{p.n:unpack()}:concat', '..'), '
+					..'negDist='..p.negDist
+					..'},\n')
 			end
-			out:write'\t}'
-		else
-			out:write('nil')
 		end
+		out:write'\t}'
 		out:write',\n'
 	end)
 out:write'}\n'
