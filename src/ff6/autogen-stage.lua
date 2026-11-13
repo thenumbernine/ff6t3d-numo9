@@ -24,6 +24,12 @@ local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local baseSheetIndex = sheetBlobIndexForName['generated map sheet worldmap_0']
 local tilePropsDataBlobBaseIndex = dataBlobIndexForName!['generated world 0 tile props']
 
+
+-- clear opera seats or else you get stuck in it...
+-- tile-props 27 is used by maps 231, 233, 234, 235, 239 ... probably all opera?
+pokew(blobaddr('data', 27 + tilePropsDataBlobBaseIndex) + (0xee << 1), 0x8f02)
+
+
 local paletteDynamicBlobIndex = paletteBlobIndexForName.map_dynamic
 
 local tile55to44 = |tile55| (((tile55 >> 1) & 0xf) | ((tile55 >> 2) & 0xf0))
