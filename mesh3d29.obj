@@ -1,4 +1,5 @@
 # double-plus-good quad facing x+/x-/y+/y-, (16x16)/256 texcoords
+# surfacePlane 0 0 1 -.5
 mtllib mesh3d.mtl
 usemtl m
 # x+ 1

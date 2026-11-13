@@ -6,7 +6,7 @@ local ObjLoader = require 'mesh.objloader'
 local vec3d = require 'vec-ffi.vec3d'
 local plane3d = require 'vec-ffi.create_plane'{ctype='double', dim=3}
 
-local out = assert(path'voxelplanes.lua':open'w')
+local out = assert(path'src/voxelplanes.lua':open'w')
 
 out:write"local vec3 = require 'vec.vec3'\n"
 out:write'local voxelPlanes = {\n'
@@ -125,7 +125,7 @@ local planesForBlocks = table.wrapfor(path:dir())
 			or not math.isfinite(bestP.n.z)
 			or not math.isfinite(bestP.negDist)
 			then
-				print(p..' !!! GOT A NAN PLANE !!! You might want to manually specify the plane')
+				print(f..' !!! GOT A NAN PLANE !!! You might want to manually specify the plane')
 			end
 
 			out:write('{n=vec3('..bestP.n.x..', '..bestP.n.y..', '..bestP.n.z..'), negDist='..bestP.negDist..'}')
