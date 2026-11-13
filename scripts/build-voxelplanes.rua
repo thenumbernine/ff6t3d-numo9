@@ -6,6 +6,9 @@ local OBJLoader = require 'mesh.objloader'
 local vec3d = require 'vec-ffi.vec3d'
 local plane3d = require 'vec-ffi.create_plane'{ctype='double', dim=3}
 
+-- chdir to the ff6t3d dir
+path(arg[0]):getdir()'..':cd()
+
 --[[
 local clipdir = path'clipmesh'
 clipdir:mkdir(true)
@@ -100,7 +103,7 @@ end
 local out = assert(path'src/voxelplanes.lua':open'w')
 
 out:write"local vec3 = require 'vec.vec3'\n"
-out:write'local voxelPlanes = {\n'
+out:write'return {\n'
 local planesForBlocks = table.wrapfor(path:dir())
 	:mapi(|p| p[1])
 	:filteri(|f| f.path:match'^mesh3d%d*%.obj$')
@@ -197,5 +200,4 @@ print(f..' side '..i..' has plane', planeForSide[1+i])
 		out:write',\n'
 	end)
 out:write'}\n'
-out:write'return voxelPlanes\n'
 out:close()

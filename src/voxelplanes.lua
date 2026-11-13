@@ -1,5 +1,5 @@
 local vec3 = require 'vec.vec3'
-local voxelPlanes = {
+return {
 	[0] = {
 		{{0, 0, 1}, -0.5},
 		{{0, 0, 1}, -0.5},
@@ -241,4 +241,3 @@ local voxelPlanes = {
 		{{-0.70710678118655, 0, 0.70710678118655}, 0},
 	},
 }
-return voxelPlanes
