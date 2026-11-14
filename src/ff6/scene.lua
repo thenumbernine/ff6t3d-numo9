@@ -342,7 +342,7 @@ assert.eq(gameState.client, client)
 	local army = client.army
 
 	-- and always set view.manual when in event cutscenes...
-	if not client.battle
+	if not client.army.battle
 	and client.view.manual ~= 'TileWindow'	-- for mid-event battles I guess?
 	then
 		if eventEnv.eventIsRunning() then

@@ -6,6 +6,7 @@ setfenv(1, env)
 local gameState = require 'ff6.gamestate'
 local eventEnv = require 'ff6.event-env'
 local monsterBattleScriptEnv = require 'ff6.monster-battle-script-env'
+local battleAnimEnv = require 'ff6.battleanim-env'
 
 env.openDialog = ||do end
 env.closeDialog = ||do end
@@ -20,19 +21,79 @@ end
 -- TODO call it with fenv ff6.battleanim-env
 
 env.allCharsAnim = |...|do
+	-- what to do with these...
 	env.charsAnim = {...}
 end
 
--- slot = 0-3
--- character = charStats entry
--- TODO call it with fenv ff6.battleanim-env
-env.charAnim = |slot, character, addr|do end
+--[[
+slot = 0-3
+character = charStats entry
+
+does this run immediately or wait until execAnim?
+seems like execAnim() is after single charAnim, single monsterAnim, multiple charAnim's ...
+--]]
+env.charAnim = |slot, character, cb|do
+	local client = gameState!.client
+	-- TODO ...
+	-- how many threads?
+	-- what other ctx args?
+	-- battle ... TODO I should use the ctx() of whatever monster-script is calling this ...
+	local ent = client.army.battle.currentEnt
+	if not ent then
+		print("charAnim couldn't find ent")
+		return
+	end
+	local target = ent
+	local attacker = ent
+
+	-- I can't setfenv battleAnimEnv
+	-- I need to set it on the func and all calling funcs
+	-- so I erally need to set it on the block of all funcs
+	-- ...
+	-- but I do need to either move *alll* incl lambdas into the battleAnim block
+	-- ... or for lambdas, I need this call *in addition*
+	setfenv(cb, battleAnimEnv)
+
+	local BattleAnimEffect = require 'battleanimeffect'
+	BattleAnimEffect{
+		script = cb,
+	}:run(
+		false,	-- noScript
+		1,		-- pal
+		0,		-- layer
+		client,
+		ent,
+		ent
+	)
+end
+
+env.monsterAnim = |slot, monster, cb|
+	env.charAnim(slot, monster, cb)
+
 env.execAnim = ||do end
 
--- TODO call it with fenv ff6.battleanim-env
-env.monsterAnim = |slot, monster, addr|do end
-
 env.resetAnim = ||do end
+
+env.runBattleAnim = |animIndex, attackerIndex, targetIndex|do
+	local attacker = monsterBattleScriptEnv.getTargetIter(attackerIndex)()
+		or gameState.client.army.currentEnt
+	if not attacker then
+		print('runBattleAnim -- attacker is nil')
+		return
+	end
+
+	local target = monsterBattleScriptEnv.getTargetIter(targetIndex)()
+		or attacker
+
+	local battleAnim = require 'battleanims'[animIndex]
+	if not battleAnim then return end
+	battleAnim:run(
+		gameState.client,
+		attacker,
+		target
+		--isHit?
+	)
+end
 
 -- one of these adds the character to the party mid-battle ...
 -- flag 0x80 means remove from battle

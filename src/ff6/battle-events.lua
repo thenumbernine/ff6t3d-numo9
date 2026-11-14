@@ -1,81 +1,56 @@
 --[[
 this was part of the auto-generated script
 but I just cut out the battleEvent specifics
+
+same as everything8215/ff6/src/btlgfx/battle_event_script.asm
 --]]
 local battleEventsEnv = require 'ff6.battle-events-env'
+
+-- I have to setfenv each *Anim callback to this manually...
+local battleAnimEnv = require 'ff6.battleanim-env'
 
 -- hidden ... or should I just write all globals back to battleEventsEnv?
 local env = setmetatable({}, {__index=battleEventsEnv})
 setfenv(1, env)
 
-local battleEvents = {}
 
-battleEvents[0]=||do
-	resetAnim()
-	allCharsAnim(
-		_10987b,
-		_109894,
-		_1098c4,
-		_1098f4,
-		_10991b,
-		_10993b,
-		_109963,
-		_109985,
-		_1099b5,
-		_1099f5,
-		_109a26,
-		_109a61,
-		_109a8b,
-		_109ad3,
-		_1098f4,
-		_109b51,
-		_10987b,
-		_109894,
-		_1098c4,
-		_1098f4,
-		_10991b,
-		_10993b,
-		_109b90,
-		_109876
-	)
-	execAnim()
-	endScript()
-end
-_109876=||do
+local _109876=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	targetSetVisible(true)
-end
-_10987b=||do
+end, battleAnimEnv)
+
+local _10987b=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
-	move(attacker, 4, 0x20)
-	move(attacker, 4, 0x10)
+	move(ctx().attacker, 4, 0x20)
+	move(ctx().attacker, 4, 0x10)
 	targetSetVisible(true)
 	attackerAction(4)
 	for i=1,16 do
-		move(attacker, 3, 0x03)
+		move(ctx().attacker, 3, 0x03)
 		showFrame(31)
 	end
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_109894=||do
+end, battleAnimEnv)
+
+local _109894=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
 	for i=1,5 do
-		move(attacker, 1, 0x20)
+		move(ctx().attacker, 1, 0x20)
 	end
-	move(attacker, 6, 0x04)
-	move(attacker, 3, 0x20)
-	move(attacker, 3, 0x20)
-	move(attacker, 3, 0x20)
+	move(ctx().attacker, 6, 0x04)
+	move(ctx().attacker, 3, 0x20)
+	move(ctx().attacker, 3, 0x20)
+	move(ctx().attacker, 3, 0x20)
 	targetSetVisible(true)
 	attackerAction(25)
 	for i=1,13 do
-		move(attacker, 6, 0x0c)
+		move(ctx().attacker, 6, 0x0c)
 		showFrame(31)
 	end
 	resetPositionOffsetsForAttackingCharacter()
@@ -89,22 +64,23 @@ _109894=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_1098c4=||do
+end, battleAnimEnv)
+
+local _1098c4=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
 	for i=1,5 do
-		move(attacker, 6, 0x20)
+		move(ctx().attacker, 6, 0x20)
 	end
-	move(attacker, 1, 0x04)
-	move(attacker, 3, 0x20)
-	move(attacker, 3, 0x20)
-	move(attacker, 3, 0x20)
+	move(ctx().attacker, 1, 0x04)
+	move(ctx().attacker, 3, 0x20)
+	move(ctx().attacker, 3, 0x20)
+	move(ctx().attacker, 3, 0x20)
 	targetSetVisible(true)
 	attackerAction(25)
 	for i=1,13 do
-		move(attacker, 1, 0x0c)
+		move(ctx().attacker, 1, 0x0c)
 		showFrame(31)
 	end
 	resetPositionOffsetsForAttackingCharacter()
@@ -118,17 +94,18 @@ _1098c4=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_1098f4=||do
+end, battleAnimEnv)
+
+local _1098f4=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
-	move(attacker, 4, 0x20)
-	move(attacker, 4, 0x10)
+	move(ctx().attacker, 4, 0x20)
+	move(ctx().attacker, 4, 0x10)
 	targetSetVisible(true)
 	attackerAction(25)
 	for i=1,6 do
-		move(attacker, 3, 0x20)
+		move(ctx().attacker, 3, 0x20)
 		showFrame(31)
 	end
 	resetPositionOffsetsForAttackingCharacter()
@@ -142,18 +119,19 @@ _1098f4=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_10991b=||do
+end, battleAnimEnv)
+
+local _10991b=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
 	for i=1,5 do
-		move(attacker, 6, 0x20)
+		move(ctx().attacker, 6, 0x20)
 	end
 	targetSetVisible(true)
 	attackerAction(26)
 	for i=1,10 do
-		move(attacker, 1, 0x10)
+		move(ctx().attacker, 1, 0x10)
 		showFrame(31)
 	end
 	attackerAction(10)
@@ -163,18 +141,19 @@ _10991b=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_10993b=||do
+end, battleAnimEnv)
+
+local _10993b=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
 	for i=1,5 do
-		move(attacker, 5, 0x20)
+		move(ctx().attacker, 5, 0x20)
 	end
 	targetSetVisible(true)
 	attackerAction(25)
 	for i=1,20 do
-		move(attacker, 2, 0x08)
+		move(ctx().attacker, 2, 0x08)
 		showFrame(31)
 	end
 	resetPositionOffsetsForAttackingCharacter()
@@ -188,16 +167,56 @@ _10993b=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_109963=||do
+end, battleAnimEnv)
+
+local _10c0de=setfenv(||do
+	move(ctx().attacker, 6, 4)
+	showFrame(31)
+	move(ctx().attacker, 6, 3)
+	showFrame(31)
+	move(ctx().attacker, 6, 3)
+	showFrame(31)
+	move(ctx().attacker, 6, 3)
+	showFrame(31)
+	move(ctx().attacker, 6, 2)
+	showFrame(31)
+	move(ctx().attacker, 6, 2)
+	showFrame(31)
+	move(ctx().attacker, 6, 1)
+	showFrame(31)
+	move(ctx().attacker, 6, 1)
+	showFrame(31)
+	move(ctx().attacker, 6, 1)
+	showFrame(31)
+	move(ctx().attacker, 1, 1)
+	showFrame(31)
+	move(ctx().attacker, 1, 1)
+	showFrame(31)
+	move(ctx().attacker, 1, 1)
+	showFrame(31)
+	move(ctx().attacker, 1, 2)
+	showFrame(31)
+	move(ctx().attacker, 1, 2)
+	showFrame(31)
+	move(ctx().attacker, 1, 3)
+	showFrame(31)
+	move(ctx().attacker, 1, 3)
+	showFrame(31)
+	move(ctx().attacker, 1, 3)
+	showFrame(31)
+	move(ctx().attacker, 1, 4)
+	showFrame(31)
+end, battleAnimEnv)
+
+local _109963=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
-	move(attacker, 4, 0x20)
-	move(attacker, 4, 0x10)
+	move(ctx().attacker, 4, 0x20)
+	move(ctx().attacker, 4, 0x10)
 	targetSetVisible(true)
 	attackerAction(4)
 	for i=1,16 do
-		move(attacker, 3, 0x03)
+		move(ctx().attacker, 3, 0x03)
 		showFrame(31)
 	end
 	setFixedDrawOrder(1)
@@ -207,17 +226,18 @@ _109963=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_109985=||do
+end, battleAnimEnv)
+
+local _109985=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
-	move(attacker, 4, 0x20)
-	move(attacker, 4, 0x10)
+	move(ctx().attacker, 4, 0x20)
+	move(ctx().attacker, 4, 0x10)
 	targetSetVisible(true)
 	attackerAction(4)
 	for i=1,16 do
-		move(attacker, 3, 0x03)
+		move(ctx().attacker, 3, 0x03)
 		showFrame(31)
 	end
 	setAnimSpeed(7)
@@ -234,17 +254,18 @@ _109985=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_1099b5=||do
+end, battleAnimEnv)
+
+local _1099b5=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
-	move(attacker, 4, 0x20)
-	move(attacker, 4, 0x10)
+	move(ctx().attacker, 4, 0x20)
+	move(ctx().attacker, 4, 0x10)
 	targetSetVisible(true)
 	attackerAction(4)
 	for i=1,16 do
-		move(attacker, 3, 0x03)
+		move(ctx().attacker, 3, 0x03)
 		showFrame(31)
 	end
 	setAnimSpeed(9)
@@ -269,17 +290,18 @@ _1099b5=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_1099f5=||do
+end, battleAnimEnv)
+
+local _1099f5=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
-	move(attacker, 4, 0x20)
-	move(attacker, 4, 0x10)
+	move(ctx().attacker, 4, 0x20)
+	move(ctx().attacker, 4, 0x10)
 	targetSetVisible(true)
 	attackerAction(12)
 	for i=1,12 do
-		move(attacker, 3, 0x09)
+		move(ctx().attacker, 3, 0x09)
 		showFrame(31)
 	end
 	for i=1,11 do
@@ -298,12 +320,13 @@ _1099f5=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_109a26=||do
+end, battleAnimEnv)
+
+local _109a26=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
-	move(attacker, 3, 0x20)
+	move(ctx().attacker, 3, 0x20)
 	targetSetVisible(true)
 	setAnimSpeed(9)
 	setAttackerSprite(2, 2)
@@ -331,17 +354,18 @@ _109a26=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_109a61=||do
+end, battleAnimEnv)
+
+local _109a61=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
 	for i=1,5 do
-		move(attacker, 1, 0x20)
+		move(ctx().attacker, 1, 0x20)
 	end
-	move(attacker, 6, 0x04)
+	move(ctx().attacker, 6, 0x04)
 	for i=1,6 do
-		move(attacker, 3, 0x20)
+		move(ctx().attacker, 3, 0x20)
 	end
 	targetSetVisible(true)
 	setAttackerSprite(0, 0)
@@ -356,8 +380,9 @@ _109a61=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_109a8b=||do
+end, battleAnimEnv)
+
+local _109a8b=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
@@ -401,17 +426,18 @@ _109a8b=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_109ad3=||do
+end, battleAnimEnv)
+
+local _109ad3=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
 	setCharPos(0, 80)
 	resetPositionOffsetsForAttackingCharacter()
-	move(attacker, 3, 0x08)
+	move(ctx().attacker, 3, 0x08)
 	targetSetVisible(true)
 	for i=1,4 do
-		move(attacker, 4, 0x02)
+		move(ctx().attacker, 4, 0x02)
 		showFrame(31)
 	end
 	setTargetPos(64, 80)
@@ -445,24 +471,26 @@ _109ad3=||do
 	attackerAction(0)
 	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
-_109b51=||do
+end, battleAnimEnv)
+
+local _109b51=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
 	targetSetVisible(true)
 	endScript()
-end
-_109b90=||do
+end, battleAnimEnv)
+
+local _109b90=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	saveAttackingCharacterPosition()
 	setFixedDrawOrder(1)
-	move(attacker, 4, 0x20)
-	move(attacker, 4, 0x10)
+	move(ctx().attacker, 4, 0x20)
+	move(ctx().attacker, 4, 0x10)
 	targetSetVisible(true)
 	magitekAction(1, 0, 0)
 	for i=1,16 do
-		move(attacker, 3, 0x03)
+		move(ctx().attacker, 3, 0x03)
 		showFrame(31)
 	end
 	attackerAction(0)
@@ -471,14 +499,50 @@ _109b90=||do
 	setAttackerSprite(0, 0)
 	attackerAction(0)
 	endScript()
+end, battleAnimEnv)
+
+
+local battleEvents = {}
+
+battleEvents[0]=||do
+	resetAnim()
+	allCharsAnim(
+		_10987b,
+		_109894,
+		_1098c4,
+		_1098f4,
+		_10991b,
+		_10993b,
+		_109963,
+		_109985,
+		_1099b5,
+		_1099f5,
+		_109a26,
+		_109a61,
+		_109a8b,
+		_109ad3,
+		_1098f4,
+		_109b51,
+		_10987b,
+		_109894,
+		_1098c4,
+		_1098f4,
+		_10991b,
+		_10993b,
+		_109b90,
+		_109876
+	)
+	execAnim()
+	endScript()
 end
+
 battleEvents[17]=||do
 	resetAnim()
 	charAnim(0, 41, ||do
-		setSpeedAndAlign(0, 224)
-		move(attacker, 1, 0x20)
-		move(attacker, 1, 0x20)
-		move(attacker, 1, 0x20)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+		move(ctx().attacker, 1, 0x20)
+		move(ctx().attacker, 1, 0x20)
+		move(ctx().attacker, 1, 0x20)
 		targetSetVisible(true)
 		magitekAction(1, 0, 0)
 		setTargetPos(144, 128)
@@ -499,14 +563,14 @@ battleEvents[17]=||do
 	dialogBottom("KEFKA:\nUwee, hee, hee![SLEEP 1] Good![SLEEP 1][PAUSE]\nBurn up everything![SLEEP 1][SLEEP 1][SLEEP 1]")
 	resetAnim()
 	charAnim(0, 41, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(15, 15)
 		setAttackerSprite(0, 0)
 		attackerAction(35)
 		endScript()
 	end)
 	charAnim(1, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setCharColorPalUpdates(true)
 		changeBackgroundPaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
 		for i=1,32 do
@@ -542,10 +606,157 @@ battleEvents[17]=||do
 	endScript()
 end
 
+local _109d02=setfenv(||do
+	setSpeedAndAlign(0, 32)
+	saveAttackingCharacterPosition()
+	setAnimSpeed(13)
+	setAttackerSprite(15, 15)
+	showFrame(31)
+	setAttackerSprite(5, 5)
+	showFrame(31)
+	setAttackerSprite(2, 2)
+	showFrame(31)
+	setAttackerSprite(5, 5)
+	showFrame(31)
+	setAttackerSprite(15, 15)
+	showFrame(31)
+	setAttackerSprite(5, 5)
+	showFrame(31)
+	setAttackerSprite(2, 2)
+	showFrame(31)
+	setAnimSpeed(2)
+	setAttackerSprite(0, 0)
+	showFrame(31)
+	endScript()
+end, battleAnimEnv)
+
+-- battleAnimEnv
+local _109e4f=setfenv(||do
+	cmd_c7_0d()
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	spc(0x18, 0x8d, 0x10)
+	cmd_c7_0d()
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	cmd_c7_0d()
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	cmd_c7_0d()
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	showFrame(31)
+	cmd_c7_0d()
+	showFrame(31)
+end, battleAnimEnv)
+
+local _109e42=setfenv(||do
+	--TODO--setSpeedAndAlign(0, 224)
+	_109e4f()
+	for i=1,129 do
+		showFrame(31)
+	end
+	_109e4f()
+	endScript()
+end, battleAnimEnv)
+
+local _109d2b=setfenv(||do
+	setSpeedAndAlign(0, 32)
+	saveAttackingCharacterPosition()
+	setCharColorPalUpdates(true)
+	changeMonsterPaletteAddAbs{intensity=0x00, red=true, green=true, blue=true}
+	for i=1,11 do
+		changeMonsterPaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	for i=1,11 do
+		changeCharPaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	for i=1,11 do
+		changeMonsterPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	for i=1,11 do
+		changeCharPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	for i=1,11 do
+		changeMonsterPaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	for i=1,11 do
+		changeCharPaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	for i=1,11 do
+		changeMonsterPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	for i=1,11 do
+		changeCharPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	setCharColorPalUpdates(false)
+	endScript()
+end, battleAnimEnv)
+
+local _109da4=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	saveAttackingCharacterPosition()
+	magitekAction(1, 0, 0)
+	playSound(0xac)
+	setAnimSpeed(2)
+	attackerSetVisible(0)
+	showFrame(31)
+	attackerSetVisible(1)
+	showFrame(31)
+	for i=1,11 do
+		attackerSetVisible(0)
+		showFrame(31)
+		attackerSetVisible(1)
+		showFrame(31)
+	end
+	setAnimSpeed(3)
+	attackerSetVisible(0)
+	showFrame(31)
+	attackerSetVisible(1)
+	showFrame(31)
+	setAnimSpeed(4)
+	attackerSetVisible(0)
+	showFrame(31)
+	attackerSetVisible(1)
+	showFrame(31)
+	setAnimSpeed(5)
+	attackerSetVisible(0)
+	showFrame(31)
+	attackerSetVisible(1)
+	showFrame(31)
+	setAnimSpeed(6)
+	attackerSetVisible(0)
+	showFrame(31)
+	attackerSetVisible(1)
+	showFrame(31)
+	attackerSetVisible(0)
+	showFrame(31)
+	setAnimSpeed(2)
+	endScript()
+end, battleAnimEnv)
+
+
 battleEvents[4]=||do
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		spc(0x10, 0x21, 0xff)
 		changeBackgroundPaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
 		for i=1,7 do
@@ -563,7 +774,7 @@ battleEvents[4]=||do
 		endScript()
 	end)
 	charAnim(1, 32, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		changeMonsterPaletteAddAbs{intensity=0x00, red=true, green=true, blue=true}
 		for i=1,11 do
 			changeMonsterPaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
@@ -596,7 +807,7 @@ battleEvents[4]=||do
 	dialogBottom("WEDGE:\nHey! What's the matter?[PAUSE]\nDo you know something we\ndon't……?[PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setCharColorPalUpdates(true)
 		setAttackerSprite(0, 0)
@@ -605,7 +816,7 @@ battleEvents[4]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		magitekAction(1, 0, 0)
 		setTargetPos(112, 96)
@@ -624,7 +835,7 @@ battleEvents[4]=||do
 	dialogBottom("The frozen creature began\nemitting an eerie light……[PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		saveAttackingCharacterPosition()
 		setCharColorPalUpdates(true)
 		changeMonsterPaletteAddAbs{intensity=0x00, red=true, green=true, blue=true}
@@ -698,7 +909,7 @@ battleEvents[4]=||do
 	dialogBottom("Girl:\n……[PAUSE] ……[PAUSE] ……[PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		magitekAction(1, 0, 0)
 		setTargetPos(160, 102)
@@ -714,156 +925,39 @@ battleEvents[4]=||do
 	end)
 	monsterAnim(5, 20, _109e42)
 	execAnim()
-	battleAnim(0, 0, 1)
+	runBattleAnim(0, 0, 1)
 	execAnim()
 	closeDialog()
 	endScript()
 end
 
-_109d02=||do
+local _109eaa=setfenv(||do
 	setSpeedAndAlign(0, 32)
-	saveAttackingCharacterPosition()
-	setAnimSpeed(13)
-	setAttackerSprite(15, 15)
-	showFrame(31)
-	setAttackerSprite(5, 5)
-	showFrame(31)
-	setAttackerSprite(2, 2)
-	showFrame(31)
-	setAttackerSprite(5, 5)
-	showFrame(31)
-	setAttackerSprite(15, 15)
-	showFrame(31)
-	setAttackerSprite(5, 5)
-	showFrame(31)
-	setAttackerSprite(2, 2)
-	showFrame(31)
-	setAnimSpeed(2)
+	setFixedDrawOrder(1)
+	setAttackerSprite(20, 20)
+	for i=1,2 do
+		_10c0de()
+	end
 	setAttackerSprite(0, 0)
-	showFrame(31)
-	endScript()
-end
+	attackerAction(0)
+	setFixedDrawOrder(0)
+end, battleAnimEnv)
 
-_109d2b=||do
+local _109ebf=setfenv(||do
 	setSpeedAndAlign(0, 32)
 	saveAttackingCharacterPosition()
-	setCharColorPalUpdates(true)
-	changeMonsterPaletteAddAbs{intensity=0x00, red=true, green=true, blue=true}
-	for i=1,11 do
-		changeMonsterPaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
+	setAttackerSprite(0, 0)
+	for i=1,32 do
+		attackerAction(8)
+		showFrame(31)
 		showFrame(31)
 	end
-	for i=1,11 do
-		changeCharPaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	for i=1,11 do
-		changeMonsterPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	for i=1,11 do
-		changeCharPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	for i=1,11 do
-		changeMonsterPaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	for i=1,11 do
-		changeCharPaletteAdd{func='add', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	for i=1,11 do
-		changeMonsterPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	for i=1,11 do
-		changeCharPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	setCharColorPalUpdates(false)
+	attackerAction(0)
+	setAttackerSprite(0, 0)
 	endScript()
-end
+end, battleAnimEnv)
 
-_109da4=||do
-	setSpeedAndAlign(0, 224)
-	saveAttackingCharacterPosition()
-	magitekAction(1, 0, 0)
-	playSound(0xac)
-	setAnimSpeed(2)
-	attackerSetVisible(0)
-	showFrame(31)
-	attackerSetVisible(1)
-	showFrame(31)
-	for i=1,11 do
-		attackerSetVisible(0)
-		showFrame(31)
-		attackerSetVisible(1)
-		showFrame(31)
-	end
-	setAnimSpeed(3)
-	attackerSetVisible(0)
-	showFrame(31)
-	attackerSetVisible(1)
-	showFrame(31)
-	setAnimSpeed(4)
-	attackerSetVisible(0)
-	showFrame(31)
-	attackerSetVisible(1)
-	showFrame(31)
-	setAnimSpeed(5)
-	attackerSetVisible(0)
-	showFrame(31)
-	attackerSetVisible(1)
-	showFrame(31)
-	setAnimSpeed(6)
-	attackerSetVisible(0)
-	showFrame(31)
-	attackerSetVisible(1)
-	showFrame(31)
-	attackerSetVisible(0)
-	showFrame(31)
-	setAnimSpeed(2)
-	endScript()
-end
 
-_109e42=||do
-	setSpeedAndAlign(0, 224)
-	_109e4f()
-	for i=1,129 do
-		showFrame(31)
-	end
-	_109e4f()
-	endScript()
-end
-
-_109e4f=||do
-	cmd_c7_0d()
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	spc(0x18, 0x8d, 0x10)
-	cmd_c7_0d()
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	cmd_c7_0d()
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	cmd_c7_0d()
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	showFrame(31)
-	cmd_c7_0d()
-	showFrame(31)
-end
 battleEvents[5]=||do
 	resetAnim()
 	charAnim(0, 33, _109eaa)
@@ -872,7 +966,7 @@ battleEvents[5]=||do
 	dialogBottom("VICKS:\nHold it![PAUSE]\nThink back to our briefing……[PAUSE]")
 	resetAnim()
 	charAnim(0, 32, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		setFixedDrawOrder(1)
 		setAttackerSprite(19, 19)
 		_10c0de()
@@ -903,36 +997,67 @@ battleEvents[5]=||do
 	endScript()
 end
 
-_109eaa=||do
-	setSpeedAndAlign(0, 32)
-	setFixedDrawOrder(1)
-	setAttackerSprite(20, 20)
-	for i=1,2 do
-		_10c0de()
-	end
-	setAttackerSprite(0, 0)
-	attackerAction(0)
-	setFixedDrawOrder(0)
-end
-
-_109ebf=||do
-	setSpeedAndAlign(0, 32)
-	saveAttackingCharacterPosition()
-	setAttackerSprite(0, 0)
+local _10a111=setfenv(||do
+	setSpeedAndAlign(0, 224)
 	for i=1,32 do
-		attackerAction(8)
+		setAttackerSprite(2, 2)
+		showFrame(31)
 		showFrame(31)
 		showFrame(31)
 	end
-	attackerAction(0)
-	setAttackerSprite(0, 0)
+	for i=1,32 do
+		setAttackerSprite(26, 26)
+		showFrame(31)
+		showFrame(31)
+	end
+	setAttackerSprite(26, 26)
+	for i=1,32 do
+		move(ctx().attacker, 1, 0x01)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+	end
 	endScript()
-end
+end, battleAnimEnv)
+
+local _10a131=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(0, 0)
+	restoreAttackerPos()
+	calcVecFromAttackerToTarget()
+	updateCharacterActionBasedOnVectorDirectionArmsUp()
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(3, 40)
+	resetPositionOffsetsForAttackingCharacter()
+	attackerAction(0)
+	restoreAttackerPosAndResetOffsets()
+	endScript()
+end, battleAnimEnv)
+
+local _10a192=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(2, 2)
+	endScript()
+end, battleAnimEnv)
+
+local _10a198=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(53, 53)
+	endScript()
+end, battleAnimEnv)
+
+local _10a1a4=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(15, 15)
+	endScript()
+end, battleAnimEnv)
 
 battleEvents[6]=||do
 	resetAnim()
 	charAnim(0, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		for i=1,32 do
@@ -952,7 +1077,7 @@ battleEvents[6]=||do
 		setAttackerSprite(28, 28)
 	end)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		_10c0de()
@@ -963,7 +1088,7 @@ battleEvents[6]=||do
 	resetAnim()
 	charAnim(0, 0, _10a198)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(160, 104)
 		calcVecFromAttackerToTarget()
@@ -981,7 +1106,7 @@ battleEvents[6]=||do
 	dialogBottom("[LOCKE]:\n[EDGAR],\nWhat's the matter?[PAUSE] You look\npositively spooked![PAUSE][END][EDGAR]")
 	resetAnim()
 	charAnim(0, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAnimSpeed(5)
 		setAttackerSprite(55, 55)
 		showFrame(31)
@@ -1001,7 +1126,7 @@ battleEvents[6]=||do
 	dialogBottom("[EDGAR]:\nDddddddid you just see what\nI saw…?[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			setAttackerSprite(53, 53)
@@ -1020,7 +1145,7 @@ battleEvents[6]=||do
 	dialogBottom("[EDGAR]:\nShe's amazing![PAUSE]\nThat was magic! [PAUSE]M[PAUSE]A[PAUSE]G[PAUSE]I[PAUSE]C![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(28, 28)
 		_10c0de()
 		_10c0de()
@@ -1032,7 +1157,7 @@ battleEvents[6]=||do
 	dialogBottom("[LOCKE]:\nM[PAUSE]\nM\nM\nM\nM\nM\nM\nMAGIC?![PAUSE]\nShe used magic?[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(152, 88)
 		calcVecFromAttackerToTarget()
@@ -1045,7 +1170,7 @@ battleEvents[6]=||do
 		endScript()
 	end)
 	charAnim(1, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(144, 88)
 		calcVecFromAttackerToTarget()
@@ -1061,7 +1186,7 @@ battleEvents[6]=||do
 	dialogBottom("[EDGAR]  [LOCKE]:\nPswswswsw![PAUSE]\npswswswsw!![PAUSE][END][EDGAR]")
 	resetAnim()
 	charAnim(0, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(176, 88)
 		calcVecFromAttackerToTarget()
@@ -1078,7 +1203,7 @@ battleEvents[6]=||do
 	dialogBottom("[EDGAR]:\n[TERRA]…")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		setTargetPos(176, 120)
@@ -1097,7 +1222,7 @@ battleEvents[6]=||do
 	dialogBottom("[TERRA]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(168, 88)
 		calcVecFromAttackerToTarget()
@@ -1117,7 +1242,7 @@ battleEvents[6]=||do
 		endScript()
 	end)
 	charAnim(1, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,10 do
 			setAttackerSprite(0, 0)
 			showFrame(31)
@@ -1140,7 +1265,7 @@ battleEvents[6]=||do
 	dialogBottom("[LOCKE]:\nLook, I didn't mean to make\nsuch a big deal of this……[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(200, 128)
 		calcVecFromAttackerToTarget()
@@ -1157,7 +1282,7 @@ battleEvents[6]=||do
 	dialogBottom("[TERRA]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(152, 128)
 		calcVecFromAttackerToTarget()
@@ -1173,7 +1298,7 @@ battleEvents[6]=||do
 	dialogBottom("[LOCKE]:\n[EDGAR], [TERRA] c")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,16 do
 			attackerAction(16)
@@ -1186,7 +1311,7 @@ battleEvents[6]=||do
 	dialogBottom("[TERRA]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,16 do
 			attackerAction(15)
@@ -1201,7 +1326,7 @@ battleEvents[6]=||do
 	charAnim(0, 1, _10a1a4)
 	charAnim(1, 4, _10a1a4)
 	charAnim(2, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(192, 96)
 		calcVecFromAttackerToTarget()
@@ -1251,67 +1376,77 @@ battleEvents[6]=||do
 	endScript()
 end
 
-_10a111=||do
-	setSpeedAndAlign(0, 224)
-	for i=1,32 do
-		setAttackerSprite(2, 2)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-	end
-	for i=1,32 do
-		setAttackerSprite(26, 26)
-		showFrame(31)
-		showFrame(31)
-	end
-	setAttackerSprite(26, 26)
-	for i=1,32 do
-		move(attacker, 1, 0x01)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-	end
-	endScript()
-end
-
-_10a131=||do
+local _10a2f5=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	setAttackerSprite(0, 0)
-	restoreAttackerPos()
+	setTargetPos(208, 136)
 	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionArmsUp()
+	updateCharacterActionBasedOnVectorDirectionWalking()
 	repeat
 		showFrame(31)
-	until moveCharAlongVecUntil(3, 40)
+	until moveCharAlongVecUntil(2, 16)
 	resetPositionOffsetsForAttackingCharacter()
-	attackerAction(0)
-	restoreAttackerPosAndResetOffsets()
+	setAttackerSprite(15, 15)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10a192=||do
+local _10a441=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	setAttackerSprite(2, 2)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10a198=||do
+local _10a44d=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	setAttackerSprite(53, 53)
+	setAttackerSprite(5, 5)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10a1a4=||do
+local _10a453=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	setAttackerSprite(15, 15)
 	endScript()
-end
+end, battleAnimEnv)
+
+local _10a459=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(28, 28)
+	for i=1,2 do
+		move(ctx().attacker, 6, 0x0a)
+		showFrame(31)
+		move(ctx().attacker, 6, 0x06)
+		showFrame(31)
+		showFrame(31)
+		move(ctx().attacker, 6, 0x02)
+		showFrame(31)
+		showFrame(31)
+		move(ctx().attacker, 6, 0x01)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		move(ctx().attacker, 1, 0x01)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		move(ctx().attacker, 1, 0x02)
+		showFrame(31)
+		showFrame(31)
+		move(ctx().attacker, 1, 0x06)
+		showFrame(31)
+		showFrame(31)
+		move(ctx().attacker, 1, 0x0a)
+		showFrame(31)
+	end
+	setAttackerSprite(5, 5)
+	endScript()
+end, battleAnimEnv)
 
 battleEvents[10]=||do
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		spc(0x10, 0x2b, 0xff)
 		endScript()
 	end)
@@ -1319,7 +1454,7 @@ battleEvents[10]=||do
 	openDialog()
 	resetAnim()
 	charAnim(0, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(176, 104)
 		calcVecFromAttackerToTarget()
@@ -1331,7 +1466,7 @@ battleEvents[10]=||do
 		setAttackerSprite(5, 5)
 	end)
 	charAnim(1, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(184, 128)
 		calcVecFromAttackerToTarget()
@@ -1344,7 +1479,7 @@ battleEvents[10]=||do
 		endScript()
 	end)
 	charAnim(2, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(168, 80)
 		calcVecFromAttackerToTarget()
@@ -1357,7 +1492,7 @@ battleEvents[10]=||do
 		endScript()
 	end)
 	charAnim(3, 14, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(216, 72)
 		calcVecFromAttackerToTarget()
@@ -1375,7 +1510,7 @@ battleEvents[10]=||do
 	dialogBottom("[EDGAR]:\nDon't bet on it……[PAUSE]\nIt's probably just hiding\nfrom us……[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setTargetPos(208, 128)
 		calcVecFromAttackerToTarget()
@@ -1406,7 +1541,7 @@ battleEvents[10]=||do
 	dialogBottom("[EDGAR]:\n[TERRA]!")
 	resetAnim()
 	charAnim(0, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(208, 80)
 		calcVecFromAttackerToTarget()
@@ -1428,7 +1563,7 @@ battleEvents[10]=||do
 		endScript()
 	end)
 	charAnim(1, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(208, 80)
 		calcVecFromAttackerToTarget()
@@ -1443,7 +1578,7 @@ battleEvents[10]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 14, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(224, 80)
 		calcVecFromAttackerToTarget()
@@ -1456,7 +1591,7 @@ battleEvents[10]=||do
 		endScript()
 	end)
 	charAnim(1, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(53, 53)
 		endScript()
 	end)
@@ -1464,7 +1599,7 @@ battleEvents[10]=||do
 	dialogBottom("BANON:\nIt's all right now.[PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(200, 104)
 		calcVecFromAttackerToTarget()
@@ -1475,31 +1610,31 @@ battleEvents[10]=||do
 		resetPositionOffsetsForAttackingCharacter()
 		setAttackerSprite(21, 21)
 		for i=1,2 do
-			move(attacker, 6, 0x0a)
+			move(ctx().attacker, 6, 0x0a)
 			showFrame(31)
-			move(attacker, 6, 0x06)
-			showFrame(31)
-			showFrame(31)
-			move(attacker, 6, 0x02)
+			move(ctx().attacker, 6, 0x06)
 			showFrame(31)
 			showFrame(31)
-			move(attacker, 6, 0x01)
+			move(ctx().attacker, 6, 0x02)
 			showFrame(31)
 			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-			move(attacker, 1, 0x01)
+			move(ctx().attacker, 6, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
-			move(attacker, 1, 0x02)
+			move(ctx().attacker, 1, 0x01)
 			showFrame(31)
 			showFrame(31)
-			move(attacker, 1, 0x06)
 			showFrame(31)
 			showFrame(31)
-			move(attacker, 1, 0x0a)
+			move(ctx().attacker, 1, 0x02)
+			showFrame(31)
+			showFrame(31)
+			move(ctx().attacker, 1, 0x06)
+			showFrame(31)
+			showFrame(31)
+			move(ctx().attacker, 1, 0x0a)
 			showFrame(31)
 		end
 		endScript()
@@ -1510,7 +1645,7 @@ battleEvents[10]=||do
 	dialogBottom("[SABIN]:\nWatch out![PAUSE]\nI'm going to hit it with a\nBlitz![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(184, 104)
 		calcVecFromAttackerToTarget()
@@ -1526,9 +1661,9 @@ battleEvents[10]=||do
 	dialogBottom("[EDGAR]:\nNo! [SABIN]!![PAUSE][END][SABIN]")
 	dialogBottom("[SABIN]:\nDon't distract me, brother!![PAUSE][END]")
 	resetAnim()
-	battleAnim(3, 5, 255)
+	runBattleAnim(3, 5, 255)
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(192, 104)
 		calcVecFromAttackerToTarget()
@@ -1550,7 +1685,7 @@ battleEvents[10]=||do
 		endScript()
 	end)
 	charAnim(1, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(184, 88)
 		calcVecFromAttackerToTarget()
@@ -1567,7 +1702,7 @@ battleEvents[10]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(176, 88)
 		calcVecFromAttackerToTarget()
@@ -1580,7 +1715,7 @@ battleEvents[10]=||do
 		endScript()
 	end)
 	charAnim(1, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(184, 112)
 		calcVecFromAttackerToTarget()
@@ -1593,7 +1728,7 @@ battleEvents[10]=||do
 		endScript()
 	end)
 	charAnim(3, 14, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		disableBattleMenu()
 		setTargetPos(192, 104)
@@ -1613,14 +1748,14 @@ battleEvents[10]=||do
 	dialogBottom("[EDGAR]:\nAre you sure he's okay,\nBanon?[PAUSE][END]")
 	dialogBottom("BANON:\nYou should know better than\nany of us! [PAUSE]Any moment he'll\nflop right onto the raft![PAUSE]")
 	resetAnim()
-	battleAnim(4, 5, 255)
+	runBattleAnim(4, 5, 255)
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		targetSetVisible(true)
 		attackerAction(13)
 		playSound(0xce)
 		for i=1,32 do
-			move(attacker, 6, 0x06)
+			move(ctx().attacker, 6, 0x06)
 			showFrame(31)
 		end
 		endScript()
@@ -1641,7 +1776,7 @@ battleEvents[10]=||do
 	dialogBottom("[EDGAR]:\n[SABIN]!!!![PAUSE]\nTake care of yourself![PAUSE][END][GAU]")
 	resetAnim()
 	charAnim(0, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		disableBattleMenu()
 		for i=1,16 do
 			decrScreenBrightness()
@@ -1657,77 +1792,28 @@ battleEvents[10]=||do
 	endScript()
 end
 
-_10a2f5=||do
+local _10a64c=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	setAttackerSprite(0, 0)
-	setTargetPos(208, 136)
-	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionWalking()
-	repeat
-		showFrame(31)
-	until moveCharAlongVecUntil(2, 16)
-	resetPositionOffsetsForAttackingCharacter()
-	setAttackerSprite(15, 15)
+	setAttackerSprite(5, 5)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10a441=||do
+local _10a658=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	setAttackerSprite(2, 2)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10a44d=||do
+local _10a6a7=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	setAttackerSprite(5, 5)
+	attackerSetVisible(0)
 	endScript()
-end
-
-_10a453=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(15, 15)
-	endScript()
-end
-
-_10a459=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(28, 28)
-	for i=1,2 do
-		move(attacker, 6, 0x0a)
-		showFrame(31)
-		move(attacker, 6, 0x06)
-		showFrame(31)
-		showFrame(31)
-		move(attacker, 6, 0x02)
-		showFrame(31)
-		showFrame(31)
-		move(attacker, 6, 0x01)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		move(attacker, 1, 0x01)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		move(attacker, 1, 0x02)
-		showFrame(31)
-		showFrame(31)
-		move(attacker, 1, 0x06)
-		showFrame(31)
-		showFrame(31)
-		move(attacker, 1, 0x0a)
-		showFrame(31)
-	end
-	setAttackerSprite(5, 5)
-	endScript()
-end
+end, battleAnimEnv)
 
 battleEvents[7]=||do
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		attackerSetVisible(0)
 		setTargetPos(32, 200)
@@ -1744,7 +1830,7 @@ battleEvents[7]=||do
 	openDialog()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		spc(0x10, 0x32, 0xff)
 		endScript()
 	end)
@@ -1752,7 +1838,7 @@ battleEvents[7]=||do
 	dialogBottom("Give it up, Vargas![PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		attackerSetVisible(1)
 		playSound(0x6a)
 		setTargetPos(120, 128)
@@ -1780,7 +1866,7 @@ battleEvents[7]=||do
 	showCharMenu(5)
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(144, 96)
 		calcVecFromAttackerToTarget()
@@ -1792,7 +1878,7 @@ battleEvents[7]=||do
 		setAttackerSprite(5, 5)
 	end)
 	charAnim(1, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		setTargetPos(120, 72)
@@ -1806,7 +1892,7 @@ battleEvents[7]=||do
 		endScript()
 	end)
 	charAnim(2, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 64)
@@ -1820,7 +1906,7 @@ battleEvents[7]=||do
 		endScript()
 	end)
 	charAnim(3, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		setTargetPos(152, 72)
@@ -1853,7 +1939,7 @@ battleEvents[7]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(11, 11)
 		endScript()
 	end)
@@ -1867,7 +1953,7 @@ battleEvents[7]=||do
 	dialogBottom("VARGAS:\nYou're a liar![PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(5, 5)
 		endScript()
 	end)
@@ -1886,12 +1972,12 @@ battleEvents[7]=||do
 	dialogBottom("VARGAS:\nEnough of your lies![PAUSE]\nNow, have a taste of my\nsuperior technique![PAUSE]")
 	dialogTop("Mortal Attack! Blizzard Fist![PAUSE]")
 	resetAnim()
-	battleAnim(1, 0, 1)
+	runBattleAnim(1, 0, 1)
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(22, 22)
 		for i=1,64 do
-			move(attacker, 4, 0x01)
+			move(ctx().attacker, 4, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
@@ -1902,27 +1988,27 @@ battleEvents[7]=||do
 		endScript()
 	end)
 	charAnim(1, 4, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(22, 22)
 		for i=1,24 do
-			move(attacker, 4, 0x01)
+			move(ctx().attacker, 4, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
 		end
 		setAttackerSprite(28, 28)
 		for i=1,16 do
-			move(attacker, 4, 0x11)
+			move(ctx().attacker, 4, 0x11)
 			showFrame(31)
 		end
 		targetSetVisible(false)
 		endScript()
 	end)
 	charAnim(2, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(22, 22)
 		for i=1,41 do
-			move(attacker, 4, 0x01)
+			move(ctx().attacker, 4, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
@@ -1931,17 +2017,17 @@ battleEvents[7]=||do
 		end
 		setAttackerSprite(28, 28)
 		for i=1,16 do
-			move(attacker, 4, 0x11)
+			move(ctx().attacker, 4, 0x11)
 			showFrame(31)
 		end
 		targetSetVisible(false)
 		endScript()
 	end)
 	charAnim(3, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(22, 22)
 		for i=1,34 do
-			move(attacker, 4, 0x01)
+			move(ctx().attacker, 4, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
@@ -1950,7 +2036,7 @@ battleEvents[7]=||do
 		end
 		setAttackerSprite(28, 28)
 		for i=1,16 do
-			move(attacker, 4, 0x11)
+			move(ctx().attacker, 4, 0x11)
 			showFrame(31)
 		end
 		targetSetVisible(false)
@@ -1972,7 +2058,7 @@ battleEvents[7]=||do
 	dialogBottom("VARGAS:\nAhh, [SABIN]![PAUSE]\nThe master taught you well![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		attackerAction(0)
 		setAttackerSprite(21, 21)
 		endScript()
@@ -1984,38 +2070,19 @@ battleEvents[7]=||do
 	endScript()
 end
 
-
-_10a64c=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(5, 5)
-	endScript()
-end
-
-_10a658=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(2, 2)
-	endScript()
-end
-
-_10a6a7=||do
-	setSpeedAndAlign(0, 224)
-	attackerSetVisible(0)
-	endScript()
-end
-
 battleEvents[8]=||do
 	openDialog()
 	dialogBottom("VARGAS:\nTime to put an end to this![PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(11, 11)
 	end)
 	execAnim()
 	dialogBottom("[SABIN]\nThe Master's teachings……[PAUSE]\nMust use a Blitz technique……[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(2, 2)
 		endScript()
 	end)
@@ -2029,7 +2096,7 @@ battleEvents[8]=||do
 	dialogBottom("5. If you make a mistake,\nnothing will happen. Relax,\nthere's no need to hurry![PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(5, 5)
 		endScript()
 	end)
@@ -2037,7 +2104,7 @@ battleEvents[8]=||do
 	dialogBottom("[SABIN]\nChoose Blitz, [PAUSE]press the\nControl Pad left [PAUSE]right[PAUSE]\nleft, [PAUSE]then press A![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		endScript()
 	end)
@@ -2045,12 +2112,13 @@ battleEvents[8]=||do
 	closeDialog()
 	endScript()
 end
+
 battleEvents[9]=||do
 	openDialog()
 	dialogBottom("VARGAS:\nW……what the……?! He……[PAUSE]\nalready taught you that?![PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(11, 11)
 	end)
 	execAnim()
@@ -2058,10 +2126,18 @@ battleEvents[9]=||do
 	closeDialog()
 	endScript()
 end
+
+local _10a749=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	attackerAction(0)
+	setAttackerSprite(0, 0)
+	endScript()
+end, battleAnimEnv)
+
 battleEvents[12]=||do
 	resetAnim()
 	charAnim(0, 2, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(2, 2)
 	end)
@@ -2070,7 +2146,7 @@ battleEvents[12]=||do
 	dialogBottom("")
 	resetAnim()
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(15, 15)
 		endScript()
@@ -2086,19 +2162,12 @@ battleEvents[12]=||do
 	endScript()
 end
 
-_10a749=||do
-	setSpeedAndAlign(0, 224)
-	attackerAction(0)
-	setAttackerSprite(0, 0)
-	endScript()
-end
-
 battleEvents[14]=||do
 	openDialog()
 	dialogBottom("Stole his clothing, too!![PAUSE]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 96)
@@ -2114,7 +2183,7 @@ battleEvents[14]=||do
 	dialogBottom("[LOCKE]:\nHere we go![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		setAttackerSprite(0, 0)
 		setAnimSpeed(11)
 		setAttackerSprite(23, 23)
@@ -2143,7 +2212,7 @@ battleEvents[14]=||do
 	closeDialog()
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		restoreAttackerPos()
 		calcVecFromAttackerToTarget()
@@ -2165,7 +2234,7 @@ battleEvents[15]=||do
 	dialogBottom("Stole his clothing, too!![PAUSE]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 96)
@@ -2181,7 +2250,7 @@ battleEvents[15]=||do
 	dialogBottom("[LOCKE]:\nHere we go![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		setAttackerSprite(0, 0)
 		setAnimSpeed(11)
 		setAttackerSprite(23, 23)
@@ -2210,7 +2279,7 @@ battleEvents[15]=||do
 	closeDialog()
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		restoreAttackerPos()
 		calcVecFromAttackerToTarget()
@@ -2230,12 +2299,12 @@ end
 battleEvents[11]=||do
 	resetAnim()
 	charAnim(0, 3, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		attackerAction(4)
 		for i=1,31 do
-			move(attacker, 3, 0x01)
+			move(ctx().attacker, 3, 0x01)
 			showFrame(31)
 			showFrame(31)
 		end
@@ -2246,11 +2315,11 @@ battleEvents[11]=||do
 	dialogBottom("[SHADOW]:\nMy job here's over.[PAUSE]\nI've earned my fee![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 3, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(4)
 		for i=1,41 do
-			move(attacker, 3, 0x01)
+			move(ctx().attacker, 3, 0x01)
 			showFrame(31)
 			showFrame(31)
 		end
@@ -2262,7 +2331,7 @@ battleEvents[11]=||do
 	dialogBottom("[SHADOW]:\nTa-ta……![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 3, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(4)
 		setVectorTargetFromAttacker(0xd8,0x00)
@@ -2283,7 +2352,7 @@ battleEvents[11]=||do
 		setAttackerSprite(0, 0)
 		attackerAction(21)
 		for i=1,20 do
-			move(attacker, 5, 0x08)
+			move(ctx().attacker, 5, 0x08)
 			showFrame(31)
 		end
 		endScript()
@@ -2304,136 +2373,7 @@ battleEvents[16]=||do
 	endScript()
 end
 
-battleEvents[18]=||do
-	resetAnim()
-	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
-		setAttackerSprite(0, 0)
-		setTargetPos(184, 104)
-		calcVecFromAttackerToTarget()
-		updateCharacterActionBasedOnVectorDirectionWalking()
-		repeat
-			showFrame(31)
-		until moveCharAlongVecUntil(1, 0)
-		resetPositionOffsetsForAttackingCharacter()
-		setAttackerSprite(5, 5)
-		endScript()
-	end)
-	charAnim(1, 0, _10a925)
-	execAnim()
-	openDialog()
-	dialogBottom("[TERRA]")
-	resetAnim()
-	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
-		setAttackerSprite(0, 0)
-		setAnimSpeed(9)
-		setAttackerSprite(13, 13)
-		showFrame(31)
-		setAttackerSprite(5, 5)
-		showFrame(31)
-		setAttackerSprite(13, 13)
-		showFrame(31)
-		setAttackerSprite(5, 5)
-		showFrame(31)
-		setAnimSpeed(2)
-		endScript()
-	end)
-	charAnim(1, 0, _10a925)
-	execAnim()
-	dialogBottom("[TERRA]")
-	resetAnim()
-	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
-		setAttackerSprite(0, 0)
-		setTargetPos(168, 104)
-		calcVecFromAttackerToTarget()
-		updateCharacterActionBasedOnVectorDirectionWalking()
-		repeat
-			showFrame(31)
-		until moveCharAlongVecUntil(1, 0)
-		resetPositionOffsetsForAttackingCharacter()
-		setAttackerSprite(5, 5)
-		endScript()
-	end)
-	charAnim(1, 0, _10a925)
-	execAnim()
-	dialogBottom("[TERRA]")
-	resetAnim()
-	charAnim(0, 0, _10a925)
-	execAnim()
-	dialogBottom("[LOCKE]:\n[TERRA]!")
-	resetAnim()
-	charAnim(0, 0, _10a925)
-	execAnim()
-	dialogBottom("[CELES]:\nAn Esper……[PAUSE]\nI can actually feel its mind……[PAUSE][END]")
-	resetAnim()
-	charAnim(0, 0, _10a925)
-	execAnim()
-	dialogBottom("[EDGAR]:\n[TERRA]…")
-	resetAnim()
-	charAnim(0, 0, _10a925)
-	execAnim()
-	battleAnim(2, 0, 1)
-	execAnim()
-	resetAnim()
-	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
-		for i=1,5 do
-			setActorGraphicIndex(0x00, 0x12)
-			showFrame(31)
-			setActorGraphicIndex(0x00, 0x00)
-			showFrame(31)
-		end
-		for i=1,4 do
-			setActorGraphicIndex(0x00, 0x12)
-			showFrame(31)
-		end
-		setAttackerSprite(0, 0)
-		for i=1,32 do
-			setAttackerSprite(5, 5)
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-		end
-		for i=1,32 do
-			setAttackerSprite(2, 2)
-			showFrame(31)
-			showFrame(31)
-		end
-		for i=1,32 do
-			setAttackerSprite(26, 26)
-			showFrame(31)
-		end
-		endScript()
-	end)
-	charAnim(1, 0, ||do
-		setSpeedAndAlign(0, 224)
-		disableBattleMenu()
-		for i=1,9 do
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-		end
-		for i=1,16 do
-			decrScreenBrightness()
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-		end
-		endScript()
-	end)
-	execAnim()
-	closeDialog()
-	endScript()
-end
-
-_10a925=||do
+local _10a925=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	setCharColorPalUpdates(true)
 	changeMonsterPaletteAddAbs{intensity=0x00, red=true, green=true, blue=true}
@@ -2470,12 +2410,141 @@ _10a925=||do
 		showFrame(31)
 	end
 	setCharColorPalUpdates(false)
+end, battleAnimEnv)
+
+battleEvents[18]=||do
+	resetAnim()
+	charAnim(0, 0, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
+		setAttackerSprite(0, 0)
+		setTargetPos(184, 104)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(1, 0)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(5, 5)
+		endScript()
+	end)
+	charAnim(1, 0, _10a925)
+	execAnim()
+	openDialog()
+	dialogBottom("[TERRA]")
+	resetAnim()
+	charAnim(0, 0, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
+		setAttackerSprite(0, 0)
+		setAnimSpeed(9)
+		setAttackerSprite(13, 13)
+		showFrame(31)
+		setAttackerSprite(5, 5)
+		showFrame(31)
+		setAttackerSprite(13, 13)
+		showFrame(31)
+		setAttackerSprite(5, 5)
+		showFrame(31)
+		setAnimSpeed(2)
+		endScript()
+	end)
+	charAnim(1, 0, _10a925)
+	execAnim()
+	dialogBottom("[TERRA]")
+	resetAnim()
+	charAnim(0, 0, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
+		setAttackerSprite(0, 0)
+		setTargetPos(168, 104)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(1, 0)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(5, 5)
+		endScript()
+	end)
+	charAnim(1, 0, _10a925)
+	execAnim()
+	dialogBottom("[TERRA]")
+	resetAnim()
+	charAnim(0, 0, _10a925)
+	execAnim()
+	dialogBottom("[LOCKE]:\n[TERRA]!")
+	resetAnim()
+	charAnim(0, 0, _10a925)
+	execAnim()
+	dialogBottom("[CELES]:\nAn Esper……[PAUSE]\nI can actually feel its mind……[PAUSE][END]")
+	resetAnim()
+	charAnim(0, 0, _10a925)
+	execAnim()
+	dialogBottom("[EDGAR]:\n[TERRA]…")
+	resetAnim()
+	charAnim(0, 0, _10a925)
+	execAnim()
+	runBattleAnim(2, 0, 1)
+	execAnim()
+	resetAnim()
+	charAnim(0, 0, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+		for i=1,5 do
+			setActorGraphicIndex(0x00, 0x12)
+			showFrame(31)
+			setActorGraphicIndex(0x00, 0x00)
+			showFrame(31)
+		end
+		for i=1,4 do
+			setActorGraphicIndex(0x00, 0x12)
+			showFrame(31)
+		end
+		setAttackerSprite(0, 0)
+		for i=1,32 do
+			setAttackerSprite(5, 5)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		for i=1,32 do
+			setAttackerSprite(2, 2)
+			showFrame(31)
+			showFrame(31)
+		end
+		for i=1,32 do
+			setAttackerSprite(26, 26)
+			showFrame(31)
+		end
+		endScript()
+	end)
+	charAnim(1, 0, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+		disableBattleMenu()
+		for i=1,9 do
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		for i=1,16 do
+			decrScreenBrightness()
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		endScript()
+	end)
+	execAnim()
+	closeDialog()
+	endScript()
 end
 
 battleEvents[27]=||do
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackingCharacterDirectionToFace(1)
 		disableRunFromBattle()
 		saveAttackingCharacterPosition()
@@ -2500,11 +2569,49 @@ battleEvents[27]=||do
 	endScript()
 end
 
+local _10b2e1=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	saveAttackingCharacterPosition()
+	setAttackerSprite(0, 0)
+	attackerAction(4)
+	for i=1,36 do
+		move(ctx().attacker, 3, 0x04)
+		showFrame(31)
+	end
+	attackerAction(0)
+	setAttackerSprite(2, 2)
+	endScript()
+end, battleAnimEnv)
+
+local _10b409=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(2, 2)
+	endScript()
+end, battleAnimEnv)
+
+local _10b40f=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(53, 53)
+	endScript()
+end, battleAnimEnv)
+
+local _10b415=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(5, 5)
+	endScript()
+end, battleAnimEnv)
+
+local _10b41b=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(15, 15)
+	endScript()
+end, battleAnimEnv)
+
 battleEvents[13]=||do
 	openDialog()
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackingCharacterDirectionToFace(0)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
@@ -2593,7 +2700,7 @@ battleEvents[13]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		for i=1,32 do
 			attackerAction(11)
@@ -2607,7 +2714,7 @@ battleEvents[13]=||do
 	dialogBottom("[CYAN]:\nThou art so……odd.[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 2, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAnimSpeed(9)
 		setAttackerSprite(2, 2)
@@ -2626,7 +2733,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nYou [SABIN]…… you [CYAN],[PAUSE]\nme want more food!![PAUSE][END][SABIN]:")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(53, 53)
 		setTargetPos(96, 88)
 		calcVecFromAttackerToTarget()
@@ -2638,7 +2745,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(120, 88)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -2654,7 +2761,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nYou go……get more for me.[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(40, 88)
 		calcVecFromAttackerToTarget()
 		repeat
@@ -2664,7 +2771,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(64, 88)
 		calcVecFromAttackerToTarget()
 		repeat
@@ -2678,7 +2785,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nAnd you……afraid of me![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(80, 88)
 		calcVecFromAttackerToTarget()
 		repeat
@@ -2688,7 +2795,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(104, 88)
 		calcVecFromAttackerToTarget()
 		repeat
@@ -2701,7 +2808,7 @@ battleEvents[13]=||do
 	dialogBottom("[SABIN]:\nYou wanna fight?[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(120, 88)
 		calcVecFromAttackerToTarget()
 		repeat
@@ -2711,7 +2818,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(144, 88)
 		calcVecFromAttackerToTarget()
 		repeat
@@ -2724,7 +2831,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nMe not wanna hurt you……[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(160, 88)
 		calcVecFromAttackerToTarget()
 		repeat
@@ -2734,7 +2841,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(184, 88)
 		calcVecFromAttackerToTarget()
 		repeat
@@ -2747,7 +2854,7 @@ battleEvents[13]=||do
 	dialogBottom("[SABIN]:\nStop looking at me like that![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(0)
 		for i=1,3 do
@@ -2818,7 +2925,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(0)
 		for i=1,3 do
@@ -2893,7 +3000,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nWah, ha![PAUSE]\nThat fun! You strong![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(0)
 		for i=1,2 do
@@ -2972,7 +3079,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(0)
 		for i=1,3 do
@@ -3046,7 +3153,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nMe like dancing![PAUSE]\nYou good leader![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			attackerAction(21)
@@ -3059,7 +3166,7 @@ battleEvents[13]=||do
 	dialogBottom("[SABIN]:\nShut up!![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 2, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 72)
 		calcVecFromAttackerToTarget()
@@ -3077,7 +3184,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,12 do
 			showFrame(31)
 		end
@@ -3097,7 +3204,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(2, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,12 do
 			showFrame(31)
 		end
@@ -3120,7 +3227,7 @@ battleEvents[13]=||do
 	dialogBottom("[CYAN]:\nSimmer down, sirs![PAUSE]\nAnd thou, o wild one……\nwho might thou be?[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(120, 72)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -3143,7 +3250,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nThou?[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 120)
 		calcVecFromAttackerToTarget()
@@ -3161,7 +3268,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nThou! Thou![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(48, 104)
 		calcVecFromAttackerToTarget()
@@ -3179,7 +3286,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nThou! Thou![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(208, 104)
 		calcVecFromAttackerToTarget()
@@ -3197,7 +3304,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nThou! Thou![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 104)
 		calcVecFromAttackerToTarget()
@@ -3216,7 +3323,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nYou angry?[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(176, 72)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -3230,7 +3337,7 @@ battleEvents[13]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(136, 88)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -3245,7 +3352,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\n[CYAN]![PAUSE]\nYou angry……me?[PAUSE][END][SABIN]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(112, 72)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -3260,7 +3367,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\n[CYAN]![PAUSE]\nYou angry……me?[PAUSE][END][SABIN]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(160, 72)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -3275,7 +3382,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\n[CYAN]![PAUSE]\nYou angry……me?[PAUSE][END][SABIN]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(0)
 		setTargetPos(232, 80)
@@ -3289,7 +3396,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(208, 80)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -3304,7 +3411,7 @@ battleEvents[13]=||do
 	dialogBottom("[SABIN]:\nListen, his family was just……[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(152, 72)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -3323,7 +3430,7 @@ battleEvents[13]=||do
 	dialogBottom("[CYAN]:\nLook! We can't have ye two\nprancing 'round all day![PAUSE]\n[GAU], I think we're going\nto get on well together.[PAUSE]\nWhy don't you join us?[PAUSE][END][GAU]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(144, 96)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -3342,7 +3449,7 @@ battleEvents[13]=||do
 	charAnim(0, 11, _10b41b)
 	charAnim(1, 2, _10b40f)
 	charAnim(2, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			attackerAction(32)
@@ -3355,7 +3462,7 @@ battleEvents[13]=||do
 	dialogBottom("[SABIN]:\nWhat manner of rubbish do\nyou suppose he's gonna…?[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			attackerAction(22)
@@ -3369,7 +3476,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\n[GAU]'s treasure……\nshiny, shiny!![PAUSE]\nShiny, shiny, shiny!!![PAUSE][END][SABIN]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(208, 88)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -3391,7 +3498,7 @@ battleEvents[13]=||do
 	dialogBottom("[SABIN]:\nMr. Thou's that one,\nover THERE!![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setAttackerSprite(11, 11)
 		endScript()
@@ -3400,7 +3507,7 @@ battleEvents[13]=||do
 	dialogBottom("A shiny thing, eh…?[PAUSE] Think how\njealous [LOCKE]'s gonna be\nwhen he hears about this![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		attackerAction(0)
 		setTargetPos(184, 88)
 		calcVecFromAttackerToTarget()
@@ -3417,7 +3524,7 @@ battleEvents[13]=||do
 	dialogBottom("[GAU]:\nWho be [LOCKE]?\nHe bad man?[PAUSE] Maybe he try\nsteal my treasure![PAUSE][END][SABIN]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(37)
 		endScript()
@@ -3426,7 +3533,7 @@ battleEvents[13]=||do
 	dialogBottom("[SABIN]:\n[LOCKE]? Well, he's……[PAUSE][END][SABIN]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			attackerAction(26)
@@ -3447,7 +3554,7 @@ battleEvents[13]=||do
 	dialogBottom("[CYAN]:\nI think he's trying to tell us\nsomething![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			attackerAction(14)
@@ -3460,7 +3567,7 @@ battleEvents[13]=||do
 	dialogBottom("[SABIN]:\nUrgh……[PAUSE]all right……carry on……[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		attackerAction(0)
 		setTargetPos(136, 128)
 		calcVecFromAttackerToTarget()
@@ -3503,7 +3610,7 @@ battleEvents[13]=||do
 	dialogBottom("Now,\nwe go Crescent Mountain![PAUSE]\nShiny thing, there![PAUSE]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		attackerAction(0)
 		setTargetPos(136, 112)
 		calcVecFromAttackerToTarget()
@@ -3516,7 +3623,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 2, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		attackerAction(0)
 		setTargetPos(136, 80)
 		calcVecFromAttackerToTarget()
@@ -3529,7 +3636,7 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(2, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		attackerAction(0)
 		setTargetPos(152, 96)
 		calcVecFromAttackerToTarget()
@@ -3545,12 +3652,12 @@ battleEvents[13]=||do
 	dialogBottom("[CYAN]:\nLook, let's just go along with\nhim to this Crescent Mountain.[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		attackerAction(4)
 		for i=1,161 do
-			move(attacker, 3, 0x01)
+			move(ctx().attacker, 3, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
@@ -3558,12 +3665,12 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(1, 2, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		attackerAction(4)
 		for i=1,161 do
-			move(attacker, 3, 0x01)
+			move(ctx().attacker, 3, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
@@ -3571,12 +3678,12 @@ battleEvents[13]=||do
 		endScript()
 	end)
 	charAnim(2, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		attackerAction(4)
 		for i=1,41 do
-			move(attacker, 3, 0x01)
+			move(ctx().attacker, 3, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
@@ -3589,52 +3696,52 @@ battleEvents[13]=||do
 	dialogBottom("[SABIN]:\nPhew……[PAUSE]why'd we invite him\nalong, anyway…?[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		attackerAction(4)
 		for i=1,61 do
-			move(attacker, 4, 0x01)
+			move(ctx().attacker, 4, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
 		end
 		setAttackerSprite(67, 67)
-		move(attacker, 6, 0x04)
+		move(ctx().attacker, 6, 0x04)
 		showFrame(31)
-		move(attacker, 6, 0x03)
+		move(ctx().attacker, 6, 0x03)
 		showFrame(31)
-		move(attacker, 6, 0x03)
+		move(ctx().attacker, 6, 0x03)
 		showFrame(31)
-		move(attacker, 6, 0x03)
+		move(ctx().attacker, 6, 0x03)
 		showFrame(31)
-		move(attacker, 6, 0x02)
+		move(ctx().attacker, 6, 0x02)
 		showFrame(31)
-		move(attacker, 6, 0x02)
+		move(ctx().attacker, 6, 0x02)
 		showFrame(31)
-		move(attacker, 6, 0x01)
+		move(ctx().attacker, 6, 0x01)
 		showFrame(31)
-		move(attacker, 6, 0x01)
+		move(ctx().attacker, 6, 0x01)
 		showFrame(31)
-		move(attacker, 6, 0x01)
+		move(ctx().attacker, 6, 0x01)
 		showFrame(31)
-		move(attacker, 1, 0x01)
+		move(ctx().attacker, 1, 0x01)
 		showFrame(31)
-		move(attacker, 1, 0x01)
+		move(ctx().attacker, 1, 0x01)
 		showFrame(31)
-		move(attacker, 1, 0x01)
+		move(ctx().attacker, 1, 0x01)
 		showFrame(31)
-		move(attacker, 1, 0x02)
+		move(ctx().attacker, 1, 0x02)
 		showFrame(31)
-		move(attacker, 1, 0x02)
+		move(ctx().attacker, 1, 0x02)
 		showFrame(31)
-		move(attacker, 1, 0x03)
+		move(ctx().attacker, 1, 0x03)
 		showFrame(31)
-		move(attacker, 1, 0x03)
+		move(ctx().attacker, 1, 0x03)
 		showFrame(31)
-		move(attacker, 1, 0x03)
+		move(ctx().attacker, 1, 0x03)
 		showFrame(31)
-		move(attacker, 1, 0x04)
+		move(ctx().attacker, 1, 0x04)
 		showFrame(31)
 		setAttackerSprite(0, 0)
 		attackerAction(0)
@@ -3652,7 +3759,7 @@ battleEvents[13]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		changeBackgroundPaletteSubAbs{intensity=0x00, red=true, green=true, blue=true}
 		for i=1,32 do
 			changeBackgroundPaletteSub{func='add', intensity=0x01, red=true, green=true, blue=true}
@@ -3665,14 +3772,14 @@ battleEvents[13]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		setActorGraphicIndex(0x05, 0x0f)
 		setAttackerSprite(0, 0)
 		attackerAction(3)
 		for i=1,161 do
-			move(attacker, 4, 0x01)
+			move(ctx().attacker, 4, 0x01)
 			showFrame(31)
 			showFrame(31)
 		end
@@ -3692,9 +3799,9 @@ battleEvents[13]=||do
 	dialogBottom("KAPPA:\nHere's how to build up\n[GAU]'s skills.[PAUSE][END]")
 	dialogBottom("1. Choose “Leap”, a command\nthat only appears when you\nare on the Veldt.[PAUSE]")
 	resetAnim()
-	battleAnim(3, 5, 255)
+	runBattleAnim(3, 5, 255)
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,16 do
 			attackerAction(14)
@@ -3716,7 +3823,7 @@ battleEvents[13]=||do
 	dialogBottom("2. Keep fighting on the Veldt,\nand [GAU] will reappear.\nHe'll have learned the…[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(128, 104)
 		calcVecFromAttackerToTarget()
@@ -3739,7 +3846,7 @@ battleEvents[13]=||do
 	dialogBottom("3. …attacks of the monsters\nyou were fighting when he\nleapt and returned![PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			attackerAction(37)
@@ -3752,7 +3859,7 @@ battleEvents[13]=||do
 	dialogBottom("Uwaau~!![PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			attackerAction(37)
@@ -3766,7 +3873,7 @@ battleEvents[13]=||do
 	dialogBottom("4. Choose the command “Rage”\nand you can use any of the\nattacks he's learned.[PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(0)
 		for i=1,32 do
@@ -3785,11 +3892,11 @@ battleEvents[13]=||do
 	dialogBottom("And now, please continue your\nquest![PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(3)
 		for i=1,56 do
-			move(attacker, 4, 0x01)
+			move(ctx().attacker, 4, 0x01)
 			showFrame(31)
 			showFrame(31)
 		end
@@ -3834,18 +3941,18 @@ battleEvents[13]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(3)
 		for i=1,82 do
-			move(attacker, 4, 0x01)
+			move(ctx().attacker, 4, 0x01)
 			showFrame(31)
 			showFrame(31)
 		end
 		endScript()
 	end)
 	charAnim(1, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		disableBattleMenu()
 		for i=1,16 do
 			decrScreenBrightness()
@@ -3859,48 +3966,10 @@ battleEvents[13]=||do
 	endScript()
 end
 
-_10b2e1=||do
-	setSpeedAndAlign(0, 224)
-	saveAttackingCharacterPosition()
-	setAttackerSprite(0, 0)
-	attackerAction(4)
-	for i=1,36 do
-		move(attacker, 3, 0x04)
-		showFrame(31)
-	end
-	attackerAction(0)
-	setAttackerSprite(2, 2)
-	endScript()
-end
-
-_10b409=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(2, 2)
-	endScript()
-end
-
-_10b40f=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(53, 53)
-	endScript()
-end
-
-_10b415=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(5, 5)
-	endScript()
-end
-
-_10b41b=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(15, 15)
-	endScript()
-end
-
 battleEvents[28]=||do
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackingCharacterDirectionToFace(0)
 		setAnimSpeed(11)
@@ -3920,7 +3989,7 @@ battleEvents[28]=||do
 	dialogBottom("[GAU]:\nUwaou!! [PAUSE]Waooo……ooo![PAUSE]\nYou……strangers…! [PAUSE]Go away![PAUSE]\nYou scare animals![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(128, 96)
 		calcVecFromAttackerToTarget()
@@ -3968,7 +4037,7 @@ battleEvents[28]=||do
 		endScript()
 	end)
 	charAnim(1, 11, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		disableBattleMenu()
 		for i=1,16 do
 			decrScreenBrightness()
@@ -3985,6 +4054,92 @@ battleEvents[28]=||do
 	endScript()
 end
 
+local _10b569=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	for i=1,9 do
+		setAnimSpeed(9)
+		setAttackerSprite(26, 26)
+		showFrame(31)
+		setAttackerSprite(27, 27)
+		showFrame(31)
+		setAnimSpeed(2)
+	end
+	setAttackerSprite(5, 5)
+end, battleAnimEnv)
+
+local _10b586=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(0, 0)
+	restoreAttackerPos()
+	calcVecFromAttackerToTarget()
+	updateCharacterActionBasedOnVectorDirectionArmsUp()
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(3, 40)
+	resetPositionOffsetsForAttackingCharacter()
+	attackerAction(0)
+	restoreAttackerPosAndResetOffsets()
+	endScript()
+end, battleAnimEnv)
+
+local _10b5a2=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	saveAttackingCharacterPosition()
+	showFrame(31)
+	setFixedDrawOrder(1)
+	attackerAction(4)
+	for i=1,13 do
+		move(ctx().attacker, 3, 0x04)
+		showFrame(31)
+	end
+	attackerAction(0)
+	setAttackerSprite(7, 7)
+	move(ctx().attacker, 6, 0x04)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x02)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x02)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x02)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x02)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x04)
+	showFrame(31)
+	setAttackerSprite(21, 21)
+	setFixedDrawOrder(0)
+	endScript()
+end, battleAnimEnv)
+
+local _10b5f2=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(21, 21)
+	endScript()
+end, battleAnimEnv)
 
 battleEvents[19]=||do
 	openDialog()
@@ -4011,14 +4166,14 @@ battleEvents[19]=||do
 	dialogBottom("……![PAUSE]")
 	resetAnim()
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(53, 53)
 		endScript()
 	end)
 	execAnim()
 	resetAnim()
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(32)
 		endScript()
@@ -4027,7 +4182,7 @@ battleEvents[19]=||do
 	dialogBottom("KEFKA:\nHow does it feel to know\nyou've been working for us?![PAUSE]")
 	resetAnim()
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(5, 5)
 		endScript()
 	end)
@@ -4073,92 +4228,110 @@ battleEvents[19]=||do
 	endScript()
 end
 
-_10b569=||do
+local _10b7c8=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	for i=1,9 do
-		setAnimSpeed(9)
-		setAttackerSprite(26, 26)
-		showFrame(31)
-		setAttackerSprite(27, 27)
-		showFrame(31)
-		setAnimSpeed(2)
-	end
-	setAttackerSprite(5, 5)
-end
+	setAttackerSprite(53, 53)
+end, battleAnimEnv)
 
-_10b586=||do
+local _10b7ce=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	setAttackerSprite(0, 0)
-	restoreAttackerPos()
+	for i=1,32 do
+		setAttackerSprite(28, 28)
+		showFrame(31)
+	end
+	setAttackerSprite(10, 10)
+	endScript()
+end, battleAnimEnv)
+
+local _10b7db=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	for i=1,32 do
+		setAttackerSprite(28, 28)
+		showFrame(31)
+	end
+	setAttackerSprite(58, 58)
+	endScript()
+end, battleAnimEnv)
+
+local _10b7e8=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(5, 5)
+	endScript()
+end, battleAnimEnv)
+
+local _10b7ee=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(53, 53)
+	setVectorTargetFromAttacker(0xf8,0x00)
 	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionArmsUp()
 	repeat
 		showFrame(31)
-	until moveCharAlongVecUntil(3, 40)
+	until moveCharAlongVecUntil(2, 0)
 	resetPositionOffsetsForAttackingCharacter()
-	attackerAction(0)
-	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
+end, battleAnimEnv)
 
-_10b5a2=||do
-	setSpeedAndAlign(0, 224)
-	saveAttackingCharacterPosition()
-	showFrame(31)
-	setFixedDrawOrder(1)
-	attackerAction(4)
-	for i=1,13 do
-		move(attacker, 3, 0x04)
+local _10b881=setfenv(||do
+	setSpeedAndAlign(0, 32)
+	setCharColorPalUpdates(true)
+	changeBackgroundPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
+	changeCharPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
+	for i=1,6 do
+		changeBackgroundPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
+		showFrame(31)
+		changeCharPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
 		showFrame(31)
 	end
-	attackerAction(0)
-	setAttackerSprite(7, 7)
-	move(attacker, 6, 0x04)
-	showFrame(31)
-	move(attacker, 6, 0x03)
-	showFrame(31)
-	move(attacker, 6, 0x03)
-	showFrame(31)
-	move(attacker, 6, 0x03)
-	showFrame(31)
-	move(attacker, 6, 0x02)
-	showFrame(31)
-	move(attacker, 6, 0x02)
-	showFrame(31)
-	move(attacker, 6, 0x01)
-	showFrame(31)
-	move(attacker, 6, 0x01)
-	showFrame(31)
-	move(attacker, 6, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x02)
-	showFrame(31)
-	move(attacker, 1, 0x02)
-	showFrame(31)
-	move(attacker, 1, 0x03)
-	showFrame(31)
-	move(attacker, 1, 0x03)
-	showFrame(31)
-	move(attacker, 1, 0x03)
-	showFrame(31)
-	move(attacker, 1, 0x04)
-	showFrame(31)
-	setAttackerSprite(21, 21)
-	setFixedDrawOrder(0)
+	changeBackgroundPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
+	changeCharPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
+	for i=1,6 do
+		changeBackgroundPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
+		showFrame(31)
+		changeCharPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	changeBackgroundPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
+	changeCharPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
+	for i=1,6 do
+		changeBackgroundPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
+		showFrame(31)
+		changeCharPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	changeBackgroundPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
+	changeCharPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
+	for i=1,6 do
+		changeBackgroundPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
+		showFrame(31)
+		changeCharPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
+		showFrame(31)
+	end
+	setCharColorPalUpdates(false)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10b5f2=||do
+local _10b98a=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	setAttackerSprite(21, 21)
+	for i=1,13 do
+		move(ctx().attacker, 3, 0x03)
+		showFrame(31)
+		showFrame(31)
+	end
 	endScript()
-end
+end, battleAnimEnv)
+
+local _10b9f0=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	saveAttackingCharacterPosition()
+	setAttackerSprite(0, 0)
+	attackerAction(4)
+	for i=1,13 do
+		move(ctx().attacker, 3, 0x04)
+		showFrame(31)
+	end
+	setAttackerSprite(5, 5)
+	endScript()
+end, battleAnimEnv)
 
 battleEvents[20]=||do
 	openDialog()
@@ -4179,7 +4352,7 @@ battleEvents[20]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(128, 96)
 		calcVecFromAttackerToTarget()
@@ -4229,7 +4402,7 @@ battleEvents[20]=||do
 	dialogBottom("Something's coming!!![PAUSE]")
 	resetAnim()
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		spc(0x10, 0x1f, 0xff)
 		endScript()
 	end)
@@ -4251,9 +4424,9 @@ battleEvents[20]=||do
 	charAnim(2, 13, _10b7ce)
 	execAnim()
 	resetAnim()
-	battleAnim(5, 0, 1)
+	runBattleAnim(5, 0, 1)
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -4276,9 +4449,9 @@ battleEvents[20]=||do
 	charAnim(2, 12, _10b98a)
 	charAnim(3, 11, _10b98a)
 	execAnim()
-	battleAnim(6, 0, 1)
+	runBattleAnim(6, 0, 1)
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -4303,7 +4476,7 @@ battleEvents[20]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,16 do
 			setAttackerSprite(20, 20)
 			showFrame(31)
@@ -4344,9 +4517,9 @@ battleEvents[20]=||do
 	execAnim()
 	dialogBottom("KEFKA:\nFrightful energy!![PAUSE]")
 	resetAnim()
-	battleAnim(7, 0, 1)
+	runBattleAnim(7, 0, 1)
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -4370,9 +4543,9 @@ battleEvents[20]=||do
 	charAnim(3, 10, _10b98a)
 	execAnim()
 	resetAnim()
-	battleAnim(8, 0, 1)
+	runBattleAnim(8, 0, 1)
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -4396,9 +4569,9 @@ battleEvents[20]=||do
 	charAnim(3, 2, _10b98a)
 	execAnim()
 	resetAnim()
-	battleAnim(9, 0, 1)
+	runBattleAnim(9, 0, 1)
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -4420,10 +4593,10 @@ battleEvents[20]=||do
 	charAnim(1, 42, _10b881)
 	charAnim(2, 4, _10b98a)
 	charAnim(3, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,22 do
-			move(attacker, 3, 0x06)
-			move(attacker, 6, 0x02)
+			move(ctx().attacker, 3, 0x06)
+			move(ctx().attacker, 6, 0x02)
 			showFrame(31)
 		end
 		attackerSetVisible(0)
@@ -4433,16 +4606,16 @@ battleEvents[20]=||do
 	dialogBottom("KEFKA:\nUwaaa![SLEEP 1]")
 	resetAnim()
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setActorGraphicIndex(0x2a, 0x00)
 		endScript()
 	end)
 	execAnim()
 	resetAnim()
-	battleAnim(10, 0, 1)
+	runBattleAnim(10, 0, 1)
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -4464,31 +4637,31 @@ battleEvents[20]=||do
 	charAnim(1, 42, _10b881)
 	charAnim(2, 9, _10b98a)
 	charAnim(3, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,32 do
-			move(attacker, 4, 0x08)
+			move(ctx().attacker, 4, 0x08)
 			showFrame(31)
 		end
 		attackerSetVisible(1)
 		setAttackerSprite(48, 48)
 		for i=1,22 do
-			move(attacker, 3, 0x06)
-			move(attacker, 1, 0x02)
+			move(ctx().attacker, 3, 0x06)
+			move(ctx().attacker, 1, 0x02)
 		end
 		showFrame(31)
 		setFixedDrawOrder(1)
 		for i=1,22 do
-			move(attacker, 4, 0x06)
-			move(attacker, 6, 0x02)
+			move(ctx().attacker, 4, 0x06)
+			move(ctx().attacker, 6, 0x02)
 		end
 		for i=1,22 do
-			move(attacker, 3, 0x06)
-			move(attacker, 1, 0x02)
+			move(ctx().attacker, 3, 0x06)
+			move(ctx().attacker, 1, 0x02)
 			showFrame(31)
 		end
 		setAttackerSprite(10, 10)
 		for i=1,6 do
-			move(attacker, 3, 0x04)
+			move(ctx().attacker, 3, 0x04)
 			showFrame(31)
 		end
 		setAttackerSprite(20, 20)
@@ -4529,12 +4702,12 @@ battleEvents[20]=||do
 	dialogBottom("[TERRA]")
 	resetAnim()
 	charAnim(0, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(10, 10)
 		endScript()
 	end)
 	charAnim(1, 42, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		disableBattleMenu()
 		for i=1,16 do
 			decrScreenBrightness()
@@ -4550,116 +4723,85 @@ battleEvents[20]=||do
 	endScript()
 end
 
-_10b7c8=||do
+local _10bb55=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	setAttackerSprite(53, 53)
-end
-
-_10b7ce=||do
-	setSpeedAndAlign(0, 224)
-	for i=1,32 do
-		setAttackerSprite(28, 28)
+	for i=1,16 do
+		setAttackerSprite(15, 15)
 		showFrame(31)
 	end
-	setAttackerSprite(10, 10)
+	setAttackerSprite(48, 48)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10b7db=||do
+local _10bd63=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	for i=1,32 do
-		setAttackerSprite(28, 28)
-		showFrame(31)
-	end
-	setAttackerSprite(58, 58)
+	setAttackerSprite(2, 2)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10b7e8=||do
+local _10bbd3=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	setAttackerSprite(5, 5)
-	endScript()
-end
-
-_10b7ee=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(53, 53)
-	setVectorTargetFromAttacker(0xf8,0x00)
+	attackerAction(0)
+	setAttackerSprite(28, 28)
+	move(ctx().attacker, 6, 0x04)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x02)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x02)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 6, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x01)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x02)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x02)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x03)
+	showFrame(31)
+	move(ctx().attacker, 1, 0x04)
+	showFrame(31)
+	attackerAction(0)
+	setTargetPos(120, 176)
 	calcVecFromAttackerToTarget()
+	updateCharacterActionBasedOnVectorDirectionWalking()
 	repeat
 		showFrame(31)
-	until moveCharAlongVecUntil(2, 0)
+	until moveCharAlongVecUntil(3, 0)
 	resetPositionOffsetsForAttackingCharacter()
-	endScript()
-end
-
-_10b881=||do
-	setSpeedAndAlign(0, 32)
-	setCharColorPalUpdates(true)
-	changeBackgroundPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
-	changeCharPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
-	for i=1,6 do
-		changeBackgroundPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
-		showFrame(31)
-		changeCharPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	changeBackgroundPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
-	changeCharPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
-	for i=1,6 do
-		changeBackgroundPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
-		showFrame(31)
-		changeCharPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	changeBackgroundPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
-	changeCharPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
-	for i=1,6 do
-		changeBackgroundPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
-		showFrame(31)
-		changeCharPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	changeBackgroundPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
-	changeCharPaletteAddAbs{intensity=0x1d, red=true, green=true, blue=true}
-	for i=1,6 do
-		changeBackgroundPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
-		showFrame(31)
-		changeCharPaletteAdd{func='sub', intensity=0x06, red=true, green=true, blue=true}
-		showFrame(31)
-	end
-	setCharColorPalUpdates(false)
-	endScript()
-end
-
-_10b98a=||do
-	setSpeedAndAlign(0, 224)
-	for i=1,13 do
-		move(attacker, 3, 0x03)
-		showFrame(31)
-		showFrame(31)
-	end
-	endScript()
-end
-
-_10b9f0=||do
-	setSpeedAndAlign(0, 224)
-	saveAttackingCharacterPosition()
 	setAttackerSprite(0, 0)
-	attackerAction(4)
-	for i=1,13 do
-		move(attacker, 3, 0x04)
-		showFrame(31)
-	end
-	setAttackerSprite(5, 5)
 	endScript()
-end
+end, battleAnimEnv)
+
+local _10bd75=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(15, 15)
+	endScript()
+end, battleAnimEnv)
 
 battleEvents[21]=||do
 	openDialog()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(120, 88)
 		calcVecFromAttackerToTarget()
@@ -4673,7 +4815,7 @@ battleEvents[21]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(120, 120)
 		calcVecFromAttackerToTarget()
@@ -4691,7 +4833,7 @@ battleEvents[21]=||do
 	dialogBottom("[LOCKE]:\nWhat do you mean you can\nfeel it?[PAUSE][END]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(120, 72)
 		calcVecFromAttackerToTarget()
@@ -4704,13 +4846,291 @@ battleEvents[21]=||do
 		endScript()
 	end)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		setFixedDrawOrder(1)
 		changeBackgroundPaletteAddAbs{intensity=0x07, red=true, green=true, blue=true}
 		for i=1,8 do
 			changeBackgroundPaletteAdd{func='sub', intensity=0x01, red=true, green=true, blue=true}
 			showFrame(31)
 		end
+		endScript()
+	end)
+	execAnim()
+	dialogBottom("[TERRA]")
+	resetAnim()
+	charAnim(0, 1, ||do
+		--TODO--setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		setTargetPos(136, 80)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(1, 0)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(15, 15)
+		endScript()
+	end)
+	execAnim()
+	dialogBottom("[LOCKE]:\nWhat's that?[PAUSE][END]")
+	dialogBottom("[LOCKE]:\nIt can't be……![PAUSE]\nAn Esper???[PAUSE][END]")
+	dialogBottom("[LOCKE]:\nIt's coming!!![PAUSE]\nWatch out, [TERRA]!")
+	resetAnim()
+	battleAnim(5, 0, 1)
+	charAnim(0, 0, ||do
+		--TODO--setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		screenShaking( 0x01)
+		for i=1,7 do
+			move(currentEnt, 6, 32)
+			move(currentEnt, 3, 1)
+		end
+		for i=1,52 do
+			move(currentEnt, 1, 7)
+			move(currentEnt, 4, 3)
+			moveInWideSineWave(0x04)
+			showFrame(0)
+		end
+		screenShaking( 0x00)
+		endScript()
+	end)
+	charAnim(1, 0, _10bb55)
+	charAnim(2, 1, ||do
+		--TODO--setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		setTargetPos(120, 72)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(2, 8)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(48, 48)
+		endScript()
+	end)
+	execAnim()
+	resetAnim()
+	charAnim(0, 9, ||do
+		--TODO--setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		setTargetPos(120, 123)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(1, 0)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(15, 15)
+		endScript()
+	end)
+	execAnim()
+	dialogBottom("[SETZER]:\nWhat was that!?[PAUSE][END]")
+	dialogBottom("[LOCKE]:\n[SETZER], get down![PAUSE][END][SETZER]")
+	resetAnim()
+	battleAnim(10, 0, 1)
+	charAnim(0, 0, ||do
+		--TODO--setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		screenShaking( 0x01)
+		for i=1,7 do
+			move(currentEnt, 6, 32)
+			move(currentEnt, 4, 3)
+		end
+		for i=1,64 do
+			move(currentEnt, 3, 3)
+			move(currentEnt, 1, 7)
+			moveInNarrowVertSineWave(5)
+			showFrame(0)
+		end
+		screenShaking( 0x00)
+		endScript()
+	end)
+	charAnim(1, 1, ||do
+		--TODO--setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		setTargetPos(120, 120)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(4, 16)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(48, 48)
+		endScript()
+	end)
+	charAnim(2, 9, _10bb55)
+	execAnim()
+	resetAnim()
+	battleAnim(11, 0, 1)
+	charAnim(0, 0, ||do
+		--TODO--setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		screenShaking( 0x01)
+		for i=1,7 do
+			move(currentEnt, 6, 32)
+			move(currentEnt, 4, 3)
+		end
+		for i=1,64 do
+			move(currentEnt, 3, 3)
+			move(currentEnt, 1, 6)
+			moveInNarrowVertSineWave(5)
+			showFrame(0)
+		end
+		screenShaking( 0x00)
+		endScript()
+	end)
+	execAnim()
+	resetAnim()
+	battleAnim(12, 0, 1)
+	charAnim(0, 0, ||do
+		--TODO--setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		screenShaking( 0x01)
+		for i=1,7 do
+			move(currentEnt, 6, 32)
+			move(currentEnt, 3, 3)
+		end
+		for i=1,64 do
+			move(currentEnt, 4, 2)
+			move(currentEnt, 1, 7)
+			moveInWideSineWave(0x05)
+			showFrame(0)
+		end
+		screenShaking( 0x00)
+		endScript()
+	end)
+	execAnim()
+	resetAnim()
+	battleAnim(13, 0, 1)
+	charAnim(0, 0, ||do
+		--TODO--setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		screenShaking( 0x01)
+		for i=1,7 do
+			move(currentEnt, 6, 32)
+			move(currentEnt, 3, 3)
+		end
+		changeBackgroundPaletteSubAbs{intensity=0x00, red=false, green=true, blue=true}
+		for i=1,64 do
+			changeBackgroundPaletteSub{func='add', intensity=0x01, red=false, green=true, blue=true}
+			move(currentEnt, 4, 3)
+			move(currentEnt, 1, 8)
+			moveInNarrowVertSineWave(5)
+			showFrame(0)
+		end
+		endScript()
+	end)
+	execAnim()
+	resetAnim()
+	charAnim(0, 0, ||do
+		--TODO--setSpeedAndAlign(0, 224)
+		setAttackerSprite(20, 20)
+		endScript()
+	end)
+	charAnim(1, 1, ||do
+		--TODO--setSpeedAndAlign(0, 224)
+		for i=1,8 do
+			move(attacker, 4, 0x02)
+			showFrame(31)
+		end
+		for i=1,16 do
+			setAttackerSprite(20, 20)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		for i=1,16 do
+			setAttackerSprite(68, 68)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		for i=1,16 do
+			setAttackerSprite(20, 20)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		setAttackerSprite(5, 5)
+		endScript()
+	end)
+	charAnim(2, 9, ||do
+		--TODO--setSpeedAndAlign(0, 224)
+		for i=1,8 do
+			move(attacker, 3, 0x02)
+			showFrame(31)
+		end
+		for i=1,16 do
+			setAttackerSprite(68, 68)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		for i=1,16 do
+			setAttackerSprite(20, 20)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		for i=1,16 do
+			setAttackerSprite(68, 68)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		setAttackerSprite(53, 53)
+		endScript()
+	end)
+	execAnim()
+	dialogBottom("[SETZER]:\nGulp……Espers……?[PAUSE][END]")
+	resetAnim()
+	charAnim(0, 1, _10bd63)
+	execAnim()
+	dialogBottom("[LOCKE]:\nWhere are they going?[PAUSE][END]")
+	resetAnim()
+	charAnim(0, 0, ||do
+		--TODO--setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		setTargetPos(120, 96)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(1, 0)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(2, 2)
 		endScript()
 	end)
 	execAnim()
@@ -4745,84 +5165,32 @@ battleEvents[21]=||do
 	endScript()
 end
 
-_10bb55=||do
+local _10c05f=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	for i=1,16 do
-		setAttackerSprite(15, 15)
-		showFrame(31)
-	end
-	setAttackerSprite(48, 48)
-	endScript()
-end
-
-_10bbd3=||do
-	setSpeedAndAlign(0, 224)
-	attackerAction(0)
-	setAttackerSprite(28, 28)
-	move(attacker, 6, 0x04)
-	showFrame(31)
-	move(attacker, 6, 0x03)
-	showFrame(31)
-	move(attacker, 6, 0x03)
-	showFrame(31)
-	move(attacker, 6, 0x03)
-	showFrame(31)
-	move(attacker, 6, 0x02)
-	showFrame(31)
-	move(attacker, 6, 0x02)
-	showFrame(31)
-	move(attacker, 6, 0x01)
-	showFrame(31)
-	move(attacker, 6, 0x01)
-	showFrame(31)
-	move(attacker, 6, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x02)
-	showFrame(31)
-	move(attacker, 1, 0x02)
-	showFrame(31)
-	move(attacker, 1, 0x03)
-	showFrame(31)
-	move(attacker, 1, 0x03)
-	showFrame(31)
-	move(attacker, 1, 0x03)
-	showFrame(31)
-	move(attacker, 1, 0x04)
-	showFrame(31)
-	attackerAction(0)
-	setTargetPos(120, 176)
+	setAttackerSprite(0, 0)
+	resetPositionOffsetsForAttackingCharacter()
+	restoreAttackerPos()
 	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionWalking()
+	updateCharacterActionBasedOnVectorDirectionArmsUp()
 	repeat
 		showFrame(31)
-	until moveCharAlongVecUntil(3, 0)
+	until moveCharAlongVecUntil(3, 32)
 	resetPositionOffsetsForAttackingCharacter()
-	setAttackerSprite(0, 0)
+	attackerAction(0)
+	restoreAttackerPosAndResetOffsets()
 	endScript()
-end
+end, battleAnimEnv)
 
-_10bd63=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(2, 2)
-	endScript()
-end
-
-_10bd75=||do
+local _10c12d=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	setAttackerSprite(15, 15)
 	endScript()
-end
+end, battleAnimEnv)
 
 battleEvents[2]=battleEvent22:=||do
 	resetAnim()
 	charAnim(0, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		cmd_c7_10(8)
 		spc(0x10, 0x0f, 0xff)
@@ -4838,16 +5206,16 @@ battleEvents[2]=battleEvent22:=||do
 	openDialog()
 	resetAnim()
 	charAnim(0, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(2, 2)
 		for i=1,32 do
-			move(attacker, 6, 0x07)
+			move(ctx().attacker, 6, 0x07)
 		end
 		attackerSetVisible(1)
 		attackerAction(37)
 		showFrame(31)
 		for i=1,40 do
-			move(attacker, 1, 0x04)
+			move(ctx().attacker, 1, 0x04)
 			showFrame(31)
 		end
 		setAttackerSprite(20, 20)
@@ -4859,7 +5227,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("[RELM]:\nGrandpa![PAUSE]\nI'm here……![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 7, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(28, 28)
 		_10c0de()
@@ -4886,7 +5254,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("[STRAGO]:\n[RELM]![PAUSE]\nI told you to stay at home![PAUSE][END][RELM]")
 	resetAnim()
 	charAnim(0, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAnimSpeed(5)
 		setAttackerSprite(24, 24)
 		showFrame(31)
@@ -4910,7 +5278,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("[RELM]:\nI couldn't miss the chance to\npractice my drawing![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(120, 96)
 		calcVecFromAttackerToTarget()
@@ -4927,7 +5295,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("ULTROS:\nHow dare you![PAUSE]\nI'm Ultros!![PAUSE]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		setTargetPos(152, 152)
@@ -4939,7 +5307,7 @@ battleEvents[2]=battleEvent22:=||do
 		resetPositionOffsetsForAttackingCharacter()
 		setAttackerSprite(2, 2)
 		for i=1,16 do
-			move(attacker, 6, 0x01)
+			move(ctx().attacker, 6, 0x01)
 			showFrame(31)
 			showFrame(31)
 			showFrame(31)
@@ -4957,7 +5325,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("[LOCKE]:\n[RELM] and Ultros……[PAUSE]\nWhat ARE you doing……?[PAUSE][END][RELM]")
 	resetAnim()
 	charAnim(0, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			attackerAction(8)
@@ -4971,7 +5339,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("ULTROS:\nI'm not one of your kiddy\nfriends![PAUSE] Don't talk to me as if\nI were!![PAUSE]\nI don't want a portrait![PAUSE]")
 	resetAnim()
 	charAnim(0, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(128, 80)
 		calcVecFromAttackerToTarget()
@@ -4992,7 +5360,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("[RELM]:\nIt's okay……[PAUSE]\nI'll just jump down from\nhere.[SLEEP 1][END]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		setTargetPos(160, 96)
@@ -5020,7 +5388,7 @@ battleEvents[2]=battleEvent22:=||do
 		endScript()
 	end)
 	charAnim(1, 7, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(28, 28)
 		for i=1,2 do
 			_10c0de()
@@ -5032,7 +5400,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("[TERRA]")
 	resetAnim()
 	charAnim(0, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,32 do
 			setAttackerSprite(15, 15)
 			showFrame(31)
@@ -5058,7 +5426,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("Whisper, whisper……[PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,32 do
 			setAttackerSprite(53, 53)
 			showFrame(31)
@@ -5093,14 +5461,14 @@ battleEvents[2]=battleEvent22:=||do
 		endScript()
 	end)
 	charAnim(1, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(20, 20)
 	end)
 	execAnim()
 	dialogBottom("[TERRA]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 104)
 		calcVecFromAttackerToTarget()
@@ -5123,7 +5491,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("ULTROS:\nWell, whadduya want I should\ndo?[PAUSE]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(112, 160)
 		calcVecFromAttackerToTarget()
@@ -5146,7 +5514,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("[LOCKE]:\nAsk her to draw your\nportrait. [PAUSE]She may actually\nmake you look pleasant![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAnimSpeed(5)
 		setAttackerSprite(21, 21)
 		showFrame(31)
@@ -5170,7 +5538,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("ULTROS:\n………[PAUSE]\n………[PAUSE]\n………[PAUSE]\n………[PAUSE]\n………[PAUSE]\n………[PAUSE]\n………[PAUSE]\n………[PAUSE]\nOh, all right, Uncle Ulty REALLY\nwants you to do his portrait!!![PAUSE]")
 	resetAnim()
 	charAnim(0, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(128, 96)
 		calcVecFromAttackerToTarget()
@@ -5193,7 +5561,7 @@ battleEvents[2]=battleEvent22:=||do
 	dialogBottom("[RELM]:\nHee, hee, hee…[PAUSE]\nYou're gonna love it![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 7, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			attackerAction(16)
@@ -5207,7 +5575,7 @@ battleEvents[2]=battleEvent22:=||do
 	resetAnim()
 	charAnim(0, 0, _10c05f)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(144, 112)
 		calcVecFromAttackerToTarget()
@@ -5237,7 +5605,7 @@ battleEvents[2]=battleEvent22:=||do
 	end)
 	charAnim(2, 7, _10c05f)
 	charAnim(3, 8, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(144, 96)
 		calcVecFromAttackerToTarget()
@@ -5273,74 +5641,32 @@ battleEvents[2]=battleEvent22:=||do
 	endScript()
 end
 
-
-_10c05f=||do
+local _10c1fb=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	setAttackerSprite(0, 0)
-	resetPositionOffsetsForAttackingCharacter()
-	restoreAttackerPos()
+	setTargetPos(168, 80)
 	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionArmsUp()
+	updateCharacterActionBasedOnVectorDirectionWalking()
 	repeat
 		showFrame(31)
-	until moveCharAlongVecUntil(3, 32)
+	until moveCharAlongVecUntil(2, 0)
 	resetPositionOffsetsForAttackingCharacter()
-	attackerAction(0)
-	restoreAttackerPosAndResetOffsets()
+	setAttackerSprite(20, 20)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10c0de=||do
-	move(attacker, 6, 0x04)
-	showFrame(31)
-	move(attacker, 6, 0x03)
-	showFrame(31)
-	move(attacker, 6, 0x03)
-	showFrame(31)
-	move(attacker, 6, 0x03)
-	showFrame(31)
-	move(attacker, 6, 0x02)
-	showFrame(31)
-	move(attacker, 6, 0x02)
-	showFrame(31)
-	move(attacker, 6, 0x01)
-	showFrame(31)
-	move(attacker, 6, 0x01)
-	showFrame(31)
-	move(attacker, 6, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x01)
-	showFrame(31)
-	move(attacker, 1, 0x02)
-	showFrame(31)
-	move(attacker, 1, 0x02)
-	showFrame(31)
-	move(attacker, 1, 0x03)
-	showFrame(31)
-	move(attacker, 1, 0x03)
-	showFrame(31)
-	move(attacker, 1, 0x03)
-	showFrame(31)
-	move(attacker, 1, 0x04)
-	showFrame(31)
-end
-
-_10c12d=||do
+local _10c37c=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	setAttackerSprite(15, 15)
 	endScript()
-end
+end, battleAnimEnv)
 
 battleEvents[23]=||do
 	openDialog()
 	dialogBottom("KEFKA:\nAh……Leo……always the\nconsummate soldier……[PAUSE]")
 	resetAnim()
 	charAnim(0, 15, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		spc(0x10, 0x1b, 0xff)
 		setTargetPos(136, 104)
@@ -5384,9 +5710,9 @@ battleEvents[23]=||do
 	dialogBottom("LEO:\nWhere are you, Kefka……[PAUSE]\nShow yourself!![PAUSE]")
 	dialogBottom("KEFKA:\nE[PAUSE]M[PAUSE]P[PAUSE]E[PAUSE]R[PAUSE]O[PAUSE]R[PAUSE] G[PAUSE]E[PAUSE]S[PAUSE]T[PAUSE]A[PAUSE]H[PAUSE]L……[PAUSE]\nI need you here……[PAUSE]")
 	resetAnim()
-	battleAnim(15, 0, 1)
+	runBattleAnim(15, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 56)
 		calcVecFromAttackerToTarget()
@@ -5431,7 +5757,7 @@ battleEvents[23]=||do
 	dialogBottom("GESTAHL:\nDon't say anything.[PAUSE]\nI understand how you feel.[PAUSE]")
 	resetAnim()
 	charAnim(0, 15, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 80)
 		calcVecFromAttackerToTarget()
@@ -5451,9 +5777,9 @@ battleEvents[23]=||do
 	dialogBottom("LEO:\nBut my liege……what have I\nbeen fighting for…?[PAUSE]")
 	dialogBottom("GESTAHL:\nLeo, I'd like you to take a\nnice, long snooze…![PAUSE]\nVery long! Uwa, ha![PAUSE]")
 	resetAnim()
-	battleAnim(15, 0, 1)
+	runBattleAnim(15, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
 		setAllObjsSpriteData(32)
@@ -5485,7 +5811,7 @@ battleEvents[23]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 15, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 96)
 		calcVecFromAttackerToTarget()
@@ -5502,7 +5828,7 @@ battleEvents[23]=||do
 	dialogBottom("KEFKA:\nSo……you think you hit me?![PAUSE]\nThat was simply my shadow![PAUSE]\nAnd how did you like my\nGestahl? [PAUSE]I should've been on\nthe stage![PAUSE] Well, General……[PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(136, 88)
 		calcVecFromAttackerToTarget()
@@ -5515,7 +5841,7 @@ battleEvents[23]=||do
 		endScript()
 	end)
 	charAnim(1, 15, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,32 do
 			setAttackerSprite(0, 0)
 			showFrame(31)
@@ -5543,7 +5869,7 @@ battleEvents[23]=||do
 	dialogBottom("KEFKA:\nOh! A threat…?[PAUSE] You're such a\nviolent little brute![PAUSE]\nI'll tell your “liege” I had to\nexterminate a traitor…![PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(28, 28)
 		setTargetPos(136, 112)
 		calcVecFromAttackerToTarget()
@@ -5563,7 +5889,7 @@ battleEvents[23]=||do
 		endScript()
 	end)
 	charAnim(1, 15, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(2, 2)
 		setTargetPos(136, 120)
 		calcVecFromAttackerToTarget()
@@ -5612,7 +5938,7 @@ battleEvents[23]=||do
 	dialogBottom("KEFKA:\nHate……hate……HATE!![PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		disableBattleMenu()
 		for i=1,16 do
 			decrScreenBrightness()
@@ -5628,32 +5954,12 @@ battleEvents[23]=||do
 	endScript()
 end
 
-_10c1fb=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(0, 0)
-	setTargetPos(168, 80)
-	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionWalking()
-	repeat
-		showFrame(31)
-	until moveCharAlongVecUntil(2, 0)
-	resetPositionOffsetsForAttackingCharacter()
-	setAttackerSprite(20, 20)
-	endScript()
-end
-
-_10c37c=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(15, 15)
-	endScript()
-end
-
 battleEvents[24]=||do
 	openDialog()
 	resetAnim()
-	battleAnim(5, 0, 1)
+	runBattleAnim(5, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -5675,9 +5981,9 @@ battleEvents[24]=||do
 	execAnim()
 	dialogBottom("Wait! We're here to help![SLEEP 1]")
 	resetAnim()
-	battleAnim(6, 0, 1)
+	runBattleAnim(6, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -5699,9 +6005,9 @@ battleEvents[24]=||do
 	end)
 	execAnim()
 	resetAnim()
-	battleAnim(7, 0, 1)
+	runBattleAnim(7, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -5724,9 +6030,9 @@ battleEvents[24]=||do
 	execAnim()
 	dialogBottom("Hurry![SLEEP 1]")
 	resetAnim()
-	battleAnim(9, 0, 1)
+	runBattleAnim(9, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -5749,9 +6055,9 @@ battleEvents[24]=||do
 	execAnim()
 	dialogBottom("Get going![SLEEP 1]")
 	resetAnim()
-	battleAnim(10, 0, 1)
+	runBattleAnim(10, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -5773,9 +6079,9 @@ battleEvents[24]=||do
 	end)
 	execAnim()
 	resetAnim()
-	battleAnim(11, 0, 1)
+	runBattleAnim(11, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -5797,9 +6103,9 @@ battleEvents[24]=||do
 	end)
 	execAnim()
 	resetAnim()
-	battleAnim(12, 0, 1)
+	runBattleAnim(12, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -5820,9 +6126,9 @@ battleEvents[24]=||do
 	end)
 	execAnim()
 	resetAnim()
-	battleAnim(13, 0, 1)
+	runBattleAnim(13, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 32)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
 		showFrame(31)
 		updateSpriteLayerPriorityBasedOnTarget()
 		setThreadLayer(1)
@@ -5843,7 +6149,7 @@ battleEvents[24]=||do
 		endScript()
 	end)
 	charAnim(1, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		disableBattleMenu()
 		for i=1,16 do
 			decrScreenBrightness()
@@ -5860,274 +6166,7 @@ battleEvents[24]=||do
 	endScript()
 end
 
-battleEvents[25]=||do
-	openDialog()
-	resetAnim()
-	charAnim(0, 2, ||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(0, 0)
-	setTargetPos(144, 96)
-	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionWalking()
-	repeat
-		showFrame(31)
-	until moveCharAlongVecUntil(1, 0)
-	resetPositionOffsetsForAttackingCharacter()
-	setAttackerSprite(15, 15)
-	end)
-	execAnim()
-	resetAnim()
-	charAnim(0, 2, _10c6a9)
-	execAnim()
-	resetAnim()
-	battleAnim(9, 0, 1)
-	charAnim(0, 3, ||do
-		setSpeedAndAlign(0, 32)
-		showFrame(31)
-		updateSpriteLayerPriorityBasedOnTarget()
-		setThreadLayer(1)
-		setAllObjsSpriteData(32)
-		moveSpriteTo(128, 112)
-		for i=1,7 do
-			move(currentEnt, 4, 32)
-			move(currentEnt, 1, 1)
-		end
-		for i=1,64 do
-			move(currentEnt, 3, 7)
-			move(currentEnt, 6, 1)
-			moveInNarrowVertSineWave(4)
-			showFrame(0)
-		end
-		endScript()
-	end)
-	charAnim(1, 3, _10c79c)
-	execAnim()
-	resetAnim()
-	charAnim(0, 2, _10c672)
-	execAnim()
-	dialogBottom("1. Choose “Blitz” and press the\nA Button.[PAUSE]")
-	resetAnim()
-	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
-		setAttackerSprite(0, 0)
-		setTargetPos(104, 96)
-		calcVecFromAttackerToTarget()
-		updateCharacterActionBasedOnVectorDirectionWalking()
-		repeat
-			showFrame(31)
-		until moveCharAlongVecUntil(1, 0)
-		resetPositionOffsetsForAttackingCharacter()
-		setAttackerSprite(15, 15)
-		endScript()
-	end)
-	execAnim()
-	dialogBottom("2. When the cursor appears,\nenter your technique.[PAUSE]")
-	resetAnim()
-	charAnim(0, 1, _10c6a9)
-	charAnim(1, 2, _10c6a9)
-	execAnim()
-	resetAnim()
-	battleAnim(13, 0, 1)
-	charAnim(0, 3, ||do
-		setSpeedAndAlign(0, 32)
-		showFrame(31)
-		updateSpriteLayerPriorityBasedOnTarget()
-		setThreadLayer(1)
-		setAllObjsSpriteData(32)
-		moveSpriteTo(128, 112)
-		for i=1,7 do
-			move(currentEnt, 3, 32)
-			move(currentEnt, 1, 3)
-		end
-		for i=1,64 do
-			move(currentEnt, 4, 6)
-			move(currentEnt, 6, 2)
-			moveInNarrowVertSineWave(5)
-			showFrame(0)
-		end
-		endScript()
-	end)
-	charAnim(1, 3, _10c79c)
-	execAnim()
-	resetAnim()
-	battleAnim(10, 0, 1)
-	charAnim(0, 3, _10c73c)
-	charAnim(1, 3, _10c79c)
-	execAnim()
-	resetAnim()
-	charAnim(0, 1, _10c672)
-	charAnim(1, 2, _10c672)
-	execAnim()
-	dialogBottom("3. Using the Control Pad, press\nleft, right, and left again.[PAUSE]")
-	resetAnim()
-	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
-		setAttackerSprite(0, 0)
-		setTargetPos(88, 96)
-		calcVecFromAttackerToTarget()
-		updateCharacterActionBasedOnVectorDirectionWalking()
-		repeat
-			showFrame(31)
-		until moveCharAlongVecUntil(5, 0)
-		resetPositionOffsetsForAttackingCharacter()
-		setAttackerSprite(53, 53)
-		endScript()
-	end)
-	charAnim(1, 2, ||do
-		setSpeedAndAlign(0, 224)
-		setAttackerSprite(0, 0)
-		setTargetPos(80, 104)
-		calcVecFromAttackerToTarget()
-		updateCharacterActionBasedOnVectorDirectionWalking()
-		repeat
-			showFrame(31)
-		until moveCharAlongVecUntil(5, 0)
-		resetPositionOffsetsForAttackingCharacter()
-		setAttackerSprite(53, 53)
-		endScript()
-	end)
-	execAnim()
-	dialogBottom("4. Finally, press the A Button\nto engage the attack.[PAUSE]")
-	resetAnim()
-	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
-		setAttackerSprite(0, 0)
-		setTargetPos(128, 104)
-		calcVecFromAttackerToTarget()
-		updateCharacterActionBasedOnVectorDirectionWalking()
-		repeat
-			showFrame(31)
-		until moveCharAlongVecUntil(1, 0)
-		resetPositionOffsetsForAttackingCharacter()
-		setAttackerSprite(15, 15)
-		endScript()
-	end)
-	execAnim()
-	dialogBottom("5. If you make a mistake,\nnothing will happen. Relax,\nthere's no need to hurry![PAUSE]")
-	resetAnim()
-	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
-		setAttackerSprite(0, 0)
-		for i=1,32 do
-			attackerAction(35)
-			showFrame(31)
-		end
-		setAttackerSprite(0, 0)
-		endScript()
-	end)
-	execAnim()
-	resetAnim()
-	charAnim(0, 1, _10c6a9)
-	charAnim(1, 2, _10c6a9)
-	execAnim()
-	resetAnim()
-	battleAnim(11, 0, 1)
-	charAnim(0, 3, ||do
-		setSpeedAndAlign(0, 32)
-		showFrame(31)
-		updateSpriteLayerPriorityBasedOnTarget()
-		setThreadLayer(1)
-		setAllObjsSpriteData(32)
-		moveSpriteTo(128, 112)
-		for i=1,7 do
-			move(currentEnt, 4, 32)
-			move(currentEnt, 1, 5)
-		end
-		for i=1,64 do
-			move(currentEnt, 3, 6)
-			move(currentEnt, 6, 3)
-			moveInNarrowVertSineWave(5)
-			showFrame(0)
-		end
-		endScript()
-	end)
-	charAnim(1, 3, _10c79c)
-	execAnim()
-	resetAnim()
-	battleAnim(5, 0, 1)
-	charAnim(0, 3, ||do
-		setSpeedAndAlign(0, 32)
-		showFrame(31)
-		updateSpriteLayerPriorityBasedOnTarget()
-		setThreadLayer(1)
-		setAllObjsSpriteData(32)
-		moveSpriteTo(128, 112)
-		for i=1,7 do
-			move(currentEnt, 3, 32)
-			move(currentEnt, 6, 1)
-		end
-		for i=1,52 do
-			move(currentEnt, 4, 7)
-			move(currentEnt, 6, 1)
-			moveInWideSineWave(0x03)
-			showFrame(0)
-		end
-		endScript()
-	end)
-	charAnim(1, 3, _10c79c)
-	execAnim()
-	resetAnim()
-	charAnim(0, 1, _10c672)
-	charAnim(1, 2, _10c672)
-	execAnim()
-	resetAnim()
-	charAnim(0, 1, _10c6a9)
-	charAnim(1, 2, _10c6a9)
-	execAnim()
-	resetAnim()
-	battleAnim(6, 0, 1)
-	charAnim(0, 3, ||do
-		setSpeedAndAlign(0, 32)
-		showFrame(31)
-		updateSpriteLayerPriorityBasedOnTarget()
-		setThreadLayer(1)
-		setAllObjsSpriteData(32)
-		moveSpriteTo(128, 112)
-		for i=1,7 do
-			move(currentEnt, 4, 32)
-			move(currentEnt, 1, 6)
-		end
-		for i=1,49 do
-			move(currentEnt, 3, 7)
-			move(currentEnt, 6, 2)
-			moveInNarrowVertSineWave(5)
-			showFrame(0)
-		end
-		endScript()
-	end)
-	charAnim(1, 3, _10c79c)
-	execAnim()
-	resetAnim()
-	charAnim(0, 1, _10c672)
-	charAnim(1, 2, _10c672)
-	execAnim()
-	resetAnim()
-	charAnim(0, 1, _10c6a9)
-	charAnim(1, 2, _10c6a9)
-	execAnim()
-	resetAnim()
-	battleAnim(10, 0, 1)
-	charAnim(0, 3, _10c73c)
-	charAnim(1, 0, ||do
-		setSpeedAndAlign(0, 224)
-		disableBattleMenu()
-		for i=1,16 do
-			decrScreenBrightness()
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-			showFrame(31)
-		end
-		endScript()
-	end)
-	charAnim(1, 3, _10c79c)
-	execAnim()
-	closeDialog()
-	endScript()
-end
-
-
-_10c672=||do
+local _10c672=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	for i=1,16 do
 		setAttackerSprite(53, 53)
@@ -6153,9 +6192,9 @@ _10c672=||do
 	showFrame(31)
 	showFrame(31)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10c6a9=||do
+local _10c6a9=setfenv(||do
 	setSpeedAndAlign(0, 224)
 	for i=1,32 do
 		setAttackerSprite(28, 28)
@@ -6163,9 +6202,9 @@ _10c6a9=||do
 	end
 	setAttackerSprite(10, 10)
 	endScript()
-end
+end, battleAnimEnv)
 
-_10c73c=||do
+local _10c73c=setfenv(||do
 	setSpeedAndAlign(0, 32)
 	showFrame(31)
 	updateSpriteLayerPriorityBasedOnTarget()
@@ -6183,9 +6222,9 @@ _10c73c=||do
 		showFrame(0)
 	end
 	endScript()
-end
+end, battleAnimEnv)
 
-_10c79c=||do
+local _10c79c=setfenv(||do
 	setSpeedAndAlign(0, 32)
 	setFixedDrawOrder(1)
 	setCharColorPalUpdates(true)
@@ -6222,7 +6261,286 @@ _10c79c=||do
 		showFrame(31)
 	end
 	endScript()
+end, battleAnimEnv)
+
+battleEvents[25]=||do
+	openDialog()
+	resetAnim()
+	charAnim(0, 2, ||do
+	-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+	setAttackerSprite(0, 0)
+	setTargetPos(144, 96)
+	calcVecFromAttackerToTarget()
+	updateCharacterActionBasedOnVectorDirectionWalking()
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(1, 0)
+	resetPositionOffsetsForAttackingCharacter()
+	setAttackerSprite(15, 15)
+	end)
+	execAnim()
+	resetAnim()
+	charAnim(0, 2, _10c6a9)
+	execAnim()
+	resetAnim()
+	runBattleAnim(9, 0, 1)
+	charAnim(0, 3, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		for i=1,7 do
+			move(currentEnt, 4, 32)
+			move(currentEnt, 1, 1)
+		end
+		for i=1,64 do
+			move(currentEnt, 3, 7)
+			move(currentEnt, 6, 1)
+			moveInNarrowVertSineWave(4)
+			showFrame(0)
+		end
+		endScript()
+	end)
+	charAnim(1, 3, _10c79c)
+	execAnim()
+	resetAnim()
+	charAnim(0, 2, _10c672)
+	execAnim()
+	dialogBottom("1. Choose “Blitz” and press the\nA Button.[PAUSE]")
+	resetAnim()
+	charAnim(0, 1, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		setTargetPos(104, 96)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(1, 0)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(15, 15)
+		endScript()
+	end)
+	execAnim()
+	dialogBottom("2. When the cursor appears,\nenter your technique.[PAUSE]")
+	resetAnim()
+	charAnim(0, 1, _10c6a9)
+	charAnim(1, 2, _10c6a9)
+	execAnim()
+	resetAnim()
+	runBattleAnim(13, 0, 1)
+	charAnim(0, 3, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		for i=1,7 do
+			move(currentEnt, 3, 32)
+			move(currentEnt, 1, 3)
+		end
+		for i=1,64 do
+			move(currentEnt, 4, 6)
+			move(currentEnt, 6, 2)
+			moveInNarrowVertSineWave(5)
+			showFrame(0)
+		end
+		endScript()
+	end)
+	charAnim(1, 3, _10c79c)
+	execAnim()
+	resetAnim()
+	runBattleAnim(10, 0, 1)
+	charAnim(0, 3, _10c73c)
+	charAnim(1, 3, _10c79c)
+	execAnim()
+	resetAnim()
+	charAnim(0, 1, _10c672)
+	charAnim(1, 2, _10c672)
+	execAnim()
+	dialogBottom("3. Using the Control Pad, press\nleft, right, and left again.[PAUSE]")
+	resetAnim()
+	charAnim(0, 1, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		setTargetPos(88, 96)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(5, 0)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(53, 53)
+		endScript()
+	end)
+	charAnim(1, 2, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		setTargetPos(80, 104)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(5, 0)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(53, 53)
+		endScript()
+	end)
+	execAnim()
+	dialogBottom("4. Finally, press the A Button\nto engage the attack.[PAUSE]")
+	resetAnim()
+	charAnim(0, 0, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		setTargetPos(128, 104)
+		calcVecFromAttackerToTarget()
+		updateCharacterActionBasedOnVectorDirectionWalking()
+		repeat
+			showFrame(31)
+		until moveCharAlongVecUntil(1, 0)
+		resetPositionOffsetsForAttackingCharacter()
+		setAttackerSprite(15, 15)
+		endScript()
+	end)
+	execAnim()
+	dialogBottom("5. If you make a mistake,\nnothing will happen. Relax,\nthere's no need to hurry![PAUSE]")
+	resetAnim()
+	charAnim(0, 0, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+		setAttackerSprite(0, 0)
+		for i=1,32 do
+			attackerAction(35)
+			showFrame(31)
+		end
+		setAttackerSprite(0, 0)
+		endScript()
+	end)
+	execAnim()
+	resetAnim()
+	charAnim(0, 1, _10c6a9)
+	charAnim(1, 2, _10c6a9)
+	execAnim()
+	resetAnim()
+	runBattleAnim(11, 0, 1)
+	charAnim(0, 3, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		for i=1,7 do
+			move(currentEnt, 4, 32)
+			move(currentEnt, 1, 5)
+		end
+		for i=1,64 do
+			move(currentEnt, 3, 6)
+			move(currentEnt, 6, 3)
+			moveInNarrowVertSineWave(5)
+			showFrame(0)
+		end
+		endScript()
+	end)
+	charAnim(1, 3, _10c79c)
+	execAnim()
+	resetAnim()
+	runBattleAnim(5, 0, 1)
+	charAnim(0, 3, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		for i=1,7 do
+			move(currentEnt, 3, 32)
+			move(currentEnt, 6, 1)
+		end
+		for i=1,52 do
+			move(currentEnt, 4, 7)
+			move(currentEnt, 6, 1)
+			moveInWideSineWave(0x03)
+			showFrame(0)
+		end
+		endScript()
+	end)
+	charAnim(1, 3, _10c79c)
+	execAnim()
+	resetAnim()
+	charAnim(0, 1, _10c672)
+	charAnim(1, 2, _10c672)
+	execAnim()
+	resetAnim()
+	charAnim(0, 1, _10c6a9)
+	charAnim(1, 2, _10c6a9)
+	execAnim()
+	resetAnim()
+	runBattleAnim(6, 0, 1)
+	charAnim(0, 3, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 32)
+		showFrame(31)
+		updateSpriteLayerPriorityBasedOnTarget()
+		setThreadLayer(1)
+		setAllObjsSpriteData(32)
+		moveSpriteTo(128, 112)
+		for i=1,7 do
+			move(currentEnt, 4, 32)
+			move(currentEnt, 1, 6)
+		end
+		for i=1,49 do
+			move(currentEnt, 3, 7)
+			move(currentEnt, 6, 2)
+			moveInNarrowVertSineWave(5)
+			showFrame(0)
+		end
+		endScript()
+	end)
+	charAnim(1, 3, _10c79c)
+	execAnim()
+	resetAnim()
+	charAnim(0, 1, _10c672)
+	charAnim(1, 2, _10c672)
+	execAnim()
+	resetAnim()
+	charAnim(0, 1, _10c6a9)
+	charAnim(1, 2, _10c6a9)
+	execAnim()
+	resetAnim()
+	runBattleAnim(10, 0, 1)
+	charAnim(0, 3, _10c73c)
+	charAnim(1, 0, ||do
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
+		disableBattleMenu()
+		for i=1,16 do
+			decrScreenBrightness()
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+			showFrame(31)
+		end
+		endScript()
+	end)
+	charAnim(1, 3, _10c79c)
+	execAnim()
+	closeDialog()
+	endScript()
 end
+
+local _10c803=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	for i=1,9 do
+		setAnimSpeed(9)
+		setAttackerSprite(26, 26)
+		showFrame(31)
+		setAttackerSprite(27, 27)
+		showFrame(31)
+		setAnimSpeed(2)
+	end
+	setAttackerSprite(5, 5)
+end, battleAnimEnv)
 
 battleEvents[26]=||do
 	openDialog()
@@ -6232,7 +6550,7 @@ battleEvents[26]=||do
 	dialogBottom("KEFKA:\nImagine! Thinking you could\ndefeat ME!![PAUSE]\nThis is rich! Mwa, ha, ha![PAUSE]")
 	resetAnim()
 	charAnim(0, 43, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,6 do
 			attackerAction(9)
@@ -6243,11 +6561,11 @@ battleEvents[26]=||do
 	execAnim()
 	dialogBottom("KEFKA:\nNow, my little Magicite\npretties……[PAUSE]come, and help me\nbuild the magical empire of\n“Kefka”![PAUSE]")
 	resetAnim()
-	battleAnim(14, 30, 1)
+	runBattleAnim(14, 30, 1)
 	execAnim()
 	resetAnim()
 	charAnim(0, 43, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(2, 2)
 		endScript()
 	end)
@@ -6256,7 +6574,7 @@ battleEvents[26]=||do
 	resetAnim()
 	charAnim(0, 43, _10c803)
 	charAnim(1, 43, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		disableBattleMenu()
 		for i=1,16 do
 			decrScreenBrightness()
@@ -6272,24 +6590,164 @@ battleEvents[26]=||do
 	endScript()
 end
 
-_10c803=||do
+local _10ca0d=setfenv(||do
 	setSpeedAndAlign(0, 224)
-	for i=1,9 do
-		setAnimSpeed(9)
-		setAttackerSprite(26, 26)
+	setAttackerSprite(28, 28)
+	endScript()
+end, battleAnimEnv)
+
+local _10ca36=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(52, 52)
+	endScript()
+end, battleAnimEnv)
+
+local _10ca3c=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	for i=1,32 do
+		setAttackerSprite(53, 53)
 		showFrame(31)
-		setAttackerSprite(27, 27)
 		showFrame(31)
-		setAnimSpeed(2)
+		showFrame(31)
+		showFrame(31)
 	end
+	endScript()
+end, battleAnimEnv)
+
+local _10ca56=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	for i=1,32 do
+		setAttackerSprite(2, 2)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+		showFrame(31)
+	end
+	endScript()
+end, battleAnimEnv)
+
+local _10caa7=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(4, 4)
+	endScript()
+end, battleAnimEnv)
+
+local _10cc6f=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(0, 0)
+	setTargetPos(152, 104)
+	calcVecFromAttackerToTarget()
+	updateCharacterActionBasedOnVectorDirectionWalking()
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(2, 16)
+	resetPositionOffsetsForAttackingCharacter()
+	setTargetPos(168, 120)
+	calcVecFromAttackerToTarget()
+	updateCharacterActionBasedOnVectorDirectionWalking()
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(2, 16)
+	resetPositionOffsetsForAttackingCharacter()
+	setAttackerSprite(0, 0)
+	attackerAction(35)
+	endScript()
+end, battleAnimEnv)
+
+local _10cc94=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(0, 0)
+	setTargetPos(184, 96)
+	calcVecFromAttackerToTarget()
+	updateCharacterActionBasedOnVectorDirectionWalking()
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(2, 16)
+	resetPositionOffsetsForAttackingCharacter()
+	setTargetPos(160, 72)
+	calcVecFromAttackerToTarget()
+	updateCharacterActionBasedOnVectorDirectionWalking()
+	repeat
+		showFrame(31)
+	until moveCharAlongVecUntil(2, 16)
+	resetPositionOffsetsForAttackingCharacter()
+	setAttackerSprite(0, 0)
+	attackerAction(35)
+	endScript()
+end, battleAnimEnv)
+
+local _10cce5=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(53, 53)
+	endScript()
+end, battleAnimEnv)
+
+local _10cceb=setfenv(||do
+	setSpeedAndAlign(0, 224)
 	setAttackerSprite(5, 5)
-end
+	endScript()
+end, battleAnimEnv)
+
+local _10cd51=setfenv(||do
+	for i=1,5 do
+		move(currentEnt, 7, 32)
+	end--for
+	move(currentEnt, 4, 32)
+	move(currentEnt, 4, 24)
+	updateSpriteLayerPriorityBasedOnTarget()
+	setThreadLayer(1)
+	for i=1,10 do
+		move(currentEnt, 0, 16)
+		showFrame(0)
+	end--for
+	playSound(0x3d)
+	setAnimSpeed(5)
+	showFrame(1)
+	showFrame(2)
+	showFrame(3)
+	showFrame(4)
+	showFrame(5)
+	showFrame(6)
+	showFrame(7)
+	showFrame(8)
+	showFrame(9)
+	endScript()
+end, battleAnimEnv)
+
+local _10cd72=setfenv(||do
+	setSpeedAndAlign(0, 32)
+	setFixedDrawOrder(1)
+	playSound(0x01)
+	updateSpriteLayerPriorityBasedOnTarget()
+	setThreadLayer(1)
+	setAttackerSprite(7, 7)
+	changeSprite2PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
+	for i=1,8 do
+		changeSprite2PaletteSub{func='sub', intensity=0x04, red=true, green=true, blue=true}
+		rotatePalette(13335)
+		showFrame(0)
+	end
+	for i=1,16 do
+		rotatePalette(13335)
+		showFrame(0)
+	end
+	for i=1,8 do
+		changeSprite2PaletteSub{func='add', intensity=0x04, red=true, green=true, blue=true}
+		rotatePalette(13335)
+		showFrame(0)
+	end
+	setAttackerSprite(0, 0)
+	endScript()
+end, battleAnimEnv)
 
 battleEvents[30]=||do
 	openDialog()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(176, 96)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -6301,7 +6759,7 @@ battleEvents[30]=||do
 		endScript()
 	end)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setTargetPos(64, 96)
 		calcVecFromAttackerToTarget()
 		updateCharacterActionBasedOnVectorDirectionWalking()
@@ -6315,7 +6773,7 @@ battleEvents[30]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(80, 96)
 		calcVecFromAttackerToTarget()
@@ -6330,7 +6788,7 @@ battleEvents[30]=||do
 	dialogBottom("GESTAHL:\nKefka! Are you nuts?![PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		_10c0de()
 		setAttackerSprite(5, 5)
@@ -6340,7 +6798,7 @@ battleEvents[30]=||do
 	dialogBottom("KEFKA:\nNuts…?![PAUSE]\nEmperor! Don't disturb me![PAUSE]\nI'm showing them the\nmeaning of power![PAUSE]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		_10c0de()
 		setAttackerSprite(53, 53)
@@ -6354,7 +6812,7 @@ battleEvents[30]=||do
 	dialogBottom("GESTAHL:\nNow relax……[PAUSE]I'm simply going\nto put you to sleep with the\nvery power you unleashed……[PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(35)
 		endScript()
@@ -6370,7 +6828,7 @@ battleEvents[30]=||do
 	dialogBottom("GESTAHL:\nVery well. [PAUSE]It is only fitting\nthat you go to sleep laughing![PAUSE]")
 	dialogTop("Fire 3!!![SLEEP 1]")
 	resetAnim()
-	battleAnim(17, 0, 129)
+	runBattleAnim(17, 0, 129)
 	charAnim(0, 1, _10cd72)
 	charAnim(1, 1, _10ca36)
 	execAnim()
@@ -6380,7 +6838,7 @@ battleEvents[30]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(32)
 		endScript()
@@ -6392,7 +6850,7 @@ battleEvents[30]=||do
 	execAnim()
 	dialogTop("Flare!!![SLEEP 1]")
 	resetAnim()
-	battleAnim(17, 0, 129)
+	runBattleAnim(17, 0, 129)
 	charAnim(0, 1, _10cd72)
 	charAnim(1, 1, _10ca36)
 	execAnim()
@@ -6402,7 +6860,7 @@ battleEvents[30]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(33)
 		endScript()
@@ -6412,7 +6870,7 @@ battleEvents[30]=||do
 	resetAnim()
 	charAnim(0, 0, _10cc6f)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(2, 2)
 		_10c0de()
 		_10c0de()
@@ -6423,7 +6881,7 @@ battleEvents[30]=||do
 	dialogBottom("GESTAHL:\nN……noooo!![PAUSE]\nWhy isn't my magic working?![PAUSE]")
 	dialogTop("Merton!!![SLEEP 1]")
 	resetAnim()
-	battleAnim(17, 0, 129)
+	runBattleAnim(17, 0, 129)
 	charAnim(0, 0, _10cc94)
 	charAnim(1, 1, _10cd72)
 	charAnim(2, 1, _10ca36)
@@ -6438,7 +6896,7 @@ battleEvents[30]=||do
 	resetAnim()
 	charAnim(0, 0, _10cc94)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(128, 88)
 		calcVecFromAttackerToTarget()
@@ -6456,7 +6914,7 @@ battleEvents[30]=||do
 	dialogBottom("GESTAHL:\nK……Kefka!!!!![PAUSE]\nH……how…?![PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(144, 88)
 		calcVecFromAttackerToTarget()
@@ -6471,7 +6929,7 @@ battleEvents[30]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		for i=1,32 do
 			setAttackerSprite(5, 5)
 			showFrame(31)
@@ -6487,7 +6945,7 @@ battleEvents[30]=||do
 	resetAnim()
 	charAnim(0, 0, _10caa7)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(25, 25)
 		setTargetPos(80, 96)
 		calcVecFromAttackerToTarget()
@@ -6510,7 +6968,7 @@ battleEvents[30]=||do
 	dialogBottom("GESTAHL:\n…………!!![PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(55, 55)
 		endScript()
 	end)
@@ -6518,7 +6976,7 @@ battleEvents[30]=||do
 	dialogBottom("KEFKA:\nAnd now, Statues!\nYou've shown me a sign! [PAUSE]\nIt is time you show this old\nman your true power![PAUSE]")
 	resetAnim()
 	charAnim(0, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(112, 96)
 		calcVecFromAttackerToTarget()
@@ -6534,16 +6992,16 @@ battleEvents[30]=||do
 	dialogBottom("GESTAHL:\nNo! Kefka!![PAUSE]\nDon't do something stupid……[PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(7, 7)
 		endScript()
 	end)
 	execAnim()
 	dialogBottom("KEFKA:\nI command you, Statues!!![SLEEP 1]")
 	resetAnim()
-	battleAnim(16, 0, 1)
+	runBattleAnim(16, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 0)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 0)
 		moveThreadToThisThreadPos(1)
 		move(currentEnt, 4, 16)
 		move(currentEnt, 6, 32)
@@ -6553,7 +7011,7 @@ battleEvents[30]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(160, 112)
 		calcVecFromAttackerToTarget()
@@ -6576,7 +7034,7 @@ battleEvents[30]=||do
 		endScript()
 	end)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(144, 120)
 		calcVecFromAttackerToTarget()
@@ -6601,9 +7059,9 @@ battleEvents[30]=||do
 	execAnim()
 	dialogBottom("KEFKA:\nI……incredible![PAUSE]")
 	resetAnim()
-	battleAnim(16, 0, 1)
+	runBattleAnim(16, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 0)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 0)
 		showFrame(0)
 		moveThreadToThisThreadPos(1)
 		move(currentEnt, 4, 32)
@@ -6615,7 +7073,7 @@ battleEvents[30]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setAttackerSprite(28, 28)
 		setTargetPos(144, 80)
@@ -6641,7 +7099,7 @@ battleEvents[30]=||do
 		endScript()
 	end)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(25, 25)
 		setTargetPos(80, 120)
 		calcVecFromAttackerToTarget()
@@ -6664,7 +7122,7 @@ battleEvents[30]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setAttackerSprite(53, 53)
 		_10c0de()
@@ -6677,9 +7135,9 @@ battleEvents[30]=||do
 	execAnim()
 	dialogBottom("KEFKA:\nYou're way off!!!![PAUSE]\nWhere're you aiming?![PAUSE]")
 	resetAnim()
-	battleAnim(16, 0, 1)
+	runBattleAnim(16, 0, 1)
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 0)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 0)
 		showFrame(0)
 		moveThreadToThisThreadPos(1)
 		move(currentEnt, 4, 32)
@@ -6689,7 +7147,7 @@ battleEvents[30]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,32 do
 			setAttackerSprite(28, 28)
@@ -6707,7 +7165,7 @@ battleEvents[30]=||do
 	execAnim()
 	dialogBottom("KEFKA:\nWhoa! More to the right![PAUSE]")
 	resetAnim()
-	battleAnim(16, 0, 1)
+	runBattleAnim(16, 0, 1)
 	charAnim(0, 0, ||do
 		showFrame(0)
 		showFrame(0)
@@ -6723,7 +7181,7 @@ battleEvents[30]=||do
 		return _10cd51()
 	end)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(40, 96)
 		calcVecFromAttackerToTarget()
@@ -6754,7 +7212,7 @@ battleEvents[30]=||do
 	execAnim()
 	dialogBottom("KEFKA:\nRun! Run![PAUSE]\nOr you'll be well done![PAUSE]")
 	resetAnim()
-	battleAnim(16, 0, 1)
+	runBattleAnim(16, 0, 1)
 	charAnim(0, 0, ||do
 		showFrame(0)
 		showFrame(0)
@@ -6794,7 +7252,7 @@ battleEvents[30]=||do
 		endScript()
 	end)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(128, 96)
 		calcVecFromAttackerToTarget()
@@ -6817,7 +7275,7 @@ battleEvents[30]=||do
 	dialogBottom("KEFKA:\nYES!!![SLEEP 1]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(144, 96)
 		calcVecFromAttackerToTarget()
@@ -6838,7 +7296,7 @@ battleEvents[30]=||do
 	resetAnim()
 	charAnim(0, 0, _10caa7)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(25, 25)
 		setTargetPos(112, 96)
 		calcVecFromAttackerToTarget()
@@ -6853,7 +7311,7 @@ battleEvents[30]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(128, 96)
 		calcVecFromAttackerToTarget()
@@ -6873,7 +7331,7 @@ battleEvents[30]=||do
 	resetAnim()
 	charAnim(0, 0, _10caa7)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(25, 25)
 		setTargetPos(96, 96)
 		calcVecFromAttackerToTarget()
@@ -6892,13 +7350,13 @@ battleEvents[30]=||do
 	dialogBottom("KEFKA:\nPoor old……[PAUSE]\nOh well, what a worthless\nexcuse of an Emperor!![PAUSE]")
 	resetAnim()
 	charAnim(0, 0, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		attackerAction(35)
 		endScript()
 	end)
 	charAnim(1, 1, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		disableBattleMenu()
 		for i=1,16 do
 			decrScreenBrightness()
@@ -6914,202 +7372,49 @@ battleEvents[30]=||do
 	endScript()
 end
 
-_10ca0d=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(28, 28)
-	endScript()
-end
-
-_10ca36=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(52, 52)
-	endScript()
-end
-
-_10ca3c=||do
-	setSpeedAndAlign(0, 224)
-	for i=1,32 do
-		setAttackerSprite(53, 53)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-	end
-	endScript()
-end
-
-_10ca56=||do
-	setSpeedAndAlign(0, 224)
-	for i=1,32 do
-		setAttackerSprite(2, 2)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-		showFrame(31)
-	end
-	endScript()
-end
-
-_10caa7=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(4, 4)
-	endScript()
-end
-
-_10cc6f=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(0, 0)
-	setTargetPos(152, 104)
-	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionWalking()
-	repeat
-		showFrame(31)
-	until moveCharAlongVecUntil(2, 16)
-	resetPositionOffsetsForAttackingCharacter()
-	setTargetPos(168, 120)
-	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionWalking()
-	repeat
-		showFrame(31)
-	until moveCharAlongVecUntil(2, 16)
-	resetPositionOffsetsForAttackingCharacter()
-	setAttackerSprite(0, 0)
-	attackerAction(35)
-	endScript()
-end
-
-_10cc94=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(0, 0)
-	setTargetPos(184, 96)
-	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionWalking()
-	repeat
-		showFrame(31)
-	until moveCharAlongVecUntil(2, 16)
-	resetPositionOffsetsForAttackingCharacter()
-	setTargetPos(160, 72)
-	calcVecFromAttackerToTarget()
-	updateCharacterActionBasedOnVectorDirectionWalking()
-	repeat
-		showFrame(31)
-	until moveCharAlongVecUntil(2, 16)
-	resetPositionOffsetsForAttackingCharacter()
-	setAttackerSprite(0, 0)
-	attackerAction(35)
-	endScript()
-end
-
-_10cce5=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(53, 53)
-	endScript()
-end
-
-_10cceb=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(5, 5)
-	endScript()
-end
-
-_10cd51=||do
-	for i=1,5 do
-		move(currentEnt, 7, 32)
-	end--for
-	move(currentEnt, 4, 32)
-	move(currentEnt, 4, 24)
-	updateSpriteLayerPriorityBasedOnTarget()
-	setThreadLayer(1)
-	for i=1,10 do
-		move(currentEnt, 0, 16)
-		showFrame(0)
-	end--for
-	playSound(0x3d)
-	setAnimSpeed(5)
-	showFrame(1)
-	showFrame(2)
-	showFrame(3)
-	showFrame(4)
-	showFrame(5)
-	showFrame(6)
-	showFrame(7)
-	showFrame(8)
-	showFrame(9)
-	endScript()
-end
-
-_10cd72=||do
-	setSpeedAndAlign(0, 32)
-	setFixedDrawOrder(1)
-	playSound(0x01)
-	updateSpriteLayerPriorityBasedOnTarget()
-	setThreadLayer(1)
-	setAttackerSprite(7, 7)
-	changeSprite2PaletteSubAbs{intensity=0x1f, red=true, green=true, blue=true}
-	for i=1,8 do
-		changeSprite2PaletteSub{func='sub', intensity=0x04, red=true, green=true, blue=true}
-		rotatePalette(13335)
-		showFrame(0)
-	end
-	for i=1,16 do
-		rotatePalette(13335)
-		showFrame(0)
-	end
-	for i=1,8 do
-		changeSprite2PaletteSub{func='add', intensity=0x04, red=true, green=true, blue=true}
-		rotatePalette(13335)
-		showFrame(0)
-	end
-	setAttackerSprite(0, 0)
-	endScript()
-end
-
 battleEvents[29]=||do
 	openDialog()
 	dialogBottom("KEFKA:\nYeouch!![PAUSE]")
 	charAnim(0, 41, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		for i=1,3 do
 			setAttackerSprite(28, 28)
-			move(attacker, 6, 0x04)
+			move(ctx().attacker, 6, 0x04)
 			showFrame(31)
-			move(attacker, 6, 0x03)
+			move(ctx().attacker, 6, 0x03)
 			showFrame(31)
-			move(attacker, 6, 0x03)
+			move(ctx().attacker, 6, 0x03)
 			showFrame(31)
-			move(attacker, 6, 0x03)
+			move(ctx().attacker, 6, 0x03)
 			showFrame(31)
-			move(attacker, 6, 0x02)
+			move(ctx().attacker, 6, 0x02)
 			showFrame(31)
-			move(attacker, 6, 0x02)
+			move(ctx().attacker, 6, 0x02)
 			showFrame(31)
-			move(attacker, 6, 0x01)
+			move(ctx().attacker, 6, 0x01)
 			showFrame(31)
-			move(attacker, 6, 0x01)
+			move(ctx().attacker, 6, 0x01)
 			showFrame(31)
-			move(attacker, 6, 0x01)
+			move(ctx().attacker, 6, 0x01)
 			showFrame(31)
-			move(attacker, 1, 0x01)
+			move(ctx().attacker, 1, 0x01)
 			showFrame(31)
-			move(attacker, 1, 0x01)
+			move(ctx().attacker, 1, 0x01)
 			showFrame(31)
-			move(attacker, 1, 0x01)
+			move(ctx().attacker, 1, 0x01)
 			showFrame(31)
-			move(attacker, 1, 0x02)
+			move(ctx().attacker, 1, 0x02)
 			showFrame(31)
-			move(attacker, 1, 0x02)
+			move(ctx().attacker, 1, 0x02)
 			showFrame(31)
-			move(attacker, 1, 0x03)
+			move(ctx().attacker, 1, 0x03)
 			showFrame(31)
-			move(attacker, 1, 0x03)
+			move(ctx().attacker, 1, 0x03)
 			showFrame(31)
-			move(attacker, 1, 0x03)
+			move(ctx().attacker, 1, 0x03)
 			showFrame(31)
-			move(attacker, 1, 0x04)
+			move(ctx().attacker, 1, 0x04)
 		end
 		setAttackerSprite(5, 5)
 	end)
@@ -7117,7 +7422,7 @@ battleEvents[29]=||do
 	dialogBottom("[SABIN]:\nKefka! [PAUSE]Wait!!![PAUSE][END]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		setTargetPos(144, 96)
 		calcVecFromAttackerToTarget()
@@ -7137,7 +7442,7 @@ battleEvents[29]=||do
 		endScript()
 	end)
 	charAnim(1, 41, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		setAttackerSprite(0, 0)
 		for i=1,7 do
 			setAnimSpeed(9)
@@ -7154,23 +7459,23 @@ battleEvents[29]=||do
 	dialogBottom("KEFKA:\n“Wait,” he says……[PAUSE]\nDo I look like a waiter?[PAUSE]")
 	resetAnim()
 	charAnim(0, 5, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		attackerAction(4)
 		for i=1,81 do
-			move(attacker, 3, 0x02)
+			move(ctx().attacker, 3, 0x02)
 			showFrame(31)
 		end
 		endScript()
 	end)
 	charAnim(1, 41, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		attackerAction(3)
 		for i=1,81 do
-			move(attacker, 4, 0x02)
+			move(ctx().attacker, 4, 0x02)
 			showFrame(31)
 		end
 		endScript()
@@ -7178,18 +7483,18 @@ battleEvents[29]=||do
 	execAnim()
 	resetAnim()
 	charAnim(0, 3, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		saveAttackingCharacterPosition()
 		setAttackerSprite(0, 0)
 		attackerAction(4)
 		for i=1,100 do
-			move(attacker, 3, 0x03)
+			move(ctx().attacker, 3, 0x03)
 			showFrame(31)
 		end
 		endScript()
 	end)
 	charAnim(1, 41, ||do
-		setSpeedAndAlign(0, 224)
+		-- OOPS shouldn't decode this first for battle-events->anim --setSpeedAndAlign(0, 224)
 		disableBattleMenu()
 		for i=1,16 do
 			decrScreenBrightness()
@@ -7202,6 +7507,15 @@ battleEvents[29]=||do
 	closeDialog()
 	endScript()
 end
+
+local _10cee1=setfenv(||do
+	setSpeedAndAlign(0, 224)
+	setAttackerSprite(0, 0)
+	playSound(0xcd)
+	setAttackerSprite(0, 0)
+	showFrame(31)
+	setAttackerSprite(0, 0)
+end, battleAnimEnv)
 
 battleEvents[32]=||do
 	openDialog()
@@ -7254,14 +7568,26 @@ battleEvents[32]=||do
 	endScript()
 end
 
-_10cee1=||do
-	setSpeedAndAlign(0, 224)
-	setAttackerSprite(0, 0)
-	playSound(0xcd)
-	setAttackerSprite(0, 0)
+local _10cf24=setfenv(||do
+	setSpeedAndAlign(48, 32)
+
+	setAttackerSprite(23, 7)
+	showFrame(31)
+	setAttackerSprite(55, 24)
+	showFrame(31)
+	setAttackerSprite(24, 55)
+	showFrame(31)
+	setAttackerSprite(7, 23)
 	showFrame(31)
 	setAttackerSprite(0, 0)
-end
+	setAnimSpeed(2)
+
+	attackerAction(21)
+end, battleAnimEnv)
+
+local _10cf42=setfenv(||do
+	setSpeedAndAlign(0, 32)
+end, battleAnimEnv)
 
 battleEvents[1]=battleEvent3:=||do
 	resetAnim()
@@ -7293,29 +7619,6 @@ battleEvents[1]=battleEvent3:=||do
 	)
 	execAnim()
 	endScript()
-end
-
-_10cf24=||do
-	setSpeedAndAlign(48, 32)
-	_10cf2c()
-	attackerAction(21)
-end
-
-_10cf2c=||do
-	setAttackerSprite(23, 7)
-	showFrame(31)
-	setAttackerSprite(55, 24)
-	showFrame(31)
-	setAttackerSprite(24, 55)
-	showFrame(31)
-	setAttackerSprite(7, 23)
-	showFrame(31)
-	setAttackerSprite(0, 0)
-	setAnimSpeed(2)
-end
-
-_10cf42=||do
-	setSpeedAndAlign(0, 32)
 end
 
 battleEvents[31]=||do

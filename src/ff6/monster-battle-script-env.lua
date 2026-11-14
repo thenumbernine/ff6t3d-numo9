@@ -426,7 +426,7 @@ playSound=||do end
 battleIndex = {}
 
 -- do they all use the same number codes?
-local getTargetIter=|...|do
+getTargetIter=|...|do
 	local args = table.pack(...)
 	local battle = ctx()!.battle
 	local ent = ctx()!.currentEnt

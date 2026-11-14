@@ -416,7 +416,7 @@ local class = require 'ext.class'
 local range = require 'ext.range'
 local join = require 'util'.join
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
-local battleAnimEffects = require 'battleeffect'
+local battleAnimEffects = require 'battleanimeffects'
 local battleAnimEnv = require 'ff6.battleanim-env'
 
 local BattleAnim = class()

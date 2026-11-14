@@ -267,7 +267,7 @@ local makeFlagSection = require 'dbgen'.makeFlagSection
 local buildRangeFromTargetingFlags = require 'dbgen'.buildRangeFromTargetingFlags
 local Item = require 'item'
 -- items goes after charstats...
-local battleAnimEffects = require 'battleeffect'
+local battleAnimEffects = require 'battleanimeffects'
 local battleAnims = require 'battleanims'
 
 --[[

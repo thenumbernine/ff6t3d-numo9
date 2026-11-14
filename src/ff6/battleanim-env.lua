@@ -566,5 +566,7 @@ rotateTriangle3D=||do end
 targetSetVisible=|tf|do end
 magitekAction=|a,b,c|do end
 disableRunFromBattle=||do end
+cmd_c7_10=||do end
+cmd_c7_0d=||do end
 
 return env
