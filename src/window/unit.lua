@@ -146,6 +146,16 @@ UnitWindow.refresh = |:|do
 
 	lines:insert{
 		text = 'Learn',
+		disabled = ||do
+			for _,job in ipairs(jobs) do
+				if ent.jobInfo[job.name]
+				and ent.jobInfo[job.name].unlocked
+				then
+					return false
+				end
+			end
+			return true
+		end,
 		onSelect = ||do
 			local first = true
 			local jobWin

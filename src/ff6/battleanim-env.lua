@@ -320,6 +320,28 @@ setTargetSprite=|l,r|do
 	ctx().target?.seq = 'frame'..l
 end
 
+attackHit=||ctx().isHit
+
+-- 'monster' or 'target' ?
+-- 1 = horz, 2 = vert
+setMonsterFlip=|flipFlags|do
+	local target = ctx().target
+	if not target then return end
+	target.spriteScale.x = 1 - 2 * (flipFlags & 1)
+	target.spriteScale.y = 1 - 2 * ((flipFlags >> 1) & 1)
+end
+
+moveCircleToThreadPos=||do end
+moveCircleToAttackingCharacter=||do end
+moveCircleToTarget=||do end
+setCircleShape=|arg|do end
+circleReset=||do end
+circleSeProps=|x,y,dr,rmax,p,q|do end
+circleMoveAndResize=|dx,dy,dr|do end
+circleUpdate=||do end
+circleMoveToAttacker=||do end
+circleMove=|dx,dy|do end
+
 use8x8BG1Tiles=||do end
 quadraSlamSlice=||do end
 clearPosOffset=||do end
@@ -341,8 +363,6 @@ randomizeVectorAngle=||do end
 polarInit=||do end
 makeTargetImp=||do end
 makeTargetVanish=||do end
-moveCircleToThreadPos=||do end
-circleReset=||do end
 updateSpriteLayerPriorityBasedOnTarget=||do end
 loadSketchedMonsterPalette=||do end
 sketch=||do end
@@ -403,7 +423,6 @@ rpolarity=|arg|do end
 quasar=||do end
 bg1ScrollGoner=||do end
 set_BG34_window_mask=|arg|do end
-setCircleShape=|arg|do end
 setWindow2Size=|arg|do end
 mindBlast=|arg|do end
 updateVecWave=||do end
@@ -425,7 +444,6 @@ disableBattleMenu=||do end
 updateWindowHDMA=||do end
 alignBG3VScroll=||do end
 restoreCharPals=||do end
-attackHit=||do end
 setDiceGraphics=|arg|do end
 superball=|x,y,z|do end
 seize=|arg|do end
@@ -465,18 +483,12 @@ moveIfBlockFlipped=|x|do end
 flipTargetDir=|i,j|do end
 hflipAnim=|i|do end
 rotatePalette=|arg|do end
-circleSeProps=|x,y,dr,rmax,p,q|do end
-circleMoveAndResize=|dx,dy,dr|do end
-circleUpdate=||do end
-circleMoveToAttacker=||do end
-circleMove=|dx,dy|do end
 initScrollWave=|x,y|do end
 setScrollHDMA=|i,j|do end
 updateScrollWave=|x|do end
 setThreadVisible=|bg,visible|do end
 setMosaic=|arg|do end
 unpauseLayer=|layer|do end
-moveCircleToTarget=||do end
 moveThreadToThisThreadPos=|i|do end
 quadraSlamSlice=||do end
 setAttackingCharacterDirectionToFace=|dir|do end
@@ -527,7 +539,6 @@ changeMonsterPaletteSub=|arg|do end
 setAllObjsSpriteData=|arg|do end
 setFixedDrawOrder=|arg|do end
 setTargetPos=|x,y|do end
-moveCircleToAttackingCharacter=||do end
 scrollBG=|x,y|do end
 fireDanceUpdate=|arg|do end
 bumRushUpdate=|x,y,destOfs|do end
@@ -554,5 +565,6 @@ rotateTriangle2D=||do end
 rotateTriangle3D=||do end
 targetSetVisible=|tf|do end
 magitekAction=|a,b,c|do end
+disableRunFromBattle=||do end
 
 return env

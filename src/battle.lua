@@ -1396,6 +1396,7 @@ Battle.castSpellNow = |:,skillInst|do
 			skillInst.client,
 			skillInst.ent,
 			skillInst.ent	-- target?
+			--attackHit() value here ... what for init?
 		)
 	end
 
@@ -1431,12 +1432,13 @@ Battle.castSpellNow = |:,skillInst|do
 			client:fork(||
 				spell:runAnim{
 					client = client,
-					ent = ent,			-- who cast it
-					--tile = skillInst.tile,			-- tile that is targeted ... same as targetPos?  even when targetEnt is standing off the tile?
-					targetPos = skillInst.tile,	-- has since been updated on function call
+					ent = ent,						-- who cast it
+					--tile = skillInst.tile,		-- tile that is targeted ... same as targetPos?  even when targetEnt is standing off the tile?
+					targetPos = skillInst.tile,		-- has since been updated on function call
 					targetEnt = skillInst.target,	-- optional, for when we track ents
-					tiles = tiles,			-- action area tiles
-					hitEnts = hitEnts,		-- hit ents in the area tiles
+					tiles = tiles,					-- action area tiles
+					targetedEnts = targetedEnts,	-- all ents targeted.
+					hitEnts = hitEnts,				-- hit ents in the area tiles (subset of targetedEnts)
 				}
 			)
 		):unpack())
@@ -1727,7 +1729,8 @@ Battle.useItemOnTile = |:, skillInst| do
 						skillInst.item.useBattleAnim:run(
 							client,
 							skillInst.ent,
-							hitEnt
+							hitEnt,
+							true
 						)
 						sleep(.5)
 					end
@@ -1756,7 +1759,7 @@ end
 
 -- hack for testing
 local battleAnimThreads
-testBattleAnim=|i|do
+testBattleAnim=|i, isHit|do
 	local client = require'ff6.gamestate'!.client
 	if battleAnimThreads then
 		for _,th in ipairs(battleAnimThreads) do
@@ -1767,7 +1770,7 @@ testBattleAnim=|i|do
 	battleAnimThreads = battle.ents:mapi(|e|
 		client:fork(||do
 			while true do
-				battleAnim:run(client, e, e)
+				battleAnim:run(client, e, e, isHit)
 				sleep(.5)
 			end
 		end)

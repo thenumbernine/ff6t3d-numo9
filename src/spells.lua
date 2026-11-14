@@ -73,12 +73,13 @@ args:
 	targetPos = standPos of tile it was cast on ... "tile" in Battle/Skill functions
 	targetEnt = if it was entity tracking ... "target" in Battle/Skill functions (rename one?)
 	tiles = positions of all tiles in the area of where it was cast on
+	targetedEnts
 	hitEnts = list of entities hit on those tiles
 --]]
 Spell.runAnim=|:, args|do
 	if not self.battleAnim then return end
 
-	for _,hitEnt in ipairs(args.hitEnts) do
+	for _,target in ipairs(args.targetedEnts) do
 		-- do spell animation
 		-- TODO how to get spell battle animation
 		-- TODO link spells to their anim data beforehand?
@@ -86,7 +87,8 @@ Spell.runAnim=|:, args|do
 		self.battleAnim:run(
 			args.client,
 			args.ent,
-			hitEnt
+			target,
+			not not args.hitEnts:findi(target)
 		)
 
 		-- wait half a second or so between animations per ent

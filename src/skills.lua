@@ -871,10 +871,12 @@ skills:insert(Skill:subclass{
 							self.client,
 							self.ent,
 							defender
+							-- isHit?
 						)
 					end
 
-					if calc:physAttackWithWeapon(defender, self.ent, self.item) then
+					local isHit = calc:physAttackWithWeapon(defender, self.ent, self.item)
+					if isHit then
 						hitEnts:insert(defender)
 					end
 				end
@@ -949,6 +951,7 @@ skills:insert(Skill:subclass{
 							self.client,
 							self.ent,
 							targetEnt
+							-- isHit ?
 						)
 					end
 

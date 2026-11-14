@@ -8,7 +8,7 @@ local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local dataBlobIndexForName = require 'blobs'.dataBlobIndexForName
 local battleAnimEnv = require 'ff6.battleanim-env'
-local battleAnimFuncs = require 'ff6.battleanim-script'
+local battleAnim = require 'ff6.battleanim'
 
 local battleAnimPalBaseIndex = paletteBlobIndexForName!['Battle Animations #1']
 
@@ -4339,7 +4339,7 @@ end
 -- doesn't block, just returns threads.
 BattleAnimEffect.run = |:,
 	noScript, palette, layer,
-	client, ent, target
+	client, ent, target, isHit
 |do
 	local cb = self!.script
 	if noScript then
@@ -4407,6 +4407,7 @@ assert.le(0, palette, 'palette')
 			attacker = ent,
 			-- oh wait is this the animated sprite itself?
 			ent = ent,
+			isHit = isHit,
 
 			threadIndex = threadIndex,
 			attackerIndex = 0,
@@ -4472,7 +4473,7 @@ local battleAnimEffects = range(0,numBattleAnimEffects-1):mapi(|effectIndex|do
 		frames = battleAnimEffectFrameInfo[effectIndex],
 		width = width,
 		height = height,
-		script = battleAnimFuncs![effectIndex],
+		script = battleAnim![effectIndex],
 	}, effectIndex
 end)
 

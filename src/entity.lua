@@ -97,12 +97,8 @@ Entity.init = |:,args| do
 	self.spriteHeight = args.spriteHeight or self.spriteHeight
 	self.palette = args.palette or self.palette
 	self.paletteOffset = args.paletteOffset or self.paletteOffset
-	if args.spriteScale then
-		self.spriteScale = vec2(args.spriteScale)
-	end
-	if args.billboardOfs then
-		self.billboardOfs = vec2(args.billboardOfs)
-	end
+	self.spriteScale = vec2(args.spriteScale or self.spriteScale)
+	self.billboardOfs = vec2(args.billboardOfs or self.billboardOfs)
 	self.hflip = args.hflip	-- TODO use spriteScale?  spriteScale is for vertexes, hflip is for tile orientation
 
 	self.billboardYaw = args.billboardYaw or self.billboardYaw

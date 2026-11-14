@@ -1,9 +1,10 @@
 local battleAnimEnv = require 'ff6.battleanim-env'
 
+-- hidden ... or should I just write all globals back to battleAnimEnv?
 local env = setmetatable({}, {__index=battleAnimEnv})
 setfenv(1, env)
 
-BattleAnimEffect = {}
+local BattleAnimEffect = {}
 
 -- equivalent of ../../../other/everything8215-ff6/src/btlgfx/attack_anim_script.asm
 
@@ -9424,48 +9425,43 @@ BattleAnimEffect[350]=||do
 	end
 	setThreadSpriteTilePriorityTo(3)
 	move(ctx().ent, 3, 32)
-	_103bfc()
-	_103bfc()
-	_103bfc()
-	_103bfc()
-	_103bfc()
-	endScript()
-end
-_103bfc=||do
-	if ctx().threadIndex == 0
-	or ctx().threadIndex == 3
-	then
-		moveRandomly(63, 0)
-		for i=1,10 do
-			move(ctx().ent, 6, 16)
-			showFrame(0)
-		end
-		for i=1,10 do
-			move(ctx().ent, 1, 16)
-		end
-	elseif ctx().threadIndex == 1
-	or ctx().threadIndex == 4
-	then
-		moveRandomly(63, 0)
-		for i=1,10 do
-			move(ctx().ent, 6, 16)
-			showFrame(1)
-		end
-		for i=1,10 do
-			move(ctx().ent, 1, 16)
-		end
-	elseif ctx().threadIndex == 2
-	or ctx().threadIndex == 5
-	then
-		moveRandomly(63, 0)
-		for i=1,10 do
-			move(ctx().ent, 6, 16)
-			showFrame(2)
-		end
-		for i=1,10 do
-			move(ctx().ent, 1, 16)
+	for j=1,5 do
+		if ctx().threadIndex == 0
+		or ctx().threadIndex == 3
+		then
+			moveRandomly(63, 0)
+			for i=1,10 do
+				move(ctx().ent, 6, 16)
+				showFrame(0)
+			end
+			for i=1,10 do
+				move(ctx().ent, 1, 16)
+			end
+		elseif ctx().threadIndex == 1
+		or ctx().threadIndex == 4
+		then
+			moveRandomly(63, 0)
+			for i=1,10 do
+				move(ctx().ent, 6, 16)
+				showFrame(1)
+			end
+			for i=1,10 do
+				move(ctx().ent, 1, 16)
+			end
+		elseif ctx().threadIndex == 2
+		or ctx().threadIndex == 5
+		then
+			moveRandomly(63, 0)
+			for i=1,10 do
+				move(ctx().ent, 6, 16)
+				showFrame(2)
+			end
+			for i=1,10 do
+				move(ctx().ent, 1, 16)
+			end
 		end
 	end
+	endScript()
 end
 -- X-fer 2
 BattleAnimEffect[351]=||do
