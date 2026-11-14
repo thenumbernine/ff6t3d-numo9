@@ -2,6 +2,9 @@ local vec3 = require 'vec.vec3'
 local Stage = require 'stage'
 local anims = require 'anims'
 local items = require 'items'
+local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
 local eventEnv = require 'ff6.event-env'
 local setMap = require 'ff6.gamestate'.setMap
 local Entity = require 'entity'
@@ -29,22 +32,59 @@ return |stageArgs|do
 
 		local _2Dto3D = |:,...|...
 		if require 'util'.mixingIn3DStages then	-- flag for using vanilla or not
+			-- try out our voxelmap world
 			if mapIndex == 0 then
-				local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
-				local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
-				local voxelmapIndexForName = require 'blobs'.voxelmapIndexForName
-				-- try out our voxelmap world
+				-- WoB
 				stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
 				stageArg.sheet = sheetBlobIndexForName!['World of Balance']
 				stageArg.palette = paletteBlobIndexForName!['World of Balance']
 				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-				stageArg.makeAutogenTilemaps = false
 				stageArg.drawBackground = Stage.drawBackground_sky
+				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
 				-- standPos's are -1 for tilemaps (NPC, Treasure) ... (cuz they have no voxels)
 				-- 	but need to be 0 for the world voxelmap
 				-- pos's are 0 for tilemaps (Door, TouchTrigger)
 				--  but need to be 1 for world voxelmap
+				_2Dto3D = |:,x,y,z| (x,y,z+2)
+			elseif mapIndex == 18 then
+				-- Narshe Intro Cliff
+				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff']
+				stageArg.sheet = sheetBlobIndexForName!['Narshe']
+				stageArg.palette = paletteBlobIndexForName!['Narshe']
+				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+				stageArg.drawBackground = Stage.drawBackground_narsheIntro
+				stageArg.makeAutogenTilemaps = false
+				stageArg.useSunlight = true
+				-- hmmm how to always map directly down to surface of voxelmap?
+				-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
+				-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
+				_2Dto3D = |:,x,y,z| (x,y-9,z+9)
+			elseif mapIndex == 19
+			or mapIndex == 20
+			or mapIndex == 30
+			then
+				-- Narshe
+				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe']
+				stageArg.sheet = sheetBlobIndexForName!['Narshe']
+				stageArg.palette = paletteBlobIndexForName!['Narshe']
+				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+				stageArg.drawBackground = Stage.drawBackground_sky
+				stageArg.makeAutogenTilemaps = false
+				stageArg.useSunlight = true
+				_2Dto3D = |:,x,y,z| (x,y,z+2)
+			elseif mapIndex == 21
+			or mapIndex == 33
+			or mapIndex == 39
+			then
+				-- Narshe North
+				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe 2']
+				stageArg.sheet = sheetBlobIndexForName!['Narshe']
+				stageArg.palette = paletteBlobIndexForName!['Narshe']
+				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+				stageArg.drawBackground = Stage.drawBackground_sky
+				stageArg.makeAutogenTilemaps = false
+				stageArg.useSunlight = true
 				_2Dto3D = |:,x,y,z| (x,y,z+2)
 			end
 		end

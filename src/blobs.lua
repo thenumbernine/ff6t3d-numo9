@@ -808,6 +808,8 @@ local sheetBlobNameForIndex = {
 	'BattleAnimEffect173',		-- 667
 	'BattleAnimEffect174',		-- 668
 	'BattleAnimEffect175',		-- 669
+
+	'Character Menu',			-- 670 from ff6.characterMenuImages / ff6.characterMenuImageOffsets / ff6.characterMenuImageTileLayout
 }
 local sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 assert.eq(493, sheetBlobIndexForName!['generated map sheet layer=3_z=0_gfxs=14_49_14_14_gfxLayer3=11_anim=4_640'])
@@ -839,7 +841,7 @@ local paletteBlobNameForIndex = {
 	'Narshe Mines',				-- 17 .. sheet "Narshe Mines"
 	'Narshe Animations',		-- 18 .. sheet "Narshe Animations": narshe town steam, gears, windmill
 
-	'Characters #1',			-- 19 \_ sheets: "Characters #1"-8
+	'Characters #1',			-- 19 \_ sheets: "Characters #1"-8 <-> ff6.characterPaletteIndexes[]
 	'Characters #2',			-- 20 /
 
 	'Monsters #1',				-- 21
@@ -892,6 +894,9 @@ local paletteBlobNameForIndex = {
 	'generated world',			-- 66
 	'generated airship',		-- 67
 	'generated serpent trench',	-- 68
+
+	'Character Menu #1',		-- 69 from ff6.menuPortraitPalette[]
+	'Character Menu #2',		-- 70
 }
 local paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
@@ -909,19 +914,19 @@ local voxelmapNameForIndex = {
 	"World of Balance Cube Side 4",
 	"World of Balance Cube North Pole",	-- 10
 	"World of Balance Cube South Pole",
-	"Narshe",
-	"Narshe 2",
-	"Narshe Weapon Shop",
-	"Narshe Armor Shop",				-- 15
-	"Narshe Item Shop",
-	"Narshe Relic Shop",
-	"Narshe Inn",
-	"Narshe Elder's House",
-	"Narshe Treasure House",			-- 20
-	"Narshe Arvis' House",
-	"Narshe Old Man's House",
-	"Narshe Tutorial House",			-- 23
-	'Narshe Intro Cliff',
+	"Narshe",							-- 12 <-> maps #19, 20, 32
+	"Narshe 2",							-- 13 <-> maps #21, 33, 39
+	"Narshe Weapon Shop",				-- 14 <-> map #24
+	"Narshe Armor Shop",				-- 15 <-> map #25
+	"Narshe Item Shop",					-- 16 <-> map #26
+	"Narshe Relic Shop",				-- 17 <-> map #27
+	"Narshe Inn",						-- 18 <-> map #28
+	"Narshe Elder's House",				-- 19 <-> map #30
+	"Narshe Treasure House",			-- 20 <-> map #30
+	"Narshe Arvis' House",				-- 21 <-> map #30
+	"Narshe Old Man's House",			-- 22 <-> map #30
+	"Narshe Tutorial House",			-- 23 <-> maps #104, 105, 106, 107
+	'Narshe Intro Cliff',				-- 24 <-> map #18
 	"Narshe North Caves",				-- 25
 	"Narshe West Caves",				-- 26
 	"Colosseum",						-- 27
