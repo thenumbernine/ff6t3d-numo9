@@ -16,8 +16,8 @@ map.start=||do
 end
 
 map.touch[0]=map.touch[1]:=||do
-	if mapFlagGet(403) then return end
-	mapFlagSet(1350, true)
+	if eventFlagGet(403) then return end
+	eventFlagSet(1350, true)
 	createObj(16)
 	createObj(17)
 	sortObjects()
@@ -56,14 +56,14 @@ map.touch[0]=map.touch[1]:=||do
 	objSetVisible(16, false)
 	objSetSolid(16, true)
 	pixelateScreen(13)
-	mapFlagSet(403, true)
-	mapFlagSet(1350, false)
+	eventFlagSet(403, true)
+	eventFlagSet(1350, false)
 end
 
 map.touch[2]=map.touch[3]:=||do
-	if mapFlagGet(408) then return end
+	if eventFlagGet(408) then return end
 	setUserControl(true)
-	mapFlagSet(1350, true)
+	eventFlagSet(1350, true)
 	createObj(18)
 	createObj(19)
 	sortObjects()
@@ -138,8 +138,8 @@ map.touch[2]=map.touch[3]:=||do
 	objSetSolid(18, true)
 	objSetSolid(19, true)
 	pixelateScreen(13)
-	mapFlagSet(1350, false)
-	mapFlagSet(408, true)
+	eventFlagSet(1350, false)
+	eventFlagSet(408, true)
 end
 
 return map

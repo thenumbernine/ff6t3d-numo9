@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Kohlingen: Exterior (WoB)
 
 map.start=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=18, cb=|objIndex|do
 		repeat
 			objSetSpeed(objIndex, 3)
@@ -55,7 +55,7 @@ end
 
 map.npc[4]=||do
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		dialog"Hey, 'zat you, [LOCKE]?\nHave you stopped to see Rachel?"
 	else
 		dialog"You a friend of [LOCKE]'s?\nHe always stops by Rachel's house when he comes here!"
@@ -74,7 +74,7 @@ map.npc[12]=||do
 end
 
 map.npc[13]=||do
-	if mapFlagGet(77) then	-- Kohlingen_RachelFlashbackDone
+	if eventFlagGet(77) then	-- Kohlingen_RachelFlashbackDone
 		dialog"Rachel's… [PAUSE]\n…memory returned just before she passed away.[CLEAR]She said, “If a man named [LOCKE] returns, please tell him I love him…”"
 	else
 		dialog"A girl named Rachel used to live in that house.\nNow it's deserted."

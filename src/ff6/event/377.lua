@@ -17,7 +17,7 @@ local CountParty = commonEvents!.CountParty
 -- only called by map377
 local _0b2627=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		createObj(1)
 		objScript{objIndex=1, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 6, 17)
@@ -30,10 +30,10 @@ local _0b2627=||do
 			objSetDir(objIndex, 1)
 		end}
 		dialog"What happened?"
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if mapFlagGet(496) then return end
-	if not mapFlagGet(418) then
+	if eventFlagGet(496) then return end
+	if not eventFlagGet(418) then
 		createObj(2)
 		objScript{objIndex=2, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 6, 17)
@@ -46,10 +46,10 @@ local _0b2627=||do
 			objSetDir(objIndex, 1)
 		end}
 		dialog"What happened?"
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if mapFlagGet(496) then return end
-	if not mapFlagGet(420) then
+	if eventFlagGet(496) then return end
+	if not eventFlagGet(420) then
 		createObj(4)
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 6, 17)
@@ -62,10 +62,10 @@ local _0b2627=||do
 			objSetDir(objIndex, 1)
 		end}
 		dialog"What happened?"
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if mapFlagGet(496) then return end
-	if not mapFlagGet(421) then
+	if eventFlagGet(496) then return end
+	if not eventFlagGet(421) then
 		createObj(5)
 		objScript{objIndex=5, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 6, 17)
@@ -78,10 +78,10 @@ local _0b2627=||do
 			objSetDir(objIndex, 1)
 		end}
 		dialog"What happened?"
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if mapFlagGet(496) then return end
-	if not mapFlagGet(425) then
+	if eventFlagGet(496) then return end
+	if not eventFlagGet(425) then
 		createObj(9)
 		objScript{objIndex=9, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 6, 17)
@@ -100,47 +100,47 @@ end
 -- only called by map377
 local _0b26d4=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		objScript{objIndex=1, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
 			objSetDir(objIndex, 1)
 		end}
 		dialog"Then, the Empire's citizens ran off, as though they were terrified."
-		mapFlagSet(498, true)
+		eventFlagSet(498, true)
 	end
-	if mapFlagGet(498) then return end
-	if not mapFlagGet(418) then
+	if eventFlagGet(498) then return end
+	if not eventFlagGet(418) then
 		objScript{objIndex=2, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
 			objSetDir(objIndex, 1)
 		end}
 		dialog"Then, the Empire's citizens ran off, as though they were terrified."
-		mapFlagSet(498, true)
+		eventFlagSet(498, true)
 	end
-	if mapFlagGet(498) then return end
-	if not mapFlagGet(420) then
+	if eventFlagGet(498) then return end
+	if not eventFlagGet(420) then
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
 			objSetDir(objIndex, 1)
 		end}
 		dialog"Then, the Empire's citizens ran off, as though they were terrified."
-		mapFlagSet(498, true)
+		eventFlagSet(498, true)
 	end
-	if mapFlagGet(498) then return end
-	if not mapFlagGet(421) then
+	if eventFlagGet(498) then return end
+	if not eventFlagGet(421) then
 		objScript{objIndex=5, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
 			objSetDir(objIndex, 1)
 		end}
 		dialog"Then, the Empire's citizens ran off, as though they were terrified."
-		mapFlagSet(498, true)
+		eventFlagSet(498, true)
 	end
-	if mapFlagGet(498) then return end
-	if not mapFlagGet(425) then
+	if eventFlagGet(498) then return end
+	if not eventFlagGet(425) then
 		objScript{objIndex=9, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
@@ -153,47 +153,47 @@ end
 -- only called by map377
 local _0b274a=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		objScript{objIndex=1, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
 			objSetDir(objIndex, 1)
 		end}
 		dialog"Toward the capital…"
-		mapFlagSet(500, true)
+		eventFlagSet(500, true)
 	end
-	if mapFlagGet(500) then return end
-	if not mapFlagGet(418) then
+	if eventFlagGet(500) then return end
+	if not eventFlagGet(418) then
 		objScript{objIndex=2, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
 			objSetDir(objIndex, 1)
 		end}
 		dialog"Toward the capital…"
-		mapFlagSet(500, true)
+		eventFlagSet(500, true)
 	end
-	if mapFlagGet(500) then return end
-	if not mapFlagGet(420) then
+	if eventFlagGet(500) then return end
+	if not eventFlagGet(420) then
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
 			objSetDir(objIndex, 1)
 		end}
 		dialog"Toward the capital…"
-		mapFlagSet(500, true)
+		eventFlagSet(500, true)
 	end
-	if mapFlagGet(500) then return end
-	if not mapFlagGet(421) then
+	if eventFlagGet(500) then return end
+	if not eventFlagGet(421) then
 		objScript{objIndex=5, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
 			objSetDir(objIndex, 1)
 		end}
 		dialog"Toward the capital…"
-		mapFlagSet(500, true)
+		eventFlagSet(500, true)
 	end
-	if mapFlagGet(500) then return end
-	if not mapFlagGet(425) then
+	if eventFlagGet(500) then return end
+	if not eventFlagGet(425) then
 		objScript{objIndex=9, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
 			sleep(1/15)
@@ -206,31 +206,31 @@ end
 -- only called by map377
 local _0b27c0=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		deleteObj(1)
 		sortObjects()
-		mapFlagSet(502, true)
+		eventFlagSet(502, true)
 	end
-	if mapFlagGet(502) then return end
-	if not mapFlagGet(418) then
+	if eventFlagGet(502) then return end
+	if not eventFlagGet(418) then
 		deleteObj(2)
 		sortObjects()
-		mapFlagSet(502, true)
+		eventFlagSet(502, true)
 	end
-	if mapFlagGet(502) then return end
-	if not mapFlagGet(420) then
+	if eventFlagGet(502) then return end
+	if not eventFlagGet(420) then
 		deleteObj(4)
 		sortObjects()
-		mapFlagSet(502, true)
+		eventFlagSet(502, true)
 	end
-	if mapFlagGet(502) then return end
-	if not mapFlagGet(421) then
+	if eventFlagGet(502) then return end
+	if not eventFlagGet(421) then
 		deleteObj(5)
 		sortObjects()
-		mapFlagSet(502, true)
+		eventFlagSet(502, true)
 	end
-	if mapFlagGet(502) then return end
-	if not mapFlagGet(425) then
+	if eventFlagGet(502) then return end
+	if not eventFlagGet(425) then
 		deleteObj(9)
 		sortObjects()
 	end
@@ -274,8 +274,8 @@ map.npc[0]=||do
 end
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if mapFlagGet(578) then return end
-	if mapFlagGet(121) then
+	if eventFlagGet(578) then return end
+	if eventFlagGet(121) then
 		--_0b280f
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
@@ -347,12 +347,12 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		setUserControl(false)
 		PartySetSolid()
 		sleep(1/2)
-		mapFlagSet(578, true)
+		eventFlagSet(578, true)
 		setMap{mapIndex=6, dir=3, pos={0x0f, 0x06}, noFadeIn=true, async=true}
 		playSong(0)
-		mapFlagSet(460, true)
+		eventFlagSet(460, true)
 		setCharSwitchFlags(0xde)
-		if mapFlagGet(425) then
+		if eventFlagGet(425) then
 			PartySetNotSolid()
 			SetPartyForCharFlag()
 			partySetChars(9, 255, 255, 255)
@@ -393,12 +393,12 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 			PartySetSolid()
 			setScreenLocked(false)
 			partySetChars(0, 9, 255, 255)
-			if not mapFlagGet(374) then goto _0b2948 end
+			if not eventFlagGet(374) then goto _0b2948 end
 		end
 		--_0b28ea
 		setCharSwitchFlags(0xde)
-		if not mapFlagGet(425) then
-			mapFlagSet(1113, true)
+		if not eventFlagGet(425) then
+			eventFlagSet(1113, true)
 			createObj(16)
 			sortObjects()
 			objSetVisible(16, true)
@@ -437,7 +437,7 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 			sleep(1/2)
 			eventBattle{eventBattleOptionsIndex=123, background=37, noSound=true, noBlur=true}
 			spcInterrupt(0x960081)
-			mapFlagSet(1113, false)
+			eventFlagSet(1113, false)
 			PartyHideAllExceptLeaderAndGiveUserControl()
 			setUserControl(false)
 			PartySetSolid()
@@ -445,10 +445,10 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		end
 		::_0b2948::
 		fadeInSong(50, 32)
-		mapFlagSet(122, true)	-- CaveToSealedGate_AirshipCrashed
-		mapFlagSet(442, true)	-- airshipIsOnGround
-		mapFlagSet(123, true)	-- Vector_AfterEsperAttack
-		mapFlagSet(582, false)
+		eventFlagSet(122, true)	-- CaveToSealedGate_AirshipCrashed
+		eventFlagSet(442, true)	-- airshipIsOnGround
+		eventFlagSet(123, true)	-- Vector_AfterEsperAttack
+		eventFlagSet(582, false)
 		setMap{mapIndex=0, dir=3, pos={0xa0, 0xbc}, vehicle=1, async=true}
 		vehicleScript{cb=|objIndex|do
 			miniMapVisible = true
@@ -510,7 +510,7 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		sleep(1)
 		playSound(137)
 		sleep(2)
-		mapFlagSet(460, false)
+		eventFlagSet(460, false)
 		fadeOutSong(96)
 		waitForSPC(3)
 		setParentMap{mapIndex=0, dir=2, pos={83, 239}}
@@ -526,10 +526,10 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		setUserControl(true)
 		return
 	end
-	if not mapFlagGet(118) then
+	if not eventFlagGet(118) then
 		--_0b25b9
-		if mapFlagGet(437) then return end
-		mapFlagSet(458, true)
+		if eventFlagGet(437) then return end
+		eventFlagSet(458, true)
 		objEnableCollisionEvent(16, true)
 		objEnableCollisionEvent(17, true)
 		objEnableCollisionEvent(18, true)
@@ -539,14 +539,14 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		objEnableCollisionEvent(22, true)
 		objEnableCollisionEvent(23, true)
 		objEnableCollisionEvent(24, true)
-		mapFlagSet(437, true)
+		eventFlagSet(437, true)
 		return
 	end
 	CountParty()
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		--_0b2606
 		setCharSwitchFlags(0xde)
-		if mapFlagGet(416) then
+		if eventFlagGet(416) then
 			dialog"[TERRA]: I can do it…\nBut why do I feel so wretched?"
 			sleep(1/2)
 			fadeOut()
@@ -564,9 +564,9 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		return
 	end
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		--_0b2a5b
-		if mapFlagGet(370) then return end
+		if eventFlagGet(370) then return end
 		SetPartyForCharFlag()
 		PartySetNotSolid()
 		objScript{objIndex=49, cb=|objIndex|do
@@ -601,7 +601,7 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		end}
 		sleep(1)
 		PartySetSolid()
-		mapFlagSet(370, true)
+		eventFlagSet(370, true)
 		PartyHideAllExceptLeaderAndGiveUserControl()
 		return
 	end

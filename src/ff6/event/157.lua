@@ -13,7 +13,7 @@ map.npc[16] = commonEvents!.DogBark2
 
 map.start=||do
 	objSetSolid(28, false)
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 2, 1)
@@ -152,7 +152,7 @@ map.npc[7]=||do
 			fadeOutSong(128)
 			sleep(1)
 			playSong(58)
-			mapFlagSet(460, true)
+			eventFlagSet(460, true)
 
 			--_0c66f5
 			setMap{mapIndex=0, dir=0, pos={0xd5, 0x95}, vehicle=1}
@@ -195,8 +195,8 @@ map.npc[7]=||do
 			setMap{mapIndex=157, zUpper=true, dir=0, pos={0x16, 0x12}, useStartEvent=true}
 
 			playSong(42)
-			mapFlagSet(460, false)
-			mapFlagSet(443, true)
+			eventFlagSet(460, false)
+			eventFlagSet(443, true)
 			objScript{objIndex=23, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 2)
 			end}

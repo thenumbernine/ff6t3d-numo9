@@ -38,7 +38,7 @@ end
 
 -- 334, 354, 355
 M._0c17df=||do
-	if not mapFlagGet(114) or not mapFlagGet(115) or not mapFlagGet(116) then return end
+	if not eventFlagGet(114) or not eventFlagGet(115) or not eventFlagGet(116) then return end
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -88,46 +88,46 @@ end
 
 -- ending and map17 (aka KefkasTower)
 M._0ac90b=||do
-	if mapFlagGet(752) then
+	if eventFlagGet(752) then
 		createObj(0)
 	end
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		createObj(1)
 	end
-	if mapFlagGet(754) then
+	if eventFlagGet(754) then
 		createObj(2)
 	end
-	if mapFlagGet(755) then
+	if eventFlagGet(755) then
 		createObj(3)
 	end
-	if mapFlagGet(756) then
+	if eventFlagGet(756) then
 		createObj(4)
 	end
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		createObj(5)
 	end
-	if mapFlagGet(758) then
+	if eventFlagGet(758) then
 		createObj(6)
 	end
-	if mapFlagGet(759) then
+	if eventFlagGet(759) then
 		createObj(7)
 	end
-	if mapFlagGet(760) then
+	if eventFlagGet(760) then
 		createObj(8)
 	end
-	if mapFlagGet(761) then
+	if eventFlagGet(761) then
 		createObj(9)
 	end
-	if mapFlagGet(762) then
+	if eventFlagGet(762) then
 		createObj(10)
 	end
-	if mapFlagGet(763) then
+	if eventFlagGet(763) then
 		createObj(11)
 	end
-	if mapFlagGet(764) then
+	if eventFlagGet(764) then
 		createObj(12)
 	end
-	if mapFlagGet(765) then
+	if eventFlagGet(765) then
 		createObj(13)
 	end
 	return
@@ -135,46 +135,46 @@ end
 
 -- below, FinalBattleEnding, etc
 M._0ac9f3=||do
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		objSetVisible(0, true)
 	end
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		objSetVisible(1, true)
 	end
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		objSetVisible(2, true)
 	end
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		objSetVisible(3, true)
 	end
-	if mapFlagGet(420) then
+	if eventFlagGet(420) then
 		objSetVisible(4, true)
 	end
-	if mapFlagGet(421) then
+	if eventFlagGet(421) then
 		objSetVisible(5, true)
 	end
-	if mapFlagGet(422) then
+	if eventFlagGet(422) then
 		objSetVisible(6, true)
 	end
-	if mapFlagGet(423) then
+	if eventFlagGet(423) then
 		objSetVisible(7, true)
 	end
-	if mapFlagGet(424) then
+	if eventFlagGet(424) then
 		objSetVisible(8, true)
 	end
-	if mapFlagGet(425) then
+	if eventFlagGet(425) then
 		objSetVisible(9, true)
 	end
-	if mapFlagGet(426) then
+	if eventFlagGet(426) then
 		objSetVisible(10, true)
 	end
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		objSetVisible(11, true)
 	end
-	if mapFlagGet(428) then
+	if eventFlagGet(428) then
 		objSetVisible(12, true)
 	end
-	if mapFlagGet(429) then
+	if eventFlagGet(429) then
 		objSetVisible(13, true)
 	end
 	return
@@ -188,46 +188,46 @@ end
 
 -- called by FinalBattleEnding, 356, 357
 M._0ac97c=||do
-	if mapFlagGet(752) then
+	if eventFlagGet(752) then
 		deleteObj(0)
 	end
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		deleteObj(1)
 	end
-	if mapFlagGet(754) then
+	if eventFlagGet(754) then
 		deleteObj(2)
 	end
-	if mapFlagGet(755) then
+	if eventFlagGet(755) then
 		deleteObj(3)
 	end
-	if mapFlagGet(756) then
+	if eventFlagGet(756) then
 		deleteObj(4)
 	end
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		deleteObj(5)
 	end
-	if mapFlagGet(758) then
+	if eventFlagGet(758) then
 		deleteObj(6)
 	end
-	if mapFlagGet(759) then
+	if eventFlagGet(759) then
 		deleteObj(7)
 	end
-	if mapFlagGet(760) then
+	if eventFlagGet(760) then
 		deleteObj(8)
 	end
-	if mapFlagGet(761) then
+	if eventFlagGet(761) then
 		deleteObj(9)
 	end
-	if mapFlagGet(762) then
+	if eventFlagGet(762) then
 		deleteObj(10)
 	end
-	if mapFlagGet(763) then
+	if eventFlagGet(763) then
 		deleteObj(11)
 	end
-	if mapFlagGet(764) then
+	if eventFlagGet(764) then
 		deleteObj(12)
 	end
-	if mapFlagGet(765) then
+	if eventFlagGet(765) then
 		deleteObj(13)
 	end
 	return
@@ -282,55 +282,55 @@ end
 
 -- should be 4 calls below to this...
 local _0a375e=||do
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, cb=|objIndex|do
 			objSetPos(objIndex, 19, 9)
 			objAction(objIndex, 9, false)
 		end}
 	end
-	if mapFlagGet(754) then
+	if eventFlagGet(754) then
 		objScript{objIndex=2, cb=|objIndex|do
 			objSetPos(objIndex, 18, 7)
 			objAction(objIndex, 10, false)
 		end}
 	end
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetPos(objIndex, 16, 10)
 			objSetDir(objIndex, 3)
 		end}
 	end
-	if mapFlagGet(759) then
+	if eventFlagGet(759) then
 		objScript{objIndex=7, cb=|objIndex|do
 			objSetPos(objIndex, 21, 9)
 			objSetDir(objIndex, 3)
 		end}
 	end
-	if mapFlagGet(760) then
+	if eventFlagGet(760) then
 		objScript{objIndex=8, cb=|objIndex|do
 			objSetPos(objIndex, 22, 8)
 			objAction(objIndex, 9, true)
 		end}
 	end
-	if mapFlagGet(762) then
+	if eventFlagGet(762) then
 		objScript{objIndex=10, cb=|objIndex|do
 			objSetPos(objIndex, 25, 9)
 			objAction(objIndex, 9, false)
 		end}
 	end
-	if mapFlagGet(763) then
+	if eventFlagGet(763) then
 		objScript{objIndex=11, cb=|objIndex|do
 			objSetPos(objIndex, 24, 6)
 			objAction(objIndex, 9, false)
 		end}
 	end
-	if mapFlagGet(764) then
+	if eventFlagGet(764) then
 		objScript{objIndex=12, cb=|objIndex|do
 			objSetPos(objIndex, 27, 7)
 			objSetDir(objIndex, 3)
 		end}
 	end
-	if mapFlagGet(765) then
+	if eventFlagGet(765) then
 		objScript{objIndex=13, cb=|objIndex|do
 			objSetPos(objIndex, 27, 9)
 			objSetDir(objIndex, 3)
@@ -429,7 +429,7 @@ M._0a1afa=||do
 	M._0ac97c()	-- above
 	syncSPC(6)
 	cutscene("ending character 70")
-	if mapFlagGet(764) then
+	if eventFlagGet(764) then
 		showPortraitForCharacter(12)
 		setMap{mapIndex=254, zUpper=true, dir=0, pos={0x55, 0x0e}, noFadeIn=true, async=true}
 		changeMapPalette(14, 13)
@@ -727,11 +727,11 @@ M._0a1afa=||do
 		end}
 		sleep(2/4)
 		fadeOut(8)
-		if not mapFlagGet(295) then goto _0a1d4e end
+		if not eventFlagGet(295) then goto _0a1d4e end
 	end
 	--_0a1d12
 	showPortraitForCharacter(12)
-	mapFlagSet(454, true)
+	eventFlagSet(454, true)
 	setMap{mapIndex=212, zUpper=true, dir=0, pos={0x59, 0x1e}, noFadeIn=true, async=true}
 
 	-- without the wrapping do/end block, the `goto _0a1d4e` jumping over this will complain
@@ -770,14 +770,14 @@ M._0a1afa=||do
 	end
 	sleep(1)
 	fadeOut()
-	mapFlagSet(454, false)
+	eventFlagSet(454, false)
 ::_0a1d4e::
 	waitForFade()
 	objWaitFor(48)
 	M._0ac97c()	-- above
 	syncSPC(7)
 	cutscene("ending character 80")
-	if mapFlagGet(763) then
+	if eventFlagGet(763) then
 		showPortraitForCharacter(11)
 		setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0c, 0x1d}, noFadeIn=true, async=true}
 		changeMapPalette(14, 19)
@@ -1066,11 +1066,11 @@ M._0a1afa=||do
 		objScript{objIndex=11, block=true, cb=|objIndex|do
 			objEnableAnimation(objIndex)
 		end}
-		if not mapFlagGet(295) then goto _0a1f0b end
+		if not eventFlagGet(295) then goto _0a1f0b end
 	end
 	--_0a1ed5
 	showPortraitForCharacter(11)
-	mapFlagSet(454, true)
+	eventFlagSet(454, true)
 	setMap{mapIndex=213, zUpper=true, dir=0, pos={0x1a, 0x14}, noFadeIn=true, async=true}
 
 	-- without the wrapping do/end block, the `goto _0a1f0b ` jumping over this will complain
@@ -1101,7 +1101,7 @@ M._0a1afa=||do
 	end}
 	sleep(104/4)
 	fadeOut()
-	mapFlagSet(454, false)
+	eventFlagSet(454, false)
 ::_0a1f0b::
 	waitForFade()
 	objWaitFor(48)
@@ -1129,7 +1129,7 @@ M._0a1afa=||do
 		objSetPos(objIndex, 0, 8)
 		objSetSpeed(objIndex, 3)
 	end}
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		createObj(1)
 		objSetVisible(1, true)
 		objScript{objIndex=1, block=true, cb=|objIndex|do
@@ -1269,7 +1269,7 @@ M._0a1afa=||do
 	end}
 	setLayerVel(2, 0, -8, true)
 	sleep(1)
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, block=true, cb=|objIndex|do
 			objAction(objIndex, 31, false)
 			sleep(6/15)
@@ -1300,7 +1300,7 @@ M._0a1afa=||do
 			objAction(objIndex, 15, false)
 			return _0a206a(objIndex)
 		end}
-		if not mapFlagGet(295) then goto _0a2092 end
+		if not eventFlagGet(295) then goto _0a2092 end
 	end
 	--_0a2079
 	objScript{objIndex=9, block=true, cb=|objIndex|do
@@ -1336,14 +1336,14 @@ M._0a1afa=||do
 		sleep(2/15)
 		objAction(objIndex, 34, false)
 	end
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 3, 1)
 			return _0a20a8(objIndex)
 		end}
 		dialog("\nYou almost ate it trying to pick up that silly trinket! [SLEEP 12][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-		if not mapFlagGet(295) then goto _0a20c3 end
+		if not eventFlagGet(295) then goto _0a20c3 end
 	end
 	--_0a20bb
 	objScript{objIndex=9, block=true, cb=_0a20a8}
@@ -1354,7 +1354,7 @@ M._0a1afa=||do
 		objMoveDiag(objIndex, 1)
 		objMove(objIndex, 1, 4)
 	end}
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 			sleep(6/15)
@@ -1420,7 +1420,7 @@ M._0a1afa=||do
 			objMove(objIndex, 1, 6)
 		end}
 		sleep(3/4)
-		if not mapFlagGet(295) then goto _0a2154 end
+		if not eventFlagGet(295) then goto _0a2154 end
 	end
 	--_0a2127
 	shakeScreen(243)
@@ -1642,15 +1642,15 @@ M._0a1afa=||do
 	fadeOut(8)
 	waitForFade()
 	-- redundant?
-	--if not mapFlagGet(295) then goto _0a226f end
+	--if not eventFlagGet(295) then goto _0a226f end
 	--::_0a226f::
 	M._0ac97c()	-- above
 	syncSPC(10)
 	cutscene("ending character 110")
-	if not mapFlagGet(760) then
+	if not eventFlagGet(760) then
 		--_0a240e
 		showPortraitForCharacter(8)
-		mapFlagSet(454, true)
+		eventFlagSet(454, true)
 		setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 		deleteObj(21)
 
@@ -1679,7 +1679,7 @@ M._0a1afa=||do
 		end}
 		sleep(110/4)
 		fadeOut()
-		mapFlagSet(454, false)
+		eventFlagSet(454, false)
 		return _0a2446()	-- next func
 	end
 
@@ -1689,7 +1689,7 @@ M._0a1afa=||do
 	createObj(8)
 	objSetVisible(8, true)
 	M._0ac819()	-- above
-	if mapFlagGet(759) then
+	if eventFlagGet(759) then
 		createObj(7)
 		objSetVisible(7, true)
 		objScript{objIndex=7, cb=|objIndex|do
@@ -1793,7 +1793,7 @@ M._0a1afa=||do
 		sleep(1/4)
 		dialog("\n[STRAGO]: [RELM]!\nHow can you be thinking about pictures at a time like this?! [SLEEP 8][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
 		sleep(1/2)
-		if not mapFlagGet(295) then goto _0a23e5 end
+		if not eventFlagGet(295) then goto _0a23e5 end
 	end
 	--_0a232e
 	createObj(9)
@@ -1926,7 +1926,7 @@ M._0a1afa=||do
 	objWaitFor(8)
 ::_0a23e5::
 	fadeOut()
-	if mapFlagGet(295) then
+	if eventFlagGet(295) then
 		return _0a23ec()	-- above
 	end
 	return _0a2446()	-- next func
@@ -1938,7 +1938,7 @@ _0a2446=||do
 	M._0ac97c()	-- above
 	syncSPC(11)
 	cutscene("ending character 40")
-	if mapFlagGet(755) then
+	if eventFlagGet(755) then
 		showPortraitForCharacter(3)
 		setMap{mapIndex=261, zUpper=true, dir=0, pos={0x35, 0x2a}, noFadeIn=true, async=true}
 		tintColors(7, 4, 255)
@@ -2125,11 +2125,11 @@ _0a2446=||do
 		fadeOut(8)
 		waitForFade()
 		shakeScreen(248)
-		if not mapFlagGet(295) then goto _0a25b8 end
+		if not eventFlagGet(295) then goto _0a25b8 end
 	end
 	--_0a257a
 	showPortraitForCharacter(3)
-	mapFlagSet(454, true)
+	eventFlagSet(454, true)
 	setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 	deleteObj(21)
 
@@ -2163,14 +2163,14 @@ _0a2446=||do
 	end
 	sleep(2)
 	fadeOut()
-	mapFlagSet(454, false)
+	eventFlagSet(454, false)
 ::_0a25b8::
 	waitForFade()
 	objWaitFor(48)
 	M._0ac97c()	-- above
 	syncSPC(12)
 	cutscene("ending character 120")
-	if mapFlagGet(759) then
+	if eventFlagGet(759) then
 		showPortraitForCharacter(7)
 		setMap{mapIndex=261, zUpper=true, dir=0, pos={0x0b, 0x13}, noFadeIn=true, async=true}
 		changeMapPalette(14, 12)
@@ -2293,11 +2293,11 @@ _0a2446=||do
 		objScript{objIndex=8, block=true, cb=|objIndex|do
 			changeLayerPriority(0)
 		end}
-		if not mapFlagGet(295) then goto _0a26b6 end
+		if not eventFlagGet(295) then goto _0a26b6 end
 	end
 	--_0a267f
 	showPortraitForCharacter(7)
-	mapFlagSet(454, true)
+	eventFlagSet(454, true)
 	setMap{mapIndex=182, zUpper=true, dir=0, pos={0x26, 0x1b}, noFadeIn=true, async=true}
 	deleteObj(21)
 
@@ -2328,22 +2328,22 @@ _0a2446=||do
 	end}
 	sleep(72/4)
 	fadeOut()
-	mapFlagSet(454, false)
+	eventFlagSet(454, false)
 ::_0a26b6::
 	waitForFade()
 	objWaitFor(48)
-	mapFlagSet(928, false)
+	eventFlagSet(928, false)
 	cutscene("ending character 74")
 	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true, async=true}
-	mapFlagSet(704, false)
+	eventFlagSet(704, false)
 	playSong(84)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	sleep(2)
 	_0af61a()	-- common
 	charSetParty(0, 1)
 	partySetActive(1)
 	sortObjects()
-	mapFlagSet(755, false)
+	eventFlagSet(755, false)
 	setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0b, 0x08}, noFadeIn=true, async=true}
 	setScreenLocked(true)
 	changeMapPalette(14, 8)
@@ -2369,7 +2369,7 @@ _0a2446=||do
 		sleep(1/15)
 		objSetDir(objIndex, 1)
 	end}
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, cb=|objIndex|do
 			objSetPos(objIndex, 21, 7)
 			objSetSpeed(objIndex, 3)
@@ -2377,7 +2377,7 @@ _0a2446=||do
 		end}
 	end
 	--_0a2721
-	if mapFlagGet(754) then
+	if eventFlagGet(754) then
 		objScript{objIndex=2, cb=|objIndex|do
 			objSetPos(objIndex, 25, 7)
 			objSetSpeed(objIndex, 3)
@@ -2390,7 +2390,7 @@ _0a2446=||do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 3, 8)
 	end}
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetPos(objIndex, 23, 8)
 			objSetSpeed(objIndex, 3)
@@ -2699,9 +2699,9 @@ _0a2446=||do
 	cutscene("ending character 4")
 	M._0ac97c()	-- above
 	createObj(0)
-	mapFlagSet(1022, true)
+	eventFlagSet(1022, true)
 	setMap{mapIndex=156, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
-	mapFlagSet(1022, false)
+	eventFlagSet(1022, false)
 	fadeIn()
 	objScript{objIndex=16, cb=|objIndex|do
 		objMoveDiag(objIndex, 10)
@@ -2768,10 +2768,10 @@ _0a2446=||do
 	objWaitFor(17)
 	objWaitFor(19)
 	waitForFade()
-	mapFlagSet(1022, true)
+	eventFlagSet(1022, true)
 	setMap{mapIndex=184, zUpper=true, dir=0, pos={0x0d, 0x14}, noFadeIn=true, async=true}
 	setMapLayer{layer=1, x=6, y=19, w=1, h=2, data={4, 20}, refresh=true}
-	mapFlagSet(1022, false)
+	eventFlagSet(1022, false)
 	objSetSolid(49, false)
 	objSetSolid(18, false)
 	objSetSolid(21, false)
@@ -2844,7 +2844,7 @@ _0a2446=||do
 	fadeOut(8)
 	waitForFade()
 	objWaitFor(48)
-	mapFlagSet(924, true)
+	eventFlagSet(924, true)
 	setMap{mapIndex=183, zUpper=true, dir=0, pos={0x31, 0x36}, noFadeIn=true, async=true}
 	objSetSolid(49, false)
 	objSetSolid(18, false)
@@ -2991,7 +2991,7 @@ _0a2446=||do
 	waitForFade()
 	setMap{mapIndex=17, zUpper=true, dir=0, pos={0x13, 0x08}, noFadeIn=true, async=true}
 	changeMapPalette(6, 29)
-	mapFlagSet(752, true)
+	eventFlagSet(752, true)
 	changeBackgroundPalette{func=2, color=7, intensity=3}
 	changeSpritePalette{func=2, color=7, intensity=3}
 	M._0ac90b()	-- above
@@ -3001,7 +3001,7 @@ _0a2446=||do
 		objSetPos(objIndex, 11, 7)
 		objAction(objIndex, 40, false)
 	end}
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 			sleep(255/15)
@@ -3011,7 +3011,7 @@ _0a2446=||do
 		end}
 	end
 	--_0a2af0
-	if mapFlagGet(754) then
+	if eventFlagGet(754) then
 		objScript{objIndex=2, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 			sleep(255/15)
@@ -3026,7 +3026,7 @@ _0a2446=||do
 		objSetPos(objIndex, 17, 9)
 		objAction(objIndex, 40, false)
 	end}
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 			sleep(255/15)
@@ -3043,7 +3043,7 @@ _0a2446=||do
 		objSetPos(objIndex, 14, 9)
 		objAction(objIndex, 40, false)
 	end}
-	if mapFlagGet(759) then
+	if eventFlagGet(759) then
 		objScript{objIndex=7, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 			sleep(255/15)
@@ -3054,7 +3054,7 @@ _0a2446=||do
 		end}
 	end
 	--_0a2b37
-	if mapFlagGet(760) then
+	if eventFlagGet(760) then
 		objScript{objIndex=8, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 			sleep(255/15)
@@ -3069,7 +3069,7 @@ _0a2446=||do
 		objSetPos(objIndex, 15, 8)
 		objAction(objIndex, 40, false)
 	end}
-	if mapFlagGet(762) then
+	if eventFlagGet(762) then
 		objScript{objIndex=10, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 			sleep(255/15)
@@ -3078,7 +3078,7 @@ _0a2446=||do
 		end}
 	end
 	--_0a2b5f
-	if mapFlagGet(763) then
+	if eventFlagGet(763) then
 		objScript{objIndex=11, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 			sleep(255/15)
@@ -3087,7 +3087,7 @@ _0a2446=||do
 		end}
 	end
 	--_0a2b6e
-	if mapFlagGet(764) then
+	if eventFlagGet(764) then
 		objScript{objIndex=12, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 			sleep(255/15)
@@ -3098,7 +3098,7 @@ _0a2446=||do
 		end}
 	end
 	--_0a2b80
-	if mapFlagGet(765) then
+	if eventFlagGet(765) then
 		objScript{objIndex=13, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 			sleep(255/15)
@@ -3520,10 +3520,10 @@ _0a2446=||do
 	fadeOut(8)
 	waitForFade()
 	objWaitFor(48)
-	mapFlagSet(1022, true)
+	eventFlagSet(1022, true)
 	setMap{mapIndex=184, zUpper=true, dir=0, pos={0x09, 0x12}, noFadeIn=true, async=true}
 	setMapLayer{layer=1, x=6, y=19, w=1, h=2, data={4, 20}, refresh=true}
-	mapFlagSet(1022, false)
+	eventFlagSet(1022, false)
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetPos(objIndex, 6, 19)
 	end}
@@ -3672,7 +3672,7 @@ _0a2446=||do
 			sleep(2/15)
 		until false
 	end}
-	if mapFlagGet(759) then
+	if eventFlagGet(759) then
 		objScript{objIndex=7, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 			sleep(6/15)
@@ -3681,7 +3681,7 @@ _0a2446=||do
 		sleep(3/4)
 	end
 	--_0a2ecd
-	if mapFlagGet(760) then
+	if eventFlagGet(760) then
 		objScript{objIndex=8, cb=|objIndex|do
 			objSetSpeed(objIndex, 1)
 			objMove(objIndex, 2, 1)
@@ -3883,7 +3883,7 @@ _0a2446=||do
 	objScript{objIndex=6, cb=|objIndex|do
 		objMove(objIndex, 2, 4)
 	end}
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			sleep(8/15)
@@ -3894,14 +3894,14 @@ _0a2446=||do
 		end}
 	end
 	--_0a3078
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		objScript{objIndex=5, cb=|objIndex|do
 			sleep(16/15)
 			objSetDir(objIndex, 1)
 		end}
 	end
 	--_0a3084
-	if mapFlagGet(760) then
+	if eventFlagGet(760) then
 		objScript{objIndex=8, cb=|objIndex|do
 			objSetDir(objIndex, 3)
 			sleep(4/15)
@@ -3941,7 +3941,7 @@ _0a2446=||do
 	objScript{objIndex=6, block=true, cb=|objIndex|do
 		objAction(objIndex, 35, true)
 	end}
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, cb=|objIndex|do
 			sleep(3/15)
 			objAction(objIndex, 22, false)
@@ -3954,7 +3954,7 @@ _0a2446=||do
 	fadeOut(8)
 	waitForFade()
 	M._0ac97c()	-- above
-	mapFlagSet(925, true)
+	eventFlagSet(925, true)
 	setMap{mapIndex=189, zUpper=true, dir=0, pos={0x04, 0x06}, async=true}
 	objScript{objIndex=48, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -3995,7 +3995,7 @@ _0a2446=||do
 	setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 	changeMapPalette(6, 29)
 	_0a36fe()	-- above
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, cb=|objIndex|do
 			objSetPos(objIndex, 18, 10)
 			objAction(objIndex, 35, false)
@@ -4010,7 +4010,7 @@ _0a2446=||do
 		objSetPos(objIndex, 17, 10)
 		objSetDir(objIndex, 2)
 	end}
-	if mapFlagGet(760) then
+	if eventFlagGet(760) then
 		objScript{objIndex=8, cb=|objIndex|do
 			objSetPos(objIndex, 17, 6)
 			objAction(objIndex, 29, false)
@@ -4022,7 +4022,7 @@ _0a2446=||do
 		objSetDir(objIndex, 2)
 	end}
 	fadeIn()
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 0, 3)
@@ -4039,7 +4039,7 @@ _0a2446=||do
 		objAction(objIndex, 24, false)
 	end}
 	sleep(2/4)
-	if mapFlagGet(760) then
+	if eventFlagGet(760) then
 		for i=1,2 do
 			objScript{objIndex=8, block=true, cb=|objIndex|do
 				objAction(objIndex, 21, false)
@@ -4222,14 +4222,14 @@ _0a2446=||do
 	setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0f, 0x08}, noFadeIn=true, async=true}
 	changeMapPalette(6, 29)
 	_0a36fe()	-- above
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, cb=|objIndex|do
 			objSetPos(objIndex, 18, 10)
 			objAction(objIndex, 35, false)
 		end}
 	end
 	--_0a3299
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetPos(objIndex, 15, 6)
 			objSetDir(objIndex, 0)
@@ -4887,7 +4887,7 @@ _0a2446=||do
 	sleep(22/4)
 	fadeOut()
 	waitForFade()
-	mapFlagSet(927, true)
+	eventFlagSet(927, true)
 	setMap{mapIndex=17, zUpper=true, dir=0, pos={0x0c, 0x08}, noFadeIn=true, async=true}
 	changeMapPalette(6, 29)
 	_0a36fe()	-- above
@@ -4897,14 +4897,14 @@ _0a2446=||do
 	objSetVisible(20, true)
 	objSetVisible(21, true)
 	objSetVisible(22, true)
-	if mapFlagGet(753) then
+	if eventFlagGet(753) then
 		objScript{objIndex=1, cb=|objIndex|do
 			objSetPos(objIndex, 18, 10)
 			objAction(objIndex, 35, false)
 		end}
 	end
 	--_0a366d
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetPos(objIndex, 15, 6)
 			objSetDir(objIndex, 0)

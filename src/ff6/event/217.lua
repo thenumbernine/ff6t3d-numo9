@@ -11,11 +11,11 @@ local Return = commonEvents!.Return
 local _0a9eaa = require 'ff6.event.esperville'!._0a9eaa
 
 map.npc[0]=||do
-	if mapFlagGet(110) then
+	if eventFlagGet(110) then
 		--_0a9d4a
 		dialog"YOUTH: What's wrong, Maduin?"
-		if mapFlagGet(496) or mapFlagGet(434) then return end
-		mapFlagSet(496, true)
+		if eventFlagGet(496) or eventFlagGet(434) then return end
+		eventFlagSet(496, true)
 		objSetSolid(16, false)
 		objSetSolid(49, false)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -28,7 +28,7 @@ map.npc[0]=||do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 0, 3)
 		end}
-	elseif mapFlagGet(108) then
+	elseif eventFlagGet(108) then
 		dialog"Elder's orders…\nNo one passes through the gate."
 	else
 		dialog"Emergency!\nSomething's coming through the gate!"
@@ -43,7 +43,7 @@ map.npc[9]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(110) then
+	if eventFlagGet(110) then
 		dialog"If this generation of humans knew about our abilities…\nAnd decided they wanted to utilize our powers…[CLEAR]It would be a total disaster!"
 	else
 		dialog"They say a human girl's here…"
@@ -51,7 +51,7 @@ map.npc[2]=||do
 end
 
 map.npc[3]=||do
-	if mapFlagGet(110) then
+	if eventFlagGet(110) then
 		_0a9eaa()
 	else
 		dialog"……"
@@ -90,8 +90,8 @@ map.npc[1]=||do
 			waitForFade()
 			objWaitFor(49)
 			shakeScreen(248)
-			mapFlagSet(825, true)
-			mapFlagSet(826, true)
+			eventFlagSet(825, true)
+			eventFlagSet(826, true)
 			setMap{mapIndex=219, zUpper=true, dir=2, pos={0x2e, 0x2c}, noFadeIn=true, async=true}
 			setScreenLocked(true)
 			objScript{objIndex=19, cb=|objIndex|do
@@ -128,28 +128,28 @@ map.npc[1]=||do
 				objSetDir(objIndex, 2)
 			end}
 			setScreenLocked(false)
-			mapFlagSet(108, true)
-			mapFlagSet(824, false)
-			mapFlagSet(823, true)
-			mapFlagSet(829, true)
+			eventFlagSet(108, true)
+			eventFlagSet(824, false)
+			eventFlagSet(823, true)
+			eventFlagSet(829, true)
 		end,
 		assert(Return)
 	)
 end
 
 map.start=||do
-	if mapFlagGet(824) then
+	if eventFlagGet(824) then
 		objScript{objIndex=17, cb=|objIndex|do
 			objAction(objIndex, 45, false)
 		end}
 	end
-	if mapFlagGet(108) and not mapFlagGet(111) then return end
+	if eventFlagGet(108) and not eventFlagGet(111) then return end
 	for i=1,7 do
 		changeBackgroundPalette{func=4, color=6, intensity=3}
 		changeSpritePalette{func=4, color=6, intensity=3}
 	end
-	if not mapFlagGet(823) or mapFlagGet(108) then return end
-	mapFlagSet(823, false)
+	if not eventFlagGet(823) or eventFlagGet(108) then return end
+	eventFlagSet(823, false)
 	objScript{objIndex=16, cb=|objIndex|do
 		objMove(objIndex, 2, 8)
 		objMove(objIndex, 2, 4)

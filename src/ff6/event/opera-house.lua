@@ -78,25 +78,25 @@ end
 
 -- opera house
 M._0abe38=||do
-	if mapFlagGet(849) then
+	if eventFlagGet(849) then
 		charSetParty(4, 1)
 		objSetVisible(23, false)
-		mapFlagSet(849, false)
+		eventFlagSet(849, false)
 	end
-	if mapFlagGet(850) then
+	if eventFlagGet(850) then
 		charSetParty(5, 1)
 		objSetVisible(24, false)
-		mapFlagSet(850, false)
+		eventFlagSet(850, false)
 	end
-	if mapFlagGet(851) then
+	if eventFlagGet(851) then
 		charSetParty(2, 1)
 		objSetVisible(25, false)
-		mapFlagSet(851, false)
+		eventFlagSet(851, false)
 	end
-	if mapFlagGet(852) then
+	if eventFlagGet(852) then
 		charSetParty(11, 1)
 		objSetVisible(26, false)
-		mapFlagSet(852, false)
+		eventFlagSet(852, false)
 	end
 end
 
@@ -108,29 +108,29 @@ M._0abdba=||do
 	charSetParty(6, 1)
 	partySetChars(1, 255, 255, 255)
 	M._0abe38()
-	mapFlagSet(86, false)
-	mapFlagSet(87, false)
-	mapFlagSet(88, false)
-	mapFlagSet(272, false)
-	mapFlagSet(832, true)
-	mapFlagSet(833, false)
-	mapFlagSet(839, false)
-	mapFlagSet(840, true)
-	mapFlagSet(838, true)
-	mapFlagSet(843, true)
-	mapFlagSet(844, true)
-	mapFlagSet(845, true)
-	mapFlagSet(846, true)
-	mapFlagSet(847, true)
-	mapFlagSet(848, true)
-	mapFlagSet(870, false)
-	mapFlagSet(853, true)
-	mapFlagSet(449, false)
-	mapFlagSet(450, false)
-	mapFlagSet(460, false)
-	mapFlagSet(700, false)
+	eventFlagSet(86, false)
+	eventFlagSet(87, false)
+	eventFlagSet(88, false)
+	eventFlagSet(272, false)
+	eventFlagSet(832, true)
+	eventFlagSet(833, false)
+	eventFlagSet(839, false)
+	eventFlagSet(840, true)
+	eventFlagSet(838, true)
+	eventFlagSet(843, true)
+	eventFlagSet(844, true)
+	eventFlagSet(845, true)
+	eventFlagSet(846, true)
+	eventFlagSet(847, true)
+	eventFlagSet(848, true)
+	eventFlagSet(870, false)
+	eventFlagSet(853, true)
+	eventFlagSet(449, false)
+	eventFlagSet(450, false)
+	eventFlagSet(460, false)
+	eventFlagSet(700, false)
 	_0ac8e1()
-	if mapFlagGet(277) then
+	if eventFlagGet(277) then
 		setMap{mapIndex=3, zUpper=true, dir=2, pos={0x08, 0x10}, noFadeIn=true, async=true}
 		objSetVisible(49, false)
 		fadeIn()
@@ -138,18 +138,18 @@ M._0abdba=||do
 		GameOver()
 		return
 	end
-	if mapFlagGet(276) then
-		mapFlagSet(277, true)
+	if eventFlagGet(276) then
+		eventFlagSet(277, true)
 	end
-	if mapFlagGet(275) then
-		mapFlagSet(276, true)
+	if eventFlagGet(275) then
+		eventFlagSet(276, true)
 	end
-	mapFlagSet(275, true)
+	eventFlagSet(275, true)
 	objSetSprite(6, 6)
 	objSetPal(6, 0)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setScreenLocked(false)
-	mapFlagSet(281, false)
+	eventFlagSet(281, false)
 	setMap{mapIndex=0, dir=0, pos={0x2d, 0x9b}, async=true}
 end
 

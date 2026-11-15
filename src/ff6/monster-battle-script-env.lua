@@ -71,7 +71,7 @@ reallyAddGauToParty=||do
 	gameState.formationBattlePushChar[12].hidden = false
 	gameState.formationBattlePushChar[12].scriptDeleted= false
 
-	GS.mapFlagSet(763, true, true)	-- charAvail_gau
+	GS.eventFlagSet(763, true, true)	-- charAvail_gau
 
 	ctx().battle?:setGauLeapFlags()	-- TODO this should be written as `args.battle:setGauLeapFlags?()`
 end

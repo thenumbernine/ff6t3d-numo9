@@ -12,7 +12,7 @@ local RestoreParty = commonEvents!.RestoreParty
 --_0aad4c
 M.ChooseAScenarioKupo=||do
 	waitForFade()
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	fadeOutSong(208)
 	charSetName(13, 28)
 	charResetStats(13, 28)
@@ -40,9 +40,9 @@ M.ChooseAScenarioKupo=||do
 	setMap{mapIndex=9, zUpper=true, dir=2, pos={0x08, 0x06}, noFadeIn=true, async=true}
 
 	-- I'm guessing these are flags for scenerios 1,2,3 being finished...
-	if not mapFlagGet(33)
-	or not mapFlagGet(30)
-	or not mapFlagGet(68)
+	if not eventFlagGet(33)
+	or not eventFlagGet(30)
+	or not eventFlagGet(68)
 	then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 8, 3)
@@ -51,7 +51,7 @@ M.ChooseAScenarioKupo=||do
 		objSetVisible(49, true)
 		fadeIn()
 		waitForFade()
-		if not mapFlagGet(33) or mapFlagGet(30) or mapFlagGet(68) then
+		if not eventFlagGet(33) or eventFlagGet(30) or eventFlagGet(68) then
 			dialog"[EDGAR] and [TERRA] race toward Narshe while protecting Banon…[CLEAR]…but what about [SABIN], who was swallowed by the raging waters…?\nAnd…[CLEAR]…how is [LOCKE] faring, after having penetrated the Empire's defenses in South Figaro…[CLEAR]Is all going according to plan…?"
 		end
 		sleep(1/2)
@@ -75,8 +75,8 @@ M.ChooseAScenarioKupo=||do
 	setMap{mapIndex=30, dir=2, pos={0x6c, 0x11}, noFadeIn=true}
 	spcInterrupt(0xff0180)
 	playSong(23)
-	mapFlagSet(460, true)
-	mapFlagSet(700, true)
+	eventFlagSet(460, true)
+	eventFlagSet(700, true)
 	deleteObj(13)
 	createObj(0)
 	createObj(4)
@@ -634,7 +634,7 @@ M.ChooseAScenarioKupo=||do
 	fadeOut(4)
 	waitForFade()
 	sleep(6/4)
-	mapFlagSet(1553, true)
+	eventFlagSet(1553, true)
 	setMap{mapIndex=56, dir=0, pos={0x10, 0x27}, noFadeIn=true, async=true}
 	fadeInSong(28, 64)
 	sleep(6/4)
@@ -804,7 +804,7 @@ M.ChooseAScenarioKupo=||do
 		objMove(objIndex, 1, 1)
 	end}
 	setMap{mapIndex=30, dir=2, pos={0x6c, 0x11}, noFadeIn=true, async=true}
-	mapFlagSet(1553, false)
+	eventFlagSet(1553, false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
 	end}
@@ -1374,12 +1374,12 @@ M.ChooseAScenarioKupo=||do
 	charSetParty(11, 0)
 	charSetParty(6, 0)
 	sortObjects()
-	mapFlagSet(69, true)
+	eventFlagSet(69, true)
 	fadeInSong(57, 112, true)
 	fadeIn(4)
 	waitForFade()
 	RestoreParty()
-	mapFlagSet(449, true)
+	eventFlagSet(449, true)
 	objSetSolid(6, true)
 	objSetSolid(4, true)
 	objSetSolid(0, true)
@@ -1395,7 +1395,7 @@ end
 -- map9 (3-way story split)
 --_0aebc1
 M.Start3StoryLocke=||do
-	if mapFlagGet(780) then
+	if eventFlagGet(780) then
 		objScript{objIndex=33, cb=|objIndex|do
 			repeat
 				objMove(objIndex, 2, 6)
@@ -1432,7 +1432,7 @@ M.Start3StoryLocke=||do
 			until false
 		end}
 	end
-	if mapFlagGet(257) then
+	if eventFlagGet(257) then
 		objScript{objIndex=25, cb=|objIndex|do
 			objSetPos(objIndex, 21, 44)
 			objMove(objIndex, 3, 2)
@@ -1456,9 +1456,9 @@ M.Start3StoryLocke=||do
 			objMove(objIndex, 0, 1)
 			objSetVisible(objIndex, false)
 		end}
-		mapFlagSet(257, false)
+		eventFlagSet(257, false)
 	end
-	if not mapFlagGet(258) then return end
+	if not eventFlagGet(258) then return end
 	objScript{objIndex=25, cb=|objIndex|do
 		objSetPos(objIndex, 38, 44)
 		objMoveDiag(objIndex, 2)
@@ -1480,7 +1480,7 @@ M.Start3StoryLocke=||do
 		objMove(objIndex, 0, 1)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(258, false)
+	eventFlagSet(258, false)
 end
 
 return M

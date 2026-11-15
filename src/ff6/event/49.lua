@@ -25,7 +25,7 @@ local _0ce405=||do
 end
 
 map.touch[18]=||do
-	if mapFlagGet(496) then return end
+	if eventFlagGet(496) then return end
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -66,10 +66,10 @@ map.touch[18]=||do
 		objMove(objIndex, 2, 7)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 	eventVars[0] = 0
 	eventVars[1] = 0
-	if mapFlagGet(728) then return end
+	if eventFlagGet(728) then return end
 	SetPartyForCharFlag()
 	PartySetNotSolid()
 	objScript{objIndex=50, cb=|objIndex|do
@@ -104,13 +104,13 @@ map.touch[18]=||do
 	end}
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(728, true)
+	eventFlagSet(728, true)
 end
 
 map.touch[0]=||do
 	eventVarCmp(eventVars[0], 0)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -199,15 +199,15 @@ map.touch[0]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 1
 	setUserControl(true)
 end
 
 map.touch[1]=||do
 	eventVarCmp(eventVars[0], 7)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -296,15 +296,15 @@ map.touch[1]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 2
 	setUserControl(true)
 end
 
 map.touch[2]=||do
 	eventVarCmp(eventVars[0], 1)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -393,15 +393,15 @@ map.touch[2]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 3
 	setUserControl(true)
 end
 
 map.touch[3]=||do
 	eventVarCmp(eventVars[0], 3)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -490,13 +490,13 @@ map.touch[3]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 4
 	setUserControl(true)
 end
 
 map.touch[4]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -584,15 +584,15 @@ map.touch[4]=||do
 		until false
 	end}
 	sleep(1/2)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 5
 	setUserControl(true)
 end
 
 map.touch[5]=||do
 	eventVarCmp(eventVars[0], 16)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -681,15 +681,15 @@ map.touch[5]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 6
 	setUserControl(true)
 end
 
 map.touch[6]=||do
 	eventVarCmp(eventVars[0], 6)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -778,29 +778,29 @@ map.touch[6]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 7
 	eventVars[1] = 7
 	setUserControl(true)
 end
 
 local _0cde9e=||do
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 8
 	setUserControl(true)
 end
 
 map.touch[7]=||do
 	eventVarCmp(eventVars[1], 7)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		eventVarCmp(eventVars[0], 21)
-		if mapFlagGet(416) then
+		if eventFlagGet(416) then
 			return _0cde9e()
 		-- else run through _0cde25 and then call _0cde9e
 		end
 	end
 	--_0cde25
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -893,8 +893,8 @@ end
 
 map.touch[8]=||do
 	eventVarCmp(eventVars[0], 4)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -983,15 +983,15 @@ map.touch[8]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 9
 	setUserControl(true)
 end
 
 map.touch[9]=||do
 	eventVarCmp(eventVars[0], 9)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -1080,15 +1080,15 @@ map.touch[9]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 16
 	setUserControl(true)
 end
 
 map.touch[10]=||do
 	eventVarCmp(eventVars[0], 18)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -1177,19 +1177,19 @@ map.touch[10]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 17
 	setUserControl(true)
 end
 
 map.touch[11]=||do
 	eventVarCmp(eventVars[1], 7)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		eventVarCmp(eventVars[0], 8)
-		if mapFlagGet(416) then goto _0ce0d4 end
+		if eventFlagGet(416) then goto _0ce0d4 end
 	end
 	--_0ce05b
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -1278,13 +1278,13 @@ map.touch[11]=||do
 	end}
 	sleep(1/2)
 ::_0ce0d4::
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 18
 	setUserControl(true)
 end
 
 map.touch[12]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -1372,15 +1372,15 @@ map.touch[12]=||do
 		until false
 	end}
 	sleep(1/2)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 19
 	setUserControl(true)
 end
 
 map.touch[13]=||do
 	eventVarCmp(eventVars[0], 17)
-	if not mapFlagGet(416) then
-		if mapFlagGet(437) then return end
+	if not eventFlagGet(416) then
+		if eventFlagGet(437) then return end
 		_0ce405()
 		playSound(223)
 		objScript{objIndex=16, cb=|objIndex|do
@@ -1469,13 +1469,13 @@ map.touch[13]=||do
 		end}
 		sleep(1/2)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 20
 	setUserControl(true)
 end
 
 map.touch[14]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -1563,12 +1563,12 @@ map.touch[14]=||do
 		until false
 	end}
 	sleep(1/2)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	setUserControl(true)
 end
 
 map.touch[15]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -1656,12 +1656,12 @@ map.touch[15]=||do
 		until false
 	end}
 	sleep(1/2)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	setUserControl(true)
 end
 
 map.touch[16]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -1749,18 +1749,18 @@ map.touch[16]=||do
 		until false
 	end}
 	sleep(1/2)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	setUserControl(true)
 end
 
 map.touch[17]=||do
 	eventVarCmp(eventVars[1], 7)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		eventVarCmp(eventVars[0], 2)
-		if mapFlagGet(416) then goto _0ce3ec end
+		if eventFlagGet(416) then goto _0ce3ec end
 	end
 	--_0ce373
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	_0ce405()
 	playSound(223)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -1849,16 +1849,16 @@ map.touch[17]=||do
 	end}
 	sleep(1/2)
 ::_0ce3ec::
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	eventVars[0] = 21
 	setUserControl(true)
 end
 
 map.touch[19]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	eventVars[0] = 0
 	eventVars[1] = 0
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.npc[6]=||do
@@ -1950,7 +1950,7 @@ end
 map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[3]:=map.npc[4]:=map.npc[5]:=map.npc[7]:=||do
 	eventBattle{eventBattleOptionsIndex=38, background=63}
 	PostBattle()
-	mapFlagSet(437, false)
+	eventFlagSet(437, false)
 	setMap{mapIndex=49, dir=0, pos={0x6f, 0x1b}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeIn()
 	waitForFade()

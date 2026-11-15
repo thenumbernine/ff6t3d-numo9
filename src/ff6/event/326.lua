@@ -12,7 +12,7 @@ end
 map.start = require 'ff6.event.albrook'!.Start
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(49)
 	else
 		openShopMenu(25)
@@ -20,7 +20,7 @@ map.npc[0]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x17, 0x15}, useStartEvent=true}
 	else
 		setMap{mapIndex=323, dir=2, pos={0x17, 0x15}, useStartEvent=true}

@@ -28,18 +28,18 @@ map.start=||do
 	objScript{objIndex=19, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}
-	if not mapFlagGet(366) then return end
+	if not eventFlagGet(366) then return end
 	setMapLayer{layer=1, x=43, y=14, w=1, h=1, data={138}}
 	setMapLayer{layer=1, x=43, y=10, w=1, h=2, data={146, 52}}
 	refreshMapLayerChanges()
 end
 
 map.touch[1]=||do
-	if mapFlagGet(405) then return end
+	if eventFlagGet(405) then return end
 	DogBark()
 	sleep(3/4)
 	for i=1,3 do _0ac7fe() end
-	mapFlagSet(405, true)
+	eventFlagSet(405, true)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 4)
@@ -59,22 +59,22 @@ map.touch[1]=||do
 		objMove(objIndex, 0, 4)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(1356, false)
+	eventFlagSet(1356, false)
 	sleep(3/4)
 	for i=1,2 do _0ac7fe() end
 	dialog("You're…coming with us?", {bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
-	if mapFlagGet(163) then
-		mapFlagSet(1363, true)
+	if eventFlagGet(163) then
+		eventFlagSet(1363, true)
 	else
-		mapFlagSet(1362, true)
+		eventFlagSet(1362, true)
 	end
 end
 
 map.touch[2]=||do
-	if mapFlagGet(366) or not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if eventFlagGet(366) or not eventFlagGet(432) or not eventFlagGet(436) then return end
 	_0b6ac3()
 	setMapLayer{layer=1, x=43, y=14, w=1, h=1, data={138}, refresh=true}
 	sleep(3/4)
@@ -82,11 +82,11 @@ map.touch[2]=||do
 	setMapLayer{layer=1, x=43, y=10, w=1, h=2, data={146, 52}, refresh=true}
 	sleep(3/4)
 	shakeScreen(248)
-	mapFlagSet(366, true)
+	eventFlagSet(366, true)
 end
 
 map.touch[3]=||do
-	if mapFlagGet(409) then return end
+	if eventFlagGet(409) then return end
 	sleep(1)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -149,7 +149,7 @@ map.touch[3]=||do
 	end}
 	eventBattle{eventBattleOptionsIndex=82, background=63}
 	PostBattle()
-	mapFlagSet(1365, false)
+	eventFlagSet(1365, false)
 	objSetVisible(20, false)
 	deleteObj(20)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -168,17 +168,17 @@ map.touch[3]=||do
 	dialog"We can't do anything for her here.[CLEAR]Let's take her back to Thamasa using the airship."
 	fadeOut(2)
 	waitForFade()
-	mapFlagSet(1371, true)
-	mapFlagSet(1362, false)
-	mapFlagSet(1363, false)
-	mapFlagSet(1364, false)
-	mapFlagSet(460, true)
+	eventFlagSet(1371, true)
+	eventFlagSet(1362, false)
+	eventFlagSet(1363, false)
+	eventFlagSet(1364, false)
+	eventFlagSet(460, true)
 
 	--_0b7a0c
-	if mapFlagGet(163) then
-		mapFlagSet(1382, true)
+	if eventFlagGet(163) then
+		eventFlagSet(1382, true)
 	else
-		mapFlagSet(1366, true)
+		eventFlagSet(1366, true)
 	end
 
 	setMap{mapIndex=1, dir=1, pos={0xcf, 0x5c}, vehicle=1, async=true}
@@ -248,9 +248,9 @@ map.touch[3]=||do
 	fadeOut(4)
 	waitForFade()
 	sleep(2)
-	if not mapFlagGet(163) then
-		mapFlagSet(1366, true)
-		mapFlagSet(1385, true)
+	if not eventFlagGet(163) then
+		eventFlagSet(1366, true)
+		eventFlagSet(1385, true)
 		setMap{mapIndex=343, dir=2, pos={0x1c, 0x12}, noFadeIn=true, async=true}
 		playSong(0)
 		_0b6a6e()
@@ -270,7 +270,7 @@ map.touch[3]=||do
 		end}
 		DogBark()
 		sleep(1)
-		mapFlagSet(1306, true)
+		eventFlagSet(1306, true)
 		createObj(40)
 		sortObjects()
 		objScript{objIndex=40, block=true, cb=|objIndex|do
@@ -345,8 +345,8 @@ map.touch[3]=||do
 			sleep(5/15)
 			objMove(objIndex, 2, 5)
 		end}
-		mapFlagSet(1306, false)
-		mapFlagSet(1385, false)
+		eventFlagSet(1306, false)
+		eventFlagSet(1385, false)
 		objSetSolid(42, true)
 		objSetSolid(40, true)
 		pixelateScreen(14)
@@ -355,13 +355,13 @@ map.touch[3]=||do
 		pixelateScreen(7)
 		fadeOut(4)
 		waitForFade()
-		mapFlagSet(495, true)
-		mapFlagSet(406, true)
-		mapFlagSet(414, true)
-		if not mapFlagGet(295) then goto _0b7ccf end
+		eventFlagSet(495, true)
+		eventFlagSet(406, true)
+		eventFlagSet(414, true)
+		if not eventFlagGet(295) then goto _0b7ccf end
 	end
 	--_0b7be3
-	mapFlagSet(1367, true)
+	eventFlagSet(1367, true)
 	setMap{mapIndex=349, dir=2, pos={0x29, 0x15}, noFadeIn=true, async=true}
 	playSong(0)
 	_0b6a6e()
@@ -510,11 +510,11 @@ map.touch[3]=||do
 	pixelateScreen(8)
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(1367, false)
-	if mapFlagGet(295) then return end
+	eventFlagSet(1367, false)
+	if eventFlagGet(295) then return end
 ::_0b7ccf::
 	sleep(2)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	setMap{mapIndex=349, dir=2, pos={0x3f, 0x0d}, noFadeIn=true, async=true}
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -531,8 +531,8 @@ map.touch[3]=||do
 	sleep(1/2)
 	dialog"Let's rest here for a moment."
 	setScreenLocked(false)
-	mapFlagSet(409, true)
-	mapFlagSet(496, true)
+	eventFlagSet(409, true)
+	eventFlagSet(496, true)
 end
 
 map.npc[7]=||do

@@ -29,7 +29,7 @@ local _0aacbe=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(83) then
+	if eventFlagGet(83) then
 		--_0a9d10
 		dialog"[TERRA]…wait for us.\nWe'll be back!"
 		return
@@ -492,7 +492,7 @@ map.npc[0]=||do
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	objSetVisible(52, false)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	sleep(1)
 	setMap{mapIndex=217, zUpper=true, dir=2, pos={0x1d, 0x2e}}
 	objScript{objIndex=48, cb=|objIndex|do
@@ -516,9 +516,9 @@ map.npc[0]=||do
 	sleep(1/2)
 	flashScreenColor(224)
 	sleep(1/2)
-	mapFlagSet(798, true)
+	eventFlagSet(798, true)
 	setMap{mapIndex=226, zUpper=true, dir=2, pos={0x51, 0x11}, noFadeIn=true, useStartEvent=true}
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	objScript{objIndex=17, cb=|objIndex|do
 		objAction(objIndex, 49, false)
 	end}
@@ -677,7 +677,7 @@ map.npc[0]=||do
 	end}
 
 	local _0aad0f=||do
-		if not mapFlagGet(422) then return end
+		if not eventFlagGet(422) then return end
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 			sleep(8/15)
@@ -1027,12 +1027,12 @@ map.npc[0]=||do
 	end}
 	sleep(3/4)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(798, false)
-	mapFlagSet(799, true)
-	mapFlagSet(800, true)
-	mapFlagSet(801, true)
-	mapFlagSet(802, true)
-	mapFlagSet(83, true)
+	eventFlagSet(798, false)
+	eventFlagSet(799, true)
+	eventFlagSet(800, true)
+	eventFlagSet(801, true)
+	eventFlagSet(802, true)
+	eventFlagSet(83, true)
 	setScreenLocked(false)
 	objSetSolid(49, true)
 	objSetSolid(50, true)
@@ -1068,50 +1068,50 @@ map.npc[2]=||do
 	sleep(1/2)
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Ramuh.”[END]\n"
 	giveEsper(54)
-	mapFlagSet(799, false)
+	eventFlagSet(799, false)
 	objSetSolid(49, true)
-	mapFlagSet(1681, true)
-	mapFlagSet(1557, false)
-	mapFlagSet(1558, false)
-	mapFlagSet(1559, false)
-	mapFlagSet(1560, false)
-	mapFlagSet(1562, false)
-	mapFlagSet(1561, false)
+	eventFlagSet(1681, true)
+	eventFlagSet(1557, false)
+	eventFlagSet(1558, false)
+	eventFlagSet(1559, false)
+	eventFlagSet(1560, false)
+	eventFlagSet(1562, false)
+	eventFlagSet(1561, false)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then
-		mapFlagSet(803, true)
+	if not eventFlagGet(417) then
+		eventFlagSet(803, true)
 		createObj(22)
 		objSetVisible(22, true)
 		sortObjects()
 	end
-	if not mapFlagGet(418) then
-		mapFlagSet(804, true)
+	if not eventFlagGet(418) then
+		eventFlagSet(804, true)
 		createObj(23)
 		objSetVisible(23, true)
 		sortObjects()
 	end
-	if not mapFlagGet(420) then
-		mapFlagSet(805, true)
+	if not eventFlagGet(420) then
+		eventFlagSet(805, true)
 		createObj(24)
 		objSetVisible(24, true)
 		sortObjects()
 	end
-	if not mapFlagGet(421) then
-		mapFlagSet(806, true)
+	if not eventFlagGet(421) then
+		eventFlagSet(806, true)
 		createObj(25)
 		objSetVisible(25, true)
 		sortObjects()
 	end
-	if not mapFlagGet(422) then
-		mapFlagSet(807, true)
+	if not eventFlagGet(422) then
+		eventFlagSet(807, true)
 		createObj(26)
 		objSetVisible(26, true)
 		sortObjects()
 	end
-	if not mapFlagGet(427) then
+	if not eventFlagGet(427) then
 		setCharSwitchFlags(0xe1)
-		if mapFlagGet(427) then
-			mapFlagSet(808, true)
+		if eventFlagGet(427) then
+			eventFlagSet(808, true)
 			createObj(27)
 			objSetVisible(27, true)
 			sortObjects()
@@ -1123,12 +1123,12 @@ end
 map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 	fadeOutSong(64)
 	dialog"Everyone here?\nI was thinking, …[CLEAR][EDGAR]: Let's talk on the way!"
-	mapFlagSet(816, false)
+	eventFlagSet(816, false)
 	spcInterrupt(0x0000f1)
 	playSong(64)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setMap{mapIndex=221, zUpper=true, dir=2, pos={0x21, 0x06}, noFadeIn=true, useStartEvent=true}
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	setScreenLocked(true)
 	createObj(4)
 	createObj(2)
@@ -1141,7 +1141,7 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 	objSetVisible(6, true)
 	objSetVisible(1, true)
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		createObj(11)
 		objSetVisible(11, true)
 		objScript{objIndex=11, block=true, cb=|objIndex|do
@@ -1152,7 +1152,7 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 		end}
 	end
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		createObj(3)
 		objScript{objIndex=3, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 60, 44)
@@ -1267,7 +1267,7 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 	end}
 	sleep(17/4)
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		objScript{objIndex=11, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objJumpHigh(objIndex)
@@ -1474,7 +1474,7 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 	end
 	dialog("[CELES]: [LOCKE]!", {bottomOfScreen=true})
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		objScript{objIndex=11, cb=|objIndex|do
 			sleep(16/15)
 			objAction(objIndex, 22, false)
@@ -1520,7 +1520,7 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 	dialog("[CYAN]: You need a hand?", {bottomOfScreen=true})
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		objScript{objIndex=3, block=true, cb=|objIndex|do
 			objAction(objIndex, 35, false)
 		end}
@@ -1562,7 +1562,7 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 		objSetVisible(3, false)
 		deleteObj(3)
 		sortObjects()
-		mapFlagSet(755, false)
+		eventFlagSet(755, false)
 		sleep(1)
 	end
 	_0acb25()
@@ -1601,45 +1601,45 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 	end}
 	sleep(1/4)
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		objSetVisible(11, true)
 		objScript{objIndex=11, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 54, 42)
 			objAction(objIndex, 9, true)
 		end}
 		setCharSwitchFlags(0xde)
-		if not mapFlagGet(427) then
+		if not eventFlagGet(427) then
 			objScript{objIndex=11, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 62, 42)
 				objSetDir(objIndex, 3)
 			end}
 			objUnequipAll(11)
-			mapFlagSet(1561, true)
+			eventFlagSet(1561, true)
 		end
 	end
-	if not mapFlagGet(418) then
+	if not eventFlagGet(418) then
 		objScript{objIndex=2, cb=|objIndex|do
 			objSetPos(objIndex, 61, 44)
 			objSetDir(objIndex, 3)
 		end}
 		objUnequipAll(2)
-		mapFlagSet(1562, true)
+		eventFlagSet(1562, true)
 	end
-	if not mapFlagGet(420) then
+	if not eventFlagGet(420) then
 		objScript{objIndex=4, cb=|objIndex|do
 			objSetPos(objIndex, 62, 46)
 			objSetDir(objIndex, 3)
 		end}
 		objUnequipAll(4)
-		mapFlagSet(1559, true)
+		eventFlagSet(1559, true)
 	end
-	if not mapFlagGet(421) then
+	if not eventFlagGet(421) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetPos(objIndex, 60, 45)
 			objSetDir(objIndex, 3)
 		end}
 		objUnequipAll(5)
-		mapFlagSet(1560, true)
+		eventFlagSet(1560, true)
 	end
 	sleep(1/2)
 	fadeIn()
@@ -1656,9 +1656,9 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 	end}
 	sleep(1)
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		setCharSwitchFlags(0xde)
-		if not mapFlagGet(427) then
+		if not eventFlagGet(427) then
 			objScript{objIndex=11, cb=|objIndex|do
 				sleep(1/15)
 				objSetSpeed(objIndex, 2)
@@ -1666,20 +1666,20 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 			end}
 		end
 	end
-	if not mapFlagGet(418) then
+	if not eventFlagGet(418) then
 		objScript{objIndex=2, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 1, 4)
 		end}
 	end
-	if not mapFlagGet(420) then
+	if not eventFlagGet(420) then
 		objScript{objIndex=4, cb=|objIndex|do
 			sleep(3/15)
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 1, 4)
 		end}
 	end
-	if not mapFlagGet(421) then
+	if not eventFlagGet(421) then
 		objScript{objIndex=5, cb=|objIndex|do
 			sleep(2/15)
 			objSetSpeed(objIndex, 2)
@@ -1713,20 +1713,20 @@ map.npc[6]=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[10]:=map.npc[11]:=||do
 	end}
 	sleep(1)
 	_0acca4()
-	mapFlagSet(803, false)
-	mapFlagSet(804, false)
-	mapFlagSet(805, false)
-	mapFlagSet(806, false)
-	mapFlagSet(807, false)
-	mapFlagSet(808, false)
-	mapFlagSet(815, true)
-	mapFlagSet(818, false)
-	mapFlagSet(816, true)
-	mapFlagSet(901, true)
+	eventFlagSet(803, false)
+	eventFlagSet(804, false)
+	eventFlagSet(805, false)
+	eventFlagSet(806, false)
+	eventFlagSet(807, false)
+	eventFlagSet(808, false)
+	eventFlagSet(815, true)
+	eventFlagSet(818, false)
+	eventFlagSet(816, true)
+	eventFlagSet(901, true)
 	setScreenLocked(false)
 	fadeOut()
 	waitForFade()
-	mapFlagSet(84, true)
+	eventFlagSet(84, true)
 	_0acfe6()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setMap{mapIndex=221, zUpper=true, dir=1, pos={0x39, 0x2d}, useStartEvent=true, async=true}
@@ -1737,7 +1737,7 @@ map.npc[3]=||do
 	objSetVisible(19, false)
 	sortObjects()
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Siren.”[END]\n"
-	mapFlagSet(800, false)
+	eventFlagSet(800, false)
 	giveEsper(57)
 	battleFlagSet(67, true)
 end
@@ -1747,7 +1747,7 @@ map.npc[4]=||do
 	objSetVisible(20, false)
 	sortObjects()
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Kirin.”[END]\n"
-	mapFlagSet(801, false)
+	eventFlagSet(801, false)
 	giveEsper(71)
 	battleFlagSet(67, true)
 end
@@ -1757,7 +1757,7 @@ map.npc[5]=||do
 	objSetVisible(21, false)
 	sortObjects()
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Stray.”[END]E"
-	mapFlagSet(802, false)
+	eventFlagSet(802, false)
 	giveEsper(62)
 	battleFlagSet(67, true)
 end

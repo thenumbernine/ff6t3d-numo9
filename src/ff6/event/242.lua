@@ -47,7 +47,7 @@ local _0c941a=||do
 end
 
 map.touch[1]=map.touch[2]:=map.touch[3]:=map.touch[4]:=map.touch[5]:=||do
-	if not mapFlagGet(107) or mapFlagGet(121) then return end
+	if not eventFlagGet(107) or eventFlagGet(121) then return end
 	flashScreenColor(32)
 	shakeScreen(133)
 	playSound(50)
@@ -69,7 +69,7 @@ map.npc[4]=||do
 end
 
 map.npc[1]=map.npc[2]:=map.npc[3]:=||do
-	if mapFlagGet(123) then
+	if eventFlagGet(123) then
 		dialog"The Magitek Research Facility's been dismantled."
 	else
 		dialog"Magitek Research Facility.\nNo Entry!"
@@ -86,13 +86,13 @@ map.npc[6]=||do
 end
 
 map.npc[5]=map.npc[14]:=map.npc[15]:=||do
-	if mapFlagGet(123) then return _0c941a() end
+	if eventFlagGet(123) then return _0c941a() end
 	dialog"Hey, YOU! [SLEEP 1]… [SLEEP 1]… [SLEEP 1]\nYou're Returners!![END]Pe"
 	return _0c93f1()
 end
 
 map.npc[10]=map.npc[11]:=map.npc[12]:=map.npc[13]:=||do
-	if mapFlagGet(123) then return _0c941a() end
+	if eventFlagGet(123) then return _0c941a() end
 	dialog"Hey, YOU! [SLEEP 1]… [SLEEP 1]… [SLEEP 1]\nYou're Returners!![END]Pe"
 	eventBattle{eventBattleOptionsIndex=28, background=63}
 	return _0c93f4()
@@ -113,7 +113,7 @@ map.npc[7]=||do
 end
 
 map.npc[9]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"Your friends…\nThey're in the cafe."
 	else
 		dialog"General [CELES] turned traitor! Why? The other side's sure to lose!"
@@ -121,20 +121,20 @@ map.npc[9]=||do
 end
 
 map.start=||do
-	if mapFlagGet(121) then
+	if eventFlagGet(121) then
 		for i=1,31 do
 			changeBackgroundPalette{func=6, color=3, intensity=3}
 			changeSpritePalette{func=6, color=3, intensity=3}
 		end
 	end
-	if mapFlagGet(107) and not mapFlagGet(121) then
+	if eventFlagGet(107) and not eventFlagGet(121) then
 		changeMapPalette(14, 13)
 		return
 	end
 	--_0c9540
-	if mapFlagGet(438) then return end
-	if not mapFlagGet(123) then
-		mapFlagSet(458, true)
+	if eventFlagGet(438) then return end
+	if not eventFlagGet(123) then
+		eventFlagSet(458, true)
 		objEnableCollisionEvent(21, true)
 		objEnableCollisionEvent(26, true)
 		objEnableCollisionEvent(27, true)
@@ -262,7 +262,7 @@ map.start=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(496) then
+	if eventFlagGet(496) then
 		dialog"MAN: I…I'm gonna be sick!\nSOLDIER: Get outta here!"
 		return
 	end
@@ -368,7 +368,7 @@ map.npc[0]=||do
 			end}
 			setScreenLocked(false)
 			objSetSolid(16, true)
-			mapFlagSet(496, true)
+			eventFlagSet(496, true)
 		end,
 		||do
 			objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -381,7 +381,7 @@ map.npc[0]=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(496) or not mapFlagGet(434) then return end
+	if not eventFlagGet(496) or not eventFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objJump(objIndex)
 		objSetDir(objIndex, 2)
@@ -452,7 +452,7 @@ map.touch[0]=||do
 		objMove(objIndex, 1, 2)
 		objSetDir(objIndex, 3)
 	end}
-	mapFlagSet(496, false)
+	eventFlagSet(496, false)
 	setUserControl(true)
 end
 

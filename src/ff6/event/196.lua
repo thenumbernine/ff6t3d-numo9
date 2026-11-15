@@ -16,7 +16,7 @@ local CountParty = commonEvents!.CountParty
 
 -- called by 196 only
 local _0c3dbc=||do
-	if not mapFlagGet(432) then
+	if not eventFlagGet(432) then
 		--_0c3dd4
 		objScript{objIndex=17, block=true, cb=|objIndex|do
 			objJump(objIndex)
@@ -35,7 +35,7 @@ local _0c3dbc=||do
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 0)
 		end}
-		if mapFlagGet(559) then return end
+		if eventFlagGet(559) then return end
 	end
 	--_0c3ddf
 	sleep(1/2)
@@ -49,8 +49,8 @@ local _0c3dbc=||do
 			end}
 			sleep(1/2)
 			dialog"LOLA: Thank you."
-			mapFlagSet(662, true)
-			mapFlagSet(471, true)
+			eventFlagSet(662, true)
+			eventFlagSet(471, true)
 			setUserControl(true)
 		end,
 		assert(Return)
@@ -58,12 +58,12 @@ local _0c3dbc=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(668) then
+	if eventFlagGet(668) then
 		--_0c3eeb
 		dialog"I feel like I have a future now! I'll take your words to heart… [PAUSE]\nI'll be okay."
 		return
 	end
-	if mapFlagGet(210) then
+	if eventFlagGet(210) then
 		--_0c3e45
 		MoveToFaceUpAtNPC()
 		objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -71,9 +71,9 @@ map.npc[1]=||do
 		end}
 		dialog"LOLA: I knew that these flowers and letters weren't sent by my boyfriend. I just didn't want to admit it.[CLEAR]I was lying to myself…\nBut I'm all right now.\nAs I read those letters…[CLEAR]…the pain I felt in my heart became bearable…\nI'm sure whoever wrote them has suffered greatly… [PAUSE][CLEAR]I wish I could meet him…"
 		setCharSwitchFlags(0xde)
-		if not mapFlagGet(418) then return end
+		if not eventFlagGet(418) then return end
 		CountParty()
-		if mapFlagGet(416) then return end
+		if eventFlagGet(416) then return end
 		sleep(1/2)
 		SetPartyForCharFlag()
 		PartySetNotSolid()
@@ -164,15 +164,15 @@ map.npc[1]=||do
 		end}
 		PartySetSolid()
 		PartyHideAllExceptLeaderAndGiveUserControl()
-		mapFlagSet(668, true)
+		eventFlagSet(668, true)
 		return
 	end
-	if mapFlagGet(662) then
+	if eventFlagGet(662) then
 		--_0c3dfc
 		dialog"LOLA: I hope his reply comes soon!"
 		return
 	end
-	if mapFlagGet(661) then return _0c3dbc() end
+	if eventFlagGet(661) then return _0c3dbc() end
 	dialog"LOLA: Look!\nMy boyfriend in Mobliz sent me all these flowers![CLEAR]They're all hand-made of silk. And these are letters he has written to me."
 	sleep(1/2)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -182,8 +182,8 @@ map.npc[1]=||do
 	createObj(18)
 	sortObjects()
 	objSetVisible(18, true)
-	mapFlagSet(1704, true)
-	if mapFlagGet(660) then return end
+	eventFlagSet(1704, true)
+	if eventFlagGet(660) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 		sleep(1/15)
@@ -200,18 +200,18 @@ map.npc[1]=||do
 	end
 	sleep(1/2)
 	dialog"???\nBut wasn't Mobliz demolished by Kefka? Somebody else must have written these…"
-	mapFlagSet(660, true)
+	eventFlagSet(660, true)
 	setUserControl(true)
 end
 
 map.npc[2]=||do
-	if mapFlagGet(210) then
+	if eventFlagGet(210) then
 		--_0c3eef
-		if not mapFlagGet(669) then
+		if not eventFlagGet(669) then
 			setCharSwitchFlags(0xde)
-			if mapFlagGet(418) then
+			if eventFlagGet(418) then
 				dialog"[CYAN] exchanged the letters…"
-				mapFlagSet(669, true)
+				eventFlagSet(669, true)
 				setUserControl(true)
 				return
 			end
@@ -225,12 +225,12 @@ map.npc[2]=||do
 		end
 	end
 	--_0c3e06
-	if not mapFlagGet(660) then return end
+	if not eventFlagGet(660) then return end
 	dialog"Read the letter?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
 			dialog"My beloved Lola,\nWe're still busy trying to rebuild this town…[CLEAR]If all goes well I'll be able to come home to you soon…"
-			if mapFlagGet(661) then return end
+			if eventFlagGet(661) then return end
 			sleep(1/2)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 3)
@@ -248,7 +248,7 @@ map.npc[2]=||do
 			end--for
 			sleep(1/2)
 			dialog"…this handwriting…\nIt looks a lot like [CYAN]'s… But where is he mailing them from?"
-			mapFlagSet(661, true)
+			eventFlagSet(661, true)
 			sleep(1)
 			_0c3dbc()
 			setUserControl(true)
@@ -263,9 +263,9 @@ map.npc[3]=map.npc[4]:=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9
 end
 
 map.start=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		playSong(52)
-	elseif mapFlagGet(155) or not mapFlagGet(125) then
+	elseif eventFlagGet(155) or not eventFlagGet(125) then
 		playSong(29)
 	else
 		playSong(42)
@@ -273,15 +273,15 @@ map.start=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(648) and not mapFlagGet(638) then
+	if eventFlagGet(648) and not eventFlagGet(638) then
 		dialog"He sent that book!\nI'll read it every evening, before bed!"
-	elseif mapFlagGet(647) and not mapFlagGet(638) then
+	elseif eventFlagGet(647) and not eventFlagGet(638) then
 		dialog"A letter came from him!\nHe's all right!"
-	elseif mapFlagGet(646) and not mapFlagGet(638) then
+	elseif eventFlagGet(646) and not eventFlagGet(638) then
 		dialog"He sent some Tonic for Mom!\nHe's so kind!"
-	elseif mapFlagGet(645) and not mapFlagGet(638) then
+	elseif eventFlagGet(645) and not eventFlagGet(638) then
 		dialog"He sent me a record!\nI'm so happy!"
-	elseif mapFlagGet(644) and not mapFlagGet(638) then
+	elseif eventFlagGet(644) and not eventFlagGet(638) then
 		dialog"A letter came from him!\nHe's all right!"
 	else
 		dialog"My love hasn't sent me back any letters since he's been gone. I'm sick with worry…"

@@ -76,7 +76,7 @@ M.LeteRiverLoop=||do
 		objMove(objIndex, 3, 1)
 	end}
 	objWaitFor(49)
-	if mapFlagGet(374) then return end
+	if eventFlagGet(374) then return end
 	return WhichWay()
 end
 
@@ -130,7 +130,7 @@ WhichWay=||do
 				objMove(objIndex, 3, 1)
 			end}
 			objWaitFor(49)
-			if mapFlagGet(374) then return end
+			if eventFlagGet(374) then return end
 			return WhichWay()
 		end,
 		||do
@@ -156,7 +156,7 @@ WhichWay=||do
 			end}
 			objWaitFor(49)
 			setMap{mapIndex=114, dir=0, pos={0x06, 0x17}, useStartEvent=true}
-			if mapFlagGet(374) then return end
+			if eventFlagGet(374) then return end
 			--b04e6
 			objScript{objIndex=49, cb=|objIndex|do
 				objAction(objIndex, 49, false)
@@ -183,7 +183,7 @@ WhichWay=||do
 				objSetDir(objIndex, 2)
 				changeLayerPriority(0)
 			end}
-			mapFlagSet(1277, true)
+			eventFlagSet(1277, true)
 		end
 	)
 end

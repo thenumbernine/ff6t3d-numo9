@@ -45,25 +45,25 @@ map.touch[0]=||do
 end
 
 map.start=||do
-	if mapFlagGet(507) then
+	if eventFlagGet(507) then
 		--_0b2eea
 		setMapLayer{layer=1, x=41, y=11, w=5, h=1, data={171, 171, 171, 171, 171}}
 		setMapLayer{layer=2, x=41, y=11, w=5, h=1, data={143, 143, 143, 143, 143}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(505) and mapFlagGet(506) then
+	if eventFlagGet(505) and eventFlagGet(506) then
 		--_0b2ebc
 		setMapLayer{layer=1, x=48, y=12, w=3, h=1, data={28, 171, 28}}
 		setMapLayer{layer=2, x=48, y=12, w=3, h=1, data={203, 143, 206}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(506) then
+	if eventFlagGet(506) then
 		_0b2fd1()
 	end
-	if mapFlagGet(371) then
+	if eventFlagGet(371) then
 		_0b303e()
 	end
-	if mapFlagGet(372) then
+	if eventFlagGet(372) then
 		--_0b3148
 		setMapLayer{layer=1, x=71, y=14, w=1, h=1, data={138}}
 		setMapLayer{layer=1, x=76, y=16, w=1, h=3, data={151, 176, 176}}
@@ -73,7 +73,7 @@ map.start=||do
 		setMapLayer{layer=1, x=76, y=25, w=1, h=3, data={161, 161, 161}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(373) then
+	if eventFlagGet(373) then
 		--_0b31ca
 		setMapLayer{layer=2, x=89, y=29, w=1, h=1, data={122}}
 		setMapLayer{layer=1, x=94, y=25, w=1, h=2, data={1, 1}}
@@ -82,7 +82,7 @@ map.start=||do
 		setMapLayer{layer=2, x=94, y=24, w=1, h=3, data={198, 1, 208}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(499) then
+	if eventFlagGet(499) then
 		--_0b3233
 		setMapLayer{layer=1, x=96, y=18, w=1, h=1, data={122}}
 		setMapLayer{layer=1, x=94, y=16, w=1, h=3, data={160, 177, 177}}
@@ -90,13 +90,13 @@ map.start=||do
 		setMapLayer{layer=1, x=97, y=12, w=1, h=1, data={115}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(500) then
+	if eventFlagGet(500) then
 		--_0b3281
 		setMapLayer{layer=1, x=99, y=18, w=1, h=1, data={122}}
 		setMapLayer{layer=1, x=99, y=16, w=1, h=1, data={100}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(501) then
+	if eventFlagGet(501) then
 		--_0b32a9
 		setMapLayer{layer=1, x=104, y=16, w=1, h=1, data={9}}
 		setMapLayer{layer=1, x=109, y=10, w=5, h=13, data={17, 17, 17, 17, 174, 17, 17, 17, 110, 17, 17, 17, 17, 126, 17, 17, 162, 163, 142, 164, 173, 28, 146, 150, 92, 17, 106, 151, 107, 108, 17, 83, 160, 9, 101, 98, 48, 176, 148, 50, 28, 28, 146, 146, 108, 98, 106, 107, 108, 84, 114, 114, 116, 85, 83, 114, 114, 116, 85, 83, 17, 114, 131, 99, 133}}
@@ -105,15 +105,15 @@ map.start=||do
 		setMapLayer{layer=2, x=109, y=10, w=5, h=13, data={208, 143, 208, 208, 208, 192, 127, 192, 127, 192, 208, 208, 208, 208, 208, 192, 206, 1, 1, 1, 208, 1, 1, 1, 1, 192, 1, 1, 85, 85, 193, 1, 1, 1, 1, 172, 206, 1, 1, 192, 192, 143, 1, 1, 208, 193, 173, 192, 127, 192, 209, 173, 192, 127, 192, 241, 173, 192, 127, 230, 208, 243, 245, 245, 246}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(502) then
+	if eventFlagGet(502) then
 		_0b362b()
 		_0b3632()
 	end
-	if mapFlagGet(503) then
+	if eventFlagGet(503) then
 		--_0b3867
 		setMapLayer{layer=1, x=113, y=10, w=1, h=1, data={171}, refresh=true}
 	end
-	if mapFlagGet(121) then
+	if eventFlagGet(121) then
 		--_0b2aa6
 		setMapLayer{layer=1, x=4, y=41, w=3, h=4, data={146, 146, 1, 146, 62, 146, 17, 146, 17, 1, 17, 1}}
 		setMapLayer{layer=2, x=4, y=41, w=3, h=4, data={180, 1, 51, 233, 91, 232, 1, 2, 1, 1, 1, 1}}
@@ -122,7 +122,7 @@ map.start=||do
 end
 
 map.touch[2]=||do
-	if mapFlagGet(505) then return end
+	if eventFlagGet(505) then return end
 	setUserControl(true)
 	for i=1,29 do
 		playSound(150)
@@ -153,21 +153,21 @@ map.touch[2]=||do
 	setMapLayer{layer=2, x=41, y=11, w=1, h=1, data={143}}
 	refreshMapLayerChanges()
 	playSound(152)
-	mapFlagSet(505, true)
-	mapFlagSet(507, true)
+	eventFlagSet(505, true)
+	eventFlagSet(507, true)
 end
 map.touch[1]=||do
-	if not mapFlagGet(505) then return end
+	if not eventFlagGet(505) then return end
 	setMapLayer{layer=1, x=40, y=8, w=6, h=7, data={17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 171, 17, 17, 17, 17, 114, 17, 17, 17, 17, 17, 114, 164, 17, 17, 17, 17, 17, 146, 164, 17, 17, 17, 17}}
 	setMapLayer{layer=2, x=40, y=8, w=6, h=7, data={208, 143, 127, 192, 127, 192, 192, 143, 143, 208, 143, 208, 208, 143, 127, 192, 127, 192, 192, 143, 192, 127, 127, 193, 208, 143, 208, 143, 143, 209, 192, 143, 192, 127, 127, 242, 208, 143, 208, 143, 208, 127}}
 	refreshMapLayerChanges()
 	shakeScreen(243)
 	playSound(152)
-	mapFlagSet(505, false)
+	eventFlagSet(505, false)
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	setMapLayer{layer=1, x=58, y=17, w=1, h=1, data={138}, refresh=true}
 	playSound(150)
 	sleep(1/2)
@@ -205,26 +205,26 @@ map.touch[3]=||do
 	refreshMapLayerChanges()
 	playSound(187)
 	dialog"\n    Heard a distant sound…"
-	mapFlagSet(505, true)
-	mapFlagSet(506, true)
+	eventFlagSet(505, true)
+	eventFlagSet(506, true)
 end
 map.touch[4]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	setMapLayer{layer=1, x=62, y=10, w=1, h=1, data={138}, refresh=true}
 	playSound(150)
 	sleep(1/2)
 	_0b303e()
 	shakeScreen(241)
 	playSound(187)
-	mapFlagSet(371, true)
+	eventFlagSet(371, true)
 end
 map.touch[5]=map.npc[3]:=||do
-	if mapFlagGet(437) then return end
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if eventFlagGet(437) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	setMapLayer{layer=1, x=66, y=10, w=1, h=1, data={138}, refresh=true}
 	playSound(150)
 	sleep(1/2)
-	mapFlagSet(1157, true)
+	eventFlagSet(1157, true)
 	createObj(19)
 	sortObjects()
 	objSetVisible(19, true)
@@ -252,60 +252,60 @@ map.touch[5]=map.npc[3]:=||do
 	objScript{objIndex=19, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 65, 4)
 	end}
-	mapFlagSet(1157, false)
+	eventFlagSet(1157, false)
 	deleteObj(19)
 	sortObjects()
 	objSetVisible(19, false)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 map.touch[15]=||do
-	if not mapFlagGet(436) then return end
-	if mapFlagGet(589) then return end
+	if not eventFlagGet(436) then return end
+	if eventFlagGet(589) then return end
 	if math.random() < .5 then return end
 	dialog"\nThere's something under the ground…"
 	sleep(3/4)
 	playSound(27)
 	dialog"\n[TAB 8]Got “Inviz Edge.”[END]"
 	giveItem(174)
-	mapFlagSet(589, true)
+	eventFlagSet(589, true)
 end
 map.touch[16]=||do
-	if not mapFlagGet(436) then return end
-	if mapFlagGet(590) then return end
+	if not eventFlagGet(436) then return end
+	if eventFlagGet(590) then return end
 	if math.random() < .5 then return end
 	dialog"\nThere's something under the ground…"
 	sleep(3/4)
 	playSound(27)
 	dialog"\n[TAB 8]Got “Water Skean.”[END]"
 	giveItem(172)
-	mapFlagSet(590, true)
+	eventFlagSet(590, true)
 end
 map.touch[17]=||do
-	if not mapFlagGet(436) then return end
-	if mapFlagGet(591) then return end
+	if not eventFlagGet(436) then return end
+	if eventFlagGet(591) then return end
 	if math.random() < .5 then return end
 	dialog"\nThere's something under the ground…"
 	sleep(3/4)
 	playSound(27)
 	dialog"\n[TAB 8]Found Remedy![END]"
 	giveItem(244)
-	mapFlagSet(591, true)
+	eventFlagSet(591, true)
 end
 map.touch[18]=||do
-	if not mapFlagGet(436) then return end
-	if mapFlagGet(592) then return end
+	if not eventFlagGet(436) then return end
+	if eventFlagGet(592) then return end
 	if math.random() < .5 then return end
 	dialog"\nThere's something under the ground…"
 	sleep(3/4)
 	playSound(27)
 	dialog"\n[TAB 8]2000 GP inside![END]"
 	giveGP(293)
-	mapFlagSet(592, true)
+	eventFlagSet(592, true)
 end
 
 map.touch[6]=||do
-	if mapFlagGet(372) then return end
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if eventFlagGet(372) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	setMapLayer{layer=1, x=71, y=14, w=1, h=1, data={138}, refresh=true}
 	playSound(150)
 	sleep(1/2)
@@ -326,12 +326,12 @@ map.touch[6]=||do
 	setMapLayer{layer=1, x=76, y=25, w=1, h=3, data={161, 161, 161}, refresh=true}
 	shakeScreen(241)
 	playSound(187)
-	mapFlagSet(372, true)
+	eventFlagSet(372, true)
 end
 
 map.touch[7]=||do
-	if mapFlagGet(437) then return end
-	if mapFlagGet(373) then return end
+	if eventFlagGet(437) then return end
+	if eventFlagGet(373) then return end
 	setMapLayer{layer=2, x=89, y=29, w=1, h=1, data={122}, refresh=true}
 	playSound(150)
 	sleep(1/2)
@@ -346,11 +346,11 @@ map.touch[7]=||do
 	refreshMapLayerChanges()
 	shakeScreen(241)
 	playSound(187)
-	mapFlagSet(437, true)
-	mapFlagSet(373, true)
+	eventFlagSet(437, true)
+	eventFlagSet(373, true)
 end
 map.touch[8]=||do
-	if mapFlagGet(499) then return end
+	if eventFlagGet(499) then return end
 	setMapLayer{layer=1, x=96, y=18, w=1, h=1, data={122}, refresh=true}
 	playSound(150)
 	sleep(1/2)
@@ -362,22 +362,22 @@ map.touch[8]=||do
 	sleep(1/2)
 	setMapLayer{layer=1, x=97, y=12, w=1, h=1, data={115}, refresh=true}
 	playSound(187)
-	mapFlagSet(499, true)
+	eventFlagSet(499, true)
 end
 map.touch[9]=||do
-	if mapFlagGet(500) then return end
+	if eventFlagGet(500) then return end
 	setMapLayer{layer=1, x=99, y=18, w=1, h=1, data={122}, refresh=true}
 	playSound(150)
 	sleep(1/2)
 	setMapLayer{layer=1, x=99, y=16, w=1, h=1, data={100}, refresh=true}
 	playSound(187)
-	mapFlagSet(500, true)
+	eventFlagSet(500, true)
 end
 
 map.touch[10]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then
+	if not eventFlagGet(432) or not eventFlagGet(436) then
 		return
-	elseif not mapFlagGet(501) then
+	elseif not eventFlagGet(501) then
 		setMapLayer{layer=1, x=104, y=16, w=1, h=1, data={9}, refresh=true}
 		playSound(150)
 		sleep(1/2)
@@ -392,7 +392,7 @@ map.touch[10]=||do
 		refreshMapLayerChanges()
 		shakeScreen(241)
 		playSound(187)
-		mapFlagSet(501, true)
+		eventFlagSet(501, true)
 	else
 		--_0b3506
 		setMapLayer{layer=1, x=104, y=16, w=1, h=1, data={9}, refresh=true}
@@ -409,21 +409,21 @@ map.touch[10]=||do
 		refreshMapLayerChanges()
 		shakeScreen(241)
 		playSound(187)
-		mapFlagSet(501, false)
+		eventFlagSet(501, false)
 	end
 end
 
 map.touch[11]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then
+	if not eventFlagGet(432) or not eventFlagGet(436) then
 		return
-	elseif not mapFlagGet(502) then
+	elseif not eventFlagGet(502) then
 		_0b362b()
 		playSound(150)
 		sleep(1/2)
 		_0b3632()
 		shakeScreen(241)
 		playSound(187)
-		mapFlagSet(502, true)
+		eventFlagSet(502, true)
 	else
 		--_0b376b
 		setMapLayer{layer=1, x=112, y=15, w=1, h=1, data={9}, refresh=true}
@@ -434,49 +434,49 @@ map.touch[11]=||do
 		refreshMapLayerChanges()
 		shakeScreen(241)
 		playSound(187)
-		mapFlagSet(502, false)
+		eventFlagSet(502, false)
 	end
 end
 
 local _0b386e=||do
-	if not mapFlagGet(503) then
+	if not eventFlagGet(503) then
 		playSound(150)
 		sleep(1/2)
 		setMapLayer{layer=1, x=113, y=10, w=1, h=1, data={17}, refresh=true}
 		playSound(169)
-		mapFlagSet(503, true)
+		eventFlagSet(503, true)
 	else
 		--_0b3882
 		playSound(150)
 		sleep(1/2)
 		setMapLayer{layer=1, x=113, y=10, w=1, h=1, data={171}, refresh=true}
 		playSound(169)
-		mapFlagSet(503, false)
+		eventFlagSet(503, false)
 	end
 end
 map.touch[12]=||do
-	if not mapFlagGet(433) or not mapFlagGet(436) then return end
-	if not mapFlagGet(504) then
+	if not eventFlagGet(433) or not eventFlagGet(436) then return end
+	if not eventFlagGet(504) then
 		setMapLayer{layer=1, x=100, y=13, w=1, h=1, data={18}, refresh=true}
-		mapFlagSet(504, true)
+		eventFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
 	return callForDialogResult(assert(_0b386e), assert(Return))
 end
 map.touch[13]=||do
-	if not mapFlagGet(434) or not mapFlagGet(436) then return end
-	if not mapFlagGet(504) then
+	if not eventFlagGet(434) or not eventFlagGet(436) then return end
+	if not eventFlagGet(504) then
 		setMapLayer{layer=1, x=100, y=13, w=1, h=1, data={18}, refresh=true}
-		mapFlagSet(504, true)
+		eventFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
 	return callForDialogResult(assert(_0b386e), assert(Return))
 end
 map.touch[14]=||do
-	if not mapFlagGet(435) or not mapFlagGet(436) then return end
-	if not mapFlagGet(504) then
+	if not eventFlagGet(435) or not eventFlagGet(436) then return end
+	if not eventFlagGet(504) then
 		setMapLayer{layer=1, x=100, y=13, w=1, h=1, data={18}, refresh=true}
-		mapFlagSet(504, true)
+		eventFlagSet(504, true)
 	end
 	dialog"There's a switch inside.\nWhat will you do?\n[PROMPT] (Flick the switch.)\n[PROMPT] (Leave it alone.)"
 	return callForDialogResult(assert(_0b386e), assert(Return))

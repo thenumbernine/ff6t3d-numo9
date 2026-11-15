@@ -212,7 +212,7 @@ map.npc[5]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setMap{mapIndex=1, dir=0, pos={0x26, 0x30}, vehicle=1, async=true}
 	vehicleScript{cb=|objIndex|do
 		objSetVisible(objIndex, false)
@@ -237,10 +237,10 @@ map.npc[5]=||do
 		sleep(6/60)
 		setMap{mapIndex=189, zUpper=true, dir=2, pos={0x10, 0x19}, noFadeIn=true, useStartEvent=true}
 		playSong(52)
-		mapFlagSet(460, false)
+		eventFlagSet(460, false)
 	end}
 	CountParty()
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		createObj(9)
 		charSetParty(9, 1)
 		sortObjects()
@@ -249,7 +249,7 @@ map.npc[5]=||do
 	objIncHP(9, math.huge)
 	objIncMP(9, math.huge)
 	objStatusAnd(9, 0x0000)
-	mapFlagSet(761, true)
+	eventFlagSet(761, true)
 	sleep(12/4)
 	updateParty()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -258,14 +258,14 @@ map.npc[5]=||do
 	fadeIn(8)
 	waitForFade()
 	sleep(1/2)
-	mapFlagSet(1663, false)
-	mapFlagSet(1718, false)
-	mapFlagSet(202, true)
+	eventFlagSet(1663, false)
+	eventFlagSet(1718, false)
+	eventFlagSet(202, true)
 	setUserControl(true)
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x10, 0x18}, useStartEvent=true}
 end
 
@@ -274,7 +274,7 @@ map.npc[3]=||do
 	return callForDialogResult(
 		||do
 			takeGP(200)
-			if mapFlagGet(446) then return NotEnoughGP() end
+			if eventFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 3, 6)
@@ -293,11 +293,11 @@ map.npc[3]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(202) then
+	if eventFlagGet(202) then
 		dialog"I overheard your conversation…\nI, too, still have faith in this world!"
-	elseif mapFlagGet(164) then
+	elseif eventFlagGet(164) then
 		dialog"Cough…\nThis world's already on the heap!"
-	elseif mapFlagGet(398) then
+	elseif eventFlagGet(398) then
 		dialog"I never want to return to Zozo! Phew!"
 	else
 		dialog"Stay away from that guy.\nHe's an assasin!"
@@ -305,11 +305,11 @@ map.npc[2]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(202) then
+	if eventFlagGet(202) then
 		dialog"Hope…\nWe must never give up hope!"
-	elseif mapFlagGet(164) then
+	elseif eventFlagGet(164) then
 		dialog"Hope…"
-	elseif mapFlagGet(398) then
+	elseif eventFlagGet(398) then
 		dialog"'Till a moment ago, an assasin sat over there!"
 	else
 		dialog"Some pretty bad sorts come in here. That guy's an assasin!"
@@ -319,13 +319,13 @@ end
 local map194_start = require 'ff6.event.194'!.start
 
 map.start=||do
-	if mapFlagGet(215) then
+	if eventFlagGet(215) then
 		PlaySongKidsRunThroughTheCity()
-	elseif mapFlagGet(164) then
+	elseif eventFlagGet(164) then
 		PlaySongDayAfter()
-	elseif mapFlagGet(398) then
+	elseif eventFlagGet(398) then
 		map194_start()
-	elseif mapFlagGet(93) then
+	elseif eventFlagGet(93) then
 		map194_start()
 	else
 		playSong(7)
@@ -343,23 +343,23 @@ local _0c704f=||do
 	charSetParty(3, 1)
 	sortObjects()
 	objSetFullHPMP(3)
-	mapFlagSet(739, true)
-	mapFlagSet(755, true)
+	eventFlagSet(739, true)
+	eventFlagSet(755, true)
 	objStatusAnd(3, 0x0000)
 	objStatusOr(3, 0x4000)
 	objIncHP(3, math.huge)
 	objIncMP(3, math.huge)
 	updateParty()
-	mapFlagSet(1617, false)
-	mapFlagSet(398, true)
-	mapFlagSet(460, false)
+	eventFlagSet(1617, false)
+	eventFlagSet(398, true)
+	eventFlagSet(460, false)
 	setUserControl(true)
 end
 
 -- called by map.npc[0] only
 local _0c6feb=||do
 	CountParty()
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		--_0c707b
 		dialog"[SHADOW]: Leave me alone…"
 	else
@@ -368,10 +368,10 @@ local _0c6feb=||do
 		return callForDialogResult(
 			||do
 				takeGP(3000)
-				if mapFlagGet(446) then return NotEnoughGP() end
+				if eventFlagGet(446) then return NotEnoughGP() end
 				objSetSolid(16, false)
 				objSetSolid(17, false)
-				if mapFlagGet(434) then
+				if eventFlagGet(434) then
 					--_0c7021
 					objScript{objIndex=16, block=true, cb=|objIndex|do
 						objSetSpeed(objIndex, 2)
@@ -382,7 +382,7 @@ local _0c6feb=||do
 						objMove(objIndex, 0, 2)
 						objMove(objIndex, 3, 1)
 					end}
-				elseif mapFlagGet(432) then
+				elseif eventFlagGet(432) then
 					--_0c7031
 					objScript{objIndex=16, block=true, cb=|objIndex|do
 						objSetSpeed(objIndex, 2)
@@ -392,7 +392,7 @@ local _0c6feb=||do
 						objSetSpeed(objIndex, 2)
 						objMove(objIndex, 3, 1)
 					end}
-				elseif mapFlagGet(435) then
+				elseif eventFlagGet(435) then
 					--_0c7040
 					objScript{objIndex=16, block=true, cb=|objIndex|do
 						objSetSpeed(objIndex, 2)
@@ -411,7 +411,7 @@ local _0c6feb=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(11) then
+	if eventFlagGet(11) then
 		--_0c6fe2
 		dialog"[SHADOW]: We meet again…"
 		sleep(1)
@@ -421,7 +421,7 @@ map.npc[0]=||do
 		sleep(1/2)
 		return _0c6feb()
 	end
-	mapFlagSet(11, true)
+	eventFlagSet(11, true)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}

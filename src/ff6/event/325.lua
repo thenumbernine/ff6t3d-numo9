@@ -19,7 +19,7 @@ local Return = commonEvents!.Return
 map.start = require 'ff6.event.albrook'!.Start
 
 map.touch[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x36, 0x0e}, useStartEvent=true}
 	else
 		setMap{mapIndex=323, dir=2, pos={0x36, 0x0e}, useStartEvent=true}
@@ -27,14 +27,14 @@ map.touch[0]=||do
 end
 
 map.npc[0]=||do
-	if not mapFlagGet(133) or mapFlagGet(135) then
+	if not eventFlagGet(133) or eventFlagGet(135) then
 		--_0c62a6
 		dialog"300 GP if you wanna stay.\nHow 'bout it?\n[PROMPT] Yes\n[PROMPT] No"
 		return callForDialogResult(
 			||do
 				takeGP(300)
-				if mapFlagGet(446) then return NotEnoughGP() end
-				if mapFlagGet(432) then
+				if eventFlagGet(446) then return NotEnoughGP() end
+				if eventFlagGet(432) then
 					objScript{objIndex=49, block=true, cb=|objIndex|do
 						objSetSpeed(objIndex, 3)
 						objMove(objIndex, 1, 2)
@@ -69,7 +69,7 @@ map.npc[0]=||do
 	end
 	dialog"General Leo told us about you. By all means…"
 	sleep(1/2)
-	if mapFlagGet(432) then
+	if eventFlagGet(432) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
 			objMove(objIndex, 1, 2)
@@ -111,11 +111,11 @@ map.npc[0]=||do
 	for i=1,10 do
 		changeBackgroundPalette{func=4, color=6, intensity=3}
 	end
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(0)
-	mapFlagSet(1630, false)
-	mapFlagSet(1631, false)
-	mapFlagSet(1632, true)
+	eventFlagSet(1630, false)
+	eventFlagSet(1631, false)
+	eventFlagSet(1632, true)
 	objSetVisible(16, false)
 	fadeIn(8)
 	waitForFade()
@@ -230,9 +230,9 @@ map.npc[0]=||do
 	fadeOut(4)
 	waitForFade()
 	sleep(16/4)
-	mapFlagSet(1630, true)
-	mapFlagSet(1631, true)
-	mapFlagSet(1632, false)
+	eventFlagSet(1630, true)
+	eventFlagSet(1631, true)
+	eventFlagSet(1632, false)
 	setMap{mapIndex=325, dir=2, pos={0x37, 0x27}, noFadeIn=true, async=true}
 	updateParty()
 	setScreenLocked(true)
@@ -269,9 +269,9 @@ map.npc[0]=||do
 	setUserControl(false)
 	RestoreParty()
 	PartySetSolid()
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	playSong(42)
-	mapFlagSet(135, true)
+	eventFlagSet(135, true)
 	setScreenLocked(false)
 	setUserControl(true)
 end

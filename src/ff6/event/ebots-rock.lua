@@ -98,7 +98,7 @@ end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
 M._0b6ffc=||do
-	mapFlagSet(497, true)
+	eventFlagSet(497, true)
 	_0b6ae3()
 	_0b6bee()
 	_0b6c3b()
@@ -108,7 +108,7 @@ end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
 M._0b7013=||do
-	mapFlagSet(498, true)
+	eventFlagSet(498, true)
 	_0b6b21()
 	_0b6b6c()
 	_0b6c62()
@@ -118,7 +118,7 @@ end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
 M._0b702a=||do
-	mapFlagSet(499, true)
+	eventFlagSet(499, true)
 	_0b6b6c()
 	_0b6bab()
 	_0b6bee()
@@ -128,7 +128,7 @@ end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
 M._0b7041=||do
-	mapFlagSet(500, true)
+	eventFlagSet(500, true)
 	_0b6ae3()
 	_0b6b21()
 	_0b6cac()
@@ -138,7 +138,7 @@ end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
 M._0b7058=||do
-	mapFlagSet(501, true)
+	eventFlagSet(501, true)
 	_0b6ae3()
 	_0b6b6c()
 	_0b6bee()
@@ -147,7 +147,7 @@ end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
 M._0b706b=||do
-	mapFlagSet(502, true)
+	eventFlagSet(502, true)
 	_0b6ae3()
 	_0b6bab()
 	_0b6cac()
@@ -156,7 +156,7 @@ end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
 M._0b707e=||do
-	mapFlagSet(503, true)
+	eventFlagSet(503, true)
 	_0b6b21()
 	_0b6bee()
 	_0b6d01()
@@ -165,7 +165,7 @@ end
 
 -- called by _0b6ef9 (404 & 405) & map404_start
 M._0b7091=||do
-	mapFlagSet(504, true)
+	eventFlagSet(504, true)
 	_0b6c3b()
 	_0b6cac()
 	_0b6d61()
@@ -190,14 +190,14 @@ M._0b6ef9=||do
 				if math.random() < .5 then
 					--_0b6f9c
 					setMap{mapIndex=404, dir=2, pos={0x19, 0x1b}, noFadeIn=true, async=true}
-				elseif not mapFlagGet(295) then
+				elseif not eventFlagGet(295) then
 					--_0b6f95
 					setMap{mapIndex=404, dir=2, pos={0x0e, 0x1a}, noFadeIn=true, async=true}
 				end
 			elseif math.random() < .5 then
 				--_0b6f87
 				setMap{mapIndex=404, dir=2, pos={0x19, 0x12}, noFadeIn=true, async=true}
-			elseif not mapFlagGet(295) then
+			elseif not eventFlagGet(295) then
 				--_0b6f8e
 				setMap{mapIndex=404, dir=2, pos={0x06, 0x1c}, noFadeIn=true, async=true}
 			end
@@ -206,14 +206,14 @@ M._0b6ef9=||do
 			if math.random() < .5 then
 				--_0b6f79
 				setMap{mapIndex=404, dir=2, pos={0x05, 0x12}, noFadeIn=true, async=true}
-			elseif not mapFlagGet(295) then
+			elseif not eventFlagGet(295) then
 				--_0b6f72
 				setMap{mapIndex=404, dir=2, pos={0x18, 0x07}, noFadeIn=true, async=true}
 			end
 		elseif math.random() < .5 then
 			--_0b6f6b
 			setMap{mapIndex=404, dir=2, pos={0x0f, 0x06}, noFadeIn=true, async=true}
-		elseif not mapFlagGet(295) then
+		elseif not eventFlagGet(295) then
 			--_0b6f64
 			setMap{mapIndex=404, dir=2, pos={0x07, 0x07}, noFadeIn=true, async=true}
 		end
@@ -222,24 +222,24 @@ M._0b6ef9=||do
 		if math.random() < .5 then
 			--_0b6fb5
 			setMap{mapIndex=405, dir=2, pos={0x17, 0x15}, noFadeIn=true, async=true}
-			mapFlagSet(511, true)
-		elseif not mapFlagGet(295) then
+			eventFlagSet(511, true)
+		elseif not eventFlagGet(295) then
 			--_0b6f80
 			setMap{mapIndex=404, dir=2, pos={0x11, 0x10}, noFadeIn=true, async=true}
 		end
 	elseif math.random() < .5 then
 		--_0b6fac
 		setMap{mapIndex=405, dir=2, pos={0x07, 0x15}, noFadeIn=true, async=true}
-		mapFlagSet(511, true)
-	elseif not mapFlagGet(295) then
+		eventFlagSet(511, true)
+	elseif not eventFlagGet(295) then
 		--_0b6fa3
 		setMap{mapIndex=405, dir=2, pos={0x07, 0x08}, noFadeIn=true, async=true}
-		mapFlagSet(511, true)
+		eventFlagSet(511, true)
 	end
 	-- end _0b6f0e
 
 	-- begin _0b6fbe
-	if mapFlagGet(511) then
+	if eventFlagGet(511) then
 		-- nothing
 	elseif math.random() < .5 then
 		--_0b6fd7
@@ -247,24 +247,24 @@ M._0b6ef9=||do
 			--_0b6fe6
 			if math.random() < .5 then
 				M._0b7013()
-			elseif not mapFlagGet(295) then
+			elseif not eventFlagGet(295) then
 				M._0b6ffc()
 			end
 		elseif math.random() < .5 then
 			M._0b7041()
-		elseif not mapFlagGet(295) then
+		elseif not eventFlagGet(295) then
 			M._0b702a()
 		end
 	elseif math.random() < .5 then
 		--_0b6ff1
 		if math.random() < .5 then
 			M._0b706b()
-		elseif not mapFlagGet(295) then
+		elseif not eventFlagGet(295) then
 			M._0b7058()
 		end
 	elseif math.random() < .5 then
 		M._0b707e()
-	elseif not mapFlagGet(295) then
+	elseif not eventFlagGet(295) then
 		M._0b7091()
 	end
 	-- end _0b6fbe

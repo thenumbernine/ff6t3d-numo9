@@ -18,8 +18,8 @@ map.start=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(407) then return end
-	mapFlagSet(1347, true)
+	if eventFlagGet(407) then return end
+	eventFlagSet(1347, true)
 	changeMapPalette(15, 4)
 	changeMapPalette(14, 0)
 	_0b6a4c()
@@ -91,8 +91,8 @@ map.touch[1]=||do
 	end}
 	objSetSolid(16, true)
 	objSetSolid(17, true)
-	mapFlagSet(1347, false)
-	mapFlagSet(407, true)
+	eventFlagSet(1347, false)
+	eventFlagSet(407, true)
 end
 
 map.touch[0]=||do

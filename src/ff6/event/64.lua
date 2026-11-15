@@ -101,7 +101,7 @@ map.npc[10]=||do
 	objIncHP(4, math.huge)
 	objIncMP(4, math.huge)
 	objStatusAnd(4, 0x0000)
-	mapFlagSet(756, true)	-- charAvail_edgar
+	eventFlagSet(756, true)	-- charAvail_edgar
 	charSetParty(4, 1)
 	objOptEquip(4)
 	eventBattle{eventBattleOptionsIndex=84, background=55}
@@ -277,21 +277,21 @@ map.npc[10]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 	end}
-	mapFlagSet(1008, false)
-	mapFlagSet(1009, false)
-	mapFlagSet(1010, false)
-	mapFlagSet(898, false)
-	mapFlagSet(919, false)
-	mapFlagSet(897, true)
-	mapFlagSet(198, true)
-	mapFlagSet(460, true)
+	eventFlagSet(1008, false)
+	eventFlagSet(1009, false)
+	eventFlagSet(1010, false)
+	eventFlagSet(898, false)
+	eventFlagSet(919, false)
+	eventFlagSet(897, true)
+	eventFlagSet(198, true)
+	eventFlagSet(460, true)
 	deleteObj(26)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
-	if not mapFlagGet(1008) then return end
+	if eventFlagGet(438) then return end
+	if not eventFlagGet(1008) then return end
 
 	local cb=|addr||objIndex|do
 		if addr == '_0aeaf8' then goto _0aeaf8 end

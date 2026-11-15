@@ -18,7 +18,7 @@ local map55_npc7 = require 'ff6.event.55'.npc![7]
 
 map.npc[0]=||do
 	MoveToFaceUpAtNPC()
-	if mapFlagGet(4) then
+	if eventFlagGet(4) then
 		--_0a6d63
 		dialog"[EDGAR]: Well?\nHow do you like my castle?"
 		fadeOutSong(8)
@@ -39,18 +39,18 @@ map.npc[0]=||do
 			objAction(objIndex, 24, true)
 		end}
 		dialog"[EDGAR]: Probably Kefka!"
-		mapFlagSet(785, true)
-		mapFlagSet(1022, true)
-		mapFlagSet(789, false)
-		mapFlagSet(460, true)
+		eventFlagSet(785, true)
+		eventFlagSet(1022, true)
+		eventFlagSet(789, false)
+		eventFlagSet(460, true)
 		setMap{mapIndex=55, zUpper=true, dir=2, pos={0x1c, 0x33}, noFadeIn=true}
 		charResetStats(4, 4)
 		objStatusAnd(4, 0x4008)
 		objIncHP(4, math.huge)
 		createObj(4)
 		charSetParty(4, 1)
-		mapFlagSet(740, true)	-- charInit_edgar
-		mapFlagSet(756, true)	-- charAvail_edgar
+		eventFlagSet(740, true)	-- charInit_edgar
+		eventFlagSet(756, true)	-- charAvail_edgar
 		objSetVisible(0, false)
 		partySetChars(4, 255, 255, 255)
 		charSetParty(0, 0)
@@ -274,7 +274,7 @@ map.npc[0]=||do
 		end}
 		setScreenLocked(false)
 		setUserControl(true)
-		mapFlagSet(776, false)
+		eventFlagSet(776, false)
 		return
 	end
 	SetPartyForCharFlag()
@@ -489,21 +489,21 @@ map.npc[0]=||do
 		objAction(objIndex, 32, false)
 	end}
 	dialog"[TERRA]: Hmm…I suppose a normal girl would have found him dashing. [PAUSE]\nBut I'm hardly…normal…"
-	mapFlagSet(4, true)
-	mapFlagSet(776, false)
-	mapFlagSet(781, false)
-	mapFlagSet(782, true)
-	mapFlagSet(789, true)
+	eventFlagSet(4, true)
+	eventFlagSet(776, false)
+	eventFlagSet(781, false)
+	eventFlagSet(782, true)
+	eventFlagSet(789, true)
 end
 
 map.npc[1]=map.npc[2]:=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a661b
 		dialog"No more Returners…no more Empire. Now who am I gonna side with?"
-	elseif mapFlagGet(72) then
+	elseif eventFlagGet(72) then
 		--_0a6617
 		dialog"The Empire is no longer our ally!"
-	elseif not mapFlagGet(4) then
+	elseif not eventFlagGet(4) then
 		return map55_npc7()
 	else
 		dialog"Feel free to wander about."
@@ -512,7 +512,7 @@ end
 
 -- also called by map59_npc2
 map.npc[4]=map.npc[5]:=||do
-	if mapFlagGet(72) then
+	if eventFlagGet(72) then
 		--_0a67f0
 		setCharSwitchFlags(0xde)
 		charSwitch{

@@ -10,8 +10,8 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(13) then return end
-	mapFlagSet(13, true)
+	if eventFlagGet(13) then return end
+	eventFlagSet(13, true)
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetPos(objIndex, 25, 17)
 		sleep(16/15)
@@ -29,8 +29,8 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(15) then return end
-	mapFlagSet(15, true)
+	if eventFlagGet(15) then return end
+	eventFlagSet(15, true)
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetPos(objIndex, 10, 11)
 		objMove(objIndex, 0, 1)

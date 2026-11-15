@@ -6,22 +6,22 @@ local map = {touch={}, npc={}}
 -- Narshe: Armor Shop
 
 map.touch[0]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x2e, 0x0c}, useStartEvent=true}
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x2b, 0x0d}, useStartEvent=true}
 end
 
 map.start = require 'ff6.event.30'!.start
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0cd274
 		openShopMenu(69)
-	elseif mapFlagGet(107) then
+	elseif eventFlagGet(107) then
 		--_0cd271
 		openShopMenu(42)
 	else

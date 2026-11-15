@@ -16,7 +16,7 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(188) then return end
+	if eventFlagGet(188) then return end
 	playSound(108)
 	_0c9ae0()	-- common
 	objScript{objIndex=16, cb=|objIndex|do
@@ -49,11 +49,11 @@ map.touch[0]=||do
 	createObj(25)
 	sortObjects()
 	objSetVisible(25, true)
-	mapFlagSet(1723, false)
-	mapFlagSet(1722, true)
+	eventFlagSet(1723, false)
+	eventFlagSet(1722, true)
 	fadeIn()
 	waitForFade()
-	mapFlagSet(188, true)
+	eventFlagSet(188, true)
 	setUserControl(true)
 end
 

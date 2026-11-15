@@ -128,7 +128,7 @@ timerAddrs[0x0a59b1]=||do
 		sleep(8/15)
 		objMove(objIndex, 0, 1)
 		objSetDir(objIndex, 3)
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end}
 	startTimer{duration=416, timerIndex=0, pauseInMenu=true, cb=0x0a59fa}
 end
@@ -157,7 +157,7 @@ end
 -- called from AirshipLiftOffPromptFloatingContinent
 --_0a583a
 M.ImperialAirForce=||do
-	if mapFlagGet(160) then
+	if eventFlagGet(160) then
 		--_0a597f
 		fadeIn()
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -170,7 +170,7 @@ M.ImperialAirForce=||do
 		return
 	end
 	playSong(26)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	fadeIn()
 	waitForFade()
 	sleep(1)
@@ -391,7 +391,7 @@ M.ImperialAirForce=||do
 			objSetPos(objIndex, 0, 0)
 		until false
 	end}
-	mapFlagSet(160, true)
+	eventFlagSet(160, true)
 	startTimer{duration=256, timerIndex=0, pauseInMenu=true, cb=0x0a598f}
 end
 
@@ -427,28 +427,28 @@ end
 -- called by 393, 394 (floating island), 397 (solitary island)
 --_0a534a
 M.SolitaryIslandInitFish=||do
-	mapFlagSet(873, false)
-	mapFlagSet(874, false)
-	mapFlagSet(875, false)
-	mapFlagSet(876, false)
+	eventFlagSet(873, false)
+	eventFlagSet(874, false)
+	eventFlagSet(875, false)
+	eventFlagSet(876, false)
 	if math.random() < .5 then
-		mapFlagSet(873, true)
+		eventFlagSet(873, true)
 	end
 	if math.random() < .5 then
-		mapFlagSet(874, true)
+		eventFlagSet(874, true)
 	end
 	if math.random() < .5 then
-		mapFlagSet(875, true)
+		eventFlagSet(875, true)
 	end
 	if math.random() < .5 then
-		mapFlagSet(876, true)
+		eventFlagSet(876, true)
 	end
 end
 
 -- called by 393, 394
 --_0a48d6
 M.WorldRuined=||do
-	mapFlagSet(700, false)
+	eventFlagSet(700, false)
 	fadeOut(8)
 	waitForFade()
 	objWaitFor(49)
@@ -1093,7 +1093,7 @@ M.WorldRuined=||do
 	deleteObj(17)
 	deleteObj(21)
 	deleteObj(25)
-	if mapFlagGet(893) then
+	if eventFlagGet(893) then
 		createObj(20)
 		objSetVisible(20, true)
 		deleteObj(19)
@@ -1212,7 +1212,7 @@ M.WorldRuined=||do
 	sleep(1/4)
 	playSound(18)
 	_0ad033()
-	if mapFlagGet(893) then
+	if eventFlagGet(893) then
 		deleteObj(20)
 	end
 	objScript{objIndex=27, block=true, cb=|objIndex|do
@@ -1281,7 +1281,7 @@ M.WorldRuined=||do
 	fadeIn(4)
 	sleep(2)
 	playSong(58)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	sleep(24/4)
 	setMap{mapIndex=396, zUpper=true, dir=2, pos={0x07, 0x08}}
 	sleep(32/4)
@@ -1424,7 +1424,7 @@ M.WorldRuined=||do
 		sleep(32/15)
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(164, true)
+	eventFlagSet(164, true)
 	setParentMap{mapIndex=1, dir=2, pos={76, 240}}
 	eventVars[7] = 120
 	M.SolitaryIslandInitFish()
@@ -1432,21 +1432,21 @@ M.WorldRuined=||do
 	objIncHP(6, math.huge)
 	objIncMP(6, math.huge)
 	objStatusAnd(6, 0x0000)
-	mapFlagSet(752, false)	-- charAvail_terra
-	mapFlagSet(753, false)	-- charAvail_locke
-	mapFlagSet(754, false)	-- charAvail_cyan
-	mapFlagSet(755, false)	-- charAvail_shadow
-	mapFlagSet(756, false)	-- charAvail_edgar
-	mapFlagSet(757, false)	-- charAvail_sabin
+	eventFlagSet(752, false)	-- charAvail_terra
+	eventFlagSet(753, false)	-- charAvail_locke
+	eventFlagSet(754, false)	-- charAvail_cyan
+	eventFlagSet(755, false)	-- charAvail_shadow
+	eventFlagSet(756, false)	-- charAvail_edgar
+	eventFlagSet(757, false)	-- charAvail_sabin
 							-- charAvail_celes
-	mapFlagSet(759, false)	-- charAvail_strago
-	mapFlagSet(760, false)	-- charAvail_relm
-	mapFlagSet(761, false)	-- charAvail_setzer
-	mapFlagSet(762, false)	-- charAvail_mog
-	mapFlagSet(763, false)	-- charAvail_gau
-	mapFlagSet(764, false)	-- charAvail_gogo
-	mapFlagSet(765, false)	-- charAvail_umaro
-	mapFlagSet(441, false)	-- airshipIsVisible
+	eventFlagSet(759, false)	-- charAvail_strago
+	eventFlagSet(760, false)	-- charAvail_relm
+	eventFlagSet(761, false)	-- charAvail_setzer
+	eventFlagSet(762, false)	-- charAvail_mog
+	eventFlagSet(763, false)	-- charAvail_gau
+	eventFlagSet(764, false)	-- charAvail_gogo
+	eventFlagSet(765, false)	-- charAvail_umaro
+	eventFlagSet(441, false)	-- airshipIsVisible
 
 	--_0ce4d9
 	eventVars[6] = 8
@@ -1464,62 +1464,62 @@ M.WorldRuined=||do
 	objSetScript(13, assert(Return))
 	objSetScript(12, assert(Return))
 	objSetScript(10, assert(Return))
-	mapFlagSet(1690, true)
-	mapFlagSet(1590, false)
-	mapFlagSet(1591, false)
-	mapFlagSet(1592, false)
-	mapFlagSet(1618, false)
-	mapFlagSet(1633, false)
-	mapFlagSet(1639, false)
-	mapFlagSet(1619, false)
-	mapFlagSet(1620, false)
-	mapFlagSet(1658, false)
-	mapFlagSet(1659, true)
-	mapFlagSet(1660, true)
-	mapFlagSet(1617, false)
-	mapFlagSet(1663, true)
-	mapFlagSet(1662, true)
-	mapFlagSet(1536, false)
-	mapFlagSet(1542, false)
-	mapFlagSet(1672, false)
-	mapFlagSet(1538, false)
-	mapFlagSet(1539, false)
-	mapFlagSet(1543, false)
-	mapFlagSet(1557, false)
-	mapFlagSet(1558, false)
-	mapFlagSet(1562, false)
-	mapFlagSet(1559, false)
-	mapFlagSet(1560, false)
-	mapFlagSet(1561, false)
-	mapFlagSet(1597, false)
-	mapFlagSet(1598, false)
-	mapFlagSet(1614, false)
-	mapFlagSet(1675, true)
-	mapFlagSet(1709, true)
-	mapFlagSet(1620, false)
+	eventFlagSet(1690, true)
+	eventFlagSet(1590, false)
+	eventFlagSet(1591, false)
+	eventFlagSet(1592, false)
+	eventFlagSet(1618, false)
+	eventFlagSet(1633, false)
+	eventFlagSet(1639, false)
+	eventFlagSet(1619, false)
+	eventFlagSet(1620, false)
+	eventFlagSet(1658, false)
+	eventFlagSet(1659, true)
+	eventFlagSet(1660, true)
+	eventFlagSet(1617, false)
+	eventFlagSet(1663, true)
+	eventFlagSet(1662, true)
+	eventFlagSet(1536, false)
+	eventFlagSet(1542, false)
+	eventFlagSet(1672, false)
+	eventFlagSet(1538, false)
+	eventFlagSet(1539, false)
+	eventFlagSet(1543, false)
+	eventFlagSet(1557, false)
+	eventFlagSet(1558, false)
+	eventFlagSet(1562, false)
+	eventFlagSet(1559, false)
+	eventFlagSet(1560, false)
+	eventFlagSet(1561, false)
+	eventFlagSet(1597, false)
+	eventFlagSet(1598, false)
+	eventFlagSet(1614, false)
+	eventFlagSet(1675, true)
+	eventFlagSet(1709, true)
+	eventFlagSet(1620, false)
 
 	--_0b69b5
-	mapFlagSet(1281, false)
-	mapFlagSet(1282, false)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
-	mapFlagSet(1298, false)
-	mapFlagSet(1304, false)
-	mapFlagSet(1370, false)
-	mapFlagSet(1380, true)
-	mapFlagSet(1384, false)
-	mapFlagSet(376, false)
-	mapFlagSet(391, false)
-	mapFlagSet(394, false)
-	mapFlagSet(399, false)
-	mapFlagSet(382, false)
-	mapFlagSet(384, false)
+	eventFlagSet(1281, false)
+	eventFlagSet(1282, false)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
+	eventFlagSet(1298, false)
+	eventFlagSet(1304, false)
+	eventFlagSet(1370, false)
+	eventFlagSet(1380, true)
+	eventFlagSet(1384, false)
+	eventFlagSet(376, false)
+	eventFlagSet(391, false)
+	eventFlagSet(394, false)
+	eventFlagSet(399, false)
+	eventFlagSet(382, false)
+	eventFlagSet(384, false)
 
 	--_0b4b4b
-	mapFlagSet(1266, false)
-	mapFlagSet(1170, true)
+	eventFlagSet(1266, false)
+	eventFlagSet(1170, true)
 
 	startTimer{duration=64, timerIndex=0, pauseInMenu=true, cb=0x0a533f}
 end

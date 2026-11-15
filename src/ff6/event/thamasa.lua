@@ -7,15 +7,15 @@ local M = {}
 -- called by map343_start, map345_start, map346_start, map347_start, map348_start, map349_start, map350_start
 --_0bd65f
 M.InitSong=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		playSong(8)
-	elseif mapFlagGet(156) then
+	elseif eventFlagGet(156) then
 		playSong(29)
-	elseif mapFlagGet(394) then
+	elseif eventFlagGet(394) then
 		playSong(22)
-	elseif mapFlagGet(459) then
+	elseif eventFlagGet(459) then
 		playSong(15)
-	elseif mapFlagGet(144) or not mapFlagGet(142) then
+	elseif eventFlagGet(144) or not eventFlagGet(142) then
 		playSong(8)
 	else
 		playSong(74)
@@ -25,7 +25,7 @@ end
 -- consolidated function
 M.Start=||do
 	M.InitSong()
-	if not mapFlagGet(144) and mapFlagGet(142) then 
+	if not eventFlagGet(144) and eventFlagGet(142) then 
 		M.SetNightPal()
 	end
 end

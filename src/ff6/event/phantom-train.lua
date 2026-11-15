@@ -54,14 +54,14 @@ M.InviteGhost=|objIndex|do
 		||do
 			-- count party, if count == 4 then complain
 			CountParty()
-			if mapFlagGet(419) then
+			if eventFlagGet(419) then
 				--_0baad9
 				dialog"[SABIN]: But…\nThe greater our number,\nthe slower we can move.\n[PAUSE]Forget it!"
 				return
 			end
 
 			setCharSwitchFlags(0xde)
-			if mapFlagGet(423) then
+			if eventFlagGet(423) then
 				charResetStats(8, 17)
 				createObj(8)
 				charSetParty(8, 1)

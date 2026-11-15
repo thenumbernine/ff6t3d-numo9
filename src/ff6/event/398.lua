@@ -19,28 +19,28 @@ map.npc[5]=||do
 	giveEsper(63)
 	deleteObj(21)
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Palidor”![END]Th"
-	mapFlagSet(923, false)
+	eventFlagSet(923, false)
 end
 
 map.npc[1]=||do
 	deleteObj(17)
-	mapFlagSet(873, false)
-	mapFlagSet(466, true)
+	eventFlagSet(873, false)
+	eventFlagSet(466, true)
 end
 map.npc[2]=||do
 	deleteObj(18)
-	mapFlagSet(874, false)
-	mapFlagSet(467, true)
+	eventFlagSet(874, false)
+	eventFlagSet(467, true)
 end
 map.npc[3]=||do
 	deleteObj(19)
-	mapFlagSet(875, false)
-	mapFlagSet(468, true)
+	eventFlagSet(875, false)
+	eventFlagSet(468, true)
 end
 map.npc[4]=||do
 	deleteObj(20)
-	mapFlagSet(876, false)
-	mapFlagSet(469, true)
+	eventFlagSet(876, false)
+	eventFlagSet(469, true)
 end
 
 map.start=||do

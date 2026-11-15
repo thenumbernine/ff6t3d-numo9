@@ -10,9 +10,9 @@ local commonEvents = require 'ff6.event.common'
 map.start = commonEvents!._0b6a4c
 
 map.touch[0]=||do
-	if not mapFlagGet(388) and not mapFlagGet(496) then
-		mapFlagSet(496, true)
-		mapFlagSet(1349, true)
+	if not eventFlagGet(388) and not eventFlagGet(496) then
+		eventFlagSet(496, true)
+		eventFlagSet(1349, true)
 	end
 end
 

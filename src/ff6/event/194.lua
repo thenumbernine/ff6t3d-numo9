@@ -11,10 +11,10 @@ local PlaySongDayAfter = kohlingenEvents!.PlaySongDayAfter
 
 -- also called by map192_start, map193_start, map197_start
 map.start=||do
-	if mapFlagGet(729) then return end
-	if mapFlagGet(215) then
+	if eventFlagGet(729) then return end
+	if eventFlagGet(215) then
 		PlaySongKidsRunThroughTheCity()
-	elseif mapFlagGet(164) then
+	elseif eventFlagGet(164) then
 		PlaySongDayAfter()
 	else
 		playSong(42)
@@ -22,30 +22,30 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x0e, 0x0f}, useStartEvent=true}
 end
 map.touch[1]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x0b, 0x0d}, useStartEvent=true}
 end
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(65)
 	else
 		openShopMenu(17)
 	end
 end
 map.npc[1]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(66)
 	else
 		openShopMenu(18)
 	end
 end
 map.npc[2]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(67)
 	else
 		openShopMenu(19)

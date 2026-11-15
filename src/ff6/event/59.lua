@@ -26,11 +26,11 @@ local _0a6790=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(72) then return _0a6790() end
+	if eventFlagGet(72) then return _0a6790() end
 	dialog"I heard the Empire is using something called “magic”…"
 end
 map.npc[1]=||do
-	if mapFlagGet(72) then return _0a6790() end
+	if eventFlagGet(72) then return _0a6790() end
 	dialog"Gestahl has harnessed the power of magic.\nWho can stop him now?!"
 end
 
@@ -115,15 +115,15 @@ map.npc[3]=||do
 	sleep(2)
 	dialog"[TERRA]: But how will I know which way is right…"
 	sleep(2)
-	mapFlagSet(787, false)
-	mapFlagSet(8, false)
+	eventFlagSet(787, false)
+	eventFlagSet(8, false)
 	fadeOut()
 	waitForFade()
 	createObj(4)
 	charSetParty(4, 1)
 	charSetParty(0, 0)
 	deleteObj(0)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	partySetChars(4, 255, 255, 255)
 	sleep(10/4)
 	playSong(27)
@@ -157,9 +157,9 @@ map.npc[3]=||do
 		objSetVisible(objIndex, false)
 	end}
 	sortObjects()
-	mapFlagSet(1022, true)
-	mapFlagSet(779, false)
-	mapFlagSet(222, true)
+	eventFlagSet(1022, true)
+	eventFlagSet(779, false)
+	eventFlagSet(222, true)
 	setMap{mapIndex=55, zUpper=true, dir=2, pos={0x1c, 0x09}, noFadeIn=true, useStartEvent=true}
 	map55_start()
 	setScreenLocked(true)
@@ -241,29 +241,29 @@ print('!!!!! SETTING OBJINDEX=19 <-> NPCS[4] TO 28, 15 (FLIPPED 48)')
 		objSetDir(objIndex, 2)
 	end}
 	dialog"[EDGAR]: What are you doing?"
-	mapFlagSet(504, true)
+	eventFlagSet(504, true)
 	setUserControl(true)
 end
 
 map.npc[4]=||do
 	dialog"Though [EDGAR] showers his attentions on women, most are too smart to pay any attention to him."
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(420) then
+	if eventFlagGet(420) then
 		dialog"Ah! King [EDGAR]!"
 	end
 end
 
 map.npc[5]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a6c42
 		dialog"Several of the castle's citizens left to join the Cult of Kefka.[CLEAR]If a loved one should call out a cult member's name, however…"
-	elseif mapFlagGet(72) then
+	elseif eventFlagGet(72) then
 		--_0a6c3a
 		dialog"Who'd have thought a person could fly over a mountain range?"
 	else
 		dialog"He recently tried to hit on the high priestess…\nSurely, he's…talked to you?"
 		setCharSwitchFlags(0xde)
-		if not mapFlagGet(420) then
+		if not eventFlagGet(420) then
 			--_0a6c3e
 			dialog"[TERRA]: ……"
 		else
@@ -288,10 +288,10 @@ map.npc[8]=||do
 		{4, _0a67de},
 		{5, _0a67e2},
 	}
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a67bd
 		openShopMenu(64)
-	elseif mapFlagGet(72) then
+	elseif eventFlagGet(72) then
 		--_0a67ba
 		openShopMenu(47)
 	else
@@ -304,10 +304,10 @@ map.npc[9]=||do
 		{4, _0a67de},
 		{5, _0a67e2},
 	}
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a67db
 		openShopMenu(84)
-	elseif mapFlagGet(72) then
+	elseif eventFlagGet(72) then
 		--_0a67d8
 		openShopMenu(83)
 	else
@@ -321,8 +321,8 @@ map.npc[10]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(437) or not mapFlagGet(432) then return end
-	mapFlagSet(437, true)
+	if eventFlagGet(437) or not eventFlagGet(432) then return end
+	eventFlagSet(437, true)
 	dialog"Need a rest?\n[PROMPT](Yes)\n[PROMPT](No)"
 	return callForDialogResult(
 		||do
@@ -331,7 +331,7 @@ map.touch[0]=||do
 				objMove(objIndex, 0, 3)
 			end}
 			setCharSwitchFlags(0xde)
-			if mapFlagGet(74) or not mapFlagGet(420) or not mapFlagGet(73) then
+			if eventFlagGet(74) or not eventFlagGet(420) or not eventFlagGet(73) then
 				--_0a71d4
 				return InnNoDream()
 			end
@@ -344,7 +344,7 @@ map.touch[0]=||do
 			charSetParty(5, 1)
 			partySetChars(5, 255, 255, 255)
 			setScreenLocked(true)
-			mapFlagSet(460, true)
+			eventFlagSet(460, true)
 			setMap{mapIndex=58, zUpper=true, dir=2, pos={0x66, 0x36}, noFadeIn=true, async=true}
 			objSetVisible(17, false)
 			objSetVisible(18, false)
@@ -422,7 +422,7 @@ map.touch[0]=||do
 			fadeOut(4)
 			waitForFade()
 			objWaitFor(48)
-			mapFlagSet(1022, true)
+			eventFlagSet(1022, true)
 			setMap{mapIndex=57, zUpper=true, dir=2, pos={0x4a, 0x1b}, noFadeIn=true, async=true}
 			objSetVisible(5, false)
 			objSetVisible(16, false)
@@ -473,7 +473,7 @@ map.touch[0]=||do
 			fadeOut(8)
 			waitForFade()
 			objWaitFor(48)
-			mapFlagSet(770, false)
+			eventFlagSet(770, false)
 			setMap{mapIndex=59, zUpper=true, dir=2, pos={0x42, 0x28}, noFadeIn=true, async=true}
 			objScript{objIndex=48, cb=|objIndex|do
 				objMove(objIndex, 2, 8)
@@ -520,8 +520,8 @@ map.touch[0]=||do
 			fadeOut(8)
 			waitForFade()
 			objWaitFor(48)
-			mapFlagSet(782, false)
-			mapFlagSet(789, false)
+			eventFlagSet(782, false)
+			eventFlagSet(789, false)
 			setMap{mapIndex=55, zUpper=true, dir=2, pos={0x1c, 0x20}, noFadeIn=true, async=true}
 			for i=1,8 do
 				changeBackgroundPalette{func=4, color=6, intensity=3}
@@ -892,9 +892,9 @@ map.touch[0]=||do
 			sleep(1)
 			fadeOut(2)
 			sleep(16/4)
-			mapFlagSet(74, true)
-			mapFlagSet(770, false)
-			mapFlagSet(1022, false)
+			eventFlagSet(74, true)
+			eventFlagSet(770, false)
+			eventFlagSet(1022, false)
 			setMap{mapIndex=59, zUpper=true, dir=2, pos={0x2f, 0x31}, noFadeIn=true, useStartEvent=true, async=true}
 			SetPartyForCharFlag()
 			objScript{objIndex=50, cb=|objIndex|do
@@ -916,14 +916,14 @@ map.touch[0]=||do
 			InnFadeIn()
 			playSong(10)
 			_0acfbd()
-			mapFlagSet(460, false)
+			eventFlagSet(460, false)
 		end,
 		assert(Return)
 	)
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=20, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 2, 4)

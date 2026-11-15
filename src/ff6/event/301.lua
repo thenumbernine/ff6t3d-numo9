@@ -33,9 +33,9 @@ local _0a48a4=||do
 end
 
 map.npc[4]=||do
-	if not mapFlagGet(499) then
-		if not mapFlagGet(497) or mapFlagGet(496) then return end
-		mapFlagSet(496, true)
+	if not eventFlagGet(499) then
+		if not eventFlagGet(497) or eventFlagGet(496) then return end
+		eventFlagSet(496, true)
 		dialog"[SETZER]: Watch your step."
 		setMapLayer{layer=1, x=9, y=12, w=3, h=4, data={1, 1, 1, 34, 34, 1, 2, 2, 1, 16, 3, 1}}
 		setMapLayer{layer=2, x=9, y=12, w=3, h=4, data={1, 1, 1, 1, 1, 27, 1, 1, 43, 47, 42, 43}}
@@ -332,7 +332,7 @@ map.npc[4]=||do
 	fadeOut(8)
 	waitForFade()
 	sleep(1)
-	mapFlagSet(1011, false)
+	eventFlagSet(1011, false)
 	setMap{mapIndex=11, zUpper=true, dir=3, pos={0x17, 0x08}, noFadeIn=true, async=true}
 	changeMapPalette(6, 29)
 	setLayerVel(2, 0, 0, true)
@@ -552,27 +552,27 @@ map.npc[4]=||do
 	fadeOut(2)
 	waitForFade()
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(460, false)	-- songOverride
-	mapFlagSet(441, true)	-- airshipIsVisible
-	mapFlagSet(440, true)	-- WorldMap_AltMusic
-	mapFlagSet(204, true)	-- DarylsTomb_Flashback
-	mapFlagSet(205, true)	-- DarylsTomb_GotFalcon
-	mapFlagSet(449, false)	-- disableSprintShoes
-	mapFlagSet(450, false)	-- disableMainMenu
-	mapFlagSet(158, false)	-- FloatingIsland_CanAccess
-	mapFlagSet(844, false)
-	mapFlagSet(845, false)
-	mapFlagSet(846, false)
-	mapFlagSet(847, false)
-	mapFlagSet(848, false)
-	mapFlagSet(839, false)
-	mapFlagSet(1012, false)
-	mapFlagSet(833, false)
-	mapFlagSet(902, true)
-	mapFlagSet(879, true)
-	mapFlagSet(903, true)
-	mapFlagSet(841, false)
-	mapFlagSet(923, true)
+	eventFlagSet(460, false)	-- songOverride
+	eventFlagSet(441, true)	-- airshipIsVisible
+	eventFlagSet(440, true)	-- WorldMap_AltMusic
+	eventFlagSet(204, true)	-- DarylsTomb_Flashback
+	eventFlagSet(205, true)	-- DarylsTomb_GotFalcon
+	eventFlagSet(449, false)	-- disableSprintShoes
+	eventFlagSet(450, false)	-- disableMainMenu
+	eventFlagSet(158, false)	-- FloatingIsland_CanAccess
+	eventFlagSet(844, false)
+	eventFlagSet(845, false)
+	eventFlagSet(846, false)
+	eventFlagSet(847, false)
+	eventFlagSet(848, false)
+	eventFlagSet(839, false)
+	eventFlagSet(1012, false)
+	eventFlagSet(833, false)
+	eventFlagSet(902, true)
+	eventFlagSet(879, true)
+	eventFlagSet(903, true)
+	eventFlagSet(841, false)
+	eventFlagSet(923, true)
 	objSetFullHPMP(11)
 	setScreenLocked(false)
 	_0a0159()
@@ -599,8 +599,8 @@ map.npc[4]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(498) then return end
-	mapFlagSet(498, true)
+	if eventFlagGet(498) then return end
+	eventFlagSet(498, true)
 	setUserControl(true)
 	for i=1,8 do _0a433f() end
 	createObj(19)
@@ -631,7 +631,7 @@ map.touch[0]=||do
 	deleteObj(18)
 	deleteObj(19)
 	for i=1,24 do _0a434e() end
-	mapFlagSet(499, true)
+	eventFlagSet(499, true)
 end
 
 return map

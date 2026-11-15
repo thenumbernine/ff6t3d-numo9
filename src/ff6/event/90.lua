@@ -13,9 +13,9 @@ local _0aed53=||do
 			objMove(objIndex, 1, 1)
 			sleep(4/15)
 			objMove(objIndex, 1, 1)
-			mapFlagSet(496, true)
+			eventFlagSet(496, true)
 			sleep(2/15)
-			mapFlagSet(496, false)
+			eventFlagSet(496, false)
 			sleep(2/15)
 			objMove(objIndex, 1, 1)
 			sleep(4/15)
@@ -24,9 +24,9 @@ local _0aed53=||do
 			objMove(objIndex, 3, 1)
 			sleep(4/15)
 			objMove(objIndex, 3, 1)
-			mapFlagSet(496, true)
+			eventFlagSet(496, true)
 			sleep(2/15)
-			mapFlagSet(496, false)
+			eventFlagSet(496, false)
 			sleep(2/15)
 			objMove(objIndex, 3, 1)
 			sleep(4/15)
@@ -45,13 +45,13 @@ map.npc[4] = map91_npc2
 map.start=||do
 	setMapLayer{layer=1, x=46, y=37, w=2, h=3, data={146, 146, 146, 146, 17, 17}, refresh=true}
 	setMapLayer{layer=2, x=46, y=37, w=2, h=3, data={53, 150, 233, 180, 2, 233}, refresh=true}
-	if not mapFlagGet(291) then return end
-	if mapFlagGet(438) then return end
+	if not eventFlagGet(291) then return end
+	if eventFlagGet(438) then return end
 	return _0aed53()
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(496) or not mapFlagGet(436) or not mapFlagGet(432) then return end
+	if not eventFlagGet(496) or not eventFlagGet(436) or not eventFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		changeLayerPriority(2)
@@ -64,7 +64,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(496) or not mapFlagGet(436) or not mapFlagGet(434) then return end
+	if not eventFlagGet(496) or not eventFlagGet(436) or not eventFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		changeLayerPriority(2)
@@ -77,7 +77,7 @@ map.touch[1]=||do
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(895) then return end
+	if not eventFlagGet(895) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
@@ -170,9 +170,9 @@ map.touch[2]=||do
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 45, 27)
 	end}
-	mapFlagSet(291, true)
-	mapFlagSet(895, false)
-	mapFlagSet(899, true)
+	eventFlagSet(291, true)
+	eventFlagSet(895, false)
+	eventFlagSet(899, true)
 	_0aed53()
 end
 

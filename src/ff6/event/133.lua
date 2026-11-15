@@ -9,13 +9,13 @@ local commonEvents = require 'ff6.event.common'
 local _0ba3ec = commonEvents!._0ba3ec
 
 map.touch[0]=||do
-	if mapFlagGet(402) then return end
+	if eventFlagGet(402) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 3)
 		objMove(objIndex, 1, 2)
 	end}
-	mapFlagSet(402, true)
+	eventFlagSet(402, true)
 	_0ba3ec()
 end
 
@@ -26,7 +26,7 @@ map.touch[3] = map70_touch2
 map.touch[4] = map70_touch2
 
 map.touch[5]=||do
-	if mapFlagGet(433) and mapFlagGet(436) then
+	if eventFlagGet(433) and eventFlagGet(436) then
 		return _0ba3ec()
 	end
 end

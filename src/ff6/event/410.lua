@@ -11,7 +11,7 @@ local PostBattle = commonEvents!.PostBattle
 map.touch[3] = commonEvents!.SavePoint
 
 map.touch[0]=||do
-	if not mapFlagGet(432) then return end
+	if not eventFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objJump(objIndex)
@@ -38,7 +38,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(434) then return end
+	if not eventFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 	end}
@@ -93,7 +93,7 @@ map.touch[1]=||do
 end
 
 map.touch[2]=||do
-	if mapFlagGet(189) then return end
+	if eventFlagGet(189) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 4)
@@ -129,10 +129,10 @@ map.touch[2]=||do
 	eventBattle{eventBattleOptionsIndex=114, background=63}
 	PostBattle()
 	objSetVisible(16, false)
-	mapFlagSet(1724, false)
+	eventFlagSet(1724, false)
 	fadeIn()
 	waitForFade()
-	mapFlagSet(189, true)
+	eventFlagSet(189, true)
 	setUserControl(true)
 end
 

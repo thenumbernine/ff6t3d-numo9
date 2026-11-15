@@ -10,11 +10,11 @@ local ImSoRelieved = southFigaroEvents!.ImSoRelieved
 local HeeeeeresKefka = southFigaroEvents!.HeeeeeresKefka
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		HeeeeeresKefka()
-	elseif mapFlagGet(630) then
+	elseif eventFlagGet(630) then
 		ImSoRelieved()
-	elseif mapFlagGet(261) then
+	elseif eventFlagGet(261) then
 		--_0a79f0
 		dialog"Oh, what have I done?!\nI betrayed the town, and I didn't even need the money!"
 	else
@@ -28,10 +28,10 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7a10
 		dialog"Jump on the turtle.\nOh, jump on the turtle…[CLEAR]Oops…never mind."
-	elseif mapFlagGet(261) then
+	elseif eventFlagGet(261) then
 		--_0a7a0c
 		dialog"Wind the clock!\nWind the clock![CLEAR]Uh, that was just a jump-rope rhyme!"
 	else
@@ -44,12 +44,12 @@ map.npc[3]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7a32
 		dialog"There's nothing left of my home town."
-	elseif mapFlagGet(630) then
+	elseif eventFlagGet(630) then
 		ImSoRelieved()
-	elseif mapFlagGet(261) then
+	elseif eventFlagGet(261) then
 		--_0a7a2e
 		dialog"The Imperial Troops have turned this house into their headquarters."
 	else
@@ -59,25 +59,25 @@ end
 
 -- also map83_touch3
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if not eventFlagGet(26) or eventFlagGet(30) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	playSong(0)
 	playSong(57, 8)
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if not eventFlagGet(26) or eventFlagGet(30) or eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	spcInterrupt(0x1a4081)
 end
 map.touch[4]=map.touch[5]:=map.touch[6]:=map.touch[7]:=||do
-	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if not eventFlagGet(26) or eventFlagGet(30) or eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	spcInterrupt(0x304081)
 end
 map.touch[8]=map.touch[9]:=||do
-	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if not eventFlagGet(26) or eventFlagGet(30) or eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	spcInterrupt(0x604081)
 end
 
@@ -89,17 +89,17 @@ map.npc[7]=||do
 end
 
 map.touch[10]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x0f, 0x14}, useStartEvent=true}
 end
 map.touch[11]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x17, 0x11}, useStartEvent=true}
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
-	if not mapFlagGet(771) then return end
+	if eventFlagGet(438) then return end
+	if not eventFlagGet(771) then return end
 	objScript{objIndex=19, cb=|objIndex|do
 		repeat
 			sleep(6/15)

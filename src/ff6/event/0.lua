@@ -10,25 +10,25 @@ local gameState = require 'ff6.gamestate'
 local ReturnWorld = require 'ff6.event.common'!.ReturnWorld
 
 map.touch[0]=||do	-- worldScript
-	if mapFlagGet(55) then return ReturnWorld() end
+	if eventFlagGet(55) then return ReturnWorld() end
 	setMap{mapIndex=117, zUpper=true, showTitle=true, dir=2, pos={0x24, 0x02}, useStartEvent=true}
 	endScript()
 end
 
 map.touch[1]=map.touch[2]:=||do	-- worldScript
-	if not mapFlagGet(267) then return ReturnWorld() end
+	if not eventFlagGet(267) then return ReturnWorld() end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
 
 map.touch[3]=map.touch[4]:=||do	-- worldScript
-	if not mapFlagGet(268) then return ReturnWorld() end
+	if not eventFlagGet(268) then return ReturnWorld() end
 	setMap{mapIndex=55, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x1c, 0x2a}, useStartEvent=true}
 end
 
 map.touch[5]=||do	-- worldScript
-	if mapFlagGet(156) then
+	if eventFlagGet(156) then
 		setMap{mapIndex=340, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
-	elseif mapFlagGet(153) then
+	elseif eventFlagGet(153) then
 		setMap{mapIndex=341, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
 	else
 		setMap{mapIndex=343, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x17, 0x2e}, useStartEvent=true}
@@ -36,7 +36,7 @@ map.touch[5]=||do	-- worldScript
 end
 
 map.touch[6]=map.touch[7]:=||do	-- worldScript
-	if mapFlagGet(121) then
+	if eventFlagGet(121) then
 		--_0a5edc
 		setMap{mapIndex=253, setParentMap=true, zUpper=true, showTitle=true, dir=0, pos={0x20, 0x3d}, useStartEvent=true}
 	else
@@ -45,7 +45,7 @@ map.touch[6]=map.touch[7]:=||do	-- worldScript
 end
 
 map.touch[8]=||do	-- worldScript
-	if mapFlagGet(26) then
+	if eventFlagGet(26) then
 		setMap{mapIndex=69, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
 	else
 		setMap{mapIndex=72, setParentMap=true, zUpper=true, dir=0, pos={0x10, 0x2a}, useStartEvent=true}
@@ -106,7 +106,7 @@ end
 map.start=||do
 	for _,info in ipairs{
 		{	-- show figaro castle in figaro desert
-			mapFlag=0x10b,
+			eventFlag=0x10b,
 			x=64, y=75,
 			w=2, h=2,
 			data={
@@ -117,7 +117,7 @@ map.start=||do
 				voxelmapShowFigaroCastle(voxelmapIndex, info.x, info.y),
 		},
 		{	-- show figaro castle near kohlingen
-			mapFlag=0x10c,
+			eventFlag=0x10c,
 			x=30, y=47,
 			w=2, h=2,
 			data={
@@ -128,7 +128,7 @@ map.start=||do
 				voxelmapShowFigaroCastle(voxelmapIndex, info.x, info.y),
 		},
 		{	-- remove mountains blocking nikeah
-			mapFlag=0x044,
+			eventFlag=0x044,
 			x=116, y=47,
 			w=5, h=5,
 			data={
@@ -152,7 +152,7 @@ map.start=||do
 			end,
 		},
 		{	-- show esper mountain
-			mapFlag=0x098,
+			eventFlag=0x098,
 			x=229, y=130,
 			w=1, h=2,
 			data={
@@ -165,21 +165,21 @@ map.start=||do
 			end,
 		},
 		{	-- hide floating continent (part 1)
-			mapFlag=0x09e,
+			eventFlag=0x09e,
 			x=168, y=170,
 			w=10, h=15,
 			data=table{6}:rep(10*15),
 			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 2)
-			mapFlag=0x09e,
+			eventFlag=0x09e,
 			x=168, y=185,
 			w=10, h=8,
 			data=table{6}:rep(10*8),
 			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 3)
-			mapFlag=0x09e,
+			eventFlag=0x09e,
 			x=178, y=180,
 			w=8, h=13,
 			data=table{6}:rep(8*13),
@@ -187,7 +187,7 @@ map.start=||do
 		},
 		{	-- hide floating continent (part 4)
 			-- this is the part with the bridge
-			mapFlag=0x09e,
+			eventFlag=0x09e,
 			x=166, y=193,
 			w=15, h=15,
 			data=table{
@@ -208,49 +208,49 @@ map.start=||do
 			end,
 		},
 		{	-- hide floating continent (part 5)
-			mapFlag=0x09e,
+			eventFlag=0x09e,
 			x=166, y=208,
 			w=8, h=15,
         	data=table{6}:rep(8*15),
 			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 6)
-			mapFlag=0x09e,
+			eventFlag=0x09e,
 			x=167, y=223,
 			w=6, h=4,
 			data=table{6}:rep(6*4),
 			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 7)
-			mapFlag=0x09e,
+			eventFlag=0x09e,
 			x=174, y=208,
 			w=12, h=12,
 			data=table{6}:rep(12*12),
 			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 8)
-			mapFlag=0x09e,
+			eventFlag=0x09e,
 			x=181, y=193,
 			w=15, h=15,
         	data=table{6}:rep(15*15),
 			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 9)
-			mapFlag=0x09e,
+			eventFlag=0x09e,
 			x=196, y=193,
 			w=1, h=4,
 			data=table{6}:rep(1*4),
 			_3D = voxelmapRegionSetWater,
 		},
 		{	-- hide floating continent (part 10)
-			mapFlag=0x09e,
+			eventFlag=0x09e,
         	x=181, y=208,
 			w=5, h=1,
         	data=table{6}:rep(1*5),
 			_3D = voxelmapRegionSetWater,
 		},
 		{	-- unused WoB entrance to Umaro's cave
-			mapFlag=0x279,	-- WoB_UnusedUmaroCave
+			eventFlag=0x279,	-- WoB_UnusedUmaroCave
 			x=112, y=6,
 			w=1, h=2,
 			data={
@@ -264,7 +264,7 @@ map.start=||do
 		},
 	} do
 		info.layer=1
-		if mapFlagGet(info.mapFlag) then
+		if eventFlagGet(info.eventFlag) then
 			setMapLayer(info)
 			local voxelmapIndex = gameState.client.stage.voxelmapIndex
 			if voxelmapIndex then

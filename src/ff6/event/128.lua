@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Duncan's House: Interior
 
 map.start=||do
-	if mapFlagGet(687) then
+	if eventFlagGet(687) then
 		objScript{objIndex=17, cb=|objIndex|do
 			objAction(objIndex, 24, false)
 		end}

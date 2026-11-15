@@ -38,11 +38,11 @@ local _0b4728=||do
 end
 
 map.touch[8]=||do
-	if mapFlagGet(595)
-	or not mapFlagGet(435)
-	or not mapFlagGet(164)
-	or mapFlagGet(579)
-	or (not mapFlagGet(607) and not mapFlagGet(374))
+	if eventFlagGet(595)
+	or not eventFlagGet(435)
+	or not eventFlagGet(164)
+	or eventFlagGet(579)
+	or (not eventFlagGet(607) and not eventFlagGet(374))
 	then
 		return
 	end
@@ -58,21 +58,21 @@ map.touch[8]=||do
 		objMove(objIndex, 1, 1)
 	end}
 	_0b488c()
-	mapFlagSet(586, true)
+	eventFlagSet(586, true)
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(432)
-	or not mapFlagGet(436)
-	or mapFlagGet(594)
+	if not eventFlagGet(432)
+	or not eventFlagGet(436)
+	or eventFlagGet(594)
 	then
 		return
 	end
-	if not mapFlagGet(164)
-	or (not mapFlagGet(607) and not mapFlagGet(374))
+	if not eventFlagGet(164)
+	or (not eventFlagGet(607) and not eventFlagGet(374))
 	then
 		--_0b482c
-		if mapFlagGet(432) and mapFlagGet(436) then
+		if eventFlagGet(432) and eventFlagGet(436) then
 			dialog("\n   Picture of a lovely lady.", {bottomOfScreen=true})
 		end
 		return
@@ -90,26 +90,26 @@ map.touch[0]=||do
 	_0b4728()
 	playSound(45)
 	fadeIn()
-	mapFlagSet(594, true)
-	mapFlagSet(1197, true)
-	mapFlagSet(1198, true)
-	mapFlagSet(1199, true)
-	mapFlagSet(1200, true)
+	eventFlagSet(594, true)
+	eventFlagSet(1197, true)
+	eventFlagSet(1198, true)
+	eventFlagSet(1199, true)
+	eventFlagSet(1200, true)
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(432)
-	or not mapFlagGet(436)
+	if not eventFlagGet(432)
+	or not eventFlagGet(436)
 	then
 		return
 	end
-	if mapFlagGet(595)
-	or mapFlagGet(342)
-	or not mapFlagGet(164)
-	or (not mapFlagGet(607) and not mapFlagGet(374))
+	if eventFlagGet(595)
+	or eventFlagGet(342)
+	or not eventFlagGet(164)
+	or (not eventFlagGet(607) and not eventFlagGet(374))
 	then
 		--_0b4838
-		if mapFlagGet(432) and mapFlagGet(436) then
+		if eventFlagGet(432) and eventFlagGet(436) then
 			dialog("\n    A still-life of flowers.[CLEAR]\n    They almost look alive…", {bottomOfScreen=true})
 		end
 		return
@@ -119,70 +119,70 @@ map.touch[1]=||do
 	flashScreenColor(32)
 	eventBattle{eventBattleOptionsIndex=147, background=32}
 	PostBattle()
-	mapFlagSet(342, true)
+	eventFlagSet(342, true)
 	fadeIn()
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog("\n[TAB 5]This looks ancient…[END]", {bottomOfScreen=true})
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog("\n[TAB 6]Ah! Some armor.[END]", {bottomOfScreen=true})
 end
 
 map.touch[4]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog("\n[TAB 8]A lamp, maybe?[END]", {bottomOfScreen=true})
 end
 
 map.touch[6]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog("\n  Looks like a treasure chest.", {bottomOfScreen=true})
 end
 
 map.touch[5]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog("\n    Picture of an old urn.", {bottomOfScreen=true})
 end
 
 local _0b48b3
 
 local _0b4907=||do
-	if mapFlagGet(505) then return _0b48b3() end
+	if eventFlagGet(505) then return _0b48b3() end
 	dialog"Something's happening to me.\nIt started when I had that picture painted…[CLEAR]And I've started hearing odd noises coming from downstairs."
-	mapFlagSet(505, true)
+	eventFlagSet(505, true)
 	dialog"\n    The diary ends here."
-	mapFlagSet(501, false)
-	mapFlagSet(502, false)
-	mapFlagSet(503, false)
-	mapFlagSet(504, false)
-	mapFlagSet(505, false)
+	eventFlagSet(501, false)
+	eventFlagSet(502, false)
+	eventFlagSet(503, false)
+	eventFlagSet(504, false)
+	eventFlagSet(505, false)
 end
 local _0b48f2=||do
-	if mapFlagGet(504) then return _0b4907() end
+	if eventFlagGet(504) then return _0b4907() end
 	dialog"I invited over an artist from Kohlingen. About as talented as a bucket…"
-	mapFlagSet(504, true)
+	eventFlagSet(504, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
 	return callForDialogResult(assert(_0b4907), assert(Return))
 	-- callForDialogResult is really gotoForDialogResult, so...
 	--return _0b4907()
 end
 local _0b48dd=||do
-	if mapFlagGet(503) then return _0b48f2() end
+	if eventFlagGet(503) then return _0b48f2() end
 	dialog"Bought a new stairway lamp at the Item Shop. Expensive, but one flip of the switch and everything's bright and cheery."
-	mapFlagSet(503, true)
+	eventFlagSet(503, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
 	return callForDialogResult(assert(_0b48f2), assert(Return))
 	-- callForDialogResult is really gotoForDialogResult, so...
 	--return _0b48f2()
 end
 local _0b48c8=||do
-	if mapFlagGet(502) then return _0b48dd() end
+	if eventFlagGet(502) then return _0b48dd() end
 	dialog"An artist came from Zozo today. He wanted me to see his work. What a waste of time."
-	mapFlagSet(502, true)
+	eventFlagSet(502, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
 	return callForDialogResult(assert(_0b48dd), assert(Return))
 	-- callForDialogResult is really gotoForDialogResult, so...
@@ -191,9 +191,9 @@ end
 
 -- declared above
 _0b48b3=||do
-	if mapFlagGet(501) then return _0b48c8() end
+	if eventFlagGet(501) then return _0b48c8() end
 	dialog"Just spent an absolute fortune. It's my largest painting yet,\nso I won't be able to put it with the others.[CLEAR]I'll decide later where to display it."
-	mapFlagSet(501, true)
+	eventFlagSet(501, true)
 	dialog"[PROMPT] (Read the next page.)\n[PROMPT] (Read it later.)"
 	return callForDialogResult(assert(_0b48c8), assert(Return))
 	-- callForDialogResult is really gotoForDialogResult, so...
@@ -201,59 +201,59 @@ _0b48b3=||do
 end
 
 map.touch[10]=||do
-	if not mapFlagGet(432)
-	or not mapFlagGet(436)
-	or not mapFlagGet(586)
+	if not eventFlagGet(432)
+	or not eventFlagGet(436)
+	or not eventFlagGet(586)
 	then
 		return
 	end
 
-	if mapFlagGet(501) then return _0b48b3() end
+	if eventFlagGet(501) then return _0b48b3() end
 	stopTimer(0)
 	dialog"It's Owzer's diary…[CLEAR]Read it?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(assert(_0b48b3), assert(Return))
 end
 
 map.touch[9]=||do
-	if not mapFlagGet(164)
-	or mapFlagGet(595)
-	or not mapFlagGet(432)
-	or not mapFlagGet(436)
+	if not eventFlagGet(164)
+	or eventFlagGet(595)
+	or not eventFlagGet(432)
+	or not eventFlagGet(436)
 	then
 		return
 	end
 	playSound(150)
-	if mapFlagGet(593) then
-		mapFlagSet(579, false)
+	if eventFlagGet(593) then
+		eventFlagSet(579, false)
 		sleep(1/4)
 		_0b4928()
-		mapFlagSet(593, false)
+		eventFlagSet(593, false)
 	else
-		mapFlagSet(579, true)
+		eventFlagSet(579, true)
 		sleep(1/4)
 		changeBackgroundPalette{func=7, color=7, intensity=3}
 		stopTimer(0)
-		mapFlagSet(593, true)
+		eventFlagSet(593, true)
 	end
 end
 
 map.touch[7]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if not mapFlagGet(164) then
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
+	if not eventFlagGet(164) then
 		dialog("\n   Looks awfully familiar…", {bottomOfScreen=true})
 		return
 	end
 	--_0b4b62
-	if not mapFlagGet(474) then
-		if not mapFlagGet(506) then
+	if not eventFlagGet(474) then
+		if not eventFlagGet(506) then
 			dialog("\n  Emperor Gestahl's portrait.", {bottomOfScreen=true})
-			mapFlagSet(506, true)
+			eventFlagSet(506, true)
 			return
 		--_0b4b74
-		elseif mapFlagGet(164) then
+		elseif eventFlagGet(164) then
 			playSound(27)
 			dialog("\n[TAB 10]Received the\n[TAB 6]“Emperor's Letter.”[CLEAR]\nThe letter reads as follows:[CLEAR]\nThe treasure is hidden where the mountains form a star…[END][RELM]", {bottomOfScreen=true})
-			mapFlagSet(474, true)
+			eventFlagSet(474, true)
 			return
 		end
 	end
@@ -262,8 +262,8 @@ map.touch[7]=||do
 end
 
 map.start=||do
-	if not mapFlagGet(164) then
-		if not mapFlagGet(438) then
+	if not eventFlagGet(164) then
+		if not eventFlagGet(438) then
 			objScript{objIndex=16, cb=|objIndex|do
 				repeat
 					objMove(objIndex, 1, 1)
@@ -271,38 +271,38 @@ map.start=||do
 				until false
 			end}
 		end
-		if not mapFlagGet(374) then goto _0b5f2e end
+		if not eventFlagGet(374) then goto _0b5f2e end
 	end
 	deleteObj(17)
 	objSetVisible(17, false)
 	sortObjects()
-	if not mapFlagGet(607) and not mapFlagGet(374) then goto _0b5f40 end
-	mapFlagSet(1160, true)
-	if mapFlagGet(595) then goto _0b5f40 end
+	if not eventFlagGet(607) and not eventFlagGet(374) then goto _0b5f40 end
+	eventFlagSet(1160, true)
+	if eventFlagGet(595) then goto _0b5f40 end
 	changeBackgroundPalette{func=7, color=7, intensity=3}
 	changeSpritePalette{func=7, color=7, intensity=3}
 	_0b4928()
-	mapFlagSet(1159, true)
-	mapFlagSet(1167, true)
-	mapFlagSet(1168, true)
-	mapFlagSet(1169, true)
+	eventFlagSet(1159, true)
+	eventFlagSet(1167, true)
+	eventFlagSet(1168, true)
+	eventFlagSet(1169, true)
 ::_0b5f2e::
-	if mapFlagGet(586) then
+	if eventFlagGet(586) then
 		_0b488c()
 	end
-	if mapFlagGet(593) then
+	if eventFlagGet(593) then
 		changeBackgroundPalette{func=7, color=7, intensity=3}
 	end
 ::_0b5f40::
-	if mapFlagGet(594) then
+	if eventFlagGet(594) then
 		_0b4728()
 	end
 	_0b2caa()
-	if mapFlagGet(595) then
-		mapFlagSet(1197, false)
-		mapFlagSet(1198, false)
-		mapFlagSet(1199, false)
-		mapFlagSet(1200, false)
+	if eventFlagGet(595) then
+		eventFlagSet(1197, false)
+		eventFlagSet(1198, false)
+		eventFlagSet(1199, false)
+		eventFlagSet(1200, false)
 		_0b46d7()
 	end
 	InitSong()
@@ -416,8 +416,8 @@ map.npc[0]=||do
 	objSetSolid(51, true)
 	objSetSolid(52, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(815, false)
-	mapFlagSet(817, true)
+	eventFlagSet(815, false)
+	eventFlagSet(817, true)
 	createObj(18)
 	objSetVisible(18, true)
 	sortObjects()
@@ -427,7 +427,7 @@ local map200_npc0 = require 'ff6.event.200'.npc![0]
 
 map.npc[1]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(422) then return map200_npc0() end
+	if not eventFlagGet(422) then return map200_npc0() end
 	dialog"You're the spittin' image of Maria! Huh? Haven't heard of her? She's a famous opera singer!"
 end
 
@@ -491,7 +491,7 @@ map.npc[2]=||do
 	end}
 	dialog("[LOCKE]: Who's this “Wandering…”? what's-his-name?[CLEAR]MASTER: You born on a farm, son?", {bottomOfScreen=true})
 	playSong(16)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	charSetName(9, 9)
 	objSetSprite(9, 9)
 	objSetPal(9, 4)
@@ -525,9 +525,9 @@ map.npc[2]=||do
 	sleep(1)
 	_0ad015()
 	sleep(1)
-	mapFlagSet(817, false)
+	eventFlagSet(817, false)
 	setMap{mapIndex=209, zUpper=true, dir=0, pos={0x76, 0x18}, noFadeIn=true}
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	setScreenLocked(false)
 	deleteObj(9)
 	objSetVisible(49, true)
@@ -575,9 +575,9 @@ map.npc[2]=||do
 	sleep(1/2)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	PartySetSolid()
-	mapFlagSet(832, true)
-	mapFlagSet(833, false)
-	mapFlagSet(270, true)
+	eventFlagSet(832, true)
+	eventFlagSet(833, false)
+	eventFlagSet(270, true)
 end
 
 return map

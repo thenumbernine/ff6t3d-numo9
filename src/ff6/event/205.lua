@@ -18,11 +18,11 @@ map.npc[1]=||do
 	dialog"250 GP for a Chocobo ride!\nWell?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
-			if not mapFlagGet(308) then
+			if not eventFlagGet(308) then
 				_0cd2e4()
 			end
 			takeGP(250)
-			if mapFlagGet(446) then return NotEnoughGP() end
+			if eventFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMoveDiag(objIndex, 1)
 				objMove(objIndex, 2, 1)

@@ -21,7 +21,7 @@ map.npc[0]=||do
 	return callForDialogResult(
 		||do
 			takeGP(250)
-			if mapFlagGet(446) then return NotEnoughGP() end
+			if eventFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 1, 4)
@@ -46,9 +46,9 @@ map.npc[0]=||do
 end
 
 map.npc[1]=||do
-	if not mapFlagGet(84) then
+	if not eventFlagGet(84) then
 		dialog"Bunch o' liars up in Zozo!\nNever can trust 'em."
-	elseif mapFlagGet(164) then
+	elseif eventFlagGet(164) then
 		dialog"You're gonna love this![CLEAR]Doom Gaze can't restore his HP after battle!\nJust keep fighting him, and in time you'll defeat him!"
 	else
 		dialog"The gambler likes flashy shows. He's always at the opera. I think he likes the beautiful divas…"

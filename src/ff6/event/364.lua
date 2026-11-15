@@ -9,8 +9,8 @@ local commonEvents = require 'ff6.event.common'
 local PostBattle = commonEvents!.PostBattle
 
 map.touch[0]=||do
-	if mapFlagGet(731) then return end
-	if not mapFlagGet(730) then return end
+	if eventFlagGet(731) then return end
+	if not eventFlagGet(730) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 19, false)
 	end}
@@ -254,8 +254,8 @@ map.touch[0]=||do
 	sleep(1/2)
 	eventBattle{eventBattleOptionsIndex=145, background=63}
 	PostBattle()
-	mapFlagSet(731, true)
-	mapFlagSet(1689, false)
+	eventFlagSet(731, true)
+	eventFlagSet(1689, false)
 	setMap{mapIndex=364, dir=2, pos={0x08, 0x08}, useStartEvent=true, async=true}
 	setUserControl(true)
 end

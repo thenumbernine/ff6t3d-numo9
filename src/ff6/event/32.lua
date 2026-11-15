@@ -104,50 +104,50 @@ end
 
 map.npc[1]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then return _0c0a9a() end
+	if not eventFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(17, false)
-	mapFlagSet(1728, false)
+	eventFlagSet(1728, false)
 end
 map.npc[2]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then return _0c0a9a() end
+	if not eventFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(18, false)
-	mapFlagSet(1729, false)
+	eventFlagSet(1729, false)
 end
 map.npc[3]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then return _0c0a9a() end
+	if not eventFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(19, false)
-	mapFlagSet(1730, false)
+	eventFlagSet(1730, false)
 end
 map.npc[4]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then return _0c0a9a() end
+	if not eventFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(20, false)
-	mapFlagSet(1731, false)
+	eventFlagSet(1731, false)
 end
 map.npc[5]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then return _0c0a9a() end
+	if not eventFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(21, false)
-	mapFlagSet(1732, false)
+	eventFlagSet(1732, false)
 end
 map.npc[6]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then return _0c0a9a() end
+	if not eventFlagGet(417) then return _0c0a9a() end
 	_0c0a22()
 	objSetVisible(22, false)
-	mapFlagSet(1733, false)
+	eventFlagSet(1733, false)
 end
 
 -- also map33_start
 map.start=||do
-	mapFlagSet(672, true)
+	eventFlagSet(672, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 	end
@@ -163,7 +163,7 @@ map.start=||do
 end
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if mapFlagGet(667) then return end
+	if eventFlagGet(667) then return end
 	createObj(16)
 	sortObjects()
 	objSetVisible(16, true)
@@ -185,19 +185,19 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	end}
 	objSetVisible(16, false)
 	sortObjects()
-	mapFlagSet(667, true)
+	eventFlagSet(667, true)
 	setUserControl(true)
 end
 
 map.touch[3]=||do
-	if mapFlagGet(496) or not mapFlagGet(436) or not mapFlagGet(432) then return end
+	if eventFlagGet(496) or not eventFlagGet(436) or not eventFlagGet(432) then return end
 	setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}}
 	setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 219, 1, 219, 219, 219, 219, 251, 240}}
 	refreshMapLayerChanges()
 	playSound(187)
 	shakeScreen(243)
 	sleep(1/2)
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 
 return map

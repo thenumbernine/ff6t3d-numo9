@@ -10,7 +10,7 @@ local LookOut = phantomTrainEvents!.LookOut
 local InviteGhost = phantomTrainEvents!.InviteGhost
 
 map.touch[4]=||do
-	if mapFlagGet(382) then
+	if eventFlagGet(382) then
 		--_0ba6d7
 		setMap{mapIndex=153, dir=0, pos={0x17, 0x0b}, useStartEvent=true}
 	else
@@ -19,7 +19,7 @@ map.touch[4]=||do
 end
 
 map.touch[5]=||do
-	if mapFlagGet(382) then
+	if eventFlagGet(382) then
 		--_0ba6de
 		setMap{mapIndex=153, dir=0, pos={0x17, 0x1c}, useStartEvent=true}
 	else
@@ -28,29 +28,29 @@ map.touch[5]=||do
 end
 
 map.touch[0]=map.touch[1]:=||do
-	if mapFlagGet(382) then
+	if eventFlagGet(382) then
 		--_0ba7d9
-		mapFlagSet(382, false)
+		eventFlagSet(382, false)
 		setMap{mapIndex=141, dir=1, pos={0x43, 0x08}}
-	elseif mapFlagGet(384) then
+	elseif eventFlagGet(384) then
 		--_0ba815
-		mapFlagSet(384, false)
+		eventFlagSet(384, false)
 		setMap{mapIndex=141, dir=1, pos={0x26, 0x08}}
 	else
-		mapFlagSet(1286, false)
+		eventFlagSet(1286, false)
 		setMap{mapIndex=141, dir=1, pos={0x53, 0x08}}
 	end
 end
 
 map.touch[2]=map.touch[3]:=||do
-	if mapFlagGet(382) then
+	if eventFlagGet(382) then
 		--_0ba7fd
-		mapFlagSet(382, false)
-		mapFlagSet(1287, false)
+		eventFlagSet(382, false)
+		eventFlagSet(1287, false)
 		setMap{mapIndex=141, dir=3, pos={0x3a, 0x08}}
-	elseif mapFlagGet(384) then
+	elseif eventFlagGet(384) then
 		--_0ba7a8
-		mapFlagSet(384, false)
+		eventFlagSet(384, false)
 		setMap{mapIndex=141, dir=3, pos={0x1b, 0x08}}
 	else
 		setMap{mapIndex=141, dir=3, pos={0x4a, 0x08}}

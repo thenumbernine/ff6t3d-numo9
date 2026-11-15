@@ -25,7 +25,7 @@ ChoosePartyWindow.init = |:,args|do
 	self.newParties = table()
 	self.newParties[0] = table()	-- unused
 	for i=0,15 do
-		if gameState.mapFlagGet(gameState.mapFlagIndex.charAvailFlags + i) then
+		if gameState.eventFlagGet(gameState.eventFlagIndex.charAvailFlags + i) then
 			self.newParties[0]:insert(i)
 		end
 	end

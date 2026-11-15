@@ -11,8 +11,8 @@ local PostBattle = commonEvents!.PostBattle
 local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
 
 map.touch[1]=||do
-	if mapFlagGet(176) then return end
-	mapFlagSet(176, true)
+	if eventFlagGet(176) then return end
+	eventFlagSet(176, true)
 	spcInterrupt(0xc00082)
 	playSound(6)
 	dialog"[LOCKE]: What IS that noise?"
@@ -21,7 +21,7 @@ map.touch[1]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(30) then return end
+	if eventFlagGet(30) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -41,12 +41,12 @@ map.touch[0]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 2)
 	end}
-	mapFlagSet(30, true)
+	eventFlagSet(30, true)
 	objSetVisible(49, false)
 	fadeOut()
 	sleep(16/4)
-	mapFlagSet(460, false)
-	mapFlagSet(809, false)
+	eventFlagSet(460, false)
+	eventFlagSet(809, false)
 	return ChooseAScenarioKupo()	-- in ff6.event.story-3-fork
 end
 

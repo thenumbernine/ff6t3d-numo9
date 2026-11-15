@@ -20,7 +20,7 @@ map.npc[5]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(123) then
+	if eventFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x0a, 0x1a}, useStartEvent=true}
 	else
 		setMap{mapIndex=242, dir=2, pos={0x0a, 0x1a}, useStartEvent=true}

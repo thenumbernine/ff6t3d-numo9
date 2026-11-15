@@ -26,7 +26,7 @@ local _0ba3b9=||do
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	map.touch[16]()
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
@@ -74,10 +74,10 @@ end
 -- used by map117 only
 local CyanIntro=||do
 	--_0b0c75
-	if mapFlagGet(11) then
+	if eventFlagGet(11) then
 		dialog("This's an Imperial base.\nToo many soldiers…", {bottomOfScreen=true})
 	end
-	if not mapFlagGet(11) then
+	if not eventFlagGet(11) then
 		dialog("[SABIN]: What the…?\nWhere'd these soldiers come from?", {bottomOfScreen=true})
 	end
 	objScript{objIndex=17, cb=|objIndex|do
@@ -133,7 +133,7 @@ local CyanIntro=||do
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(1028, true)
+	eventFlagSet(1028, true)
 	createObj(20)
 	objSetVisible(20, true)
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -180,7 +180,7 @@ local CyanIntro=||do
 		objMove(objIndex, 3, 1)
 		objMove(objIndex, 2, 8)
 	end}
-	mapFlagSet(1028, false)
+	eventFlagSet(1028, false)
 	deleteObj(20)
 	objSetVisible(20, false)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -200,7 +200,7 @@ local CyanIntro=||do
 		objSetDir(objIndex, 3)
 	end}
 	dialog"SOLDIER A: Shhhh!\nDo I always have to tell you to keep it down?!\nYou're hopeless…![CLEAR]SOLDIER A: I hate that weirdo, Kefka. I don't even think he's human, not like General Leo…[CLEAR]SOLDIER B: Agreed."
-	mapFlagSet(337, true)	-- ImperialCamp_Scene1
+	eventFlagSet(337, true)	-- ImperialCamp_Scene1
 	objScript{objIndex=28, block=true, cb=|objIndex|do
 		sleep(24/15)
 		objMove(objIndex, 1, 1)
@@ -224,7 +224,7 @@ local CyanIntro=||do
 		objSetDir(objIndex, 3)
 		sleep(9/15)
 	end}
-	mapFlagSet(1036, false)
+	eventFlagSet(1036, false)
 	deleteObj(28)
 	objSetVisible(28, false)
 	objScript{objIndex=17, cb=|objIndex|do
@@ -234,17 +234,17 @@ local CyanIntro=||do
 		objMove(objIndex, 1, 1)
 		objMove(objIndex, 2, 6)
 	end}
-	mapFlagSet(1026, false)
+	eventFlagSet(1026, false)
 	deleteObj(18)
-	mapFlagSet(1025, false)
+	eventFlagSet(1025, false)
 	deleteObj(17)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
 	fadeOut()
 	waitForFade()
-	mapFlagSet(460, true)
-	mapFlagSet(1262, true)
+	eventFlagSet(460, true)
+	eventFlagSet(1262, true)
 	sleep(1)
 
 	--_0b9aae
@@ -257,7 +257,7 @@ local CyanIntro=||do
 	objSetPal(2, 4)
 	createObj(2)
 	charSetParty(2, 1)
-	mapFlagSet(738, true)	-- charInit_cyan
+	eventFlagSet(738, true)	-- charInit_cyan
 	charSetParty(5, 0)
 	deleteObj(5)
 	setMap{mapIndex=120, dir=0, pos={0x21, 0x2a}, useStartEvent=true, async=true}
@@ -573,7 +573,7 @@ local CyanIntro=||do
 		until false
 	end}
 	sleep(2)
-	mapFlagSet(1386, true)
+	eventFlagSet(1386, true)
 	fadeOut(6)
 	waitForFade()
 	setMap{mapIndex=123, dir=0, pos={0x0a, 0x2c}, noFadeIn=true, async=true}
@@ -700,7 +700,7 @@ local CyanIntro=||do
 	objWaitFor(2)
 	objWaitFor(26)
 	objWaitFor(25)
-	mapFlagSet(1386, false)
+	eventFlagSet(1386, false)
 	setMap{mapIndex=120, dir=2, pos={0x21, 0x31}, noFadeIn=true, async=true}
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 33, 44)
@@ -939,8 +939,8 @@ local CyanIntro=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(738)	-- charInit_cyan
-	or mapFlagGet(337)	-- ImperialCamp_Scene1
+	if eventFlagGet(738)	-- charInit_cyan
+	or eventFlagGet(337)	-- ImperialCamp_Scene1
 	then return end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -953,8 +953,8 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(738)	-- charInit_cyan
-	or mapFlagGet(337)	-- ImperialCamp_Scene1
+	if eventFlagGet(738)	-- charInit_cyan
+	or eventFlagGet(337)	-- ImperialCamp_Scene1
 	then return end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -966,8 +966,8 @@ map.touch[1]=||do
 end
 
 map.touch[2]=||do
-	if mapFlagGet(738)	-- charInit_cyan
-	or mapFlagGet(337)	-- ImperialCamp_Scene1
+	if eventFlagGet(738)	-- charInit_cyan
+	or eventFlagGet(337)	-- ImperialCamp_Scene1
 	then return end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -997,9 +997,9 @@ map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[6]:=||do
 end
 
 map.npc[10]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	playSound(151)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.npc[13]=||do
@@ -1048,10 +1048,10 @@ map.npc[13]=||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 2)
 			end}
-			mapFlagSet(1034, false)
+			eventFlagSet(1034, false)
 			deleteObj(26)
 			objSetVisible(26, false)
-			mapFlagSet(1262, false)
+			eventFlagSet(1262, false)
 			deleteObj(29)
 			objSetVisible(29, false)
 		end,
@@ -1104,7 +1104,7 @@ map.npc[13]=||do
 			end}
 			_0b0e1c()
 			objSetVisible(49, false)
-			mapFlagSet(1035, true)
+			eventFlagSet(1035, true)
 			createObj(27)
 			objSetVisible(27, true)
 			objScript{objIndex=27, block=true, cb=|objIndex|do
@@ -1142,7 +1142,7 @@ map.npc[13]=||do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 1, 5)
 			end}
-			mapFlagSet(1035, false)
+			eventFlagSet(1035, false)
 			deleteObj(27)
 			sortObjects()
 			objSetVisible(27, false)
@@ -1155,7 +1155,7 @@ map.npc[13]=||do
 			dialog("That was too close…!", {bottomOfScreen=true})
 			updateParty()
 			PartySetSolid()
-			mapFlagSet(1262, false)
+			eventFlagSet(1262, false)
 			deleteObj(29)
 			objSetVisible(29, false)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1176,19 +1176,19 @@ map.npc[13]=||do
 end
 
 map.touch[21]=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=map.touch[26]:=map.touch[27]:=map.touch[28]:=map.touch[29]:=map.touch[30]:=map.touch[31]:=map.touch[32]:=map.touch[33]:=map.touch[34]:=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	showLamp(11)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[16]=map.touch[17]:=map.touch[18]:=map.touch[19]:=map.touch[20]:=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	showLamp(0)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[14]=||do
-	if not mapFlagGet(432) then return end
+	if not eventFlagGet(432) then return end
 	playSound(106)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -1219,7 +1219,7 @@ map.touch[15]=||do
 end
 
 map.touch[3]=map.npc[3]:=map.npc[12]:=||do
-	if mapFlagGet(43) then return end
+	if eventFlagGet(43) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -1273,10 +1273,10 @@ map.touch[3]=map.npc[3]:=map.npc[12]:=||do
 	objScript{objIndex=19, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(1033, false)
+	eventFlagSet(1033, false)
 	deleteObj(25)
 	objSetVisible(25, false)
-	mapFlagSet(1032, true)
+	eventFlagSet(1032, true)
 	createObj(24)
 	objSetVisible(24, true)
 	sleep(8/60)
@@ -1366,8 +1366,8 @@ map.touch[3]=map.npc[3]:=map.npc[12]:=||do
 		objMove(objIndex, 3, 2)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(1027, false)
-	mapFlagSet(1032, false)
+	eventFlagSet(1027, false)
+	eventFlagSet(1032, false)
 	deleteObj(19)
 	deleteObj(24)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -1376,10 +1376,10 @@ map.touch[3]=map.npc[3]:=map.npc[12]:=||do
 		objMove(objIndex, 0, 2)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(1029, true)
+	eventFlagSet(1029, true)
 	createObj(21)
 	objSetVisible(21, true)
-	mapFlagSet(43, true)
+	eventFlagSet(43, true)
 	dialog"So that's General Leo…\nHe could be my friend, if he weren't my enemy…"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -1387,7 +1387,7 @@ map.touch[3]=map.npc[3]:=map.npc[12]:=||do
 end
 
 map.touch[4]=||do
-	if mapFlagGet(44) then return end
+	if eventFlagGet(44) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -1413,7 +1413,7 @@ map.touch[4]=||do
 		sleep(4/15)
 		objSetDir(objIndex, 1)
 	end}
-	mapFlagSet(1027, true)
+	eventFlagSet(1027, true)
 	createObj(19)
 	objScript{objIndex=19, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 43, 25)
@@ -1449,13 +1449,13 @@ map.touch[4]=||do
 		objMove(objIndex, 0, 3)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(1027, false)
+	eventFlagSet(1027, false)
 	deleteObj(19)
 	objScript{objIndex=21, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
 	dialog"KEFKA: You just go and be a good little boy…!"
-	mapFlagSet(1030, true)
+	eventFlagSet(1030, true)
 	createObj(22)
 	objSetVisible(22, true)
 	objScript{objIndex=22, block=true, cb=|objIndex|do
@@ -1512,15 +1512,15 @@ map.touch[4]=||do
 	end}
 	setScreenLocked(false)
 	dialog"That's inhuman!"
-	mapFlagSet(1030, false)
+	eventFlagSet(1030, false)
 	deleteObj(22)
 	objSetVisible(22, false)
-	mapFlagSet(44, true)
+	eventFlagSet(44, true)
 	map.npc[5]()
 end
 
 map.touch[7]=map.touch[8]:=map.touch[9]:=||do
-	if not mapFlagGet(44) then return end
+	if not eventFlagGet(44) then return end
 	dialog"NO!!\nUnless we act now, Kefka'll use the poison to…"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
@@ -1528,8 +1528,8 @@ map.touch[7]=map.touch[8]:=map.touch[9]:=||do
 end
 
 map.touch[10]=map.touch[11]:=map.touch[12]:=map.touch[13]:=||do
-	if not mapFlagGet(44) then return end
-	if mapFlagGet(47) then return end
+	if not eventFlagGet(44) then return end
+	if eventFlagGet(47) then return end
 	dialog"NO!!\nUnless we act now, Kefka'll use the poison to…"
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
@@ -1537,7 +1537,7 @@ map.touch[10]=map.touch[11]:=map.touch[12]:=map.touch[13]:=||do
 end
 
 map.npc[5]=||do
-	if not mapFlagGet(45) then
+	if not eventFlagGet(45) then
 		dialog"KEFKA: Unh? Silence!\nYou're history, bub…"
 		charResetStats(15, 41)
 		createObj(15)
@@ -1571,9 +1571,9 @@ map.npc[5]=||do
 			sleep(1/15)
 			objSetDir(objIndex, 2)
 		end}
-		mapFlagSet(45, true)
+		eventFlagSet(45, true)
 	--_0b1170
-	elseif not mapFlagGet(46) then
+	elseif not eventFlagGet(46) then
 		objScript{objIndex=21, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
 			objMoveDiag(objIndex, 2)
@@ -1593,9 +1593,9 @@ map.npc[5]=||do
 			sleep(1/15)
 			objSetDir(objIndex, 3)
 		end}
-		mapFlagSet(46, true)
+		eventFlagSet(46, true)
 	--_0b1193
-	elseif mapFlagGet(47) then
+	elseif eventFlagGet(47) then
 		return map.npc[7]()
 	else
 		dialog"KEFKA: Ha, ha, ha!\n…What a toad!"
@@ -1616,7 +1616,7 @@ map.npc[5]=||do
 			objMoveDiag(objIndex, 2)
 			objMoveDiag(objIndex, 2)
 		end}
-		mapFlagSet(47, true)
+		eventFlagSet(47, true)
 		objScript{objIndex=21, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
 			objMove(objIndex, 3, 4)
@@ -1625,7 +1625,7 @@ map.npc[5]=||do
 end
 
 map.touch[5]=||do
-	if mapFlagGet(341) then return end
+	if eventFlagGet(341) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -1633,7 +1633,7 @@ map.touch[5]=||do
 end
 
 map.touch[6]=||do
-	if mapFlagGet(341) then return end
+	if eventFlagGet(341) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -1641,8 +1641,8 @@ map.touch[6]=||do
 end
 
 map.npc[7]=||do
-	if not mapFlagGet(47) then return end
-	if not mapFlagGet(432) then
+	if not eventFlagGet(47) then return end
+	if not eventFlagGet(432) then
 		objScript{objIndex=21, block=true, cb=|objIndex|do
 			objMove(objIndex, 2, 1)
 			objMove(objIndex, 3, 2)
@@ -1650,7 +1650,7 @@ map.npc[7]=||do
 			objSetDir(objIndex, 1)
 		end}
 	end
-	if mapFlagGet(432) then
+	if eventFlagGet(432) then
 		objScript{objIndex=21, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 1)
 			objMove(objIndex, 3, 2)
@@ -1674,7 +1674,7 @@ map.npc[7]=||do
 	playSong(0)
 	updateParty()
 	objSetVisible(23, false)
-	mapFlagSet(341, true)
+	eventFlagSet(341, true)
 	sleep(1/2)
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -1730,9 +1730,9 @@ map.npc[7]=||do
 	setScreenLocked(false)
 	sleep(6/4)
 	disableFixedColorMath()
-	mapFlagSet(505, true)
-	mapFlagSet(458, false)
-	mapFlagSet(460, true)
+	eventFlagSet(505, true)
+	eventFlagSet(458, false)
+	eventFlagSet(460, true)
 
 	--_0ba0ec
 	setCharSwitchFlags(0xde)
@@ -1745,9 +1745,9 @@ map.npc[7]=||do
 	charSetParty(5, 0)
 	deleteObj(5)
 	sortObjects()
-	mapFlagSet(1281, false)
-	mapFlagSet(1291, false)
-	mapFlagSet(1292, true)
+	eventFlagSet(1281, false)
+	eventFlagSet(1291, false)
+	eventFlagSet(1292, true)
 	setMap{mapIndex=121, dir=3, pos={0x17, 0x0c}, noFadeIn=true, useStartEvent=true, async=true}
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 23, 13)
@@ -1957,7 +1957,7 @@ map.npc[7]=||do
 	end}
 	dialog"DOMA SENTRY: What lowdown, contemptible.!"
 	sleep(3/4)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	waitForSPC(3)
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
@@ -1971,7 +1971,7 @@ map.npc[7]=||do
 		objSetDir(objIndex, 3)
 	end}
 	dialog"[CYAN]: Guard our liege!"
-	mapFlagSet(48, true)
+	eventFlagSet(48, true)
 	playSong(50)
 	objScript{objIndex=2, cb=|objIndex|do
 		objAction(objIndex, 34, true)
@@ -1991,7 +1991,7 @@ map.npc[7]=||do
 		sleep(1/15)
 		objSetDir(objIndex, 3)
 	end}
-	mapFlagSet(1291, true)
+	eventFlagSet(1291, true)
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		sleep(3/15)
 		objSetDir(objIndex, 0)

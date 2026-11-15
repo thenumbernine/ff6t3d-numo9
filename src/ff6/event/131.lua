@@ -15,9 +15,9 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(581) or mapFlagGet(583) then return end
+	if not eventFlagGet(581) or eventFlagGet(583) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(421) or not mapFlagGet(427) then return end
+	if not eventFlagGet(421) or not eventFlagGet(427) then return end
 
 	--_0b65a8
 	objScript{objIndex=49, block=true, cb=|objIndex|do

@@ -37,11 +37,11 @@ local _0a9725=||do
 	_0ad09d()
 	sleep(1/4)
 	shakeScreen(248)
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(436) or not mapFlagGet(432) then return end
+	if not eventFlagGet(436) or not eventFlagGet(432) then return end
 	dialog"Hand's pointin' at the two."
 end
 map.npc[11]=||do
@@ -54,7 +54,7 @@ map.npc[9]=||do
 	dialog"The second hand of my watch is pointing at four."
 end
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		dialog"It's safe here!"
 	else
 		dialog"Girl?\nHaven't seen any girls here. Might wanna check the top of this building."
@@ -98,7 +98,7 @@ local _0a96fa=||do
 		assert(_0a9716),
 		assert(_0a9716),
 		||do
-			if mapFlagGet(497) and mapFlagGet(498) then
+			if eventFlagGet(497) and eventFlagGet(498) then
 				_0a9725()
 			else
 				_0a9716()
@@ -111,7 +111,7 @@ local _0a96e4=||do
 	dialog"Clock's hands have stopped.\nPlease reset the minute.[CLEAR][PROMPT] (0:10)   [PROMPT] (0:20)\n[PROMPT] (0:30)   [PROMPT] (0:40)\n[PROMPT] (0:50)"
 	return callForDialogResult(
 		||do
-			mapFlagSet(498, true)
+			eventFlagSet(498, true)
 			_0a96fa()
 		end,
 		assert(_0a96fa),
@@ -121,15 +121,15 @@ local _0a96e4=||do
 	)
 end
 map.touch[1]=||do
-	mapFlagSet(497, false)
-	mapFlagSet(498, false)
-	if not mapFlagGet(436) or not mapFlagGet(432) or mapFlagGet(496) then return end
+	eventFlagSet(497, false)
+	eventFlagSet(498, false)
+	if not eventFlagGet(436) or not eventFlagGet(432) or eventFlagGet(496) then return end
 	dialog"Clock's hands have stopped.\nPlease reset the hour.[CLEAR][PROMPT] (2:00)   [PROMPT] (4:00)\n[PROMPT] (6:00)   [PROMPT] (8:00)\n[PROMPT] (10:00)  [PROMPT] (12:00)"
 	return callForDialogResult(
 		assert(_0a96e4),
 		assert(_0a96e4),
 		||do
-			mapFlagSet(497, true)
+			eventFlagSet(497, true)
 			_0a96e4()
 		end,
 		assert(_0a96e4),
@@ -139,15 +139,15 @@ map.touch[1]=||do
 end
 
 map.touch[2]=||do
-	if mapFlagGet(496) then return end
+	if eventFlagGet(496) then return end
 	_0a9725()
 end
 
 map.start=||do
-	if mapFlagGet(496) then
+	if eventFlagGet(496) then
 		_0ad09d()
 	end
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 
 	local _0aefca = |entry, objIndex|do
 		if entry == '_0aefcc' then goto _0aefcc end

@@ -13,7 +13,7 @@ map.npc[0]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(568) then
+	if eventFlagGet(568) then
 		dialog"BANON: Could Gestahl have meant such a thing? Team up with the Empire to track down an Esper… [PAUSE] Hmm…"
 	else
 		dialog"BANON: What ARE you talking about…?![CLEAR]……!!\nTalking with…Espers…?"
@@ -21,21 +21,21 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(568) then
+	if eventFlagGet(568) then
 		dialog"ARVIS: Makes sense.\nCan't just forget about Espers…"
 	else
 		dialog"ARVIS: It was like this when we got here."
 	end
 end
 map.npc[3]=map.npc[4]:=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=||do
-	if mapFlagGet(568) then
+	if eventFlagGet(568) then
 		dialog"RETURNER: The war…\nIt's over…right?"
 	else
 		dialog"RETURNER: What on earth…"
 	end
 end
 map.npc[9]=map.npc[10]:=map.npc[11]:=map.npc[12]:=map.npc[13]:=map.npc[14]:=||do
-	if mapFlagGet(568) then
+	if eventFlagGet(568) then
 		dialog"NARSHE GUARD: We didn't have to do a thing!\nThe Empire's troops just ran away in terror!"
 	else
 		dialog"NARSHE GUARD: What's going on?"

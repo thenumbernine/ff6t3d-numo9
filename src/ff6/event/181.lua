@@ -11,8 +11,8 @@ map.npc[3]=||do
 	playSound(141)
 	dialog"Found the key to [CYAN]'s treasure chest."
 	objSetVisible(19, false)
-	mapFlagSet(1669, false)
-	mapFlagSet(663, true)
+	eventFlagSet(1669, false)
+	eventFlagSet(663, true)
 	setUserControl(true)
 end
 

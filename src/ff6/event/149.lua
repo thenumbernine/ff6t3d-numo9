@@ -21,13 +21,13 @@ map.touch[1] = map141_touch0
 map.touch[2] = map141_touch0
 
 map.start=||do
-	if mapFlagGet(383) then return end
+	if eventFlagGet(383) then return end
 	setMapLayer{layer=1, x=28, y=3, w=1, h=1, data={61}, refresh=true}
 	setMapLayer{layer=1, x=26, y=5, w=1, h=4, data={150, 150, 150, 150}, refresh=true}
 end
 
 map.touch[3]=map.touch[4]:=||do
-	if mapFlagGet(387) then
+	if eventFlagGet(387) then
 		--_0ba7a1
 		setMap{mapIndex=141, dir=1, pos={0x75, 0x08}}
 	else
@@ -51,17 +51,17 @@ map.npc[2]=||do
 end
 
 map.touch[5]=||do
-	if mapFlagGet(383) then return end
-	if mapFlagGet(387) then
+	if eventFlagGet(383) then return end
+	if eventFlagGet(387) then
 		--_0bb7c7
-		if not mapFlagGet(432) or not mapFlagGet(436) then return end
+		if not eventFlagGet(432) or not eventFlagGet(436) then return end
 		_0b6ac3()
 		setMapLayer{layer=1, x=28, y=3, w=1, h=1, data={46}, refresh=true}
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			sleep(6/15)
 			objSetDir(objIndex, 2)
 		end}
-		mapFlagSet(383, true)
+		eventFlagSet(383, true)
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			sleep(10/15)
 			objSetDir(objIndex, 2)
@@ -72,10 +72,10 @@ map.touch[5]=||do
 		shakeScreen(248)
 		return
 	end
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	_0b6ac3()
 	setMapLayer{layer=1, x=28, y=3, w=1, h=1, data={46}, refresh=true}
-	mapFlagSet(387, true)
+	eventFlagSet(387, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		sleep(6/15)
 		objSetDir(objIndex, 2)
@@ -108,8 +108,8 @@ map.touch[5]=||do
 	playSound(187)
 	setMapLayer{layer=1, x=122, y=5, w=6, h=7, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
 	sleep(3/4)
-	mapFlagSet(387, true)
-	mapFlagSet(384, false)
+	eventFlagSet(387, true)
+	eventFlagSet(384, false)
 	dialog"Can't follow us now."
 end
 

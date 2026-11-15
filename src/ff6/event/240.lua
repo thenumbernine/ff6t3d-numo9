@@ -21,7 +21,7 @@ map.touch[3] = commonEvents!.SavePoint
 -- only called by map240
 local _0c818c=||do
 	playSong(26)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	objScript{objIndex=24, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 8)
 		objMove(objIndex, 0, 2)
@@ -134,7 +134,7 @@ local _0c818c=||do
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	sortObjects()
-	mapFlagSet(106, true)
+	eventFlagSet(106, true)
 	setScreenLocked(false)
 	setMap{mapIndex=244, dir=0, pos={0x12, 0x10}, noFadeIn=true, async=true}
 	updateParty()
@@ -268,14 +268,14 @@ local _0c818c=||do
 	createObj(9)
 	charSetParty(9, 1)
 	sortObjects()
-	mapFlagSet(745, true)
-	mapFlagSet(761, true)
-	mapFlagSet(1579, false)
-	mapFlagSet(1605, false)
-	mapFlagSet(1613, true)
-	mapFlagSet(1612, true)
-	mapFlagSet(1595, false)
-	mapFlagSet(107, true)
+	eventFlagSet(745, true)
+	eventFlagSet(761, true)
+	eventFlagSet(1579, false)
+	eventFlagSet(1605, false)
+	eventFlagSet(1613, true)
+	eventFlagSet(1612, true)
+	eventFlagSet(1595, false)
+	eventFlagSet(107, true)
 	shakeScreen(248)
 	setScreenLocked(false)
 	updateParty()
@@ -283,7 +283,7 @@ local _0c818c=||do
 
 	--_0b3ff1
 	setMap{mapIndex=6, dir=3, pos={0x14, 0x06}, noFadeIn=true, async=true}
-	mapFlagSet(582, true)
+	eventFlagSet(582, true)
 	setScreenLocked(false)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -397,23 +397,23 @@ local _0c818c=||do
 
 	--_0b40f2
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		dialog("[CYAN]: Whoa!\nWhat IS that?!", {bottomOfScreen=true})
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(496) then
-		if mapFlagGet(420) then
+	if not eventFlagGet(496) then
+		if eventFlagGet(420) then
 			dialog("[EDGAR]: Something horrible's coming!!", {bottomOfScreen=true})
-			mapFlagSet(497, true)
+			eventFlagSet(497, true)
 		end
-		if not mapFlagGet(497) then
-			if mapFlagGet(421) then
+		if not eventFlagGet(497) then
+			if eventFlagGet(421) then
 				dialog("[SABIN]: Uwaaoo!\nWhat in the.?", {bottomOfScreen=true})
-				mapFlagSet(498, true)
+				eventFlagSet(498, true)
 			end
-			if not mapFlagGet(498) and mapFlagGet(427) then
+			if not eventFlagGet(498) and eventFlagGet(427) then
 				dialog("[GAU]: Gau!\n[GAU] go!!", {bottomOfScreen=true})
-				mapFlagSet(499, true)
+				eventFlagSet(499, true)
 			end
 		end
 	end
@@ -447,19 +447,19 @@ local _0c818c=||do
 
 	--_0b4132
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(418) and not mapFlagGet(496) then
+	if eventFlagGet(418) and not eventFlagGet(496) then
 		dialog("[CYAN]: Whoa!\nWhat IS that?!", {bottomOfScreen=true})
-		mapFlagSet(500, true)
+		eventFlagSet(500, true)
 	end
-	if mapFlagGet(420) and not mapFlagGet(500) and not mapFlagGet(497) then
+	if eventFlagGet(420) and not eventFlagGet(500) and not eventFlagGet(497) then
 		dialog("[EDGAR]: Something horrible's coming!!", {bottomOfScreen=true})
-		mapFlagSet(501, true)
+		eventFlagSet(501, true)
 	end
-	if mapFlagGet(421) and not mapFlagGet(501) and not mapFlagGet(498) then
+	if eventFlagGet(421) and not eventFlagGet(501) and not eventFlagGet(498) then
 		dialog("[SABIN]: Uwaaoo!\nWhat in the.?", {bottomOfScreen=true})
-		mapFlagSet(502, true)
+		eventFlagSet(502, true)
 	end
-	if mapFlagGet(427) and not mapFlagGet(502) and not mapFlagGet(499) then
+	if eventFlagGet(427) and not eventFlagGet(502) and not eventFlagGet(499) then
 		dialog("[GAU]: Gau!\n[GAU] go!!", {bottomOfScreen=true})
 	end
 
@@ -475,7 +475,7 @@ local _0c818c=||do
 		sleep(1/15)
 	end}
 	PartySetSolid()
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	fadeOut()
 	waitForFade()
 	PartyHideAllExceptLeaderAndGiveUserControl()
@@ -487,9 +487,9 @@ local _0c818c=||do
 		changeBackgroundPalette{func=7, color=7, intensity=3}
 	end
 
-	if mapFlagGet(559) then return end
+	if eventFlagGet(559) then return end
 	--_0ac3c7
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(53)
 	setMap{mapIndex=0, dir=0, pos={0x79, 0xbc}, vehicle=1, async=true}
 	vehicleScript{cb=|objIndex|do
@@ -565,49 +565,49 @@ local _0c818c=||do
 	end}
 	setMap{mapIndex=226, setParentMap=true, zUpper=true, dir=0, pos={0x52, 0x25}, noFadeIn=true}
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		setCharSwitchFlags(0xde)
-		if not mapFlagGet(427) then
+		if not eventFlagGet(427) then
 			objSetFullHPMP(11)
 			objIncHP(11, math.huge)
 			objIncMP(11, math.huge)
 			objStatusAnd(11, 0x0000)
-			mapFlagSet(822, true)
+			eventFlagSet(822, true)
 		end
 	end
 	--_0ac474
-	if not mapFlagGet(418) then
+	if not eventFlagGet(418) then
 		objSetFullHPMP(2)
 		objIncHP(2, math.huge)
 		objIncMP(2, math.huge)
 		objStatusAnd(2, 0x0000)
-		mapFlagSet(819, true)
+		eventFlagSet(819, true)
 	end
 	--_0ac488
-	if not mapFlagGet(420) then
+	if not eventFlagGet(420) then
 		objSetFullHPMP(4)
 		objIncHP(4, math.huge)
 		objIncMP(4, math.huge)
 		objStatusAnd(4, 0x0000)
-		mapFlagSet(820, true)
+		eventFlagSet(820, true)
 	end
 	--_0ac49c
-	if not mapFlagGet(421) then
+	if not eventFlagGet(421) then
 		objSetFullHPMP(5)
 		objIncHP(5, math.huge)
 		objIncMP(5, math.huge)
 		objStatusAnd(5, 0x0000)
-		mapFlagSet(821, true)
+		eventFlagSet(821, true)
 	end
 	--_0ac4b0
 	setMap{mapIndex=226, zUpper=true, dir=0, pos={0x52, 0x1a}, useStartEvent=true, async=true}
-	mapFlagSet(107, true)
-	mapFlagSet(1557, false)
-	mapFlagSet(1558, false)
-	mapFlagSet(1559, false)
-	mapFlagSet(1560, false)
-	mapFlagSet(1562, false)
-	mapFlagSet(1561, false)
+	eventFlagSet(107, true)
+	eventFlagSet(1557, false)
+	eventFlagSet(1558, false)
+	eventFlagSet(1559, false)
+	eventFlagSet(1560, false)
+	eventFlagSet(1562, false)
+	eventFlagSet(1561, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 8)
 		objMove(objIndex, 0, 1)
@@ -747,10 +747,10 @@ local _0c818c=||do
 	setMap{mapIndex=219, zUpper=true, dir=2, pos={0x22, 0x0a}, async=true}
 	shakeScreen(248)
 	setUserControl(true)
-	mapFlagSet(460, false)
-	mapFlagSet(824, true)
-	mapFlagSet(823, true)
-	mapFlagSet(450, true)
+	eventFlagSet(460, false)
+	eventFlagSet(824, true)
+	eventFlagSet(823, true)
+	eventFlagSet(450, true)
 end
 
 map.start=||do
@@ -758,25 +758,25 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(105) or mapFlagGet(107) then return end
+	if not eventFlagGet(105) or eventFlagGet(107) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 2)
 		objSetDir(objIndex, 2)
 	end}
-	if not mapFlagGet(559) then return _0c818c() end
+	if not eventFlagGet(559) then return _0c818c() end
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(105) or mapFlagGet(107) then return end
+	if not eventFlagGet(105) or eventFlagGet(107) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 3)
 		objSetDir(objIndex, 2)
 	end}
-	if not mapFlagGet(559) then return _0c818c() end
+	if not eventFlagGet(559) then return _0c818c() end
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(105) or mapFlagGet(107) then return end
+	if not eventFlagGet(105) or eventFlagGet(107) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 2)

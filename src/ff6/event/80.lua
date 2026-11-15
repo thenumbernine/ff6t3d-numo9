@@ -14,21 +14,21 @@ map.npc[1]=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
-			if not mapFlagGet(308) then
+			if not eventFlagGet(308) then
 				_0cd2e4()
 			end
 			--_0a7a4b
 			takeGP(80)
-			if mapFlagGet(446) then return NotEnoughGP() end	-- notEnoughGP
+			if eventFlagGet(446) then return NotEnoughGP() end	-- notEnoughGP
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMoveDiag(objIndex, 1)
 				objMove(objIndex, 2, 1)
 			end}
-			if mapFlagGet(164) then
+			if eventFlagGet(164) then
 				goto _0a7a6b
 			end
 			setMap{mapIndex=75, zUpper=true, dir=2, pos={0x09, 0x20}, noFadeIn=true}
-			if not mapFlagGet(295) then
+			if not eventFlagGet(295) then
 				goto _0a7a71
 			end
 ::_0a7a6b::
@@ -64,14 +64,14 @@ map.npc[0]=||do
 end
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x09, 0x21}, useStartEvent=true}
 end
 
 -- chocobo stable common:
 -- also map205_start
 map.start=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	--_0b69e9
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)

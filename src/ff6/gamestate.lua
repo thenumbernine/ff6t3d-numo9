@@ -46,11 +46,11 @@ end
 -- keys 0 thru 223 <-> flags 0 thru 1791
 -- first 0x60 are map flags, next 0x80 are npc flags
 -- this table is 0-based
--- TODO should've called these "eventFlag*" instead of mapFlag
-mapFlagBytes = {}
+-- TODO should've called these "eventFlag*" instead of eventFlag
+eventFlagBytes = {}
 
 -- there's 768 map flags, 1024 npc flags, total 1792 bits = 224 bytes
-mapFlagIndex = {
+eventFlagIndex = {
 	intro_terra = 1,	-- set in arvis' house when you regain control
 	intro_locke = 3,
 	intro_edgar = 4,
@@ -657,18 +657,18 @@ mapFlagIndex = {
 	Narshe_EldersHouse_ArvisBanonElder = 1614,
 	Narshe_ArvisHouse_LockedFrontDoor = 1672,
 }
-mapFlagNameForIndex = table.map(mapFlagIndex, |i,name| (name,i)):setmetatable(nil)
+eventFlagNameForIndex = table.map(eventFlagIndex, |i,name| (name,i)):setmetatable(nil)
 
--- assign dup names here so they don't overwrite in mapFlagNameForIndex
-mapFlagIndex.partyCount = mapFlagIndex.partyCount_notEmpty
-mapFlagIndex.charSwitchFlags = mapFlagIndex.charSwitch_terra
-mapFlagIndex.partyDir = mapFlagIndex.partyDirUp
-mapFlagIndex.rareItem = mapFlagIndex.rareItem_cider
-mapFlagIndex.charInitFlags = mapFlagIndex.charInit_terra
-mapFlagIndex.charAvailFlags = mapFlagIndex.charAvail_terra
-mapFlagIndex.falconFlags = mapFlagIndex.falcon_terra
-mapFlagIndex.blackjackFlags = mapFlagIndex.blackjack_terra
-mapFlagIndex.timer = mapFlagIndex.timer1
+-- assign dup names here so they don't overwrite in eventFlagNameForIndex
+eventFlagIndex.partyCount = eventFlagIndex.partyCount_notEmpty
+eventFlagIndex.charSwitchFlags = eventFlagIndex.charSwitch_terra
+eventFlagIndex.partyDir = eventFlagIndex.partyDirUp
+eventFlagIndex.rareItem = eventFlagIndex.rareItem_cider
+eventFlagIndex.charInitFlags = eventFlagIndex.charInit_terra
+eventFlagIndex.charAvailFlags = eventFlagIndex.charAvail_terra
+eventFlagIndex.falconFlags = eventFlagIndex.falcon_terra
+eventFlagIndex.blackjackFlags = eventFlagIndex.blackjack_terra
+eventFlagIndex.timer = eventFlagIndex.timer1
 
 unlockJob=|jobName|do
 	for i=1,14 do
@@ -689,29 +689,29 @@ end
 
 -- map flag getter
 -- this is its own function because some flags double as vars, so I'll need to conditionally read/write their values
-mapFlagSet = |flagIndex, value, silent|do
-	if type(flagIndex) == 'string' then flagIndex = mapFlagIndex![flagIndex] end
+eventFlagSet = |flagIndex, value, silent|do
+	if type(flagIndex) == 'string' then flagIndex = eventFlagIndex![flagIndex] end
 if not silent then	-- hide any out-of-script calls
-	print('mapFlagSet', flagIndex, value, mapFlagNameForIndex[flagIndex] or '')
+	print('eventFlagSet', flagIndex, value, eventFlagNameForIndex[flagIndex] or '')
 end
 	-- 164 is 'inWoR'
 	-- 416-431 are the 'charSwitch' options
-	if flagIndex == mapFlagIndex.partyDirUp then
+	if flagIndex == eventFlagIndex.partyDirUp then
 		client.army.leader.dirIndex = 1
-	elseif flagIndex == mapFlagIndex.partyDirRight then
+	elseif flagIndex == eventFlagIndex.partyDirRight then
 		client.army.leader.dirIndex = 0
-	elseif flagIndex == mapFlagIndex.partyDirDown then
+	elseif flagIndex == eventFlagIndex.partyDirDown then
 		client.army.leader.dirIndex = 3
-	elseif flagIndex == mapFlagIndex.partyDirLeft then
+	elseif flagIndex == eventFlagIndex.partyDirLeft then
 		client.army.leader.dirIndex = 2
 	else
 		local k = flagIndex>>3
 		local mask = 1<<(flagIndex&7)
-		mapFlagBytes[k] = mapFlagBytes[k] or 0
+		eventFlagBytes[k] = eventFlagBytes[k] or 0
 		if value then
-			mapFlagBytes[k] |= mask
+			eventFlagBytes[k] |= mask
 		else
-			mapFlagBytes[k] &= ~mask
+			eventFlagBytes[k] &= ~mask
 		end
 	end
 
@@ -719,67 +719,67 @@ end
 	-- (wouldn't hurt to popup dialog and announce they are unlocked too...)
 	if value then
 		local skills = require 'skills'	-- loop if i put in global scope
-		--if flagIndex == mapFlagIndex!.charAvail_terra then	-- when the intro cutscene starts
-		if flagIndex == mapFlagIndex!.intro_terra then			-- in Arvis' house when you are finally given control
+		--if flagIndex == eventFlagIndex!.charAvail_terra then	-- when the intro cutscene starts
+		if flagIndex == eventFlagIndex!.intro_terra then			-- in Arvis' house when you are finally given control
 			-- got terra? unlock BlackMage and Chemist
 			unlockJob'BlackMage'
 			unlockJob'Chemist'
-		elseif flagIndex == mapFlagIndex!.charAvail_locke then	-- right as Locke walks in the door
+		elseif flagIndex == eventFlagIndex!.charAvail_locke then	-- right as Locke walks in the door
 			unlockJob'Thief'
-		elseif flagIndex == mapFlagIndex!.charAvail_edgar then	-- init and avail is same time, when Kefka goes to visit Edgar
+		elseif flagIndex == eventFlagIndex!.charAvail_edgar then	-- init and avail is same time, when Kefka goes to visit Edgar
 			unlockJob'Engineer'
 			unlockJob'Knight'
-		elseif flagIndex == mapFlagIndex!.charAvail_sabin then
+		elseif flagIndex == eventFlagIndex!.charAvail_sabin then
 			unlockJob'Monk'
 			-- now unlock Pummel for Sabin or else you can't get out of his intro battle
 			client.ents[6].skillsUnlocked[skills.Pummel.index] = true
-		elseif flagIndex == mapFlagIndex!.ReturnersHideout_BanonJoined then
+		elseif flagIndex == eventFlagIndex!.ReturnersHideout_BanonJoined then
 			unlockJob'WhiteMage'
-		elseif flagIndex == mapFlagIndex!.charAvail_celes then
+		elseif flagIndex == eventFlagIndex!.charAvail_celes then
 			unlockJob'TimeMage'
 			unlockJob'RuneKnight'
 			-- Celes needs Runic for the Tunnel Arm battle
 			-- but she doesn't need it right?
 			-- and you have time to learn it on your own ...
 			--client.ents[7].skillsUnlocked[skills.Runic.index] = true
-		elseif flagIndex == mapFlagIndex!.charAvail_shadow then
+		elseif flagIndex == eventFlagIndex!.charAvail_shadow then
 			unlockJob'Ninja'
 			unlockJob'Archer'
 		--[[ instead I put this in ff6.event.117 _0b0c75
-		elseif flagIndex == mapFlagIndex!.charAvail_cyan then
+		elseif flagIndex == eventFlagIndex!.charAvail_cyan then
 			unlockJob'Samurai'
 			unlockJob'Dragoon'
 		--]]
-		elseif flagIndex == mapFlagIndex!.charAvail_gau then
+		elseif flagIndex == eventFlagIndex!.charAvail_gau then
 			unlockJob'Trainer'
 			--unlockJob'BeastMaster'
-		elseif flagIndex == mapFlagIndex!.charAvail_setzer then
+		elseif flagIndex == eventFlagIndex!.charAvail_setzer then
 			unlockJob'Gambler'
-		elseif flagIndex == mapFlagIndex!.Narshe_afterKefkaBattle then
+		elseif flagIndex == eventFlagIndex!.Narshe_afterKefkaBattle then
 			unlockJob'Summoner'
-		elseif flagIndex == mapFlagIndex!.charAvail_mog then
+		elseif flagIndex == eventFlagIndex!.charAvail_mog then
 			unlockJob'Dancer'
 			unlockJob'Geomancer'
-		elseif flagIndex == mapFlagIndex!.Thamasa_StragoAndRelmNamed then
+		elseif flagIndex == eventFlagIndex!.Thamasa_StragoAndRelmNamed then
 			unlockJob'BlueMage'
 			-- before the Ultros battle, unlock Sketch for Relm
 			client.ents[9].skillsUnlocked[skills.Sketch.index] = true
-		elseif flagIndex == mapFlagIndex!.EsperCave_Ultros then
+		elseif flagIndex == eventFlagIndex!.EsperCave_Ultros then
 			unlockJob'Artist'
 			unlockJob'Oracle'
-		elseif flagIndex == mapFlagIndex!.Thamasa_LeosGrave then
+		elseif flagIndex == eventFlagIndex!.Thamasa_LeosGrave then
 			unlockJob'HolyKnight'
 			unlockJob'Regulator'
-		elseif flagIndex == mapFlagIndex!.charAvail_umaro then
+		elseif flagIndex == eventFlagIndex!.charAvail_umaro then
 			unlockJob'Berserker'
-		elseif flagIndex == mapFlagIndex!.charAvail_umaro then
+		elseif flagIndex == eventFlagIndex!.charAvail_umaro then
 			unlockJob'Mime'
 		end
 		-- Calculator
 	end
 
 	-- after setting check
-	if flagIndex == mapFlagIndex.enablePartySwitching then
+	if flagIndex == eventFlagIndex.enablePartySwitching then
 		for i=1,numSwitchingParties do
 			local hidden
 			if value then	-- enable switching <=> show all parties
@@ -792,26 +792,26 @@ end
 	end
 end
 
-mapFlagGet = |flagIndex|do
-	if type(flagIndex) == 'string' then flagIndex = mapFlagIndex![flagIndex] end
-	if flagIndex == mapFlagIndex.partyDirUp then
+eventFlagGet = |flagIndex|do
+	if type(flagIndex) == 'string' then flagIndex = eventFlagIndex![flagIndex] end
+	if flagIndex == eventFlagIndex.partyDirUp then
 		return client.army.leader.dirIndex == 1
-	elseif flagIndex == mapFlagIndex.partyDirRight then
+	elseif flagIndex == eventFlagIndex.partyDirRight then
 		return client.army.leader.dirIndex == 0
-	elseif flagIndex == mapFlagIndex.partyDirDown then
+	elseif flagIndex == eventFlagIndex.partyDirDown then
 		return client.army.leader.dirIndex == 3
-	elseif flagIndex == mapFlagIndex.partyDirLeft then
+	elseif flagIndex == eventFlagIndex.partyDirLeft then
 		return client.army.leader.dirIndex == 2
-	elseif flagIndex == mapFlagIndex.pressedA then
+	elseif flagIndex == eventFlagIndex.pressedA then
 		return btnp'a'
 	else
-		return 0 ~= 1 & ((mapFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))
+		return 0 ~= 1 & ((eventFlagBytes[flagIndex>>3] or 0) >> (flagIndex&7))
 	end
 end
 
-mapFlag = setmetatable({}, {
-	__index = |t,k| mapFlagGet(k),
-	__newindex = |t,k,v| mapFlagSet(k,v,true),
+eventFlag = setmetatable({}, {
+	__index = |t,k| eventFlagGet(k),
+	__newindex = |t,k,v| eventFlagSet(k,v,true),
 })
 
 -- keys 0 thru 36 for battle flags 0 thru 295
@@ -1214,7 +1214,7 @@ npcFlagsSetHidden = ||do
 		-- is 0 a special value for 'always visible'?
 		if n.npcFlag then
 			-- 768 is the map flag size / offset to first npc flag
-			n.hidden = not mapFlagGet(768 + n.npcFlag)
+			n.hidden = not eventFlagGet(768 + n.npcFlag)
 			n.scriptDeleted = n.hidden
 		end
 	end
@@ -1525,20 +1525,20 @@ end
 	-- hmmmm but Ebot's Rock seems to expect these to clear even when loading same map.
 	-- does anyone need them to preserve when loading same map?
 	for i=0,15 do
-		mapFlagSet(mapFlagIndex.localControl+i, false, true)
+		eventFlagSet(eventFlagIndex.localControl+i, false, true)
 	end
 
 	-- trying to go by everything8215/ff6 LoadMap
 	if not sameMap then
 		-- clear flags 432-439 0xbf == 10111111_2
-		-- (i.e. mapFlagBytes[54] & 0xbf)
-		mapFlagSet(432, false, true)
-		mapFlagSet(433, false, true)
-		mapFlagSet(434, false, true)
-		mapFlagSet(435, false, true)
-		mapFlagSet(436, false, true)
-		mapFlagSet(437, false, true)
-		mapFlagSet(439, false, true)
+		-- (i.e. eventFlagBytes[54] & 0xbf)
+		eventFlagSet(432, false, true)
+		eventFlagSet(433, false, true)
+		eventFlagSet(434, false, true)
+		eventFlagSet(435, false, true)
+		eventFlagSet(436, false, true)
+		eventFlagSet(437, false, true)
+		eventFlagSet(439, false, true)
 
 		-- wait maybe instead of setting position for whole army, maybe just leader?
 		-- otherwise I think it messes up some script transitions (ramuh showing off esper world, then back to zozo, party pos is messed up...)

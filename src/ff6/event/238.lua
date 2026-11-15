@@ -24,7 +24,7 @@ local _0aba44=||do
 	end}
 	for i=1,3 do _0ac807() end
 	sleep(1/4)
-	if mapFlagGet(275) then
+	if eventFlagGet(275) then
 		--_0abacf
 		dialog"[LOCKE]: Don't make any more mistakes!"
 		objScript{objIndex=1, cb=|objIndex|do
@@ -72,7 +72,7 @@ local _0aba44=||do
 			objSetDir(objIndex, 2)
 			objSetSpeed(objIndex, 2)
 		end}
-		if mapFlagGet(79) then	-- Kohlingen_CrazyManFlashbackDone
+		if eventFlagGet(79) then	-- Kohlingen_CrazyManFlashbackDone
 			dialog"[CELES]: Somewhere inside you were saving…her, weren't you…?"
 		end
 		--_0aba96
@@ -111,9 +111,9 @@ local _0aba44=||do
 	end
 	objSetScript(1, _0abaca)
 	setScreenLocked(false)
-	mapFlagSet(86, true)
-	mapFlagSet(449, true)
-	mapFlagSet(450, true)
+	eventFlagSet(86, true)
+	eventFlagSet(449, true)
+	eventFlagSet(450, true)
 	return _0abaca()
 end
 
@@ -155,7 +155,7 @@ end
 map.npc[2] = require 'ff6.event.232'.npc![1]
 
 map.touch[0]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog"Read the score?\n[PROMPT] (Yes)\n[PROMPT] (No)"
 	return callForDialogResult(
 		||do
@@ -166,7 +166,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(86) or mapFlagGet(87) then return end
+	if not eventFlagGet(86) or eventFlagGet(87) then return end
 	fadeOutSong(16)
 	fadeOut()
 	sleep(16/4)
@@ -508,13 +508,13 @@ map.npc[0]=||do
 	dialog"I owe you one, so I'm gonna jam up your opera!\n[TAB 21]Ultros[END]"
 	objSetVisible(16, false)
 	dialog"[LOCKE]: Uh oh…\nBetter tell the Impresario!"
-	mapFlagSet(837, false)
-	mapFlagSet(88, true)
+	eventFlagSet(837, false)
+	eventFlagSet(88, true)
 end
 
 map.start=||do
 	spcInterrupt(0x601081)
-	if not mapFlagGet(85) or mapFlagGet(86) then return end
+	if not eventFlagGet(85) or eventFlagGet(86) then return end
 	objSetScript(6, _0aba44)
 	objSetVisible(6, true)
 	objScript{objIndex=6, block=true, cb=|objIndex|do

@@ -33,8 +33,8 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	mapFlagSet(1290, false)
-	if not mapFlagGet(400) then return end
+	eventFlagSet(1290, false)
+	if not eventFlagGet(400) then return end
 	SetPartyForCharFlag()
 	partySetChars(0, 1, 7, 255)
 	sortObjects()
@@ -53,8 +53,8 @@ map.touch[0]=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"[LOCKE]: Try to avoid the flames.\n[TERRA]: Easier said than done.[CLEAR][STRAGO]: Hurry!\nWe have to find [RELM]!"
-	mapFlagSet(400, false)
-	mapFlagSet(143, true)
+	eventFlagSet(400, false)
+	eventFlagSet(143, true)
 	objScript{objIndex=1, cb=|objIndex|do
 		objMoveDiag(objIndex, 2)
 	end}
@@ -66,7 +66,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	mapFlagSet(1290, true)
+	eventFlagSet(1290, true)
 	objSetSolid(49, false)
 	dialog("Huh!? [SLEEP 2][KEYPRESS][END]", {async=true,bottomOfScreen=true})
 	playSound(137)
@@ -167,7 +167,7 @@ map.touch[1]=||do
 	objSetSolid(22, true)
 	objSetSolid(49, true)
 	fadeIn()
-	mapFlagSet(1290, false)
+	eventFlagSet(1290, false)
 end
 
 map.npc[0]=||do
@@ -287,7 +287,7 @@ map.touch[2]=||do
 	objSetVisible(24, false)
 	deleteObj(24)
 	fadeIn()
-	mapFlagSet(144, true)
+	eventFlagSet(144, true)
 	objScript{objIndex=7, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 2)
@@ -490,7 +490,7 @@ map.touch[2]=||do
 	sleep(10/4)
 	shakeScreen(248)
 	waitForFade()
-	mapFlagSet(1378, true)
+	eventFlagSet(1378, true)
 	createObj(29)
 	sortObjects()
 	objSetVisible(29, true)
@@ -747,10 +747,10 @@ map.touch[2]=||do
 	playSound(133)
 	fadeOut(5)
 	waitForFade()
-	mapFlagSet(1287, false)
-	mapFlagSet(1286, false)
-	mapFlagSet(1302, true)
-	mapFlagSet(1290, true)
+	eventFlagSet(1287, false)
+	eventFlagSet(1286, false)
+	eventFlagSet(1302, true)
+	eventFlagSet(1290, true)
 	setScreenLocked(false)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 51, 34)
@@ -1117,14 +1117,14 @@ map.touch[2]=||do
 	_0acfbd()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	mapFlagSet(1305, true)
-	mapFlagSet(1288, false)
-	mapFlagSet(1302, false)
-	mapFlagSet(1290, false)
-	mapFlagSet(1527, false)
-	mapFlagSet(1306, true)
-	mapFlagSet(145, true)
-	mapFlagSet(152, true)
+	eventFlagSet(1305, true)
+	eventFlagSet(1288, false)
+	eventFlagSet(1302, false)
+	eventFlagSet(1290, false)
+	eventFlagSet(1527, false)
+	eventFlagSet(1306, true)
+	eventFlagSet(145, true)
+	eventFlagSet(152, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}

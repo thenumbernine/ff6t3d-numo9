@@ -19,7 +19,7 @@ map.touch[0] = commonEvents!.SavePoint
 
 -- map9 only
 local _0aadd5=||do
-	if not mapFlagGet(811) then return end
+	if not eventFlagGet(811) then return end
 	objSetVisible(18, false)
 	objSetVisible(19, false)
 	objSetVisible(20, false)
@@ -29,7 +29,7 @@ end
 
 -- map9 only
 local _0aade5=||do
-	if not mapFlagGet(810) then return end
+	if not eventFlagGet(810) then return end
 	objSetVisible(17, false)
 	objSetVisible(49, false)
 	sortObjects()
@@ -37,7 +37,7 @@ end
 
 -- map9 only
 local _0aadc9=||do
-	if not mapFlagGet(809) then return end
+	if not eventFlagGet(809) then return end
 	objSetVisible(16, false)
 	objSetVisible(49, false)
 	sortObjects()
@@ -45,19 +45,19 @@ end
 
 map.npc[0]=||do
 	setParentMap{mapIndex=0, dir=1, pos={85, 112}}
-	mapFlagSet(771, false)
-	mapFlagSet(889, false)
-	mapFlagSet(780, true)
-	mapFlagSet(792, true)
-	mapFlagSet(793, true)
-	mapFlagSet(864, true)
-	mapFlagSet(795, true)
-	mapFlagSet(775, true)
-	mapFlagSet(778, false)
-	mapFlagSet(856, false)
-	mapFlagSet(261, true)
+	eventFlagSet(771, false)
+	eventFlagSet(889, false)
+	eventFlagSet(780, true)
+	eventFlagSet(792, true)
+	eventFlagSet(793, true)
+	eventFlagSet(864, true)
+	eventFlagSet(795, true)
+	eventFlagSet(775, true)
+	eventFlagSet(778, false)
+	eventFlagSet(856, false)
+	eventFlagSet(261, true)
 	playSong(29)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	objSetVisible(13, false)
 	objSetVisible(21, false)
 	_0aadd5()
@@ -282,7 +282,7 @@ map.npc[1]=||do
 	objIncMP(5, math.huge)
 	partySetChars(5, 255, 255, 255)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	setMap{mapIndex=0, dir=2, pos={0xa1, 0x24}, async=true}
 	endScript()
 end

@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Opera House: Castle
 
 map.npc[3]=||do
-	if mapFlagGet(498) then
+	if eventFlagGet(498) then
 		dialog("DRACO: Ha, ha, ha…", {hideBG=true})
 		for i=1,31 do
 			changeSpritePalette{func=1, color=7, intensity=3, 48, 79}
@@ -21,7 +21,7 @@ map.npc[3]=||do
 			changeSpritePalette{func=3, color=7, intensity=3, 48, 79}
 		end
 		objSetSolid(6, true)
-	elseif mapFlagGet(497) then
+	elseif eventFlagGet(497) then
 		objScript{objIndex=19, cb=|objIndex|do
 			objMoveDiag(objIndex, 6)
 			objSetDir(objIndex, 0)
@@ -33,8 +33,8 @@ map.npc[3]=||do
 		end}
 		setUserControl(true)
 		objWaitFor(19)
-		mapFlagSet(498, true)
-	elseif mapFlagGet(496) then
+		eventFlagSet(498, true)
+	elseif eventFlagGet(496) then
 		objScript{objIndex=19, cb=|objIndex|do
 			objMoveDiag(objIndex, 10)
 			objSetDir(objIndex, 2)
@@ -44,7 +44,7 @@ map.npc[3]=||do
 		end}
 		setUserControl(true)
 		objWaitFor(19)
-		mapFlagSet(497, true)
+		eventFlagSet(497, true)
 	else
 		dialog("DRACO: Come, Maria!\nFollow my lead…", {hideBG=true})
 		objScript{objIndex=19, cb=|objIndex|do
@@ -60,12 +60,12 @@ map.npc[3]=||do
 		end}
 		setUserControl(true)
 		objWaitFor(19)
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(87) then return end
+	if not eventFlagGet(87) then return end
 	stopTimer(0)
 	setScreenLocked(true)
 	objScript{objIndex=48, cb=|objIndex|do
@@ -162,7 +162,7 @@ map.touch[0]=||do
 	fadeOut()
 	waitForFade()
 	objWaitFor(48)
-	mapFlagSet(837, true)
+	eventFlagSet(837, true)
 	setMap{mapIndex=238, zUpper=true, dir=3, pos={0x62, 0x07}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, true)
 	fadeIn()
@@ -170,10 +170,10 @@ map.touch[0]=||do
 	sleep(6/4)
 	dialog"[LOCKE]: Well done, [CELES]."
 	setUserControl(true)
-	mapFlagSet(838, false)
-	mapFlagSet(273, true)
-	mapFlagSet(449, false)
-	mapFlagSet(450, false)
+	eventFlagSet(838, false)
+	eventFlagSet(273, true)
+	eventFlagSet(449, false)
+	eventFlagSet(450, false)
 end
 
 map.npc[0]=||do
@@ -181,7 +181,7 @@ map.npc[0]=||do
 		objSetPos(objIndex, 17, 31)
 	end}
 	sortObjects()
-	mapFlagSet(87, true)
+	eventFlagSet(87, true)
 end
 
 return map

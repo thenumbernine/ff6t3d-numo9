@@ -17,7 +17,7 @@ local Return = commonEvents!.Return
 
 -- called by map156
 local _0bbfa5=||do
-	mapFlagSet(60, true)
+	eventFlagSet(60, true)
 	setScreenLocked(true)
 	SetPartyForCharFlag()
 	objScript{objIndex=3, cb=|objIndex|do
@@ -76,7 +76,7 @@ local _0bbfa5=||do
 				changeLayerPriority(0)
 			end}
 			charSetParty(3, 0)
-			mapFlagSet(755, false)
+			eventFlagSet(755, false)
 			objSetVisible(3, false)
 			deleteObj(3)
 			sortObjects()
@@ -103,8 +103,8 @@ local _0bbfa5=||do
 end
 
 map.touch[4]=map.touch[5]:=map.touch[6]:=||do
-	if mapFlagGet(60) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(60) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 2)
@@ -112,8 +112,8 @@ map.touch[4]=map.touch[5]:=map.touch[6]:=||do
 	_0bbfa5()
 end
 map.touch[7]=||do
-	if mapFlagGet(60) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(60) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -124,8 +124,8 @@ map.touch[7]=||do
 end
 
 map.touch[8]=||do
-	if mapFlagGet(60) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(60) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -135,8 +135,8 @@ map.touch[8]=||do
 	_0bbfa5()
 end
 map.touch[9]=||do
-	if mapFlagGet(60) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(60) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -146,8 +146,8 @@ map.touch[9]=||do
 	_0bbfa5()
 end
 map.touch[10]=||do
-	if mapFlagGet(60) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(60) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -157,8 +157,8 @@ map.touch[10]=||do
 	_0bbfa5()
 end
 map.touch[11]=||do
-	if mapFlagGet(60) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(60) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -168,8 +168,8 @@ map.touch[11]=||do
 	_0bbfa5()
 end
 map.touch[3]=||do
-	if mapFlagGet(60) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(60) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 2)
@@ -180,8 +180,8 @@ map.touch[3]=||do
 end
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if mapFlagGet(497) then return end
-	mapFlagSet(497, true)
+	if eventFlagGet(497) then return end
+	eventFlagSet(497, true)
 	objScript{objIndex=51, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -193,13 +193,13 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	end}
 end
 map.touch[12]=map.touch[13]:=map.touch[14]:=map.touch[15]:=map.touch[16]:=map.touch[17]:=map.touch[18]:=||do
-	if not mapFlagGet(432) then return end
-	if mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if not eventFlagGet(432) then return end
+	if eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	dialog("Jump?\n[PROMPT](Why not?)\n[PROMPT](You crazy?)", {bottomOfScreen=true})
 	return callForDialogResult(
 		||do
-			mapFlagSet(443, true)
+			eventFlagSet(443, true)
 			sleep(3/4)
 			objScript{objIndex=49, cb=|objIndex|do
 				objSetSpeed(objIndex, 1)
@@ -241,7 +241,7 @@ map.touch[12]=map.touch[13]:=map.touch[14]:=map.touch[15]:=map.touch[16]:=map.to
 			fadeOutSong(15)
 			waitForSPC(3)
 			sleep(6/4)
-			if mapFlagGet(63) then
+			if eventFlagGet(63) then
 				--_0bc1fb
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objEnableAnimation(objIndex)
@@ -251,13 +251,13 @@ map.touch[12]=map.touch[13]:=map.touch[14]:=map.touch[15]:=map.touch[16]:=map.to
 				return
 			end
 			playSong(0)
-			mapFlagSet(460, true)
+			eventFlagSet(460, true)
 			_0acfbd()
 			eventBattle{eventBattleOptionsIndex=18, background=63}
 			PostBattle()
-			mapFlagSet(1292, true)
+			eventFlagSet(1292, true)
 			setMap{mapIndex=159, dir=2, pos={0x0f, 0x00}, noFadeIn=true, async=true}
-			mapFlagSet(460, false)
+			eventFlagSet(460, false)
 			_0b6a37()
 			sleep(10/4)
 			playSong(58)
@@ -366,7 +366,7 @@ map.touch[12]=map.touch[13]:=map.touch[14]:=map.touch[15]:=map.touch[16]:=map.to
 			objScript{objIndex=16, block=true, cb=|objIndex|do
 				objAction(objIndex, 12, false)
 			end}
-			mapFlagSet(460, true)
+			eventFlagSet(460, true)
 			sleep(6/4)
 			objScript{objIndex=16, block=true, cb=|objIndex|do
 				objAction(objIndex, 34, false)
@@ -393,7 +393,7 @@ map.touch[12]=map.touch[13]:=map.touch[14]:=map.touch[15]:=map.touch[16]:=map.to
 			objSetSprite(11, 11)
 			objSetPal(11, 3)
 			charSetParty(11, 0)
-			mapFlagSet(747, true)
+			eventFlagSet(747, true)
 			charSetName(11, 11)
 			charNameChange(11)
 			objStatusAnd(11, 0x4008)
@@ -458,11 +458,11 @@ map.touch[12]=map.touch[13]:=map.touch[14]:=map.touch[15]:=map.touch[16]:=map.to
 			end}
 			objSetVisible(16, false)
 			sortObjects()
-			mapFlagSet(460, false)
-			mapFlagSet(63, true)
+			eventFlagSet(460, false)
+			eventFlagSet(63, true)
 			setScreenLocked(false)
 			setUserControl(true)
-			mapFlagSet(1292, false)
+			eventFlagSet(1292, false)
 		end,
 		assert(Return)
 	)

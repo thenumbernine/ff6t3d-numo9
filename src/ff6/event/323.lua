@@ -9,12 +9,12 @@ local AlbrookStat = require 'ff6.event.albrook'!.Start
 
 map.start=||do
 	AlbrookStart()
-	if not mapFlagGet(164) and mapFlagGet(158) then
+	if not eventFlagGet(164) and eventFlagGet(158) then
 		for i=1,6 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
 		end
 	end
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=22, cb=|objIndex|do
 		repeat
 			objSetSpeed(objIndex, 2)
@@ -28,9 +28,9 @@ map.start=||do
 end
 
 map.npc[6]=||do
-	if mapFlagGet(158) then
+	if eventFlagGet(158) then
 		dialog"How could an island float in the sky?!"
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		dialog"Business is picking up in the port! Maybe economy will make a recovery!"
 	else
 		dialog"This is Albrook, the occupied city…"
@@ -38,9 +38,9 @@ map.npc[6]=||do
 end
 
 map.npc[7]=||do
-	if mapFlagGet(158) then
+	if eventFlagGet(158) then
 		dialog"People're disappearing,\nislands are flying…\nI have a bad feeling about this…"
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		dialog"I heard some Espers flew outta the mountains near the base and thrashed the troopers there!"
 	else
 		dialog"They say there's something valuable to the east…\nThe Empire built a base there, and no one may enter."
@@ -48,9 +48,9 @@ map.npc[7]=||do
 end
 
 map.npc[8]=||do
-	if mapFlagGet(158) then
+	if eventFlagGet(158) then
 		dialog"Yeah, thanks to that flying island, this town was shrouded in darkness!"
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		dialog"And they're such TIGHTWADS!\nThey're raking in the cash!"
 	else
 		dialog"We have to bribe the troopers to do business here."
@@ -62,7 +62,7 @@ map.npc[9]=||do
 end
 
 map.npc[10]=||do
-	if mapFlagGet(105) then
+	if eventFlagGet(105) then
 		dialog"Some strange guy's tryin' to sell glowing stones…\nWhen I wouldn't take one, he said he was going to Tzen."
 	else
 		dialog"You'll find some good weapons and items in Tzen and Maranda."
@@ -77,7 +77,7 @@ map.npc[5]=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"Look out if you're caught working with the Returners."
 	else
 		dialog"The Empire strings up anyone who opposes it."
@@ -85,7 +85,7 @@ map.npc[0]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"Now maybe we can get on with our lives."
 	else
 		dialog"3 cheers for the Empire!"
@@ -93,7 +93,7 @@ map.npc[1]=||do
 end
 
 map.npc[3]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"I heard that Espers attacked the Empire."
 	else
 		dialog"You're in the way! Git!"
@@ -101,7 +101,7 @@ map.npc[3]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"All's well!"
 	else
 		dialog"Everything belongs to the Empire!"
@@ -109,7 +109,7 @@ map.npc[2]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"Wouldn't want to be in their shoes, though!"
 	else
 		dialog"Mess with the Empire and…!"
@@ -117,7 +117,7 @@ map.npc[4]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(125) then return end
+	if eventFlagGet(125) then return end
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}
@@ -159,7 +159,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(125) then return end
+	if eventFlagGet(125) then return end
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}

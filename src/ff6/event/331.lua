@@ -60,7 +60,7 @@ map.npc[0]=||do
 	createObj(17)
 	sortObjects()
 	objSetVisible(16, false)
-	mapFlagSet(1725, false)
+	eventFlagSet(1725, false)
 	fadeIn()
 	waitForFade()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -73,7 +73,7 @@ map.npc[0]=||do
 	sleep(1/2)
 	_0c9ad5()	-- common
 	objSetVisible(17, true)
-	mapFlagSet(1726, true)
+	eventFlagSet(1726, true)
 	setUserControl(true)
 end
 

@@ -18,17 +18,17 @@ map.start=||do
 end
 
 map.touch[2]=||do
-	if mapFlagGet(735) then return end
+	if eventFlagGet(735) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then return map.touch[1]() end
+	if not eventFlagGet(559) then return map.touch[1]() end
 end
 
 map.touch[0]=||do
-	if mapFlagGet(735) then return end
+	if eventFlagGet(735) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 1)
@@ -38,7 +38,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(735) then return end
+	if eventFlagGet(735) then return end
 	SetPartyForCharFlag()
 	PartySetNotSolid()
 	objScript{objIndex=50, cb=|objIndex|do
@@ -325,7 +325,7 @@ map.touch[1]=||do
 	sleep(1)
 	fadeOut(8)
 	waitForFade()
-	mapFlagSet(1691, true)
+	eventFlagSet(1691, true)
 	setMap{mapIndex=406, dir=0, pos={0x34, 0x2b}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeInSong(72, 0, true)
 	objSetVisible(49, false)
@@ -407,7 +407,7 @@ map.touch[1]=||do
 	dialog"A city, ruined during the War of the Magi…"
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(1691, true)
+	eventFlagSet(1691, true)
 	setMap{mapIndex=406, dir=0, pos={0x22, 0x0e}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeInSong(72, 0, true)
 	objSetVisible(49, false)
@@ -684,7 +684,7 @@ map.touch[1]=||do
 	fadeOutSong(128)
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(1691, false)
+	eventFlagSet(1691, false)
 	setMap{mapIndex=407, dir=0, pos={0x10, 0x1e}, noFadeIn=true, useStartEvent=true, async=true}
 	shakeScreen(244)
 	objSetVisible(49, true)
@@ -730,9 +730,9 @@ map.touch[1]=||do
 		sleep(1/15)
 		objSetDir(objIndex, 0)
 	end}
-	mapFlagSet(735, true)
-	mapFlagSet(1696, true)
-	mapFlagSet(1697, true)
+	eventFlagSet(735, true)
+	eventFlagSet(1696, true)
+	eventFlagSet(1697, true)
 	setUserControl(true)
 end
 

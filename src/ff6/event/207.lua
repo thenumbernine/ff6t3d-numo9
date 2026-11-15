@@ -23,18 +23,18 @@ local _0b49ab=||do
 	refreshMapLayerChanges()
 
 	--_0b4768
-	mapFlagSet(1173, false)
+	eventFlagSet(1173, false)
 	deleteObj(19)
 	objSetVisible(19, false)
 
 	--_0b474c
-	mapFlagSet(1172, true)
+	eventFlagSet(1172, true)
 	createObj(18)
 	objSetVisible(18, true)
 
 	playSound(152)
-	mapFlagSet(509, true)
-	mapFlagSet(508, false)
+	eventFlagSet(509, true)
+	eventFlagSet(508, false)
 	startTimer{duration=160, timerIndex=2, cb=0x0b49cf}
 end
 timerAddrs[0x0b49ab] = assert(_0b49ab)
@@ -46,18 +46,18 @@ local _0b4987=||do
 	refreshMapLayerChanges()
 
 	--_0b4761
-	mapFlagSet(1172, false)
+	eventFlagSet(1172, false)
 	deleteObj(18)
 	objSetVisible(18, false)
 
 	--_0b475a
-	mapFlagSet(1174, true)
+	eventFlagSet(1174, true)
 	createObj(20)
 	objSetVisible(20, true)
 
 	playSound(152)
-	mapFlagSet(508, true)
-	mapFlagSet(510, false)
+	eventFlagSet(508, true)
+	eventFlagSet(510, false)
 	startTimer{duration=160, timerIndex=1, cb=0x0b49ab}
 end
 timerAddrs[0x0b4987] = assert(_0b4987)
@@ -69,18 +69,18 @@ local _0b49cf=||do
 	refreshMapLayerChanges()
 
 	--_0b476f
-	mapFlagSet(1174, false)
+	eventFlagSet(1174, false)
 	deleteObj(20)
 	objSetVisible(20, false)
 
 	--_0b4753
-	mapFlagSet(1173, true)
+	eventFlagSet(1173, true)
 	createObj(19)
 	objSetVisible(19, true)
 
 	playSound(152)
-	mapFlagSet(510, true)
-	mapFlagSet(509, false)
+	eventFlagSet(510, true)
+	eventFlagSet(509, false)
 	startTimer{duration=160, timerIndex=3, cb=0x0b4987}
 end
 timerAddrs[0x0b49cf] = assert(_0b49cf)
@@ -90,47 +90,47 @@ map.start=||do
 	objSetVisible(16, true)
 	sortObjects()
 	-- really goto's the next line ...
-	--if mapFlagGet(579) or mapFlagGet(595) then end
-	mapFlagSet(1160, true)
-	if not mapFlagGet(595) then
+	--if eventFlagGet(579) or eventFlagGet(595) then end
+	eventFlagSet(1160, true)
+	if not eventFlagGet(595) then
 		changeBackgroundPalette{func=7, color=7, intensity=3}
 		changeSpritePalette{func=7, color=7, intensity=3}
 		_0b4928()
-		mapFlagSet(1159, true)
-		mapFlagSet(1167, true)
-		mapFlagSet(1168, true)
-		mapFlagSet(1169, true)
+		eventFlagSet(1159, true)
+		eventFlagSet(1167, true)
+		eventFlagSet(1168, true)
+		eventFlagSet(1169, true)
 	end
-	if mapFlagGet(588) then
+	if eventFlagGet(588) then
 		--_0b4920
 		changeBackgroundPalette{func=7, color=7, intensity=3}
 		for i=1,5 do
 			changeBackgroundPalette{func=4, color=6, intensity=3}
 		end
 	end
-	if mapFlagGet(596) then
+	if eventFlagGet(596) then
 		--_0b4c1d
 		setMapLayer{layer=1, x=75, y=47, w=3, h=5, data={223, 52, 220, 239, 145, 236, 239, 242, 236, 239, 5, 236, 108, 21, 104}}
 		setMapLayer{layer=2, x=75, y=47, w=3, h=5, data={0, 0, 0, 249, 0, 0, 249, 249, 0, 249, 188, 249, 138, 218, 138}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(508) then
+	if eventFlagGet(508) then
 		_0b4987()
 	end
-	if mapFlagGet(509) then
+	if eventFlagGet(509) then
 		_0b49ab()
 	end
-	if mapFlagGet(510) then
+	if eventFlagGet(510) then
 		_0b49cf()
 	end
-	if not mapFlagGet(508)
-	and not mapFlagGet(509)
-	and not mapFlagGet(510)
+	if not eventFlagGet(508)
+	and not eventFlagGet(509)
+	and not eventFlagGet(510)
 	then
 		_0b2caa()
 	end
-	if not mapFlagGet(438) then
-		if not mapFlagGet(601) then
+	if not eventFlagGet(438) then
+		if not eventFlagGet(601) then
 			objScript{objIndex=22, cb=|objIndex|do
 				objSetSpeed(objIndex, 0)
 				repeat
@@ -141,7 +141,7 @@ map.start=||do
 				until false
 			end}
 		end
-		if not mapFlagGet(602) then
+		if not eventFlagGet(602) then
 			objScript{objIndex=23, cb=|objIndex|do
 				objSetSpeed(objIndex, 0)
 				repeat
@@ -152,7 +152,7 @@ map.start=||do
 				until false
 			end}
 		end
-		if not mapFlagGet(603) then
+		if not eventFlagGet(603) then
 			objScript{objIndex=24, cb=|objIndex|do
 				objSetSpeed(objIndex, 0)
 				repeat
@@ -163,7 +163,7 @@ map.start=||do
 				until false
 			end}
 		end
-		if not mapFlagGet(604) then
+		if not eventFlagGet(604) then
 			objScript{objIndex=25, cb=|objIndex|do
 				objSetSpeed(objIndex, 0)
 				repeat
@@ -181,17 +181,17 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(595) or mapFlagGet(437) then return end
-	if not (mapFlagGet(508) or mapFlagGet(509) or mapFlagGet(510))
-	or mapFlagGet(374)
+	if eventFlagGet(595) or eventFlagGet(437) then return end
+	if not (eventFlagGet(508) or eventFlagGet(509) or eventFlagGet(510))
+	or eventFlagGet(374)
 	then
 		startTimer{duration=1, timerIndex=0, cb=0x0b49ab}
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[8]=map.npc[10]:=||do
-	if mapFlagGet(600) then return end
+	if eventFlagGet(600) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		objAction(objIndex, 32, false)
@@ -227,7 +227,7 @@ map.touch[8]=map.npc[10]:=||do
 	end}
 	eventBattle{eventBattleOptionsIndex=151, background=63}
 	PostBattle()
-	mapFlagSet(600, true)
+	eventFlagSet(600, true)
 	objScript{objIndex=26, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 2, 1)
@@ -253,7 +253,7 @@ map.touch[8]=map.npc[10]:=||do
 end
 
 map.touch[9]=map.npc[6]:=||do
-	if mapFlagGet(601) then return end
+	if eventFlagGet(601) then return end
 	objSetSolid(22, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -269,7 +269,7 @@ map.touch[9]=map.npc[6]:=||do
 	end}
 	eventBattle{eventBattleOptionsIndex=151, background=63}
 	PostBattle()
-	mapFlagSet(1197, false)
+	eventFlagSet(1197, false)
 	deleteObj(22)
 	sortObjects()
 	objSetVisible(22, false)
@@ -281,12 +281,12 @@ map.touch[9]=map.npc[6]:=||do
 	setMapLayer{layer=1, x=73, y=54, w=1, h=1, data={18}, refresh=true}
 	giveGP(293)
 	dialog"\n[TAB 8]2000 GP inside![END]"
-	mapFlagSet(601, true)
+	eventFlagSet(601, true)
 	setUserControl(true)
 end
 
 map.touch[10]=map.npc[7]:=||do
-	if mapFlagGet(602) then return end
+	if eventFlagGet(602) then return end
 	objSetSolid(23, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -302,7 +302,7 @@ map.touch[10]=map.npc[7]:=||do
 	end}
 	eventBattle{eventBattleOptionsIndex=151, background=63}
 	PostBattle()
-	mapFlagSet(1198, false)
+	eventFlagSet(1198, false)
 	deleteObj(23)
 	sortObjects()
 	objSetVisible(23, false)
@@ -314,12 +314,12 @@ map.touch[10]=map.npc[7]:=||do
 	setMapLayer{layer=1, x=75, y=55, w=1, h=1, data={18}, refresh=true}
 	giveItem(232)
 	dialog"\n[TAB 8]Found Potion![END]"
-	mapFlagSet(602, true)
+	eventFlagSet(602, true)
 	setUserControl(true)
 end
 
 map.touch[11]=map.npc[8]:=||do
-	if mapFlagGet(603) then return end
+	if eventFlagGet(603) then return end
 	objSetSolid(24, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -335,7 +335,7 @@ map.touch[11]=map.npc[8]:=||do
 	end}
 	eventBattle{eventBattleOptionsIndex=151, background=63}
 	PostBattle()
-	mapFlagSet(1199, false)
+	eventFlagSet(1199, false)
 	deleteObj(24)
 	sortObjects()
 	objSetVisible(24, false)
@@ -347,12 +347,12 @@ map.touch[11]=map.npc[8]:=||do
 	setMapLayer{layer=1, x=77, y=54, w=1, h=1, data={18}, refresh=true}
 	giveItem(235)
 	dialog"\n[TAB 8]Found Ether![END]"
-	mapFlagSet(603, true)
+	eventFlagSet(603, true)
 	setUserControl(true)
 end
 
 map.touch[12]=map.npc[9]:=||do
-	if mapFlagGet(604) then return end
+	if eventFlagGet(604) then return end
 	objSetSolid(25, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -368,7 +368,7 @@ map.touch[12]=map.npc[9]:=||do
 	end}
 	eventBattle{eventBattleOptionsIndex=151, background=63}
 	PostBattle()
-	mapFlagSet(1200, false)
+	eventFlagSet(1200, false)
 	deleteObj(25)
 	sortObjects()
 	objSetVisible(25, false)
@@ -380,7 +380,7 @@ map.touch[12]=map.npc[9]:=||do
 	setMapLayer{layer=1, x=79, y=55, w=1, h=1, data={18}, refresh=true}
 	giveItem(244)
 	dialog"\n[TAB 8]Found Remedy![END]"
-	mapFlagSet(604, true)
+	eventFlagSet(604, true)
 	setUserControl(true)
 end
 
@@ -409,7 +409,7 @@ map.touch[1]=map.touch[2]:=||do
 end
 
 map.touch[3]=||do
-	mapFlagSet(588, true)
+	eventFlagSet(588, true)
 	setMap{mapIndex=207, dir=2, pos={0x47, 0x31}, noFadeIn=true, useStartEvent=true}
 	objSetVisible(49, false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -464,8 +464,8 @@ map.touch[4]=||do
 end
 
 map.touch[6]=||do
-	if mapFlagGet(596) then return end
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if eventFlagGet(596) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	flashScreenColor(32)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -480,7 +480,7 @@ map.touch[6]=||do
 	refreshMapLayerChanges()
 	playSound(45)
 	fadeIn()
-	mapFlagSet(596, true)
+	eventFlagSet(596, true)
 end
 
 map.touch[7]=||do

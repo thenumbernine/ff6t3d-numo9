@@ -46,11 +46,11 @@ battleFlagGet = gameState!.battleFlagGet
 setMap = gameState!.setMap
 getWalkSpeedFromFF6 = gameState!.getWalkSpeedFromFF6
 getDirFromFF6 = gameState!.getDirFromFF6
-mapFlagIndex = gameState!.mapFlagIndex
-mapFlagGet = gameState!.mapFlagGet
+eventFlagIndex = gameState!.eventFlagIndex
+eventFlagGet = gameState!.eventFlagGet
 
 -- event-cmds, world-cmds, vehicle-cmds
-mapFlagSet = gameState!.mapFlagSet
+eventFlagSet = gameState!.eventFlagSet
 
 
 --[[
@@ -66,14 +66,14 @@ eventVars = range(0,7):mapi(|i| (0, i)):setmetatable(nil)
 eventVarCmp = |value, cmp|do
 print('eventVarCmp', value, cmp)
 	for i=0,15 do
-		mapFlagSet(mapFlagIndex.charSwitchFlags+i, false, true)
+		eventFlagSet(eventFlagIndex.charSwitchFlags+i, false, true)
 	end
 	if value > cmp then
-		mapFlagSet(mapFlagIndex.charSwitchFlags+1, true, true)
+		eventFlagSet(eventFlagIndex.charSwitchFlags+1, true, true)
 	elseif value < cmp then
-		mapFlagSet(mapFlagIndex.charSwitchFlags+2, true, true)
+		eventFlagSet(eventFlagIndex.charSwitchFlags+2, true, true)
 	else	-- equal
-		mapFlagSet(mapFlagIndex.charSwitchFlags+0, true, true)
+		eventFlagSet(eventFlagIndex.charSwitchFlags+0, true, true)
 	end
 end
 
@@ -135,7 +135,7 @@ charSwitch = |opts|do
 		local charIndex, cb = table.unpack(opt)
 		assert.ge(charIndex, 0)
 		assert.lt(charIndex, 16)	-- or do party indexes work?
-		if mapFlagGet(mapFlagIndex.charSwitchFlags+charIndex) then
+		if eventFlagGet(eventFlagIndex.charSwitchFlags+charIndex) then
 			return cb()
 		end
 	end
@@ -290,10 +290,10 @@ giveGP = |gp|do
 	gameState.client.gold += gp
 end
 takeGP = |gp|do
-	mapFlagSet(mapFlagIndex.notEnoughGP, false, true)
+	eventFlagSet(eventFlagIndex.notEnoughGP, false, true)
 	local client = gameState.client
 	if client.gold < gp then
-		mapFlagSet(mapFlagIndex.notEnoughGP, true, true)
+		eventFlagSet(eventFlagIndex.notEnoughGP, true, true)
 	else
 		client.gold -= gp
 	end
@@ -373,7 +373,7 @@ setCharSwitchFlags=|cond|do
 --print('setCharSwitchFlags', cond)
 	local client = gameState.client
 	for i=0,15 do
-		mapFlagSet(mapFlagIndex.charSwitchFlags+i, false, true)
+		eventFlagSet(eventFlagIndex.charSwitchFlags+i, false, true)
 	end
 	if cond == 0xde then
 		--0xde = all characters in the current active party.
@@ -382,7 +382,7 @@ setCharSwitchFlags=|cond|do
 		for _,ch in ipairs(client.army.ents) do
 			if ch then
 				local charIndex = client.ents:findi(ch)-1
-				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
+				eventFlagSet(eventFlagIndex.charSwitchFlags+charIndex, true, true)
 			end
 		end
 	elseif cond == 0xdf then
@@ -390,25 +390,25 @@ setCharSwitchFlags=|cond|do
 		for i=0,15 do
 			local ch = client.ents[1+i]
 			if not ch.scriptDeleted then
-				mapFlagSet(mapFlagIndex.charSwitchFlags+i, true, true)
+				eventFlagSet(eventFlagIndex.charSwitchFlags+i, true, true)
 			end
 		end
 	elseif cond == 0xe0 then
 	--0xe0 = all initialied characters (name, properties, etc)
 		for i=0,15 do
-			mapFlagSet(mapFlagIndex.charSwitchFlags+i, mapFlagGet(mapFlagIndex.charInitFlags+i), true)
+			eventFlagSet(eventFlagIndex.charSwitchFlags+i, eventFlagGet(eventFlagIndex.charInitFlags+i), true)
 		end
 	elseif cond == 0xe1 then
 	--0xe1 = all characters available in the party select screen
 		for i=0,15 do
-			mapFlagSet(mapFlagIndex.charSwitchFlags+i, mapFlagGet(mapFlagIndex.charAvailFlags+i), true)
+			eventFlagSet(eventFlagIndex.charSwitchFlags+i, eventFlagGet(eventFlagIndex.charAvailFlags+i), true)
 		end
 	elseif cond == 0xe2 then
 	--0xe2 = the topmost character in the party (/ leader)
 		for _,ch in ipairs(client.army.ents) do
 			if ch then
 				local charIndex = client.ents:findi(ch)-1
-				mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
+				eventFlagSet(eventFlagIndex.charSwitchFlags+charIndex, true, true)
 				break
 			end
 		end
@@ -418,7 +418,7 @@ setCharSwitchFlags=|cond|do
 			for _,ch in ipairs(client.armies[i].ents) do
 				if ch then
 					local charIndex = client.ents:findi(ch)-1
-					mapFlagSet(mapFlagIndex.charSwitchFlags+charIndex, true, true)
+					eventFlagSet(eventFlagIndex.charSwitchFlags+charIndex, true, true)
 				end
 			end
 		end
@@ -428,7 +428,7 @@ setCharSwitchFlags=|cond|do
 		-- and 708-719 are referenced after
 		-- party #1-3 flag #0-2
 		local armyIndex = client.armies:findi(client.army) or 0
-		mapFlagSet(mapFlagIndex.charSwitchFlags+armyIndex, true, true)
+		eventFlagSet(eventFlagIndex.charSwitchFlags+armyIndex, true, true)
 	else
 		error("setCharSwitchFlags unknown cond "..cond)
 	end
@@ -2158,7 +2158,7 @@ changeSpritePalette=|args| changePalette('sprite', args)
 eventThreads = {}
 
 -- returns true/false if any eventThreads are running
--- TODO can I now use mapFlagGet(mapFlagIndex.mapEventRunning)
+-- TODO can I now use eventFlagGet(eventFlagIndex.mapEventRunning)
 eventIsRunning = ||do
 	return not not next(eventThreads)
 end
@@ -2175,7 +2175,7 @@ run=|func|do
 		local th = coroutine.running()
 --print('begin eventEnv.run with #eventThreads==', #table.keys(eventThreads))
 		eventThreads[th] = true
-		if not mapFlagGet(mapFlagIndex.mapEventRunning) then
+		if not eventFlagGet(eventFlagIndex.mapEventRunning) then
 			-- if we're the first to enter event-script then rebuild our sortedObjs
 			gameState.rebuildSortedObjs()
 		end
@@ -2185,8 +2185,8 @@ run=|func|do
 		here force them all to catch up to the leader
 		--]]
 		-- technicality, idk that it is ever read in script...
-		-- but I don't want the mapFlagSet debug spam so I'll keep it disabled.
-		mapFlagSet(mapFlagIndex.mapEventRunning, true, true)
+		-- but I don't want the eventFlagSet debug spam so I'll keep it disabled.
+		eventFlagSet(eventFlagIndex.mapEventRunning, true, true)
 		scriptStopUserControl()	-- disables client, disables further touches ...
 
 		xpcall(func, |err| print(err..'\n'..traceback()))
@@ -2212,7 +2212,7 @@ run=|func|do
 			-- what about other scripts that test for battle-success after-battle?
 			--require 'ff6.event.common'!.PostBattle()
 
-			mapFlagSet(mapFlagIndex.mapEventRunning, false, true)
+			eventFlagSet(eventFlagIndex.mapEventRunning, false, true)
 
 			-- after-script reveal-all so we can watch follow-ents
 			for _,e in ipairs(gameState.client.army.ents) do

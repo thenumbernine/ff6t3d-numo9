@@ -19,7 +19,7 @@ map.start=||do
 	changeMapPalette(15, 0)
 	tintColors(7, 240, 255)
 	objEnableCollisionEvent(19, true)
-	if not mapFlagGet(734) then return end
+	if not eventFlagGet(734) then return end
 	setMapLayer{layer=1, x=31, y=47, w=5, h=5, data={156, 110, 74, 74, 48, 30, 72, 73, 79, 48, 42, 88, 89, 73, 48, 15, 104, 15, 106, 15, 15, 1, 1, 15, 106}}
 	setMapLayer{layer=2, x=31, y=46, w=4, h=4, data={218, 155, 218, 218, 218, 140, 140, 140, 195, 196, 72, 218, 140, 137, 72, 153}}
 	refreshMapLayerChanges()
@@ -35,7 +35,7 @@ map.npc[0]=map.npc[2]:=||do
 	end}
 	sleep(1/4)
 	objSetVisible(18, false)
-	mapFlagSet(1696, false)
+	eventFlagSet(1696, false)
 	sleep(1/4)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
@@ -44,7 +44,7 @@ map.npc[0]=map.npc[2]:=||do
 	dialog"A book,\nwith a gem-\nencrusted cover…\n“Queen's Diary”[CLEAR]I realize, now, that I am in love with Odin…\nThis…breaks every rule of our society.[CLEAR]But my heart longs for this noble, elegant man.\nHow could anyone blame me?[CLEAR]After the fighting is over I'm going to bare my soul to him…"
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(416) then return end
+	if not eventFlagGet(416) then return end
 	sleep(1/2)
 	SetPartyForCharFlag()
 	PartySetNotSolid()
@@ -94,7 +94,7 @@ map.npc[0]=map.npc[2]:=||do
 end
 map.npc[1]=||do
 	-- 200 must be set externally somewhere... not in script...
-	if not mapFlagGet(200) or mapFlagGet(733) then return end
+	if not eventFlagGet(200) or eventFlagGet(733) then return end
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -126,7 +126,7 @@ map.npc[1]=||do
 	takeEsper(65)
 	playSound(141)
 	giveEsper(66)
-	mapFlagSet(733, true)
+	eventFlagSet(733, true)
 	setUserControl(true)
 end
 
@@ -134,7 +134,7 @@ map.npc[3]=||do
 	eventBattle{eventBattleOptionsIndex=137, background=63}
 	PostBattle()
 	objSetVisible(19, false)
-	mapFlagSet(1697, false)
+	eventFlagSet(1697, false)
 	fadeIn()
 	waitForFade()
 	_0c1f9f()	-- common

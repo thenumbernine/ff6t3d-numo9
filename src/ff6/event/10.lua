@@ -12,12 +12,12 @@ local _0acfbd = commonEvents!._0acfbd
 local _0a5a42 = require 'ff6.event.floating-continent'!._0a5a42
 
 map.start=||do
-	if not mapFlagGet(166) then return end
+	if not eventFlagGet(166) then return end
 	objSetVisible(49, false)
 end
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if not mapFlagGet(496) then return end
+	if not eventFlagGet(496) then return end
 	objSetSolid(49, true)
 	-- 477: Ultros
 	eventBattle{eventBattleOptionsIndex=107, background=48}
@@ -35,7 +35,7 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 		objMove(objIndex, 2, 8)
 		changeLayerPriority(0)
 	end}
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	_0acfbd()
 	-- 459: Air Force, Laser Gun, MissileBay
 	eventBattle{eventBattleOptionsIndex=89, background=7}

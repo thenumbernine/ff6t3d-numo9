@@ -44,20 +44,20 @@ end
 
 map.start=||do
 	changeMapPalette(15, 16)
-	if mapFlagGet(113) then
+	if eventFlagGet(113) then
 		_0c12b1()
 		_0c12db()
 	end
-	if mapFlagGet(103) then
+	if eventFlagGet(103) then
 		_0c1275()
 		_0c1293()
 	end
-	if mapFlagGet(101) then
+	if eventFlagGet(101) then
 		setMapLayer{layer=1, x=36, y=7, w=1, h=3, data={69, 69, 69}}
 		setMapLayer{layer=2, x=36, y=9, w=1, h=1, data={17}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(102) then
+	if eventFlagGet(102) then
 		setMapLayer{layer=1, x=42, y=7, w=1, h=3, data={68, 68, 68}}
 		setMapLayer{layer=2, x=42, y=9, w=1, h=1, data={17}}
 		refreshMapLayerChanges()
@@ -65,57 +65,57 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(101) then return end
+	if eventFlagGet(101) then return end
 	setMapLayer{layer=1, x=36, y=7, w=1, h=3, data={69, 69, 69}}
 	setMapLayer{layer=2, x=36, y=9, w=1, h=1, data={17}}
 	refreshMapLayerChanges()
 	playSound(187)
-	mapFlagSet(101, true)
+	eventFlagSet(101, true)
 end
 
 map.touch[1]=||do
-	if mapFlagGet(102) then return end
+	if eventFlagGet(102) then return end
 	setMapLayer{layer=1, x=42, y=7, w=1, h=3, data={68, 68, 68}}
 	setMapLayer{layer=2, x=42, y=9, w=1, h=1, data={17}}
 	refreshMapLayerChanges()
 	playSound(187)
-	mapFlagSet(102, true)
+	eventFlagSet(102, true)
 end
 
 map.touch[2]=map.touch[3]:=map.touch[4]:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) and not mapFlagGet(709) then
+	if eventFlagGet(417) and not eventFlagGet(709) then
 		playSound(150)
-		mapFlagSet(709, true)
+		eventFlagSet(709, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(418) and not mapFlagGet(713) then
+	if eventFlagGet(418) and not eventFlagGet(713) then
 		playSound(150)
-		mapFlagSet(713, true)
+		eventFlagSet(713, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(419) and not mapFlagGet(717) then
+	if eventFlagGet(419) and not eventFlagGet(717) then
 		playSound(150)
-		mapFlagSet(717, true)
+		eventFlagSet(717, true)
 	end
 
 	--_0c15f8
-	if not mapFlagGet(709) or not mapFlagGet(713) or not mapFlagGet(717) then return end
-	if not mapFlagGet(103) then
+	if not eventFlagGet(709) or not eventFlagGet(713) or not eventFlagGet(717) then return end
+	if not eventFlagGet(103) then
 		_0c1275()
 		playSound(187)
 		sleep(1/4)
 		_0c1293()
 		playSound(187)
 		sleep(1/2)
-		mapFlagSet(103, true)
+		eventFlagSet(103, true)
 	end
-	if mapFlagGet(113) then
+	if eventFlagGet(113) then
 		--_0c1636
-		mapFlagSet(709, false)
-		mapFlagSet(713, false)
-		mapFlagSet(717, false)
-		if not mapFlagGet(208) then return end
+		eventFlagSet(709, false)
+		eventFlagSet(713, false)
+		eventFlagSet(717, false)
+		if not eventFlagGet(208) then return end
 		setMapLayer{layer=1, x=38, y=10, w=3, h=4, data={22, 23, 24, 38, 55, 40, 38, 55, 40, 54, 55, 56}}
 		setMapLayer{layer=2, x=38, y=10, w=3, h=4, data={17, 33, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0}}
 		refreshMapLayerChanges()
@@ -126,7 +126,7 @@ map.touch[2]=map.touch[3]:=map.touch[4]:=||do
 		refreshMapLayerChanges()
 		playSound(187)
 		sleep(1/2)
-		mapFlagSet(113, false)
+		eventFlagSet(113, false)
 		setUserControl(true)
 	else
 		_0c12b1()
@@ -135,16 +135,16 @@ map.touch[2]=map.touch[3]:=map.touch[4]:=||do
 		_0c12db()
 		playSound(187)
 		sleep(1/2)
-		mapFlagSet(113, true)
-		mapFlagSet(709, false)
-		mapFlagSet(713, false)
-		mapFlagSet(717, false)
+		eventFlagSet(113, true)
+		eventFlagSet(709, false)
+		eventFlagSet(713, false)
+		eventFlagSet(717, false)
 		setUserControl(true)
 	end
 end
 
 map.touch[5]=||do
-	if mapFlagGet(113) then
+	if eventFlagGet(113) then
 		setMap{mapIndex=337, dir=2, pos={0x08, 0x05}, useStartEvent=true}
 	else
 		setMap{mapIndex=337, dir=2, pos={0x08, 0x0c}, useStartEvent=true}
@@ -152,7 +152,7 @@ map.touch[5]=||do
 end
 
 map.touch[6]=||do
-	if mapFlagGet(114) then return end
+	if eventFlagGet(114) then return end
 	eventBattle{eventBattleOptionsIndex=98, background=63}
 	PostBattle()
 	createObj(22)
@@ -163,7 +163,7 @@ map.touch[6]=||do
 	objSetVisible(19, false)
 	objSetVisible(20, false)
 	objSetVisible(21, false)
-	mapFlagSet(1712, false)
+	eventFlagSet(1712, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objSetDir(objIndex, 0)
@@ -182,8 +182,8 @@ map.touch[6]=||do
 	sleep(1/2)
 	playSound(141)
 	objSetVisible(22, true)
-	mapFlagSet(1720, true)
-	mapFlagSet(114, true)
+	eventFlagSet(1720, true)
+	eventFlagSet(114, true)
 	_0c17df()
 	setUserControl(true)
 end

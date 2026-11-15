@@ -166,7 +166,7 @@ NPC{
 	wanderIdle = true,
 	walkSpeed = getWalkSpeedFromFF6(1),	-- 1 == slow
 	onAct = stopAndTurn(|ent, clientEnt, client|do
-		--if not gameState[mapFlagIndex_inWoR] then
+		--if not gameState[eventFlagIndex_inWoR] then
 		if false then
 			client:dialog[[
 This is a classroom for the beginner. Here we answer your questions about the world.

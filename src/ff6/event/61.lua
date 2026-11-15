@@ -9,10 +9,10 @@ local commonEvents = require 'ff6.event.common'
 local Return = commonEvents!.Return
 
 map.npc[0]=||do
-	if mapFlagGet(735) then	-- 735 = AncientCastle_Flashback
+	if eventFlagGet(735) then	-- 735 = AncientCastle_Flashback
 		--_0a681b
 		dialog"You found an ancient text at the library, right?"
-	elseif mapFlagGet(164) then	-- 164 = inWoR
+	elseif eventFlagGet(164) then	-- 164 = inWoR
 		--_0a6817
 		dialog"I know someone who deserves to be locked up in here!"
 	else
@@ -57,12 +57,12 @@ local _0a69ad=|objIndex|do	-- worldScript
 	figaroEmerge()
 	setMap{mapIndex=61, dir=0, zUpper=true, pos={6, 34}, setParentMap=true}
 
-	mapFlagSet(460, false)	-- 460 = songOverride
+	eventFlagSet(460, false)	-- 460 = songOverride
 
 	dialog"Next stop, South Figaro.\nWatch your step!"
 
-	mapFlagSet(262, true)	-- 262 = WoRFigaroCastleIsEast
-	mapFlagSet(697, true)	-- 697 = ?
+	eventFlagSet(262, true)	-- 262 = WoRFigaroCastleIsEast
+	eventFlagSet(697, true)	-- 697 = ?
 end
 
 -- called by map.npc[5]
@@ -85,12 +85,12 @@ local _0a6931=|objIndex|do	-- worldScript
 	figaroEmerge()
 	setMap{mapIndex=61, dir=0, zUpper=true, pos={6, 34}, setParentMap=true}
 
-	mapFlagSet(460, false)	-- 460 = songOverride
+	eventFlagSet(460, false)	-- 460 = songOverride
 
 	dialog"Next stop, Kohlingen!\nWatch your step!"
 
-	mapFlagSet(220, true)	-- 220 = WoRFigaroCastleIsWest
-	mapFlagSet(697, false)	-- 697 = ?
+	eventFlagSet(220, true)	-- 220 = WoRFigaroCastleIsWest
+	eventFlagSet(697, false)	-- 697 = ?
 end
 
 -- called by map.npc[5] & _0a694f (called by map.npc[5])
@@ -98,19 +98,19 @@ local _0a695e=||do
 	dialog"There's something odd about this stratum…[CLEAR]It's as if we've bumped into something…\n[PROMPT] (Continue journey)\n[PROMPT] (Stop and explore)"
 	return callForDialogResult(
 		||do
-			mapFlagSet(695, false)	-- 695 = ?
-			mapFlagSet(623, false)	-- 623 = ? stuck at ancient castle ?
-			mapFlagSet(919, false)	-- 919 = npc flag 151
-			mapFlagSet(460, true)	-- 460 = songOverride
+			eventFlagSet(695, false)	-- 695 = ?
+			eventFlagSet(623, false)	-- 623 = ? stuck at ancient castle ?
+			eventFlagSet(919, false)	-- 919 = npc flag 151
+			eventFlagSet(460, true)	-- 460 = songOverride
 
 			setMap{mapIndex=1, dir=0, pos={0x43, 0x47}}
 			worldScript{cb=|objIndex|do
 				objSetSpeed(objIndex, 1)
 				objSetVisible(objIndex, false)
-				if not mapFlagGet(697) then	-- 697 = ?
+				if not eventFlagGet(697) then	-- 697 = ?
 					return _0a69ad(objIndex)
 				end
-				if not mapFlagGet(295) then	-- 295 = disableWarp ... ?
+				if not eventFlagGet(295) then	-- 295 = disableWarp ... ?
 					return _0a6931(objIndex)
 				end
 				endScript()
@@ -126,27 +126,27 @@ local _0a694f=|objIndex|do	-- world script
 	-- ... but mind you, this call is in a worldScript() block and therefore worldScript env...
 	-- so TODO do I make an eventScript(...) block that reverts the env back to eventScript here?
 	-- ... only once you separate eventEnv from worldEnv from vehicleEnv from objEnv
-	mapFlagSet(460, false)	-- 460 = songOverride
-	mapFlagSet(695, true)	-- 695 = ?
-	mapFlagSet(623, true)	-- 623 = ? stuck at ancient castle ?
-	mapFlagSet(919, true)	-- 919 = npc flag 151
+	eventFlagSet(460, false)	-- 460 = songOverride
+	eventFlagSet(695, true)	-- 695 = ?
+	eventFlagSet(623, true)	-- 623 = ? stuck at ancient castle ?
+	eventFlagSet(919, true)	-- 919 = npc flag 151
 	sleep(1/2)
 	_0a695e()
 end
 
 map.npc[5]=||do
 	--_0a682f
-	if mapFlagGet(164) then	-- inWoR
+	if eventFlagGet(164) then	-- inWoR
 		--_0a68dc
-		if not mapFlagGet(198) then	-- 198 = WoRFigaroCastle_gotEdgar
+		if not eventFlagGet(198) then	-- 198 = WoRFigaroCastle_gotEdgar
 			dialog"I…it was awful…"
 			return
 		end
 		--_0a68e6
-		if mapFlagGet(623) then	-- 623 = ? stuck at ancient castle ?
+		if eventFlagGet(623) then	-- 623 = ? stuck at ancient castle ?
 			return _0a695e()
 		end
-		if not mapFlagGet(262) then	-- 262 = WoRFigaroCastleIsEast
+		if not eventFlagGet(262) then	-- 262 = WoRFigaroCastleIsEast
 			--_0a68fd
 			dialog"[PROMPT] (Go to Figaro?)\n[PROMPT] (Stop?)"
 			return callForDialogResult(
@@ -155,8 +155,8 @@ map.npc[5]=||do
 						objMove(objIndex, 0, 3)
 					end}
 					dialog("Urgggh!", {bottomOfScreen=true})
-					mapFlagSet(220, false)	-- 220 = WoRFigaroCastleIsWest
-					mapFlagSet(460, true)	-- 460 = songOverride
+					eventFlagSet(220, false)	-- 220 = WoRFigaroCastleIsWest
+					eventFlagSet(460, true)	-- 460 = songOverride
 					setMap{mapIndex=1, dir=0, pos={0x35, 0x3a}}
 					worldScript{cb=|objIndex|do
 						objSetSpeed(objIndex, 1)
@@ -167,7 +167,7 @@ map.npc[5]=||do
 						objMoveDiag(objIndex, 1)
 						objMoveDiag(objIndex, 1)
 						objMoveDiag(objIndex, 1)
-						if mapFlagGet(205) then	-- 205 = DarylsTomb_GotFalcon
+						if eventFlagGet(205) then	-- 205 = DarylsTomb_GotFalcon
 							return _0a694f(objIndex)
 						end
 						objMoveDiag(objIndex, 1)
@@ -191,8 +191,8 @@ map.npc[5]=||do
 						objMove(objIndex, 0, 3)
 					end}
 					dialog("Urgggh!", {bottomOfScreen=true})
-					mapFlagSet(262, false)	-- 262 = WoRFigaroCastleIsEast
-					mapFlagSet(460, true)	-- 460 = songOverride
+					eventFlagSet(262, false)	-- 262 = WoRFigaroCastleIsEast
+					eventFlagSet(460, true)	-- 460 = songOverride
 					setMap{mapIndex=1, dir=0, pos={0x51, 0x55}}
 					worldScript{cb=|objIndex|do
 						objSetSpeed(objIndex, 1)
@@ -203,7 +203,7 @@ map.npc[5]=||do
 						objMoveDiag(objIndex, 3)
 						objMoveDiag(objIndex, 3)
 						objMoveDiag(objIndex, 3)
-						if mapFlagGet(205) then	-- 205 = DarylsTomb_GotFalcon
+						if eventFlagGet(205) then	-- 205 = DarylsTomb_GotFalcon
 							return _0a694f(objIndex)
 						end
 						objMoveDiag(objIndex, 3)
@@ -222,12 +222,12 @@ map.npc[5]=||do
 				assert(Return)
 			)
 		end
-	elseif not mapFlagGet(72) then	-- FigaroCastle_gotEdgar
+	elseif not eventFlagGet(72) then	-- FigaroCastle_gotEdgar
 		--_0a68d8
 		dialog"Beyond is the Figaro Castle Engine Room.\nWe're ready to leave at a moment's notice!"
 	else
 		dialog"Lots of requests this month!\nIf it's your wish, I'll take you beyond the mountains."
-		if mapFlagGet(267) then	-- 267 = WoBFigaroCastleIsEast
+		if eventFlagGet(267) then	-- 267 = WoBFigaroCastleIsEast
 			dialog"[PROMPT] (Go to Kohlingen?)\n[PROMPT] (Stop?)"
 			return callForDialogResult(
 				||do
@@ -235,8 +235,8 @@ map.npc[5]=||do
 						objMove(objIndex, 0, 3)
 					end}
 					dialog("Urgggh!", {bottomOfScreen=true})
-					mapFlagSet(267, false)	-- 267 = WoBFigaroCastleIsEast
-					mapFlagSet(460, true)	-- 460 = songOverride
+					eventFlagSet(267, false)	-- 267 = WoBFigaroCastleIsEast
+					eventFlagSet(460, true)	-- 460 = songOverride
 					setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}}
 					worldScript{cb=|objIndex|do
 						objSetSpeed(objIndex, 1)
@@ -276,9 +276,9 @@ map.npc[5]=||do
 						figaroEmerge()
 						setMap{mapIndex=61, zUpper=true, dir=0, pos={6, 34}, setParentMap=true}
 					end}
-					mapFlagSet(460, false)	-- 460 = songOverride
+					eventFlagSet(460, false)	-- 460 = songOverride
 					dialog"Next stop, Kohlingen!\nWatch your step!"
-					mapFlagSet(268, true)	-- 268 = WoBFigaroCastleIsWest
+					eventFlagSet(268, true)	-- 268 = WoBFigaroCastleIsWest
 				end,
 				assert(Return)
 			)
@@ -291,8 +291,8 @@ map.npc[5]=||do
 						objMove(objIndex, 0, 3)
 					end}
 					dialog("Urgggh!", {bottomOfScreen=true})
-					mapFlagSet(268, false)	-- 268 = WoBFigaroCastleIsWest
-					mapFlagSet(460, true)	-- 460 = songOverride
+					eventFlagSet(268, false)	-- 268 = WoBFigaroCastleIsWest
+					eventFlagSet(460, true)	-- 460 = songOverride
 					setMap{mapIndex=0, dir=0, pos={0x1f, 0x30}}
 					worldScript{cb=|objIndex|do
 						objSetSpeed(objIndex, 1)
@@ -331,9 +331,9 @@ map.npc[5]=||do
 						figaroEmerge()
 						setMap{mapIndex=61, zUpper=true, dir=0, pos={6, 34}, setParentMap=true}
 					end}
-					mapFlagSet(460, false)	-- 460 = songOverride
+					eventFlagSet(460, false)	-- 460 = songOverride
 					dialog"Next stop, South Figaro.\nWatch your step!"
-					mapFlagSet(267, true)	-- 267 = WoBFigaroCastleIsEast
+					eventFlagSet(267, true)	-- 267 = WoBFigaroCastleIsEast
 
 				end,
 				assert(Return)
@@ -345,8 +345,8 @@ end
 map.npc[6] = require 'ff6.event.59'.npc![10]
 
 map.touch[0]=||do
-	if mapFlagGet(198)		-- 198 = WoRFigaroCastle_gotEdgar
-	and not mapFlagGet(199)	-- 199 = WoRFigaroCastle_Tentacles
+	if eventFlagGet(198)		-- 198 = WoRFigaroCastle_gotEdgar
+	and not eventFlagGet(199)	-- 199 = WoRFigaroCastle_Tentacles
 	then
 		--_0a69fd
 		objScript{objIndex=21, block=true, cb=|objIndex|do
@@ -368,14 +368,14 @@ map.touch[0]=||do
 		end}
 		setMap{mapIndex=61, zUpper=true, dir=0, pos={6, 34}}
 		setParentMap{mapIndex=1, dir=0, pos={81, 85}}
-		mapFlagSet(262, 1)
-		mapFlagSet(199, 1)
-		mapFlagSet(695, 0)
-		mapFlagSet(460, 0)
+		eventFlagSet(262, 1)
+		eventFlagSet(199, 1)
+		eventFlagSet(695, 0)
+		eventFlagSet(460, 0)
 -- END Another figaroEmerge that didn't decode
 		return
 	end
-	if mapFlagGet(164) then return end	-- 164 = inWoR
+	if eventFlagGet(164) then return end	-- 164 = inWoR
 	objSetSolid(49, false)
 	objSetSolid(21, false)
 	objScript{objIndex=21, block=true, cb=|objIndex|do
@@ -402,7 +402,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(622) then return end	-- 622 = ?
+	if eventFlagGet(622) then return end	-- 622 = ?
 	objScript{objIndex=23, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
@@ -416,12 +416,12 @@ map.touch[1]=||do
 		objMoveDiag(objIndex, 3)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(622, true)	-- 622 = ?
-	mapFlagSet(899, false)	-- 899 = npc flag #131
+	eventFlagSet(622, true)	-- 622 = ?
+	eventFlagSet(899, false)	-- 899 = npc flag #131
 end
 
 map.touch[2]=||do
-	if mapFlagGet(205) then	-- 205 = DarylsTomb_GotFalcon
+	if eventFlagGet(205) then	-- 205 = DarylsTomb_GotFalcon
 		--_0a5f32
 		setMap{mapIndex=401, zUpper=true, dir=2, pos={0x2a, 0x05}, useStartEvent=true}
 	else
@@ -430,16 +430,16 @@ map.touch[2]=||do
 end
 
 map.start=||do
-	if not mapFlagGet(857) then	-- 857 = npc flag #89
+	if not eventFlagGet(857) then	-- 857 = npc flag #89
 		setMapLayer{layer=1, x=35, y=35, w=1, h=2, data={1, 166}, refresh=true}
 		setMapLayer{layer=2, x=35, y=35, w=1, h=1, data={0}, refresh=true}
 	end
-	if mapFlagGet(695) then	-- 695 = ?
+	if eventFlagGet(695) then	-- 695 = ?
 		setMapLayer{layer=1, x=35, y=40, w=1, h=2, data={4, 20}, refresh=true}
 	end
-	if mapFlagGet(438) then return end	-- 438 = mapObjNeedsLoad ?
-	if not mapFlagGet(4) then return end	-- 4 = intro_edgar
-	if not mapFlagGet(897) then return end	-- 897 = npc flag #129
+	if eventFlagGet(438) then return end	-- 438 = mapObjNeedsLoad ?
+	if not eventFlagGet(4) then return end	-- 4 = intro_edgar
+	if not eventFlagGet(897) then return end	-- 897 = npc flag #129
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
 			repeat

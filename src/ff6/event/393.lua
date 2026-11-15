@@ -24,9 +24,9 @@ local _0a48c1=||do
 		objMoveDiag(objIndex, 8)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(755, false)
-	mapFlagSet(739, false)
-	mapFlagSet(163, true)
+	eventFlagSet(755, false)
+	eventFlagSet(739, false)
+	eventFlagSet(163, true)
 	_0a5806()
 	WorldRuined()
 end
@@ -88,9 +88,9 @@ local _0ae892=||do
 end
 
 map.touch[15]=||do
-	if mapFlagGet(437) then return end
-	mapFlagSet(437, true)
-	if mapFlagGet(509) then
+	if eventFlagGet(437) then return end
+	eventFlagSet(437, true)
+	if eventFlagGet(509) then
 		--_0a57a8
 		dialog"[PROMPT] (Jump!!)\n[PROMPT] (Gotta wait for [SHADOW]…)"
 		return callForDialogResult(
@@ -98,7 +98,7 @@ map.touch[15]=||do
 			assert(Return)
 		)
 	end
-	mapFlagSet(509, true)
+	eventFlagSet(509, true)
 	objScript{objIndex=17, cb=|objIndex|do
 		objMoveDiag(objIndex, 2)
 		objMoveDiag(objIndex, 2)
@@ -124,22 +124,22 @@ map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=81, background=63}
 	PostBattle()
 	objSetVisible(16, false)
-	mapFlagSet(865, false)
+	eventFlagSet(865, false)
 	fadeIn()
 end
 
 map.touch[16]=||do
-	if mapFlagGet(510) then return end
-	mapFlagSet(510, true)
+	if eventFlagGet(510) then return end
+	eventFlagSet(510, true)
 end
 
 map.touch[17]=||do
-	if not mapFlagGet(510) then return end
-	mapFlagSet(510, false)
+	if not eventFlagGet(510) then return end
+	eventFlagSet(510, false)
 end
 
 map.touch[3]=map.touch[4]:=||do
-	if mapFlagGet(496) then return end
+	if eventFlagGet(496) then return end
 	playSound(18)
 	_0ae580()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -152,10 +152,10 @@ map.touch[3]=map.touch[4]:=||do
 		objEnableAnimation(objIndex)
 	end}
 	_0ae5b2()
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 map.touch[5]=||do
-	if mapFlagGet(497) then return end
+	if eventFlagGet(497) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 35, true)
@@ -184,11 +184,11 @@ map.touch[5]=||do
 		objMoveDiag(objIndex, 3)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(497, true)
+	eventFlagSet(497, true)
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
 end
 map.touch[6]=map.touch[7]:=||do
-	if mapFlagGet(498) then return end
+	if eventFlagGet(498) then return end
 	playSound(18)
 	_0ad033()
 	_0ae703()
@@ -197,10 +197,10 @@ map.touch[6]=map.touch[7]:=||do
 		sleep(4/15)
 		objSetDir(objIndex, 1)
 	end}
-	mapFlagSet(498, true)
+	eventFlagSet(498, true)
 end
 map.touch[8]=map.touch[9]:=||do
-	if mapFlagGet(499) then return end
+	if eventFlagGet(499) then return end
 	playSound(18)
 	_0ad033()
 
@@ -214,16 +214,16 @@ map.touch[8]=map.touch[9]:=||do
 	setLayerVel(2, 4, -36, true)
 	_0ad033()
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
-	mapFlagSet(499, true)
+	eventFlagSet(499, true)
 end
 map.touch[10]=||do
-	if mapFlagGet(500) then return end
+	if eventFlagGet(500) then return end
 	playSound(18)
 	_0ae802()
-	mapFlagSet(500, true)
+	eventFlagSet(500, true)
 end
 map.touch[11]=||do
-	if mapFlagGet(501) then return end
+	if eventFlagGet(501) then return end
 	playSound(18)
 	_0ad033()
 
@@ -236,17 +236,17 @@ map.touch[11]=||do
 	sleep(3/4)
 	setLayerVel(2, -1, -32, true)
 	startTimer{duration=180, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
-	mapFlagSet(501, true)
+	eventFlagSet(501, true)
 end
 map.touch[12]=||do
-	if mapFlagGet(502) then return end
+	if eventFlagGet(502) then return end
 	playSound(18)
 	_0ad033()
 	_0ae841()
-	mapFlagSet(502, true)
+	eventFlagSet(502, true)
 end
 map.touch[13]=map.touch[14]:=||do
-	if mapFlagGet(503) then return end
+	if eventFlagGet(503) then return end
 	playSound(18)
 	_0ad033()
 
@@ -259,59 +259,59 @@ map.touch[13]=map.touch[14]:=||do
 	sleep(3/4)
 	setLayerVel(2, 0, -8, true)
 	startTimer{duration=480, timerIndex=1, pauseInMenu=true, cb=0x0ae4d4}
-	mapFlagSet(503, true)
+	eventFlagSet(503, true)
 end
 map.touch[0]=||do
-	if mapFlagGet(506) then return end
+	if eventFlagGet(506) then return end
 	stopTimer(1)
 	spcInterrupt(0xff0082)
 	eventBattle{eventBattleOptionsIndex=141, background=63}
 	PostBattle()
-	mapFlagSet(506, true)
+	eventFlagSet(506, true)
 	fadeIn()
 end
 map.touch[1]=||do
-	if mapFlagGet(507) then return end
+	if eventFlagGet(507) then return end
 	stopTimer(1)
 	spcInterrupt(0xff0082)
 	eventBattle{eventBattleOptionsIndex=142, background=63}
 	PostBattle()
-	mapFlagSet(507, true)
+	eventFlagSet(507, true)
 	fadeIn()
 end
 map.touch[2]=||do
-	if mapFlagGet(508) or not mapFlagGet(501) then return end
+	if eventFlagGet(508) or not eventFlagGet(501) then return end
 	stopTimer(1)
 	spcInterrupt(0xff0082)
 	eventBattle{eventBattleOptionsIndex=143, background=63}
 	PostBattle()
-	mapFlagSet(508, true)
+	eventFlagSet(508, true)
 	fadeIn()
 end
 map.start=||do
-	if mapFlagGet(496) then
+	if eventFlagGet(496) then
 		_0ae580()
 		_0ae5b2()
 	end
-	if mapFlagGet(497) then
+	if eventFlagGet(497) then
 		_0ae661()
 	end
-	if mapFlagGet(498) then
+	if eventFlagGet(498) then
 		_0ae703()
-		if mapFlagGet(499) then
+		if eventFlagGet(499) then
 			_0ae786()
 		end
 	end
-	if mapFlagGet(500) then
+	if eventFlagGet(500) then
 		_0ae802()
 	end
-	if mapFlagGet(501) then
+	if eventFlagGet(501) then
 		_0ae82e()
 	end
-	if mapFlagGet(502) then
+	if eventFlagGet(502) then
 		_0ae841()
 	end
-	if mapFlagGet(503) then
+	if eventFlagGet(503) then
 		_0ae892()
 	end
 	return

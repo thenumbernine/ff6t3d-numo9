@@ -10,7 +10,7 @@ local _0ad015 = commonEvents!._0ad015
 local _0ad00f = commonEvents!._0ad00f
 
 timerAddrs[0x0cd52d]=||do
-	if not mapFlagGet(574) or mapFlagGet(575) then return end
+	if not eventFlagGet(574) or eventFlagGet(575) then return end
 	setUserControl(false)
 	stopTimer(0)
 	objScript{objIndex=28, block=true, cb=|objIndex|do
@@ -67,11 +67,11 @@ timerAddrs[0x0cd52d]=||do
 	shakeScreen(243)
 	sleep(1)
 	dialog("\n[TAB 5]Grrrr…\n[TAB 5]You'll never get this\n[TAB 5]“Gold Hairpin”![END]Ku", {hideBG=true,bottomOfScreen=true})
-	mapFlagSet(1601, true)	-- Narshe_Cliffs_BlockedBridge
+	eventFlagSet(1601, true)	-- Narshe_Cliffs_BlockedBridge
 	createObj(29)
 	objSetVisible(29, true)
 	sortObjects()
-	mapFlagSet(575, true)
+	eventFlagSet(575, true)
 	objSetSolid(27, true)
 	objSetSolid(28, true)
 	setUserControl(true)
@@ -79,7 +79,7 @@ end
 
 --_0cd4a8:
 map.touch[0]=||do
-	if not mapFlagGet(572) or mapFlagGet(573) then return end
+	if not eventFlagGet(572) or eventFlagGet(573) then return end
 	createObj(26)
 	objSetVisible(26, true)
 	sortObjects()
@@ -96,8 +96,8 @@ map.touch[0]=||do
 	end}
 	objSetVisible(26, false)
 	sortObjects()
-	mapFlagSet(573, true)
-	mapFlagSet(1600, true)	-- Narshe_Cliffs_LoneWolfMog
+	eventFlagSet(573, true)
+	eventFlagSet(1600, true)	-- Narshe_Cliffs_LoneWolfMog
 	createObj(28)
 	createObj(27)
 	objSetVisible(28, true)
@@ -107,23 +107,23 @@ map.touch[0]=||do
 		objDisableAnimation(objIndex)
 		objAction(objIndex, 9, false)
 	end}
-	mapFlagSet(1603, false)
+	eventFlagSet(1603, false)
 	setUserControl(true)
 end
 
 --_0cd4dd:
 map.touch[1]=||do
-	if not mapFlagGet(573) or mapFlagGet(575) then return end
+	if not eventFlagGet(573) or eventFlagGet(575) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then map.touch[2]() end
+	if not eventFlagGet(559) then map.touch[2]() end
 end
 
 --_0cd4f1:
 map.touch[3]=||do
-	if not mapFlagGet(573) or mapFlagGet(575) then return end
+	if not eventFlagGet(573) or eventFlagGet(575) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
@@ -133,7 +133,7 @@ end
 
 --_0cd4fe:
 map.touch[2]=||do
-	if not mapFlagGet(573) or mapFlagGet(575) then return end
+	if not eventFlagGet(573) or eventFlagGet(575) then return end
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -150,20 +150,20 @@ map.touch[2]=||do
 		objAction(objIndex, 9, false)
 	end}
 	setUserControl(true)
-	mapFlagSet(574, true)
+	eventFlagSet(574, true)
 	startTimer{duration=240, timerIndex=0, endsBattle=true, cb=0x0cd52d}
 end
 
 --_0cd523:
 map.touch[4]=map.touch[5]:=map.touch[6]:=||do
-	if mapFlagGet(575) then return end
+	if eventFlagGet(575) then return end
 	stopTimer(0)
 	setUserControl(true)
 end
 
 --_0cd594:
 map.npc[11]=||do
-	if not mapFlagGet(575) then return end
+	if not eventFlagGet(575) then return end
 	dialog"Took the treasure from Lone Wolf, the pickpocket![CLEAR]\n[TAB 6]Got “Gold Hairpin”![END]"
 	sleep(1/2)
 	giveItem(205)
@@ -206,21 +206,21 @@ map.npc[11]=||do
 	sortObjects()
 	objSetVisible(29, false)
 	sortObjects()
-	mapFlagSet(1600, false)	-- Narshe_Cliffs_LoneWolfMog
-	mapFlagSet(1601, false)	-- Narshe_Cliffs_BlockedBridge
+	eventFlagSet(1600, false)	-- Narshe_Cliffs_LoneWolfMog
+	eventFlagSet(1601, false)	-- Narshe_Cliffs_BlockedBridge
 	objSetSolid(27, true)
 	setUserControl(true)
 end
 
 --_0cd5df:
 map.npc[12]=||do
-	if not mapFlagGet(575) then return end
+	if not eventFlagGet(575) then return end
 	charResetStats(10, 10)
 	createObj(10)
 	objSetSprite(10, 10)
 	objSetPal(10, 5)
-	mapFlagSet(762, true)
-	mapFlagSet(746, true)
+	eventFlagSet(762, true)
+	eventFlagSet(746, true)
 	sortObjects()
 	objScript{objIndex=49, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -234,7 +234,7 @@ map.npc[12]=||do
 		objMove(objIndex, 1, 1)
 		sleep(6/15)
 	end}
-	mapFlagSet(460, true)	-- songOverride
+	eventFlagSet(460, true)	-- songOverride
 	playSong(49)
 	dialog"Thankupo!"
 	sleep(1/2)
@@ -378,12 +378,12 @@ map.npc[12]=||do
 	end}
 	objSetVisible(28, false)
 	sortObjects()
-	mapFlagSet(460, false)	-- songOverride
-	mapFlagSet(671, true)
+	eventFlagSet(460, false)	-- songOverride
+	eventFlagSet(671, true)
 	objSetVisible(29, false)
 	sortObjects()
-	mapFlagSet(1600, false)	-- Narshe_Cliffs_LoneWolfMog
-	mapFlagSet(1601, false)	-- Narshe_Cliffs_BlockedBridge
+	eventFlagSet(1600, false)	-- Narshe_Cliffs_LoneWolfMog
+	eventFlagSet(1601, false)	-- Narshe_Cliffs_BlockedBridge
 	setUserControl(true)
 end
 

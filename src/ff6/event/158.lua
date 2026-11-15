@@ -12,20 +12,20 @@ map.npc[0] = DogBark2
 map.npc[1] = DogBark2
 
 map.touch[0]=map.touch[1]:=||do
-	if mapFlagGet(657) then
+	if eventFlagGet(657) then
 		--_0c4af0
-		if not mapFlagGet(205) or not mapFlagGet(657) then return end
-		if mapFlagGet(190) then return end
-		mapFlagSet(1648, false)
-		mapFlagSet(1649, true)
-		mapFlagSet(1650, false)
-		mapFlagSet(1651, false)
-		mapFlagSet(1652, true)
-		mapFlagSet(190, true)
+		if not eventFlagGet(205) or not eventFlagGet(657) then return end
+		if eventFlagGet(190) then return end
+		eventFlagSet(1648, false)
+		eventFlagSet(1649, true)
+		eventFlagSet(1650, false)
+		eventFlagSet(1651, false)
+		eventFlagSet(1652, true)
+		eventFlagSet(190, true)
 		setUserControl(true)
 		return
 	end
-	if mapFlagGet(654) then return end
+	if eventFlagGet(654) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}
@@ -83,13 +83,13 @@ map.touch[0]=map.touch[1]:=||do
 	end}
 	objSetVisible(18, false)
 	setScreenLocked(false)
-	mapFlagSet(654, true)
+	eventFlagSet(654, true)
 	setUserControl(true)
 end
 
 map.start=||do
-	if mapFlagGet(460) then
-	elseif mapFlagGet(191) then
+	if eventFlagGet(460) then
+	elseif eventFlagGet(191) then
 		spcInterrupt(0xff8081)
 		playSong(5)
 	else

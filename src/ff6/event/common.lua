@@ -57,26 +57,26 @@ called by blackjack, map6, map55, etc...
 --]]
 --_0ac5c1
 M.CountParty=||do
-	mapFlagSet(292, false)
-	mapFlagSet(293, false)
-	mapFlagSet(294, false)
+	eventFlagSet(292, false)
+	eventFlagSet(293, false)
+	eventFlagSet(294, false)
 
 	setCharSwitchFlags(0xde)
 	for flag=416,429 do
-		if mapFlagGet(flag) then
+		if eventFlagGet(flag) then
 			--_0ac680
-			if not mapFlagGet(292) then
+			if not eventFlagGet(292) then
 				-- bit0 0 -> 1
-				mapFlagSet(292, true)
+				eventFlagSet(292, true)
 			else
 				-- wait if 292 is set then shouldn't we clear it here?
-				if not mapFlagGet(293) and not mapFlagGet(294) then
-					mapFlagSet(294, true)
-				elseif not mapFlagGet(293) and mapFlagGet(294) then
-					mapFlagSet(293, true)
-					mapFlagSet(294, false)
-				elseif mapFlagGet(293) and not mapFlagGet(294) then
-					mapFlagSet(294, true)
+				if not eventFlagGet(293) and not eventFlagGet(294) then
+					eventFlagSet(294, true)
+				elseif not eventFlagGet(293) and eventFlagGet(294) then
+					eventFlagSet(293, true)
+					eventFlagSet(294, false)
+				elseif eventFlagGet(293) and not eventFlagGet(294) then
+					eventFlagSet(294, true)
 				end
 			end
 			-- it seems like the progression of 294:293:292 in binary is ...
@@ -86,23 +86,23 @@ M.CountParty=||do
 		end
 	end
 
-	mapFlagSet(419, false)
-	mapFlagSet(418, false)
-	mapFlagSet(417, false)
-	mapFlagSet(416, false)
+	eventFlagSet(419, false)
+	eventFlagSet(418, false)
+	eventFlagSet(417, false)
+	eventFlagSet(416, false)
 
-	if mapFlagGet(293) and mapFlagGet(294) then
+	if eventFlagGet(293) and eventFlagGet(294) then
 		-- party count == 4
-		mapFlagSet(419, true)
-	elseif mapFlagGet(293) and not mapFlagGet(294) then
+		eventFlagSet(419, true)
+	elseif eventFlagGet(293) and not eventFlagGet(294) then
 		-- party count == 3
-		mapFlagSet(418, true)
-	elseif not mapFlagGet(293) and mapFlagGet(294) then
+		eventFlagSet(418, true)
+	elseif not eventFlagGet(293) and eventFlagGet(294) then
 		-- party count == 2
-		mapFlagSet(417, true)
+		eventFlagSet(417, true)
 	else
 		-- party count == 1
-		mapFlagSet(416, true)
+		eventFlagSet(416, true)
 	end
 end
 
@@ -142,7 +142,7 @@ This means a subsequent charSwitch() indexes imply...
 --_0aca64:
 M.SetCharFlagForDir=||do
 	for i=0,3 do
-		mapFlagSet(mapFlagIndex.charSwitchFlags+i, mapFlagGet(mapFlagIndex.partyDir+i))
+		eventFlagSet(eventFlagIndex.charSwitchFlags+i, eventFlagGet(eventFlagIndex.partyDir+i))
 	end
 end
 
@@ -162,7 +162,7 @@ end
 M.SetPartyForCharFlag=||do
 	setCharSwitchFlags(0xde)
 	for i=0,13 do
-		if mapFlagGet(mapFlagIndex.charSwitchFlags + i) then
+		if eventFlagGet(eventFlagIndex.charSwitchFlags + i) then
 			M.UpdateAndShowParty()
 			partySetChars(i)
 			return
@@ -305,7 +305,7 @@ end
 --_0acb25
 M._0acb25=||do
 	M.CountParty()
-	if not mapFlagGet(419) then return end
+	if not eventFlagGet(419) then return end
 	setCharSwitchFlags(0xde)
 	charSwitch{
 		{0, ||charSetParty(0, 0)},
@@ -360,7 +360,7 @@ M.RestorePartyHP=||do
 
 	-- 0-13 with 10 moved to last
 	for _,i in ipairs{0,1,2,3,4,5,6,7,8,9,11,12,13,10} do
-		if mapFlagGet(416+i) then
+		if eventFlagGet(416+i) then
 			createObj(i)
 			objStatusAnd(i, 0x4008)
 			objIncHP(i, math.huge)
@@ -376,7 +376,7 @@ M._0acca4=||do
 
 	-- 0-13 with 10 moved to last
 	for _,i in ipairs{0,1,2,3,4,5,6,7,8,9,11,12,13,10} do
-		if not mapFlagGet(416+i) then
+		if not eventFlagGet(416+i) then
 			deleteObj(i)
 		end
 	end
@@ -397,7 +397,7 @@ local InnDream1 = require 'ff6.event.shadows-dreams'!.InnDream1
 M.InnNormal=||do
 	M.InnFadeOut()
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(419) and math.random() < .5 then
+	if eventFlagGet(419) and math.random() < .5 then
 		InnDream1()
 		objSetVisible(49, true)
 		objSetVisible(50, true)
@@ -440,12 +440,12 @@ M.InnFadeOut=||do
 	waitForFade()
 	sleep(1)
 	M._0acfbd()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 end
 
 --_0acf96
 M.InnFadeIn=||do
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	M._0acf98()
 end
 
@@ -601,10 +601,10 @@ M.GameOver=||do
 	clearOverlay()
 	shakeScreen(244)
 	if not (
-		mapFlagGet(mapFlagIndex.timer1)
-		or mapFlagGet(mapFlagIndex.timer2)
-		or mapFlagGet(mapFlagIndex.timer3)
-		or mapFlagGet(mapFlagIndex.timer4)
+		eventFlagGet(eventFlagIndex.timer1)
+		or eventFlagGet(eventFlagIndex.timer2)
+		or eventFlagGet(eventFlagIndex.timer3)
+		or eventFlagGet(eventFlagIndex.timer4)
 	) then
 		stopTimer(0)
 		stopTimer(1)
@@ -786,22 +786,22 @@ end
 
 --_0c9aeb:
 M.SavePoint=||do
-	if mapFlagGet(mapFlagIndex.clearWhenPartySteps) then
+	if eventFlagGet(eventFlagIndex.clearWhenPartySteps) then
 		return
-	elseif mapFlagGet(mapFlagIndex.somethingAboutSavePoints_307) then
+	elseif eventFlagGet(eventFlagIndex.somethingAboutSavePoints_307) then
 		playSound(209)
 		flashScreenColor(128)
-		mapFlagSet(mapFlagIndex.clearWhenPartySteps, true)
-		mapFlagSet(mapFlagIndex.partyIsOnASavePoint, true)
+		eventFlagSet(eventFlagIndex.clearWhenPartySteps, true)
+		eventFlagSet(eventFlagIndex.partyIsOnASavePoint, true)
 		setUserControl(true)
 	else
 		--_0c9b01:
 		playSound(209)
 		flashScreenColor(128)
 		sleep(1)
-		mapFlagSet(mapFlagIndex.clearWhenPartySteps, true)
-		mapFlagSet(mapFlagIndex.somethingAboutSavePoints_307, true)
-		mapFlagSet(mapFlagIndex.partyIsOnASavePoint, true)
+		eventFlagSet(eventFlagIndex.clearWhenPartySteps, true)
+		eventFlagSet(eventFlagIndex.somethingAboutSavePoints_307, true)
+		eventFlagSet(eventFlagIndex.partyIsOnASavePoint, true)
 		dialog"An eerie glow surrounds you.[CLEAR]Want info about Save Points?\n [PROMPT] Yes\n [PROMPT] No"
 		return callForDialogResult(
 			||do
@@ -826,16 +826,16 @@ end
 
 -- hide mobliz letter
 M._0c6928=||do
-	if mapFlagGet(638) or mapFlagGet(648) then return end
-	mapFlagSet(638, true)	-- letter read? or maybe wait for another?
-	mapFlagSet(1620, true)	-- hide Mobliz injured soldier's letter: map 162 npc 2
+	if eventFlagGet(638) or eventFlagGet(648) then return end
+	eventFlagSet(638, true)	-- letter read? or maybe wait for another?
+	eventFlagSet(1620, true)	-- hide Mobliz injured soldier's letter: map 162 npc 2
 end
 
 M._0cd2e4=||do
 	dialog"Wanna know how to ride a chocobo?"
 	sleep(1/2)
 	dialog"Press the A Button, or up on the Control Pad, to go forward.\nSteer with the Control Pad.[CLEAR]Press the B Button to dismount. Careful! Once you get off, the bird'll return to its pen!"
-	mapFlagSet(308, true)
+	eventFlagSet(308, true)
 end
 
 -- final battle only? or common?
@@ -880,7 +880,7 @@ end
 -- "ClearLocalControl"
 M._0b2dfa=||do
 	for i=0,15 do
-		mapFlagSet(mapFlagIndex.localControl+i, false)
+		eventFlagSet(eventFlagIndex.localControl+i, false)
 	end
 end
 
@@ -944,56 +944,56 @@ end
 -- 34, 170, 232, 335, 354, 315, 408, 368
 M._0c1f9f=||do
 	eventVarCmp(eventVars[6], 8)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		dialog("[TAB 7]7 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1fb1
 	eventVarCmp(eventVars[6], 7)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		dialog("[TAB 7]6 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1fc3
 	eventVarCmp(eventVars[6], 6)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		dialog("[TAB 7]5 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1fd5
 	eventVarCmp(eventVars[6], 5)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		dialog("[TAB 7]4 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1fe7
 	eventVarCmp(eventVars[6], 4)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		dialog("[TAB 7]3 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c1ff9
 	eventVarCmp(eventVars[6], 3)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		dialog("[TAB 7]2 dragons left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c200b
 	eventVarCmp(eventVars[6], 2)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		dialog("[TAB 7]1 dragon left.[END]", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		return
 	end
 	--_0c201d
 	eventVarCmp(eventVars[6], 1)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		dialog("  Defeated all 8 dragons…[CLEAR]    Dragon Seal broken!!", {hideBG=true,bottomOfScreen=true})
 		eventVars[6] -= 1
 		sleep(1)
@@ -1038,18 +1038,18 @@ end
 
 -- used by map250 (vector) and map397 (solitary island)
 M._0ac7f1=||do
-	mapFlagSet(771, true)
-	mapFlagSet(889, true)
-	mapFlagSet(780, false)
-	mapFlagSet(792, false)
-	mapFlagSet(793, false)
-	mapFlagSet(795, false)
+	eventFlagSet(771, true)
+	eventFlagSet(889, true)
+	eventFlagSet(780, false)
+	eventFlagSet(792, false)
+	eventFlagSet(793, false)
+	eventFlagSet(795, false)
 end
 
 -- called by WarpAnimation, map301_npc4
 M._0a0159=||do
-	mapFlagSet(692, false)
-	mapFlagSet(694, false)
+	eventFlagSet(692, false)
+	eventFlagSet(694, false)
 end
 
 -- "fall through the floor"
@@ -1064,7 +1064,7 @@ M._0cd994=||do
 	end}
 	objSetVisible(49, false)
 	sortObjects()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSound(186)
 	sleep(1/4)
 end
@@ -1097,12 +1097,12 @@ M._0c2109=||do
 	setMap{mapIndex=11, dir=2, pos={0x10, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	M.RestoreParty()
-	mapFlagSet(462, false)
-	mapFlagSet(703, false)
-	mapFlagSet(674, false)
-	mapFlagSet(678, false)
-	mapFlagSet(675, false)
-	mapFlagSet(679, false)
+	eventFlagSet(462, false)
+	eventFlagSet(703, false)
+	eventFlagSet(674, false)
+	eventFlagSet(678, false)
+	eventFlagSet(675, false)
+	eventFlagSet(679, false)
 	fadeIn()
 	waitForFade()
 	setScreenLocked(false)
@@ -1110,38 +1110,38 @@ end
 
 -- called by WarpAnimation and _0c0f5e (called by map334)
 M._0c0f7d=||do
-	mapFlagSet(113, false)
-	mapFlagSet(103, false)
-	mapFlagSet(102, false)
-	mapFlagSet(101, false)
-	mapFlagSet(100, false)
-	mapFlagSet(99, false)
-	mapFlagSet(98, false)
-	mapFlagSet(128, false)
-	mapFlagSet(127, false)
-	mapFlagSet(208, false)
-	mapFlagSet(1701, true)
-	mapFlagSet(1703, true)
-	mapFlagSet(1706, false)
-	mapFlagSet(1707, false)
-	mapFlagSet(1702, true)
-	mapFlagSet(708, false)
-	mapFlagSet(709, false)
-	mapFlagSet(710, false)
-	mapFlagSet(711, false)
-	mapFlagSet(712, false)
-	mapFlagSet(713, false)
-	mapFlagSet(714, false)
-	mapFlagSet(715, false)
-	mapFlagSet(716, false)
-	mapFlagSet(717, false)
-	mapFlagSet(718, false)
-	mapFlagSet(719, false)
-	mapFlagSet(702, false)
-	mapFlagSet(462, false)
-	if not mapFlagGet(116) then
-		mapFlagSet(1711, true)
-		mapFlagSet(1714, false)
+	eventFlagSet(113, false)
+	eventFlagSet(103, false)
+	eventFlagSet(102, false)
+	eventFlagSet(101, false)
+	eventFlagSet(100, false)
+	eventFlagSet(99, false)
+	eventFlagSet(98, false)
+	eventFlagSet(128, false)
+	eventFlagSet(127, false)
+	eventFlagSet(208, false)
+	eventFlagSet(1701, true)
+	eventFlagSet(1703, true)
+	eventFlagSet(1706, false)
+	eventFlagSet(1707, false)
+	eventFlagSet(1702, true)
+	eventFlagSet(708, false)
+	eventFlagSet(709, false)
+	eventFlagSet(710, false)
+	eventFlagSet(711, false)
+	eventFlagSet(712, false)
+	eventFlagSet(713, false)
+	eventFlagSet(714, false)
+	eventFlagSet(715, false)
+	eventFlagSet(716, false)
+	eventFlagSet(717, false)
+	eventFlagSet(718, false)
+	eventFlagSet(719, false)
+	eventFlagSet(702, false)
+	eventFlagSet(462, false)
+	if not eventFlagGet(116) then
+		eventFlagSet(1711, true)
+		eventFlagSet(1714, false)
 		setScreenLocked(false)
 	end
 end
@@ -1178,22 +1178,22 @@ M.WarpAnimation=||do
 		end}
 	end
 	waitForFade()
-	mapFlagSet(460, false)
-	mapFlagSet(461, false)
-	mapFlagSet(700, false)
-	if mapFlagGet(703) then
+	eventFlagSet(460, false)
+	eventFlagSet(461, false)
+	eventFlagSet(700, false)
+	if eventFlagGet(703) then
 		--_0a0154
 		--_0c1001
 		M._0c2109()
-		mapFlagSet(703, false)
+		eventFlagSet(703, false)
 		return
 	end
-	if mapFlagGet(702) then
+	if eventFlagGet(702) then
 		--_0a014f
 		--_0c0ff6
 		M._0c0f7d()
 		M._0c2109()
-		mapFlagSet(702, false)
+		eventFlagSet(702, false)
 		return
 	end
 	M._0a0159()
@@ -1202,7 +1202,7 @@ M.WarpAnimation=||do
 end
 
 M.Warp=||do
-	if not mapFlagGet(295) then return M.WarpAnimation() end
+	if not eventFlagGet(295) then return M.WarpAnimation() end
 end
 
 -- used by map42_touch0 when you find Tritoch
@@ -1294,7 +1294,7 @@ end
 -- this versus WorldTent?
 -- this one is assigned to map[3].touch[0]...
 M.TentAnimationWorld = ||do
-	mapFlagSet(450, false)
+	eventFlagSet(450, false)
 	playSong(184)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)

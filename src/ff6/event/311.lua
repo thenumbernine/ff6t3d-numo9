@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Tzen: Collapsing House
 
 map.touch[1]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) or mapFlagGet(651) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) or eventFlagGet(651) then return end
 	dialog("“I'm scared…!”\n“Don't worry, you're safe now.”", {bottomOfScreen=true})
 	sleep(1/2)
 	objSetSolid(17, false)
@@ -17,12 +17,12 @@ map.touch[1]=||do
 	end}
 	objSetVisible(17, false)
 	sortObjects()
-	mapFlagSet(1645, false)
-	mapFlagSet(651, true)
+	eventFlagSet(1645, false)
+	eventFlagSet(651, true)
 end
 
 map.touch[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=305, dir=2, pos={0x10, 0x09}, useStartEvent=true}
 	else
 		setMap{mapIndex=306, dir=2, pos={0x10, 0x09}, useStartEvent=true}

@@ -34,16 +34,16 @@ end
 
 -- 337 only
 local _0c14cd=||do
-	if mapFlagGet(128) or not mapFlagGet(712) or not mapFlagGet(716) then return end
+	if eventFlagGet(128) or not eventFlagGet(712) or not eventFlagGet(716) then return end
 	sleep(1/2)
 	_0c1229()
 	playSound(187)
 	objSetVisible(22, false)
-	mapFlagSet(1702, false)
-	mapFlagSet(128, true)
-	if mapFlagGet(116) then return end
-	mapFlagSet(1711, false)
-	mapFlagSet(1714, true)
+	eventFlagSet(1702, false)
+	eventFlagSet(128, true)
+	if eventFlagGet(116) then return end
+	eventFlagSet(1711, false)
+	eventFlagSet(1714, true)
 	setUserControl(true)
 end
 
@@ -53,7 +53,7 @@ local _0c1544=||do
 end
 
 map.start=||do
-	if mapFlagGet(208) then
+	if eventFlagGet(208) then
 		setMapLayer{layer=1, x=14, y=4, w=1, h=2, data={5, 21}}
 		setMapLayer{layer=2, x=14, y=4, w=1, h=1, data={1}}
 		refreshMapLayerChanges()
@@ -61,29 +61,29 @@ map.start=||do
 		setMapLayer{layer=2, x=2, y=4, w=1, h=1, data={1}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(99) then
+	if eventFlagGet(99) then
 		_0c1241()
 	end
-	if mapFlagGet(100) then
+	if eventFlagGet(100) then
 		_0c125b()
 	end
-	if mapFlagGet(128) then
+	if eventFlagGet(128) then
 		_0c1229()
 	end
 	return
 end
 
 map.touch[0]=||do
-	if mapFlagGet(712) then return end
+	if eventFlagGet(712) then return end
 	playSound(150)
-	mapFlagSet(712, true)
+	eventFlagSet(712, true)
 	_0c14cd()
 end
 
 map.touch[1]=||do
-	if mapFlagGet(716) then return end
+	if eventFlagGet(716) then return end
 	playSound(150)
-	mapFlagSet(716, true)
+	eventFlagSet(716, true)
 	_0c14cd()
 end
 
@@ -92,7 +92,7 @@ map.npc[6]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(712) then return _0c1544() end
+	if eventFlagGet(712) then return _0c1544() end
 	PartySetNotSolid()
 	objSetSolid(18, false)
 	objSetSolid(20, false)
@@ -119,8 +119,8 @@ map.npc[2]=||do
 	sortObjects()
 	objSetVisible(20, true)
 	objSetVisible(18, false)
-	mapFlagSet(1706, true)
-	mapFlagSet(1701, false)
+	eventFlagSet(1706, true)
+	eventFlagSet(1701, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objEnableAnimation(objIndex)
 	end}
@@ -137,12 +137,12 @@ map.npc[2]=||do
 	end}
 	setScreenLocked(false)
 	PartySetSolid()
-	mapFlagSet(99, true)
+	eventFlagSet(99, true)
 	setUserControl(true)
 end
 
 map.npc[3]=||do
-	if mapFlagGet(716) then return _0c1544() end
+	if eventFlagGet(716) then return _0c1544() end
 	PartySetNotSolid()
 	objSetSolid(19, false)
 	objSetSolid(21, false)
@@ -169,8 +169,8 @@ map.npc[3]=||do
 	sortObjects()
 	objSetVisible(21, true)
 	objSetVisible(19, false)
-	mapFlagSet(1707, true)
-	mapFlagSet(1703, false)
+	eventFlagSet(1707, true)
+	eventFlagSet(1703, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objEnableAnimation(objIndex)
 	end}
@@ -187,12 +187,12 @@ map.npc[3]=||do
 	end}
 	setScreenLocked(false)
 	PartySetSolid()
-	mapFlagSet(100, true)
+	eventFlagSet(100, true)
 	setUserControl(true)
 end
 
 map.touch[2]=||do
-	if mapFlagGet(208) then return end
+	if eventFlagGet(208) then return end
 	setMapLayer{layer=1, x=14, y=4, w=1, h=2, data={5, 21}}
 	setMapLayer{layer=2, x=14, y=4, w=1, h=1, data={1}}
 	refreshMapLayerChanges()
@@ -202,7 +202,7 @@ map.touch[2]=||do
 	setMapLayer{layer=2, x=2, y=4, w=1, h=1, data={1}}
 	refreshMapLayerChanges()
 	playSound(187)
-	mapFlagSet(208, true)
+	eventFlagSet(208, true)
 end
 
 return map

@@ -26,7 +26,7 @@ local SetNightPal = require 'ff6.event.thamasa'!.SetNightPal
 
 -- only called by map341
 local _0c0960=||do
-	if mapFlagGet(155) or not mapFlagGet(394) then return end
+	if eventFlagGet(155) or not eventFlagGet(394) then return end
 	dialog"M.TEK TROOPER: General Leo, prepare yourself!"
 	eventBattle{eventBattleOptionsIndex=75, background=63}
 	PostBattle()
@@ -79,7 +79,7 @@ map.start=||do
 			sleep(1/15)
 		until false
 	end}
-	if mapFlagGet(155) then return end
+	if eventFlagGet(155) then return end
 	playSong(22)
 end
 
@@ -225,13 +225,13 @@ map.npc[17]=||do
 	end}
 	shakeScreen(252)
 	setScreenLocked(false)
-	mapFlagSet(155, true)
+	eventFlagSet(155, true)
 	sleep(6/4)
 
 	--_0b3f08 begin
 	fadeOutSong(64)
-	mapFlagSet(1278, true)
-	mapFlagSet(1275, true)
+	eventFlagSet(1278, true)
+	eventFlagSet(1275, true)
 	setMap{mapIndex=391, dir=0, pos={0x08, 0x0e}, noFadeIn=true, useStartEvent=true, async=true}
 	spcInterrupt(0x003910)
 	spcInterrupt(0x782881)
@@ -511,9 +511,9 @@ map.npc[17]=||do
 	waitForFade()
 	setScreenLocked(false)
 	playSong(31)
-	mapFlagSet(460, true)	-- songOverride
-	mapFlagSet(1278, false)
-	mapFlagSet(1275, false)
+	eventFlagSet(460, true)	-- songOverride
+	eventFlagSet(1278, false)
+	eventFlagSet(1275, false)
 	_0b3995()
 	--_0b3f08 end
 
@@ -703,7 +703,7 @@ map.npc[17]=||do
 	end}
 	sleep(1/2)
 	playSound(1)
-	mapFlagSet(1527, true)
+	eventFlagSet(1527, true)
 	createObj(27)
 	sortObjects()
 	objScript{objIndex=27, block=true, cb=|objIndex|do
@@ -770,7 +770,7 @@ map.npc[17]=||do
 	end}
 	sleep(1/2)
 	playSound(1)
-	mapFlagSet(1527, true)
+	eventFlagSet(1527, true)
 	objScript{objIndex=27, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 24, 18)
 	end}
@@ -1166,15 +1166,15 @@ map.npc[17]=||do
 			objAction(objIndex, 30, false)
 		end}
 	end
-	mapFlagSet(460, false)	-- songOverride
+	eventFlagSet(460, false)	-- songOverride
 	waitForFade()
-	mapFlagSet(1527, false)
-	mapFlagSet(1309, false)
-	mapFlagSet(1590, false)
-	mapFlagSet(1591, false)
-	mapFlagSet(1593, false)
-	mapFlagSet(1594, false)
-	mapFlagSet(1592, false)
+	eventFlagSet(1527, false)
+	eventFlagSet(1309, false)
+	eventFlagSet(1590, false)
+	eventFlagSet(1591, false)
+	eventFlagSet(1593, false)
+	eventFlagSet(1594, false)
+	eventFlagSet(1592, false)
 	setScreenLocked(false)
 	createObj(1)
 	createObj(0)
@@ -1235,7 +1235,7 @@ map.npc[17]=||do
 	setScreenLocked(true)
 	sleep(2)
 	dialog("[TERRA]: General Leo…", {bottomOfScreen=true})
-	mapFlagSet(156, true)
+	eventFlagSet(156, true)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 1)
@@ -1409,7 +1409,7 @@ map.npc[17]=||do
 	waitForFade()
 	sleep(1)
 	playSong(29)
-	mapFlagSet(460, true)	-- songOverride
+	eventFlagSet(460, true)	-- songOverride
 	setMap{mapIndex=0, dir=1, pos={0xd3, 0xaa}, vehicle=1, async=true}
 	vehicleScript{cb=|objIndex|do
 		vehicleMove(4, 15)
@@ -1423,7 +1423,7 @@ map.npc[17]=||do
 	end}
 	setMap{mapIndex=340, zUpper=true, dir=2, pos={0x16, 0x1c}, noFadeIn=true, useStartEvent=true}
 	setScreenLocked(true)
-	mapFlagSet(460, false)	-- songOverride
+	eventFlagSet(460, false)	-- songOverride
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 2)
 	end}
@@ -1453,7 +1453,7 @@ map.npc[17]=||do
 		objSetPos(objIndex, 26, 30)
 		objSetDir(objIndex, 3)
 	end}
-	mapFlagSet(1527, true)
+	eventFlagSet(1527, true)
 	createObj(16)
 	sortObjects()
 	fadeIn(4)
@@ -1837,14 +1837,14 @@ map.npc[17]=||do
 	waitForFade()
 	deleteObj(16)
 	sortObjects()
-	mapFlagSet(1527, false)
-	mapFlagSet(754, false)
-	mapFlagSet(755, false)
-	mapFlagSet(756, false)
-	mapFlagSet(757, false)
-	mapFlagSet(761, false)
-	mapFlagSet(763, false)
-	mapFlagSet(758, false)
+	eventFlagSet(1527, false)
+	eventFlagSet(754, false)
+	eventFlagSet(755, false)
+	eventFlagSet(756, false)
+	eventFlagSet(757, false)
+	eventFlagSet(761, false)
+	eventFlagSet(763, false)
+	eventFlagSet(758, false)
 	objSetFullHPMP(2)
 	objSetFullHPMP(3)
 	objSetFullHPMP(4)
@@ -1852,27 +1852,27 @@ map.npc[17]=||do
 	objSetFullHPMP(9)
 	objSetFullHPMP(11)
 	objSetFullHPMP(6)
-	mapFlagSet(754, true)
-	mapFlagSet(756, true)
-	mapFlagSet(757, true)
-	mapFlagSet(761, true)
-	mapFlagSet(763, true)
-	mapFlagSet(758, true)
+	eventFlagSet(754, true)
+	eventFlagSet(756, true)
+	eventFlagSet(757, true)
+	eventFlagSet(761, true)
+	eventFlagSet(763, true)
+	eventFlagSet(758, true)
 	--_0c0935 begin
-	if mapFlagGet(762) then
-		mapFlagSet(762, false)
+	if eventFlagGet(762) then
+		eventFlagSet(762, false)
 		objSetFullHPMP(10)
-		mapFlagSet(762, true)
+		eventFlagSet(762, true)
 	end
 	--_0c0935 end
 	objStatusAnd(3, 0x0000)
-	mapFlagSet(460, false)	-- songOverride
-	mapFlagSet(157, true)	-- Thamasa_Completed
-	mapFlagSet(442, true)	-- airshipIsOnGround
-	mapFlagSet(1370, true)
-	mapFlagSet(1369, true)
-	mapFlagSet(1312, false)
-	mapFlagSet(1384, true)
+	eventFlagSet(460, false)	-- songOverride
+	eventFlagSet(157, true)	-- Thamasa_Completed
+	eventFlagSet(442, true)	-- airshipIsOnGround
+	eventFlagSet(1370, true)
+	eventFlagSet(1369, true)
+	eventFlagSet(1312, false)
+	eventFlagSet(1384, true)
 	_0c6928()
 	_0acfbd()
 	_0b6a37()

@@ -28,10 +28,10 @@ map.npc[6]=||do
 		objMove(objIndex, 2, 8)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(891, false)
+	eventFlagSet(891, false)
 end
 map.npc[7]=||do
-	if mapFlagGet(891) then return end
+	if eventFlagGet(891) then return end
 	objScript{objIndex=23, block=true, cb=|objIndex|do
 		objMoveDiag(objIndex, 2)
 		objMove(objIndex, 3, 2)
@@ -43,7 +43,7 @@ map.npc[7]=||do
 		objMove(objIndex, 2, 8)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(892, false)
+	eventFlagSet(892, false)
 end
 map.npc[8]=||do
 	dialog"Whoa!\nAm I dizzy!"
@@ -55,14 +55,14 @@ map.npc[10]=||do
 	dialog"Did you hear that Duncan's alive? His wife said so!"
 end
 map.npc[11]=||do
-	if not mapFlagGet(894) then
+	if not eventFlagGet(894) then
 		dialog"The thieves have all left town!"
 	else
 		dialog"The boss of these thieves is on the second floor."
 	end
 end
 map.start=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=19, cb=|objIndex|do
 		objAction(objIndex, 9, true)
 	end}

@@ -72,9 +72,9 @@ map.npc[0]=map.npc[1]:=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(437) then return end
-	mapFlagSet(437, true)
-	if not mapFlagGet(413) then
+	if eventFlagGet(437) then return end
+	eventFlagSet(437, true)
+	if not eventFlagGet(413) then
 		--_0bb193
 		objScript{objIndex=5, cb=|objIndex|do
 			objScrollTo(objIndex)
@@ -196,7 +196,7 @@ map.touch[0]=||do
 			objSetDir(objIndex, 3)
 		end}
 		_0bb140()
-		mapFlagSet(413, true)
+		eventFlagSet(413, true)
 		dialog("[SABIN]: Well!\n[PAUSE]I've stuffed down all I can…\nLet's go!", {bottomOfScreen=true})
 		objSetSolid(2, false)
 		objScript{objIndex=2, block=true, cb=|objIndex|do
@@ -268,7 +268,7 @@ map.touch[0]=||do
 				objSetDir(objIndex, 1)
 			end}
 			setCharSwitchFlags(0xe2)
-			if mapFlagGet(421) then
+			if eventFlagGet(421) then
 				--_0bb0b6
 				objScript{objIndex=49, cb=|objIndex|do
 					repeat
@@ -279,10 +279,10 @@ map.touch[0]=||do
 					until false
 				end}
 				dialog("[SABIN]: Food! Chop!\nLet's go slop the hogs!", {bottomOfScreen=true})
-				if not mapFlagGet(295) then return _0bb140() end
+				if not eventFlagGet(295) then return _0bb140() end
 				return
 			end
-			if mapFlagGet(418) then
+			if eventFlagGet(418) then
 				--_0bb0cb
 				objScript{objIndex=49, cb=|objIndex|do
 					repeat
@@ -293,12 +293,12 @@ map.touch[0]=||do
 					until false
 				end}
 				dialog("[CYAN]: A…are you going to be okay if you eat THIS?", {bottomOfScreen=true})
-				if not mapFlagGet(295) then return _0bb140() end
+				if not eventFlagGet(295) then return _0bb140() end
 				return
 			end
-			if mapFlagGet(419) then
+			if eventFlagGet(419) then
 				--_0bb0e0
-				mapFlagSet(1527, true)
+				eventFlagSet(1527, true)
 				createObj(18)
 				sortObjects()
 				objSetVisible(18, true)
@@ -358,9 +358,9 @@ map.touch[0]=||do
 					objSetVisible(objIndex, false)
 				end}
 				objSetSolid(18, true)
-				mapFlagSet(1527, false)
+				eventFlagSet(1527, false)
 				setScreenLocked(false)
-				if not mapFlagGet(295) then return _0bb140() end
+				if not eventFlagGet(295) then return _0bb140() end
 				return
 			end
 			objScript{objIndex=49, cb=|objIndex|do
@@ -376,7 +376,7 @@ map.touch[0]=||do
 				until false
 			end}
 			dialog("[KEYPRESS 96][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
-			if not mapFlagGet(295) then return _0bb140() end
+			if not eventFlagGet(295) then return _0bb140() end
 		end,
 		||do
 			sleep(1)

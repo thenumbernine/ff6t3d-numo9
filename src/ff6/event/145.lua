@@ -20,22 +20,22 @@ local LookOut = phantomTrainEvents!.LookOut
 local InviteGhost = phantomTrainEvents!.InviteGhost
 
 map.start=||do
-	if mapFlagGet(384) then
+	if eventFlagGet(384) then
 		--_0ba564
 		setMapLayer{layer=1, x=1, y=6, w=3, h=3, data={1, 150, 139, 1, 150, 155, 1, 150, 218}}
 		setMapLayer{layer=1, x=29, y=6, w=2, h=3, data={150, 1, 150, 1, 150, 1}}
 		setMapLayer{layer=2, x=29, y=4, w=1, h=5, data={159, 175, 158, 174, 159}}
 		setMapLayer{layer=2, x=2, y=4, w=1, h=5, data={158, 174, 159, 175, 158}}
 		refreshMapLayerChanges()
-	elseif mapFlagGet(382) then
+	elseif eventFlagGet(382) then
 		_0b8cb0()
 	end
 end
 
 map.touch[1]=||do
-	if mapFlagGet(384) then
+	if eventFlagGet(384) then
 		--_0ba7e2
-		mapFlagSet(384, false)
+		eventFlagSet(384, false)
 		setMap{mapIndex=142, dir=2, pos={0x29, 0x09}}
 	else
 		dialog"[SABIN]: Won't open!"
@@ -48,7 +48,7 @@ map.touch[1]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(57) then return end
+	if eventFlagGet(57) then return end
 	SetPartyForCharFlag()
 	objScript{objIndex=5, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -112,8 +112,8 @@ map.touch[0]=||do
 		objMove(objIndex, 3, 1)
 	end}
 	PartySetSolid()
-	mapFlagSet(1286, true)
-	mapFlagSet(1383, true)
+	eventFlagSet(1286, true)
+	eventFlagSet(1383, true)
 	createObj(24)
 	createObj(25)
 	createObj(26)
@@ -121,7 +121,7 @@ map.touch[0]=||do
 	objSetVisible(24, true)
 	objSetVisible(25, true)
 	objSetVisible(26, true)
-	mapFlagSet(57, true)
+	eventFlagSet(57, true)
 	continueSong()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
@@ -131,21 +131,21 @@ map.touch[0]=||do
 end
 
 map.touch[3]=map.touch[5]:=||do
-	if not mapFlagGet(433) then return end
-	if not mapFlagGet(57) then
+	if not eventFlagGet(433) then return end
+	if not eventFlagGet(57) then
 		dialog"Can't leave the train now!"
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 3, 1)
 		end}
 	--_0ba76c
-	elseif mapFlagGet(384) then
+	elseif eventFlagGet(384) then
 		--_0ba7eb
-		mapFlagSet(384, false)
+		eventFlagSet(384, false)
 		setMap{mapIndex=142, dir=1, pos={0x2b, 0x08}}
-	elseif mapFlagGet(382) then
+	elseif eventFlagGet(382) then
 		--_0ba840
-		mapFlagSet(382, false)
+		eventFlagSet(382, false)
 		setMap{mapIndex=142, dir=3, pos={0x3b, 0x08}}
 	else
 		setMap{mapIndex=142, dir=1, pos={0x4b, 0x08}}
@@ -153,21 +153,21 @@ map.touch[3]=map.touch[5]:=||do
 end
 
 map.touch[2]=map.touch[4]:=||do
-	if not mapFlagGet(435) then return end
-	if not mapFlagGet(57) then
+	if not eventFlagGet(435) then return end
+	if not eventFlagGet(57) then
 		dialog"Can't leave the train now!"
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 1, 1)
 		end}
 	--_0ba77f
-	elseif mapFlagGet(384) then
+	elseif eventFlagGet(384) then
 		--_0ba7f4
-		mapFlagSet(384, false)
+		eventFlagSet(384, false)
 		setMap{mapIndex=142, dir=3, pos={0x22, 0x08}}
-	elseif mapFlagGet(382) then
+	elseif eventFlagGet(382) then
 		--_0ba849
-		mapFlagSet(382, false)
+		eventFlagSet(382, false)
 		setMap{mapIndex=142, dir=3, pos={0x32, 0x08}}
 	else
 		setMap{mapIndex=142, dir=3, pos={0x42, 0x08}}
@@ -204,7 +204,7 @@ map.npc[13]=||do
 end
 
 map.npc[0]=||do
-	mapFlagSet(380, true)
+	eventFlagSet(380, true)
 	dialog("\n[TAB 7]N.o…e.s.c.a.p.e.![END]", {hideBG=true,bottomOfScreen=true})
 	_0b69d8()
 	eventBattle{eventBattleOptionsIndex=47, background=63}
@@ -212,8 +212,8 @@ map.npc[0]=||do
 	updateParty()
 	setMap{mapIndex=142, dir=2, pos={0x29, 0x09}, async=true}
 	dialog"Ha, ha ha…\nWhat ever did you think you were doing?"
-	mapFlagSet(61, false)	-- PhantomTrain_enteredSeatingCar
-	mapFlagSet(379, false)
+	eventFlagSet(61, false)	-- PhantomTrain_enteredSeatingCar
+	eventFlagSet(379, false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 34, 8)
 		objSetDir(objIndex, 2)
@@ -400,8 +400,8 @@ map.npc[0]=||do
 end
 
 map.touch[6]=map.touch[7]:=map.touch[8]:=||do
-	if not mapFlagGet(384) then return end
-	if mapFlagGet(61) then return end	-- PhantomTrain_enteredSeatingCar
+	if not eventFlagGet(384) then return end
+	if eventFlagGet(61) then return end	-- PhantomTrain_enteredSeatingCar
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 26, 11)
 		objSetDir(objIndex, 0)
@@ -413,7 +413,7 @@ map.touch[6]=map.touch[7]:=map.touch[8]:=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 1)
 	end}
-	mapFlagSet(61, true)	-- PhantomTrain_enteredSeatingCar
+	eventFlagSet(61, true)	-- PhantomTrain_enteredSeatingCar
 end
 
 map.npc[1]=||do

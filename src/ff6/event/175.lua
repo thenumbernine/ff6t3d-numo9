@@ -16,8 +16,8 @@ local _0aee5a=||do
 end
 
 map.touch[3]=||do
-	if mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	setUserControl(true)
 	_0aee5a()
 	playSound(234)
@@ -37,7 +37,7 @@ map.touch[0]=||do
 		vehicleMove(17, 7)
 		vehicleMove(32, 16)
 		sleep(1/60)
-		if not mapFlagGet(295) then return _0a8b8e(objIndex) end
+		if not eventFlagGet(295) then return _0a8b8e(objIndex) end
 		endScript()
 	end}
 end
@@ -52,18 +52,18 @@ map.touch[1]=||do
 		vehicleMove(8, 22)
 		sleep(4/60)
 		vehicleMove(68, 16)
-		if not mapFlagGet(295) then return _0a8be3(objIndex) end
+		if not eventFlagGet(295) then return _0a8be3(objIndex) end
 		return map.touch[2]()
 	end}
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(496) then return end
+	if not eventFlagGet(496) then return end
 	setMap{mapIndex=175, zUpper=true, dir=2, pos={0x0b, 0x13}}
 end
 
 map.start=||do
-	if not mapFlagGet(496) then return end
+	if not eventFlagGet(496) then return end
 	setMapLayer{layer=3, x=46, y=38, w=7, h=7, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
 	return _0aee5a()
 end

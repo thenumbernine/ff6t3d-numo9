@@ -29,7 +29,7 @@ local _0a9fa6=||do
 end
 
 map.npc[12]=||do
-	if mapFlagGet(280) then
+	if eventFlagGet(280) then
 		--_0aa4e0
 		dialog("MADONNA: Maduin…\nI'm not their friend…[CLEAR]MADUIN: I understand that![CLEAR]MADONNA: Thank you…\nMADUIN: Can you make it back here?[CLEAR]MADONNA: Sure.", {bottomOfScreen=true})
 		objSetSolid(49, false)
@@ -170,7 +170,7 @@ map.npc[12]=||do
 		fadeOutSong(160)
 		fadeOut(4)
 		waitForFade()
-		mapFlagSet(788, false)
+		eventFlagSet(788, false)
 		createObj(1)
 		createObj(9)
 		createObj(0)
@@ -178,19 +178,19 @@ map.npc[12]=||do
 		charSetParty(1, 1)
 		charSetParty(14, 0)
 		charSetParty(9, 1)
-		if not mapFlagGet(819) then
+		if not eventFlagGet(819) then
 			createObj(2)
 			charSetParty(2, 1)
 		end
-		if not mapFlagGet(820) then
+		if not eventFlagGet(820) then
 			createObj(4)
 			charSetParty(4, 1)
 		end
-		if not mapFlagGet(821) then
+		if not eventFlagGet(821) then
 			createObj(5)
 			charSetParty(5, 1)
 		end
-		if mapFlagGet(763) and not mapFlagGet(822) then
+		if eventFlagGet(763) and not eventFlagGet(822) then
 			createObj(11)
 			charSetParty(11, 1)
 		end
@@ -284,16 +284,16 @@ map.npc[12]=||do
 		playSong(53)
 		fadeOut(8)
 		waitForFade()
-		mapFlagSet(1113, false)
+		eventFlagSet(1113, false)
 		objSetVisible(0, false)
-		mapFlagSet(819, false)
-		mapFlagSet(820, false)
-		mapFlagSet(821, false)
-		mapFlagSet(822, false)
-		mapFlagSet(857, false)
+		eventFlagSet(819, false)
+		eventFlagSet(820, false)
+		eventFlagSet(821, false)
+		eventFlagSet(822, false)
+		eventFlagSet(857, false)
 		objSetFullHPMP(0)
-		mapFlagSet(752, true)
-		mapFlagSet(112, true)
+		eventFlagSet(752, true)
+		eventFlagSet(112, true)
 		battleFlagSet(66, true)
 		_0c6928()-- hide mobliz letter
 		setMap{mapIndex=0, dir=0, pos={0x16, 0x5e}, vehicle=1, async=true}
@@ -902,8 +902,8 @@ map.npc[12]=||do
 		objWaitFor(48)
 		dialog("MADUIN: We've given her a name…\nMADONNA: What?[CLEAR]MADUIN: It's [TERRA].\nNot bad, huh?", {hideBG=true})
 		sleep(1)
-		mapFlagSet(111, true)
-		mapFlagSet(460, true)
+		eventFlagSet(111, true)
+		eventFlagSet(460, true)
 		setMap{mapIndex=217, zUpper=true, dir=2, pos={0x21, 0x08}, noFadeIn=true, useStartEvent=true}
 		shakeScreen(253)
 		playSong(27)
@@ -1090,10 +1090,10 @@ map.npc[12]=||do
 		fadeOut()
 		waitForFade()
 		objWaitFor(48)
-		mapFlagSet(830, false)
-		mapFlagSet(858, true)
-		mapFlagSet(827, true)
-		mapFlagSet(859, true)
+		eventFlagSet(830, false)
+		eventFlagSet(858, true)
+		eventFlagSet(827, true)
+		eventFlagSet(859, true)
 		shakeScreen(248)
 		objSetVisible(49, true)
 		setScreenLocked(false)
@@ -1107,7 +1107,7 @@ map.npc[12]=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(279) or mapFlagGet(280) then return end
+	if not eventFlagGet(279) or eventFlagGet(280) then return end
 	fadeOutSong(64)
 	dialog("SOLDIER: Look what popped out!", {bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1177,8 +1177,8 @@ map.touch[0]=||do
 		objMove(objIndex, 2, 4)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(861, false)
-	mapFlagSet(280, true)
+	eventFlagSet(861, false)
+	eventFlagSet(280, true)
 end
 
 map.start=||do
@@ -1186,7 +1186,7 @@ map.start=||do
 	for i=1,5 do
 		changeSpritePalette{func=1, color=7, intensity=0, 112, 127}
 	end
-	if not mapFlagGet(279) or mapFlagGet(438) then return end
+	if not eventFlagGet(279) or eventFlagGet(438) then return end
 	shakeScreen(253)
 	_0a9fa6()
 	objScript{objIndex=28, block=true, cb=|objIndex|do

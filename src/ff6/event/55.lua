@@ -49,12 +49,12 @@ end
 
 -- (why is this npc wandering?)
 map.npc[3]=||do
-	if not mapFlagGet(504) then
+	if not eventFlagGet(504) then
 		setCharSwitchFlags(0xde)
-		if mapFlagGet(420) then return _0a71ba() end
+		if eventFlagGet(420) then return _0a71ba() end
 		dialog"It doesn't look like it, but this castle incorporates some of the most high-tech devices in existence. For example, …"
 		sleep(1/4)
-		if mapFlagGet(72) then	-- FigaroCastle_gotEdgar
+		if eventFlagGet(72) then	-- FigaroCastle_gotEdgar
 			--_0a5f9b
 			dialog"You've seen it, haven't you?"
 		else
@@ -505,7 +505,7 @@ map.npc[3]=||do
 	fadeOut()
 	waitForFade()
 	setLayerVel(1, 0, 0, true)
-	mapFlagSet(267, false)
+	eventFlagSet(267, false)
 	setMap{mapIndex=0, dir=0, pos={0x40, 0x4c}, async=true}
 	worldScript{cb=|objIndex|do
 		miniMapVisible = true
@@ -638,7 +638,7 @@ map.npc[3]=||do
 	objWaitFor(48)
 	eventBattle{eventBattleOptionsIndex=65, background=2}
 	PostBattle()
-	mapFlagSet(1022, false)
+	eventFlagSet(1022, false)
 	setMap{mapIndex=55, zUpper=true, dir=2, pos={0x23, 0x32}, noFadeIn=true, async=true}
 	createObj(20)
 	objSetVisible(20, true)
@@ -797,7 +797,7 @@ map.npc[3]=||do
 	dialog("[TERRA]: Was that a bad person? [SLEEP 4][KEYPRESS]\nI… [PAUSE]I'm scared…[END]", {async=true})
 	for i=1,255 do
 		sleep(1/60)
-		if mapFlagGet(436) then break end
+		if eventFlagGet(436) then break end
 	end
 	waitForDialogWindow()
 	sleep(1/2)
@@ -815,7 +815,7 @@ map.npc[3]=||do
 	dialog("[EDGAR]: [TERRA],\nthere's someone I'd like you to meet…!", {async=true})
 	for i=1,255 do
 		sleep(1/60)
-		if mapFlagGet(436) then break end
+		if eventFlagGet(436) then break end
 	end
 	waitForDialogWindow()
 	sleep(1/4)
@@ -837,7 +837,7 @@ map.npc[3]=||do
 	dialog("[EDGAR]: But no HUMAN is born with the powers you seem to have, and…", {async=true})
 	for i=1,255 do
 		sleep(1/60)
-		if mapFlagGet(436) then break end
+		if eventFlagGet(436) then break end
 	end
 	waitForDialogWindow()
 	fadeOutSong(128)
@@ -927,9 +927,9 @@ map.npc[3]=||do
 	objSetVehicle(4, 0, false)
 	objSetVehicle(1, 0, false)
 	objSetVehicle(0, 0, false)
-	mapFlagSet(779, true)
-	mapFlagSet(264, true)
-	mapFlagSet(222, false)
+	eventFlagSet(779, true)
+	eventFlagSet(264, true)
+	eventFlagSet(222, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setMap{mapIndex=0, dir=2, pos={0x41, 0x4d}, vehicle=2, async=true}
 	vehicleScript{cb=|objIndex|do
@@ -947,24 +947,24 @@ local _0a6efe=||do
 end
 
 map.npc[5]=||do
-	if mapFlagGet(504) then return _0a6efe() end
+	if eventFlagGet(504) then return _0a6efe() end
 	dialog"[EDGAR]: You've been busy down south!\nLooking for more cities to destroy?[CLEAR]TROOPER: That's for us to know!"
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 
 map.npc[6]=||do
-	if mapFlagGet(504) then return _0a6efe() end
+	if eventFlagGet(504) then return _0a6efe() end
 	dialog"[EDGAR]: I thought we were allies! What are you doing in my domain?"
-	mapFlagSet(497, true)
+	eventFlagSet(497, true)
 end
 
 map.npc[4]=||do
-	if mapFlagGet(504) then
+	if eventFlagGet(504) then
 		--_0a6f5c
 		dialog"KEFKA: Bring me the girl. Now!\n[EDGAR]: I don't know what you're talking about![CLEAR]KEFKA: Then…\nwelcome to my barbecue!!\nUwa ha ha ha!"
 		return
 	end
-	if not mapFlagGet(496) or not mapFlagGet(497) then return end
+	if not eventFlagGet(496) or not eventFlagGet(497) then return end
 	dialog"[EDGAR]: What brings Kefka, humble servant of Emperor Gestahl, into our lowly presence?[CLEAR]KEFKA: A girl of no importance recently escaped from us. We heard she found refuge here."
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -1012,14 +1012,14 @@ map.npc[4]=||do
 	end}
 	sleep(1)
 	setUserControl(true)
-	mapFlagSet(1022, false)
-	mapFlagSet(6, true)
-	mapFlagSet(460, false)
+	eventFlagSet(1022, false)
+	eventFlagSet(6, true)
+	eventFlagSet(460, false)
 end
 
 map.npc[11]=||do
-	if mapFlagGet(511) then return end
-	if not mapFlagGet(6) then return end
+	if eventFlagGet(511) then return end
+	if not eventFlagGet(6) then return end
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=27, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -1116,20 +1116,20 @@ map.npc[11]=||do
 		objMove(objIndex, 0, 3)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(785, false)
-	mapFlagSet(787, true)
-	mapFlagSet(789, true)
-	mapFlagSet(511, true)
-	mapFlagSet(8, true)
+	eventFlagSet(785, false)
+	eventFlagSet(787, true)
+	eventFlagSet(789, true)
+	eventFlagSet(511, true)
+	eventFlagSet(8, true)
 	setUserControl(true)
 end
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if mapFlagGet(6) then return end
-	if mapFlagGet(496) or mapFlagGet(434) then return end
+	if eventFlagGet(6) then return end
+	if eventFlagGet(496) or eventFlagGet(434) then return end
 	--_0a715b
-	mapFlagSet(496, true)
-	mapFlagSet(460, false)
+	eventFlagSet(496, true)
+	eventFlagSet(460, false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 2)
@@ -1144,7 +1144,7 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 end
 
 map.touch[4]=||do
-	if not mapFlagGet(73) or mapFlagGet(74) then return end
+	if not eventFlagGet(73) or eventFlagGet(74) then return end
 	createObj(5)
 	charSetParty(5, 1)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1167,8 +1167,8 @@ map.touch[4]=||do
 	end}
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	objSetSolid(5, true)
-	mapFlagSet(73, false)
-	mapFlagSet(770, false)
+	eventFlagSet(73, false)
+	eventFlagSet(770, false)
 	objStatusAnd(5, 0x4008)
 	objIncHP(5, math.huge)
 	objIncMP(5, math.huge)
@@ -1176,7 +1176,7 @@ end
 
 map.npc[0]=map.npc[17]:=map.npc[18]:=map.npc[19]:=map.npc[20]:=||do
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(420) then return _0a71ba() end
+	if eventFlagGet(420) then return _0a71ba() end
 	dialog("This is Figaro, the desert castle.", {bottomOfScreen=true})
 end
 
@@ -1191,18 +1191,18 @@ local _0a75c4=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(72) then	-- FigaroCastle_gotEdgar
+	if eventFlagGet(72) then	-- FigaroCastle_gotEdgar
 		--_0a75a0
 		setCharSwitchFlags(0xde)
 		charSwitch{
 			{4, _0a71ba},
 		}
-		if mapFlagGet(164) then
+		if eventFlagGet(164) then
 			_0a75b0()
 		else
 			dialog"We sighted Kefka in the area."
 		end
-	elseif mapFlagGet(504) then
+	elseif eventFlagGet(504) then
 		_0a75c4()
 	else
 		dialog"Figaro and the Empire are allies!"
@@ -1210,18 +1210,18 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(72) then	-- FigaroCastle_gotEdgar
+	if eventFlagGet(72) then	-- FigaroCastle_gotEdgar
 		--_0a75c8
 		setCharSwitchFlags(0xde)
 		charSwitch{
 			{4, _0a71ba},
 		}
-		if mapFlagGet(164) then
+		if eventFlagGet(164) then
 			_0a75b0()
 		else
 			dialog"That girl…\nwrapped in a fireball…\nHeaded off to the west…"
 		end
-	elseif mapFlagGet(504) then
+	elseif eventFlagGet(504) then
 		_0a75c4()
 	else
 		dialog"Figaro Castle is the most modern structure in the world!"
@@ -1233,7 +1233,7 @@ map.npc[9]=||do
 end
 
 map.npc[10]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a75e6
 		dialog"Kefka's “one shy of a six pack!”"
 	else
@@ -1242,13 +1242,13 @@ map.npc[10]=||do
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(72) then return end	-- FigaroCastle_gotEdgar
+	if not eventFlagGet(72) then return end	-- FigaroCastle_gotEdgar
 	setCharSwitchFlags(0xde)
 	charSwitch{
 		{5, ||do
-			if mapFlagGet(74) then return end
+			if eventFlagGet(74) then return end
 			CountParty()
-			if mapFlagGet(416) then return end
+			if eventFlagGet(416) then return end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 0, 3)
 			end}
@@ -1281,11 +1281,11 @@ map.touch[3]=||do
 				sleep(2/15)
 				objSetDir(objIndex, 0)
 			end}
-			mapFlagSet(73, true)
-			mapFlagSet(770, true)
-			if not mapFlagGet(7) then	-- FigaroCastle_Sabin
+			eventFlagSet(73, true)
+			eventFlagSet(770, true)
+			if not eventFlagGet(7) then	-- FigaroCastle_Sabin
 				dialog("[SABIN]: This's like old times!\nI have to wander around for a while!", {bottomOfScreen=true})
-				mapFlagSet(7, true)	-- FigaroCastle_Sabin
+				eventFlagSet(7, true)	-- FigaroCastle_Sabin
 			end
 --_0a8a4f
 			objScript{objIndex=5, block=true, cb=|objIndex|do
@@ -1310,8 +1310,8 @@ map.touch[3]=||do
 			PartyHideAllExceptLeaderAndGiveUserControl()
 		end},
 		{4, ||do
-			if not mapFlagGet(432)
-			or mapFlagGet(7)	-- FigaroCastle_Sabin
+			if not eventFlagGet(432)
+			or eventFlagGet(7)	-- FigaroCastle_Sabin
 			then return end
 
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1367,7 +1367,7 @@ end
 
 -- also called by map59_npc3 ... should I put it in figaro castle common?
 map.start=||do
-	if mapFlagGet(222) then
+	if eventFlagGet(222) then
 		--_0ad4aa
 		-- hmm this was a function decoded as object-script...
 		-- ... however it's called from map.start() i.e. event-script...
@@ -1375,10 +1375,10 @@ map.start=||do
 		setMapLayer{layer=3, x=31, y=13, w=1, h=2, data={1, 4}, refresh=true}
 		_0ad4be()
 	end
-	if mapFlagGet(511) then
+	if eventFlagGet(511) then
 		_0ad04f()
 	end
-	if mapFlagGet(438) or not mapFlagGet(779) then return end
+	if eventFlagGet(438) or not eventFlagGet(779) then return end
 	objScript{objIndex=35, cb=|objIndex|do
 		repeat
 			sleep(8/15)

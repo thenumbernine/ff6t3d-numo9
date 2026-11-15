@@ -260,13 +260,13 @@ map.npc[0]=||do
 	objSetVisible(25, false)
 	objSetVisible(26, false)
 	objSetVisible(27, false)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	fadeOut(4)
 	waitForFade()
 	sleep(5/4)
 
 	--_0b0bc4
-	if mapFlagGet(755) then
+	if eventFlagGet(755) then
 		createObj(3)
 		charSetParty(3, 1)
 	end

@@ -15,7 +15,7 @@ local Return = commonEvents!.Return
 
 -- only called by map.npc[7], map.npc[8]
 local _0c83de=||do
-	if mapFlagGet(316) then return map.npc[3]() end
+	if eventFlagGet(316) then return map.npc[3]() end
 	dialog"Dinner preparations underway.\nOne moment, please."
 end -- return
 
@@ -30,7 +30,7 @@ local _0c926e=||do
 	sortObjects()
 	objSetSolid(20, true)
 	eventVars[0] = 0
-	mapFlagSet(568, true)
+	eventFlagSet(568, true)
 	setUserControl(true)
 end
 
@@ -55,9 +55,9 @@ local _0c923b=||do
 	dialog"We hereby give you the right to take any weapons you desire from the Imperial base to the east, near the sealed gate."
 
 	--_0b2566
-	mapFlagSet(1117, false)
+	eventFlagSet(1117, false)
 
-	mapFlagSet(632, true)
+	eventFlagSet(632, true)
 	eventVarCmp(eventVars[0], 77)
 	charSwitch{
 		{2, _0c926e},
@@ -68,8 +68,8 @@ end
 
 local _0c9223=||do
 	dialog"In addition, our troops have also pulled out of Doma."
-	mapFlagSet(1298, false)
-	mapFlagSet(631, true)
+	eventFlagSet(1298, false)
+	eventFlagSet(631, true)
 	eventVarCmp(eventVars[0], 67)
 	charSwitch{
 		{2, _0c926e},
@@ -136,33 +136,33 @@ local _0c8c99=||do
 	return callForDialogResult(
 		||do
 			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
-			mapFlagSet(564, true)
+			eventFlagSet(564, true)
 			eventVars[0] += 2
-			if not mapFlagGet(560) then
-				mapFlagSet(560, true)
-				mapFlagSet(561, true)
+			if not eventFlagGet(560) then
+				eventFlagSet(560, true)
+				eventFlagSet(561, true)
 			end
-			if not mapFlagGet(559) then return _0c8cf9() end
+			if not eventFlagGet(559) then return _0c8cf9() end
 		end,
 		||do
 			dialog"GESTAHL: I feel we need each other's help at this time…"
-			mapFlagSet(565, true)
+			eventFlagSet(565, true)
 			eventVars[0] += 2
-			if not mapFlagGet(560) then
-				mapFlagSet(560, true)
-				mapFlagSet(562, true)
+			if not eventFlagGet(560) then
+				eventFlagSet(560, true)
+				eventFlagSet(562, true)
 			end
-			if not mapFlagGet(559) then return _0c8cf9() end
+			if not eventFlagGet(559) then return _0c8cf9() end
 		end,
 		||do
 			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
-			mapFlagSet(566, true)
+			eventFlagSet(566, true)
 			eventVars[0] += 2
-			if not mapFlagGet(560) then
-				mapFlagSet(560, true)
-				mapFlagSet(563, true)
+			if not eventFlagGet(560) then
+				eventFlagSet(560, true)
+				eventFlagSet(563, true)
 			end
-			if not mapFlagGet(559) then return _0c8cf9() end
+			if not eventFlagGet(559) then return _0c8cf9() end
 		end
 	)
 end
@@ -184,15 +184,15 @@ local _0c8c58=||do
 	return callForDialogResult(
 		||do
 			eventVars[0] += 1
-			if not mapFlagGet(559) then return _0c8c99() end
+			if not eventFlagGet(559) then return _0c8c99() end
 		end,
 		||do
 			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8c99() end
+			if not eventFlagGet(559) then return _0c8c99() end
 		end,
 		||do
 			eventVars[0] += 3
-			if not mapFlagGet(559) then return _0c8c99() end
+			if not eventFlagGet(559) then return _0c8c99() end
 		end
 	)
 end
@@ -214,15 +214,15 @@ local _0c8c16=||do
 	return callForDialogResult(
 		||do
 			eventVars[0] += 1
-			if not mapFlagGet(559) then return _0c8c58() end
+			if not eventFlagGet(559) then return _0c8c58() end
 		end,
 		||do
 			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8c58() end
+			if not eventFlagGet(559) then return _0c8c58() end
 		end,
 		||do
 			eventVars[0] += 3
-			if not mapFlagGet(559) then return _0c8c58() end
+			if not eventFlagGet(559) then return _0c8c58() end
 		end
 	)
 end
@@ -234,15 +234,15 @@ local _0c8be3=||do
 	return callForDialogResult(
 		||do
 			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8c16() end
+			if not eventFlagGet(559) then return _0c8c16() end
 		end,
 		||do
 			eventVars[0] += 1
-			if not mapFlagGet(559) then return _0c8c16() end
+			if not eventFlagGet(559) then return _0c8c16() end
 		end,
 		||do
 			eventVars[0] += 3
-			if not mapFlagGet(559) then return _0c8c16() end
+			if not eventFlagGet(559) then return _0c8c16() end
 		end
 	)
 end
@@ -321,7 +321,7 @@ local _0c8def=||do
 			setScreenLocked(false)
 			setUserControl(true)
 			PartySetSolid()
-			mapFlagSet(437, true)
+			eventFlagSet(437, true)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 2)
@@ -365,19 +365,19 @@ local _0c8da3=||do
 	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
 	return callForDialogResult(
 		||do
-			if not mapFlagGet(561) then return _0c8def() end
+			if not eventFlagGet(561) then return _0c8def() end
 			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8def() end
+			if not eventFlagGet(559) then return _0c8def() end
 		end,
 		||do
-			if not mapFlagGet(562) then return _0c8def() end
+			if not eventFlagGet(562) then return _0c8def() end
 			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8def() end
+			if not eventFlagGet(559) then return _0c8def() end
 		end,
 		||do
-			if not mapFlagGet(563) then return _0c8def() end
+			if not eventFlagGet(563) then return _0c8def() end
 			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8def() end
+			if not eventFlagGet(559) then return _0c8def() end
 		end
 	)
 end
@@ -392,11 +392,11 @@ _0c8d7d=||do
 	return callForDialogResult(
 		||do
 			eventVars[0] += 5
-			if not mapFlagGet(559) then return _0c8da3() end
+			if not eventFlagGet(559) then return _0c8da3() end
 		end,
 		||do
 			eventVars[0] += 2
-			if not mapFlagGet(559) then return _0c8da3() end
+			if not eventFlagGet(559) then return _0c8da3() end
 		end
 	)
 end
@@ -416,7 +416,7 @@ local _0c8d61=||do
 	dialog"GESTAHL: I assure you, I have answered your questions truthfully."
 	sleep(1/2)
 	eventVars[0] -= 10
-	if not mapFlagGet(559) then return _0c8d71() end
+	if not eventFlagGet(559) then return _0c8d71() end
 end
 
 
@@ -432,32 +432,32 @@ _0c8d09=||do
 	dialog"[PROMPT] Why'd you start the war?\n[PROMPT] Why do you want peace now?\n[PROMPT] Why'd we have to talk to \n[TAB 6]your men?[END]"
 	return callForDialogResult(
 		||do
-			if mapFlagGet(564) then return _0c8d61() end
+			if eventFlagGet(564) then return _0c8d61() end
 			dialog"GESTAHL: My desire for power got the best of me.\nNow I've come to my senses."
 			eventVars[0] += 2
-			mapFlagSet(564, true)
-			if not mapFlagGet(559) then return _0c8d71() end
+			eventFlagSet(564, true)
+			if not eventFlagGet(559) then return _0c8d71() end
 		end,
 		||do
-			if mapFlagGet(565) then return _0c8d61() end
+			if eventFlagGet(565) then return _0c8d61() end
 			dialog"GESTAHL: I feel we need each other's help at this time…"
 			eventVars[0] += 2
-			mapFlagSet(565, true)
-			if not mapFlagGet(559) then return _0c8d71() end
+			eventFlagSet(565, true)
+			if not eventFlagGet(559) then return _0c8d71() end
 		end,
 		||do
-			if mapFlagGet(566) then return _0c8d61() end
+			if eventFlagGet(566) then return _0c8d61() end
 			dialog"GESTAHL: Some of my men refuse to embrace peace. I felt they'd understand if they actually met you face to face."
 			eventVars[0] += 2
-			mapFlagSet(566, true)
-			if not mapFlagGet(559) then return _0c8d71() end
+			eventFlagSet(566, true)
+			if not eventFlagGet(559) then return _0c8d71() end
 		end
 	)
 end
 
 timerAddrs[0x0c8a96]=||do
 	stopTimer(0)
-	mapFlagSet(316, true)
+	eventFlagSet(316, true)
 	objSetScript(0, Return)
 	objSetScript(1, Return)
 	objSetScript(4, Return)
@@ -472,9 +472,9 @@ timerAddrs[0x0c8a96]=||do
 	waitForFade()
 	dialog("\nThat evening, the banquet\nwith the Emperor took place.", {hideBG=true})
 	sleep(1/2)
-	mapFlagSet(1580, true)
-	mapFlagSet(460, true)
-	mapFlagSet(700, true)
+	eventFlagSet(1580, true)
+	eventFlagSet(460, true)
+	eventFlagSet(700, true)
 	playSong(46)
 	setMap{mapIndex=251, dir=0, pos={0x50, 0x19}, noFadeIn=true, useStartEvent=true}
 	updateParty()
@@ -595,25 +595,25 @@ timerAddrs[0x0c8a96]=||do
 			dialog"GESTAHL: Well then…\nTo the Empire!"
 			eventVars[0] += 2
 			_0c8bb7()
-			if not mapFlagGet(559) then return _0c8be3() end
+			if not eventFlagGet(559) then return _0c8be3() end
 		end,
 		||do
 			dialog"GESTAHL: Well then…\nTo the Returners!"
 			eventVars[0] += 1
 			_0c8bb7()
-			if not mapFlagGet(559) then return _0c8be3() end
+			if not eventFlagGet(559) then return _0c8be3() end
 		end,
 		||do
 			dialog"GESTAHL: Well then…\nTo our hometowns!"
 			eventVars[0] += 5
 			_0c8bb7()
-			if not mapFlagGet(559) then return _0c8be3() end
+			if not eventFlagGet(559) then return _0c8be3() end
 		end
 	)
 end
 
 map.touch[4]=map.touch[5]:=map.touch[6]:=map.touch[7]:=||do
-	if not mapFlagGet(436) or mapFlagGet(437) then return end
+	if not eventFlagGet(436) or eventFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objJump(objIndex)
 		objMove(objIndex, 0, 1)
@@ -626,12 +626,12 @@ map.touch[4]=map.touch[5]:=map.touch[6]:=map.touch[7]:=||do
 		objJump(objIndex)
 		objMove(objIndex, 2, 1)
 	end}
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.start=||do
-	if not mapFlagGet(314) or mapFlagGet(315) then return end
-	if mapFlagGet(438) then return end
+	if not eventFlagGet(314) or eventFlagGet(315) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=20, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 		sleep(4/15)
@@ -641,8 +641,8 @@ map.start=||do
 		objSetDir(objIndex, 1)
 	end}
 	setMapLayer{layer=1, x=22, y=29, w=3, h=2, data={8, 9, 10, 24, 25, 26}, refresh=true}
-	mapFlagSet(315, true)
-	mapFlagSet(1581, false)
+	eventFlagSet(315, true)
+	eventFlagSet(1581, false)
 end
 
 map.npc[4]=map.npc[11]:=map.npc[12]:=||do
@@ -650,18 +650,18 @@ map.npc[4]=map.npc[11]:=map.npc[12]:=||do
 end
 
 map.npc[7]=||do
-	if mapFlagGet(124) then return _0c83de() end
+	if eventFlagGet(124) then return _0c83de() end
 	dialog"The power of the Espers…\nPhenomenal…"
 end
 
 map.npc[8]=||do
-	if mapFlagGet(124) then return _0c83de() end
+	if eventFlagGet(124) then return _0c83de() end
 	dialog"Peace at last…"
 end
 
 map.touch[3]=||do
-	if mapFlagGet(156) then return end
-	if mapFlagGet(157) then return end
+	if eventFlagGet(156) then return end
+	if eventFlagGet(157) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -780,7 +780,7 @@ map.touch[3]=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(436) or not mapFlagGet(432) or mapFlagGet(124) then return end
+	if not eventFlagGet(436) or not eventFlagGet(432) or eventFlagGet(124) then return end
 	PartySetNotSolid()
 	objSetSolid(22, false)
 	objSetSolid(21, false)
@@ -922,21 +922,21 @@ map.touch[0]=||do
 	setUserControl(false)
 	PartySetSolid()
 	sleep(1/2)
-	mapFlagSet(1582, false)
-	mapFlagSet(1584, false)
-	mapFlagSet(1588, true)
+	eventFlagSet(1582, false)
+	eventFlagSet(1584, false)
+	eventFlagSet(1588, true)
 	PartySetSolid()
-	mapFlagSet(124, true)
+	eventFlagSet(124, true)
 	eventVars[0] = 0
 	startTimer{duration=14400, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0c8a96}
 
-	if not mapFlagGet(496) then
+	if not eventFlagGet(496) then
 		objScript{objIndex=23, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 1)
 			objSetDir(objIndex, 2)
 		end}
 
-		if mapFlagGet(497) then goto _0c85d5 end
+		if eventFlagGet(497) then goto _0c85d5 end
 		objScript{objIndex=24, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 1)
 			objSetDir(objIndex, 2)
@@ -952,9 +952,9 @@ map.touch[0]=||do
 		objMove(objIndex, 3, 1)
 		objMove(objIndex, 2, 1)
 	end}
-	mapFlagSet(496, false)
+	eventFlagSet(496, false)
 
-	if not mapFlagGet(497) then
+	if not eventFlagGet(497) then
 		objScript{objIndex=24, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 1)
 			objSetDir(objIndex, 2)
@@ -971,7 +971,7 @@ map.touch[0]=||do
 		objMove(objIndex, 1, 1)
 		objMove(objIndex, 2, 1)
 	end}
-	mapFlagSet(497, false)
+	eventFlagSet(497, false)
 	setUserControl(true)
 	objSetSolid(22, true)
 	objSetSolid(21, true)
@@ -979,7 +979,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(316) or mapFlagGet(496) then return end
+	if eventFlagGet(316) or eventFlagGet(496) then return end
 	objSetSolid(23, false)
 	objScript{objIndex=23, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 2)
@@ -1003,11 +1003,11 @@ map.touch[1]=||do
 		objSetDir(objIndex, 2)
 	end}
 	objSetSolid(23, true)
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 
 map.touch[2]=||do
-	if mapFlagGet(316) or mapFlagGet(497) then return end
+	if eventFlagGet(316) or eventFlagGet(497) then return end
 	objSetSolid(24, false)
 	objScript{objIndex=24, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 2)
@@ -1031,63 +1031,63 @@ map.touch[2]=||do
 		objSetDir(objIndex, 2)
 	end}
 	objSetSolid(24, true)
-	mapFlagSet(497, true)
+	eventFlagSet(497, true)
 end
 
 local BanquetTalkCounter = require 'ff6.event.vector'!.BanquetTalkCounter
 
 map.npc[0]=||do
 	dialog"The Espers that emerged from the gate are terrifying the Empire!"
-	if mapFlagGet(535) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	if eventFlagGet(535) or not eventFlagGet(124) or eventFlagGet(316) then return end
 	BanquetTalkCounter()
-	mapFlagSet(535, true)
+	eventFlagSet(535, true)
 end
 
 map.npc[1]=||do
 	dialog"We've lost our will to fight."
-	if mapFlagGet(536) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	if eventFlagGet(536) or not eventFlagGet(124) or eventFlagGet(316) then return end
 	BanquetTalkCounter()
-	mapFlagSet(536, true)
+	eventFlagSet(536, true)
 end
 
 map.npc[2]=||do
 	dialog"Kefka's been imprisoned for unspeakable war crimes.\nHe's on his last legs…"
-	if mapFlagGet(537) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	if eventFlagGet(537) or not eventFlagGet(124) or eventFlagGet(316) then return end
 	BanquetTalkCounter()
-	mapFlagSet(537, true)
+	eventFlagSet(537, true)
 end
 
 map.npc[3]=||do
 	dialog"The war's over…"
-	if mapFlagGet(538) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	if eventFlagGet(538) or not eventFlagGet(124) or eventFlagGet(316) then return end
 	BanquetTalkCounter()
-	mapFlagSet(538, true)
+	eventFlagSet(538, true)
 end
 
 map.npc[9]=||do
 	dialog"Kefka! Using poison…\nhow low can you get?!\nI've always hated you!"
-	if mapFlagGet(543) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	if eventFlagGet(543) or not eventFlagGet(124) or eventFlagGet(316) then return end
 	BanquetTalkCounter()
-	mapFlagSet(543, true)
+	eventFlagSet(543, true)
 end
 
 map.npc[14]=||do
 	dialog"I oppose peace!"
-	if mapFlagGet(550) then return end
+	if eventFlagGet(550) then return end
 	eventBattle{eventBattleOptionsIndex=27, background=63}
 	if not battleFlagGet(64) then
 		flashScreenColor(32)
-		if not mapFlagGet(559) then goto _0c87ed end
+		if not eventFlagGet(559) then goto _0c87ed end
 	end
 --_0c87cf:
 	if not battleFlagGet(69) then
 		flashScreenColor(128)
-		if not mapFlagGet(559) then goto _0c87ed end
+		if not eventFlagGet(559) then goto _0c87ed end
 	end
 --_0c87dc:
 	if not battleFlagGet(68) then
 		flashScreenColor(64)
-		if not mapFlagGet(559) then goto _0c87ed end
+		if not eventFlagGet(559) then goto _0c87ed end
 	end
 --_0c87e9:
 	eventVars[0] += 5
@@ -1096,33 +1096,33 @@ map.npc[14]=||do
 	waitForFade()
 	dialog"Some people fight harder after they're cast down!"
 	BanquetTalkCounter()
-	mapFlagSet(550, true)
+	eventFlagSet(550, true)
 end
 
 map.npc[15]=||do
 	dialog"The Empire'll never die!"
-	if mapFlagGet(551) then return end
+	if eventFlagGet(551) then return end
 	BanquetTalkCounter()
-	mapFlagSet(551, true)
+	eventFlagSet(551, true)
 end
 
 map.npc[16]=||do
 	dialog"You deserve a thrashing!"
-	if mapFlagGet(552) then return end
+	if eventFlagGet(552) then return end
 	eventBattle{eventBattleOptionsIndex=27, background=63}
 	if not battleFlagGet(64) then
 		flashScreenColor(32)
-		if not mapFlagGet(559) then goto _0c8840 end
+		if not eventFlagGet(559) then goto _0c8840 end
 	end
 --_0c8822:
 	if not battleFlagGet(69) then
 		flashScreenColor(128)
-		if not mapFlagGet(559) then goto _0c8840 end
+		if not eventFlagGet(559) then goto _0c8840 end
 	end
 --_0c882f:
 	if not battleFlagGet(68) then
 		flashScreenColor(64)
-		if not mapFlagGet(559) then goto _0c8840 end
+		if not eventFlagGet(559) then goto _0c8840 end
 	end
 --_0c883c:
 	eventVars[0] += 5
@@ -1131,28 +1131,28 @@ map.npc[16]=||do
 	waitForFade()
 	dialog"You're strong…\nMaybe you really CAN defeat the Espers…"
 	BanquetTalkCounter()
-	mapFlagSet(552, true)
+	eventFlagSet(552, true)
 end
 
 map.npc[17]=||do
 	dialog"Espers…\nWho'd have dreamed they were that powerful…"
-	if mapFlagGet(553) then return end
+	if eventFlagGet(553) then return end
 	BanquetTalkCounter()
-	mapFlagSet(553, true)
+	eventFlagSet(553, true)
 end
 
 map.npc[18]=||do
 	dialog"We'll never knuckle under…"
-	if mapFlagGet(554) then return end
+	if eventFlagGet(554) then return end
 	BanquetTalkCounter()
-	mapFlagSet(554, true)
+	eventFlagSet(554, true)
 end
 
 map.touch[8]=||do
-	if not mapFlagGet(125) or mapFlagGet(568) then return end
+	if not eventFlagGet(125) or eventFlagGet(568) then return end
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
-		mapFlagSet(1591, true)
+	if eventFlagGet(427) then
+		eventFlagSet(1591, true)
 		charSetParty(11, 0)
 		objSetVisible(11, false)
 		deleteObj(11)
@@ -1194,7 +1194,7 @@ map.touch[8]=||do
 	sleep(1/2)
 	dialog"Imperial troops have withdrawn from South Figaro."
 	_0ac7f1()
-	mapFlagSet(630, true)
+	eventFlagSet(630, true)
 	eventVarCmp(eventVars[0], 50)
 	charSwitch{
 		{2, _0c926e},

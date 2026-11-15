@@ -12,7 +12,7 @@ local InnNormal = commonEvents!.InnNormal
 local Return = commonEvents!.Return
 
 map.start=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		playSong(29)
 	else
 		playSong(42)
@@ -24,7 +24,7 @@ map.npc[0]=||do
 	return callForDialogResult(
 		||do
 			takeGP(150)
-			if mapFlagGet(446) then return NotEnoughGP() end
+			if eventFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 3, 5)

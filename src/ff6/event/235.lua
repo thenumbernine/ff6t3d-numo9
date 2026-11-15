@@ -28,7 +28,7 @@ map.npc[14] = require 'ff6.event.219'.npc![8]
 
 map.npc[7]=||do
 	stopTimer(0)
-	mapFlagSet(700, false)
+	eventFlagSet(700, false)
 	dialog"ULTROS: Phew! Rats!"
 	objSetSolid(49, false)
 	objSetSolid(23, false)
@@ -363,7 +363,7 @@ map.npc[7]=||do
 	end
 	--_0ac128
 	objSetVisible(35, false)
-	mapFlagSet(843, false)
+	eventFlagSet(843, false)
 	map231_start()
 	fadeIn()
 	objScript{objIndex=16, cb=|objIndex|do
@@ -584,7 +584,7 @@ map.npc[7]=||do
 	fadeOut(2)
 	waitForFade()
 	PartySetSolid()
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	charResetStats(9, 9)
 	map8_npc0 ()
 	setScreenLocked(false)
@@ -596,7 +596,7 @@ map.npc[8]=||do
 		_0aba0b()
 	else
 		objSetVisible(24, false)
-		mapFlagSet(844, false)
+		eventFlagSet(844, false)
 		fadeIn()
 	end
 end
@@ -607,7 +607,7 @@ map.npc[9]=||do
 		_0aba0b()
 	else
 		objSetVisible(25, false)
-		mapFlagSet(845, false)
+		eventFlagSet(845, false)
 		fadeIn()
 	end
 end
@@ -618,7 +618,7 @@ map.npc[10]=||do
 		_0aba0b()
 	else
 		objSetVisible(26, false)
-		mapFlagSet(846, false)
+		eventFlagSet(846, false)
 		fadeIn()
 	end
 end
@@ -629,7 +629,7 @@ map.npc[11]=||do
 		_0aba0b()
 	else
 		objSetVisible(27, false)
-		mapFlagSet(847, false)
+		eventFlagSet(847, false)
 		fadeIn()
 	end
 end
@@ -640,7 +640,7 @@ map.npc[12]=||do
 		_0aba0b()
 	else
 		objSetVisible(28, false)
-		mapFlagSet(848, false)
+		eventFlagSet(848, false)
 		fadeIn()
 	end
 end
@@ -648,7 +648,7 @@ end
 map.start=||do
 	spcInterrupt(0xff1081)
 	_0ac8f6()
-	mapFlagSet(458, true)
+	eventFlagSet(458, true)
 	objEnableCollisionEvent(24, true)
 	objEnableCollisionEvent(25, true)
 	objEnableCollisionEvent(26, true)
@@ -659,7 +659,7 @@ map.start=||do
 		sleep(6/60)
 	end
 	_0ad2ec()
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	_0af0fa()
 	_0af11f()
 

@@ -14,10 +14,10 @@ map.npc[3] = DogBark2
 map.npc[4] = DogBark2
 
 map.npc[17]=||do
-	if not mapFlagGet(471) then return BirdChirp() end
-	mapFlagSet(471, false)
-	mapFlagSet(664, true)	-- 664 = WoRZozo_RustRidForSale
-	mapFlagSet(900, true)
+	if not eventFlagGet(471) then return BirdChirp() end
+	eventFlagSet(471, false)
+	eventFlagSet(664, true)	-- 664 = WoRZozo_RustRidForSale
+	eventFlagSet(900, true)
 	playSound(192)
 	sleep(1/4)
 	playSound(192)
@@ -66,7 +66,7 @@ map.npc[17]=||do
 	sleep(1/2)
 	fadeOut(8)
 	waitForFade()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(57)
 	setMap{mapIndex=1, dir=0, pos={0x45, 0xb8}, vehicle=1, async=true}
 	vehicleScript{cb=|objIndex|do
@@ -91,9 +91,9 @@ map.npc[17]=||do
 		sleep(6/60)
 	end}
 	setMap{mapIndex=284, zUpper=true, dir=3, pos={0x17, 0x0a}, noFadeIn=true, useStartEvent=true}
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	playSong(52)
-	mapFlagSet(1660, false)
+	eventFlagSet(1660, false)
 	objSetVisible(33, false)
 	sortObjects()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -109,7 +109,7 @@ local map196_start = require 'ff6.event.196'!.start
 
 map.start=||do
 	map196_start()
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 3, 1)
@@ -138,7 +138,7 @@ map.start=||do
 			objSetDir(objIndex, 2)
 		until false
 	end}
-	if mapFlagGet(125) then return end
+	if eventFlagGet(125) then return end
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 3, 2)
@@ -335,9 +335,9 @@ map.start=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		dialog"Recently Lola has been receiving a lot of letters.\nMust be from that guy in Mobliz…?"
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		dialog"I feel a little down…"
 	else
 		dialog"Say, you wanna get hitched?"
@@ -366,9 +366,9 @@ map.npc[9]=||do
 	dialog"This is our only means of recreation."
 end
 map.npc[10]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		dialog"A Knight came through here recently…\nHe was amazing! But his heart was full of chaos…[CLEAR]When he can cope with his pain, he'll be the mightiest warrior alive."
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		dialog"We must begin to rebuild!"
 	else
 		dialog"Maranda used to be this continent's most beautiful town! Look what the Empire's done to it!"
@@ -376,13 +376,13 @@ map.npc[10]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0c09ab
 		dialog"I've learned a lot about our new world from the thieves and travelers that have come through here.[CLEAR]What shall I talk about?[CLEAR][PROMPT] (Narshe)\n[PROMPT] (The Veldt)\n[PROMPT] (Doma Castle)\n[PROMPT] (Nothing, thanks!)"
 		return callForDialogResult(
 			||do
 				sleep(1/2)
-				mapFlagSet(460, true)
+				eventFlagSet(460, true)
 				setMap{mapIndex=1, dir=0, pos={0x73, 0x24}, vehicle=1}
 				vehicleScript{cb=|objIndex|do
 					objSetVisible(objIndex, false)
@@ -398,12 +398,12 @@ map.npc[2]=||do
 				end}
 				fadeIn()
 				waitForFade()
-				mapFlagSet(460, false)
+				eventFlagSet(460, false)
 				setUserControl(true)
 			end,
 			||do
 				sleep(1/2)
-				mapFlagSet(460, true)
+				eventFlagSet(460, true)
 				setMap{mapIndex=1, dir=0, pos={0xcf, 0x5c}, vehicle=1}
 				vehicleScript{cb=|objIndex|do
 					objSetVisible(objIndex, false)
@@ -419,12 +419,12 @@ map.npc[2]=||do
 				end}
 				fadeIn()
 				waitForFade()
-				mapFlagSet(460, false)
+				eventFlagSet(460, false)
 				setUserControl(true)
 			end,
 			||do
 				sleep(1/2)
-				mapFlagSet(460, true)
+				eventFlagSet(460, true)
 				setMap{mapIndex=1, dir=0, pos={0xab, 0x4e}, vehicle=1}
 				vehicleScript{cb=|objIndex|do
 					objSetVisible(objIndex, false)
@@ -440,12 +440,12 @@ map.npc[2]=||do
 				end}
 				fadeIn()
 				waitForFade()
-				mapFlagSet(460, false)
+				eventFlagSet(460, false)
 				setUserControl(true)
 			end,
 			assert(Return)
 		)
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		--_0c650a
 		dialog"That boy made to serve as a soldier has returned!"
 	else
@@ -454,9 +454,9 @@ map.npc[2]=||do
 end
 
 map.npc[12]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		dialog"A spell ago, some oddball came strolling through here.\nKept callin' people “thou.”"
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		dialog"When peace was reached, the soldiers left our town."
 	else
 		dialog"These troopers are crazy!\nHow long can things keep going on like this?"
@@ -464,16 +464,16 @@ map.npc[12]=||do
 end
 
 map.npc[11]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0c653a
-		mapFlagSet(1690, true)
+		eventFlagSet(1690, true)
 		dialog"Your own past can be your worst enemy. Friends…family…gotta let 'em all go…"
 		sleep(1/2)
 		setCharSwitchFlags(0xde)
-		if mapFlagGet(418) and not mapFlagGet(218) then
+		if eventFlagGet(418) and not eventFlagGet(218) then
 			dialog"Could that have been you,\n[CYAN]…?\nYou look so confused, maybe\nyou'd better go back home."
 		end
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		dialog"The Imperial troopers are gone! Let's dance! Let's sing!"
 	else
 		dialog"Tzen and Albrook, too, fell to the Empire."
@@ -485,7 +485,7 @@ map.npc[15]=||do
 end
 
 map.npc[16]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		dialog"You know that guy in Zozo who says,\n“This place is dangerous!”?[CLEAR]He's the only one guy in that town who tells the truth.\nMaybe he can help you."
 	else
 		dialog"I was forced into the Empire's army. They made me do some awful things…"

@@ -12,9 +12,9 @@ local MoveToFaceRightAtNPC = commonEvents!.MoveToFaceRightAtNPC
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 map.touch[0]=map.touch[1]:=||do
-	if mapFlagGet(266) then return end
-	mapFlagSet(266, true)
-	mapFlagSet(796, true)
+	if eventFlagGet(266) then return end
+	eventFlagSet(266, true)
+	eventFlagSet(796, true)
 	createObj(16)
 	objSetVisible(16, true)
 	sortObjects()
@@ -121,8 +121,8 @@ map.npc[0]=||do
 	objIncHP(5, math.huge)
 	createObj(5)
 	charSetParty(5, 0)
-	mapFlagSet(741, true)
-	mapFlagSet(757, true)
+	eventFlagSet(741, true)
+	eventFlagSet(757, true)
 	eventBattle{eventBattleOptionsIndex=66, background=11}
 	PostBattle()
 	charSetParty(5, 1)
@@ -341,10 +341,10 @@ map.npc[0]=||do
 	objSetSolid(0, true)
 	objSetSolid(5, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(796, false)
-	mapFlagSet(774, false)
-	mapFlagSet(16, true)
-	mapFlagSet(773, false)
+	eventFlagSet(796, false)
+	eventFlagSet(774, false)
+	eventFlagSet(16, true)
+	eventFlagSet(773, false)
 end
 
 return map

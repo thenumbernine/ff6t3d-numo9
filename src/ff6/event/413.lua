@@ -33,7 +33,7 @@ map.npc[2]=||do
 	return callForDialogResult(
 		||do
 			takeGP(400)
-			if mapFlagGet(446) then return NotEnoughGP() end
+			if eventFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 3, 4)
@@ -66,7 +66,7 @@ map.npc[4]=||do
 	dialog"Get a load of the crowds!"
 end
 map.npc[5]=||do
-	if not mapFlagGet(495) then return map.npc[4]() end
+	if not eventFlagGet(495) then return map.npc[4]() end
 	dialog"There's some guy here who's dressed all in black!\nHe's looking for a blade known as the Striker…"
 end
 map.npc[10]=||do
@@ -89,16 +89,16 @@ map.npc[9]=||do
 			fadeOut(8)
 			waitForFade()
 			openColosseumMenu()
-			if not mapFlagGet(494) then
+			if not eventFlagGet(494) then
 				return _0b7972()
 			end
-			if not mapFlagGet(495) then
+			if not eventFlagGet(495) then
 				--_0b796c
 				colosseumBattle()
 				return _0b7972()
 			end
 			colosseumBattle()
-			if not mapFlagGet(415) or mapFlagGet(755) or not mapFlagGet(699) then
+			if not eventFlagGet(415) or eventFlagGet(755) or not eventFlagGet(699) then
 				return _0b7972()
 			end
 			setScreenLocked(true)
@@ -107,14 +107,14 @@ map.npc[9]=||do
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 3)
 			end}
-			mapFlagSet(1527, true)
+			eventFlagSet(1527, true)
 			createObj(27)
 			sortObjects()
 			objSetVisible(27, true)
 			fadeIn(4)
 			waitForFade()
-			mapFlagSet(1366, false)
-			mapFlagSet(1371, false)
+			eventFlagSet(1366, false)
+			eventFlagSet(1371, false)
 			sleep(5/4)
 			dialog("“What're you doing here?”\n[SHADOW]: The only thing I know how to do is fight…", {async=true})
 			sleep(3/4)
@@ -151,9 +151,9 @@ map.npc[9]=||do
 			objSetVisible(27, false)
 			deleteObj(27)
 			sortObjects()
-			mapFlagSet(495, false)
+			eventFlagSet(495, false)
 			CountParty()
-			if not mapFlagGet(419) then
+			if not eventFlagGet(419) then
 				createObj(3)
 				charSetParty(3, 1)
 				sortObjects()
@@ -161,11 +161,11 @@ map.npc[9]=||do
 			--_0b7954
 			objSetFullHPMP(3)
 			objStatusOr(3, 0x4000)
-			mapFlagSet(755, true)
+			eventFlagSet(755, true)
 			_0acfbd()
 			objSetSolid(27, true)
 			objSetSolid(49, true)
-			mapFlagSet(1527, false)
+			eventFlagSet(1527, false)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 2)
 			end}

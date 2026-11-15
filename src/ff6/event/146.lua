@@ -33,9 +33,9 @@ map.npc[0]=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(432) then return end
-	if mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if not eventFlagGet(432) then return end
+	if eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	dialog"[CYAN]: Be these time schedules?\n[SABIN]: Hmmm…\nThey're all blank!"
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -47,8 +47,8 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(432) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if not eventFlagGet(432) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	SetPartyForCharFlag()
 	PartySetNotSolid()
 	partySetChars(5, 2, 255, 255)
@@ -204,58 +204,58 @@ map.touch[1]=||do
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	_0b6ac3()
-	if mapFlagGet(388) then
+	if eventFlagGet(388) then
 		--_0bb967
 		setMapLayer{layer=1, x=7, y=5, w=1, h=1, data={61}, refresh=true}
-		mapFlagSet(388, false)
+		eventFlagSet(388, false)
 		setUserControl(true)
 		sleep(1/2)
 		return
 	end
 	setMapLayer{layer=1, x=7, y=5, w=1, h=1, data={46}, refresh=true}
-	mapFlagSet(388, true)
+	eventFlagSet(388, true)
 	setUserControl(true)
 	sleep(1/2)
 end
 
 map.touch[4]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	_0b6ac3()
-	if mapFlagGet(389) then
+	if eventFlagGet(389) then
 		--_0bb98f
 		setMapLayer{layer=1, x=8, y=5, w=1, h=1, data={61}, refresh=true}
-		mapFlagSet(389, false)
+		eventFlagSet(389, false)
 		setUserControl(true)
 		sleep(1/2)
 		return
 	end
 	setMapLayer{layer=1, x=8, y=5, w=1, h=1, data={46}, refresh=true}
-	mapFlagSet(389, true)
+	eventFlagSet(389, true)
 	setUserControl(true)
 	sleep(1/2)
 end
 
 map.touch[5]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	_0b6ac3()
-	if mapFlagGet(390) then
+	if eventFlagGet(390) then
 		--_0bb9b7
 		setMapLayer{layer=1, x=9, y=5, w=1, h=1, data={61}, refresh=true}
-		mapFlagSet(390, false)
+		eventFlagSet(390, false)
 		setUserControl(true)
 		sleep(1/2)
 	else
 		setMapLayer{layer=1, x=9, y=5, w=1, h=1, data={46}, refresh=true}
-		mapFlagSet(390, true)
+		eventFlagSet(390, true)
 		setUserControl(true)
 		sleep(1/2)
 	end
 end
 
 map.touch[6]=map.touch[7]:=map.touch[8]:=||do
-	if mapFlagGet(164) or not mapFlagGet(436) or not mapFlagGet(435) then return end
+	if eventFlagGet(164) or not eventFlagGet(436) or not eventFlagGet(435) then return end
 	dialog"Something's written here![CLEAR]What? What? [PAUSE][CLEAR]To stop the train, shut the first and third pressure valves, and operate the switch outside, near the smoke stack."
 end
 
@@ -263,7 +263,7 @@ map.touch[9] = require 'ff6.event.141'.touch![0]
 
 map.start=||do
 	--_0bb90e
-	if not mapFlagGet(388) then
+	if not eventFlagGet(388) then
 		--_0bb91b
 		setMapLayer{layer=1, x=7, y=5, w=1, h=1, data={61}, refresh=true}
 	else
@@ -271,7 +271,7 @@ map.start=||do
 	end
 
 	--_0bb922
-	if not mapFlagGet(389) then
+	if not eventFlagGet(389) then
 		--_0bb92f
 		setMapLayer{layer=1, x=8, y=5, w=1, h=1, data={61}, refresh=true}
 	else
@@ -279,27 +279,27 @@ map.start=||do
 	end
 
 	--_0bb936
-	if not mapFlagGet(390) then
+	if not eventFlagGet(390) then
 		--_0bb943
 		setMapLayer{layer=1, x=9, y=5, w=1, h=1, data={61}, refresh=true}
 	else
 		setMapLayer{layer=1, x=9, y=5, w=1, h=1, data={46}, refresh=true}
 	end
 
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		return _0b6a55()
 	end
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		setMap{mapIndex=141, dir=2, pos={0x26, 0x09}}
 		return
 	end
 	--_0b93bf
-	mapFlagSet(388, false)
-	mapFlagSet(389, false)
-	mapFlagSet(390, false)
+	eventFlagSet(388, false)
+	eventFlagSet(389, false)
+	eventFlagSet(390, false)
 	pixelateScreen(5)
 	fadeOut(5)
 	waitForFade()
@@ -345,18 +345,18 @@ map.touch[2]=||do
 		objSetDir(objIndex, 2)
 		sleep(8/15)
 	end}
-	mapFlagSet(1527, true)
+	eventFlagSet(1527, true)
 	createObj(16)
 	sortObjects()
 	changeMapPalette(14, 6)
 	_0b6a22()
 	deleteObj(16)
 	sortObjects()
-	mapFlagSet(1527, false)
+	eventFlagSet(1527, false)
 	setUserControl(true)
 	setScreenLocked(false)
 	sleep(3/4)
-	mapFlagSet(1348, true)
+	eventFlagSet(1348, true)
 	changeMapPalette(14, 4)
 	createObj(17)
 	_0b6a4c()
@@ -427,7 +427,7 @@ map.touch[2]=||do
 		objMove(objIndex, 3, 1)
 		objMove(objIndex, 2, 7)
 	end}
-	mapFlagSet(1348, false)
+	eventFlagSet(1348, false)
 	objSetSolid(17, true)
 	objSetSolid(18, true)
 	objSetSolid(19, true)

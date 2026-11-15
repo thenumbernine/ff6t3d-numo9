@@ -20,8 +20,8 @@ map.npc[24] = commonEvents!.DogBark
 
 map.start=||do
 	InitSong()
-	if mapFlagGet(144) then return end
-	if not mapFlagGet(142) then
+	if eventFlagGet(144) then return end
+	if not eventFlagGet(142) then
 		--_0bd51e
 		setMapLayer{layer=1, x=35, y=21, w=1, h=1, data={240}}
 		setMapLayer{layer=1, x=34, y=12, w=14, h=13, data={240, 147, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 72, 194, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 88, 187, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 187, 69, 49, 49, 49, 192, 193, 71, 71, 71, 49, 49, 49, 70, 240, 85, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 86, 240, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102, 240, 69, 66, 67, 68, 72, 71, 5, 71, 71, 66, 67, 68, 70, 240, 85, 71, 71, 71, 56, 55, 21, 55, 55, 71, 71, 71, 86, 240, 101, 162, 37, 38, 88, 34, 35, 36, 87, 37, 38, 121, 102, 240, 240, 178, 53, 54, 226, 50, 51, 52, 226, 53, 54, 137, 187, 240, 240, 240, 240, 241, 242, 226, 226, 226, 242, 243, 197, 197, 240, 240, 240, 240, 240, 240, 240, 241, 226, 243, 240, 6, 64, 64, 6, 240, 240, 240, 240, 240, 240, 240, 224, 240, 240, 240, 6, 6, 240}}
@@ -87,13 +87,13 @@ map.start=||do
 end
 
 map.npc[0]=map.npc[21]:=map.npc[22]:=||do
-	if mapFlagGet(144) then
+	if eventFlagGet(144) then
 		dialog"[STRAGO] is a Blue Mage by training. He can memorize the attacks of monsters he has fought…"
-	elseif not mapFlagGet(125) then
+	elseif not eventFlagGet(125) then
 		return IveNeverSeenYouBefore()
-	elseif mapFlagGet(400) then
+	elseif eventFlagGet(400) then
 		return SayFIRE()
-	elseif mapFlagGet(141) then
+	elseif eventFlagGet(141) then
 		dialog"Old man [STRAGO] looks like he's on his last legs, but he used to be a powerful warrior."
 	else
 		dialog"Espers? What in blazes are they? If they're animals, talk to the old guy that lives on the edge of town."
@@ -102,11 +102,11 @@ end
 
 -- also map348_npc0
 map.npc[10]=||do
-	if not mapFlagGet(125) then
+	if not eventFlagGet(125) then
 		return IveNeverSeenYouBefore()
-	elseif mapFlagGet(144) then
+	elseif eventFlagGet(144) then
 		dialog"MAYOR: No one is to divulge that we are able to use magic!"
-	elseif mapFlagGet(400) then
+	elseif eventFlagGet(400) then
 		return SayFIRE()
 	else
 		dialog"MAYOR: Welcome, welcome!\n[PAUSE]Magic…? What is this “magic”?"
@@ -114,9 +114,9 @@ map.npc[10]=||do
 end
 
 map.npc[1]=||do
-	if not mapFlagGet(125) then
+	if not eventFlagGet(125) then
 		return SayRight()
-	elseif mapFlagGet(400) then
+	elseif eventFlagGet(400) then
 		return SayFIRE()
 	else
 		dialog"Oh, wow!!!\nStrangers!!"
@@ -124,11 +124,11 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(145) then
+	if eventFlagGet(145) then
 		dialog"Use rods as items during battle for some amazing results![CLEAR]Only problem is they break after being used once!"
-	elseif not mapFlagGet(141) or not mapFlagGet(125) then
+	elseif not eventFlagGet(141) or not eventFlagGet(125) then
 		dialog"For some reason the inn keeper doesn't like strangers!"
-	elseif mapFlagGet(400) then
+	elseif eventFlagGet(400) then
 		return SayFIRE()
 	else
 		dialog"Have you talked to old man [STRAGO]? Do so, and the inn keeper may be more reasonable."
@@ -136,13 +136,13 @@ map.npc[2]=||do
 end
 
 map.npc[3]=||do
-	if not mapFlagGet(125) then
+	if not eventFlagGet(125) then
 		dialog"Get outta the way!"
-	elseif mapFlagGet(144) then
+	elseif eventFlagGet(144) then
 		dialog"My house burned down!"
-	elseif mapFlagGet(400) then
+	elseif eventFlagGet(400) then
 		dialog"Waaah…my beautiful house…!"
-	elseif mapFlagGet(141) then
+	elseif eventFlagGet(141) then
 		dialog"Have you met little [RELM]? She loves to paint pictures! Wonder if she'd do my portrait?"
 	else
 		dialog"Ha!\nNo admittance!"
@@ -150,8 +150,8 @@ map.npc[3]=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(125) or mapFlagGet(139) or mapFlagGet(142) then return end
-	mapFlagSet(1286, true)
+	if not eventFlagGet(125) or eventFlagGet(139) or eventFlagGet(142) then return end
+	eventFlagSet(1286, true)
 	sortObjects()
 	createObj(22)
 	objSetVisible(22, true)
@@ -193,13 +193,13 @@ map.touch[0]=||do
 	end}
 	objSetVisible(22, false)
 	deleteObj(22)
-	mapFlagSet(139, true)
-	mapFlagSet(1286, false)
+	eventFlagSet(139, true)
+	eventFlagSet(1286, false)
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(125) or mapFlagGet(140) or mapFlagGet(142) then return end
-	mapFlagSet(1286, true)
+	if not eventFlagGet(125) or eventFlagGet(140) or eventFlagGet(142) then return end
+	eventFlagSet(1286, true)
 	sortObjects()
 	createObj(23)
 	objSetVisible(23, true)
@@ -270,13 +270,13 @@ map.touch[1]=||do
 		objMove(objIndex, 1, 2)
 	end}
 	waitForDialogWindow()
-	mapFlagSet(140, true)
+	eventFlagSet(140, true)
 	deleteObj(23)
 	objSetVisible(23, false)
 	deleteObj(24)
 	objSetVisible(24, false)
 	sortObjects()
-	mapFlagSet(1286, false)
+	eventFlagSet(1286, false)
 end
 
 map.npc[4]=||do
@@ -326,7 +326,7 @@ map.npc[4]=||do
 	setMapLayer{layer=2, x=45, y=16, w=2, h=1, data={197, 198}}
 	setMapLayer{layer=3, x=36, y=13, w=10, h=7, data={65, 0, 0, 0, 67, 0, 3, 0, 0, 3, 68, 67, 65, 3, 66, 3, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0, 3, 66, 65, 0, 3, 65, 0, 3, 1, 66, 67, 0, 0, 0, 1, 68, 0, 2, 4, 69, 0, 2, 0, 0, 4, 129, 0, 3, 0, 0, 1, 131, 1, 3, 0, 0, 0, 0, 0, 0, 4, 67, 4, 0}}
 	refreshMapLayerChanges()
-	mapFlagSet(1287, true)
+	eventFlagSet(1287, true)
 	createObj(28)
 	createObj(29)
 	createObj(30)
@@ -542,7 +542,7 @@ map.npc[4]=||do
 	objScript{objIndex=38, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 28, 23)
 	end}
-	mapFlagSet(1286, true)
+	eventFlagSet(1286, true)
 	objSetVisible(23, true)
 	sortObjects()
 	objScript{objIndex=23, block=true, cb=|objIndex|do
@@ -1366,8 +1366,8 @@ map.npc[4]=||do
 	objSetPal(7, 3)
 	charSetParty(7, 1)
 	sortObjects()
-	mapFlagSet(743, true)
-	mapFlagSet(759, true)
+	eventFlagSet(743, true)
+	eventFlagSet(759, true)
 	objStatusAnd(7, 0x4008)
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
@@ -1416,9 +1416,9 @@ map.npc[4]=||do
 	end}
 	fadeOut()
 	setScreenLocked(false)
-	mapFlagSet(1289, false)
-	mapFlagSet(1286, false)
-	mapFlagSet(1304, true)
+	eventFlagSet(1289, false)
+	eventFlagSet(1286, false)
+	eventFlagSet(1304, true)
 	setMap{mapIndex=351, dir=0, pos={0x04, 0x0b}, async=true}
 	playSong(74)
 	setUserControl(true)

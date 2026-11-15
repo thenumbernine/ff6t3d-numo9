@@ -11,8 +11,8 @@ map.npc[0]=||do
 		objMove(objIndex, 0, 3)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(920, false)
-	mapFlagSet(921, true)
+	eventFlagSet(920, false)
+	eventFlagSet(921, true)
 end
 
 return map

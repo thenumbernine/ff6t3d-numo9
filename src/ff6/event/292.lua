@@ -12,15 +12,15 @@ local _0c1305=||do
 end
 
 map.start=||do
-	if not mapFlagGet(98) then return end
+	if not eventFlagGet(98) then return end
 	_0c1305()
 end
 
 map.touch[0]=||do
-	if mapFlagGet(98) then return end
+	if eventFlagGet(98) then return end
 	playSound(150)
 	sleep(1/2)
-	if mapFlagGet(712) then return end
+	if eventFlagGet(712) then return end
 	setMapLayer{layer=1, x=81, y=13, w=3, h=3, data={32, 196, 197, 7, 212, 213, 105, 66, 64}}
 	setMapLayer{layer=2, x=81, y=13, w=3, h=3, data={76, 77, 78, 77, 74, 77, 109, 0, 0}}
 	refreshMapLayerChanges()
@@ -28,7 +28,7 @@ map.touch[0]=||do
 	sleep(2/60)
 	_0c1305()
 	playSound(187)
-	mapFlagSet(98, true)
+	eventFlagSet(98, true)
 end
 
 return map

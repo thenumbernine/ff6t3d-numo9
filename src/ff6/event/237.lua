@@ -54,35 +54,35 @@ local _0ab342=||do
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(420) then
+	if eventFlagGet(420) then
 		charSetParty(4, 0)
-		mapFlagSet(849, true)
+		eventFlagSet(849, true)
 		createObj(23)
 		objSetVisible(23, true)
 	end
-	if mapFlagGet(421) then
+	if eventFlagGet(421) then
 		charSetParty(5, 0)
-		mapFlagSet(850, true)
+		eventFlagSet(850, true)
 		createObj(24)
 		objSetVisible(24, true)
 	end
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		charSetParty(2, 0)
-		mapFlagSet(851, true)
+		eventFlagSet(851, true)
 		createObj(25)
 		objSetVisible(25, true)
 	end
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		charSetParty(11, 0)
-		mapFlagSet(852, true)
+		eventFlagSet(852, true)
 		createObj(26)
 		objSetVisible(26, true)
 	end
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		charSetParty(3, 0)
 		deleteObj(3)
-		mapFlagSet(755, false)
-		mapFlagSet(281, true)
+		eventFlagSet(755, false)
+		eventFlagSet(281, true)
 	end
 	createObj(6)
 	objSetSprite(6, 26)
@@ -99,14 +99,14 @@ local _0ab3bb=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"IMPRESARIO: We're all in this together!"
-	if mapFlagGet(273) then
+	if eventFlagGet(273) then
 		playSong(38)
-		mapFlagSet(86, true)
-		mapFlagSet(87, true)
-		mapFlagSet(88, false)
-		mapFlagSet(272, false)
-		mapFlagSet(838, false)
-		if not mapFlagGet(295) then goto _0ab3e0_2 end
+		eventFlagSet(86, true)
+		eventFlagSet(87, true)
+		eventFlagSet(88, false)
+		eventFlagSet(272, false)
+		eventFlagSet(838, false)
+		if not eventFlagGet(295) then goto _0ab3e0_2 end
 	end
 	--_0ab3e0
 	playSong(67)
@@ -169,25 +169,25 @@ local _0ab3bb=||do
 	objSetVisible(6, false)
 	charSetParty(6, 7)
 	_0acfe6()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	partySetChars(1, 255, 255, 255)
 	_0ab342()
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(832, false)
-	mapFlagSet(833, true)
-	if not mapFlagGet(273) then
+	eventFlagSet(832, false)
+	eventFlagSet(833, true)
+	if not eventFlagGet(273) then
 		setMap{mapIndex=234, zUpper=true, dir=0, pos={0x10, 0x2d}, useStartEvent=true, async=true}
 	else
 		--_0ab44c
 		setMap{mapIndex=233, zUpper=true, dir=0, pos={0x10, 0x2d}, useStartEvent=true, async=true}
-		mapFlagSet(870, true)
+		eventFlagSet(870, true)
 	end
 end
 
 map.touch[0]=||do
-	if mapFlagGet(272) then
+	if eventFlagGet(272) then
 		setMap{mapIndex=231, zUpper=true, dir=0, pos={0x19, 0x30}, useStartEvent=true}
-	elseif mapFlagGet(87) then
+	elseif eventFlagGet(87) then
 		setMap{mapIndex=233, zUpper=true, dir=0, pos={0x19, 0x30}, useStartEvent=true}
 	else
 		setMap{mapIndex=234, zUpper=true, dir=0, pos={0x19, 0x30}, useStartEvent=true}
@@ -195,9 +195,9 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(272) then
+	if eventFlagGet(272) then
 		setMap{mapIndex=231, zUpper=true, dir=0, pos={0x07, 0x30}, useStartEvent=true}
-	elseif mapFlagGet(87) then
+	elseif eventFlagGet(87) then
 		setMap{mapIndex=233, zUpper=true, dir=0, pos={0x07, 0x30}, useStartEvent=true}
 	else
 		setMap{mapIndex=234, zUpper=true, dir=0, pos={0x07, 0x30}, useStartEvent=true}
@@ -205,7 +205,7 @@ map.touch[1]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(85) then
+	if eventFlagGet(85) then
 		dialog"Performance underway."
 	else
 		dialog"The Opera House's closed."
@@ -213,7 +213,7 @@ map.npc[4]=||do
 end
 
 map.npc[10]=||do
-	if not mapFlagGet(903) then
+	if not eventFlagGet(903) then
 		dialog"Thank goodness!"
 	else
 		dialog"Shriek!!!\nHelp…HELP!!!\nTalk to the Impresario!"
@@ -226,19 +226,19 @@ end
 
 map.npc[2]=||do
 	_0acfbd()
-	if mapFlagGet(277) then
+	if eventFlagGet(277) then
 		--_0ab3b3
 		dialog"IMPRESARIO: You have 1 more chance."
 		_0ab3bb()
 		return
 	end
-	if mapFlagGet(276) then
+	if eventFlagGet(276) then
 		--_0ab3ab
 		dialog"IMPRESARIO: You have 2 more chances."
 		_0ab3bb()
 		return
 	end
-	if mapFlagGet(275) then
+	if eventFlagGet(275) then
 		--_0ab3a3
 		dialog"IMPRESARIO: Sorry,\nbut yesterday's performance was awful! I'll give you just 3 more chances!"
 		_0ab3bb()
@@ -735,7 +735,7 @@ map.npc[2]=||do
 	dialog("ULTROS: D'haaaaa!\nCome on! Read it…!", {bottomOfScreen=true})
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	objUnequipAll(6)
 	deleteObj(6)
 	charSetParty(6, 7)
@@ -1075,16 +1075,16 @@ map.npc[2]=||do
 		sleep(3/60)
 	end
 	objWaitFor(48)
-	mapFlagSet(85, true)
-	mapFlagSet(89, true)
-	mapFlagSet(90, true)
-	mapFlagSet(832, false)
-	mapFlagSet(834, false)
-	mapFlagSet(833, true)
-	mapFlagSet(835, false)
-	mapFlagSet(836, true)
-	mapFlagSet(1617, false)
-	mapFlagSet(398, true)
+	eventFlagSet(85, true)
+	eventFlagSet(89, true)
+	eventFlagSet(90, true)
+	eventFlagSet(832, false)
+	eventFlagSet(834, false)
+	eventFlagSet(833, true)
+	eventFlagSet(835, false)
+	eventFlagSet(836, true)
+	eventFlagSet(1617, false)
+	eventFlagSet(398, true)
 	setScreenLocked(false)
 	_0acfe6()
 	setUserControl(true)
@@ -1097,8 +1097,8 @@ map.npc[7]=||do
 	dialog"I owe you one, so I'm gonna jam up your opera!\n[TAB 21]Ultros[END]"
 	objSetVisible(23, false)
 	dialog"[LOCKE]: Again!"
-	mapFlagSet(870, false)
-	mapFlagSet(88, true)
+	eventFlagSet(870, false)
+	eventFlagSet(88, true)
 end
 
 map.start=||do

@@ -6,10 +6,10 @@ local map = {touch={}, npc={}}
 -- Figaro Castle Library
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a6c5a
 		dialog"Magicite gives humans magical powers?\nAmazing!"
-	elseif mapFlagGet(72) then
+	elseif eventFlagGet(72) then
 		--_0a6c56
 		dialog"Wanna get past the mountains?\nThis castle can't fly, but it can submerge! Find the person in charge of the Engine Room!"
 	else
@@ -18,10 +18,10 @@ map.npc[0]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(735) then
+	if eventFlagGet(735) then
 		--_0a6c72
 		dialog"Ancient texts I'm studying speak of a “1000 year-old city beneath the sand.”[CLEAR]I wonder what this means, [CLEAR]“…when the queen stands and takes 5 steps…”"
-	elseif mapFlagGet(164) then
+	elseif eventFlagGet(164) then
 		--_0a6c6e
 		dialog"Has magic really made a comeback…"
 	else
@@ -30,8 +30,8 @@ map.npc[1]=||do
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
-	if not mapFlagGet(8) then return end
+	if eventFlagGet(438) then return end
+	if not eventFlagGet(8) then return end
 	createObj(18)
 	objSetVisible(18, true)
 	sortObjects()
@@ -44,7 +44,7 @@ map.start=||do
 		objMoveDiag(objIndex, 2)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(8, false)
+	eventFlagSet(8, false)
 end
 
 return map

@@ -12,7 +12,7 @@ map.touch[3] = commonEvents!.SavePoint
 
 --_0c9e23:
 map.touch[0]=||do
-	if mapFlagGet(300) then return end
+	if eventFlagGet(300) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -116,28 +116,28 @@ map.touch[0]=||do
 	sortObjects()
 	objSetSolid(0, true)
 	objSetSolid(15, true)
-	mapFlagSet(300, true)
+	eventFlagSet(300, true)
 end
 
 --_0c9ef2:
 map.start=||do
-	if not mapFlagGet(300) then
+	if not eventFlagGet(300) then
 		setMapLayer{layer=1, x=41, y=5, w=3, h=4, data={29, 13, 13, 150, 146, 12, 91, 91, 91, 17, 17, 17}, refresh=true}
 		setMapLayer{layer=2, x=41, y=5, w=3, h=4, data={95, 95, 95, 95, 95, 95, 146, 146, 146, 146, 146, 146}, refresh=true}
 	end
-	if mapFlagGet(1) then return end
+	if eventFlagGet(1) then return end
 	objSetVehicle(0, 2, true)
 	objSetVehicle(14, 2, true)
 	objSetVehicle(15, 2, true)
 end
 
 map.touch[1]=||do
-	if mapFlagGet(1) then return end
+	if eventFlagGet(1) then return end
 	setMap{mapIndex=39, dir=2, pos={0x1f, 0x16}}
 end
 
 map.touch[2]=||do
-	if mapFlagGet(309) then return end
+	if eventFlagGet(309) then return end
 	createObj(16)
 	objSetVisible(16, true)
 	sortObjects()
@@ -158,7 +158,7 @@ map.touch[2]=||do
 	objSetVisible(16, false)
 	sortObjects()
 	dialog"GUARD: Whelk! Get them!"
-	mapFlagSet(700, false)
+	eventFlagSet(700, false)
 	eventBattle{eventBattleOptionsIndex=64, background=63}
 	PostBattle()
 	fadeIn()
@@ -166,7 +166,7 @@ map.touch[2]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objEnableAnimation(objIndex)
 	end}
-	mapFlagSet(309, true)
+	eventFlagSet(309, true)
 end
 
 return map

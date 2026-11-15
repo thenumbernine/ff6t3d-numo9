@@ -23,7 +23,7 @@ end
 
 -- I could put this in ff6.event.south-figaro ...
 M.NikeahBound = ||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"The ship isn't going anywhere."
 		return
 	end
@@ -53,7 +53,7 @@ end
 -- here only
 local _0a8cef=||do
 	fadeOutSong(64)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	waitForSPC(3)
 	playSong(58)
 end
@@ -72,7 +72,7 @@ M._0a92ca=||do
 	end}
 	setMap{mapIndex=91, zUpper=true, dir=3, pos={0x0e, 0x0c}}
 	setParentMap{mapIndex=1, dir=0, pos={113, 95}}
-	if mapFlagGet(172) then return end
+	if eventFlagGet(172) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
@@ -107,17 +107,17 @@ M._0a92ca=||do
 		return _0a9305(objIndex)
 	end}
 	sleep(16/4)
-	mapFlagSet(172, true)
-	mapFlagSet(1022, false)
-	mapFlagSet(887, false)
-	mapFlagSet(888, false)
-	mapFlagSet(894, true)
+	eventFlagSet(172, true)
+	eventFlagSet(1022, false)
+	eventFlagSet(887, false)
+	eventFlagSet(888, false)
+	eventFlagSet(894, true)
 end
 
 M.SouthFigaroBound = ||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a8cda
-		if not mapFlagGet(172) then
+		if not eventFlagGet(172) then
 			dialog"This ship belongs to the Crimson Robbers."
 		else
 			--_0a8ce4
@@ -129,7 +129,7 @@ M.SouthFigaroBound = ||do
 		end
 	else
 		dialog"South Figaro-bound ferry.\n[PROMPT] (Still need to shop.)\n[PROMPT] (Hop aboard?)"
-		if not mapFlagGet(68) then
+		if not eventFlagGet(68) then
 			--_0a8cd2
 			return callForDialogResult(
 				assert(Return),
@@ -206,9 +206,9 @@ M.SouthFigaroBound = ||do
 					}
 					sleep(1)
 					fadeOut(8)
-					mapFlagSet(68, true)
-					mapFlagSet(460, false)
-					mapFlagSet(810, false)
+					eventFlagSet(68, true)
+					eventFlagSet(460, false)
+					eventFlagSet(810, false)
 					return ChooseAScenarioKupo()
 				end
 			)
@@ -239,7 +239,7 @@ M.SouthFigaroBound = ||do
 						objMove(objIndex, 0, 3)
 					end}
 					setMap{mapIndex=91, zUpper=true, dir=3, pos={0x0c, 0x0b}, useStartEvent=true}
-					mapFlagSet(460, false)
+					eventFlagSet(460, false)
 					setParentMap{mapIndex=0, dir=0, pos={84, 112}}
 				end
 			)

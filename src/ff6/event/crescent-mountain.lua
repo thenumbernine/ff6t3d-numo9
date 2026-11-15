@@ -58,7 +58,7 @@ M._0a8ae3=||do	-- eventScript
 		sleep(26/60)
 		vehicleSetDirArrows"lock"
 		vehicleSetDirArrows(false)
-		if not mapFlagGet(439) then
+		if not eventFlagGet(439) then
 			--_0a8c15
 			vehicleMove(11, 3)
 			vehicleMove(9, 18)
@@ -128,7 +128,7 @@ M._0a8b8e=|objIndex|do	-- vehicleScript
 	sleep(12/60)
 	vehicleSetDirArrows"lock"
 	vehicleSetDirArrows(false)
-	if not mapFlagGet(439) then
+	if not eventFlagGet(439) then
 		--_0a8c58
 		sleep(6/60)
 		vehicleMove(9, 16)
@@ -192,7 +192,7 @@ end
 
 -- map175_touch1, _0a8b8e (map167, map168)
 M._0a8be3=|objIndex|do	-- vehicleScript
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setMap{mapIndex=0, dir=2, pos={0x80, 0x49}}
 	worldScript{cb=|objIndex|do
 		objSetVisible(objIndex, false)
@@ -209,7 +209,7 @@ M._0a8be3=|objIndex|do	-- vehicleScript
 		objMoveDiag(objIndex, 3)
 		objMoveDiag(objIndex, 3)
 		objMoveDiag(objIndex, 3)
-		mapFlagSet(460, false)
+		eventFlagSet(460, false)
 		setMap{mapIndex=187, zUpper=true, dir=2, pos={0x18, 0x0b}, noFadeIn=true, useStartEvent=true}
 		-- so here
 		-- we were in vehicle-script

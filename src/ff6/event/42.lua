@@ -10,7 +10,7 @@ local _0c9ad5 = commonEvents!._0c9ad5
 local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
 
 map.touch[0]=||do
-	if mapFlagGet(1) then return end
+	if eventFlagGet(1) then return end
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
 	end}
@@ -89,7 +89,7 @@ map.touch[0]=||do
 	end
 	sleep(2)
 	playSong(0)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	sleep(1/4)
 	eventBattle{eventBattleOptionsIndex=77, background=63, noSound=true, noBlur=true}
 	objSetSolid(14, true)
@@ -101,7 +101,7 @@ map.touch[0]=||do
 	objIncMP(0, math.huge)
 	giveItem(246)
 	giveItem(246)
-	mapFlagSet(449, false)
+	eventFlagSet(449, false)
 	objSetVehicle(0, 0, false)
 	objSetVehicle(14, 0, false)
 	objSetVehicle(15, 0, false)

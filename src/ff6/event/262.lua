@@ -29,19 +29,19 @@ local _0c7666=||do
 end
 
 map.touch[21]=||do
-	if not mapFlagGet(105) then return end
+	if not eventFlagGet(105) then return end
 	setMap{mapIndex=240, dir=2, pos={0x3a, 0x03}, useStartEvent=true}
 end
 
 map.start=||do
 	changeMapPalette(14, 12)
 	changeMapPalette(15, 10)
-	if mapFlagGet(105) then
+	if eventFlagGet(105) then
 		shakeScreen(246)
 		setMapLayer{layer=1, x=18, y=22, w=5, h=4, data={81, 208, 81, 208, 81, 96, 81, 96, 2, 96, 148, 208, 148, 240, 148, 209, 105, 3, 2, 165}, refresh=true}
 		setMapLayer{layer=2, x=18, y=22, w=5, h=4, data={196, 1, 196, 197, 198, 212, 1, 212, 213, 214, 176, 113, 176, 1, 177, 128, 129, 130, 242, 125}, refresh=true}
 	end
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 2, 3)
@@ -81,13 +81,13 @@ map.start=||do
 	objScript{objIndex=20, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 1, 3)
-			mapFlagSet(625, true)
+			eventFlagSet(625, true)
 			sleep(2/15)
-			mapFlagSet(625, false)
+			eventFlagSet(625, false)
 			objMove(objIndex, 3, 3)
-			mapFlagSet(624, true)
+			eventFlagSet(624, true)
 			sleep(2/15)
-			mapFlagSet(624, false)
+			eventFlagSet(624, false)
 		until false
 	end}
 end
@@ -99,7 +99,7 @@ map.touch[0]=||do
 		objDisableAnimation(objIndex)
 		objMoveDiag(objIndex, 2)
 	end}
-	if not mapFlagGet(559) then return _0c7666() end
+	if not eventFlagGet(559) then return _0c7666() end
 end
 
 map.touch[1]=||do
@@ -167,7 +167,7 @@ map.touch[3]=||do
 end
 
 map.touch[4]=||do
-	if not mapFlagGet(433) or not mapFlagGet(436) or not mapFlagGet(624) then return end
+	if not eventFlagGet(433) or not eventFlagGet(436) or not eventFlagGet(624) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		changeLayerPriority(2)
@@ -192,7 +192,7 @@ map.touch[4]=||do
 end
 
 map.touch[5]=||do
-	if not mapFlagGet(435) or not mapFlagGet(436) or not mapFlagGet(625) then return end
+	if not eventFlagGet(435) or not eventFlagGet(436) or not eventFlagGet(625) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		changeLayerPriority(2)
@@ -247,25 +247,25 @@ map.touch[7]=map.touch[8]:=||do
 end
 
 map.touch[9]=||do
-	if mapFlagGet(105) then return end
-	if mapFlagGet(437) then return end
+	if eventFlagGet(105) then return end
+	if eventFlagGet(437) then return end
 	setMapLayer{layer=1, x=19, y=24, w=1, h=2, data={240, 2}}
 	setMapLayer{layer=2, x=19, y=24, w=1, h=2, data={1, 242}}
 	refreshMapLayerChanges()
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[10]=||do
-	if mapFlagGet(105) then return end
-	if mapFlagGet(437) then return end
+	if eventFlagGet(105) then return end
+	if eventFlagGet(437) then return end
 	setMapLayer{layer=1, x=19, y=24, w=1, h=2, data={51, 2}}
 	setMapLayer{layer=2, x=19, y=24, w=1, h=2, data={202, 218}}
 	refreshMapLayerChanges()
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[11]=||do
-	if mapFlagGet(105) then return end
+	if eventFlagGet(105) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objDisableAnimation(objIndex)
@@ -306,26 +306,26 @@ map.touch[11]=||do
 end
 
 map.touch[12]=||do
-	if mapFlagGet(105) then return end
-	if mapFlagGet(437) then return end
+	if eventFlagGet(105) then return end
+	if eventFlagGet(437) then return end
 	setMapLayer{layer=1, x=21, y=24, w=1, h=2, data={240, 2}}
 	setMapLayer{layer=2, x=21, y=24, w=1, h=2, data={1, 242}}
 	refreshMapLayerChanges()
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[13]=||do
-	if mapFlagGet(105) then return end
-	if mapFlagGet(437) then return end
+	if eventFlagGet(105) then return end
+	if eventFlagGet(437) then return end
 	setMapLayer{layer=1, x=21, y=24, w=1, h=2, data={51, 2}}
 	setMapLayer{layer=2, x=21, y=24, w=1, h=2, data={202, 218}}
 	refreshMapLayerChanges()
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[14]=||do
-	if mapFlagGet(105) then return end
-	if mapFlagGet(437) then return end
+	if eventFlagGet(105) then return end
+	if eventFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objDisableAnimation(objIndex)
@@ -343,12 +343,12 @@ map.touch[14]=||do
 	setMapLayer{layer=1, x=21, y=24, w=1, h=2, data={51, 2}}
 	setMapLayer{layer=2, x=21, y=24, w=1, h=2, data={202, 218}}
 	refreshMapLayerChanges()
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[15]=||do
-	if mapFlagGet(105) then return end
-	if not mapFlagGet(432) or mapFlagGet(437) then return end
+	if eventFlagGet(105) then return end
+	if not eventFlagGet(432) or eventFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objDisableAnimation(objIndex)
@@ -365,27 +365,27 @@ map.touch[15]=||do
 		objEnableAnimation(objIndex)
 		objMove(objIndex, 0, 1)
 	end}
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[16]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	setMapLayer{layer=1, x=11, y=17, w=1, h=2, data={240, 2}}
 	setMapLayer{layer=2, x=11, y=17, w=1, h=2, data={1, 242}}
 	refreshMapLayerChanges()
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[17]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	setMapLayer{layer=1, x=11, y=17, w=1, h=2, data={2, 2}}
 	setMapLayer{layer=2, x=11, y=17, w=1, h=2, data={202, 218}}
 	refreshMapLayerChanges()
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[18]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objDisableAnimation(objIndex)
@@ -405,11 +405,11 @@ map.touch[18]=||do
 		objSetDir(objIndex, 2)
 		objEnableAnimation(objIndex)
 	end}
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[19]=||do
-	if not mapFlagGet(432) or mapFlagGet(437) then return end
+	if not eventFlagGet(432) or eventFlagGet(437) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objDisableAnimation(objIndex)
@@ -428,7 +428,7 @@ map.touch[19]=||do
 		objEnableAnimation(objIndex)
 		objMove(objIndex, 0, 1)
 	end}
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.touch[20]=||do

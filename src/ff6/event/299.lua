@@ -23,46 +23,46 @@ end
 
 -- 299 only
 local _0af1ed=||do
-	if not mapFlagGet(690) or mapFlagGet(204) then return end
+	if not eventFlagGet(690) or eventFlagGet(204) then return end
 	setMapLayer{layer=1, x=100, y=7, w=1, h=2, data={1, 11}}
 	setMapLayer{layer=2, x=100, y=7, w=1, h=2, data={0, 95}}
 	refreshMapLayerChanges()
 end
 
 map.touch[5]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog"Letters have been carved here."
 	dialog"\nDLRO"
-	mapFlagSet(194, true)
+	eventFlagSet(194, true)
 end
 map.touch[6]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog"Letters have been carved here."
 	dialog"\nERAU"
-	mapFlagSet(195, true)
+	eventFlagSet(195, true)
 end
 map.touch[7]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog"Letters have been carved here."
 	dialog"\nQSSI"
-	mapFlagSet(196, true)
+	eventFlagSet(196, true)
 end
 map.touch[8]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog"Letters have been carved here."
 	dialog"\nWEHT"
-	mapFlagSet(197, true)
+	eventFlagSet(197, true)
 end
 map.touch[9]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(274) then
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
+	if eventFlagGet(274) then
 		dialog"\nERAUQS SI DLROW EHT"
 		return
 	end
 	dialog"The tombstone is blank.\nCarve something?\n[PROMPT]  Yes\n [PROMPT]  No"
 	return callForDialogResult(
 		||do
-			if not mapFlagGet(194) or not mapFlagGet(195) or not mapFlagGet(196) or not mapFlagGet(197) then
+			if not eventFlagGet(194) or not eventFlagGet(195) or not eventFlagGet(196) or not eventFlagGet(197) then
 				dialog"Nothing appropriate comes to mind…"
 				return
 			end
@@ -155,7 +155,7 @@ map.touch[9]=||do
 								||dialog"\nQSSI ERAUDL ROWEHT",
 								||do
 									dialog"\nERAUQS SI DLROW EHT"
-									mapFlagSet(274, true)
+									eventFlagSet(274, true)
 									objScript{objIndex=49, block=true, cb=|objIndex|do
 										objAction(objIndex, 33, false)
 									end}
@@ -190,15 +190,15 @@ map.touch[9]=||do
 	)
 end
 map.touch[0]=||do
-	if mapFlagGet(689) or not mapFlagGet(432) or not mapFlagGet(436) then return end
-	mapFlagSet(689, true)
+	if eventFlagGet(689) or not eventFlagGet(432) or not eventFlagGet(436) then return end
+	eventFlagSet(689, true)
 	playSound(187)
 	shakeScreen(241)
 	return _0a41b3()
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(434) or not mapFlagGet(436) or not mapFlagGet(691) then return end
+	if not eventFlagGet(434) or not eventFlagGet(436) or not eventFlagGet(691) then return end
 	objSetSolid(49, false)
 	objSetSolid(17, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -216,7 +216,7 @@ map.touch[3]=||do
 		objMove(objIndex, 2, 5)
 		objEnableAnimation(objIndex)
 	end}
-	mapFlagSet(692, true)
+	eventFlagSet(692, true)
 	setMap{mapIndex=300, zUpper=true, dir=2, pos={0x45, 0x08}, useStartEvent=true}
 	objSetSolid(49, true)
 end
@@ -242,14 +242,14 @@ map.touch[4]=||do
 		objMove(objIndex, 0, 2)
 		objEnableAnimation(objIndex)
 	end}
-	mapFlagSet(692, false)
+	eventFlagSet(692, false)
 	objSetSolid(49, true)
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog("\n[TAB 6]DARYL SLEEPS HERE[END]", {hideBG=true})
-	if mapFlagGet(690) then return end
+	if eventFlagGet(690) then return end
 	sleep(3/4)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -283,14 +283,14 @@ map.touch[2]=||do
 	end}
 	playSound(187)
 	shakeScreen(242)
-	mapFlagSet(690, true)
+	eventFlagSet(690, true)
 	_0af1ed()
 end
 
 map.touch[1]=||do
 	fadeOut(8)
 	waitForFade()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	fadeOutSong(48)
 	waitForSPC(3)
 	playSong(17)
@@ -298,8 +298,8 @@ map.touch[1]=||do
 	updateParty()
 	setMap{mapIndex=301, zUpper=true, dir=0, pos={0x17, 0x03}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=5, color=7, intensity=0, 40, 40}
-	mapFlagSet(449, true)
-	mapFlagSet(450, true)
+	eventFlagSet(449, true)
+	eventFlagSet(450, true)
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 28, 6)
@@ -352,19 +352,19 @@ map.touch[1]=||do
 	deleteObj(16)
 	deleteObj(17)
 	for i=1,24 do _0a434e() end
-	mapFlagSet(497, true)
+	eventFlagSet(497, true)
 end
 
 map.start=||do
-	if mapFlagGet(691) then
+	if eventFlagGet(691) then
 		setMapLayer{layer=3, x=55, y=15, w=3, h=4, data={2, 8, 2, 1, 1, 1, 1, 1, 1, 3, 1, 3}, refresh=true}
-		if not mapFlagGet(692) then
+		if not eventFlagGet(692) then
 			objScript{objIndex=17, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 56, 16)
 			end}
 		end
 	end
-	if mapFlagGet(689) then
+	if eventFlagGet(689) then
 		_0a41b3()
 	end
 	_0af1ed()

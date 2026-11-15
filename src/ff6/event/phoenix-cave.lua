@@ -169,10 +169,10 @@ M.PhoenixCave = ||do
 	sleep(1/2)
 	setScreenLocked(false)
 	dialog("Split up into 2 parties.\nUse the Y Button to switch between groups.", {hideBG=true,bottomOfScreen=true})
-	mapFlagSet(462, true)
+	eventFlagSet(462, true)
 	setUserControl(true)
 
-	mapFlagSet(703, true)
+	eventFlagSet(703, true)
 end
 
 return M

@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Tzen: Relic Shop
 
 map.touch[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=305, dir=2, pos={0x19, 0x09}, useStartEvent=true}
 	else
 		setMap{mapIndex=306, dir=2, pos={0x19, 0x09}, useStartEvent=true}
@@ -14,7 +14,7 @@ map.touch[0]=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(55)
 	else
 		openShopMenu(32)

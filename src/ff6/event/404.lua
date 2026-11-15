@@ -33,7 +33,7 @@ local _0b754b=||do
 end
 
 local _0b7418=||do
-	mapFlagSet(472, true)
+	eventFlagSet(472, true)
 	if math.random() < .5 then
 		--_0b742a
 		if math.random() < .5 then
@@ -92,36 +92,36 @@ map.touch[8]=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(506) then return end
-	mapFlagSet(506, true)
+	if eventFlagGet(506) then return end
+	eventFlagSet(506, true)
 	playSound(166)
 	_0b752f()
 	_0b7418()
 end
 map.npc[1]=||do
-	if mapFlagGet(507) then return end
-	mapFlagSet(507, true)
+	if eventFlagGet(507) then return end
+	eventFlagSet(507, true)
 	playSound(166)
 	_0b7536()
 	_0b7418()
 end
 map.npc[2]=||do
-	if mapFlagGet(508) then return end
-	mapFlagSet(508, true)
+	if eventFlagGet(508) then return end
+	eventFlagSet(508, true)
 	playSound(166)
 	_0b753d()
 	_0b7418()
 end
 map.npc[3]=||do
-	if mapFlagGet(509) then return end
-	mapFlagSet(509, true)
+	if eventFlagGet(509) then return end
+	eventFlagSet(509, true)
 	playSound(166)
 	_0b7544()
 	_0b7418()
 end
 map.npc[4]=||do
-	if mapFlagGet(510) then return end
-	mapFlagSet(510, true)
+	if eventFlagGet(510) then return end
+	eventFlagSet(510, true)
 	playSound(166)
 	_0b754b()
 	_0b7418()
@@ -131,33 +131,33 @@ map.start=||do
 	showLamp(20)
 
 	--_0b750c
-	if mapFlagGet(506) then _0b752f() end
+	if eventFlagGet(506) then _0b752f() end
 
 	--_0b7513
-	if mapFlagGet(507) then _0b7536() end
+	if eventFlagGet(507) then _0b7536() end
 
 	--_0b751a
-	if mapFlagGet(508) then _0b753d() end
+	if eventFlagGet(508) then _0b753d() end
 
 	--_0b7521
-	if mapFlagGet(509) then _0b7544() end
+	if eventFlagGet(509) then _0b7544() end
 
 	--_0b7528
-	if mapFlagGet(510) then _0b754b() end
+	if eventFlagGet(510) then _0b754b() end
 
 	--_0b74a5
-	if mapFlagGet(505) then
+	if eventFlagGet(505) then
 		setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
 	end
 
-	if mapFlagGet(497) then return _0b6ffc() end
-	if mapFlagGet(498) then return _0b7013() end
-	if mapFlagGet(499) then return _0b702a() end
-	if mapFlagGet(500) then return _0b7041() end
-	if mapFlagGet(501) then return _0b7058() end
-	if mapFlagGet(502) then return _0b706b() end
-	if mapFlagGet(503) then return _0b707e() end
-	if mapFlagGet(504) then return _0b7091() end
+	if eventFlagGet(497) then return _0b6ffc() end
+	if eventFlagGet(498) then return _0b7013() end
+	if eventFlagGet(499) then return _0b702a() end
+	if eventFlagGet(500) then return _0b7041() end
+	if eventFlagGet(501) then return _0b7058() end
+	if eventFlagGet(502) then return _0b706b() end
+	if eventFlagGet(503) then return _0b707e() end
+	if eventFlagGet(504) then return _0b7091() end
 end
 
 return map

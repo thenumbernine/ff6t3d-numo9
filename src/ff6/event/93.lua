@@ -11,7 +11,7 @@ local MoveToFaceUpAtNPC = commonEvents!.MoveToFaceUpAtNPC
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 map.npc[0]=||do
-	if mapFlagGet(496) then return end
+	if eventFlagGet(496) then return end
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -52,8 +52,8 @@ map.npc[0]=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"MAN: Of course. He left a couple of days ago after he heard Master Duncan was slain.\nHe headed into the mountains.[CLEAR]I heard Duncan's son, Vargas, is missing as well.\nI have a bad feeling about this…"
-	mapFlagSet(774, false)
-	mapFlagSet(496, true)
+	eventFlagSet(774, false)
+	eventFlagSet(496, true)
 	objScript{objIndex=16, cb=|objIndex|do
 		sleep(4/15)
 		objMove(objIndex, 3, 1)

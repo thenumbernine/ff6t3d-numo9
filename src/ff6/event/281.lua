@@ -11,9 +11,9 @@ local _0cd994 = commonEvents!._0cd994
 local LandFromFall = require 'ff6.event.umaros-cave'!.LandFromFall
 
 map.touch[0]=||do
-	if mapFlagGet(437) then return end
-	mapFlagSet(633, true)	-- WoB_UnusedUmaroCave
-	mapFlagSet(437, true)
+	if eventFlagGet(437) then return end
+	eventFlagSet(633, true)	-- WoB_UnusedUmaroCave
+	eventFlagSet(437, true)
 end
 
 map.touch[1]=||do
@@ -39,7 +39,7 @@ map.touch[2]=||do
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	playSound(150)
 	sleep(1/2)
 	playSound(169)
@@ -53,7 +53,7 @@ map.touch[3]=||do
 end
 
 map.touch[4]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	playSound(150)
 	sleep(1/2)
 	playSound(169)

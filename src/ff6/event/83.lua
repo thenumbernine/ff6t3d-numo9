@@ -18,8 +18,8 @@ local Return = commonEvents!.Return
 local _0a867c=||do
 	objSetSprite(1, 1)
 	objSetPal(1, 1)
-	mapFlagSet(260, false)
-	mapFlagSet(259, false)
+	eventFlagSet(260, false)
+	eventFlagSet(259, false)
 	battleFlagSet(76, false)
 	battleFlagSet(77, false)
 end
@@ -29,7 +29,7 @@ local _0a889d=||do
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 	end}
-	if mapFlagGet(260) or mapFlagGet(259) then
+	if eventFlagGet(260) or eventFlagGet(259) then
 		sleep(1/2)
 		objScript{objIndex=1, block=true, cb=|objIndex|do
 			objAction(objIndex, 9, false)
@@ -145,12 +145,12 @@ local _0a889d=||do
 	dialog("[CELES]: This soldier has something important on him…", {bottomOfScreen=true})
 	createObj(6)
 	charSetParty(6, 1)
-	mapFlagSet(742, true)
-	mapFlagSet(758, true)
+	eventFlagSet(742, true)
+	eventFlagSet(758, true)
 	objSetSolid(16, false)
 	objSetSolid(1, false)
-	mapFlagSet(791, false)
-	mapFlagSet(29, true)
+	eventFlagSet(791, false)
+	eventFlagSet(29, true)
 	objScript{objIndex=1, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 		sleep(2/15)
@@ -199,7 +199,7 @@ end
 -- only map83
 local _0a880a=||do
 	setScreenLocked(false)
-	mapFlagSet(28, true)
+	eventFlagSet(28, true)
 	setUserControl(true)
 end
 
@@ -217,7 +217,7 @@ local _0a87b0=||do
 		objSetVisible(objIndex, false)
 	end}
 	sortObjects()
-	if not mapFlagGet(259) then
+	if not eventFlagGet(259) then
 		--_0a87e7
 		objScript{objIndex=48, cb=|objIndex|do
 			sleep(8/15)
@@ -262,7 +262,7 @@ local _0a87b0=||do
 		objMove(objIndex, 3, 1)
 	end}
 	sleep(2)
-	if mapFlagGet(259) then return _0a880a() end
+	if eventFlagGet(259) then return _0a880a() end
 end -- return
 
 -- only map83
@@ -292,7 +292,7 @@ local _0a86a4=||do
 	end}
 	waitForFade()
 	objSetVisible(1, false)
-	mapFlagSet(1022, true)
+	eventFlagSet(1022, true)
 	objWaitFor(48)
 	setMap{mapIndex=83, zUpper=true, dir=2, pos={0x39, 0x0c}, noFadeIn=true, async=true}
 	objScript{objIndex=48, cb=|objIndex|do
@@ -403,11 +403,11 @@ local _0a86a4=||do
 		objMove(objIndex, 0, 2)
 	end}
 	sleep(1/2)
-	mapFlagSet(791, true)
+	eventFlagSet(791, true)
 	setMap{mapIndex=83, zUpper=true, dir=2, pos={0x23, 0x0e}, noFadeIn=true}
-	mapFlagSet(1022, false)
+	eventFlagSet(1022, false)
 	objSetVisible(1, true)
-	if not mapFlagGet(259) then
+	if not eventFlagGet(259) then
 		--_0a87a7
 		objScript{objIndex=1, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 38, 11)
@@ -420,7 +420,7 @@ local _0a86a4=||do
 		objSetPos(objIndex, 34, 14)
 		objSetDir(objIndex, 2)
 	end}
-	if mapFlagGet(259) then
+	if eventFlagGet(259) then
 		return _0a87b0()
 	end
 end
@@ -430,13 +430,13 @@ map.touch[3] = require 'ff6.event.81'.touch![0]
 map.touch[4] = require 'ff6.event.75'.touch![0]
 
 map.npc[1]=||do
-	if mapFlagGet(496) then
+	if eventFlagGet(496) then
 		--_0a7f74
 		dialog"SOLDIER: …more soup…'n…"
 		return
 	end
 	dialog"Zzz…zzz…"
-	if not mapFlagGet(29) or mapFlagGet(465) then return end
+	if not eventFlagGet(29) or eventFlagGet(465) then return end
 	MoveToFaceRightAtNPC()
 	dialog"There's a clock key in his pocket…\n[PROMPT](Take it.)\n[PROMPT](Stealing is wrong.)"
 	return callForDialogResult(
@@ -477,20 +477,20 @@ map.npc[1]=||do
 			map.start()
 			objSetSolid(49, true)
 			objSetSolid(17, true)
-			mapFlagSet(465, true)
-			mapFlagSet(496, true)
+			eventFlagSet(465, true)
+			eventFlagSet(496, true)
 		end,
 		assert(Return)
 	)
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(29) or mapFlagGet(30) then
+	if not eventFlagGet(29) or eventFlagGet(30) then
 		--_0a8661
-		if mapFlagGet(437) then return end
-		if not mapFlagGet(260) and not mapFlagGet(259) then return end
+		if eventFlagGet(437) then return end
+		if not eventFlagGet(260) and not eventFlagGet(259) then return end
 		dialog"[PROMPT](Change clothes?)\n[PROMPT](These are fine.)"
-		mapFlagSet(437, true)
+		eventFlagSet(437, true)
 		return callForDialogResult(assert(_0a867c), assert(Return))
 	end
 	SetPartyForCharFlag()
@@ -518,7 +518,7 @@ map.touch[2]=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(261) or mapFlagGet(28) then return end
+	if not eventFlagGet(261) or eventFlagGet(28) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 	end}
@@ -526,7 +526,7 @@ map.touch[1]=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(261) or mapFlagGet(28) then return end
+	if not eventFlagGet(261) or eventFlagGet(28) then return end
 	_0a86a4()
 end
 
@@ -567,26 +567,26 @@ map.npc[3]=||do
 				objAction(objIndex, 9, true)
 			end}
 			sleep(6/4)
-			if not mapFlagGet(259) then
+			if not eventFlagGet(259) then
 				--_0a888a
-				if not mapFlagGet(260) then
+				if not eventFlagGet(260) then
 					--_0a889a
 					dialog"[CELES]: And you are."
 					return _0a889d()
 				end
 				dialog"[CELES]: What do you hope to peddle down here?\n[LOCKE]: Oops! Forgot I was wearing these clothes."
-				if not mapFlagGet(295) then return _0a889d() end
+				if not eventFlagGet(295) then return _0a889d() end
 				return
 			end
 			dialog"[CELES]: You're awfully short for a soldier.\n[LOCKE]: Oh, I forgot I was wearing a uniform!"
-			if not mapFlagGet(295) then return _0a889d() end
+			if not eventFlagGet(295) then return _0a889d() end
 		end,
 		assert(Return)
 	)
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
 			repeat

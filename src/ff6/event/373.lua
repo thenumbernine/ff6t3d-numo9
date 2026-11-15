@@ -6,10 +6,10 @@ local map = {touch={}, npc={}}
 -- Esper Mountain: Exterior B
 
 map.touch[0]=||do
-	if mapFlagGet(153) then return end
-	if mapFlagGet(380) then return end
+	if eventFlagGet(153) then return end
+	if eventFlagGet(380) then return end
 	setUserControl(true)
-	mapFlagSet(1313, true)
+	eventFlagSet(1313, true)
 	createObj(16)
 	sortObjects()
 	objSetVisible(16, true)
@@ -27,8 +27,8 @@ map.touch[0]=||do
 		objSetVisible(objIndex, false)
 	end}
 	objSetSolid(16, true)
-	mapFlagSet(380, true)
-	mapFlagSet(1313, false)
+	eventFlagSet(380, true)
+	eventFlagSet(1313, false)
 end
 
 return map

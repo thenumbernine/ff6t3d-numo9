@@ -16,7 +16,7 @@ map.npc[3] = GetAway
 map.npc[4] = GetAway
 
 map.touch[0]=||do
-	if mapFlagGet(172) or not mapFlagGet(888) then return end
+	if eventFlagGet(172) or not eventFlagGet(888) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 2)
@@ -65,12 +65,12 @@ map.touch[0]=||do
 		objAction(objIndex, 9, false)
 	end}
 	sleep(2)
-	mapFlagSet(1022, true)
+	eventFlagSet(1022, true)
 	return _0a92ca()
 end
 
 map.start=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		playSong(29)
 	else
 		playSong(42)

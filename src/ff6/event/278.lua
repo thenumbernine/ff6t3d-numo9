@@ -74,12 +74,12 @@ map.npc[0]=||do
 		objSetVisible(objIndex, false)
 	end}
 	deleteObj(16)
-	mapFlagSet(1355, false)
-	mapFlagSet(212, true)
-	mapFlagSet(748, true)
-	mapFlagSet(764, true)
+	eventFlagSet(1355, false)
+	eventFlagSet(212, true)
+	eventFlagSet(748, true)
+	eventFlagSet(764, true)
 	CountParty()
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		charSetParty(12, 0)
 	else
 		charSetParty(12, 1)

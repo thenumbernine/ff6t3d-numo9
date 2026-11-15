@@ -12,13 +12,13 @@ local PostBattle = commonEvents!.PostBattle
 
 -- also map237_npc1, map238_npc2
 map.npc[1]=||do
-	if not mapFlagGet(272) then
+	if not eventFlagGet(272) then
 		dialog"STAGE MASTER: Off limits!\nPlease turn around."
 		return
 	end
 	--_0ab45f
-	if not mapFlagGet(496) then
-		mapFlagSet(496, true)
+	if not eventFlagGet(496) then
+		eventFlagSet(496, true)
 		objScript{objIndex=17, block=true, cb=|objIndex|do
 			objMove(objIndex, 1, 1)
 			objSetDir(objIndex, 3)
@@ -26,10 +26,10 @@ map.npc[1]=||do
 	end
 
 	--_0ab46c
-	if mapFlagGet(853) then
+	if eventFlagGet(853) then
 		dialog"STAGE MASTER: The Impresario asked me to have you press the far right switch."
 	--_0ab476
-	elseif not mapFlagGet(164) then
+	elseif not eventFlagGet(164) then
 		dialog"STAGE MASTER: Enter the room to the far left of the stage, then make for the framework above the stage."
 	else
 		--_0ab480
@@ -38,14 +38,14 @@ map.npc[1]=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	playSound(44)
 	setMapLayer{layer=1, x=120, y=25, w=1, h=1, data={135}, refresh=true}
-	mapFlagSet(853, false)
+	eventFlagSet(853, false)
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	playSound(44)
 	setMapLayer{layer=1, x=118, y=25, w=1, h=1, data={135}, refresh=true}
 	sleep(1/4)
@@ -101,7 +101,7 @@ map.touch[1]=||do
 		objMove(objIndex, 3, 1)
 		sleep(16/15)
 	end}
-	if mapFlagGet(903) then
+	if eventFlagGet(903) then
 		--_0ab6d6
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objEnableAnimation(objIndex)
@@ -112,9 +112,9 @@ map.touch[1]=||do
 		end}
 		eventBattle{eventBattleOptionsIndex=134, background=63}
 		PostBattle()
-		mapFlagSet(903, false)
-		mapFlagSet(879, false)
-		mapFlagSet(818, true)
+		eventFlagSet(903, false)
+		eventFlagSet(879, false)
+		eventFlagSet(818, true)
 		setMap{mapIndex=237, zUpper=true, dir=3, pos={0x3c, 0x2c}, useStartEvent=true, async=true}
 		sleep(1/2)
 		_0c1f9f()
@@ -191,7 +191,7 @@ map.touch[1]=||do
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	playSound(44)
 	setMapLayer{layer=1, x=117, y=25, w=1, h=1, data={134}, refresh=true}
 	setMap{mapIndex=239, zUpper=true, dir=0, pos={0x10, 0x25}, noFadeIn=true, useStartEvent=true}
@@ -405,11 +405,11 @@ map.touch[2]=||do
 	end}
 	objSetVisible(49, true)
 	fadeIn()
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	playSound(151)
 	setMapLayer{layer=1, x=116, y=25, w=1, h=1, data={135}, refresh=true}
 	sleep(8/60)

@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Vector: Armor Shop
 
 map.touch[0]=||do
-	if mapFlagGet(123) then
+	if eventFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x0b, 0x2b}, useStartEvent=true}
 	else
 		setMap{mapIndex=242, dir=2, pos={0x0b, 0x2b}, useStartEvent=true}

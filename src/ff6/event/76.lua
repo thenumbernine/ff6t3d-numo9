@@ -16,7 +16,7 @@ local southFigaroEvents = require 'ff6.event.south-figaro'
 local LockeGottaStealClothes = southFigaroEvents!.LockeGottaStealClothes
 
 map.npc[2]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7881
 		openShopMenu(62)
 	else
@@ -33,7 +33,7 @@ map.npc[3]=||do
 	return callForDialogResult(
 		||do
 			takeGP(80)
-			if mapFlagGet(446) then return NotEnoughGP() end	-- notEnoughGP
+			if eventFlagGet(446) then return NotEnoughGP() end	-- notEnoughGP
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 3, 4)
@@ -51,8 +51,8 @@ map.npc[3]=||do
 				objSetPos(objIndex, 83, 7)
 				objSetDir(objIndex, 2)
 			end}
-			if not mapFlagGet(261) and not mapFlagGet(30) then
-				mapFlagSet(460, false)
+			if not eventFlagGet(261) and not eventFlagGet(30) then
+				eventFlagSet(460, false)
 			end
 			--_0a78d7
 			_0acf98()
@@ -99,9 +99,9 @@ map.npc[4]=||do
 		objSetVisible(objIndex, false)
 	end}
 	sleep(1)
-	mapFlagSet(856, false)
+	eventFlagSet(856, false)
 	--_0cd2f6
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true}
 	objSetVisible(49, false)
 	sortObjects()
@@ -134,17 +134,17 @@ map.npc[4]=||do
 	end}
 	fadeIn()
 	waitForFade()
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x0f, 0x27}, useStartEvent=true}
 end
 
 map.npc[5]=||do
-	if mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	dialog"GERAD: Let's go help 'em…\nHang on a sec… [PAUSE] ……?\n[PAUSE]Are you people STILL here?[CLEAR][CELES]: Be polite now…\n[EDGAR]!"
 	objScript{objIndex=21, block=true, cb=|objIndex|do
 		objAction(objIndex, 35, false)
@@ -167,16 +167,16 @@ map.npc[5]=||do
 		objMoveDiag(objIndex, 2)
 		return _0a80aa(objIndex)
 	end}
-	mapFlagSet(894, false)
-	mapFlagSet(890, false)
-	mapFlagSet(895, true)
-	mapFlagSet(920, true)
+	eventFlagSet(894, false)
+	eventFlagSet(890, false)
+	eventFlagSet(895, true)
+	eventFlagSet(920, true)
 end
 
 -- called by map.npc[0] & map85_npc0 & _0a85fb
 local _0a861d=||do
 	dialog"MERCHANT: Sorry!"
-	mapFlagSet(504, true)
+	eventFlagSet(504, true)
 end
 
 -- map.npc[0] & map85_npc0
@@ -187,8 +187,8 @@ local _0a85fb = ||do
 	if not battleFlagGet(76) then
 		objSetSprite(1, 19)
 		objSetPal(1, 1)
-		mapFlagSet(260, true)
-		mapFlagSet(259, false)
+		eventFlagSet(260, true)
+		eventFlagSet(259, false)
 	end
 	--_0a8617
 	objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -201,15 +201,15 @@ end
 
 -- also map85_npc0
 map.npc[0]=||do
-	if mapFlagGet(504) then return _0a861d() end
-	if mapFlagGet(259) then
+	if eventFlagGet(504) then return _0a861d() end
+	if eventFlagGet(259) then
 		--_0a8623
 		dialog"MERCHANT: Look!\nAs luck would have it, I'm fresh out of merchandise![CLEAR][PROMPT](I'm gonna pound your face!)\n[PROMPT](Guess I'm out of luck!)"
 		return callForDialogResult(
 			_0a85fb,
 			assert(Return)
 		)
-	elseif mapFlagGet(260) then
+	elseif eventFlagGet(260) then
 		--_0a862e
 		dialog"MERCHANT: Thanks to the Empire, my business is up!"
 	else

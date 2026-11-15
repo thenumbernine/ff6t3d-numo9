@@ -51,13 +51,13 @@ end
 
 -- also map233_npc17, map234_npc0
 map.npc[17]=||do
-	if not mapFlagGet(88) or mapFlagGet(272) then
-		if not mapFlagGet(86) then
+	if not eventFlagGet(88) or eventFlagGet(272) then
+		if not eventFlagGet(86) then
 			dialog"[LOCKE]: I'm going to the dressing room."
 		end
-		if mapFlagGet(281) then
+		if eventFlagGet(281) then
 			dialog"IMPRESARIO: Your friend left.\nSaid he'd have fallen asleep in another 5 minutes…"
-			mapFlagSet(281, false)
+			eventFlagSet(281, false)
 		end
 		dialog"IMPRESARIO: Is everything okay?"
 		return
@@ -66,7 +66,7 @@ map.npc[17]=||do
 	fadeOutSong(48)
 	dialog"IMPRESARIO: What!!!?"
 	setScreenLocked(true)
-	if not mapFlagGet(698) then
+	if not eventFlagGet(698) then
 		playSong(68)
 		sleep(13/4)
 		objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -170,7 +170,7 @@ map.npc[17]=||do
 			objMoveDiag(objIndex, 0)
 			objSetDir(objIndex, 3)
 		end}
-		mapFlagSet(272, true)
+		eventFlagSet(272, true)
 		_0af11f()
 		for i=1,31 do
 			changeSpritePalette{func=4, color=7, intensity=3, 64, 127}
@@ -420,7 +420,7 @@ map.npc[17]=||do
 			objMove(objIndex, 2, 8)
 		end}
 		dialog"IMPRESARIO: But how might he disrupt the opera?[CLEAR]…With that?!"
-		if not mapFlagGet(295) then goto _0ab961 end
+		if not eventFlagGet(295) then goto _0ab961 end
 	end
 	--_0ab95f
 	playSong(70)
@@ -441,7 +441,7 @@ map.npc[17]=||do
 	end}
 	fadeIn()
 	objWaitFor(48)
-	if not mapFlagGet(698) then
+	if not eventFlagGet(698) then
 		dialog("ULTROS: Mwa ha ha!\nLet's see if Maria can shrug THIS off!", {bottomOfScreen=true})
 		objScript{objIndex=23, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 1)
@@ -449,7 +449,7 @@ map.npc[17]=||do
 			objAction(objIndex, 45, false)
 		end}
 		dialog("ULTROS: N'ghaaa!\nThis is heavier than I thought! It'll take me 5 minutes to drop it!", {bottomOfScreen=true})
-		if not mapFlagGet(295) then goto _0ab99b end
+		if not eventFlagGet(295) then goto _0ab99b end
 	end
 	--_0ab994
 	objScript{objIndex=23, block=true, cb=|objIndex|do
@@ -464,9 +464,9 @@ map.npc[17]=||do
 	fadeOut()
 	waitForFade()
 	objWaitFor(48)
-	mapFlagSet(838, false)
-	mapFlagSet(840, false)
-	mapFlagSet(839, true)
+	eventFlagSet(838, false)
+	eventFlagSet(840, false)
+	eventFlagSet(839, true)
 	setMap{mapIndex=231, zUpper=true, dir=0, pos={0x0f, 0x25}, noFadeIn=true, useStartEvent=true, async=true}
 	_0abe38()
 	partySetChars(1, 255, 255, 255)
@@ -508,9 +508,9 @@ map.npc[17]=||do
 	sleep(1/2)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	PartySetSolid()
-	mapFlagSet(272, true)
-	mapFlagSet(698, true)
-	mapFlagSet(700, true)
+	eventFlagSet(272, true)
+	eventFlagSet(698, true)
+	eventFlagSet(700, true)
 	startTimer{duration=18000, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0aba09}
 end
 
@@ -519,29 +519,29 @@ map.start=||do
 	spcInterrupt(0xff1081)
 	_0ad0c2()
 	_0ad2ec()
-	if mapFlagGet(272) then
-		if mapFlagGet(612) then
+	if eventFlagGet(272) then
+		if eventFlagGet(612) then
 			objSetVisible(4, true)
 			objScript{objIndex=4, cb=|objIndex|do
 				objSetPos(objIndex, 17, 46)
 				objSetDir(objIndex, 0)
 			end}
 		end
-		if mapFlagGet(613) then
+		if eventFlagGet(613) then
 			objSetVisible(5, true)
 			objScript{objIndex=5, cb=|objIndex|do
 				objSetPos(objIndex, 18, 46)
 				objSetDir(objIndex, 0)
 			end}
 		end
-		if mapFlagGet(610) then
+		if eventFlagGet(610) then
 			objSetVisible(2, true)
 			objScript{objIndex=2, cb=|objIndex|do
 				objSetPos(objIndex, 19, 46)
 				objSetDir(objIndex, 0)
 			end}
 		end
-		if mapFlagGet(619) then
+		if eventFlagGet(619) then
 			objSetVisible(11, true)
 			objScript{objIndex=11, cb=|objIndex|do
 				objSetPos(objIndex, 20, 46)
@@ -549,12 +549,12 @@ map.start=||do
 			end}
 		end
 	end
-	if mapFlagGet(438) then return end
-	if mapFlagGet(839) then
+	if eventFlagGet(438) then return end
+	if eventFlagGet(839) then
 		_0af0fa()
 		_0af11f()
 	end
-	if mapFlagGet(272) then return end
+	if eventFlagGet(272) then return end
 	objSetSolid(16, false)
 	objSetSolid(17, false)
 	local _0af07f=|objIndex|do
@@ -627,7 +627,7 @@ map.start=||do
 	objScript{objIndex=17, cb=_0af0b5}
 	objScript{objIndex=28, cb=_0af0b5}
 	objScript{objIndex=30, cb=_0af0b5}
-	if not mapFlagGet(838) then return end
+	if not eventFlagGet(838) then return end
 	objScript{objIndex=31, cb=_0af07f}
 	objScript{objIndex=32, cb=_0af0b5}
 end

@@ -15,7 +15,7 @@ local DogBark2 = commonEvents!.DogBark2
 map.npc[4] = commonEvents!.DogBark2
 
 map.touch[0]=||do
-	if mapFlagGet(658) then return end
+	if eventFlagGet(658) then return end
 	createObj(18)
 	sortObjects()
 	setScreenLocked(true)
@@ -129,7 +129,7 @@ map.touch[0]=||do
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 	end}
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(50)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -148,7 +148,7 @@ map.touch[0]=||do
 		objMove(objIndex, 0, 1)
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(658, true)
+	eventFlagSet(658, true)
 	setUserControl(true)
 end
 map.npc[0]=||do
@@ -164,7 +164,7 @@ map.npc[3]=||do
 	dialog"Please!!\nRid us of Phunbaba once and for all!"
 end
 map.touch[1]=||do
-	if mapFlagGet(191) or not mapFlagGet(658) then return end
+	if eventFlagGet(191) or not eventFlagGet(658) then return end
 	setScreenLocked(false)
 	setMap{mapIndex=158, dir=2, pos={0x06, 0x14}, noFadeIn=true}
 	objSetVisible(49, false)
@@ -194,7 +194,7 @@ map.touch[1]=||do
 		playSound(232)
 		sleep(1)
 	end
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	eventBattle{eventBattleOptionsIndex=130, background=63}
 	PostBattle()
 	updateParty()
@@ -273,7 +273,7 @@ map.touch[1]=||do
 	sortObjects()
 	objSetFullHPMP(0)
 	objOptEquip(0)
-	mapFlagSet(752, true)
+	eventFlagSet(752, true)
 	objIncHP(0, math.huge)
 	objIncMP(0, math.huge)
 	objStatusAnd(0, 0x0000)
@@ -285,7 +285,7 @@ map.touch[1]=||do
 	deleteObj(0)
 	charSetParty(0, 0)
 	sortObjects()
-	mapFlagSet(752, false)
+	eventFlagSet(752, false)
 	updateParty()
 	battleFlagSet(58, false)
 	setMap{mapIndex=158, dir=2, pos={0x0b, 0x15}, noFadeIn=true, useStartEvent=true, async=true}
@@ -869,18 +869,18 @@ map.touch[1]=||do
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	sortObjects()
-	mapFlagSet(1649, false)
-	mapFlagSet(1655, true)
-	mapFlagSet(1646, false)
-	mapFlagSet(1654, true)
-	mapFlagSet(1652, false)
-	mapFlagSet(191, true)
-	mapFlagSet(460, false)
+	eventFlagSet(1649, false)
+	eventFlagSet(1655, true)
+	eventFlagSet(1646, false)
+	eventFlagSet(1654, true)
+	eventFlagSet(1652, false)
+	eventFlagSet(191, true)
+	eventFlagSet(460, false)
 	setMap{mapIndex=158, dir=2, pos={0x0b, 0x15}, noFadeIn=true, useStartEvent=true, async=true}
 	createObj(0)
 	charSetParty(0, 1)
 	sortObjects()
-	mapFlagSet(752, true)
+	eventFlagSet(752, true)
 	objSetFullHPMP(0)
 	objIncHP(0, math.huge)
 	objIncMP(0, math.huge)
@@ -894,9 +894,9 @@ end
 
 -- also map154_start
 map.start=||do
-	if mapFlagGet(460) then
-	elseif mapFlagGet(191) then
-		if mapFlagGet(460) then return end
+	if eventFlagGet(460) then
+	elseif eventFlagGet(191) then
+		if eventFlagGet(460) then return end
 		spcInterrupt(0xff8081)
 		playSong(5)
 	else

@@ -14,7 +14,7 @@ map.npc[0]=||do
 	dialog"Take a nap?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
-			if not mapFlagGet(433) then
+			if not eventFlagGet(433) then
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objSetSpeed(objIndex, 2)
 					objMove(objIndex, 3, 2)
@@ -24,7 +24,7 @@ map.npc[0]=||do
 				end}
 			end
 			--_0af667
-			if mapFlagGet(433) then
+			if eventFlagGet(433) then
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objSetSpeed(objIndex, 2)
 					objMove(objIndex, 0, 1)

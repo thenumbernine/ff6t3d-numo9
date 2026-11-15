@@ -18,7 +18,7 @@ local _0c4b37=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(655) then return end
+	if eventFlagGet(655) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 1)
@@ -135,63 +135,63 @@ map.touch[0]=||do
 	end}
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	PartySetSolid()
-	mapFlagSet(655, true)
+	eventFlagSet(655, true)
 end
 
 map.npc[0]=||do
-	if mapFlagGet(191) then
+	if eventFlagGet(191) then
 		dialog"I wanna see Katarin's baby!"
-	elseif mapFlagGet(190) then
+	elseif eventFlagGet(190) then
 		return _0c4b37()
 	else
 		dialog"Our papas and mamas are gone…"
 	end
 end
 map.npc[6]=||do
-	if mapFlagGet(190) then return _0c4b37() end
+	if eventFlagGet(190) then return _0c4b37() end
 	dialog"But we'll be happy,\nif [TERRA]'ll come back to us!"
 end
 map.npc[7]=||do
-	if mapFlagGet(190) then
+	if eventFlagGet(190) then
 		dialog"Katarin's belly's growing bigger!"
 	else
 		dialog"A badly wounded soldier passed away here in Mobliz."
 	end
 end
 map.npc[8]=||do
-	if mapFlagGet(190) then
+	if eventFlagGet(190) then
 		dialog"Duane was being mean to her, so Katarin took off!"
 	else
 		dialog"Everyone here calls [TERRA], “Mama.”"
 	end
 end
 map.npc[9]=||do
-	if mapFlagGet(191) then
+	if eventFlagGet(191) then
 		dialog"We'll be okay 'till mama comes back!"
-	elseif mapFlagGet(190) then
+	elseif eventFlagGet(190) then
 		dialog"I know! Katarin's gonna have a baby! My Mom looked like that before my brother appeared!"
 	else
 		dialog"Duane and Katarin are the oldest ones here."
 	end
 end
 map.npc[10]=||do
-	if mapFlagGet(191) then
+	if eventFlagGet(191) then
 		dialog"Mama…\nDon't feel sad.\nWe'll be okay."
 	else
 		dialog"I saw Duane kissing Katarin!"
 	end
 end
 map.npc[11]=||do
-	if mapFlagGet(191) then
+	if eventFlagGet(191) then
 		dialog"Duane and Katarin'll take good care of us."
 	else
 		dialog"You're not gonna take [TERRA] away, are you?"
 	end
 end
 map.npc[12]=||do
-	if mapFlagGet(191) then
+	if eventFlagGet(191) then
 		dialog"I'm not gonna cry.\nIf I do, [TERRA]'ll feel sad…"
-	elseif mapFlagGet(190) then
+	elseif eventFlagGet(190) then
 		return _0c4b37()
 	else
 		dialog"The light took everyone.\n…everyone. [PAUSE]… [PAUSE]\nDad…Mom…"
@@ -204,7 +204,7 @@ map.npc[14]=||do
 	dialog"KATARIN: [TERRA]'s helped us all to survive. Ever since she's been here, we've felt hopeful for the future."
 end
 map.npc[1]=||do
-	if mapFlagGet(656) then
+	if eventFlagGet(656) then
 		dialog"[TERRA]: I can honestly say I don't know what's going on inside of me…[CLEAR]And the more I try to understand it, the less inclined I am to fight."
 		return
 	end
@@ -221,7 +221,7 @@ map.npc[1]=||do
 	fadeOutSong(160)
 	sleep(2)
 	dialog"[TERRA]: The very day the world fell, Kefka turned some kind of beam on this town.[CLEAR]Almost all of the adults perished trying to save their children…"
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(0)
 	pixelateScreen(4)
 	fadeOut(4)
@@ -661,12 +661,12 @@ map.npc[1]=||do
 	sleep(2)
 	dialog"[TERRA]: I can honestly say I don't know what's going on inside of me…[CLEAR]And the more I try to understand it, the less inclined I am to fight."
 	playSong(0)
-	mapFlagSet(656, true)
+	eventFlagSet(656, true)
 	setScreenLocked(false)
 	setUserControl(true)
 end
 map.touch[1]=||do
-	if not mapFlagGet(656) or mapFlagGet(657) then return end
+	if not eventFlagGet(656) or eventFlagGet(657) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -803,9 +803,9 @@ map.touch[1]=||do
 	eventBattle{eventBattleOptionsIndex=129, background=63}
 	PostBattle()
 	playSong(0)
-	mapFlagSet(1648, true)
-	mapFlagSet(1649, false)
-	mapFlagSet(1653, false)
+	eventFlagSet(1648, true)
+	eventFlagSet(1649, false)
+	eventFlagSet(1653, false)
 	objSetVisible(0, false)
 	deleteObj(0)
 	sortObjects()
@@ -842,14 +842,14 @@ map.touch[1]=||do
 	end}
 	sleep(1)
 	dialog"[TERRA]: Maybe after a little more time passes…\nI need to understand what's happening to me."
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	fadeInSong(52, 112, true)
-	mapFlagSet(657, true)
+	eventFlagSet(657, true)
 	setScreenLocked(false)
 	setUserControl(true)
 end
 map.touch[2]=||do
-	if not mapFlagGet(657) or mapFlagGet(727) then return end
+	if not eventFlagGet(657) or eventFlagGet(727) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 1)
@@ -867,7 +867,7 @@ map.touch[2]=||do
 		objSetDir(objIndex, 0)
 	end}
 	giveEsper(78)
-	mapFlagSet(727, true)
+	eventFlagSet(727, true)
 	setUserControl(true)
 end
 map.npc[5]=||do

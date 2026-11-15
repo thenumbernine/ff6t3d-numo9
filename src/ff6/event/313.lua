@@ -57,7 +57,7 @@ map.touch[23]=||do
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(680) or not mapFlagGet(433) then return end
+	if not eventFlagGet(680) or not eventFlagGet(433) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -80,7 +80,7 @@ map.touch[2]=||do
 	setUserControl(true)
 end
 map.touch[3]=||do
-	if not mapFlagGet(433) then return end
+	if not eventFlagGet(433) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -103,7 +103,7 @@ map.touch[3]=||do
 	setUserControl(true)
 end
 map.touch[4]=map.touch[5]:=||do
-	if not mapFlagGet(435) then return end
+	if not eventFlagGet(435) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -126,7 +126,7 @@ map.touch[4]=map.touch[5]:=||do
 	setUserControl(true)
 end
 map.touch[9]=||do
-	if not mapFlagGet(435) then return end
+	if not eventFlagGet(435) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -158,7 +158,7 @@ map.touch[9]=||do
 	setUserControl(true)
 end
 map.touch[10]=||do
-	if not mapFlagGet(433) then return end
+	if not eventFlagGet(433) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -190,7 +190,7 @@ map.touch[10]=||do
 	setUserControl(true)
 end
 map.touch[11]=||do
-	if not mapFlagGet(434) then return end
+	if not eventFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -207,7 +207,7 @@ map.touch[11]=||do
 	setUserControl(true)
 end
 map.touch[12]=||do
-	if not mapFlagGet(432) then return end
+	if not eventFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -224,7 +224,7 @@ map.touch[12]=||do
 	setUserControl(true)
 end
 map.touch[13]=||do
-	if not mapFlagGet(433) then return end
+	if not eventFlagGet(433) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -247,7 +247,7 @@ map.touch[13]=||do
 	setUserControl(true)
 end
 map.touch[14]=||do
-	if not mapFlagGet(435) then return end
+	if not eventFlagGet(435) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -270,7 +270,7 @@ map.touch[14]=||do
 	setUserControl(true)
 end
 map.touch[15]=||do
-	if not mapFlagGet(432) then return end
+	if not eventFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -291,7 +291,7 @@ map.touch[15]=||do
 	setUserControl(true)
 end
 map.touch[16]=||do
-	if not mapFlagGet(434) then return end
+	if not eventFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -312,7 +312,7 @@ map.touch[16]=||do
 	setUserControl(true)
 end
 map.touch[17]=||do
-	if not mapFlagGet(432) then return end
+	if not eventFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -331,7 +331,7 @@ map.touch[17]=||do
 	setUserControl(true)
 end
 map.touch[18]=||do
-	if not mapFlagGet(434) then return end
+	if not eventFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
 	end}
@@ -351,7 +351,7 @@ map.touch[18]=||do
 end
 
 map.touch[21]=||do
-	if not mapFlagGet(433) then return end
+	if not eventFlagGet(433) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -374,7 +374,7 @@ map.touch[21]=||do
 	setUserControl(true)
 end
 map.touch[22]=||do
-	if not mapFlagGet(435) then return end
+	if not eventFlagGet(435) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -398,11 +398,11 @@ map.touch[22]=||do
 end
 
 map.start=||do
-	if not mapFlagGet(720) then
+	if not eventFlagGet(720) then
 		for i=1,31 do
 			changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 		end
-		if not mapFlagGet(559) then goto _0c241d end
+		if not eventFlagGet(559) then goto _0c241d end
 	end
 	--_0c23fa
 	for i=1,31 do
@@ -421,7 +421,7 @@ map.start=||do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 96, 111}
 	end
 ::_0c241d::
-	if mapFlagGet(680) then
+	if eventFlagGet(680) then
 		--_0c2570
 		setMapLayer{layer=1, x=38, y=35, w=1, h=1, data={52}}
 		setMapLayer{layer=2, x=38, y=35, w=1, h=1, data={175}}
@@ -431,27 +431,27 @@ map.start=||do
 		setMapLayer{layer=2, x=42, y=35, w=1, h=1, data={175}}
 		refreshMapLayerChanges()
 	end
-	if mapFlagGet(682) then
+	if eventFlagGet(682) then
 		_0c25fe()
-		if not mapFlagGet(559) then return end
+		if not eventFlagGet(559) then return end
 	end
 	_0c25ce()
 end
 map.touch[0]=map.touch[6]:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) and not mapFlagGet(708) then
+	if eventFlagGet(417) and not eventFlagGet(708) then
 		_0c27d7()
-		mapFlagSet(708, true)
+		eventFlagSet(708, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(418) or mapFlagGet(712) then return end
+	if not eventFlagGet(418) or eventFlagGet(712) then return end
 	_0c27d7()
-	mapFlagSet(712, true)
+	eventFlagSet(712, true)
 	setUserControl(true)
 end
 map.touch[1]=||do
-	if mapFlagGet(680) then return end
-	mapFlagSet(680, true)
+	if eventFlagGet(680) then return end
+	eventFlagSet(680, true)
 	setMapLayer{layer=1, x=38, y=35, w=1, h=1, data={52}}
 	setMapLayer{layer=2, x=38, y=35, w=1, h=1, data={175}}
 	refreshMapLayerChanges()
@@ -473,32 +473,32 @@ map.touch[1]=||do
 end
 
 map.touch[7]=||do
-	if mapFlagGet(711) then return end
-	if mapFlagGet(715) then return end
-	if mapFlagGet(682) then return end
-	mapFlagSet(682, true)
+	if eventFlagGet(711) then return end
+	if eventFlagGet(715) then return end
+	if eventFlagGet(682) then return end
+	eventFlagSet(682, true)
 	_0c25fe()
 	shakeScreen(242)
 	playSound(187)
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) then
-		mapFlagSet(711, true)
+	if eventFlagGet(417) then
+		eventFlagSet(711, true)
 	else
-		mapFlagSet(715, true)
+		eventFlagSet(715, true)
 	end
 end
 
 map.touch[8]=||do
-	if not mapFlagGet(682) then return end
-	mapFlagSet(682, false)
+	if not eventFlagGet(682) then return end
+	eventFlagSet(682, false)
 	_0c25ce()
 	shakeScreen(242)
 	playSound(187)
 end
 
 map.touch[19]=||do
-	if mapFlagGet(215) then return end
-	mapFlagSet(1688, true)
+	if eventFlagGet(215) then return end
+	eventFlagSet(1688, true)
 	createObj(16)
 	objSetVisible(16, true)
 	sortObjects()
@@ -522,10 +522,10 @@ local _0c32b9=||do
 end
 
 map.touch[20]=||do
-	if mapFlagGet(215) then return end
+	if eventFlagGet(215) then return end
 
-	mapFlagSet(1688, false)
-	mapFlagSet(215, true)
+	eventFlagSet(1688, false)
+	eventFlagSet(215, true)
 	createObj(17)
 	sortObjects()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -582,7 +582,7 @@ map.touch[20]=||do
 	objSetVisible(17, false)
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(422) then
+	if eventFlagGet(422) then
 		dialog("[CELES]: [LOCKE]…\nThat's for Rachel, isn't it…?", {bottomOfScreen=true})
 	end
 	sleep(1/2)
@@ -607,7 +607,7 @@ map.touch[20]=||do
 	fadeOutSong(160)
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	sleep(2)
 	playSong(0)
 	setMap{mapIndex=5, dir=3, pos={0x08, 0x07}, noFadeIn=true, async=true}
@@ -654,9 +654,9 @@ map.touch[20]=||do
 	sortObjects()
 	_0acca4()		-- common
 	updateParty()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(0)
-	mapFlagSet(1671, true)
+	eventFlagSet(1671, true)
 	setMap{mapIndex=195, dir=3, pos={0x0a, 0x39}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	createObj(1)
@@ -1406,7 +1406,7 @@ map.touch[20]=||do
 	fadeOut(2)
 	waitForFade()
 	sleep(16/4)
-	mapFlagSet(1671, false)
+	eventFlagSet(1671, false)
 	setScreenLocked(false)
 	setMap{mapIndex=195, dir=3, pos={0x25, 0x39}, noFadeIn=true, async=true}
 	playSong(0)
@@ -1457,7 +1457,7 @@ map.touch[20]=||do
 		objSetDir(objIndex, 3)
 	end}
 	sleep(1/2)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(13)
 	sleep(6/4)
 	objScript{objIndex=6, block=true, cb=|objIndex|do
@@ -1475,18 +1475,18 @@ map.touch[20]=||do
 	waitForFade()
 	PartySetSolid()
 	objSetSolid(1, true)
-	mapFlagSet(1671, false)
-	mapFlagSet(1678, false)
-	mapFlagSet(1679, true)
-	mapFlagSet(215, true)
+	eventFlagSet(1671, false)
+	eventFlagSet(1678, false)
+	eventFlagSet(1679, true)
+	eventFlagSet(215, true)
 	giveEsper(80)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(422) then
+	if not eventFlagGet(422) then
 		deleteObj(6)
 		sortObjects()
 	end
 	CountParty()		-- common
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		createObj(1)
 		charSetParty(1, 1)
 		sortObjects()
@@ -1495,7 +1495,7 @@ map.touch[20]=||do
 	objIncHP(1, math.huge)
 	objIncMP(1, math.huge)
 	objStatusAnd(1, 0x0000)
-	mapFlagSet(753, true)
+	eventFlagSet(753, true)
 	objSetVisible(1, false)
 	objSetVisible(6, false)
 	sortObjects()
@@ -1658,10 +1658,10 @@ map.touch[20]=||do
 	giveItem(238)
 	giveItem(96)
 	giveItem(9)
-	mapFlagSet(460, false)
-	mapFlagSet(462, false)
-	mapFlagSet(703, false)
-	mapFlagSet(496, true)
+	eventFlagSet(460, false)
+	eventFlagSet(462, false)
+	eventFlagSet(703, false)
+	eventFlagSet(496, true)
 end
 
 return map

@@ -15,9 +15,9 @@ map.touch[2] = map156_touch19
 map.touch[3] = map156_touch19
 
 map.touch[0]=map.touch[1]:=||do
-	if not mapFlagGet(65) then return end
-	if mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if not eventFlagGet(65) then return end
+	if eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	dialog"Jump?\n[PROMPT](Why not?)\n[PROMPT](You crazy?)"
 	return callForDialogResult(
 		||do
@@ -31,8 +31,8 @@ map.touch[0]=map.touch[1]:=||do
 				objEnableAnimation(objIndex)
 			end}
 			setScreenLocked(false)
-			mapFlagSet(443, false)
-			if not mapFlagGet(295) then return _0a8ae3() end
+			eventFlagSet(443, false)
+			if not eventFlagGet(295) then return _0a8ae3() end
 		end,
 		assert(Return)
 	)

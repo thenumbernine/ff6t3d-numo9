@@ -10,8 +10,8 @@ local map162_start = require 'ff6.event.162'!.start
 map.npc[3] = require 'ff6.event.common'!.DogBark2
 
 map.touch[1]=||do
-	if not mapFlagGet(190) or mapFlagGet(191) then return end
-	if mapFlagGet(659) then return end
+	if not eventFlagGet(190) or eventFlagGet(191) then return end
+	if eventFlagGet(659) then return end
 	setUserControl(true)
 	objScript{objIndex=19, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -22,10 +22,10 @@ map.touch[1]=||do
 	end}
 	objSetVisible(19, false)
 	sortObjects()
-	mapFlagSet(659, true)
+	eventFlagSet(659, true)
 end
 map.touch[2]=||do
-	if not mapFlagGet(190) then return end
+	if not eventFlagGet(190) then return end
 	setMap{mapIndex=150, dir=2, pos={0x28, 0x32}, useStartEvent=true}
 	setUserControl(true)
 end
@@ -33,7 +33,7 @@ map.npc[4]=||do
 	dialog"DUANE: I…don't know what to do. Katarin's pregnant…"
 end
 map.touch[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0c50bf
 		setMap{mapIndex=158, dir=2, pos={0x06, 0x16}, useStartEvent=true}
 		spcInterrupt(0xff0181)
@@ -44,11 +44,11 @@ end
 
 map.start=||do
 	map162_start()
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMapLayer{layer=1, x=10, y=43, w=3, h=3, data={7, 160, 160, 23, 176, 176, 211, 224, 224}}
 	setMapLayer{layer=2, x=10, y=42, w=3, h=4, data={196, 186, 186, 188, 186, 186, 188, 68, 68, 68, 68, 68}}
 	refreshMapLayerChanges()
-	if not mapFlagGet(190) then return end
+	if not eventFlagGet(190) then return end
 	setMapLayer{layer=1, x=6, y=15, w=2, h=4, data={1, 8, 8, 224, 8, 224, 1, 8}}
 	setMapLayer{layer=2, x=6, y=15, w=2, h=4, data={1, 67, 1, 67, 1, 83, 1, 35}}
 	refreshMapLayerChanges()
@@ -62,7 +62,7 @@ end
 local _0c67c0=||do
 	objSetVisible(18, false)
 	sortObjects()
-	mapFlagSet(1620, false)
+	eventFlagSet(1620, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 2)
 		objMove(objIndex, 1, 2)
@@ -73,65 +73,65 @@ local _0c67c0=||do
 	sleep(1/2)
 end
 map.npc[2]=||do
-	mapFlagSet(638, true)	-- letter read
-	if not mapFlagGet(639) then
-		if mapFlagGet(649) then
+	eventFlagSet(638, true)	-- letter read
+	if not eventFlagGet(639) then
+		if eventFlagGet(649) then
 			_0c67c0()
 			dialog"I can't get used to Imperial troopers walking the streets of Maranda, but otherwise things are okay.[CLEAR]Flowers are blooming in the garden, telling me spring is here.[CLEAR]How are you doing?\nI'm so worried. I wish I could fly to your side![CLEAR]Rest, and know that I think about you constantly.\nCome back to me.\n[TAB 22]Lola[END]"
-			mapFlagSet(639, true)
+			eventFlagSet(639, true)
 		end
 	--_0c6780
-	elseif not mapFlagGet(640) then
+	elseif not eventFlagGet(640) then
 		_0c67c0()
 		dialog"I can't find your favorite record…\nI thought I'd play it and you'd be with me, but…"
-		mapFlagSet(640, true)
+		eventFlagSet(640, true)
 	--_0c6790::
-	elseif not mapFlagGet(641) then
+	elseif not eventFlagGet(641) then
 		_0c67c0()
 		dialog"Mother's taken ill. We can't afford medicine.\nIf only we had some Tonic…"
-		mapFlagSet(641, true)
+		eventFlagSet(641, true)
 	--_0c67a0
-	elseif not mapFlagGet(642) then
+	elseif not eventFlagGet(642) then
 		_0c67c0()
 		dialog"I haven't heard from you.\nI'm so worried…"
-		mapFlagSet(642, true)
+		eventFlagSet(642, true)
 	--_0c67b0
-	elseif not mapFlagGet(643) then
+	elseif not eventFlagGet(643) then
 		_0c67c0()
 		dialog"You said you were reading a book. If only I could read it, too…"
-		mapFlagSet(643, true)
+		eventFlagSet(643, true)
 	end
 end
 
 map.npc[1]=||do
-	if mapFlagGet(648) and not mapFlagGet(653) then
+	if eventFlagGet(648) and not eventFlagGet(653) then
 		dialog"I heard…\nIn my name you send Lola many things…[CLEAR]I wish to thank you.\nPlease accept this as a token of my appreciation.[CLEAR]\n[TAB 5]Received “Tintinabar.”[END]"
 		giveItem(229)
-		mapFlagSet(653, true)
+		eventFlagSet(653, true)
 	--_0c6888
-	elseif not mapFlagGet(639) then
+	elseif not eventFlagGet(639) then
 		dialog"INJURED LAD: I'm from Maranda. The Empire invaded, and made me join their army.[CLEAR]I fled when I heard we were making for Doma.\nThey caught me…and did this…[CLEAR]Now I can't even move. [PAUSE]\nI'll never see Lola again…[CLEAR]On the desk is a letter.\nWill you please read it?"
-		mapFlagSet(649, true)
+		eventFlagSet(649, true)
 	--_0c6894
-	elseif not mapFlagGet(644) then
+	elseif not eventFlagGet(644) then
 		dialog"I'd like to write her back, but I can't even pick up a pen."
 	--_0c689e
-	elseif mapFlagGet(639) and not mapFlagGet(644) then
+	elseif eventFlagGet(639) and not eventFlagGet(644) then
 		dialog"I'd give Lola everything…\nIf only I could move…"
 	--_0c68aa
-	elseif mapFlagGet(640) and not mapFlagGet(645) then
+	elseif eventFlagGet(640) and not eventFlagGet(645) then
 		dialog"I'd give Lola everything…\nIf only I could move…"
 	--_0c68b6
-	elseif mapFlagGet(641) and not mapFlagGet(646) then
+	elseif eventFlagGet(641) and not eventFlagGet(646) then
 		dialog"I'd give Lola everything…\nIf only I could move…"
 	--_0c68c2
-	elseif mapFlagGet(642) and not mapFlagGet(647) then
+	elseif eventFlagGet(642) and not eventFlagGet(647) then
 		dialog"I'd give Lola everything…\nIf only I could move…"
 	--_0c68ce
-	elseif mapFlagGet(643) and not mapFlagGet(648) then
+	elseif eventFlagGet(643) and not eventFlagGet(648) then
 		dialog"I'd give Lola everything…\nIf only I could move…"
 	--_0c68da
-	elseif mapFlagGet(638) then	-- letter not available?
+	elseif eventFlagGet(638) then	-- letter not available?
 		dialog"Another letter has arrived. Could you read it?"
 	else
 		--_0c68e4

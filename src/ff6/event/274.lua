@@ -28,10 +28,10 @@ map.start=||do
 	objSetSolid(19, false)
 	objSetSolid(20, false)
 	objSetSolid(21, false)
-	if not mapFlagGet(104) then
+	if not eventFlagGet(104) then
 		setMapLayer{layer=1, x=20, y=14, w=1, h=1, data={2}, refresh=true}
 	end
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 0, 1)
@@ -83,7 +83,7 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) or mapFlagGet(104) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) or eventFlagGet(104) then return end
 	playSound(150)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -492,7 +492,7 @@ map.touch[0]=||do
 	end}
 	sleep(1/2)
 	dialog"[LOCKE]: [CELES]!\nYou…deceived me?!\n[CELES]: Of course not!\nHave a little faith!"
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		sleep(1)
 		dialog"[CYAN]: See!\nI knew she couldn't be trusted!"
 	end
@@ -717,7 +717,7 @@ map.touch[0]=||do
 	charSetParty(6, 0)
 	sortObjects()
 	partySetChars(1, 255, 255, 255)
-	mapFlagSet(758, false)
+	eventFlagSet(758, false)
 	objUnequipAll(6)
 	RestoreParty()
 	for i=1,31 do
@@ -852,13 +852,13 @@ map.touch[0]=||do
 	createObj(32)
 	objSetVisible(32, true)
 	sortObjects()
-	mapFlagSet(1611, true)
-	mapFlagSet(104, true)
+	eventFlagSet(1611, true)
+	eventFlagSet(104, true)
 	setMapLayer{layer=1, x=20, y=14, w=1, h=1, data={1}, refresh=true}
 	createObj(34)
 	objSetVisible(34, true)
 	sortObjects()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setUserControl(true)
 	objScript{objIndex=28, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 8)
@@ -868,7 +868,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(104) then return end
+	if not eventFlagGet(104) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 		objSetDir(objIndex, 1)
@@ -893,7 +893,7 @@ map.touch[1]=||do
 		changeLayerPriority(3)
 		objMove(objIndex, 2, 3)
 	end}
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(0)
 	setMap{mapIndex=266, dir=1, pos={0x07, 0x00}, noFadeIn=true}
 	spcInterrupt(0xa01082)
@@ -954,7 +954,7 @@ map.touch[1]=||do
 		until false
 	end}
 	sleep(2)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	setMap{mapIndex=272, dir=1, pos={0x08, 0x2e}, noFadeIn=true}
 	playSong(0)
 	spcInterrupt(0xff0182)

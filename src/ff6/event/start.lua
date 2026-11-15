@@ -10,7 +10,7 @@ local StartNarsheIntro=||do
 	setMap{mapIndex=19, dir=0, pos={0x26, 0x3a}, noFadeIn=true, async=true}
 	sleep(1/2)
 	fadeInSong(57, 32, true)
-	mapFlagSet(mapFlagIndex.songOverride, false)
+	eventFlagSet(eventFlagIndex.songOverride, false)
 	spcInterrupt(0xff0082)
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -86,7 +86,7 @@ local StartNarsheIntro=||do
 	objSetSolid(14, true)
 	objSetSolid(15, true)
 
-	mapFlagSet(mapFlagIndex.disableSprintShoes, true)
+	eventFlagSet(eventFlagIndex.disableSprintShoes, true)
 end
 
 
@@ -94,7 +94,7 @@ end
 -- "Long ago..."
 --_0c985b
 local Prologue=||do
-	mapFlagSet(mapFlagIndex.songOverride, true)
+	eventFlagSet(eventFlagIndex.songOverride, true)
 	playSong(0)
 	setMap{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true, async=true}
 	setScreenLocked(true)
@@ -122,7 +122,7 @@ local Prologue=||do
 	sleep(36/4)
 	fadeOut(8)
 	objWaitFor(48)
-	mapFlagSet(mapFlagIndex.Narshe_GuardsAtFrontEntrance, true)	-- wait if there's only 768 map flags, and only 1024 npc flags ... is this a npc flag?
+	eventFlagSet(eventFlagIndex.Narshe_GuardsAtFrontEntrance, true)	-- wait if there's only 768 map flags, and only 1024 npc flags ... is this a npc flag?
 	setMap{mapIndex=20, dir=2, pos={0x26, 0x36}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, false)	-- does setMap auto visible the lead party member?
 	sortObjects()
@@ -189,7 +189,7 @@ local Prologue=||do
 	-- so that means sleep(2) + fadeIn(2) + sleep(27/4) + sleep(48/4) + fadeOut(8) == dialog-sleep 255
 	-- (unless dialog-sleep-255 is a special code for "close on fade-out" or something...)
 	objWaitFor(48)
-	mapFlagSet(mapFlagIndex.Narshe_GuardsAtFrontEntrance, false)
+	eventFlagSet(eventFlagIndex.Narshe_GuardsAtFrontEntrance, false)
 
 	-- Narshe Cliff Intro:
 	setMap{mapIndex=18, dir=0, pos={0x0b, 0x07}, noFadeIn=true, async=true}
@@ -435,8 +435,8 @@ M.GameStart=||do
 		objSetSprite(0, 0)	-- sprite == 0 <-> terra
 		objSetPal(0, 2)
 
-		mapFlagSet(mapFlagIndex.charInit_terra, true)		-- "Terra initialized" ... etc for following bits and following characters
-		mapFlagSet(mapFlagIndex.charAvail_terra, true)		-- "Terra available" ... etc
+		eventFlagSet(eventFlagIndex.charInit_terra, true)		-- "Terra initialized" ... etc for following bits and following characters
+		eventFlagSet(eventFlagIndex.charAvail_terra, true)		-- "Terra available" ... etc
 
 		objSetName(14, 32)
 		charResetStats(14, 32)
@@ -460,18 +460,18 @@ M.GameStart=||do
 		objStatusOr(14, 0x0008)
 		objStatusOr(15, 0x0008)
 
-		mapFlagSet(mapFlagIndex.WoBFigaroCastleIsEast, true)
-		mapFlagSet(mapFlagIndex.rareItem_pendant, true)
+		eventFlagSet(eventFlagIndex.WoBFigaroCastleIsEast, true)
+		eventFlagSet(eventFlagIndex.rareItem_pendant, true)
 
 		setParentMap{mapIndex=0, dir=0, pos={84, 33}}
 
-		if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
+		if eventFlagGet(eventFlagIndex.atLeastOneSaveGame) then
 			loadGame()
-			if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
+			if eventFlagGet(eventFlagIndex.atLeastOneSaveGame) then
 				restoreGame()
 				return
 			end
-			mapFlagSet(mapFlagIndex.gotoNarsheAfterMagitekMarch, true)
+			eventFlagSet(eventFlagIndex.gotoNarsheAfterMagitekMarch, true)
 		end
 
 --_0a5e8e
@@ -480,12 +480,12 @@ M.GameStart=||do
 		-- play the credits while showing the magitek walking in the snow
 		cutscene"intro"
 
-		if not mapFlagGet(mapFlagIndex.gotoNarsheAfterMagitekMarch) then break end
-	until mapFlagGet(mapFlagIndex.atLeastOneSaveGame)
+		if not eventFlagGet(eventFlagIndex.gotoNarsheAfterMagitekMarch) then break end
+	until eventFlagGet(eventFlagIndex.atLeastOneSaveGame)
 
-	if mapFlagGet(mapFlagIndex.gotoNarsheAfterMagitekMarch) then
+	if eventFlagGet(eventFlagIndex.gotoNarsheAfterMagitekMarch) then
 		loadGame()
-		if mapFlagGet(mapFlagIndex.atLeastOneSaveGame) then
+		if eventFlagGet(eventFlagIndex.atLeastOneSaveGame) then
 			restoreGame()
 			return
 		end

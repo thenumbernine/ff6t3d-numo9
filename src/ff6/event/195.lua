@@ -16,11 +16,11 @@ map.npc[14]=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x1a, 0x09}, useStartEvent=true}
 end
 map.touch[1]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x1a, 0x03}, useStartEvent=true}
 end
 
@@ -31,16 +31,16 @@ map.start=||do
 end
 
 map.touch[2]=||do
-	if mapFlagGet(215) then return end
-	if not mapFlagGet(435) or mapFlagGet(437) then return end
+	if eventFlagGet(215) then return end
+	if not eventFlagGet(435) or eventFlagGet(437) then return end
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 		objMove(objIndex, 1, 3)
 	end}
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0c6d6b
 		dialog"Huh?!\n[LOCKE]?\nHe must be searching the world over for that fabled treasure…[CLEAR]Find the treasure, and you'll find [LOCKE]!"
-		mapFlagSet(437, true)
+		eventFlagSet(437, true)
 		setUserControl(true)
 		objScript{objIndex=18, block=true, cb=|objIndex|do
 			objMove(objIndex, 3, 3)
@@ -50,10 +50,10 @@ map.touch[2]=||do
 		return
 	end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		--_0c6d5e
 		dialog"That?\nOh, that's [LOCKE]'s…\nDear, me! Almost spilled the beans! Kwa, ha!"
-		mapFlagSet(437, true)
+		eventFlagSet(437, true)
 		setUserControl(true)
 		objScript{objIndex=18, block=true, cb=|objIndex|do
 			objMove(objIndex, 3, 3)
@@ -63,7 +63,7 @@ map.touch[2]=||do
 		return
 	end
 	dialog"Oh! Is that you, [LOCKE]?\nIt's been a while![CLEAR]Uh? Oh, that?! Worry not!\nYour treasure's quite safe!\nUwa, ha, ha!"
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	setUserControl(true)
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 3)
@@ -74,13 +74,13 @@ end
 
 -- also map197_npc2
 map.npc[2]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"Are we through here?\nAll done? Finished?\nMwa, ha, ha!"
 		return
 	end
 	--_0c6d82
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		dialog"Huh?!\n[LOCKE]?\nHe must be searching the world over for that fabled treasure…[CLEAR]Find the treasure, and you'll find [LOCKE]!"
 		return
 	end
@@ -168,7 +168,7 @@ local _0c6e5c=||do
 	end}
 	sleep(2)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(422) then
+	if eventFlagGet(422) then
 		sleep(1)
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 15, 55)
@@ -206,7 +206,7 @@ local _0c6e5c=||do
 	setScreenLocked(false)
 	fadeIn()
 	waitForFade()
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	playSong(43)
 	PartySetSolid()
 end
@@ -214,7 +214,7 @@ end
 -- also called by map197_npc3
 map.npc[3]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then return end
+	if not eventFlagGet(417) then return end
 	sleep(1/2)
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objJump(objIndex)
@@ -222,7 +222,7 @@ map.npc[3]=||do
 		sleep(6/15)
 	end}
 	dialog("I used some herbs to put her into suspended animation.\nShe won't age a day! Uwaa, ha![CLEAR]That's what you wanted, right?\nHad to use my herbs, I did!", {bottomOfScreen=true})
-	if mapFlagGet(79) then return end	-- Kohlingen_CrazyManFlashbackDone
+	if eventFlagGet(79) then return end	-- Kohlingen_CrazyManFlashbackDone
 	fadeOutSong(160)
 	sleep(6/4)
 	pixelateScreen(2)
@@ -230,7 +230,7 @@ map.npc[3]=||do
 	fadeOut(4)
 	waitForFade()
 	playSong(0)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setMap{mapIndex=195, dir=2, pos={0x09, 0x39}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	objSetVisible(49, false)
@@ -311,16 +311,16 @@ map.npc[3]=||do
 		objSetDir(objIndex, 1)
 	end}
 	sleep(1/4)
-	mapFlagSet(79, true)	-- Kohlingen_CrazyManFlashbackDone
+	eventFlagSet(79, true)	-- Kohlingen_CrazyManFlashbackDone
 	fadeOut(8)
 	waitForFade()
 	setMap{mapIndex=195, dir=2, pos={0x09, 0x39}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	SetPartyForCharFlag()
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(422) then return _0c6e5c() end
+	if not eventFlagGet(422) then return _0c6e5c() end
 	partySetChars(1, 6, 15, 15)
-	if not mapFlagGet(559) then return _0c6e5c() end
+	if not eventFlagGet(559) then return _0c6e5c() end
 end
 
 return map

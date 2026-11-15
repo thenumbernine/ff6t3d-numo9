@@ -54,7 +54,7 @@ map.start=||do
 	changeMapPalette(15, 14)
 end
 map.touch[0]=map.npc[6]:=map.npc[7]:=map.npc[8]:=||do
-	if mapFlagGet(121) then return end
+	if eventFlagGet(121) then return end
 	spcInterrupt(0x783910)
 	_0b3890()
 	_0b3980()
@@ -111,7 +111,7 @@ map.touch[0]=map.npc[6]:=map.npc[7]:=map.npc[8]:=||do
 
 	--_0b3f9a
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		objScript{objIndex=1, cb=|objIndex|do
 			objAction(objIndex, 33, false)
 			sleep(2/15)
@@ -120,7 +120,7 @@ map.touch[0]=map.npc[6]:=map.npc[7]:=map.npc[8]:=||do
 		dialog"[LOCKE]: Beyond is the Esper World…"
 		sleep(1/2)
 	end
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		objScript{objIndex=2, cb=|objIndex|do
 			objAction(objIndex, 33, false)
 			sleep(2/15)
@@ -129,7 +129,7 @@ map.touch[0]=map.npc[6]:=map.npc[7]:=map.npc[8]:=||do
 		dialog"[CYAN]: What an eerie place."
 		sleep(1/2)
 	end
-	if mapFlagGet(420) then
+	if eventFlagGet(420) then
 		objScript{objIndex=4, cb=|objIndex|do
 			objAction(objIndex, 33, false)
 			sleep(2/15)
@@ -138,7 +138,7 @@ map.touch[0]=map.npc[6]:=map.npc[7]:=map.npc[8]:=||do
 		dialog"[EDGAR]: From here on, it's all up to [TERRA]…"
 		sleep(1/2)
 	end
-	if mapFlagGet(421) then
+	if eventFlagGet(421) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objAction(objIndex, 33, false)
 			sleep(2/15)
@@ -147,7 +147,7 @@ map.touch[0]=map.npc[6]:=map.npc[7]:=map.npc[8]:=||do
 		dialog"[SABIN]: We're counting on you, [TERRA]…"
 		sleep(1/2)
 	end
-	if mapFlagGet(425) then
+	if eventFlagGet(425) then
 		objScript{objIndex=9, cb=|objIndex|do
 			objAction(objIndex, 33, false)
 			sleep(2/15)
@@ -776,13 +776,13 @@ map.touch[0]=map.npc[6]:=map.npc[7]:=map.npc[8]:=||do
 	setScreenLocked(false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	mapFlagSet(1134, false)
-	mapFlagSet(1135, false)
-	mapFlagSet(1136, false)
-	mapFlagSet(1137, true)
-	mapFlagSet(1613, true)
-	mapFlagSet(1612, false)
-	mapFlagSet(121, true)
+	eventFlagSet(1134, false)
+	eventFlagSet(1135, false)
+	eventFlagSet(1136, false)
+	eventFlagSet(1137, true)
+	eventFlagSet(1613, true)
+	eventFlagSet(1612, false)
+	eventFlagSet(121, true)
 	setMap{mapIndex=384, dir=2, pos={0x0a, 0x1c}, noFadeIn=true, useStartEvent=true, async=true}
 	_0b3995()
 	fadeIn()

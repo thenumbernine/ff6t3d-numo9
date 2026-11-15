@@ -13,16 +13,16 @@ local CountParty = commonEvents!.CountParty
 
 map.npc[0]=||do
 	MoveToFaceUpAtNPC()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(49)
-	if not mapFlagGet(671) then
+	if not eventFlagGet(671) then
 		--_0c3a4c
 		charResetStats(10, 10)
 		createObj(10)
 		objSetSprite(10, 10)
 		objSetPal(10, 5)
-		mapFlagSet(762, true)
-		mapFlagSet(746, true)
+		eventFlagSet(762, true)
+		eventFlagSet(746, true)
 		sortObjects()
 		sleep(1/2)
 		objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -102,7 +102,7 @@ map.npc[0]=||do
 		deleteObj(10)
 		sortObjects()
 		CountParty()
-		if not mapFlagGet(419) then
+		if not eventFlagGet(419) then
 			createObj(10)
 			charSetParty(10, 1)
 			sortObjects()
@@ -115,11 +115,11 @@ map.npc[0]=||do
 		waitForFade()
 		objSetVisible(16, false)
 		sortObjects()
-		mapFlagSet(1677, false)
+		eventFlagSet(1677, false)
 		sleep(1/2)
 		fadeIn()
 		waitForFade()
-		mapFlagSet(460, false)
+		eventFlagSet(460, false)
 		playSong(79)
 		setUserControl(true)
 	else
@@ -249,7 +249,7 @@ map.npc[0]=||do
 		fadeOut(8)
 		waitForFade()
 		CountParty()
-		if not mapFlagGet(419) then
+		if not eventFlagGet(419) then
 			createObj(10)
 			charSetParty(10, 1)
 			sortObjects()
@@ -258,14 +258,14 @@ map.npc[0]=||do
 		objIncHP(10, math.huge)
 		objIncMP(10, math.huge)
 		objStatusAnd(10, 0x0000)
-		mapFlagSet(762, true)
+		eventFlagSet(762, true)
 		objSetVisible(16, false)
 		sortObjects()
-		mapFlagSet(1677, false)
+		eventFlagSet(1677, false)
 		sleep(1)
 		fadeIn()
 		waitForFade()
-		mapFlagSet(460, false)
+		eventFlagSet(460, false)
 		setUserControl(true)
 	end
 end

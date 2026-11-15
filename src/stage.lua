@@ -935,7 +935,7 @@ Stage.placeMonstersAndFightClient = |args|do
 	--]]
 	if args.isVeldt then
 		local gameState = require 'ff6.gamestate'
-		if not gameState.mapFlagGet(763) then	-- Gau not available ... this gets set when Gau returns
+		if not gameState.eventFlagGet(763) then	-- Gau not available ... this gets set when Gau returns
 
 			-- called below or by Gau's "Leap"
 			battle.setGauLeapFlags = |:|do

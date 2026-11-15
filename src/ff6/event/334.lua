@@ -92,29 +92,29 @@ local _0c14a6=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) or not mapFlagGet(496) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) or not eventFlagGet(496) then return end
 	_0a03e7()
 end
 map.touch[1]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) or not mapFlagGet(497) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) or not eventFlagGet(497) then return end
 	_0a03e7()
 end
 map.touch[2]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) or not mapFlagGet(498) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) or not eventFlagGet(498) then return end
 	_0a03e7()
 end
 map.touch[6]=||do
-	if not mapFlagGet(436) or not mapFlagGet(496) then return end
+	if not eventFlagGet(436) or not eventFlagGet(496) then return end
 	_0c0f5e()
 	_0c2109()	-- common
 end
 map.touch[7]=||do
-	if not mapFlagGet(436) or not mapFlagGet(497) then return end
+	if not eventFlagGet(436) or not eventFlagGet(497) then return end
 	_0c0f5e()
 	_0c2109()	-- common
 end
 map.touch[8]=||do
-	if not mapFlagGet(436) or not mapFlagGet(498) then return end
+	if not eventFlagGet(436) or not eventFlagGet(498) then return end
 	_0c0f5e()
 	_0c2109()	-- common
 end
@@ -197,7 +197,7 @@ map.start=||do
 
 	--begin _0c10e6
 	changeMapPalette(14, 12)
-	if not mapFlagGet(438) then
+	if not eventFlagGet(438) then
 		objScript{objIndex=19, cb=|objIndex|do
 			repeat
 				objSetSpeed(objIndex, 2)
@@ -209,9 +209,9 @@ map.start=||do
 				objMoveDiag(objIndex, 2)
 				objSetSpeed(objIndex, 1)
 				objMoveDiag(objIndex, 2)
-				mapFlagSet(496, true)
+				eventFlagSet(496, true)
 				sleep(10/15)
-				mapFlagSet(496, false)
+				eventFlagSet(496, false)
 				objSetSpeed(objIndex, 2)
 				objMoveDiag(objIndex, 3)
 				objMoveDiag(objIndex, 3)
@@ -222,9 +222,9 @@ map.start=||do
 				objMove(objIndex, 3, 1)
 				objSetSpeed(objIndex, 1)
 				objMoveDiag(objIndex, 2)
-				mapFlagSet(497, true)
+				eventFlagSet(497, true)
 				sleep(10/15)
-				mapFlagSet(497, false)
+				eventFlagSet(497, false)
 				objSetSpeed(objIndex, 2)
 				objMoveDiag(objIndex, 3)
 				objMoveDiag(objIndex, 3)
@@ -245,9 +245,9 @@ map.start=||do
 				objMoveDiag(objIndex, 2)
 				objSetSpeed(objIndex, 1)
 				objMoveDiag(objIndex, 2)
-				mapFlagSet(498, true)
+				eventFlagSet(498, true)
 				sleep(10/15)
-				mapFlagSet(498, false)
+				eventFlagSet(498, false)
 				objSetSpeed(objIndex, 2)
 				objMoveDiag(objIndex, 3)
 				objMoveDiag(objIndex, 3)
@@ -260,25 +260,25 @@ map.start=||do
 	end
 	--end _0c10e6
 
-	if not mapFlagGet(127) then return end
+	if not eventFlagGet(127) then return end
 	_0c14a6()
 end
 
 map.touch[3]=||do
-	if mapFlagGet(127) or not mapFlagGet(435) or not mapFlagGet(436) then return end
+	if eventFlagGet(127) or not eventFlagGet(435) or not eventFlagGet(436) then return end
 	_0c14a6()
 	playSound(187)
-	mapFlagSet(127, true)
+	eventFlagSet(127, true)
 end
 map.touch[4]=||do
-	if mapFlagGet(127) or not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if eventFlagGet(127) or not eventFlagGet(432) or not eventFlagGet(436) then return end
 	_0c14a6()
 	playSound(187)
-	mapFlagSet(127, true)
+	eventFlagSet(127, true)
 end
 
 map.touch[5]=||do
-	if mapFlagGet(116) then return end
+	if eventFlagGet(116) then return end
 	eventBattle{eventBattleOptionsIndex=100, background=63}
 	PostBattle()
 	fadeIn()
@@ -303,7 +303,7 @@ map.touch[5]=||do
 	objSetVisible(16, false)
 	objSetVisible(17, false)
 	objSetVisible(18, false)
-	mapFlagSet(1714, false)
+	eventFlagSet(1714, false)
 	_0c11ae()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objDisableAnimation(objIndex)
@@ -328,7 +328,7 @@ map.touch[5]=||do
 		changeLayerPriority(0)
 	end}
 	sleep(1/2)
-	mapFlagSet(116, true)
+	eventFlagSet(116, true)
 	_0c17df()
 	setUserControl(true)
 end

@@ -11,11 +11,11 @@ local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExc
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 map.touch[0]=||do
-	if mapFlagGet(203) then return end
-	if mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if eventFlagGet(203) then return end
+	if eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(425) then return end
+	if not eventFlagGet(425) then return end
 	SetPartyForCharFlag()
 	partySetChars(9, 255, 255, 255)
 	objScript{objIndex=50, cb=|objIndex|do
@@ -45,7 +45,7 @@ map.touch[0]=||do
 		sleep(8/15)
 		objAction(objIndex, 28, false)
 	end}
-	mapFlagSet(203, true)
+	eventFlagSet(203, true)
 	playSound(187)
 	shakeScreen(243)
 	map.start()
@@ -73,7 +73,7 @@ map.touch[0]=||do
 end
 
 map.start=||do
-	if not mapFlagGet(203) then return end
+	if not eventFlagGet(203) then return end
 	setMapLayer{layer=1, x=7, y=8, w=3, h=2, data={194, 194, 194, 187, 240, 240}}
 	setMapLayer{layer=2, x=7, y=8, w=3, h=2, data={122, 36, 121, 138, 35, 137}}
 	refreshMapLayerChanges()

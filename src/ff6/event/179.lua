@@ -13,7 +13,7 @@ map.touch[1] = commonEvents!.SavePoint
 
 -- 179 only
 local _0c439f=||do
-	mapFlagSet(458, true)
+	eventFlagSet(458, true)
 	objEnableCollisionEvent(16, true)
 	objSetSolid(16, false)
 	objScript{objIndex=16, cb=|objIndex|do
@@ -57,7 +57,7 @@ local _0c439f=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(665) or mapFlagGet(666) then return end
+	if eventFlagGet(665) or eventFlagGet(666) then return end
 	playSound(166)
 	setMapLayer{layer=1, x=47, y=6, w=1, h=1, data={18}, refresh=true}
 	createObj(16)
@@ -65,18 +65,18 @@ map.touch[0]=||do
 	sleep(1/2)
 	objSetVisible(16, true)
 	playSound(141)
-	mapFlagSet(1670, true)
-	mapFlagSet(665, true)
+	eventFlagSet(1670, true)
+	eventFlagSet(665, true)
 	sleep(1)
 	_0c439f()
 	setUserControl(true)
 end
 
 map.start=||do
-	if not mapFlagGet(665) then return end
+	if not eventFlagGet(665) then return end
 	setMapLayer{layer=1, x=47, y=6, w=1, h=1, data={18}, refresh=true}
-	if not mapFlagGet(665) or mapFlagGet(666) then return end
-	if mapFlagGet(438) then return end
+	if not eventFlagGet(665) or eventFlagGet(666) then return end
+	if eventFlagGet(438) then return end
 	return _0c439f()
 end
 
@@ -84,8 +84,8 @@ map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=133, background=63}
 	PostBattle()
 	objSetVisible(16, false)
-	mapFlagSet(1670, false)
-	mapFlagSet(666, true)
+	eventFlagSet(1670, false)
+	eventFlagSet(666, true)
 	fadeIn()
 	waitForFade()
 	_0c1f9f()

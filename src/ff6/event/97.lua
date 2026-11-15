@@ -6,9 +6,9 @@ local map = {touch={}, npc={}}
 --- Mt. Kolts: Upper Exterior
 
 map.touch[0]=||do
-	if mapFlagGet(14) then return end
-	mapFlagSet(14, true)
-	mapFlagSet(814, false)
+	if eventFlagGet(14) then return end
+	eventFlagSet(14, true)
+	eventFlagSet(814, false)
 	objScript{objIndex=16, cb=|objIndex|do
 		objJumpHigh(objIndex)
 		objMove(objIndex, 2, 2)

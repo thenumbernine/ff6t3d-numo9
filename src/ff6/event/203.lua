@@ -8,7 +8,7 @@ local map = {touch={}, npc={}}
 map.start = require 'ff6.event.jidoor'!.InitSongIfNeeded
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(77)
 	else
 		openShopMenu(21)

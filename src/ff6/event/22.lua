@@ -42,7 +42,7 @@ end
 local _0cc379=||do
 	-- 0xde = set flags for all characters in the current active party.
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(416) then		-- if terra was in active party
+	if eventFlagGet(416) then		-- if terra was in active party
 		createObj(17)			-- create terra npc ... but its pos is (0, 63)...
 		objScript{objIndex=17, block=true, cb=|objIndex|do
 			objScrollTo(objIndex)
@@ -52,7 +52,7 @@ local _0cc379=||do
 		objSetVisible(17, true)
 		sortObjects()
 	end
-	if mapFlagGet(417) then		-- if locke was in the active party
+	if eventFlagGet(417) then		-- if locke was in the active party
 		createObj(18)
 		objScript{objIndex=18, block=true, cb=|objIndex|do
 			objScrollTo(objIndex)
@@ -62,7 +62,7 @@ local _0cc379=||do
 		objSetVisible(18, true)
 		sortObjects()
 	end
-	if mapFlagGet(422) then		-- if celes was in the active party
+	if eventFlagGet(422) then		-- if celes was in the active party
 		createObj(19)
 		objScript{objIndex=19, block=true, cb=|objIndex|do
 			objScrollTo(objIndex)
@@ -71,7 +71,7 @@ local _0cc379=||do
 		objSetVisible(19, true)
 		sortObjects()
 	end
-	if mapFlagGet(420) then		-- if edgar was in the active party
+	if eventFlagGet(420) then		-- if edgar was in the active party
 		createObj(21)
 		objScript{objIndex=21, block=true, cb=|objIndex|do
 			objScrollTo(objIndex)
@@ -80,7 +80,7 @@ local _0cc379=||do
 		objSetVisible(21, true)
 		sortObjects()
 	end
-	if mapFlagGet(421) then		-- if sabin was in the active party
+	if eventFlagGet(421) then		-- if sabin was in the active party
 		createObj(22)
 		objScript{objIndex=22, block=true, cb=|objIndex|do
 			objScrollTo(objIndex)
@@ -89,7 +89,7 @@ local _0cc379=||do
 		objSetVisible(22, true)
 		sortObjects()
 	end
-	if mapFlagGet(418) then		-- if cyan was in the active party
+	if eventFlagGet(418) then		-- if cyan was in the active party
 		createObj(20)
 		objScript{objIndex=20, block=true, cb=|objIndex|do
 			objScrollTo(objIndex)
@@ -98,7 +98,7 @@ local _0cc379=||do
 		objSetVisible(20, true)
 		sortObjects()
 	end
-	if mapFlagGet(427) then		-- if gau was in the active party
+	if eventFlagGet(427) then		-- if gau was in the active party
 		createObj(23)
 		objScript{objIndex=23, block=true, cb=|objIndex|do
 			objScrollTo(objIndex)
@@ -110,26 +110,26 @@ local _0cc379=||do
 end
 
 local _0cc645 = ||do
-	mapFlagSet(753, true)	-- charAvail_locke
-	mapFlagSet(754, true)	-- charAvail_cyan
-	mapFlagSet(756, true)	-- charAvail_edgar
-	mapFlagSet(757, true)	-- charAvail_sabin
-	mapFlagSet(758, true)	-- charAvail_celes
-	mapFlagSet(763, true)	-- charAvail_gau
-	mapFlagSet(752, true)	-- charAvail_terra
-	mapFlagSet(755, false)	-- charAvail_shadow
-	mapFlagSet(759, false)	-- charAvail_strago
-	mapFlagSet(760, false)	-- charAvail_relm
-	mapFlagSet(761, false)	-- charAvail_setzer
-	mapFlagSet(762, false)	-- charAvail_mog
-	mapFlagSet(764, false)	-- charAvail_gogo
-	mapFlagSet(765, false)	-- charAvail_umaro
+	eventFlagSet(753, true)	-- charAvail_locke
+	eventFlagSet(754, true)	-- charAvail_cyan
+	eventFlagSet(756, true)	-- charAvail_edgar
+	eventFlagSet(757, true)	-- charAvail_sabin
+	eventFlagSet(758, true)	-- charAvail_celes
+	eventFlagSet(763, true)	-- charAvail_gau
+	eventFlagSet(752, true)	-- charAvail_terra
+	eventFlagSet(755, false)	-- charAvail_shadow
+	eventFlagSet(759, false)	-- charAvail_strago
+	eventFlagSet(760, false)	-- charAvail_relm
+	eventFlagSet(761, false)	-- charAvail_setzer
+	eventFlagSet(762, false)	-- charAvail_mog
+	eventFlagSet(764, false)	-- charAvail_gogo
+	eventFlagSet(765, false)	-- charAvail_umaro
 	RestorePartyHP()
 	openSelectPartyMenu(3, 0, true)
 	partySetActive(1)
 	_0acca4()
-	mapFlagSet(1563, false)
-	mapFlagSet(1576, true)
+	eventFlagSet(1563, false)
+	eventFlagSet(1576, true)
 	setMap{mapIndex=22, dir=3, pos={0x14, 0x0a}, noFadeIn=true, async=true}
 	createObj(0)
 	createObj(1)
@@ -230,8 +230,8 @@ local _0cc645 = ||do
 	fadeOutSong(128)
 	dialog"BANON: They're coming!"
 	playSong(26)
-	mapFlagSet(460, true)	-- songOverride
-	mapFlagSet(700, true)	-- continueMusicDuringBattle
+	eventFlagSet(460, true)	-- songOverride
+	eventFlagSet(700, true)	-- continueMusicDuringBattle
 	sleep(1/2)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objAction(objIndex, 10, false)
@@ -447,21 +447,21 @@ local _0cc645 = ||do
 	sleep(1/2)
 	dialog"KEFKA: Go!!\nGet those vile insects!"
 	sleep(1)
-	mapFlagSet(1554, true)
-	mapFlagSet(306, true)	-- Narshe_KefkaBattle_Started
-	mapFlagSet(1587, false)
-	mapFlagSet(1565, true)	-- Narshe_KefkaBattle_Soldier1Alive
-	mapFlagSet(1566, true)	-- Narshe_KefkaBattle_Soldier2Alive
-	mapFlagSet(1567, true)	-- Narshe_KefkaBattle_Soldier3Alive
-	mapFlagSet(1568, true)	-- Narshe_KefkaBattle_Soldier4Alive
-	mapFlagSet(1569, true)	-- Narshe_KefkaBattle_Soldier5Alive
-	mapFlagSet(1570, true)	-- Narshe_KefkaBattle_Soldier6Alive
-	mapFlagSet(1571, true)	-- Narshe_KefkaBattle_Soldier7Alive
-	mapFlagSet(1572, true)	-- Narshe_KefkaBattle_Soldier8Alive
-	mapFlagSet(1573, true)	-- Narshe_KefkaBattle_Soldier9Alive
-	mapFlagSet(1574, true)	-- Narshe_KefkaBattle_Soldier10Alive
-	mapFlagSet(1575, true)	-- Narshe_KefkaBattle_Soldier11Alive
-	mapFlagSet(1564, true)	-- Narshe_KefkaBattle_Soldier12Alive
+	eventFlagSet(1554, true)
+	eventFlagSet(306, true)	-- Narshe_KefkaBattle_Started
+	eventFlagSet(1587, false)
+	eventFlagSet(1565, true)	-- Narshe_KefkaBattle_Soldier1Alive
+	eventFlagSet(1566, true)	-- Narshe_KefkaBattle_Soldier2Alive
+	eventFlagSet(1567, true)	-- Narshe_KefkaBattle_Soldier3Alive
+	eventFlagSet(1568, true)	-- Narshe_KefkaBattle_Soldier4Alive
+	eventFlagSet(1569, true)	-- Narshe_KefkaBattle_Soldier5Alive
+	eventFlagSet(1570, true)	-- Narshe_KefkaBattle_Soldier6Alive
+	eventFlagSet(1571, true)	-- Narshe_KefkaBattle_Soldier7Alive
+	eventFlagSet(1572, true)	-- Narshe_KefkaBattle_Soldier8Alive
+	eventFlagSet(1573, true)	-- Narshe_KefkaBattle_Soldier9Alive
+	eventFlagSet(1574, true)	-- Narshe_KefkaBattle_Soldier10Alive
+	eventFlagSet(1575, true)	-- Narshe_KefkaBattle_Soldier11Alive
+	eventFlagSet(1564, true)	-- Narshe_KefkaBattle_Soldier12Alive
 	setMap{mapIndex=22, dir=3, pos={0x14, 0x0a}, noFadeIn=true, useStartEvent=true}
 	setScreenLocked(false)
 	partySetActive(1)
@@ -498,9 +498,9 @@ local _0cc645 = ||do
 	sortObjects()
 	updateParty()
 	resetDefaultParty()
-	mapFlagSet(462, true)	-- enablePartySwitching
-	mapFlagSet(458, true)
-	mapFlagSet(449, true)	-- disableSprintShoes
+	eventFlagSet(462, true)	-- enablePartySwitching
+	eventFlagSet(458, true)
+	eventFlagSet(449, true)	-- disableSprintShoes
 	objEnableCollisionEvent(25, true)
 	objEnableCollisionEvent(26, true)
 	objEnableCollisionEvent(27, true)
@@ -547,10 +547,10 @@ local EnemyReachedBanon=||do
 	fadeOut()
 	waitForFade()
 	curPartySetPos(21, 7)
-	mapFlagSet(460, false)	-- songOverride
-	mapFlagSet(462, false)	-- enablePartySwitching
-	mapFlagSet(458, false)
-	mapFlagSet(449, false)	-- disableSprintShoes
+	eventFlagSet(460, false)	-- songOverride
+	eventFlagSet(462, false)	-- enablePartySwitching
+	eventFlagSet(458, false)
+	eventFlagSet(449, false)	-- disableSprintShoes
 	restoreDefaultParty()
 	sleep(1/2)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1417,11 +1417,11 @@ local NarsheKefkaBattleRevealNPCsForParty = require 'ff6.event.narshe'!.NarsheKe
 
 -- kefka
 map.npc[0]=||do
-	mapFlagSet(700, false)	-- continueMusicDuringBattle
+	eventFlagSet(700, false)	-- continueMusicDuringBattle
 	eventBattle{eventBattleOptionsIndex=57, background=63}
 	if not battleFlagGet(64) then
 		LostBattle()
-		mapFlagSet(700, true)	-- continueMusicDuringBattle
+		eventFlagSet(700, true)	-- continueMusicDuringBattle
 		return
 	end
 	--_0cbcb1
@@ -1491,9 +1491,9 @@ map.npc[0]=||do
 	sortObjects()
 	updateParty()
 	RestoreParty()
-	mapFlagSet(462, false)	-- enablePartySwitching
-	mapFlagSet(458, false)
-	mapFlagSet(449, false)	-- disableSprintShoes
+	eventFlagSet(462, false)	-- enablePartySwitching
+	eventFlagSet(458, false)
+	eventFlagSet(449, false)	-- disableSprintShoes
 	setMap{mapIndex=23, dir=0, pos={0x19, 0x19}, noFadeIn=true, async=true}
 	objSetVisible(49, true)
 	setScreenLocked(true)
@@ -1759,13 +1759,13 @@ map.npc[0]=||do
 	dialog"[SABIN]: [TERRA] 'n the Esper…\n[EDGAR]: There's…some kinda reaction!"
 	setScreenLocked(false)
 	playSong(33)
-	mapFlagSet(460, true)	-- songOverride
+	eventFlagSet(460, true)	-- songOverride
 	sleep(1)
 	playSound(103)
 	_0c9ad5()
 	sleep(1)
 	eventBattle{eventBattleOptionsIndex=78, background=63, noSound=true, noBlur=true}
-	mapFlagSet(460, false)	-- songOverride
+	eventFlagSet(460, false)	-- songOverride
 	fadeOutSong(160)
 	sleep(1/2)
 	objSetVisible(0, false)
@@ -1868,25 +1868,25 @@ map.npc[0]=||do
 		changeLayerPriority(0)
 	end}
 	sleep(2)
-	mapFlagSet(70, true)		-- Narshe_afterKefkaBattle
-	mapFlagSet(313, true)		-- Narshe_afterKefkaBattle2
-	mapFlagSet(1554, false)
-	mapFlagSet(1565, false)		-- Narshe_KefkaBattle_Soldier1Alive
-	mapFlagSet(1566, false)		-- Narshe_KefkaBattle_Soldier2Alive
-	mapFlagSet(1567, false)		-- Narshe_KefkaBattle_Soldier3Alive
-	mapFlagSet(1568, false)		-- Narshe_KefkaBattle_Soldier4Alive
-	mapFlagSet(1569, false)		-- Narshe_KefkaBattle_Soldier5Alive
-	mapFlagSet(1570, false)		-- Narshe_KefkaBattle_Soldier6Alive
-	mapFlagSet(1571, false)		-- Narshe_KefkaBattle_Soldier7Alive
-	mapFlagSet(1572, false)		-- Narshe_KefkaBattle_Soldier8Alive
-	mapFlagSet(1573, false)		-- Narshe_KefkaBattle_Soldier9Alive
-	mapFlagSet(1574, false)		-- Narshe_KefkaBattle_Soldier10Alive
-	mapFlagSet(1575, false)		-- Narshe_KefkaBattle_Soldier11Alive
-	mapFlagSet(1564, false)		-- Narshe_KefkaBattle_Soldier12Alive
-	mapFlagSet(1576, false)
-	mapFlagSet(1542, false)
-	mapFlagSet(1672, false)
-	mapFlagSet(460, true)	-- songOverride
+	eventFlagSet(70, true)		-- Narshe_afterKefkaBattle
+	eventFlagSet(313, true)		-- Narshe_afterKefkaBattle2
+	eventFlagSet(1554, false)
+	eventFlagSet(1565, false)		-- Narshe_KefkaBattle_Soldier1Alive
+	eventFlagSet(1566, false)		-- Narshe_KefkaBattle_Soldier2Alive
+	eventFlagSet(1567, false)		-- Narshe_KefkaBattle_Soldier3Alive
+	eventFlagSet(1568, false)		-- Narshe_KefkaBattle_Soldier4Alive
+	eventFlagSet(1569, false)		-- Narshe_KefkaBattle_Soldier5Alive
+	eventFlagSet(1570, false)		-- Narshe_KefkaBattle_Soldier6Alive
+	eventFlagSet(1571, false)		-- Narshe_KefkaBattle_Soldier7Alive
+	eventFlagSet(1572, false)		-- Narshe_KefkaBattle_Soldier8Alive
+	eventFlagSet(1573, false)		-- Narshe_KefkaBattle_Soldier9Alive
+	eventFlagSet(1574, false)		-- Narshe_KefkaBattle_Soldier10Alive
+	eventFlagSet(1575, false)		-- Narshe_KefkaBattle_Soldier11Alive
+	eventFlagSet(1564, false)		-- Narshe_KefkaBattle_Soldier12Alive
+	eventFlagSet(1576, false)
+	eventFlagSet(1542, false)
+	eventFlagSet(1672, false)
+	eventFlagSet(460, true)	-- songOverride
 	playSong(57)
 	setMap{mapIndex=0, dir=0, pos={0x54, 0x22}, vehicle=1, async=true}
 	vehicleScript{cb=|objIndex|do
@@ -1910,8 +1910,8 @@ map.npc[0]=||do
 	end}
 	setMap{mapIndex=30, zUpper=true, dir=3, pos={0x3d, 0x1d}, noFadeIn=true, useStartEvent=true}
 	fadeOutSong(8)
-	mapFlagSet(460, false)	-- songOverride
-	mapFlagSet(700, false)	-- continueMusicDuringBattle
+	eventFlagSet(460, false)	-- songOverride
+	eventFlagSet(700, false)	-- continueMusicDuringBattle
 	setScreenLocked(false)
 	createObj(0)
 	createObj(1)
@@ -2202,20 +2202,20 @@ map.npc[0]=||do
 	end}
 	sleep(1)
 	dialog"[EDGAR]: Let's split up.\nThose who aren't searching for [TERRA] will stay and guard Narshe.[CLEAR]Figaro Castle can shuttle us to the western province.\nThen we'll make for Kohlingen or Jidoor."
-	mapFlagSet(753, true)	-- charAvail_locke
-	mapFlagSet(754, true)	-- charAvail_cyan
-	mapFlagSet(756, true)	-- charAvail_edgar
-	mapFlagSet(757, true)	-- charAvail_sabin
-	mapFlagSet(758, true)	-- charAvail_celes
-	mapFlagSet(763, true)	-- charAvail_gau
-	mapFlagSet(752, false)	-- charAvail_terra
-	mapFlagSet(755, false)	-- charAvail_shadow
-	mapFlagSet(759, false)	-- charAvail_strago
-	mapFlagSet(760, false)	-- charAvail_relm
-	mapFlagSet(761, false)	-- charAvail_setzer
-	mapFlagSet(762, false)	-- charAvail_mog
-	mapFlagSet(764, false)	-- charAvail_gogo
-	mapFlagSet(765, false)	-- charAvail_umaro
+	eventFlagSet(753, true)	-- charAvail_locke
+	eventFlagSet(754, true)	-- charAvail_cyan
+	eventFlagSet(756, true)	-- charAvail_edgar
+	eventFlagSet(757, true)	-- charAvail_sabin
+	eventFlagSet(758, true)	-- charAvail_celes
+	eventFlagSet(763, true)	-- charAvail_gau
+	eventFlagSet(752, false)	-- charAvail_terra
+	eventFlagSet(755, false)	-- charAvail_shadow
+	eventFlagSet(759, false)	-- charAvail_strago
+	eventFlagSet(760, false)	-- charAvail_relm
+	eventFlagSet(761, false)	-- charAvail_setzer
+	eventFlagSet(762, false)	-- charAvail_mog
+	eventFlagSet(764, false)	-- charAvail_gogo
+	eventFlagSet(765, false)	-- charAvail_umaro
 	fadeOut()
 	waitForFade()
 	objSetVisible(1, false)
@@ -2226,7 +2226,7 @@ map.npc[0]=||do
 	objSetVisible(11, false)
 	sortObjects()
 	NarsheKefkaBattleRevealNPCsForParty()
-	mapFlagSet(1538, true)
+	eventFlagSet(1538, true)
 	createObj(27)
 	createObj(28)
 	createObj(16)
@@ -2234,10 +2234,10 @@ map.npc[0]=||do
 	objSetVisible(28, true)
 	objSetVisible(16, true)
 	sortObjects()
-	mapFlagSet(267, true)	-- WoBFigaroCastleIsEast
-	mapFlagSet(797, false)
-	mapFlagSet(72, true)	-- FigaroCastle_gotEdgar
-	mapFlagSet(460, false)	-- songOverride
+	eventFlagSet(267, true)	-- WoBFigaroCastleIsEast
+	eventFlagSet(797, false)
+	eventFlagSet(72, true)	-- FigaroCastle_gotEdgar
+	eventFlagSet(460, false)	-- songOverride
 	setParentMap{mapIndex=0, dir=0, pos={84, 33}}
 	setUserControl(true)
 end
@@ -2445,8 +2445,8 @@ map.npc[1]=||do
 	setUserControl(true)
 end
 map.touch[0]=||do
-	if mapFlagGet(306) then return end	-- Narshe_KefkaBattle_Started
-	if mapFlagGet(437) then return end	-- clearWhenPartySteps
+	if eventFlagGet(306) then return end	-- Narshe_KefkaBattle_Started
+	if eventFlagGet(437) then return end	-- clearWhenPartySteps
 	playSound(209)
 	flashScreenColor(128)
 	objSetVisible(49, false)
@@ -2506,8 +2506,8 @@ map.touch[0]=||do
 	charSetParty(2, 0)
 	charSetParty(11, 0)
 	sortObjects()
-	mapFlagSet(437, true)	-- clearWhenPartySteps
-	mapFlagSet(447, true)	-- partyIsOnASavePoint
+	eventFlagSet(437, true)	-- clearWhenPartySteps
+	eventFlagSet(447, true)	-- partyIsOnASavePoint
 	setUserControl(true)
 end
 
@@ -2566,9 +2566,9 @@ end
 consolidated function
 objIndex 25-36
 SetNPCPath 9-20
-mapFlagIndex 318-328 (excluding one...)
+eventFlagIndex 318-328 (excluding one...)
 pos = {x, y} = init pos
-npcFlagIndex 1565-1575, 1564, 	(really this is indexed relative to mapFlag, but it's in the npcFlag set, more reason I should separate the two)
+npcFlagIndex 1565-1575, 1564, 	(really this is indexed relative to eventFlag, but it's in the npcFlag set, more reason I should separate the two)
 --]]
 --[[
 local EnemyBattle=|args|do
@@ -2577,7 +2577,7 @@ local EnemyBattle=|args|do
 	if not battleFlagGet(64) then
 		LostBattle()
 	-- if we haven't defeated this soldier yet?
-	elseif not mapFlagGet(args.mapFlagIndex) then	-- 318-328
+	elseif not eventFlagGet(args.eventFlagIndex) then	-- 318-328
 		-- show dead soldier animation
 		objScript{objIndex=objIndex, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
@@ -2594,7 +2594,7 @@ local EnemyBattle=|args|do
 		-- re-run the soldier movement
 		args.setpath()
 		-- but flag this soldier as defeated
-		mapFlagSet(args.mapFlagIndex, true)		-- 318-328
+		eventFlagSet(args.eventFlagIndex, true)		-- 318-328
 		restoreDefaultParty()
 	else
 		objScript{objIndex=objIndex, block=true, cb=|objIndex|do
@@ -2605,7 +2605,7 @@ local EnemyBattle=|args|do
 		sleep(1/2)
 		objSetVisible(objIndex, false)
 		sortObjects()
-		mapFlagSet(args!.npcFlagIndex, false)	-- 1565-1575, 1564
+		eventFlagSet(args!.npcFlagIndex, false)	-- 1565-1575, 1564
 		restoreDefaultParty()
 	end
 end
@@ -2616,7 +2616,7 @@ map.npc[9]=||do
 	if not battleFlagGet(64) then
 		LostBattle()
 	-- if we haven't defeated this soldier yet?
-	elseif not mapFlagGet(318) then	-- Narshe_KefkaBattle_Soldier1
+	elseif not eventFlagGet(318) then	-- Narshe_KefkaBattle_Soldier1
 		--_0cc919
 		-- show dead soldier animation
 		objScript{objIndex=25, block=true, cb=|objIndex|do
@@ -2634,7 +2634,7 @@ map.npc[9]=||do
 		-- re-run the soldier movement??
 		SetNPC9Path()
 		-- but flag this soldier as defeated?
-		mapFlagSet(318, true)	-- Narshe_KefkaBattle_Soldier1
+		eventFlagSet(318, true)	-- Narshe_KefkaBattle_Soldier1
 		restoreDefaultParty()
 	else
 		--_0cc935
@@ -2646,7 +2646,7 @@ map.npc[9]=||do
 		sleep(1/2)
 		objSetVisible(25, false)
 		sortObjects()
-		mapFlagSet(1565, false)
+		eventFlagSet(1565, false)
 		restoreDefaultParty()
 	end
 end
@@ -2655,7 +2655,7 @@ map.npc[10]=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		LostBattle()
-	elseif not mapFlagGet(319) then
+	elseif not eventFlagGet(319) then
 		objScript{objIndex=26, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2667,7 +2667,7 @@ map.npc[10]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC10Path()
-		mapFlagSet(319, true)
+		eventFlagSet(319, true)
 		restoreDefaultParty()
 	else
 		--_0cc96c
@@ -2679,7 +2679,7 @@ map.npc[10]=||do
 		sleep(1/2)
 		objSetVisible(26, false)
 		sortObjects()
-		mapFlagSet(1566, false)
+		eventFlagSet(1566, false)
 		restoreDefaultParty()
 	end
 end
@@ -2689,7 +2689,7 @@ map.npc[11]=||do
 	if not battleFlagGet(64) then
 		LostBattle()
 	--_0cc987
-	elseif not mapFlagGet(320) then
+	elseif not eventFlagGet(320) then
 		objScript{objIndex=27, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2701,7 +2701,7 @@ map.npc[11]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC11Path()
-		mapFlagSet(320, true)
+		eventFlagSet(320, true)
 		restoreDefaultParty()
 	else
 		--_0cc9a3
@@ -2713,7 +2713,7 @@ map.npc[11]=||do
 		sleep(1/2)
 		objSetVisible(27, false)
 		sortObjects()
-		mapFlagSet(1567, false)
+		eventFlagSet(1567, false)
 		restoreDefaultParty()
 	end
 end
@@ -2722,7 +2722,7 @@ map.npc[12]=||do
 	eventBattle{eventBattleOptionsIndex=22, background=63, onTouch=true}
 	if not battleFlagGet(64) then
 		LostBattle()
-	elseif not mapFlagGet(321) then
+	elseif not eventFlagGet(321) then
 		--_0cc9be
 		objScript{objIndex=28, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
@@ -2735,7 +2735,7 @@ map.npc[12]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC12Path()
-		mapFlagSet(321, true)
+		eventFlagSet(321, true)
 		restoreDefaultParty()
 	else
 		--_0cc9da
@@ -2747,7 +2747,7 @@ map.npc[12]=||do
 		sleep(1/2)
 		objSetVisible(28, false)
 		sortObjects()
-		mapFlagSet(1568, false)
+		eventFlagSet(1568, false)
 		restoreDefaultParty()
 	end
 end
@@ -2757,7 +2757,7 @@ map.npc[13]=||do
 	if not battleFlagGet(64) then
 		LostBattle()
 	--_0cc9f5
-	elseif not mapFlagGet(322) then
+	elseif not eventFlagGet(322) then
 		objScript{objIndex=29, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2769,7 +2769,7 @@ map.npc[13]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC13Path()
-		mapFlagSet(322, true)
+		eventFlagSet(322, true)
 		restoreDefaultParty()
 	else
 		--_0cca11
@@ -2781,7 +2781,7 @@ map.npc[13]=||do
 		sleep(1/2)
 		objSetVisible(29, false)
 		sortObjects()
-		mapFlagSet(1569, false)
+		eventFlagSet(1569, false)
 		restoreDefaultParty()
 	end
 end
@@ -2791,7 +2791,7 @@ map.npc[14]=||do
 	if not battleFlagGet(64) then
 		LostBattle()
 	--_0cca2c
-	elseif not mapFlagGet(323) then
+	elseif not eventFlagGet(323) then
 		objScript{objIndex=30, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2803,7 +2803,7 @@ map.npc[14]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC14Path()
-		mapFlagSet(323, true)
+		eventFlagSet(323, true)
 		restoreDefaultParty()
 	else
 		--_0cca48
@@ -2815,7 +2815,7 @@ map.npc[14]=||do
 		sleep(1/2)
 		objSetVisible(30, false)
 		sortObjects()
-		mapFlagSet(1570, false)
+		eventFlagSet(1570, false)
 		restoreDefaultParty()
 	end
 end
@@ -2832,7 +2832,7 @@ map.npc[15]=||do
 		playSound(45)
 		objSetVisible(31, false)
 		sortObjects()
-		mapFlagSet(1571, false)
+		eventFlagSet(1571, false)
 		restoreDefaultParty()
 	end
 end
@@ -2842,7 +2842,7 @@ map.npc[16]=||do
 	if not battleFlagGet(64) then
 		LostBattle()
 	--_0cca7c
-	elseif not mapFlagGet(324) then
+	elseif not eventFlagGet(324) then
 		objScript{objIndex=32, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2854,7 +2854,7 @@ map.npc[16]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC16Path()
-		mapFlagSet(324, true)
+		eventFlagSet(324, true)
 		restoreDefaultParty()
 	else
 		--_0cca98
@@ -2866,7 +2866,7 @@ map.npc[16]=||do
 		sleep(1/2)
 		objSetVisible(32, false)
 		sortObjects()
-		mapFlagSet(1572, false)
+		eventFlagSet(1572, false)
 		restoreDefaultParty()
 	end
 end
@@ -2876,7 +2876,7 @@ map.npc[17]=||do
 	if not battleFlagGet(64) then
 		LostBattle()
 	--_0ccab3
-	elseif not mapFlagGet(325) then
+	elseif not eventFlagGet(325) then
 		objScript{objIndex=33, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2888,7 +2888,7 @@ map.npc[17]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC17Path()
-		mapFlagSet(325, true)
+		eventFlagSet(325, true)
 		restoreDefaultParty()
 	else
 		--_0ccacf
@@ -2900,7 +2900,7 @@ map.npc[17]=||do
 		sleep(1/2)
 		objSetVisible(33, false)
 		sortObjects()
-		mapFlagSet(1573, false)
+		eventFlagSet(1573, false)
 		restoreDefaultParty()
 	end
 end
@@ -2910,7 +2910,7 @@ map.npc[18]=||do
 	if not battleFlagGet(64) then
 		LostBattle()
 	--_0ccaea
-	elseif not mapFlagGet(326) then
+	elseif not eventFlagGet(326) then
 		objScript{objIndex=34, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2922,7 +2922,7 @@ map.npc[18]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC18Path()
-		mapFlagSet(326, true)
+		eventFlagSet(326, true)
 		restoreDefaultParty()
 	else
 		--_0ccb06
@@ -2934,7 +2934,7 @@ map.npc[18]=||do
 		sleep(1/2)
 		objSetVisible(34, false)
 		sortObjects()
-		mapFlagSet(1574, false)
+		eventFlagSet(1574, false)
 		restoreDefaultParty()
 	end
 end
@@ -2944,7 +2944,7 @@ map.npc[19]=||do
 	if not battleFlagGet(64) then
 		LostBattle()
 	--_0ccb21
-	elseif not mapFlagGet(327) then
+	elseif not eventFlagGet(327) then
 		objScript{objIndex=35, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2956,7 +2956,7 @@ map.npc[19]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC19Path()
-		mapFlagSet(327, true)
+		eventFlagSet(327, true)
 		restoreDefaultParty()
 	else
 		--_0ccb3d
@@ -2968,7 +2968,7 @@ map.npc[19]=||do
 		sleep(1/2)
 		objSetVisible(35, false)
 		sortObjects()
-		mapFlagSet(1575, false)
+		eventFlagSet(1575, false)
 		restoreDefaultParty()
 	end
 end
@@ -2978,7 +2978,7 @@ map.npc[20]=||do
 	if not battleFlagGet(64) then
 		LostBattle()
 	--_0ccb58
-	elseif not mapFlagGet(328) then
+	elseif not eventFlagGet(328) then
 		objScript{objIndex=36, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -2990,7 +2990,7 @@ map.npc[20]=||do
 			objSetDir(objIndex, 0)
 		end}
 		SetNPC20Path()
-		mapFlagSet(328, true)
+		eventFlagSet(328, true)
 		restoreDefaultParty()
 	else
 		--_0ccb74
@@ -3002,15 +3002,15 @@ map.npc[20]=||do
 		sleep(1/2)
 		objSetVisible(36, false)
 		sortObjects()
-		mapFlagSet(1564, false)
+		eventFlagSet(1564, false)
 		restoreDefaultParty()
 	end
 end
 
 map.start=||do
-	if not mapFlagGet(306) then return end	-- Narshe_KefkaBattle_Started
-	if mapFlagGet(313) then return end		-- Narshe_afterKefkaBattle2
-	if mapFlagGet(438) then return end
+	if not eventFlagGet(306) then return end	-- Narshe_KefkaBattle_Started
+	if eventFlagGet(313) then return end		-- Narshe_afterKefkaBattle2
+	if eventFlagGet(438) then return end
 	-- setup movement for soldier npcs 9-20
 	SetNPC9Path()
 	SetNPC10Path()

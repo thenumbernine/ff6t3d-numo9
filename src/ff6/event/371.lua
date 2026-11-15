@@ -13,9 +13,9 @@ local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExc
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 map.touch[0]=||do
-	if not mapFlagGet(151) then return end
-	if mapFlagGet(149) then return end
-	mapFlagSet(1313, true)
+	if not eventFlagGet(151) then return end
+	if eventFlagGet(149) then return end
+	eventFlagSet(1313, true)
 	createObj(16)
 	sortObjects()
 	objSetVisible(16, true)
@@ -207,15 +207,15 @@ map.touch[0]=||do
 	objIncMP(8, math.huge)
 	createObj(8)
 	charSetParty(8, 1)
-	mapFlagSet(460, true)
-	mapFlagSet(744, true)
-	mapFlagSet(760, true)
+	eventFlagSet(460, true)
+	eventFlagSet(744, true)
+	eventFlagSet(760, true)
 	eventBattle{eventBattleOptionsIndex=125, background=63}
 	PostBattle()
-	mapFlagSet(1313, false)
+	eventFlagSet(1313, false)
 	setMap{mapIndex=371, dir=2, pos={0x10, 0x16}, noFadeIn=true, async=true}
 	setScreenLocked(false)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	SetPartyForCharFlag()
 	partySetChars(7, 0, 1, 8)
 	objScript{objIndex=7, cb=|objIndex|do
@@ -299,10 +299,10 @@ map.touch[0]=||do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 3, 2)
 	end}
-	mapFlagSet(1305, false)
+	eventFlagSet(1305, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	mapFlagSet(149, true)
+	eventFlagSet(149, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -310,7 +310,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(151) then return end
+	if eventFlagGet(151) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -365,7 +365,7 @@ map.touch[1]=||do
 	end}
 	dialog("[LOCKE]: Say, old man, what else can you tell us about these goddesses?", {bottomOfScreen=true})
 	objWaitFor(7)
-	mapFlagSet(1313, true)
+	eventFlagSet(1313, true)
 	createObj(17)
 	sortObjects()
 	objSetVisible(17, true)
@@ -504,9 +504,9 @@ map.touch[1]=||do
 			objSetDir(objIndex, 2)
 		end}
 	end
-	mapFlagSet(150, true)
-	mapFlagSet(151, true)
-	mapFlagSet(1313, false)
+	eventFlagSet(150, true)
+	eventFlagSet(151, true)
+	eventFlagSet(1313, false)
 	setScreenLocked(false)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)

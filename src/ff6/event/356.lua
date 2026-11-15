@@ -41,21 +41,21 @@ local map355_start = require 'ff6.event.355'!.start
 
 -- also map357_npc0
 map.npc[0]=||do
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setScreenLocked(true)
 	_0af61a()	-- common
 	_0ac97c()	-- kefkas-tower
 	charSetParty(0, 1)
 	playSong(83)
-	mapFlagSet(739, true)
+	eventFlagSet(739, true)
 	sleep(26/4)
 	cutscene("ending character 45")
 	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true, async=true}
-	mapFlagSet(704, true)
-	mapFlagSet(928, true)
+	eventFlagSet(704, true)
+	eventFlagSet(928, true)
 	syncSPC(1)
 	cutscene("ending character 50")
-	if mapFlagGet(754) then
+	if eventFlagGet(754) then
 		showPortraitForCharacter(2)
 		setMap{mapIndex=254, zUpper=true, dir=0, pos={0x25, 0x06}, noFadeIn=true, async=true}
 		map355_start()
@@ -206,11 +206,11 @@ map.npc[0]=||do
 		end}
 		sleep(4/4)
 		fadeOut(8)
-		if not mapFlagGet(295) then goto _0a149a_2 end
+		if not eventFlagGet(295) then goto _0a149a_2 end
 	end
 	--_0a149a
 	showPortraitForCharacter(2)
-	mapFlagSet(454, true)
+	eventFlagSet(454, true)
 	setMap{mapIndex=210, zUpper=true, dir=0, pos={0x12, 0x2b}, noFadeIn=true, async=true}
 
 	do
@@ -254,7 +254,7 @@ map.npc[0]=||do
 	end
 	sleep(2)
 	fadeOut()
-	mapFlagSet(454, false)
+	eventFlagSet(454, false)
 ::_0a149a_2::
 	waitForFade()
 	objWaitFor(48)
@@ -521,7 +521,7 @@ map.npc[0]=||do
 		objSetPos(objIndex, 7, 13)
 		objSetSpeed(objIndex, 3)
 	end}
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		createObj(5)
 		objSetVisible(5, true)
 		objScript{objIndex=5, cb=|objIndex|do
@@ -555,7 +555,7 @@ map.npc[0]=||do
 	objScript{objIndex=4, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 	end}
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objAction(objIndex, 31, false)
 			sleep(10/15)
@@ -571,7 +571,7 @@ map.npc[0]=||do
 		sleep(1/2)
 	end
 	setLayerVel(2, 0, -26, true)
-	if mapFlagGet(757) then
+	if eventFlagGet(757) then
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
 		end}
@@ -647,7 +647,7 @@ map.npc[0]=||do
 			objAction(objIndex, 36, false)
 		end}
 		sleep(1/2)
-		if not mapFlagGet(295) then goto _0a1775_2 end
+		if not eventFlagGet(295) then goto _0a1775_2 end
 	end
 	--_0a1775
 	objScript{objIndex=4, cb=|objIndex|do
@@ -787,7 +787,7 @@ map.npc[0]=||do
 	_0ac97c()	-- kefkas-tower
 	syncSPC(4)
 	cutscene("ending character 60")
-	if mapFlagGet(762) then
+	if eventFlagGet(762) then
 		showPortraitForCharacter(10)
 		setMap{mapIndex=254, zUpper=true, dir=0, pos={0x40, 0x0b}, noFadeIn=true, async=true}
 		changeMapPalette(14, 12)
@@ -928,11 +928,11 @@ map.npc[0]=||do
 		end}
 		sleep(4/4)
 		fadeOut(8)
-		if not mapFlagGet(295) then goto _0a193d_2 end
+		if not eventFlagGet(295) then goto _0a193d_2 end
 	end
 	--_0a193d
 	showPortraitForCharacter(10)
-	mapFlagSet(454, true)
+	eventFlagSet(454, true)
 	setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
 
 	do
@@ -976,14 +976,14 @@ map.npc[0]=||do
 	end
 	sleep(18/4)
 	fadeOut()
-	mapFlagSet(454, false)
+	eventFlagSet(454, false)
 ::_0a193d_2::
 	waitForFade()
 	objWaitFor(48)
 	_0ac97c()	-- kefkas-tower
 	syncSPC(5)
 	cutscene("ending character 135")
-	if mapFlagGet(765) then
+	if eventFlagGet(765) then
 		showPortraitForCharacter(13)
 		setMap{mapIndex=256, zUpper=true, dir=0, pos={0x24, 0x31}, noFadeIn=true, async=true}
 		tintColors(7, 4, 255)
@@ -1130,13 +1130,13 @@ map.npc[0]=||do
 		dialog("\n[UMARO]: U'ghaaaa! [SLEEP 10][KEYPRESS][END]", {hideBG=true,bottomOfScreen=true})
 		sleep(1)
 		fadeOut(8)
-		if mapFlagGet(295) then
+		if eventFlagGet(295) then
 			return _0a1aa6()	-- above
 		end
 	else
 		--_0a1abd
 		showPortraitForCharacter(13)
-		mapFlagSet(454, true)
+		eventFlagSet(454, true)
 		setMap{mapIndex=211, zUpper=true, dir=0, pos={0x0c, 0x07}, noFadeIn=true, async=true}
 
 		do
@@ -1180,7 +1180,7 @@ map.npc[0]=||do
 		end
 		sleep(14/4)
 		fadeOut()
-		mapFlagSet(454, false)
+		eventFlagSet(454, false)
 	end
 	return _0a1afa()	-- kefkas-tower
 end

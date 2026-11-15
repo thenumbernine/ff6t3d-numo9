@@ -12,10 +12,10 @@ local map120_start = require 'ff6.event.120'!.start
 -- also map285_start
 map.start=||do
 	map120_start()
-	if mapFlagGet(50) then return end
-	if not mapFlagGet(48) then return end
+	if eventFlagGet(50) then return end
+	if not eventFlagGet(48) then return end
 	for i=1,6 do PoisonWaterPal() end
-	if not mapFlagGet(49) then return end
+	if not eventFlagGet(49) then return end
 	objScript{objIndex=24, cb=|objIndex|do
 		objAction(objIndex, 40, false)
 	end}

@@ -11,7 +11,7 @@ local RestoreParty = commonEvents!.RestoreParty
 map.npc[4] = commonEvents!.MagiciteGhost
 
 map.npc[0]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"This is a classroom for the beginner. Here we answer your questions about the world.\nThink of us as your advisors…"
 	else
 		dialog"Welcome to this classroom.\nWe'll be here for you even if the world should crumble."
@@ -38,7 +38,7 @@ map.npc[5]=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x21, 0x38}, useStartEvent=true}
 end
 

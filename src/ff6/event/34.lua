@@ -19,7 +19,7 @@ map.npc[1]=||do
 	eventBattle{eventBattleOptionsIndex=132, background=63}
 	PostBattle()
 	objSetVisible(17, false)
-	mapFlagSet(1685, false)
+	eventFlagSet(1685, false)
 	fadeIn()
 	waitForFade()
 	_0c1f9f()

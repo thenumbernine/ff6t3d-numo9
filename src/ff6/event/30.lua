@@ -48,44 +48,44 @@ local _0cc2bb=||do
 end
 
 map.npc[25]=||do
-	if not mapFlagGet(184) then	-- 184 = WoRNarshe_GotCursedShield
+	if not eventFlagGet(184) then	-- 184 = WoRNarshe_GotCursedShield
 		dialog"Cough…\nTake…this…"
 		sleep(1/2)
 		playSound(103)
 		_0c9ae0()
 	end
 	dialog"“Cursed Shld”…\nIf we could break its curse.\nImagine its defensive power!"
-	if not mapFlagGet(184) then	-- 184 = WoRNarshe_GotCursedShield
-		mapFlagSet(184, true)	-- 184 = WoRNarshe_GotCursedShield
+	if not eventFlagGet(184) then	-- 184 = WoRNarshe_GotCursedShield
+		eventFlagSet(184, true)	-- 184 = WoRNarshe_GotCursedShield
 		giveItem(102)
 	end
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x12, 0x18}, useStartEvent=true}
 end
 map.touch[3]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x31, 0x0e}, useStartEvent=true}
 end
 map.touch[4]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x35, 0x08}, useStartEvent=true}
 end
 map.touch[5]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x34, 0x27}, useStartEvent=true}
 end
 map.touch[6]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x20, 0x12}, useStartEvent=true}
 end
 
 -- also map24_start, map25_start, map26_start, map27_start, map28_start, map29_start
 map.start=||do
-	if mapFlagGet(460) then return end
-	if mapFlagGet(164) then
+	if eventFlagGet(460) then return end
+	if eventFlagGet(164) then
 		playSong(79)
 	else
 		playSong(23)
@@ -131,7 +131,7 @@ map.npc[1]=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[1
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}
-	if mapFlagGet(1) then
+	if eventFlagGet(1) then
 --_0ca274:
 		dialog"OLD MAN: Make your way out through the mines! I'll keep these brutes occupied!"
 		return
@@ -424,18 +424,18 @@ map.npc[1]=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[1
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 3)
 	end}
-	mapFlagSet(1541, false)
-	mapFlagSet(1542, false)
-	mapFlagSet(1544, true)
+	eventFlagSet(1541, false)
+	eventFlagSet(1542, false)
+	eventFlagSet(1544, true)
 	objSetVisible(18, false)
 	sortObjects()
-	mapFlagSet(1, true)
+	eventFlagSet(1, true)
 	objSetSolid(17, true)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 end
 
 map.npc[2]=map.npc[3]:=map.npc[4]:=||do
-	if mapFlagGet(1) then
+	if eventFlagGet(1) then
 --_0ca268:
 		playSound(230)
 		sleep(1/4)
@@ -449,8 +449,8 @@ map.npc[2]=map.npc[3]:=map.npc[4]:=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(164) then return end
-	if not mapFlagGet(25) or mapFlagGet(33) then return end
+	if eventFlagGet(164) then return end
+	if not eventFlagGet(25) or eventFlagGet(33) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 1)
@@ -583,17 +583,17 @@ map.touch[0]=||do
 	objSetSolid(14, true)
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(33, true)
-	mapFlagSet(1577, false)
+	eventFlagSet(33, true)
+	eventFlagSet(1577, false)
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	objSetVisible(52, false)
 	sortObjects()
 	setScreenLocked(false)
-	mapFlagSet(811, false)
-	mapFlagSet(812, false)
-	mapFlagSet(813, false)
+	eventFlagSet(811, false)
+	eventFlagSet(812, false)
+	eventFlagSet(813, false)
 	return ChooseAScenarioKupo()
 end
 
@@ -606,7 +606,7 @@ map.npc[14]=||do
 	_0cc241()
 end
 map.npc[15]=||do
-	if mapFlagGet(84) then
+	if eventFlagGet(84) then
 		dialog"[CYAN]: Can we just march right into the Empire?"
 		_0cc2bb()
 	else
@@ -615,7 +615,7 @@ map.npc[15]=||do
 	end
 end
 map.npc[16]=||do
-	if mapFlagGet(84) then
+	if eventFlagGet(84) then
 		dialog"[EDGAR]: The Empire's Magitek Research Facility…\nCould the secret lie therein?"
 		_0cc2bb()
 	else
@@ -624,7 +624,7 @@ map.npc[16]=||do
 	end
 end
 map.npc[17]=||do
-	if mapFlagGet(84) then
+	if eventFlagGet(84) then
 		dialog"[SABIN]: Leave Narshe to me!"
 		_0cc2bb()
 	else
@@ -633,7 +633,7 @@ map.npc[17]=||do
 	end
 end
 map.npc[18]=||do
-	if mapFlagGet(84) then
+	if eventFlagGet(84) then
 		dialog"[GAU]: [GAU]…\n[GAU] do his best!"
 		_0cc2bb()
 	else
@@ -657,8 +657,8 @@ map.npc[19]=||do
 	dialog"Locked…"
 end
 map.touch[1]=||do
-	if mapFlagGet(164) then return end
-	if not mapFlagGet(112) or mapFlagGet(569) then return end
+	if eventFlagGet(164) then return end
+	if not eventFlagGet(112) or eventFlagGet(569) then return end
 	objSetVisible(35, false)
 	objSetVisible(36, false)
 	sortObjects()
@@ -702,9 +702,9 @@ map.touch[1]=||do
 	objSetVisible(37, false)
 	sortObjects()
 	objSetSolid(37, true)
-	mapFlagSet(569, true)
-	mapFlagSet(1597, false)
-	mapFlagSet(1599, true)
+	eventFlagSet(569, true)
+	eventFlagSet(1597, false)
+	eventFlagSet(1599, true)
 	setUserControl(true)
 end
 

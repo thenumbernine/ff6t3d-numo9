@@ -13,7 +13,7 @@ local InnNormal = commonEvents!.InnNormal
 local Return = commonEvents!.Return
 
 map.touch[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=305, dir=2, pos={0x1c, 0x14}, useStartEvent=true}
 	else
 		setMap{mapIndex=306, dir=2, pos={0x1c, 0x14}, useStartEvent=true}
@@ -21,7 +21,7 @@ map.touch[0]=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(637) and not mapFlagGet(650) then
+	if eventFlagGet(637) and not eventFlagGet(650) then
 		flashScreenColor(128)
 		playSound(233)
 		sleep(1/2)
@@ -35,7 +35,7 @@ map.npc[0]=||do
 	return callForDialogResult(
 		||do
 			takeGP(350)
-			if mapFlagGet(446) then return NotEnoughGP() end
+			if eventFlagGet(446) then return NotEnoughGP() end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 1, 4)
 				objMove(objIndex, 0, 2)

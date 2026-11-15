@@ -18,7 +18,7 @@ local _0ca93d
 map.touch[1] = commonEvents!.SavePoint
 
 map.touch[0]=||do
-	if mapFlagGet(302) then return end	-- NarsheCaves_GotHer
+	if eventFlagGet(302) then return end	-- NarsheCaves_GotHer
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 2)
@@ -240,7 +240,7 @@ map.touch[0]=||do
 	fadeOutSong(160)
 	fadeOut(2)
 	waitForFade()
-	mapFlagSet(460, true)	-- songOverride
+	eventFlagSet(460, true)	-- songOverride
 	playSong(0)
 	setMap{mapIndex=250, dir=2, pos={0x70, 0x31}, noFadeIn=true}
 	objSetVisible(49, false)
@@ -343,7 +343,7 @@ map.touch[0]=||do
 	sortObjects()
 	fadeOut()
 	waitForFade()
-	mapFlagSet(1580, true)
+	eventFlagSet(1580, true)
 	setMap{mapIndex=244, dir=2, pos={0x12, 0x07}, noFadeIn=true, async=true}
 	objSetVisible(49, false)
 	sortObjects()
@@ -538,7 +538,7 @@ map.touch[0]=||do
 	fadeOut(2)
 	waitForFade()
 	setScreenLocked(false)
-	mapFlagSet(1580, false)
+	eventFlagSet(1580, false)
 	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0c}, noFadeIn=true, async=true}
 	objSetVisible(0, true)
 	sortObjects()
@@ -559,8 +559,8 @@ map.touch[0]=||do
 	objSetSprite(1, 1)
 	objSetPal(1, 1)
 	sortObjects()
-	mapFlagSet(737, true)	-- charInit_locke
-	mapFlagSet(753, true)	-- charAvail_locke
+	eventFlagSet(737, true)	-- charInit_locke
+	eventFlagSet(753, true)	-- charAvail_locke
 	charSetParty(1, 1)
 	charSetParty(0, 0)
 	charSetParty(14, 0)
@@ -628,8 +628,8 @@ map.touch[0]=||do
 		objAction(objIndex, 31, false)
 	end}
 	sleep(1/2)
-	mapFlagSet(460, true)	-- songOverride
-	mapFlagSet(700, true)	-- continueMusicDuringBattle
+	eventFlagSet(460, true)	-- songOverride
+	eventFlagSet(700, true)	-- continueMusicDuringBattle
 	playSong(13)
 	objSetVisible(17, false)
 	sortObjects()
@@ -1156,16 +1156,16 @@ _0ca93d=||do
 	charSetParty(11, 3)
 	charSetParty(12, 3)
 	sortObjects()
-	mapFlagSet(1545, false)
-	mapFlagSet(1585, true)	-- NarsheCaves_3Way_FinalBoss
-	mapFlagSet(1546, true)	-- NarsheCaves_3Way_EvilNPC1
-	mapFlagSet(1547, true)	-- NarsheCaves_3Way_EvilNPC2
-	mapFlagSet(1548, true)	-- NarsheCaves_3Way_EvilNPC3
-	mapFlagSet(1549, true)	-- NarsheCaves_3Way_EvilNPC4
-	mapFlagSet(1550, true)	-- NarsheCaves_3Way_EvilNPC5
-	mapFlagSet(1551, true)	-- NarsheCaves_3Way_EvilNPC6
-	mapFlagSet(1552, true)
-	mapFlagSet(303, true)	-- NarsheCaves_3Way_DoBattle
+	eventFlagSet(1545, false)
+	eventFlagSet(1585, true)	-- NarsheCaves_3Way_FinalBoss
+	eventFlagSet(1546, true)	-- NarsheCaves_3Way_EvilNPC1
+	eventFlagSet(1547, true)	-- NarsheCaves_3Way_EvilNPC2
+	eventFlagSet(1548, true)	-- NarsheCaves_3Way_EvilNPC3
+	eventFlagSet(1549, true)	-- NarsheCaves_3Way_EvilNPC4
+	eventFlagSet(1550, true)	-- NarsheCaves_3Way_EvilNPC5
+	eventFlagSet(1551, true)	-- NarsheCaves_3Way_EvilNPC6
+	eventFlagSet(1552, true)
+	eventFlagSet(303, true)	-- NarsheCaves_3Way_DoBattle
 	setMap{mapIndex=51, dir=2, pos={0x0e, 0x0d}, noFadeIn=true, useStartEvent=true, async=true}
 	partySetMap(1, 51)
 	partySetMap(2, 51)
@@ -1216,17 +1216,17 @@ _0ca93d=||do
 	objSetScript(11, Return)
 	objSetScript(12, Return)
 	resetDefaultParty()
-	mapFlagSet(462, true)	-- enablePartySwitching
-	mapFlagSet(458, true)
-	mapFlagSet(449, true)	-- disableSprintShoes
+	eventFlagSet(462, true)	-- enablePartySwitching
+	eventFlagSet(458, true)
+	eventFlagSet(449, true)	-- disableSprintShoes
 	objEnableCollisionEvent(19, true)
 	objEnableCollisionEvent(20, true)
 	objEnableCollisionEvent(21, true)
 	objEnableCollisionEvent(22, true)
 	objEnableCollisionEvent(23, true)
 	objEnableCollisionEvent(24, true)
-	mapFlagSet(302, true)	-- NarsheCaves_GotHer
-	mapFlagSet(3, true)		-- intro_locke
+	eventFlagSet(302, true)	-- NarsheCaves_GotHer
+	eventFlagSet(3, true)		-- intro_locke
 	fadeIn()
 	waitForFade()
 	setUserControl(true)

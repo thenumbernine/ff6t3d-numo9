@@ -15,26 +15,26 @@ map.npc[0]=||do
 	spcInterrupt(0x820a81)
 	setScreenLocked(true)
 	_0b39ac()
-	mapFlagSet(1112, true)
+	eventFlagSet(1112, true)
 	createObj(16)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		charSetParty(2, 0)
 	end
-	if mapFlagGet(421) then
+	if eventFlagGet(421) then
 		charSetParty(5, 0)
 	end
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		charSetParty(11, 0)
 	end
-	if mapFlagGet(420) then
+	if eventFlagGet(420) then
 		charSetParty(4, 0)
 	end
 	charSetParty(1, 0)
 	fadeIn(8)
 	waitForFade()
 	playSound(44)
-	mapFlagSet(92, true)
+	eventFlagSet(92, true)
 	setMapLayer{layer=1, x=109, y=39, w=1, h=2, data={4, 20}, refresh=true}
 	objScript{objIndex=6, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 109, 40)
@@ -134,7 +134,7 @@ map.npc[0]=||do
 	spcInterrupt(0x5a0083)
 	playSound(40)
 	sleep(7/4)
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		objScript{objIndex=2, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 101, 51)
 		end}
@@ -166,11 +166,11 @@ map.npc[0]=||do
 			objAction(objIndex, 33, false)
 		end}
 	end
-	if mapFlagGet(420) then
+	if eventFlagGet(420) then
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 101, 51)
 		end}
-		if mapFlagGet(418) then
+		if eventFlagGet(418) then
 			objScript{objIndex=4, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 103, 51)
 			end}
@@ -203,11 +203,11 @@ map.npc[0]=||do
 			objAction(objIndex, 33, false)
 		end}
 	end
-	if mapFlagGet(421) then
+	if eventFlagGet(421) then
 		objScript{objIndex=5, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 101, 51)
 		end}
-		if mapFlagGet(418) or mapFlagGet(420) then
+		if eventFlagGet(418) or eventFlagGet(420) then
 			objScript{objIndex=5, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 103, 51)
 			end}
@@ -240,7 +240,7 @@ map.npc[0]=||do
 			objAction(objIndex, 33, false)
 		end}
 	end
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		objScript{objIndex=11, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 103, 51)
 		end}
@@ -456,7 +456,7 @@ map.npc[0]=||do
 			objWaitFor(5)
 		end},
 	}
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		sleep(1/4)
 		objScript{objIndex=2, cb=|objIndex|do
 			objAction(objIndex, 33, false)
@@ -492,12 +492,12 @@ map.npc[0]=||do
 	fadeOutSong(128)
 	fadeOut(8)
 	waitForFade()
-	mapFlagSet(1112, false)
+	eventFlagSet(1112, false)
 	deleteObj(16)
 	sleep(1)
 	setScreenLocked(false)
 	setMap{mapIndex=7, dir=0, pos={0x0c, 0x0a}, noFadeIn=true, useStartEvent=true, async=true}
-	mapFlagSet(582, true)
+	eventFlagSet(582, true)
 	playSong(16)
 	sleep(6/4)
 	PartyHideAllExceptLeaderAndGiveUserControl()

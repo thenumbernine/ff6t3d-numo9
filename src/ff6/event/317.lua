@@ -145,7 +145,7 @@ map.npc[0]=||do
 	objSetSolid(16, true)
 	objSetVisible(16, false)
 	deleteObj(16)
-	mapFlagSet(1316, false)
+	eventFlagSet(1316, false)
 	createObj(0)
 	charSetParty(0, 1)
 end
@@ -177,7 +177,7 @@ map.npc[1]=||do
 	objSetSolid(17, true)
 	objSetVisible(17, false)
 	deleteObj(17)
-	mapFlagSet(1317, false)
+	eventFlagSet(1317, false)
 	createObj(1)
 	charSetParty(1, 1)
 end
@@ -209,7 +209,7 @@ map.npc[2]=||do
 	objSetSolid(18, true)
 	objSetVisible(18, false)
 	deleteObj(18)
-	mapFlagSet(1318, false)
+	eventFlagSet(1318, false)
 	createObj(3)
 	charSetParty(3, 1)
 end
@@ -241,7 +241,7 @@ map.npc[3]=||do
 	objSetSolid(19, true)
 	objSetVisible(19, false)
 	deleteObj(19)
-	mapFlagSet(1319, false)
+	eventFlagSet(1319, false)
 	createObj(4)
 	charSetParty(4, 1)
 end
@@ -273,7 +273,7 @@ map.npc[4]=||do
 	objSetSolid(20, true)
 	objSetVisible(20, false)
 	deleteObj(20)
-	mapFlagSet(1320, false)
+	eventFlagSet(1320, false)
 	createObj(5)
 	charSetParty(5, 1)
 end
@@ -305,7 +305,7 @@ map.npc[5]=||do
 	objSetSolid(21, true)
 	objSetVisible(21, false)
 	deleteObj(21)
-	mapFlagSet(1321, false)
+	eventFlagSet(1321, false)
 	createObj(6)
 	charSetParty(6, 1)
 end
@@ -337,7 +337,7 @@ map.npc[6]=||do
 	objSetSolid(22, true)
 	objSetVisible(22, false)
 	deleteObj(22)
-	mapFlagSet(1322, false)
+	eventFlagSet(1322, false)
 	createObj(7)
 	charSetParty(7, 1)
 end
@@ -369,7 +369,7 @@ map.npc[7]=||do
 	objSetSolid(23, true)
 	objSetVisible(23, false)
 	deleteObj(23)
-	mapFlagSet(1323, false)
+	eventFlagSet(1323, false)
 	createObj(8)
 	charSetParty(8, 1)
 end
@@ -401,7 +401,7 @@ map.npc[8]=||do
 	objSetSolid(24, true)
 	objSetVisible(24, false)
 	deleteObj(24)
-	mapFlagSet(1324, false)
+	eventFlagSet(1324, false)
 	createObj(9)
 	charSetParty(9, 1)
 end
@@ -433,7 +433,7 @@ map.npc[9]=||do
 	objSetSolid(25, true)
 	objSetVisible(25, false)
 	deleteObj(25)
-	mapFlagSet(1325, false)
+	eventFlagSet(1325, false)
 	createObj(10)
 	charSetParty(10, 1)
 end
@@ -465,7 +465,7 @@ map.npc[10]=||do
 	objSetSolid(26, true)
 	objSetVisible(26, false)
 	deleteObj(26)
-	mapFlagSet(1326, false)
+	eventFlagSet(1326, false)
 	createObj(11)
 	charSetParty(11, 1)
 end
@@ -497,7 +497,7 @@ map.npc[11]=||do
 	objSetSolid(27, true)
 	objSetVisible(27, false)
 	deleteObj(27)
-	mapFlagSet(1327, false)
+	eventFlagSet(1327, false)
 	createObj(12)
 	charSetParty(12, 1)
 end
@@ -529,7 +529,7 @@ map.npc[12]=||do
 	objSetSolid(28, true)
 	objSetVisible(28, false)
 	deleteObj(28)
-	mapFlagSet(1328, false)
+	eventFlagSet(1328, false)
 	createObj(13)
 	charSetParty(13, 1)
 end
@@ -561,7 +561,7 @@ map.npc[13]=||do
 	objSetSolid(29, true)
 	objSetVisible(29, false)
 	deleteObj(29)
-	mapFlagSet(1329, false)
+	eventFlagSet(1329, false)
 	createObj(0)
 	charSetParty(0, 1)
 end
@@ -593,7 +593,7 @@ map.npc[14]=||do
 	objSetSolid(30, true)
 	objSetVisible(30, false)
 	deleteObj(30)
-	mapFlagSet(1330, false)
+	eventFlagSet(1330, false)
 	createObj(1)
 	charSetParty(1, 1)
 end
@@ -625,7 +625,7 @@ map.npc[15]=||do
 	objSetSolid(31, true)
 	objSetVisible(31, false)
 	deleteObj(31)
-	mapFlagSet(1331, false)
+	eventFlagSet(1331, false)
 	createObj(3)
 	charSetParty(3, 1)
 end
@@ -657,7 +657,7 @@ map.npc[16]=||do
 	objSetSolid(32, true)
 	objSetVisible(32, false)
 	deleteObj(32)
-	mapFlagSet(1332, false)
+	eventFlagSet(1332, false)
 	createObj(4)
 	charSetParty(4, 1)
 end
@@ -689,7 +689,7 @@ map.npc[17]=||do
 	objSetSolid(33, true)
 	objSetVisible(33, false)
 	deleteObj(33)
-	mapFlagSet(1333, false)
+	eventFlagSet(1333, false)
 	createObj(5)
 	charSetParty(5, 1)
 end
@@ -721,7 +721,7 @@ map.npc[18]=||do
 	objSetSolid(34, true)
 	objSetVisible(34, false)
 	deleteObj(34)
-	mapFlagSet(1334, false)
+	eventFlagSet(1334, false)
 	createObj(6)
 	charSetParty(6, 1)
 end
@@ -753,7 +753,7 @@ map.npc[19]=||do
 	objSetSolid(35, true)
 	objSetVisible(35, false)
 	deleteObj(35)
-	mapFlagSet(1335, false)
+	eventFlagSet(1335, false)
 	createObj(7)
 	charSetParty(7, 1)
 end
@@ -785,7 +785,7 @@ map.npc[20]=||do
 	objSetSolid(36, true)
 	objSetVisible(36, false)
 	deleteObj(36)
-	mapFlagSet(1336, false)
+	eventFlagSet(1336, false)
 	createObj(8)
 	charSetParty(8, 1)
 end
@@ -817,7 +817,7 @@ map.npc[21]=||do
 	objSetSolid(37, true)
 	objSetVisible(37, false)
 	deleteObj(37)
-	mapFlagSet(1337, false)
+	eventFlagSet(1337, false)
 	createObj(9)
 	charSetParty(9, 1)
 end
@@ -849,7 +849,7 @@ map.npc[22]=||do
 	objSetSolid(38, true)
 	objSetVisible(38, false)
 	deleteObj(38)
-	mapFlagSet(1338, false)
+	eventFlagSet(1338, false)
 	createObj(10)
 	charSetParty(10, 1)
 end
@@ -881,7 +881,7 @@ map.npc[23]=||do
 	objSetSolid(39, true)
 	objSetVisible(39, false)
 	deleteObj(39)
-	mapFlagSet(1339, false)
+	eventFlagSet(1339, false)
 	createObj(11)
 	charSetParty(11, 1)
 end
@@ -913,7 +913,7 @@ map.npc[24]=||do
 	objSetSolid(40, true)
 	objSetVisible(40, false)
 	deleteObj(40)
-	mapFlagSet(1340, false)
+	eventFlagSet(1340, false)
 	createObj(12)
 	charSetParty(12, 1)
 end
@@ -945,12 +945,12 @@ map.npc[25]=||do
 	objSetSolid(41, true)
 	objSetVisible(41, false)
 	deleteObj(41)
-	mapFlagSet(1341, false)
+	eventFlagSet(1341, false)
 	createObj(13)
 	charSetParty(13, 1)
 end
 map.touch[0]=map.touch[1]:=||do
-	if mapFlagGet(395) then return end
+	if eventFlagGet(395) then return end
 	objScript{objIndex=44, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		repeat
@@ -960,11 +960,11 @@ map.touch[0]=map.touch[1]:=||do
 	end}
 	_0b8b9d()
 	objSetVisible(44, false)
-	mapFlagSet(1342, false)
-	mapFlagSet(395, true)
+	eventFlagSet(1342, false)
+	eventFlagSet(395, true)
 end
 map.touch[2]=map.touch[3]:=||do
-	if mapFlagGet(393) then return end
+	if eventFlagGet(393) then return end
 	objScript{objIndex=43, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		repeat
@@ -974,20 +974,20 @@ map.touch[2]=map.touch[3]:=||do
 	end}
 	_0b8b9d()
 	objSetVisible(43, false)
-	mapFlagSet(1343, false)
-	mapFlagSet(393, true)
+	eventFlagSet(1343, false)
+	eventFlagSet(393, true)
 end
 
 map.touch[4]=map.touch[5]:=map.touch[6]:=||do
 	CountParty()	-- common
-	if mapFlagGet(418) and mapFlagGet(395) and mapFlagGet(393) then return end
+	if eventFlagGet(418) and eventFlagGet(395) and eventFlagGet(393) then return end
 	flashScreenColor(96)
 	sleep(1/4)
 	flashScreenColor(96)
 	sleep(1/4)
-	if mapFlagGet(432) then
+	if eventFlagGet(432) then
 		return _0b9a8d()
-	elseif mapFlagGet(433) then
+	elseif eventFlagGet(433) then
 		--_0b9a98
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objAction(objIndex, 11, false)
@@ -998,7 +998,7 @@ map.touch[4]=map.touch[5]:=map.touch[6]:=||do
 			objEnableAnimation(objIndex)
 			objSetDir(objIndex, 1)
 		end}
-	elseif mapFlagGet(435) then
+	elseif eventFlagGet(435) then
 		--_0b9aa3
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objAction(objIndex, 11, false)
@@ -1012,13 +1012,13 @@ map.touch[4]=map.touch[5]:=map.touch[6]:=||do
 	end
 end
 map.touch[7]=||do
-	if mapFlagGet(377) then
+	if eventFlagGet(377) then
 		--_0b8c59
 		pixelateScreen(5)
 		fadeOut(5)
 		waitForFade()
-		mapFlagSet(1303, true)
-		mapFlagSet(401, true)
+		eventFlagSet(1303, true)
+		eventFlagSet(401, true)
 		setMap{mapIndex=143, dir=2, pos={0x6b, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objAction(objIndex, 40, false)
@@ -1035,9 +1035,9 @@ map.touch[7]=||do
 	flashScreenColor(32)
 	sleep(1/4)
 	for i=1,3 do _0b9a8d() end
-	mapFlagSet(1342, true)
-	mapFlagSet(1343, true)
-	mapFlagSet(1344, true)
+	eventFlagSet(1342, true)
+	eventFlagSet(1343, true)
+	eventFlagSet(1344, true)
 	createObj(42)
 	createObj(43)
 	createObj(44)
@@ -1098,17 +1098,17 @@ map.touch[7]=||do
 	dialog("Good, everyone's here!\nLet's rumble!", {bottomOfScreen=true})
 	eventBattle{eventBattleOptionsIndex=90, background=63}
 	PostBattle()
-	mapFlagSet(1342, false)
-	mapFlagSet(1343, false)
-	mapFlagSet(1344, false)
-	mapFlagSet(388, false)
-	mapFlagSet(389, false)
-	mapFlagSet(390, false)
+	eventFlagSet(1342, false)
+	eventFlagSet(1343, false)
+	eventFlagSet(1344, false)
+	eventFlagSet(388, false)
+	eventFlagSet(389, false)
+	eventFlagSet(390, false)
 	objSetVisible(42, false)
 	objSetVisible(43, false)
 	objSetVisible(44, false)
 	fadeIn()
-	mapFlagSet(377, true)
+	eventFlagSet(377, true)
 end
 
 return map

@@ -27,7 +27,7 @@ M.LandFromFall=||do
 	end}
 	playSound(181)
 	setScreenLocked(false)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	setUserControl(true)
 end
 

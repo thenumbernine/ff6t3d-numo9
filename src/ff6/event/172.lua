@@ -11,16 +11,16 @@ local MoveToFaceRightAtNPC = commonEvents!.MoveToFaceRightAtNPC
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 local _0a91b1=||do
-	if mapFlagGet(171)
-	or not mapFlagGet(167)
-	or not mapFlagGet(168)
-	or not mapFlagGet(169)
-	or not mapFlagGet(170)
+	if eventFlagGet(171)
+	or not eventFlagGet(167)
+	or not eventFlagGet(168)
+	or not eventFlagGet(169)
+	or not eventFlagGet(170)
 	then
 		return
 	end
 
-	mapFlagSet(171, true)
+	eventFlagSet(171, true)
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		changeLayerPriority(0)
 		objMoveDiag(objIndex, 0)
@@ -32,14 +32,14 @@ local _0a91b1=||do
 		objMove(objIndex, 2, 2)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(884, false)
-	mapFlagSet(885, true)
-	mapFlagSet(886, true)
-	mapFlagSet(887, true)
+	eventFlagSet(884, false)
+	eventFlagSet(885, true)
+	eventFlagSet(886, true)
+	eventFlagSet(887, true)
 end
 
 map.npc[0]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"There used to be ships sailing to the southern continent.\nTzen, Albrook, Maranda…\nThey've all been smashed."
 	else
 		dialog"I understand they escaped from Figaro Castle's prison."
@@ -51,14 +51,14 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		dialog"I've been chatting with the boss of this gang, Gerad.\nHe's kinda handsome!"
 		return
 	end
 
 	dialog"DANCER: Yoo hoo!\nYou handsome thing.\nHow 'bout joining me?\nTee hee!"
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(67) or not mapFlagGet(418) then return end
+	if eventFlagGet(67) or not eventFlagGet(418) then return end
 	MoveToFaceRightAtNPC()
 	objScript{objIndex=18, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -262,7 +262,7 @@ map.npc[2]=||do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 2)
 	end}
-	if not mapFlagGet(421) then
+	if not eventFlagGet(421) then
 		objScript{objIndex=50, cb=|objIndex|do
 			objMoveDiag(objIndex, 2)
 			objMove(objIndex, 3, 1)
@@ -307,32 +307,32 @@ map.npc[2]=||do
 	objSetSolid(51, true)
 	objSetSolid(52, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(67, true)
+	eventFlagSet(67, true)
 end
 map.npc[3]=||do
-	mapFlagSet(167, true)
+	eventFlagSet(167, true)
 	dialog"From out of nowhere a bunch of huge sandworms burrowed into the prison![CLEAR]We followed their tunnels back to the surface and escaped."
 	_0a91b1()
 end
 map.npc[4]=||do
-	mapFlagSet(168, true)
+	eventFlagSet(168, true)
 	dialog"Our last boss perished that day. We met up with Gerad in this town."
 	_0a91b1()
 end
 map.npc[5]=||do
-	mapFlagSet(169, true)
+	eventFlagSet(169, true)
 	dialog"The boss wants to sneak into Figaro Castle. He wants to get our booty back from the storage room there."
 	_0a91b1()
 end
 map.npc[6]=||do
-	mapFlagSet(170, true)
+	eventFlagSet(170, true)
 	dialog"We'll enter da castle through a secret cave dat only we knows about!"
 	_0a91b1()
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
-	if mapFlagGet(164) then
+	if eventFlagGet(438) then return end
+	if eventFlagGet(164) then
 		playSong(29)
 	else
 		playSong(42)

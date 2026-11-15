@@ -27,19 +27,19 @@ M.HeadedToNarshe=||do
 
 	--_0afd9e()
 	--_0afd9e=||do
-	mapFlagSet(1047, false)
-	mapFlagSet(1048, false)
-	mapFlagSet(1049, false)
-	mapFlagSet(1050, false)
-	mapFlagSet(1051, false)
-	mapFlagSet(1052, false)
-	mapFlagSet(1055, false)
-	mapFlagSet(1056, false)
-	mapFlagSet(1045, true)
-	mapFlagSet(1054, true)
-	mapFlagSet(1059, true)
-	mapFlagSet(1060, true)
-	mapFlagSet(1064, true)
+	eventFlagSet(1047, false)
+	eventFlagSet(1048, false)
+	eventFlagSet(1049, false)
+	eventFlagSet(1050, false)
+	eventFlagSet(1051, false)
+	eventFlagSet(1052, false)
+	eventFlagSet(1055, false)
+	eventFlagSet(1056, false)
+	eventFlagSet(1045, true)
+	eventFlagSet(1054, true)
+	eventFlagSet(1059, true)
+	eventFlagSet(1060, true)
+	eventFlagSet(1064, true)
 	--end
 
 	createObj(4)
@@ -56,7 +56,7 @@ M.HeadedToNarshe=||do
 	setMap{mapIndex=112, dir=2, pos={0x07, 0x2a}, noFadeIn=true, async=true}
 	fadeOutSong(255)
 	spcInterrupt(0x801e10)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 
 	--_0afdb9()
 	--_0afdb9=||do
@@ -78,7 +78,7 @@ M.HeadedToNarshe=||do
 end
 
 M.BanonsMeeting = ||do
-	mapFlagSet(1175, false)
+	eventFlagSet(1175, false)
 	setMap{mapIndex=109, dir=0, pos={0x18, 0x1c}, noFadeIn=true, useStartEvent=true, async=true}
 	playSong(46)
 	M.MakeNPCs_1_4_5()
@@ -134,7 +134,7 @@ M.BanonsMeeting = ||do
 		sleep(2/15)
 		objSetDir(objIndex, 2)
 	end}
-	if mapFlagGet(362) then
+	if eventFlagGet(362) then
 		objScript{objIndex=20, block=true, cb=|objIndex|do
 			objAction(objIndex, 31, false)
 			sleep(1/15)
@@ -347,7 +347,7 @@ M.BanonsMeeting = ||do
 		objSetDir(objIndex, 3)
 		sleep(4/15)
 	end}
-	mapFlagSet(1052, true)
+	eventFlagSet(1052, true)
 	createObj(25)
 	objSetVisible(25, true)
 	dialog"BANON: What? [PAUSE]\nWhat's that noise?"
@@ -658,7 +658,7 @@ M.BanonsMeeting = ||do
 	end}
 	objUnequipAll(1)
 	M.HeadedToNarshe()
-	mapFlagSet(24, true)	-- ReturnersHideout_BanonJoined
+	eventFlagSet(24, true)	-- ReturnersHideout_BanonJoined
 	setUserControl(true)
 end
 

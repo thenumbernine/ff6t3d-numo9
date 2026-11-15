@@ -30,7 +30,7 @@ local _0b7127=||do
 	dialog("Munch [PAUSE]munch [PAUSE]munch [PAUSE]\nMuurp…that was great. [PAUSE]\nBring me some more!!", {bottomOfScreen=true})
 
 	--_0b7137
-	if mapFlagGet(411) then
+	if eventFlagGet(411) then
 		dialog("I'm not happy unless I have plenty to eat!", {bottomOfScreen=true})
 	end
 
@@ -76,14 +76,14 @@ end
 
 map.touch[2]=||do
 	setMapLayer{layer=1, x=7, y=15, w=1, h=1, data={122}, refresh=true}
-	if not mapFlagGet(385) then
+	if not eventFlagGet(385) then
 		--_0b6ee4
 		playSound(133)
 		showLamp(0)
 		fadeOut()
 		sleep(24/60)
 		waitForFade()
-		mapFlagSet(385, true)
+		eventFlagSet(385, true)
 		setMap{mapIndex=405, dir=2, pos={0x17, 0x14}, noFadeIn=true, async=true}
 		showLamp(20)
 		fadeIn()
@@ -100,14 +100,14 @@ map.touch[3]=||do
 end
 
 map.touch[0]=map.npc[0]:=||do
-	if mapFlagGet(505) then return end
+	if eventFlagGet(505) then return end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
 	_0b70a4()
-	if not mapFlagGet(411) then
-		mapFlagSet(411, true)
+	if not eventFlagGet(411) then
+		eventFlagSet(411, true)
 		dialog("TREASURE: I'm hungry![CLEAR]Hungry hungry hungry\nhungry hungry hungry\nhungry hungry hungry\nhungry hungry hungry!![CLEAR]Feed me! [PAUSE]\nOtherwise, I won't let you by!", {bottomOfScreen=true})
 	end
 	dialog("I like to eat “Coral”!\nHave any?[CLEAR]Hand over some “Coral”?\n[PROMPT](Sure.)\n[PROMPT](I don't think so.)", {bottomOfScreen=true})
@@ -124,7 +124,7 @@ map.touch[0]=map.npc[0]:=||do
 						{0, assert(_0b7127)},
 						{1, ||do
 							setCharSwitchFlags(0xde)
-							if not mapFlagGet(412) and not mapFlagGet(423) then
+							if not eventFlagGet(412) and not eventFlagGet(423) then
 								return _0b7127()
 							end
 							--_0b714f
@@ -147,7 +147,7 @@ map.touch[0]=map.npc[0]:=||do
 							sleep(1)
 							setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={19}, refresh=true}
 							dialog("TREASURE: Oh, yeah,\nyou wanna pass through here, right?", {bottomOfScreen=true})
-							mapFlagSet(1527, true)
+							eventFlagSet(1527, true)
 							changeMapPalette(15, 17)
 							createObj(17)
 							sortObjects()
@@ -155,7 +155,7 @@ map.touch[0]=map.npc[0]:=||do
 							objSetVisible(16, false)
 							deleteObj(16)
 							sortObjects()
-							mapFlagSet(1373, false)
+							eventFlagSet(1373, false)
 							setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
 							sleep(1)
 							playSound(106)
@@ -177,9 +177,9 @@ map.touch[0]=map.npc[0]:=||do
 							objSetVisible(17, false)
 							deleteObj(17)
 							sortObjects()
-							mapFlagSet(1373, true)
-							mapFlagSet(1527, false)
-							mapFlagSet(505, true)
+							eventFlagSet(1373, true)
+							eventFlagSet(1527, false)
+							eventFlagSet(505, true)
 						end},
 					}
 					eventVars[7] = 0
@@ -200,7 +200,7 @@ map.touch[0]=map.npc[0]:=||do
 end
 
 map.touch[5]=||do
-	if mapFlagGet(508) or mapFlagGet(412) then return end
+	if eventFlagGet(508) or eventFlagGet(412) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 	end}
@@ -208,20 +208,20 @@ map.touch[5]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
-	mapFlagSet(508, true)
+	eventFlagSet(508, true)
 end
 
 map.npc[3]=||do
 	eventBattle{eventBattleOptionsIndex=94, background=63}
 	PostBattle()
-	mapFlagSet(1374, false)
+	eventFlagSet(1374, false)
 	objSetVisible(19, false)
 	deleteObj(19)
 	sortObjects()
-	if mapFlagGet(412) then return _0b7410() end
-	mapFlagSet(412, true)
+	if eventFlagGet(412) then return _0b7410() end
+	eventFlagSet(412, true)
 	objSetVisible(49, false)
-	mapFlagSet(1375, true)
+	eventFlagSet(1375, true)
 	createObj(20)
 	sortObjects()
 	objSetVisible(20, true)
@@ -262,7 +262,7 @@ map.npc[3]=||do
 	fadeOut(4)
 	waitForFade()
 	fadeOutSong(10)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	showLamp(0)
 	sleep(26/60)
 	objWaitFor(49)
@@ -276,11 +276,11 @@ map.npc[3]=||do
 		airshipSetPos(250, 231)
 	end}
 	setMap{mapIndex=349, setParentMap=true, zUpper=true, dir=0, pos={0x3f, 0x0c}, noFadeIn=true}
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	playSong(42)
 	sleep(6/4)
 	fadeIn()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	objScript{objIndex=32, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 1)
@@ -455,8 +455,8 @@ map.npc[3]=||do
 	fadeOut(4)
 	waitForFade()
 	waitForDialogWindow()
-	mapFlagSet(1376, true)
-	mapFlagSet(1369, false)
+	eventFlagSet(1376, true)
+	eventFlagSet(1369, false)
 	sleep(5/4)
 	setMap{mapIndex=340, dir=0, pos={0x1a, 0x11}, noFadeIn=true, async=true}
 	SetNightPal()	-- thamasa
@@ -543,14 +543,14 @@ map.npc[3]=||do
 	dialog"GUNGHO: What the…!"
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(1372, false)
-	mapFlagSet(1375, false)
-	mapFlagSet(1376, false)
-	mapFlagSet(1369, true)
-	mapFlagSet(1377, true)
-	mapFlagSet(412, true)
+	eventFlagSet(1372, false)
+	eventFlagSet(1375, false)
+	eventFlagSet(1376, false)
+	eventFlagSet(1369, true)
+	eventFlagSet(1377, true)
+	eventFlagSet(412, true)
 	objSetVisible(49, true)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	sleep(1)
 	setMap{mapIndex=349, dir=2, pos={0x25, 0x14}, useStartEvent=true, async=true}
 	setUserControl(true)
@@ -558,7 +558,7 @@ end
 
 map.start=||do
 	showLamp(20)
-	if not mapFlagGet(505) then return end
+	if not eventFlagGet(505) then return end
 	setMapLayer{layer=1, x=23, y=17, w=1, h=1, data={13}, refresh=true}
 end
 

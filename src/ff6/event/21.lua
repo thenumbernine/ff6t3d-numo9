@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Narshe: North Exterior (WoB)
 
 map.start=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
 			sleep(64/15)
@@ -30,7 +30,7 @@ map.start=||do
 end
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if not mapFlagGet(571) or mapFlagGet(572) then return end
+	if not eventFlagGet(571) or eventFlagGet(572) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 1)
 	end}
@@ -43,7 +43,7 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	end}
 	sleep(1/2)
 	dialog("Persistent, aren't you!", {bottomOfScreen=true})
-	mapFlagSet(572, true)
+	eventFlagSet(572, true)
 	setUserControl(true)
 end
 

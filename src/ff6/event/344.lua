@@ -22,17 +22,17 @@ map.touch[0] = map340.touch![0]
 
 map.touch[1]=||do
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(410) or not mapFlagGet(423) or not mapFlagGet(424) then return end
+	if eventFlagGet(410) or not eventFlagGet(423) or not eventFlagGet(424) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 	end}
-	if not mapFlagGet(295) then return map.touch[2]() end
+	if not eventFlagGet(295) then return map.touch[2]() end
 end
 
 map.touch[2]=||do
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(410) or not mapFlagGet(423) or not mapFlagGet(424) then return end
-	mapFlagSet(1527, true)
+	if eventFlagGet(410) or not eventFlagGet(423) or not eventFlagGet(424) then return end
+	eventFlagSet(1527, true)
 	createObj(23)
 	createObj(24)
 	sortObjects()
@@ -107,7 +107,7 @@ map.touch[2]=||do
 	fadeOut(4)
 	waitForFade()
 	objWaitFor(23)
-	mapFlagSet(1372, true)
+	eventFlagSet(1372, true)
 	sleep(1)
 	setMap{mapIndex=349, dir=0, pos={0x3f, 0x0c}, async=true}
 	sleep(6/4)
@@ -211,7 +211,7 @@ map.touch[2]=||do
 	fadeOut(4)
 	objWaitFor(28)
 	setMap{mapIndex=349, dir=0, pos={0x27, 0x0a}, async=true}
-	mapFlagSet(1526, true)
+	eventFlagSet(1526, true)
 	createObj(31)
 	setScreenLocked(true)
 	objScript{objIndex=30, cb=|objIndex|do
@@ -328,34 +328,34 @@ map.touch[2]=||do
 	fadeOut(4)
 	waitForFade()
 	objSetVisible(49, true)
-	mapFlagSet(410, true)
-	mapFlagSet(1526, false)
-	mapFlagSet(1527, false)
+	eventFlagSet(410, true)
+	eventFlagSet(1526, false)
+	eventFlagSet(1527, false)
 	objSetSolid(23, true)
 	objSetSolid(24, true)
 	setScreenLocked(false)
 	eventVars[7] = 0
-	mapFlagSet(1374, true)
+	eventFlagSet(1374, true)
 	setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, async=true}
 end
 
 map.touch[13]=map.touch[14]:=map.touch[15]:=||do
-	if not mapFlagGet(409) or mapFlagGet(503) then return end
-	mapFlagSet(503, true)
-	mapFlagSet(406, true)
+	if not eventFlagGet(409) or eventFlagGet(503) then return end
+	eventFlagSet(503, true)
+	eventFlagSet(406, true)
 end
 
 map.touch[3]=map.touch[4]:=map.touch[5]:=map.touch[6]:=map.touch[7]:=map.touch[8]:=map.touch[9]:=map.touch[10]:=map.touch[11]:=map.touch[12]:=||do
-	if not mapFlagGet(406) then return end
-	mapFlagSet(406, false)
-	if mapFlagGet(414) then
+	if not eventFlagGet(406) then return end
+	eventFlagSet(406, false)
+	if eventFlagGet(414) then
 		--_0b7d7a
-		mapFlagSet(1366, false)
-		mapFlagSet(1382, false)
-		mapFlagSet(1371, false)
-		mapFlagSet(415, true)
+		eventFlagSet(1366, false)
+		eventFlagSet(1382, false)
+		eventFlagSet(1371, false)
+		eventFlagSet(415, true)
 	else
-		mapFlagSet(414, true)
+		eventFlagSet(414, true)
 	end
 end
 

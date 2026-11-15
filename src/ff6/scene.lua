@@ -117,7 +117,7 @@ assert.eq(army.client, client)
 		assert.eq(gameState.airship, client.ents[18])
 
 -- [=[ initialize gameState...
-		gameState.mapFlagBytes = {
+		gameState.eventFlagBytes = {
 	-- map flags ... I think init to 0 except for GameStart script
 [0]=0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -245,13 +245,13 @@ print('loaded...')
 
 		-- only if it's not on the ground then ...
 		-- (TODO this condition isnt enough, airship isn't hididng when you lift off...)
-		if gameState.mapFlagGet(157)			-- 157 == Thamasa / Events Completed
-		and not gameState.mapFlagGet(158)		-- 158 == Floating Island is Accessible
+		if gameState.eventFlagGet(157)			-- 157 == Thamasa / Events Completed
+		and not gameState.eventFlagGet(158)		-- 158 == Floating Island is Accessible
 		then
 			gameState.airship.hidden = true	-- hide until we land again
 		end
 
-		if gameState.mapFlag.airshipIsVisible then	-- else .hidden=true ?
+		if gameState.eventFlag.airshipIsVisible then	-- else .hidden=true ?
 			fork(||do
 				-- how come sometimes positions in the dest get messed up?
 				-- do I have to yield a few times?
@@ -264,7 +264,7 @@ print('loaded...')
 				-- everything8215/ff6/src/world/move.asm GetPlayerInput
 				-- tests flags 441 for airship visibility
 				-- and 442 for whether it is anchored (i.e. bottom entrance) or not
-				if gameState.mapFlag.airshipIsOnGround then
+				if gameState.eventFlag.airshipIsOnGround then
 					eventEnv.run(require 'ff6.event.airship'!.BlackjackGround)
 				else
 					eventEnv.run(require 'ff6.event.airship'!.AirshipDeck)
@@ -424,7 +424,7 @@ end
 
 scene.onClientStep = |:,ent|do
 	-- clear this flag every step
-	gameState.mapFlagSet(gameState.mapFlagIndex.clearWhenPartySteps, false, true)
+	gameState.eventFlagSet(gameState.eventFlagIndex.clearWhenPartySteps, false, true)
 end
 
 local matpush = require 'numo9.matstack'.push

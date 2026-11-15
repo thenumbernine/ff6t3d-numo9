@@ -14,10 +14,10 @@ local Return = commonEvents!.Return
 local _0a9eaa = require 'ff6.event.esperville'!._0a9eaa
 
 map.npc[2]=||do
-	if mapFlagGet(279) then
+	if eventFlagGet(279) then
 		--_0a9dcb
 		dialog"Madonna took [TERRA] to the gate!"
-	elseif mapFlagGet(278) then
+	elseif eventFlagGet(278) then
 		--_0a9d88
 		MoveToFaceDownAtNPC()
 		objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -55,17 +55,17 @@ map.npc[2]=||do
 			objSetDir(objIndex, 2)
 		end}
 		dialog"MADUIN: Urghhh!"
-		mapFlagSet(858, false)
-		mapFlagSet(859, false)
-		mapFlagSet(279, true)
-		mapFlagSet(860, true)
-		mapFlagSet(829, false)
-		mapFlagSet(823, false)
-		mapFlagSet(861, true)
-	elseif mapFlagGet(111) then
+		eventFlagSet(858, false)
+		eventFlagSet(859, false)
+		eventFlagSet(279, true)
+		eventFlagSet(860, true)
+		eventFlagSet(829, false)
+		eventFlagSet(823, false)
+		eventFlagSet(861, true)
+	elseif eventFlagGet(111) then
 		--_0a9d84
 		dialog"It's dangerous out there!"
-	elseif mapFlagGet(110) then
+	elseif eventFlagGet(110) then
 		_0a9eaa()
 	else
 		dialog"She's pretty weak.\nBetter let her rest for a moment."
@@ -73,7 +73,7 @@ map.npc[2]=||do
 end
 
 map.npc[3]=||do
-	if mapFlagGet(111) then
+	if eventFlagGet(111) then
 		--_0a9de3
 		MoveToFaceLeftAtNPC()
 		objScript{objIndex=19, block=true, cb=|objIndex|do
@@ -133,9 +133,9 @@ map.npc[3]=||do
 			objMoveDiag(objIndex, 2)
 			objSetDir(objIndex, 0)
 		end}
-		mapFlagSet(278, true)
-		mapFlagSet(827, false)
-	elseif mapFlagGet(108) then
+		eventFlagSet(278, true)
+		eventFlagSet(827, false)
+	elseif eventFlagGet(108) then
 		--_0a9ddf
 		dialog"ELDER: Did I hear there was a human here?[CLEAR]MADUIN: Probably…\n…wandered in here by mistake."
 	else
@@ -144,11 +144,11 @@ map.npc[3]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(279) then
+	if eventFlagGet(279) then
 		dialog"Madonna took [TERRA] to the gate!"
-	elseif mapFlagGet(111) then
+	elseif eventFlagGet(111) then
 		dialog"Soon the humans will arrive!"
-	elseif mapFlagGet(108) then
+	elseif eventFlagGet(108) then
 		dialog"You'd better do away with it. Humans and Espers are incompatible…"
 	else
 		dialog"You okay, Maduin?"
@@ -156,7 +156,7 @@ map.npc[4]=||do
 end
 
 map.npc[6]=||do
-	if mapFlagGet(108) then
+	if eventFlagGet(108) then
 		dialog"Everyone here's feeling uneasy."
 	else
 		dialog"You're the Gate Keeper, Maduin?"
@@ -164,7 +164,7 @@ map.npc[6]=||do
 end
 
 map.npc[7]=||do
-	if mapFlagGet(108) then
+	if eventFlagGet(108) then
 		dialog"The link between worlds has surely weakened over the past 1000 years."
 	else
 		dialog"Strong winds…\nBe careful, Maduin."
@@ -173,7 +173,7 @@ end
 
 -- also map231_npc24, map233_npc24, map235_npc14
 map.npc[8]=||do
-	if mapFlagGet(108) then
+	if eventFlagGet(108) then
 		dialog"Do you even know what you've done?"
 	else
 		dialog"You okay Maduin?"
@@ -246,10 +246,10 @@ map.npc[0]=||do
 	end}
 	sleep(10/4)
 	fadeOut(4)
-	mapFlagSet(110, true)
-	mapFlagSet(825, false)
-	mapFlagSet(827, false)
-	mapFlagSet(830, true)
+	eventFlagSet(110, true)
+	eventFlagSet(825, false)
+	eventFlagSet(827, false)
+	eventFlagSet(830, true)
 	waitForFade()
 	setMap{mapIndex=219, zUpper=true, dir=2, pos={0x1f, 0x0a}, noFadeIn=true, async=true}
 	setScreenLocked(false)

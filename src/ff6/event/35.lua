@@ -16,7 +16,7 @@ local _0c37c3=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(670) then return end
+	if eventFlagGet(670) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -82,20 +82,20 @@ map.touch[0]=||do
 		sleep(1/15)
 		objSetDir(objIndex, 0)
 	end}
-	mapFlagSet(1676, false)
-	mapFlagSet(670, true)
+	eventFlagSet(1676, false)
+	eventFlagSet(670, true)
 	giveEsper(64)
 	setUserControl(true)
 end
 
 map.start=||do
-	if not mapFlagGet(670) then return end
+	if not eventFlagGet(670) then return end
 	setMapLayer{layer=3, x=8, y=9, w=3, h=4, data={0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, refresh=true}
 	return _0c37c3()
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(670) then return end
+	if not eventFlagGet(670) then return end
 	dialog"There's an opening in the cliff. Hop into it?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -119,7 +119,7 @@ map.touch[1]=||do
 			end}
 			objSetVisible(49, false)
 			sortObjects()
-			mapFlagSet(460, true)
+			eventFlagSet(460, true)
 			fadeOutSong(128)
 			playSound(186)
 			fadeOut(8)

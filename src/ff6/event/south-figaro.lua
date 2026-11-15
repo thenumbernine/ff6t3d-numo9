@@ -7,7 +7,7 @@ local M = {}
 -- used by map75 & map78
 --_0a7e50
 M.SouthFigaroSoldierTalk=||do
-	if not mapFlagGet(260) then
+	if not eventFlagGet(260) then
 		--_0a7e5a
 		dialog"Scram, you blockhead."
 	else
@@ -28,10 +28,10 @@ M.LockeGottaStealClothes=||do
 	fadeIn(2)
 	sleep(16/4)
 	dialog"[LOCKE]: Ouch!!\nI gotta steal me some new clothes, fast!!"
-	mapFlagSet(260, false)
-	mapFlagSet(259, false)
-	mapFlagSet(792, true)
-	mapFlagSet(793, true)
+	eventFlagSet(260, false)
+	eventFlagSet(259, false)
+	eventFlagSet(792, true)
+	eventFlagSet(793, true)
 	objStatusAnd(1, 0x4008)
 	objIncHP(1, math.huge)
 end

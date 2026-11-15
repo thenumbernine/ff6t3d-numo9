@@ -16,8 +16,8 @@ map.touch[1]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	return _0b6a37()
 end
 

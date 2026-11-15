@@ -14,38 +14,38 @@ local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExc
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 map.start=||do
-	if not mapFlagGet(511) then return end
+	if not eventFlagGet(511) then return end
 	setMapLayer{layer=1, x=56, y=4, w=1, h=2, data={9, 25}, refresh=true}
 end
 
 map.touch[7]=||do
-	if mapFlagGet(511) then return end
-	mapFlagSet(511, true)
+	if eventFlagGet(511) then return end
+	eventFlagSet(511, true)
 	playSound(44)
 	setMapLayer{layer=1, x=56, y=4, w=1, h=4, data={9, 25, 18, 4}, refresh=true}
 end
 map.touch[0]=||do
-	if not mapFlagGet(432) then return end
-	mapFlagSet(1286, true)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	if not eventFlagGet(432) then return end
+	eventFlagSet(1286, true)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=145, dir=0, pos={0x1a, 0x0a}}
 end
 map.touch[1]=||do
-	if not mapFlagGet(435) then return end
-	mapFlagSet(1286, true)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	if not eventFlagGet(435) then return end
+	eventFlagSet(1286, true)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=145, dir=3, pos={0x1d, 0x07}}
 end
 map.touch[2]=||do
-	if not mapFlagGet(433) then return end
-	mapFlagSet(1286, true)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	if not eventFlagGet(433) then return end
+	eventFlagSet(1286, true)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=145, dir=1, pos={0x02, 0x07}}
 end
 map.touch[3]=||do
@@ -53,30 +53,30 @@ map.touch[3]=||do
 end
 
 map.touch[4]=||do
-	if not mapFlagGet(432) then return end
-	mapFlagSet(384, true)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, true)
+	if not eventFlagGet(432) then return end
+	eventFlagSet(384, true)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, true)
 	setMap{mapIndex=145, dir=0, pos={0x1a, 0x0a}, useStartEvent=true}
 end
 
 map.touch[5]=||do
-	mapFlagSet(382, true)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, true)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	eventFlagSet(382, true)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, true)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=145, dir=3, pos={0x1d, 0x07}, noFadeIn=true, useStartEvent=true}
 	fadeIn()
 end
 map.touch[6]=||do
-	mapFlagSet(382, true)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, true)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	eventFlagSet(382, true)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, true)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=145, dir=1, pos={0x02, 0x07}, noFadeIn=true, useStartEvent=true}
 	fadeIn()
 end
@@ -94,11 +94,11 @@ map.touch[8]=||do
 		sleep(2/15)
 	end}
 	fadeOut(4)
-	mapFlagSet(382, true)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, true)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	eventFlagSet(382, true)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, true)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	waitForFade()
 	setMap{mapIndex=145, dir=2, pos={0x11, 0x00}, noFadeIn=true, async=true}
 	setMapLayer{layer=1, x=25, y=9, w=3, h=2, data={133, 139, 132, 1, 1, 1}}
@@ -117,9 +117,9 @@ map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[3]:=map.npc[4]:=map.npc[5]:=map.npc[6
 	dialog("\n[TAB 7]N.o…e.s.c.a.p.e.![END]", {hideBG=true})
 end
 map.touch[9]=||do
-	if not mapFlagGet(380) then return end
-	if mapFlagGet(381) then return end
-	mapFlagSet(381, true)
+	if not eventFlagGet(380) then return end
+	if eventFlagGet(381) then return end
+	eventFlagSet(381, true)
 	objScript{objIndex=26, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 43, 8)
 		objSetDir(objIndex, 2)
@@ -286,7 +286,7 @@ map.touch[9]=||do
 	end}
 end
 map.touch[10]=||do
-	if not mapFlagGet(380) then return end
+	if not eventFlagGet(380) then return end
 	setMapLayer{layer=1, x=11, y=5, w=1, h=1, data={144}, refresh=true}
 	objScript{objIndex=5, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
@@ -390,8 +390,8 @@ map.touch[10]=||do
 		sleep(5/15)
 		objSetDir(objIndex, 3)
 	end}
-	mapFlagSet(380, false)
-	mapFlagSet(381, false)
+	eventFlagSet(380, false)
+	eventFlagSet(381, false)
 	setMapLayer{layer=1, x=11, y=5, w=1, h=1, data={152}, refresh=true}
 	playSound(169)
 	objScript{objIndex=5, block=true, cb=|objIndex|do
@@ -436,7 +436,7 @@ map.touch[10]=||do
 	setUserControl(true)
 end
 map.touch[11]=||do
-	if mapFlagGet(386) then return end
+	if eventFlagGet(386) then return end
 	SetPartyForCharFlag()
 	partySetChars(5, 2, 255, 255)
 	sortObjects()
@@ -517,7 +517,7 @@ map.touch[11]=||do
 		sleep(3/15)
 		objMove(objIndex, 3, 1)
 	end}
-	mapFlagSet(386, true)
+	eventFlagSet(386, true)
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end

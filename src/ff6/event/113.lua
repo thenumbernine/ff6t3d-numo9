@@ -51,11 +51,11 @@ local _0b04b7=||do
 		objSetDir(objIndex, 2)
 		changeLayerPriority(0)
 	end}
-	mapFlagSet(1276, true)
+	eventFlagSet(1276, true)
 end
 
 map.start=||do
-	if mapFlagGet(25) then
+	if eventFlagGet(25) then
 		createObj(17)
 		sortObjects()
 		objSetVisible(17, true)
@@ -65,9 +65,9 @@ map.start=||do
 end
 
 map.touch[0]=map.npc[0]:=map.npc[1]:=||do
-	if mapFlagGet(437) then return end
-	if not mapFlagGet(24) then return end
-	if not mapFlagGet(26) then
+	if eventFlagGet(437) then return end
+	if not eventFlagGet(24) then return end
+	if not eventFlagGet(26) then
 		objStatusAnd(4, 0xfff7)
 		objStatusAnd(0, 0xfff7)
 		objStatusAnd(5, 0xfff7)
@@ -82,20 +82,20 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 		objIncMP(14, math.huge)
 		dialog"Here we go!\nThis raft'll take us to Narshe!"
 	end
-	if mapFlagGet(26) then
-		mapFlagSet(599, true)
+	if eventFlagGet(26) then
+		eventFlagSet(599, true)
 	end
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 	dialog"Hop aboard the raft?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
 			--_0b05f0
-			mapFlagSet(1276, false)
-			mapFlagSet(1277, false)
+			eventFlagSet(1276, false)
+			eventFlagSet(1277, false)
 			PartyHideAllExceptLeaderAndGiveUserControl()
 			setUserControl(false)
 			objSetSolid(49, false)
-			if not mapFlagGet(599) then
+			if not eventFlagGet(599) then
 				fadeOut(8)
 			end
 			--_0b0603
@@ -112,7 +112,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 			sortObjects()
 			objSetVisible(17, false)
 			objSetVisible(49, true)
-			if not mapFlagGet(25) then
+			if not eventFlagGet(25) then
 				setMap{mapIndex=5, dir=2, pos={0x14, 0x15}, noFadeIn=true, async=true}
 				objSetVisible(49, false)
 				objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -131,12 +131,12 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 			PartyHideAllExceptLeaderAndGiveUserControl()
 			setUserControl(false)
 			objSetSolid(49, true)
-			if not mapFlagGet(599) then
+			if not eventFlagGet(599) then
 				fadeIn()
 				waitForFade()
 			end
 			--_0b064c
-			if mapFlagGet(599) then
+			if eventFlagGet(599) then
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objSetSpeed(objIndex, 3)
 					objMove(objIndex, 2, 1)
@@ -162,7 +162,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 			end}
 			objWaitFor(49)
 			LeteBattle7()
-			mapFlagSet(25, true)
+			eventFlagSet(25, true)
 			objScript{objIndex=49, cb=|objIndex|do
 				objSetSpeed(objIndex, 3)
 				objMove(objIndex, 0, 7)
@@ -246,7 +246,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 					end}
 					objWaitFor(49)
 					setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
-					if not mapFlagGet(374) then return _0b04b7() end
+					if not eventFlagGet(374) then return _0b04b7() end
 					return _0b06f7(objIndex)
 				end,
 				||do
@@ -318,7 +318,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 					end}
 					objWaitFor(49)
 					setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
-					if not mapFlagGet(374) then return _0b04b7() end
+					if not eventFlagGet(374) then return _0b04b7() end
 					return _0b075c(objIndex)
 				end,
 				||do
@@ -399,7 +399,7 @@ map.touch[0]=map.npc[0]:=map.npc[1]:=||do
 					end}
 					objWaitFor(49)
 					setMap{mapIndex=114, dir=0, pos={0x0d, 0x24}, useStartEvent=true}
-					if not mapFlagGet(374) then return _0b04b7() end
+					if not eventFlagGet(374) then return _0b04b7() end
 					return LeteRiverLoop()
 				end
 			)

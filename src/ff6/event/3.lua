@@ -16,9 +16,9 @@ local commonEvents = require 'ff6.event.common'
 map.touch[0] = commonEvents!.TentAnimationWorld
 
 map.start=||do
-	if not mapFlagGet(701) then return end
+	if not eventFlagGet(701) then return end
 	objSetVisible(49, false)
-	mapFlagSet(701, false)
+	eventFlagSet(701, false)
 end
 
 return map

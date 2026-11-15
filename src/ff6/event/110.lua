@@ -20,20 +20,20 @@ map.touch[1] = commonEvents!.SavePoint
 
 map.npc[0]=||do
 	fadeOutSong(32)
-	if mapFlagGet(434) then
+	if eventFlagGet(434) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 0, 2)
 		end}
 	--_0af7ae
-	elseif mapFlagGet(433) then
+	elseif eventFlagGet(433) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 0, 3)
 			objMove(objIndex, 1, 1)
 		end}
 	--_0af7bf
-	elseif mapFlagGet(432) then
+	elseif eventFlagGet(432) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 3, 1)
@@ -226,8 +226,8 @@ map.npc[0]=||do
 		sleep(24/15)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(17, true)	-- ReturnersHideout_meetBanon
-	mapFlagSet(18, true)	-- ReturnersHideout_meetBanon2
+	eventFlagSet(17, true)	-- ReturnersHideout_meetBanon
+	eventFlagSet(18, true)	-- ReturnersHideout_meetBanon2
 	fadeOut(5)
 	sleep(5/4)
 	partySetChars(0, 255, 255, 255)
@@ -244,14 +244,14 @@ map.npc[0]=||do
 	setMap{mapIndex=110, zUpper=true, dir=3, pos={0x15, 0x30}, async=true}
 	playSong(5)
 	objSetVisible(16, false)
-	mapFlagSet(1056, true)
+	eventFlagSet(1056, true)
 	createObj(19)
 	objSetVisible(19, true)
-	mapFlagSet(1044, false)
-	mapFlagSet(1053, false)
-	mapFlagSet(1046, true)
-	mapFlagSet(1055, true)
-	mapFlagSet(1175, true)
+	eventFlagSet(1044, false)
+	eventFlagSet(1053, false)
+	eventFlagSet(1046, true)
+	eventFlagSet(1055, true)
+	eventFlagSet(1175, true)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 		sleep(4/15)
@@ -264,26 +264,26 @@ map.npc[0]=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 2)
 	end}
-	mapFlagSet(460, true)
-	mapFlagSet(797, true)
+	eventFlagSet(460, true)
+	eventFlagSet(797, true)
 	setUserControl(true)
 end
 
 map.start = require 'ff6.event.109'!.start
 
 map.npc[1]=||do
-	if mapFlagGet(24) then	-- ReturnersHideout_BanonJoined
+	if eventFlagGet(24) then	-- ReturnersHideout_BanonJoined
 		--_0af981
-		if mapFlagGet(26) then
+		if eventFlagGet(26) then
 			--_0af98b
 			dialog"Welcome back!"
 		else
 			dialog"The Lete River runs through some underground caverns."
 		end
-	elseif mapFlagGet(20) then
+	elseif eventFlagGet(20) then
 		--_0af966
-		if mapFlagGet(19)	-- ReturnersHideout_BanonsPlan
-		or mapFlagGet(23)	-- ReturnersHideout_woundedReturner
+		if eventFlagGet(19)	-- ReturnersHideout_BanonsPlan
+		or eventFlagGet(23)	-- ReturnersHideout_woundedReturner
 		then
 			--_0af97d
 			dialog"Please join us in our battle!"
@@ -291,7 +291,7 @@ map.npc[1]=||do
 			dialog"I understand your unease.\nBut even as we speak, innocent lives are being lost…[CLEAR]Please. We need your abilities.\nThis relic will keep you safe.[CLEAR]\n[TAB 5]Received “Genji Glove”![END]"
 			giveItem(209)
 			dialog"We truly need your help!"
-			mapFlagSet(23, true)	-- ReturnersHideout_woundedReturner
+			eventFlagSet(23, true)	-- ReturnersHideout_woundedReturner
 		end
 	else
 		dialog"Please join us in our battle!"
@@ -300,17 +300,17 @@ end
 
 map.npc[2]=||do
 	dialog"[EDGAR]: It's gonna be tough to talk you into helping us…[CLEAR]If we push you too hard, we're no different than the Empire.[CLEAR]So we want you to make up your own mind."
-	mapFlagSet(348, true)
+	eventFlagSet(348, true)
 end
 
 map.npc[3]=||do
-	if not mapFlagGet(433) then
+	if not eventFlagGet(433) then
 		--_0afa01
-		if not mapFlagGet(434) then
+		if not eventFlagGet(434) then
 			--_0afa33
-			if mapFlagGet(350) then return _0afa5f() end
+			if eventFlagGet(350) then return _0afa5f() end
 			dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
-			mapFlagSet(346, true)
+			eventFlagSet(346, true)
 			objScript{objIndex=0, block=true, cb=|objIndex|do
 				sleep(3/15)
 				objSetDir(objIndex, 0)
@@ -330,12 +330,12 @@ map.npc[3]=||do
 				objSetDir(objIndex, 0)
 			end}
 			objSetVisible(16, false)
-			mapFlagSet(350, true)
+			eventFlagSet(350, true)
 			return
 		end
-		if mapFlagGet(350) then return _0afa5f() end
+		if eventFlagGet(350) then return _0afa5f() end
 		dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
-		mapFlagSet(346, true)
+		eventFlagSet(346, true)
 		objScript{objIndex=0, block=true, cb=|objIndex|do
 			sleep(3/15)
 			objSetDir(objIndex, 2)
@@ -355,12 +355,12 @@ map.npc[3]=||do
 			objSetDir(objIndex, 2)
 		end}
 		objSetVisible(16, false)
-		mapFlagSet(350, true)
+		eventFlagSet(350, true)
 		return
 	end
-	if mapFlagGet(350) then return _0afa5f() end
+	if eventFlagGet(350) then return _0afa5f() end
 	dialog"[LOCKE]: Someone important to me was jailed by the Empire. I've hated the Empire ever since…[CLEAR]I joined the Returners when I realized the Empire was rotten to the core. I wanted to make a difference."
-	mapFlagSet(346, true)
+	eventFlagSet(346, true)
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		sleep(3/15)
 		objSetDir(objIndex, 2)
@@ -380,11 +380,11 @@ map.npc[3]=||do
 		objSetDir(objIndex, 2)
 	end}
 	objSetVisible(16, false)
-	mapFlagSet(350, true)
+	eventFlagSet(350, true)
 end
 
 map.npc[5]=||do
-	if mapFlagGet(26) then
+	if eventFlagGet(26) then
 		--_0b03f6
 		dialog"Is Banon well?"
 	else
@@ -393,7 +393,7 @@ map.npc[5]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(26) then
+	if eventFlagGet(26) then
 		--_0b040e
 		dialog"My wounds are healing."
 	else
@@ -402,10 +402,10 @@ map.npc[4]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(26) then return end
-	if not mapFlagGet(24) then return end	-- ReturnersHideout_BanonJoined
-	if mapFlagGet(501) then return end
-	mapFlagSet(501, true)
+	if eventFlagGet(26) then return end
+	if not eventFlagGet(24) then return end	-- ReturnersHideout_BanonJoined
+	if eventFlagGet(501) then return end
+	eventFlagSet(501, true)
 	fadeOutSong(255)
 	dialog"Uwaaaa!\nThe Empire's invading!"
 	playSong(28)

@@ -125,13 +125,13 @@ map.npc[0]=||do
 	fadeOut(8)
 	waitForFade()
 	playSong(26)
-	mapFlagSet(700, true)
+	eventFlagSet(700, true)
 	cutscene'magitek factory'
 	PostBattle()
-	mapFlagSet(460, true)
-	mapFlagSet(700, false)
-	mapFlagSet(1699, true)
-	mapFlagSet(1710, false)
+	eventFlagSet(460, true)
+	eventFlagSet(700, false)
+	eventFlagSet(1699, true)
+	eventFlagSet(1710, false)
 	setMap{mapIndex=240, zUpper=true, dir=3, pos={0x40, 0x0d}, noFadeIn=true, useStartEvent=true, async=true}
 	changeMapPalette(14, 12)
 	objSetSolid(49, false)
@@ -233,17 +233,17 @@ map.npc[0]=||do
 	objSetVisible(19, false)
 	objSetVisible(20, false)
 	sortObjects()
-	mapFlagSet(1699, false)
+	eventFlagSet(1699, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 		objEnableAnimation(objIndex)
 	end}
-	mapFlagSet(105, true)
-	mapFlagSet(1638, true)
+	eventFlagSet(105, true)
+	eventFlagSet(1638, true)
 	changeMapPalette(14, 6)
 	objSetVisible(25, true)
-	mapFlagSet(1710, true)
-	mapFlagSet(460, false)
+	eventFlagSet(1710, true)
+	eventFlagSet(460, false)
 	setUserControl(true)
 end
 

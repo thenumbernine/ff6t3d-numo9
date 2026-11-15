@@ -10,7 +10,7 @@ local PostBattle = commonEvents!.PostBattle
 local RestoreParty = commonEvents!.RestoreParty
 
 map.touch[0]=||do
-	if mapFlagGet(123) then
+	if eventFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x11, 0x38}, useStartEvent=true}
 	else
 		setMap{mapIndex=242, dir=2, pos={0x11, 0x38}, useStartEvent=true}
@@ -18,7 +18,7 @@ map.touch[0]=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(310) then
+	if eventFlagGet(310) then
 		--_0c93c0
 		dialog"Young people…\nHang in there!"
 		flashScreenColor(128)
@@ -66,7 +66,7 @@ map.npc[0]=||do
 			end}
 			sleep(1/2)
 			dialog"Right…\nI'm sure you can do it!"
-			mapFlagSet(310, true)
+			eventFlagSet(310, true)
 		end
 	)
 end

@@ -25,7 +25,7 @@ map.start = require 'ff6.event.thamasa'!.Start
 
 local _0bd7ac=||do
 	takeGP(1)
-	if mapFlagGet(446) then return NotEnoughGP() end
+	if eventFlagGet(446) then return NotEnoughGP() end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 3, 3)
@@ -35,10 +35,10 @@ local _0bd7ac=||do
 		objMove(objIndex, 3, 3)
 		objSetDir(objIndex, 2)
 	end}
-	if mapFlagGet(144) then return InnNoDream() end
-	if mapFlagGet(141) then
+	if eventFlagGet(144) then return InnNoDream() end
+	if eventFlagGet(141) then
 		--_0bdcc7
-		mapFlagSet(1287, true)
+		eventFlagSet(1287, true)
 		SetPartyForCharFlag()
 		partySetChars(1, 3, 0, 255)
 		sortObjects()
@@ -250,8 +250,8 @@ local _0bd7ac=||do
 		setUserControl(false)
 		playSound(44)
 		sleep(2)
-		mapFlagSet(400, true)
-		mapFlagSet(142, true)
+		eventFlagSet(400, true)
+		eventFlagSet(142, true)
 		objScript{objIndex=3, block=true, cb=|objIndex|do
 			objMove(objIndex, 1, 1)
 			objSetDir(objIndex, 2)
@@ -267,15 +267,15 @@ local _0bd7ac=||do
 		objSetVisible(3, false)
 		deleteObj(3)
 		sortObjects()
-		mapFlagSet(755, false)
+		eventFlagSet(755, false)
 		setScreenLocked(false)
 		PartySetSolid()
 		objSetSolid(18, true)
-		mapFlagSet(1304, false)
-		mapFlagSet(1287, false)
-		mapFlagSet(1288, true)
-		mapFlagSet(1379, false)
-		mapFlagSet(1289, true)
+		eventFlagSet(1304, false)
+		eventFlagSet(1287, false)
+		eventFlagSet(1288, true)
+		eventFlagSet(1379, false)
+		eventFlagSet(1289, true)
 		setMap{mapIndex=343, dir=2, pos={0x0c, 0x15}, noFadeIn=true, useStartEvent=true, async=true}
 		objSetVisible(17, false)
 		sortObjects()
@@ -295,22 +295,22 @@ end
 map.npc[2] = DogBark
 
 map.touch[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=344, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
-	elseif mapFlagGet(156) then
+	elseif eventFlagGet(156) then
 		setMap{mapIndex=340, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
-	elseif mapFlagGet(153) then
+	elseif eventFlagGet(153) then
 		setMap{mapIndex=341, dir=2, pos={0x0c, 0x15}, useStartEvent=true}
 	end
 end
 
 map.npc[0]=||do
-	if not mapFlagGet(141) or not mapFlagGet(125) then
+	if not eventFlagGet(141) or not eventFlagGet(125) then
 		dialog("You're strangers…[CLEAR]1500 GP if you wanna stay.\n[PROMPT] (Well, okay.)\n[PROMPT] (No way!)", {bottomOfScreen=true})
 		return callForDialogResult(
 			||do
 				takeGP(1500)
-				if mapFlagGet(446) then return NotEnoughGP() end
+				if eventFlagGet(446) then return NotEnoughGP() end
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objSetSpeed(objIndex, 3)
 					objMove(objIndex, 3, 3)
@@ -330,10 +330,10 @@ map.npc[0]=||do
 			end,
 			assert(Return)
 		)
-	elseif mapFlagGet(144) then
+	elseif eventFlagGet(144) then
 		dialog("1 GP per night.\nWhy not relax for a spell?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})
 		return callForDialogResult(assert(_0bd7ac), assert(Return))
-	elseif mapFlagGet(142) then
+	elseif eventFlagGet(142) then
 		dialog("FIRE!!", {bottomOfScreen=true})
 	else
 		dialog("1 GP per night.\nWhy not relax for a spell?\n[PROMPT] Yes\n[PROMPT] No", {bottomOfScreen=true})

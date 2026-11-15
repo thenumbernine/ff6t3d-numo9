@@ -63,7 +63,7 @@ local _0ad9fc=||do
 	end}
 	deleteObj(3)
 	sortObjects()
-	mapFlagSet(755, false)
+	eventFlagSet(755, false)
 	_0acfe6()
 end
 
@@ -356,7 +356,7 @@ timerAddrs[0x0ae414]=||do
 end
 
 timerAddrs[0x0a57b3]=||do
-	if not mapFlagGet(510) or not mapFlagGet(509) then return end
+	if not eventFlagGet(510) or not eventFlagGet(509) then return end
 	stopTimer(0)
 	stopTimer(2)
 	createObj(3)
@@ -385,7 +385,7 @@ timerAddrs[0x0a57b3]=||do
 	end}
 	playSound(24)
 	dialog("“[SHADOW]!!”\n[SHADOW]: I'll be blown to bits before I can even collect my pay…", {bottomOfScreen=true})
-	mapFlagSet(893, true)
+	eventFlagSet(893, true)
 	_0a5806()
 	objScript{objIndex=3, block=true, cb=|objIndex|do
 		objEnableAnimation(objIndex)
@@ -410,8 +410,8 @@ timerAddrs[0x0a57b3]=||do
 end
 
 map.touch[21]=||do
-	if mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
@@ -430,7 +430,7 @@ map.touch[21]=||do
 				{3, assert(_0ad9fc)},
 			}
 			_0a5abe()
-			mapFlagSet(582, true)
+			eventFlagSet(582, true)
 			setMap{mapIndex=6, zUpper=true, dir=0, pos={0x10, 0x06}, noFadeIn=true, useStartEvent=true, async=true}
 			setScreenLocked(true)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -451,21 +451,21 @@ map.touch[21]=||do
 				changeLayerPriority(0)
 			end}
 			setScreenLocked(false)
-			if not mapFlagGet(863) then return end
-			mapFlagSet(862, true)
+			if not eventFlagGet(863) then return end
+			eventFlagSet(862, true)
 		end
 	)
 end
 
 map.touch[0]=||do
-	if mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	playSound(25)
 	_0adb2b()
 end
 map.touch[1]=||do
-	if mapFlagGet(497) then return end
-	mapFlagSet(497, true)
+	if eventFlagGet(497) then return end
+	eventFlagSet(497, true)
 	playSound(25)
 	_0adb46()
 	sleep(1/4)
@@ -473,8 +473,8 @@ map.touch[1]=||do
 	_0adb6b()
 end
 map.touch[2]=||do
-	if mapFlagGet(498) then return end
-	mapFlagSet(498, true)
+	if eventFlagGet(498) then return end
+	eventFlagSet(498, true)
 	playSound(25)
 	_0adb96()
 	sleep(1/4)
@@ -526,8 +526,8 @@ map.touch[4]=||do
 end
 
 map.touch[5]=||do
-	if mapFlagGet(501) then return end
-	mapFlagSet(501, true)
+	if eventFlagGet(501) then return end
+	eventFlagSet(501, true)
 	playSound(25)
 	_0adbad()
 	sleep(1/4)
@@ -535,8 +535,8 @@ map.touch[5]=||do
 	_0adbbc()
 end
 map.touch[6]=||do
-	if mapFlagGet(502) then return end
-	mapFlagSet(502, true)
+	if eventFlagGet(502) then return end
+	eventFlagSet(502, true)
 	playSound(25)
 	_0adbcd()
 	sleep(1/4)
@@ -711,7 +711,7 @@ map.touch[12]=||do
 end
 
 map.touch[13]=||do
-	if mapFlagGet(503) then return end
+	if eventFlagGet(503) then return end
 	setScreenLocked(true)
 	playSound(44)
 	_0adc1e()
@@ -719,7 +719,7 @@ map.touch[13]=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 5)
 	end}
-	mapFlagSet(503, true)
+	eventFlagSet(503, true)
 	playSound(25)
 	_0adc26()
 	sleep(1/4)
@@ -731,7 +731,7 @@ map.touch[13]=||do
 	setScreenLocked(false)
 end
 map.touch[14]=||do
-	if mapFlagGet(504) then return end
+	if eventFlagGet(504) then return end
 	setScreenLocked(true)
 	playSound(44)
 	_0adc5e()
@@ -740,7 +740,7 @@ map.touch[14]=||do
 		objMove(objIndex, 2, 8)
 		objMove(objIndex, 2, 3)
 	end}
-	mapFlagSet(504, true)
+	eventFlagSet(504, true)
 	playSound(25)
 	_0adc66()
 	objScript{objIndex=48, block=true, cb=|objIndex|do
@@ -750,7 +750,7 @@ map.touch[14]=||do
 	setScreenLocked(false)
 end
 map.touch[15]=||do
-	if mapFlagGet(505) then return end
+	if eventFlagGet(505) then return end
 	setScreenLocked(true)
 	playSound(44)
 	_0adcc1()
@@ -759,7 +759,7 @@ map.touch[15]=||do
 		objMoveDiag(objIndex, 5)
 		objMoveDiag(objIndex, 5)
 	end}
-	mapFlagSet(505, true)
+	eventFlagSet(505, true)
 	playSound(25)
 	_0adcc8()
 	sleep(10/60)
@@ -776,8 +776,8 @@ map.touch[15]=||do
 	setScreenLocked(false)
 end
 map.touch[16]=||do
-	if mapFlagGet(507) then return end
-	mapFlagSet(507, true)
+	if eventFlagGet(507) then return end
+	eventFlagSet(507, true)
 	playSound(25)
 	_0add14()
 end
@@ -802,12 +802,12 @@ map.touch[22]=||do
 		objEnableAnimation(objIndex)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(437, true)
+	eventFlagSet(437, true)
 end
 
 map.npc[11]=||do
 	MoveToFaceDownAtNPC()
-	if mapFlagGet(42) then
+	if eventFlagGet(42) then
 		dialog"[SHADOW]: We meet again."
 	else
 		objScript{objIndex=27, block=true, cb=|objIndex|do
@@ -842,14 +842,14 @@ map.npc[11]=||do
 	deleteObj(27)
 	charSetParty(3, 1)
 	createObj(3)
-	mapFlagSet(755, true)
+	eventFlagSet(755, true)
 	sortObjects()
 	objScript{objIndex=3, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 10, 16)
 	end}
 	objSetSolid(49, true)
-	mapFlagSet(862, false)
-	mapFlagSet(42, true)
+	eventFlagSet(862, false)
+	eventFlagSet(42, true)
 	updateParty()
 
 end
@@ -860,13 +860,13 @@ map.npc[0]=||do
 	objSetVisible(16, false)
 	deleteObj(16)
 	sortObjects()
-	mapFlagSet(863, false)
+	eventFlagSet(863, false)
 	fadeIn()
 	setCharSwitchFlags(0xde)
 	charSwitch{
 		{3, assert(_0ad9fc)},
 	}
-	mapFlagSet(862, false)
+	eventFlagSet(862, false)
 end
 
 map.touch[17]=||do
@@ -913,12 +913,12 @@ map.touch[18]=||do
 end
 
 map.touch[19]=||do
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(54)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(422) then
-		mapFlagSet(614, true)
-		if not mapFlagGet(295) then goto _0add31_2 end
+	if eventFlagGet(422) then
+		eventFlagSet(614, true)
+		if not eventFlagGet(295) then goto _0add31_2 end
 	end
 	createObj(6)
 	charSetParty(6, 1)
@@ -930,7 +930,7 @@ map.touch[19]=||do
 	objSetVisible(50, true)
 	objSetVisible(51, true)
 	objSetVisible(52, true)
-	if not mapFlagGet(614) then
+	if not eventFlagGet(614) then
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 60, 19)
 		end}
@@ -974,7 +974,7 @@ map.touch[19]=||do
 	objWaitFor(48)
 	sleep(1/2)
 	dialog("GESTAHL: Well, well…", {bottomOfScreen=true})
-	if not mapFlagGet(614) then
+	if not eventFlagGet(614) then
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 7)
 		end}
@@ -2134,7 +2134,7 @@ map.touch[19]=||do
 	dialog("[SHADOW]……\nGet outta here on the double!", {bottomOfScreen=true})
 	objUnequipAll(3)
 	playSong(31)
-	mapFlagSet(700, true)
+	eventFlagSet(700, true)
 	startTimer{duration=21600, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0ae414}
 	startTimer{duration=21300, timerIndex=2, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0a57b3}
 end
@@ -2146,58 +2146,58 @@ map.start=||do
 	objSetSolid(31, false)
 	objSetSolid(32, false)
 	objSetSolid(33, false)
-	if mapFlagGet(496) then
+	if eventFlagGet(496) then
 		_0adb2b()
 	end
-	if mapFlagGet(497) then
+	if eventFlagGet(497) then
 		_0adb46()
 		_0adb6b()
 	end
-	if mapFlagGet(498) then
+	if eventFlagGet(498) then
 		_0adb96()
 		_0adba3()
 	end
-	if mapFlagGet(501) then
+	if eventFlagGet(501) then
 		_0adbad()
 		_0adbbc()
 	end
-	if mapFlagGet(502) then
+	if eventFlagGet(502) then
 		_0adbcd()
 		_0adbec()
 		_0adc05()
 	end
-	if mapFlagGet(503) then
+	if eventFlagGet(503) then
 		_0adc1e()
 		_0adc26()
 		_0adc42()
 	end
-	if mapFlagGet(504) then
+	if eventFlagGet(504) then
 		_0adc5e()
 		_0adc66()
 	end
-	if mapFlagGet(505) then
+	if eventFlagGet(505) then
 		_0adcc1()
 		_0adcc8()
 		_0adcde()
 		_0adcf4()
 		_0add04()
 	end
-	if mapFlagGet(507) then
+	if eventFlagGet(507) then
 		_0add14()
 	end
-	if mapFlagGet(862) then
-		if not mapFlagGet(42) then
+	if eventFlagGet(862) then
+		if not eventFlagGet(42) then
 			objScript{objIndex=27, block=true, cb=|objIndex|do
 				objAction(objIndex, 40, false)
 			end}
-			if not mapFlagGet(295) then goto _0af3b7_2 end
+			if not eventFlagGet(295) then goto _0af3b7_2 end
 		end
 		objScript{objIndex=27, block=true, cb=|objIndex|do
 			objAction(objIndex, 24, false)
 		end}
 ::_0af3b7_2::
 	end
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=31, cb=|objIndex|do
 		repeat
 			repeat

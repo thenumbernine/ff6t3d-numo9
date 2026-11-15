@@ -13,7 +13,7 @@ local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExc
 map.npc[0]=||do
 	setCharSwitchFlags(0xde)
 	dialog"[SABIN]: You…on a journey?\nI got separated from my friends. Say, can you tell me how to get to Narshe?"
-	if mapFlagGet(11) then
+	if eventFlagGet(11) then
 		--_0b0ab9
 		-- if you have already met shadow:
 		dialog"[SHADOW]: Imperial soldiers have built a base somewhere beyond the forest.[CLEAR][SABIN]: …Already!?\n[SHADOW]: They seem to have their sights set on Doma Castle.[CLEAR][SABIN]: So Doma's next, huh?\nI have to reach Narshe immediately![CLEAR][SHADOW]: Your only hope is through Doma.\nI'll show you the way.[CLEAR]Just know that I may take off at any time, if I feel like it."
@@ -53,7 +53,7 @@ map.npc[0]=||do
 		end}
 		_0ad015()
 		sleep(6/4)
-		mapFlagSet(11, true)
+		eventFlagSet(11, true)
 	end
 	dialog"Welcome a partner?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
@@ -61,13 +61,13 @@ map.npc[0]=||do
 			--_0b0aca
 			dialog"[SHADOW]: The Reaper is always just a step behind me…"
 			battleFlagSet(75, true)
-			mapFlagSet(739, true)
+			eventFlagSet(739, true)
 			charResetStats(3, 3)
 			createObj(3)
 			charSetParty(3, 1)
 			sortObjects()
 			objSetFullHPMP(3)
-			mapFlagSet(755, true)
+			eventFlagSet(755, true)
 			objStatusAnd(3, 0x0000)
 			objStatusOr(3, 0x4000)
 			objIncHP(3, math.huge)
@@ -80,12 +80,12 @@ map.npc[0]=||do
 			end}
 			PartyHideAllExceptLeaderAndGiveUserControl()
 			setUserControl(false)
-			mapFlagSet(1062, false)
-			mapFlagSet(1063, false)
+			eventFlagSet(1062, false)
+			eventFlagSet(1063, false)
 			objSetVisible(16, false)
 			objSetVisible(17, false)
 			updateParty()
-			mapFlagSet(354, true)
+			eventFlagSet(354, true)
 			fadeIn()
 		end,
 		||do
@@ -99,7 +99,7 @@ map.npc[0]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(433) then
+	if eventFlagGet(433) then
 		--_0b0b2a
 		playSound(151)
 		objScript{objIndex=49, cb=|objIndex|do
@@ -133,8 +133,8 @@ map.npc[1]=||do
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
-	if not mapFlagGet(164) or mapFlagGet(374) then
+	if eventFlagGet(438) then return end
+	if not eventFlagGet(164) or eventFlagGet(374) then
 		--_0b0b51
 		objSetSolid(18, true)
 		objScript{objIndex=18, cb=|objIndex|do
@@ -162,7 +162,7 @@ map.start=||do
 	end
 	--_0b0b6b
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(419) or mapFlagGet(57) then
+	if eventFlagGet(419) or eventFlagGet(57) then
 		--_0b0b7b
 		playSong(43)
 	else
@@ -171,13 +171,13 @@ map.start=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(361) then
+	if eventFlagGet(361) then
 		--_0b0ba1
 		dialog"MERCHANT: Welcome!\nNeed anything?\n[PROMPT] What have you?\n[PROMPT] No thanks."
 	else
-		mapFlagSet(361, true)
+		eventFlagSet(361, true)
 		setCharSwitchFlags(0xe2)
-		if not mapFlagGet(419) then
+		if not eventFlagGet(419) then
 			dialog"Who're you?"
 		end
 		dialog"MERCHANT: Howdy. I own the dry goods business out here!"

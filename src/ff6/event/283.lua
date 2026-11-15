@@ -53,7 +53,7 @@ map.touch[0]=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(634) then return end
+	if eventFlagGet(634) then return end
 	MoveToFaceUpAtNPC()
 	dialog"What's with this carving?\nLooks like bone.[CLEAR]Something…in that eye.\n… [PAUSE]Magicite?!"
 	sleep(1/2)
@@ -148,8 +148,8 @@ map.npc[0]=||do
 			end}
 			fadeIn()
 			waitForFade()
-			mapFlagSet(634, true)
-			mapFlagSet(1627, true)
+			eventFlagSet(634, true)
+			eventFlagSet(1627, true)
 			giveEsper(58)
 			setUserControl(true)
 		end,
@@ -159,7 +159,7 @@ end
 
 map.npc[1]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(426) then
+	if not eventFlagGet(426) then
 		--_0cd88e
 		dialog"Ooh…"
 		objScript{objIndex=17, block=true, cb=|objIndex|do
@@ -171,8 +171,8 @@ map.npc[1]=||do
 	createObj(13)
 	objSetSprite(13, 13)
 	objSetPal(13, 5)
-	mapFlagSet(749, true)
-	mapFlagSet(765, true)
+	eventFlagSet(749, true)
+	eventFlagSet(765, true)
 	sortObjects()
 	MoveToFaceUpAtNPC()
 	SetPartyForCharFlag()
@@ -227,7 +227,7 @@ map.npc[1]=||do
 		objSetDir(objIndex, 2)
 	end}
 	sleep(1/2)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	objSetVisible(49, false)
 	objSetVisible(50, false)
 	objSetVisible(51, false)
@@ -260,7 +260,7 @@ map.npc[1]=||do
 	fadeIn()
 	waitForFade()
 	_0ad015()
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}
@@ -319,14 +319,14 @@ map.npc[1]=||do
 	end}
 	objSetVisible(17, false)
 	sortObjects()
-	mapFlagSet(1627, false)
-	mapFlagSet(126, true)
+	eventFlagSet(1627, false)
+	eventFlagSet(126, true)
 	setUserControl(true)
 end
 
 map.start=||do
-	if not mapFlagGet(634) then return end
-	if mapFlagGet(126) then return end
+	if not eventFlagGet(634) then return end
+	if eventFlagGet(126) then return end
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}

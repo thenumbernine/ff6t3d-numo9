@@ -11,8 +11,8 @@ local _0acfbd = commonEvents!._0acfbd
 
 -- also map94_touch5, map94_touch6, map94_touch7, map162_touch1,
 map.touch[1] = ||do
-	if mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	fadeOutSong(48)
 	sleep(1)
 	fadeOut(8)
@@ -25,7 +25,7 @@ map.touch[1] = ||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(182) then
+	if eventFlagGet(182) then
 		--_0c0b6c
 		dialog"I'll stay here.\nThis is my home."
 		return
@@ -48,7 +48,7 @@ map.npc[2]=||do
 			_0c9ad5()
 			playSound(141)
 			giveEsper(70)
-			mapFlagSet(182, true)
+			eventFlagSet(182, true)
 		end,
 		||do
 			dialog"Right."
@@ -57,23 +57,23 @@ map.npc[2]=||do
 			objSetVisible(17, false)
 			_0c9ad5()
 			giveItem(27)
-			mapFlagSet(182, true)
+			eventFlagSet(182, true)
 		end
 	)
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x20, 0x20}, useStartEvent=true}
 end
 
 map.start = require 'ff6.event.30'!.start
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0cd25f
 		openShopMenu(68)
-	elseif mapFlagGet(107) then
+	elseif eventFlagGet(107) then
 		--_0cd25c
 		openShopMenu(41)
 	else

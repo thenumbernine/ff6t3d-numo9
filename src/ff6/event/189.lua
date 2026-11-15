@@ -13,9 +13,9 @@ map.npc[7] = require 'ff6.event.237'.npc![7]
 map.npc[8] = require 'ff6.event.7'.npc![21]
 
 map.start=||do
-	if mapFlagGet(496) then
+	if eventFlagGet(496) then
 		playSong(13)
-	elseif mapFlagGet(215) then
+	elseif eventFlagGet(215) then
 		PlaySongKidsRunThroughTheCity()
 	else
 		playSong(52)
@@ -29,7 +29,7 @@ map.npc[0]=||do
 	pixelateScreen(4)
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(1664, true)
+	eventFlagSet(1664, true)
 	setMap{mapIndex=188, dir=0, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true, async=true}
 	playSong(0)
 	objSetVisible(49, false)
@@ -114,7 +114,7 @@ map.npc[0]=||do
 	sleep(6/4)
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(1664, false)
+	eventFlagSet(1664, false)
 	sleep(2)
 	setMap{mapIndex=189, dir=0, pos={0x16, 0x16}, noFadeIn=true, useStartEvent=true, async=true}
 	objSetVisible(49, true)
@@ -125,7 +125,7 @@ map.npc[0]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(202) then
+	if eventFlagGet(202) then
 		dialog"But I refuse to give up![CLEAR]I'm going back to Narshe.\nThere's that frozen Esper…\nWith you guys along, we'll be able to wake that thing up!"
 	else
 		dialog"Narshe is filled with monsters. I don't have any place to go home to…"
@@ -139,7 +139,7 @@ map.npc[3]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(163) then
+	if eventFlagGet(163) then
 		dialog"Unless life begins to flourish again, it doesn't matter how beautifully we restore our village."
 	else
 		dialog"There's a real mean guy fighting at the colosseum. Seems he's looking for a weapon called the “Striker”…"

@@ -84,7 +84,7 @@ map.touch[9]=||do
 	end}
 end
 map.touch[3]=||do
-	if not mapFlagGet(151) then return end
+	if not eventFlagGet(151) then return end
 	playSound(169)
 	setMapLayer{layer=1, x=11, y=51, w=1, h=3, data={85, 1, 220}}
 	setMapLayer{layer=2, x=11, y=51, w=1, h=3, data={162, 222, 50}}
@@ -98,7 +98,7 @@ map.touch[3]=||do
 	_0b6a9f()
 end
 map.touch[4]=||do
-	if not mapFlagGet(151) then return end
+	if not eventFlagGet(151) then return end
 	playSound(169)
 	setMapLayer{layer=1, x=12, y=46, w=1, h=3, data={85, 1, 64}}
 	setMapLayer{layer=2, x=12, y=46, w=1, h=3, data={162, 222, 50}}
@@ -111,7 +111,7 @@ map.touch[4]=||do
 	_0b6a9f()
 end
 map.touch[5]=||do
-	if not mapFlagGet(151) then return end
+	if not eventFlagGet(151) then return end
 	playSound(169)
 	setMapLayer{layer=1, x=17, y=49, w=1, h=3, data={85, 1, 218}}
 	setMapLayer{layer=2, x=17, y=49, w=1, h=3, data={162, 222, 50}}
@@ -125,10 +125,10 @@ map.touch[5]=||do
 	_0b6a9f()
 end
 map.touch[0]=||do
-	if mapFlagGet(153) then return end
-	if mapFlagGet(379) then return end
+	if eventFlagGet(153) then return end
+	if eventFlagGet(379) then return end
 	setUserControl(true)
-	mapFlagSet(1313, true)
+	eventFlagSet(1313, true)
 	createObj(28)
 	sortObjects()
 	objSetVisible(28, true)
@@ -144,15 +144,15 @@ map.touch[0]=||do
 		objSetVisible(objIndex, false)
 	end}
 	objSetSolid(28, true)
-	mapFlagSet(379, true)
-	mapFlagSet(1313, false)
+	eventFlagSet(379, true)
+	eventFlagSet(1313, false)
 end
 
 map.touch[1]=||do
-	if mapFlagGet(153) then return end
-	if mapFlagGet(381) then return end
+	if eventFlagGet(153) then return end
+	if eventFlagGet(381) then return end
 	setUserControl(true)
-	mapFlagSet(1313, true)
+	eventFlagSet(1313, true)
 	createObj(28)
 	sortObjects()
 	objScript{objIndex=28, block=true, cb=|objIndex|do
@@ -175,8 +175,8 @@ map.touch[1]=||do
 		objSetVisible(objIndex, false)
 	end}
 	objSetSolid(28, true)
-	mapFlagSet(381, true)
-	mapFlagSet(1313, false)
+	eventFlagSet(381, true)
+	eventFlagSet(1313, false)
 end
 map.start=||do
 	objScript{objIndex=18, cb=|objIndex|do
@@ -194,11 +194,11 @@ map.start=||do
 	end}
 end
 map.touch[6]=||do
-	if mapFlagGet(153) then return end
-	mapFlagSet(379, false)
-	mapFlagSet(380, false)
-	mapFlagSet(381, false)
-	mapFlagSet(388, false)
+	if eventFlagGet(153) then return end
+	eventFlagSet(379, false)
+	eventFlagSet(380, false)
+	eventFlagSet(381, false)
+	eventFlagSet(388, false)
 	setScreenLocked(true)
 	fadeOutSong(80)
 	objScript{objIndex=48, cb=|objIndex|do
@@ -215,7 +215,7 @@ map.touch[6]=||do
 	SetPartyForCharFlag()
 	partySetChars(0, 1, 7, 8)
 	sortObjects()
-	mapFlagSet(1527, true)
+	eventFlagSet(1527, true)
 	PartySetNotSolid()
 	objScript{objIndex=1, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -1257,7 +1257,7 @@ map.touch[6]=||do
 		objSetDir(objIndex, 3)
 	end}
 	dialog("[LOCKE]: Let's go to Thamasa and talk with General Leo.\n[TERRA]: Right!", {bottomOfScreen=true})
-	mapFlagSet(153, true)
+	eventFlagSet(153, true)
 	fadeOut(2)
 	waitForFade()
 	objScript{objIndex=7, cb=|objIndex|do
@@ -1284,9 +1284,9 @@ map.touch[6]=||do
 	PartySetNotSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	mapFlagSet(1311, true)
-	mapFlagSet(1307, false)
-	mapFlagSet(1527, false)
+	eventFlagSet(1311, true)
+	eventFlagSet(1307, false)
+	eventFlagSet(1527, false)
 	setScreenLocked(false)
 	setMap{mapIndex=341, dir=0, pos={0x18, 0x1b}, noFadeIn=true, async=true}
 	playSong(42)
@@ -1546,8 +1546,8 @@ map.touch[6]=||do
 			objAction(objIndex, 30, false)
 		end}
 	end
-	mapFlagSet(1309, true)
-	mapFlagSet(1527, true)
+	eventFlagSet(1309, true)
+	eventFlagSet(1527, true)
 	sleep(5/4)
 	playSound(205)
 	sleep(5/4)
@@ -2413,10 +2413,10 @@ map.touch[6]=||do
 			objAction(objIndex, 30, false)
 		end}
 	end
-	mapFlagSet(394, true)
-	mapFlagSet(1311, false)
-	mapFlagSet(1527, false)
-	mapFlagSet(1310, true)
+	eventFlagSet(394, true)
+	eventFlagSet(1311, false)
+	eventFlagSet(1527, false)
+	eventFlagSet(1310, true)
 	waitForFade()
 	sortObjects()
 	sleep(3/4)

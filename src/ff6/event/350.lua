@@ -9,11 +9,11 @@ local thamasaEvents = require 'ff6.event.thamasa'
 local IveNeverSeenYouBefore = thamasaEvents!.IveNeverSeenYouBefore
 
 map.touch[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=344, dir=2, pos={0x28, 0x20}, useStartEvent=true}
-	elseif mapFlagGet(156) then
+	elseif eventFlagGet(156) then
 		setMap{mapIndex=340, dir=2, pos={0x28, 0x20}, useStartEvent=true}
-	elseif mapFlagGet(153) then
+	elseif eventFlagGet(153) then
 		setMap{mapIndex=341, dir=2, pos={0x28, 0x20}, useStartEvent=true}
 	end
 end
@@ -24,9 +24,9 @@ map.start=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(75)
-	elseif not mapFlagGet(125) then
+	elseif not eventFlagGet(125) then
 		return IveNeverSeenYouBefore()
 	else
 		openShopMenu(45)

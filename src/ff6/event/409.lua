@@ -7,7 +7,7 @@ local map = {touch={}, npc={}}
 
 -- also map355_touch8
 map.touch[0]=map.touch[2]:=||do
-	if not mapFlagGet(432) then return end
+	if not eventFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objDisableAnimation(objIndex)
@@ -22,7 +22,7 @@ end
 
 -- also map355_touch9
 map.touch[1]=map.touch[3]:=||do
-	if not mapFlagGet(434) then return end
+	if not eventFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objDisableAnimation(objIndex)

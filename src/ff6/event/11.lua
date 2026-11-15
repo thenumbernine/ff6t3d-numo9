@@ -8,104 +8,104 @@ local map = {touch={}, npc={}}
 map.touch[0] = require 'ff6.event.airship'!.AirshipControls
 
 map.start=||do
-	mapFlagSet(904, false)
-	mapFlagSet(905, false)
-	mapFlagSet(907, false)
-	mapFlagSet(906, false)
-	mapFlagSet(908, false)
-	mapFlagSet(909, false)
-	mapFlagSet(910, false)
-	mapFlagSet(911, false)
-	mapFlagSet(912, false)
-	mapFlagSet(913, false)
-	mapFlagSet(914, false)
-	mapFlagSet(915, false)
-	mapFlagSet(916, false)
-	mapFlagSet(917, false)
-	if mapFlagGet(752) then
-		mapFlagSet(904, true)
+	eventFlagSet(904, false)
+	eventFlagSet(905, false)
+	eventFlagSet(907, false)
+	eventFlagSet(906, false)
+	eventFlagSet(908, false)
+	eventFlagSet(909, false)
+	eventFlagSet(910, false)
+	eventFlagSet(911, false)
+	eventFlagSet(912, false)
+	eventFlagSet(913, false)
+	eventFlagSet(914, false)
+	eventFlagSet(915, false)
+	eventFlagSet(916, false)
+	eventFlagSet(917, false)
+	if eventFlagGet(752) then
+		eventFlagSet(904, true)
 	end
-	if mapFlagGet(753) then
-		mapFlagSet(905, true)
+	if eventFlagGet(753) then
+		eventFlagSet(905, true)
 	end
-	if mapFlagGet(754) then
-		mapFlagSet(907, true)
+	if eventFlagGet(754) then
+		eventFlagSet(907, true)
 	end
-	if mapFlagGet(755) then
-		mapFlagSet(906, true)
+	if eventFlagGet(755) then
+		eventFlagSet(906, true)
 	end
-	if mapFlagGet(756) then
-		mapFlagSet(908, true)
+	if eventFlagGet(756) then
+		eventFlagSet(908, true)
 	end
-	if mapFlagGet(757) then
-		mapFlagSet(909, true)
+	if eventFlagGet(757) then
+		eventFlagSet(909, true)
 	end
-	if mapFlagGet(758) then
-		mapFlagSet(910, true)
+	if eventFlagGet(758) then
+		eventFlagSet(910, true)
 	end
-	if mapFlagGet(759) then
-		mapFlagSet(911, true)
+	if eventFlagGet(759) then
+		eventFlagSet(911, true)
 	end
-	if mapFlagGet(760) then
-		mapFlagSet(912, true)
+	if eventFlagGet(760) then
+		eventFlagSet(912, true)
 	end
-	if mapFlagGet(761) then
-		mapFlagSet(913, true)
+	if eventFlagGet(761) then
+		eventFlagSet(913, true)
 	end
-	if mapFlagGet(762) then
-		mapFlagSet(914, true)
+	if eventFlagGet(762) then
+		eventFlagSet(914, true)
 	end
-	if mapFlagGet(763) then
-		mapFlagSet(915, true)
+	if eventFlagGet(763) then
+		eventFlagSet(915, true)
 	end
-	if mapFlagGet(764) then
-		mapFlagSet(916, true)
+	if eventFlagGet(764) then
+		eventFlagSet(916, true)
 	end
-	if mapFlagGet(765) then
-		mapFlagSet(917, true)
+	if eventFlagGet(765) then
+		eventFlagSet(917, true)
 	end
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(416) then
-		mapFlagSet(904, false)
+	if eventFlagGet(416) then
+		eventFlagSet(904, false)
 	end
-	if mapFlagGet(417) then
-		mapFlagSet(905, false)
+	if eventFlagGet(417) then
+		eventFlagSet(905, false)
 	end
-	if mapFlagGet(418) then
-		mapFlagSet(907, false)
+	if eventFlagGet(418) then
+		eventFlagSet(907, false)
 	end
-	if mapFlagGet(419) then
-		mapFlagSet(906, false)
+	if eventFlagGet(419) then
+		eventFlagSet(906, false)
 	end
-	if mapFlagGet(420) then
-		mapFlagSet(908, false)
+	if eventFlagGet(420) then
+		eventFlagSet(908, false)
 	end
-	if mapFlagGet(421) then
-		mapFlagSet(909, false)
+	if eventFlagGet(421) then
+		eventFlagSet(909, false)
 	end
-	if mapFlagGet(422) then
-		mapFlagSet(910, false)
+	if eventFlagGet(422) then
+		eventFlagSet(910, false)
 	end
-	if mapFlagGet(423) then
-		mapFlagSet(911, false)
+	if eventFlagGet(423) then
+		eventFlagSet(911, false)
 	end
-	if mapFlagGet(424) then
-		mapFlagSet(912, false)
+	if eventFlagGet(424) then
+		eventFlagSet(912, false)
 	end
-	if mapFlagGet(425) then
-		mapFlagSet(913, false)
+	if eventFlagGet(425) then
+		eventFlagSet(913, false)
 	end
-	if mapFlagGet(426) then
-		mapFlagSet(914, false)
+	if eventFlagGet(426) then
+		eventFlagSet(914, false)
 	end
-	if mapFlagGet(427) then
-		mapFlagSet(915, false)
+	if eventFlagGet(427) then
+		eventFlagSet(915, false)
 	end
-	if mapFlagGet(428) then
-		mapFlagSet(916, false)
+	if eventFlagGet(428) then
+		eventFlagSet(916, false)
 	end
-	if mapFlagGet(429) then
-		mapFlagSet(917, false)
+	if eventFlagGet(429) then
+		eventFlagSet(917, false)
 	end
 end
 

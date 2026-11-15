@@ -15,15 +15,15 @@ local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 local GauMakeOver = require 'ff6.event.gau-dad'!.GauMakeOver
 
 map.start=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	playSong(43)
-	if not mapFlagGet(581) or mapFlagGet(583) then return end
+	if not eventFlagGet(581) or eventFlagGet(583) then return end
 	playSong(9)
 end
 
 map.touch[2]=||do
-	if mapFlagGet(432) then return end
-	if not mapFlagGet(164) then return end
+	if eventFlagGet(432) then return end
+	if not eventFlagGet(164) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -33,12 +33,12 @@ end
 -- only used by map.npc[0]
 local _0b67fe=||do
 	setCharSwitchFlags(0xe1)
-	if not mapFlagGet(417) then
-		if not mapFlagGet(598) then
-			if mapFlagGet(474) then
+	if not eventFlagGet(417) then
+		if not eventFlagGet(598) then
+			if eventFlagGet(474) then
 				dialog("AGED MAN: The repairman,\nat last![CLEAR]“Uh, no.\nI was wondering if you knew anything about Emperor Gestahl's map…”[CLEAR]AGED MAN: Map…?! [PAUSE]\nEveryone's askin' 'bout that map![CLEAR]Pardon?![CLEAR]AGED MAN: Little while ago, some guy wearin' a bandana asked for the map.\nSo I told him![CLEAR]W…where is it?", {bottomOfScreen=true})
 				dialog("AGED MAN: It's where the mountains form a star-shape![CLEAR]You should have just come out and asked me.\nNo need to be shy!", {bottomOfScreen=true})
-				mapFlagSet(598, true)
+				eventFlagSet(598, true)
 			end
 			--_0b6819
 			dialog("AGED MAN: Eh?\nSay, is everything fixed yet?", {bottomOfScreen=true})
@@ -54,25 +54,25 @@ local _0b67fe=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0b645b
-		if not mapFlagGet(432) then return end
-		if mapFlagGet(583) then
+		if not eventFlagGet(432) then return end
+		if eventFlagGet(583) then
 			return _0b67fe()
 		end
 		setCharSwitchFlags(0xde)
-		if not mapFlagGet(421) and not mapFlagGet(427) then
+		if not eventFlagGet(421) and not eventFlagGet(427) then
 			dialog"AGED MAN: Go, unless you're a repair person!"
 			sleep(1)
 			dialog"AGED MAN: Haven't seen any skilled repair people in ages…"
 		--_0b6478
-		elseif mapFlagGet(427) and not mapFlagGet(421) then
+		elseif eventFlagGet(427) and not eventFlagGet(421) then
 			dialog"AGED MAN: Go, unless you're a repair person!"
 			dialog"[GAU]: W…what…?"
 			dialog"AGED MAN: Haven't seen any skilled repair people in ages…"
 		--_0b648a
-		elseif mapFlagGet(421) and not mapFlagGet(427) then
-			if mapFlagGet(587) then
+		elseif eventFlagGet(421) and not eventFlagGet(427) then
+			if eventFlagGet(587) then
 				return _0b67fe()
 			end
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -159,7 +159,7 @@ map.npc[0]=||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				sleep(6/15)
 			end}
-			mapFlagSet(587, true)
+			eventFlagSet(587, true)
 			PartySetSolid()
 			PartyHideAllExceptLeaderAndGiveUserControl()
 		else
@@ -237,8 +237,8 @@ map.npc[0]=||do
 			sleep(1/2)
 			dialog"[SABIN]: Right!!\nLet's go tell your father the news![CLEAR]He needs to know you're his son!"
 			sleep(1)
-			mapFlagSet(581, true)
-			if not mapFlagGet(374) then
+			eventFlagSet(581, true)
+			if not eventFlagGet(374) then
 				return GauMakeOver()
 			end
 		end
@@ -248,37 +248,37 @@ map.npc[0]=||do
 			416,422,424,427,418,426,427,423
 		} do
 			setCharSwitchFlags(0xe2)
-			if mapFlagGet(flag) then
+			if eventFlagGet(flag) then
 				--_0b689c
 				dialog("AGED MAN: You've come to fix the door!?", {bottomOfScreen=true})
 				return
 			end
 		end
 
-		if mapFlagGet(496) then
+		if eventFlagGet(496) then
 			--_0b68d2
-			if not mapFlagGet(497) then
+			if not eventFlagGet(497) then
 				dialog"AGED MAN: Got it!"
 				dialog"AGED MAN: Lawnmower repairman, eh? Couldn't provide worse service! Grass's 25 feet high out back!"
-				mapFlagSet(497, true)
-				mapFlagSet(498, false)
+				eventFlagSet(497, true)
+				eventFlagSet(498, false)
 			--_0b68e3
-			elseif not mapFlagGet(498) then
+			elseif not eventFlagGet(498) then
 				dialog"AGED MAN: No more lip, repairman! Fix that stove, on the double!!!"
-				mapFlagSet(498, true)
-				mapFlagSet(499, false)
+				eventFlagSet(498, true)
+				eventFlagSet(499, false)
 			else
 				--_0b68f1
-				if mapFlagGet(499) then
+				if eventFlagGet(499) then
 					return map.npc[0]()
 				else
 					dialog"AGED MAN: Goodness! [PAUSE]\nThen you must be…"
 					dialog"AGED MAN: You're here to fix my bed! It's squeakin' like all git-out!"
-					mapFlagSet(499, true)
-					mapFlagSet(496, false)
+					eventFlagSet(499, true)
+					eventFlagSet(496, false)
 				end
 			end
-		elseif mapFlagGet(432) then
+		elseif eventFlagGet(432) then
 			--_0b68a0
 			dialog"AGED MAN: Hey!!?"
 			objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -309,8 +309,8 @@ map.npc[0]=||do
 				objSetDir(objIndex, 2)
 			end}
 			dialog"AGED MAN: There it is, on the wall. Ain't been tickin' for 1, 5, shucks, maybe even 10 years!"
-			mapFlagSet(496, true)
-			mapFlagSet(497, false)
+			eventFlagSet(496, true)
+			eventFlagSet(497, false)
 		else
 			dialog"AGED MAN: Hey!!?"
 			objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -334,19 +334,19 @@ map.npc[0]=||do
 				objSetDir(objIndex, 2)
 			end}
 			dialog"AGED MAN: There it is, on the wall. Ain't been tickin' for 1, 5, shucks, maybe even 10 years!"
-			mapFlagSet(496, true)
-			mapFlagSet(497, false)
+			eventFlagSet(496, true)
+			eventFlagSet(497, false)
 		end
 	end
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	setCharSwitchFlags(0xe2)
 
-	local ret = (not mapFlagGet(421) and not mapFlagGet(419))
-	or mapFlagGet(164)
-	or mapFlagGet(34)
+	local ret = (not eventFlagGet(421) and not eventFlagGet(419))
+	or eventFlagGet(164)
+	or eventFlagGet(34)
 
 	--_0b6902
 	playSound(247)
@@ -377,16 +377,16 @@ map.touch[0]=||do
 		objSetDir(objIndex, 0)
 	end}
 	dialog"AGED MAN: Child…?\nAin't no child 'round here!\nBolderdash![CLEAR]I'm ready for you to leave!\nGo on, git! I'm tossin' ya out onta the Veldt![CLEAR]???\nI'd rather take a stick in the eye than deal with that guy again…"
-	mapFlagSet(34, true)
+	eventFlagSet(34, true)
 	setMap{mapIndex=115, dir=2, pos={0x07, 0x07}, useStartEvent=true}
 end
 
 map.touch[1]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	dialog"Take a nap?\n[PROMPT] (Snooze)\n[PROMPT] (No thanks)"
 	return callForDialogResult(
 		||do
-			mapFlagSet(460, true)
+			eventFlagSet(460, true)
 			fadeOutSong(96)
 			fadeOut(8)
 			waitForFade()
@@ -408,7 +408,7 @@ map.touch[1]=||do
 			fadeInPrevSong(128)
 			fadeIn(8)
 			sleep(2)
-			mapFlagSet(460, false)
+			eventFlagSet(460, false)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 1)
 				objMove(objIndex, 1, 1)

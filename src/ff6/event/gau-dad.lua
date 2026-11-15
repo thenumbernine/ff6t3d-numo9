@@ -85,93 +85,93 @@ M.GauMakeOver=||do
 
 	--_0b62b3
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(416) then
+	if not eventFlagGet(416) then
 		createObj(18)
 		sortObjects()
 		objSetVisible(18, true)
 	end
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		createObj(19)
 		sortObjects()
 		objSetVisible(19, true)
 	end
-	if not mapFlagGet(418) then
+	if not eventFlagGet(418) then
 		createObj(20)
 		sortObjects()
 		objSetVisible(20, true)
 	end
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		createObj(21)
 		sortObjects()
 		objSetVisible(21, true)
 	end
-	if not mapFlagGet(420) then
+	if not eventFlagGet(420) then
 		createObj(22)
 		sortObjects()
 		objSetVisible(22, true)
 	end
-	if not mapFlagGet(422) then
+	if not eventFlagGet(422) then
 		createObj(23)
 		sortObjects()
 		objSetVisible(23, true)
 	end
-	if not mapFlagGet(423) then
+	if not eventFlagGet(423) then
 		createObj(24)
 		sortObjects()
 		objSetVisible(24, true)
 	end
-	if not mapFlagGet(424) then
+	if not eventFlagGet(424) then
 		createObj(25)
 		sortObjects()
 		objSetVisible(25, true)
 	end
-	if not mapFlagGet(425) then
+	if not eventFlagGet(425) then
 		createObj(26)
 		sortObjects()
 		objSetVisible(26, true)
 	end
 	setCharSwitchFlags(0xe1)
-	if not mapFlagGet(416) then
+	if not eventFlagGet(416) then
 		deleteObj(18)
 		sortObjects()
 		objSetVisible(18, false)
 	end
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		deleteObj(19)
 		sortObjects()
 		objSetVisible(19, false)
 	end
-	if not mapFlagGet(418) then
+	if not eventFlagGet(418) then
 		deleteObj(20)
 		sortObjects()
 		objSetVisible(20, false)
 	end
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		deleteObj(21)
 		sortObjects()
 		objSetVisible(21, false)
 	end
-	if not mapFlagGet(420) then
+	if not eventFlagGet(420) then
 		deleteObj(22)
 		sortObjects()
 		objSetVisible(22, false)
 	end
-	if not mapFlagGet(422) then
+	if not eventFlagGet(422) then
 		deleteObj(23)
 		sortObjects()
 		objSetVisible(23, false)
 	end
-	if not mapFlagGet(423) then
+	if not eventFlagGet(423) then
 		deleteObj(24)
 		sortObjects()
 		objSetVisible(24, false)
 	end
-	if not mapFlagGet(424) then
+	if not eventFlagGet(424) then
 		deleteObj(25)
 		sortObjects()
 		objSetVisible(25, false)
 	end
-	if not mapFlagGet(425) then
+	if not eventFlagGet(425) then
 		deleteObj(26)
 		sortObjects()
 		objSetVisible(26, false)
@@ -260,7 +260,7 @@ M.GauMakeOver=||do
 	dialog"[SABIN]: ……"
 	fadeOut()
 	waitForFade()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	_0b6288()
 
@@ -297,7 +297,7 @@ M.GauMakeOver=||do
 	partySetChars(11, 5, 255, 255)
 	_0b39b5()
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(417) and mapFlagGet(420) then
+	if eventFlagGet(417) and eventFlagGet(420) then
 		partySetChars(11, 5, 1, 4)
 	end
 	objScript{objIndex=52, cb=|objIndex|do
@@ -320,93 +320,93 @@ M.GauMakeOver=||do
 
 	--_0b637c
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(416) then
+	if not eventFlagGet(416) then
 		createObj(17)
 		sortObjects()
 		objSetVisible(17, true)
 	end
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		createObj(18)
 		sortObjects()
 		objSetVisible(18, true)
 	end
-	if not mapFlagGet(418) then
+	if not eventFlagGet(418) then
 		createObj(19)
 		sortObjects()
 		objSetVisible(19, true)
 	end
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		createObj(20)
 		sortObjects()
 		objSetVisible(20, true)
 	end
-	if not mapFlagGet(420) then
+	if not eventFlagGet(420) then
 		createObj(21)
 		sortObjects()
 		objSetVisible(21, true)
 	end
-	if not mapFlagGet(422) then
+	if not eventFlagGet(422) then
 		createObj(22)
 		sortObjects()
 		objSetVisible(22, true)
 	end
-	if not mapFlagGet(423) then
+	if not eventFlagGet(423) then
 		createObj(23)
 		sortObjects()
 		objSetVisible(23, true)
 	end
-	if not mapFlagGet(424) then
+	if not eventFlagGet(424) then
 		createObj(24)
 		sortObjects()
 		objSetVisible(24, true)
 	end
-	if not mapFlagGet(425) then
+	if not eventFlagGet(425) then
 		createObj(25)
 		sortObjects()
 		objSetVisible(25, true)
 	end
 	setCharSwitchFlags(0xe1)
-	if not mapFlagGet(416) then
+	if not eventFlagGet(416) then
 		deleteObj(17)
 		sortObjects()
 		objSetVisible(17, false)
 	end
-	if not mapFlagGet(417) then
+	if not eventFlagGet(417) then
 		deleteObj(18)
 		sortObjects()
 		objSetVisible(18, false)
 	end
-	if not mapFlagGet(418) then
+	if not eventFlagGet(418) then
 		deleteObj(19)
 		sortObjects()
 		objSetVisible(19, false)
 	end
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		deleteObj(20)
 		sortObjects()
 		objSetVisible(20, false)
 	end
-	if not mapFlagGet(420) then
+	if not eventFlagGet(420) then
 		deleteObj(21)
 		sortObjects()
 		objSetVisible(21, false)
 	end
-	if not mapFlagGet(422) then
+	if not eventFlagGet(422) then
 		deleteObj(22)
 		sortObjects()
 		objSetVisible(22, false)
 	end
-	if not mapFlagGet(423) then
+	if not eventFlagGet(423) then
 		deleteObj(23)
 		sortObjects()
 		objSetVisible(23, false)
 	end
-	if not mapFlagGet(424) then
+	if not eventFlagGet(424) then
 		deleteObj(24)
 		sortObjects()
 		objSetVisible(24, false)
 	end
-	if not mapFlagGet(425) then
+	if not eventFlagGet(425) then
 		deleteObj(25)
 		sortObjects()
 		objSetVisible(25, false)
@@ -420,7 +420,7 @@ M.GauMakeOver=||do
 	fadeIn()
 	waitForFade()
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		objScript{objIndex=17, cb=|objIndex|do
 			objAction(objIndex, 33, false)
 			sleep(2/15)
@@ -459,7 +459,7 @@ M.GauMakeOver=||do
 		sleep(1/2)
 	end
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(422) then
+	if eventFlagGet(422) then
 		objScript{objIndex=22, cb=|objIndex|do
 			objAction(objIndex, 33, false)
 			sleep(2/15)
@@ -504,9 +504,9 @@ M.GauMakeOver=||do
 		sleep(1/2)
 	end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(418) then
+	if not eventFlagGet(418) then
 		setCharSwitchFlags(0xe1)
-		if mapFlagGet(418) then
+		if eventFlagGet(418) then
 			objScript{objIndex=19, cb=|objIndex|do
 				objAction(objIndex, 9, false)
 				sleep(2/15)
@@ -554,9 +554,9 @@ M.GauMakeOver=||do
 	dialog"[SABIN]: This is it!\nMe go to funeral?\n[SABIN]: Perfect!\nFunctional yet sporty! Done![CLEAR]“I don't think…”"
 	sleep(3/4)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(425) then
+	if not eventFlagGet(425) then
 		setCharSwitchFlags(0xe1)
-		if mapFlagGet(425) then
+		if eventFlagGet(425) then
 			objScript{objIndex=25, cb=|objIndex|do
 				objAction(objIndex, 34, true)
 				sleep(3/15)
@@ -568,7 +568,7 @@ M.GauMakeOver=||do
 		end
 	end
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(417) and mapFlagGet(420) then
+	if eventFlagGet(417) and eventFlagGet(420) then
 		objSetVisible(26, false)
 		deleteObj(26)
 		sortObjects()
@@ -672,7 +672,7 @@ M.GauMakeOver=||do
 		objSetVisible(27, false)
 		deleteObj(27)
 		sortObjects()
-		if mapFlagGet(374) then
+		if eventFlagGet(374) then
 			--_0b6275
 			fadeOut()
 			waitForFade()
@@ -693,7 +693,7 @@ M.GauMakeOver=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	_0b6288()
 
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	setMap{mapIndex=131, dir=0, pos={0x07, 0x0c}, noFadeIn=true, async=true}
 	objSetSprite(11, 32)
 	SetPartyForCharFlag()
@@ -777,14 +777,14 @@ M.GauMakeOver=||do
 		objSetDir(objIndex, 2)
 	end}
 	setCharSwitchFlags(0xe1)
-	if not mapFlagGet(417) and not mapFlagGet(598) then
-		if mapFlagGet(474) then
-			mapFlagSet(598, true)
+	if not eventFlagGet(417) and not eventFlagGet(598) then
+		if eventFlagGet(474) then
+			eventFlagSet(598, true)
 			dialog("AGED MAN: The repairman,\nat last![CLEAR]“Uh, no.\nI was wondering if you knew anything about Emperor Gestahl's map…”[CLEAR]AGED MAN: Map…?! [PAUSE]\nEveryone's askin' 'bout that map![CLEAR]Pardon?![CLEAR]AGED MAN: Little while ago, some guy wearin' a bandana asked for the map.\nSo I told him![CLEAR]W…where is it?", {bottomOfScreen=true})
 			dialog("AGED MAN: It's where the mountains form a star-shape![CLEAR]You should have just come out and asked me.\nNo need to be shy!", {bottomOfScreen=true})
 			dialog("[SABIN]: Now, Sir… [PAUSE]\nAGED MAN: Oh! Yes!\nI'd like you to make those repairs on the double![CLEAR][SABIN]: Sir…\nYou…had a son, right?\nYou with me!?", {bottomOfScreen=true})
 		end
-		if not mapFlagGet(474) then
+		if not eventFlagGet(474) then
 			--_0b66a1
 			dialog("[SABIN]: Excuse me, Sir.\nAGED MAN: Who'n blazes 'r you? [PAUSE]\nOh! The repairman![CLEAR][SABIN]: Sir…\nYou…had a son, right?\nYou with me!?", {bottomOfScreen=true})
 		end
@@ -935,12 +935,12 @@ M.GauMakeOver=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 3)
 	end}
-	mapFlagSet(460, true)
-	mapFlagSet(1166, true)
+	eventFlagSet(460, true)
+	eventFlagSet(1166, true)
 	setMap{mapIndex=131, dir=2, pos={0x07, 0x07}}
 	PartySetSolid()
 	setUserControl(true)
-	mapFlagSet(583, true)
+	eventFlagSet(583, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 1)
 	end}
@@ -978,7 +978,7 @@ M.GauMakeOver=||do
 	dialog"[SABIN]: I…I'm sorry…"
 	sleep(1)
 	CountParty()
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		objScript{objIndex=50, cb=|objIndex|do
 			objAction(objIndex, 35, true)
 			sleep(12/15)
@@ -999,14 +999,14 @@ M.GauMakeOver=||do
 	sleep(2)
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(1166, false)
+	eventFlagSet(1166, false)
 	objSetSprite(11, 11)
 	createObj(11)
 	sortObjects()
 	charSetParty(11, 1)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(585, true)
-	mapFlagSet(460, false)
+	eventFlagSet(585, true)
+	eventFlagSet(460, false)
 	fadeOutSong(160)
 	waitForSPC(3)
 	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}, async=true}

@@ -16,9 +16,9 @@ local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 local NarsheOpenSecretCave = require 'ff6.event.narshe'!.NarsheOpenSecretCave
 
 local _0cb37f=||do
-	if not mapFlagGet(25) 	-- LeteRiver_firstBattle
-	or not mapFlagGet(31)	-- Narshe_BanonGuard
-	or mapFlagGet(33)	-- Narshe_BanonElder
+	if not eventFlagGet(25) 	-- LeteRiver_firstBattle
+	or not eventFlagGet(31)	-- Narshe_BanonGuard
+	or eventFlagGet(33)	-- Narshe_BanonElder
 	then return end
 
 	createObj(29)
@@ -121,14 +121,14 @@ map.npc[26]=||do
 		objMove(objIndex, 0, 3)
 	end}
 	objSetVisible(42, false)
-	mapFlagSet(1698, false)	-- Narshe_GuyOutsideTutorialHouse
+	eventFlagSet(1698, false)	-- Narshe_GuyOutsideTutorialHouse
 	setUserControl(true)
 end
 
 --_0c70ab:
 map.touch[9]=||do
-	if mapFlagGet(118)
-	or not mapFlagGet(107)	-- MagitekFactory_craneBattle
+	if eventFlagGet(118)
+	or not eventFlagGet(107)	-- MagitekFactory_craneBattle
 	then return end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -160,8 +160,8 @@ map.touch[9]=||do
 	end}
 	fadeOut(8)
 	waitForFade()
-	mapFlagSet(1614, true)	-- Narshe_EldersHouse_ArvisBanonElder
-	mapFlagSet(1538, false)	-- Narshe_ArvisHouse_ArvisBanon
+	eventFlagSet(1614, true)	-- Narshe_EldersHouse_ArvisBanonElder
+	eventFlagSet(1538, false)	-- Narshe_ArvisHouse_ArvisBanon
 	setMap{mapIndex=30, dir=0, pos={0x6e, 0x1a}, noFadeIn=true, useStartEvent=true, async=true}
 	fadeIn()
 	waitForFade()
@@ -175,7 +175,7 @@ map.touch[9]=||do
 	SetPartyForCharFlag()
 	setCharSwitchFlags(0xde)
 
-	if mapFlagGet(416) then	-- charSwitch_terra
+	if eventFlagGet(416) then	-- charSwitch_terra
 		partySetChars(0)
 		objScript{objIndex=50, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -196,7 +196,7 @@ map.touch[9]=||do
 			objMove(objIndex, 1, 1)
 			objSetDir(objIndex, 0)
 		end}
-		if mapFlagGet(559) then return end
+		if eventFlagGet(559) then return end
 	else
 		objScript{objIndex=50, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -257,7 +257,7 @@ map.touch[9]=||do
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
 
-	if not mapFlagGet(416) then	-- charSwitch_terra
+	if not eventFlagGet(416) then	-- charSwitch_terra
 		createObj(0)
 		sortObjects()
 		objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -292,7 +292,7 @@ map.touch[9]=||do
 			objSetDir(objIndex, 2)
 		end}
 		dialog("[TERRA]!?", {bottomOfScreen=true})
-		if not mapFlagGet(559) then goto _0c71c9 end
+		if not eventFlagGet(559) then goto _0c71c9 end
 	end
 
 	objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -341,7 +341,7 @@ map.touch[9]=||do
 	sleep(1)
 	setCharSwitchFlags(0xde)
 
-	if not mapFlagGet(416) then	-- charSwitch_terra
+	if not eventFlagGet(416) then	-- charSwitch_terra
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 0)
 		end}
@@ -377,7 +377,7 @@ map.touch[9]=||do
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
 
-	if not mapFlagGet(416) then	-- charSwitch_terra
+	if not eventFlagGet(416) then	-- charSwitch_terra
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetDir(objIndex, 1)
 		end}
@@ -417,9 +417,9 @@ map.touch[9]=||do
 	sleep(6/4)
 	fadeOut(2)
 	waitForFade()
-	mapFlagSet(1614, true)	-- Narshe_EldersHouse_ArvisBanonElder
+	eventFlagSet(1614, true)	-- Narshe_EldersHouse_ArvisBanonElder
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(416) then	-- charSwitch_terra
+	if not eventFlagGet(416) then	-- charSwitch_terra
 		objSetVisible(0, false)
 		deleteObj(0)
 		sortObjects()
@@ -457,51 +457,51 @@ map.touch[9]=||do
 	end}
 	fadeIn()
 	waitForFade()
-	mapFlagSet(118, true)
-	mapFlagSet(1118, false)
-	mapFlagSet(1119, false)
-	mapFlagSet(1120, false)
-	mapFlagSet(1121, false)
-	mapFlagSet(1122, false)
-	mapFlagSet(1123, false)
-	mapFlagSet(1124, false)
-	mapFlagSet(1125, false)
-	mapFlagSet(1126, false)
-	mapFlagSet(1127, false)
+	eventFlagSet(118, true)
+	eventFlagSet(1118, false)
+	eventFlagSet(1119, false)
+	eventFlagSet(1120, false)
+	eventFlagSet(1121, false)
+	eventFlagSet(1122, false)
+	eventFlagSet(1123, false)
+	eventFlagSet(1124, false)
+	eventFlagSet(1125, false)
+	eventFlagSet(1126, false)
+	eventFlagSet(1127, false)
 	setScreenLocked(false)
 	setUserControl(true)
 end
 
 --_0c7083:
 map.touch[8]=||do
-	if mapFlagGet(118)
-	or not mapFlagGet(107)	-- MagitekFactory_craneBattle
+	if eventFlagGet(118)
+	or not eventFlagGet(107)	-- MagitekFactory_craneBattle
 	then return end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then map.touch[9]() end
+	if not eventFlagGet(559) then map.touch[9]() end
 end
 
 --_0c7097:
 map.touch[10]=||do
-	if mapFlagGet(118)
-	or not mapFlagGet(107)	-- MagitekFactory_craneBattle
+	if eventFlagGet(118)
+	or not eventFlagGet(107)	-- MagitekFactory_craneBattle
 	then return end
 
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then map.touch[9]() end
+	if not eventFlagGet(559) then map.touch[9]() end
 end
 
 --_0ca279:
 map.touch[3]=||do
-	if mapFlagGet(72) then return end	-- FigaroCastle_gotEdgar
-	if mapFlagGet(301) then return end
+	if eventFlagGet(72) then return end	-- FigaroCastle_gotEdgar
+	if eventFlagGet(301) then return end
 	createObj(29)
 	createObj(30)
 	createObj(31)
@@ -564,15 +564,15 @@ map.touch[3]=||do
 	objSetVisible(32, false)
 	sortObjects()
 	objSetSolid(29, true)
-	mapFlagSet(301, true)
-	mapFlagSet(1542, false)	-- Narshe_ArvisHouseInside_LockedBackDoor
-	mapFlagSet(1672, false)	-- Narshe_ArvisHouse_LockedFrontDoor
+	eventFlagSet(301, true)
+	eventFlagSet(1542, false)	-- Narshe_ArvisHouseInside_LockedBackDoor
+	eventFlagSet(1672, false)	-- Narshe_ArvisHouse_LockedFrontDoor
 end
 
 --_0cb054:
 map.touch[0]=||do
-	if mapFlagGet(72) then return end	-- FigaroCastle_gotEdgar
-	if not mapFlagGet(3) then return end	-- intro_locke
+	if eventFlagGet(72) then return end	-- FigaroCastle_gotEdgar
+	if not eventFlagGet(3) then return end	-- intro_locke
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
@@ -582,8 +582,8 @@ end
 
 --_0cb06a:
 map.touch[2]=||do
-	if mapFlagGet(72) then return end	-- FigaroCastle_gotEdgar
-	if not mapFlagGet(3) then return end	-- intro_locke
+	if eventFlagGet(72) then return end	-- FigaroCastle_gotEdgar
+	if not eventFlagGet(3) then return end	-- intro_locke
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
@@ -593,8 +593,8 @@ end
 
 --_0cb07b:
 map.touch[1]=||do
-	if mapFlagGet(72) then return end	-- FigaroCastle_gotEdgar
-	if not mapFlagGet(3) then return end	-- intro_locke
+	if eventFlagGet(72) then return end	-- FigaroCastle_gotEdgar
+	if not eventFlagGet(3) then return end	-- intro_locke
 	setScreenLocked(true)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
@@ -643,7 +643,7 @@ map.touch[1]=||do
 	end}
 	sleep(3/4)
 
-	if not mapFlagGet(4) then	-- intro_edgar
+	if not eventFlagGet(4) then	-- intro_edgar
 		SetPartyForCharFlag()
 		objScript{objIndex=50, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -720,16 +720,16 @@ end
 
 --_0cb133:
 map.touch[4]=||do
-	if mapFlagGet(496)		-- localControl
-	or not mapFlagGet(436)	-- pressedA
-	or not mapFlagGet(432)	-- partyDirUp
-	or not mapFlagGet(32)	-- Narshe_SecretEntrance
+	if eventFlagGet(496)		-- localControl
+	or not eventFlagGet(436)	-- pressedA
+	or not eventFlagGet(432)	-- partyDirUp
+	or not eventFlagGet(32)	-- Narshe_SecretEntrance
 	then
 --_0cb154:
-		if not mapFlagGet(25) 	-- LeteRiver_firstBattle
-		or mapFlagGet(496)		-- localControl
-		or not mapFlagGet(436)	-- pressedA
-		or not mapFlagGet(432)	-- partyDirUp
+		if not eventFlagGet(25) 	-- LeteRiver_firstBattle
+		or eventFlagGet(496)		-- localControl
+		or not eventFlagGet(436)	-- pressedA
+		or not eventFlagGet(432)	-- partyDirUp
 		then return end
 
 		objScript{objIndex=4, block=true, cb=|objIndex|do
@@ -816,33 +816,33 @@ map.touch[4]=||do
 		PartyHideAllExceptLeaderAndGiveUserControl()
 		objSetSolid(0, true)
 		objSetSolid(14, true)
-		mapFlagSet(496, true)	-- localControl
-		mapFlagSet(32, true)	-- Narshe_SecretEntrance
-		mapFlagSet(1544, false)	-- Narshe_ArvisHouseOutside_LockedBackDoor
+		eventFlagSet(496, true)	-- localControl
+		eventFlagSet(32, true)	-- Narshe_SecretEntrance
+		eventFlagSet(1544, false)	-- Narshe_ArvisHouseOutside_LockedBackDoor
 
-	elseif mapFlagGet(118)
-	or not mapFlagGet(107)	-- MagitekFactory_craneBattle
+	elseif eventFlagGet(118)
+	or not eventFlagGet(107)	-- MagitekFactory_craneBattle
 	then
 --_0cb148:
 		NarsheOpenSecretCave()
 		shakeScreen(243)
 		playSound(187)
 		sleep(1/2)
-		mapFlagSet(496, true)	-- localControl
+		eventFlagSet(496, true)	-- localControl
 	end
 end
 
 --_0cb205:
 map.touch[5]=||do
-	if mapFlagGet(72) then return end	-- FigaroCastle_gotEdgar
+	if eventFlagGet(72) then return end	-- FigaroCastle_gotEdgar
 
-	if not mapFlagGet(25)	-- LeteRiver_firstBattle
-	or mapFlagGet(31)	-- Narshe_BanonGuard
+	if not eventFlagGet(25)	-- LeteRiver_firstBattle
+	or eventFlagGet(31)	-- Narshe_BanonGuard
 	then
 --_0cb35c:
-		if not mapFlagGet(25)	-- LeteRiver_firstBattle
-		or not mapFlagGet(31)	-- Narshe_BanonGuard
-		or mapFlagGet(33)	-- Narshe_BanonElder
+		if not eventFlagGet(25)	-- LeteRiver_firstBattle
+		or not eventFlagGet(31)	-- Narshe_BanonGuard
+		or eventFlagGet(33)	-- Narshe_BanonElder
 		then return end
 
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -863,15 +863,15 @@ end
 
 --_0cb21d:
 map.touch[7]=||do
-	if mapFlagGet(72) then return end	-- FigaroCastle_gotEdgar
+	if eventFlagGet(72) then return end	-- FigaroCastle_gotEdgar
 
-	if not mapFlagGet(25)	-- LeteRiver_firstBattle
-	or mapFlagGet(31)	-- Narshe_BanonGuard
+	if not eventFlagGet(25)	-- LeteRiver_firstBattle
+	or eventFlagGet(31)	-- Narshe_BanonGuard
 	then
 		--_0cb370:
-		if not mapFlagGet(25)	-- LeteRiver_firstBattle
-		or not mapFlagGet(31)	-- Narshe_BanonGuard
-		or mapFlagGet(33)		-- Narshe_BanonElder
+		if not eventFlagGet(25)	-- LeteRiver_firstBattle
+		or not eventFlagGet(31)	-- Narshe_BanonGuard
+		or eventFlagGet(33)		-- Narshe_BanonElder
 		then return end
 
 		objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -890,10 +890,10 @@ end
 
 --_0cb230:
 map.touch[6]=||do
-	if mapFlagGet(72) then return end	-- FigaroCastle_gotEdgar
+	if eventFlagGet(72) then return end	-- FigaroCastle_gotEdgar
 
-	if not mapFlagGet(25) -- LeteRiver_firstBattle
-	or mapFlagGet(31)	-- Narshe_BanonGuard
+	if not eventFlagGet(25) -- LeteRiver_firstBattle
+	or eventFlagGet(31)	-- Narshe_BanonGuard
 	then return _0cb37f() end
 
 	createObj(29)
@@ -1091,16 +1091,16 @@ map.touch[6]=||do
 	objSetSolid(0, true)
 	objSetSolid(4, true)
 	objSetSolid(14, true)
-	mapFlagSet(31, true)	-- Narshe_BanonGuard
+	eventFlagSet(31, true)	-- Narshe_BanonGuard
 end
 
 map.start=||do
-	if mapFlagGet(496) then	-- localControl
+	if eventFlagGet(496) then	-- localControl
 		setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}, refresh=true}
 		setMapLayer{layer=2, x=14, y=54, w=3, h=3, data={219, 219, 1, 219, 219, 219, 219, 251, 240}, refresh=true}
 	end
 
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 
 	objScript{objIndex=16, cb=|objIndex|do
 		while true do
@@ -1300,7 +1300,7 @@ end
 
 --_0cd207:
 map.npc[18]=||do
-	if mapFlagGet(118) then
+	if eventFlagGet(118) then
 --_0cd211:
 		dialog"Looks like war's a'comin'!"
 	else
@@ -1310,7 +1310,7 @@ end
 
 --_0cd215:
 map.npc[19]=||do
-	if mapFlagGet(118) then
+	if eventFlagGet(118) then
 		dialog"There's a sasquatch that lives inside the mine…or so I heard."
 	else
 		dialog"Figaro Castle can burrow under the desert, and take you to Kohlingen!"
@@ -1319,7 +1319,7 @@ end
 
 --_0cd223:
 map.npc[20]=||do
-	if mapFlagGet(118) then
+	if eventFlagGet(118) then
 		dialog"Lone Wolf, the infamous thief, has been sighted here.\nAre my treasures safe?"
 	else
 		dialog"The house to the far right contains the treasures I've collected! Take them, before the Empire does!"
@@ -1329,7 +1329,7 @@ end
 
 --_0cd231:
 map.npc[21]=||do
-	if mapFlagGet(118) then
+	if eventFlagGet(118) then
 		dialog"Weapon and Armor shops are selling some new stuff for the coming war."
 	else
 		dialog"A glowing form soared off toward Figaro Castle.\nIt seemed almost…human."
@@ -1338,7 +1338,7 @@ end
 
 --_0cd23f:
 map.npc[22]=||do
-	if mapFlagGet(118) then
+	if eventFlagGet(118) then
 		dialog"Can we harness the Esper's power? I think not…!"
 	else
 		dialog"Curse the day we dug up that Esper! That's what brought the Empire here!"
@@ -1348,20 +1348,20 @@ end
 --_0cd331:
 map.touch[11]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(419) then return end	-- charSwitch_shadow
-	if mapFlagGet(93) then return end
+	if not eventFlagGet(419) then return end	-- charSwitch_shadow
+	if eventFlagGet(93) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 2)
 	end}
-	if not mapFlagGet(559) then map.touch[12]() end
+	if not eventFlagGet(559) then map.touch[12]() end
 end
 
 --_0cd34a:
 map.touch[13]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(419) then return end	-- charSwitch_shadow
-	if mapFlagGet(93) then return end
+	if not eventFlagGet(419) then return end	-- charSwitch_shadow
+	if eventFlagGet(93) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 2)
@@ -1372,8 +1372,8 @@ end
 --_0cd35c:
 map.touch[12]=map.touch[14]:=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(419) then return end	-- charSwitch_shadow
-	if mapFlagGet(93) then return end
+	if not eventFlagGet(419) then return end	-- charSwitch_shadow
+	if eventFlagGet(93) then return end
 	updateParty()
 	SetPartyForCharFlag()
 	partySetChars(255, 3)
@@ -1428,7 +1428,7 @@ map.touch[12]=map.touch[14]:=||do
 	charSetParty(3, 0)
 	deleteObj(3)
 	sortObjects()
-	mapFlagSet(755, false)	-- charAvail_shadow
+	eventFlagSet(755, false)	-- charAvail_shadow
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	RestoreParty()
 	setScreenLocked(false)
@@ -1436,7 +1436,7 @@ end
 
 --_0cd424:
 map.touch[15]=||do
-	if not mapFlagGet(569) or mapFlagGet(570) then return end
+	if not eventFlagGet(569) or eventFlagGet(570) then return end
 	objSetSolid(41, false)
 	objScript{objIndex=41, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -1462,14 +1462,14 @@ map.touch[15]=||do
 	end}
 	objSetVisible(41, false)
 	sortObjects()
-	mapFlagSet(1599, false)	-- WoB_Narshe_LoneWolf
-	mapFlagSet(570, true)
+	eventFlagSet(1599, false)	-- WoB_Narshe_LoneWolf
+	eventFlagSet(570, true)
 	objSetSolid(41, true)
 end
 
 --_0cd456:
 map.touch[16]=map.touch[17]:=map.touch[18]:=||do
-	if not mapFlagGet(570) or mapFlagGet(571) then return end
+	if not eventFlagGet(570) or eventFlagGet(571) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -1496,7 +1496,7 @@ map.touch[16]=map.touch[17]:=map.touch[18]:=||do
 	end}
 	objSetVisible(41, false)
 	objSetSolid(41, true)
-	mapFlagSet(571, true)
+	eventFlagSet(571, true)
 	sortObjects()
 	setUserControl(true)
 end

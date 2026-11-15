@@ -15,7 +15,7 @@ local _0ac7fe = commonEvents!._0ac7fe
 map.start = commonEvents!._0b6a4c
 
 map.touch[1]=||do
-	if mapFlagGet(388) then return end
+	if eventFlagGet(388) then return end
 	changeMapPalette(14, 4)
 	map.start()
 	setUserControl(true)
@@ -41,8 +41,8 @@ map.touch[1]=||do
 	objSetVisible(17, false)
 	deleteObj(17)
 	sortObjects()
-	mapFlagSet(1349, false)
-	mapFlagSet(388, true)
+	eventFlagSet(1349, false)
+	eventFlagSet(388, true)
 	objSetSolid(16, true)
 end
 
@@ -51,7 +51,7 @@ map.touch[0]=||do
 	setMapLayer{layer=1, x=13, y=25, w=4, h=1, data={248, 249, 250, 251}, refresh=true}
 	setScreenLocked(true)
 	sleep(1/2)
-	mapFlagSet(391, false)
+	eventFlagSet(391, false)
 	playSound(186)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 4)
@@ -94,7 +94,7 @@ map.touch[0]=||do
 		objMove(objIndex, 2, 2)
 		objAction(objIndex, 10, false)
 	end}
-	mapFlagSet(1351, true)
+	eventFlagSet(1351, true)
 	createObj(17)
 	createObj(18)
 	sortObjects()
@@ -127,13 +127,13 @@ map.touch[0]=||do
 	sleep(3/4)
 	dialog("\nWe're inside…\n[PAUSE][CYAN]'s soul…", {hideBG=true,bottomOfScreen=true})
 	sleep(1)
-	mapFlagSet(1527, true)
+	eventFlagSet(1527, true)
 	createObj(16)
 	sortObjects()
 	_0b6a22()	-- common
 	deleteObj(16)
 	sortObjects()
-	mapFlagSet(1527, false)
+	eventFlagSet(1527, false)
 	sleep(1)
 	dialog("\nMy husband… [PAUSE][CYAN] continues to torture himself…[CLEAR]\nHe failed to defend Doma…\n[PAUSE]The world's slowly dying…\n[PAUSE]and then there's his family…", {hideBG=true,bottomOfScreen=true})
 	objScript{objIndex=18, block=true, cb=|objIndex|do
@@ -183,7 +183,7 @@ map.touch[0]=||do
 	objSetVisible(17, false)
 	objSetVisible(18, false)
 	pixelateScreen(13)
-	mapFlagSet(1352, true)
+	eventFlagSet(1352, true)
 	createObj(19)
 	sortObjects()
 	pixelateScreen(13)
@@ -191,7 +191,7 @@ map.touch[0]=||do
 	objSetVisible(19, true)
 	sleep(3/4)
 	dialog("\nPlease… [PAUSE]help [CYAN]…[CLEAR]\nPapa doesn't deserve this…!", {hideBG=true,bottomOfScreen=true})
-	mapFlagSet(1351, false)
+	eventFlagSet(1351, false)
 end
 
 return map

@@ -14,7 +14,7 @@ local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 local Return = commonEvents!.Return
 
 map.touch[0]=||do
-	if mapFlagGet(123) then
+	if eventFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x1e, 0x34}, useStartEvent=true}
 	else
 		setMap{mapIndex=242, dir=2, pos={0x1e, 0x34}, useStartEvent=true}
@@ -116,7 +116,7 @@ map.npc[2]=||do
 				end}
 				sleep(1/2)
 				takeGP(1000)
-				if not mapFlagGet(446) then
+				if not eventFlagGet(446) then
 					dialog"1000 GP stolen!"
 					sleep(1/2)
 				end

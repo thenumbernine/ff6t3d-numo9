@@ -7,7 +7,7 @@ local M = {}
 -- called from maps 198, 200, 201, 207, 209
 --_0b441d
 M.InitSong=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		playSong(55)	-- TheMagicHouse
 	else
 		playSong(42)	-- KidsRunThroughTheCity
@@ -16,7 +16,7 @@ end
 
 -- consolidated from a few matching functions
 M.InitSongIfNeeded=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	M.InitSong()
 end
 
@@ -30,33 +30,33 @@ end
 
 -- called from map207, map209
 M._0b46d7=||do
-	if mapFlagGet(601) then
+	if eventFlagGet(601) then
 		setMapLayer{layer=1, x=73, y=54, w=1, h=1, data={18}, refresh=true}
-		if not mapFlagGet(374) then goto _0b46e9_2 end
+		if not eventFlagGet(374) then goto _0b46e9_2 end
 	end
 --_0b46e9
-	mapFlagSet(1197, true)
+	eventFlagSet(1197, true)
 ::_0b46e9_2::
-	if mapFlagGet(602) then
+	if eventFlagGet(602) then
 		setMapLayer{layer=1, x=75, y=55, w=1, h=1, data={18}, refresh=true}
-		if not mapFlagGet(374) then goto _0b46fd_2 end
+		if not eventFlagGet(374) then goto _0b46fd_2 end
 	end
 --_0b46fd
-	mapFlagSet(1198, true)
+	eventFlagSet(1198, true)
 ::_0b46fd_2::
-	if mapFlagGet(603) then
+	if eventFlagGet(603) then
 		setMapLayer{layer=1, x=77, y=54, w=1, h=1, data={18}, refresh=true}
-		if not mapFlagGet(374) then goto _0b4711_2 end
+		if not eventFlagGet(374) then goto _0b4711_2 end
 	end
 --_0b4711
-	mapFlagSet(1199, true)
+	eventFlagSet(1199, true)
 ::_0b4711_2::
-	if mapFlagGet(604) then
+	if eventFlagGet(604) then
 		setMapLayer{layer=1, x=79, y=55, w=1, h=1, data={18}, refresh=true}
-		if not mapFlagGet(374) then goto _0b4725_2 end
+		if not eventFlagGet(374) then goto _0b4725_2 end
 	end
 --_0b4725
-	mapFlagSet(1200, true)
+	eventFlagSet(1200, true)
 ::_0b4725_2::
 	return
 end

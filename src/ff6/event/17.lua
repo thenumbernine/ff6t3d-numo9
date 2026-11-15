@@ -25,10 +25,10 @@ map.touch[1] = phoenixCaveEvents!.PhoenixCave
 
 --KefkasTower
 map.touch[0]:=||do
-	if mapFlagGet(41) then
+	if eventFlagGet(41) then
 		--_0a0198
 		dialog"Right.\nWe're going in!"
-		if mapFlagGet(295) then return end
+		if eventFlagGet(295) then return end
 	else
 		dialog"Right.\nWe're going in!"
 		setMap{mapIndex=1, dir=2, pos={0x89, 0xc6}, vehicle=1}
@@ -41,61 +41,61 @@ map.touch[0]:=||do
 		setScreenLocked(true)
 		_0ac90b()
 		_0ac9ed()
-		if mapFlagGet(752) then
+		if eventFlagGet(752) then
 			objScript{objIndex=0, cb=|objIndex|do
 				objSetPos(objIndex, 21, 7)
 				objSetDir(objIndex, 2)
 			end}
 		end
-		if mapFlagGet(753) then
+		if eventFlagGet(753) then
 			objScript{objIndex=1, cb=|objIndex|do
 				objSetPos(objIndex, 23, 9)
 				objSetDir(objIndex, 3)
 			end}
 		end
-		if mapFlagGet(754) then
+		if eventFlagGet(754) then
 			objScript{objIndex=2, cb=|objIndex|do
 				objSetPos(objIndex, 24, 7)
 				objSetDir(objIndex, 3)
 			end}
 		end
-		if mapFlagGet(755) then
+		if eventFlagGet(755) then
 			objScript{objIndex=3, cb=|objIndex|do
 				objSetPos(objIndex, 25, 9)
 				objSetDir(objIndex, 3)
 			end}
 		end
-		if mapFlagGet(756) then
+		if eventFlagGet(756) then
 			objScript{objIndex=4, cb=|objIndex|do
 				objSetPos(objIndex, 16, 8)
 				objSetDir(objIndex, 2)
 			end}
 		end
-		if mapFlagGet(757) then
+		if eventFlagGet(757) then
 			objScript{objIndex=5, cb=|objIndex|do
 				objSetPos(objIndex, 14, 6)
 				objSetDir(objIndex, 3)
 			end}
 		end
-		if mapFlagGet(758) then
+		if eventFlagGet(758) then
 			objScript{objIndex=6, cb=|objIndex|do
 				objSetPos(objIndex, 17, 8)
 				objSetDir(objIndex, 3)
 			end}
 		end
-		if mapFlagGet(759) then
+		if eventFlagGet(759) then
 			objScript{objIndex=7, cb=|objIndex|do
 				objSetPos(objIndex, 18, 9)
 				objSetDir(objIndex, 2)
 			end}
 		end
-		if mapFlagGet(760) then
+		if eventFlagGet(760) then
 			objScript{objIndex=8, cb=|objIndex|do
 				objSetPos(objIndex, 11, 7)
 				objSetDir(objIndex, 3)
 			end}
 		end
-		if mapFlagGet(761) then
+		if eventFlagGet(761) then
 			objScript{objIndex=9, cb=|objIndex|do
 				objSetPos(objIndex, 15, 8)
 				objAction(objIndex, 10, false)
@@ -195,7 +195,7 @@ map.touch[0]:=||do
 			objAction(objIndex, 35, true)
 		end}
 		dialog("[CELES]: What will happen to …\n[TERRA]…?", {bottomOfScreen=true})
-		if mapFlagGet(416) then
+		if eventFlagGet(416) then
 			objScript{objIndex=48, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 1, 2)
@@ -232,9 +232,9 @@ map.touch[0]:=||do
 	waitForFade()
 	partySetActive(1)
 	sortObjects()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setMap{mapIndex=334, zUpper=true, dir=3, pos={0x0b, 0x07}, noFadeIn=true, useStartEvent=true, async=true}
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	setScreenLocked(true)
 	objSetVisible(49, false)
 	partySetMap(2, 334)
@@ -338,13 +338,13 @@ map.touch[0]:=||do
 	updateParty()
 	setMap{mapIndex=334, zUpper=true, dir=3, pos={0x09, 0x10}, useStartEvent=true}
 	setScreenLocked(false)
-	if not mapFlagGet(41) then
+	if not eventFlagGet(41) then
 		dialog"The Statues are up ahead…"
 	end
 	dialog("   Divide into 3 groups.\n   Use the Y Button to switch\n   between them.", {hideBG=true,bottomOfScreen=true})
-	mapFlagSet(462, true)
-	mapFlagSet(702, true)
-	mapFlagSet(41, true)
+	eventFlagSet(462, true)
+	eventFlagSet(702, true)
+	eventFlagSet(41, true)
 end
 
 return map

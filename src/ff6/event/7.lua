@@ -20,10 +20,10 @@ local ChangePartyPrompt = airshipEvents!.ChangePartyPrompt
 -- only map7
 local _0b1edb=||do
 	CountParty()
-	if mapFlagGet(417) then return end
-	if not mapFlagGet(419) then
+	if eventFlagGet(417) then return end
+	if not eventFlagGet(419) then
 		setCharSwitchFlags(0xde)
-		if not mapFlagGet(420) then return end
+		if not eventFlagGet(420) then return end
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objMove(objIndex, 1, 1)
 			objMove(objIndex, 0, 1)
@@ -66,8 +66,8 @@ local _0b1edb=||do
 		return
 	end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(420) then return end
-	if not mapFlagGet(418) then
+	if not eventFlagGet(420) then return end
+	if not eventFlagGet(418) then
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objMove(objIndex, 1, 1)
 			objMove(objIndex, 0, 1)
@@ -151,60 +151,60 @@ local _0b1edb=||do
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 
 	--_0af493
-	mapFlagSet(1110, false)
+	eventFlagSet(1110, false)
 	deleteObj(16)
 	sortObjects()
 	objSetVisible(16, false)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(425) and not mapFlagGet(761) then
-		mapFlagSet(1110, true)
+	if not eventFlagGet(425) and not eventFlagGet(761) then
+		eventFlagSet(1110, true)
 		createObj(16)
 		sortObjects()
 		objSetVisible(16, true)
-		mapFlagSet(1152, false)
+		eventFlagSet(1152, false)
 	end
 
 	SetAirshipCharFlags()
 
 	--_0b2379
-	if mapFlagGet(125) and not mapFlagGet(157) then
-		mapFlagSet(582, false)
+	if eventFlagGet(125) and not eventFlagGet(157) then
+		eventFlagSet(582, false)
 		setCharSwitchFlags(0xde)
-		if not mapFlagGet(425) then
+		if not eventFlagGet(425) then
 			createObj(16)
 			objSetVisible(16, true)
 			objScript{objIndex=16, block=true, cb=|objIndex|do
 				objSetPos(objIndex, 56, 13)
 				changeLayerPriority(3)
 			end}
-			mapFlagSet(1152, false)
-			if not mapFlagGet(129) then
-				mapFlagSet(1138, true)
+			eventFlagSet(1152, false)
+			if not eventFlagGet(129) then
+				eventFlagSet(1138, true)
 			end
-			if mapFlagGet(129) then
+			if eventFlagGet(129) then
 				objScript{objIndex=16, block=true, cb=|objIndex|do
 					objSetPos(objIndex, 39, 12)
 					objSetDir(objIndex, 2)
 				end}
 			end
 			setCharSwitchFlags(0xde)
-			if not mapFlagGet(416) then
+			if not eventFlagGet(416) then
 				objScript{objIndex=16, block=true, cb=|objIndex|do
 					objSetPos(objIndex, 39, 12)
 					objSetDir(objIndex, 2)
 				end}
-				mapFlagSet(1138, false)
+				eventFlagSet(1138, false)
 			end
 		end
 		setCharSwitchFlags(0xde)
-		if mapFlagGet(425) then
-			mapFlagSet(1152, false)
-			mapFlagSet(1110, false)
+		if eventFlagGet(425) then
+			eventFlagSet(1152, false)
+			eventFlagSet(1110, false)
 		end
-		if mapFlagGet(157) then
+		if eventFlagGet(157) then
 			deleteObj(16)
 			deleteObj(31)
 			sortObjects()
@@ -214,7 +214,7 @@ map.start=||do
 	end
 
 	--_0af506
-	if mapFlagGet(122) and not mapFlagGet(157) then
+	if eventFlagGet(122) and not eventFlagGet(157) then
 		playSong(16)
 		setMapAnimationSpeed{tile=0, speed=0}
 		setMapAnimationSpeed{tile=1, speed=0}
@@ -232,45 +232,45 @@ map.start=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(582) then
-		if mapFlagGet(94) and not mapFlagGet(112) then
-			mapFlagSet(582, false)
+	if not eventFlagGet(582) then
+		if eventFlagGet(94) and not eventFlagGet(112) then
+			eventFlagSet(582, false)
 			setMap{mapIndex=511, dir=2, pos={0x00, 0x00}}
-			if not mapFlagGet(374) then return ReturnWorld() end
+			if not eventFlagGet(374) then return ReturnWorld() end
 		end
-		if mapFlagGet(119) and not mapFlagGet(157) then
-			mapFlagSet(582, false)
+		if eventFlagGet(119) and not eventFlagGet(157) then
+			eventFlagSet(582, false)
 			setMap{mapIndex=511, dir=2, pos={0x00, 0x00}}
-			if not mapFlagGet(374) then return ReturnWorld() end
+			if not eventFlagGet(374) then return ReturnWorld() end
 		end
-		if mapFlagGet(122) and not mapFlagGet(157) then
+		if eventFlagGet(122) and not eventFlagGet(157) then
 			spcInterrupt(0xff0081)
-			mapFlagSet(460, false)
-			mapFlagSet(582, false)
+			eventFlagSet(460, false)
+			eventFlagSet(582, false)
 			setMap{mapIndex=511, dir=2, pos={0x00, 0x00}}
 			endScript()
 			return
 		end
 	end
-	if not mapFlagGet(437) then
+	if not eventFlagGet(437) then
 		dialog("\nCan't open or shut during flight", {bottomOfScreen=true})
-		mapFlagSet(437, true)
+		eventFlagSet(437, true)
 	end
 end
 
 map.npc[0]=||do
-	if mapFlagGet(93) then
+	if eventFlagGet(93) then
 		--_0b1ffd
-		if not mapFlagGet(122) then
+		if not eventFlagGet(122) then
 			dialog"[SETZER]: What's going on?\nThe Empire's becoming paranoid!"
-		elseif not mapFlagGet(125) then
+		elseif not eventFlagGet(125) then
 			dialog"[SETZER]: I'll have to repair the air ship. Go scout around and let me know what's happening."
 		else
 			dialog"[SETZER]: Repairs aren't finished yet. You'd better take the boat from Albrook."
 		end
-	elseif not mapFlagGet(433) then
-		if not mapFlagGet(496) then
-			mapFlagSet(460, false)
+	elseif not eventFlagGet(433) then
+		if not eventFlagGet(496) then
+			eventFlagSet(460, false)
 			playSong(144)
 			objScript{objIndex=16, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 1)
@@ -278,21 +278,21 @@ map.npc[0]=||do
 				objSetDir(objIndex, 0)
 			end}
 			dialog"[SETZER]: Phew…\nThe Empire's made me a rich man."
-			mapFlagSet(496, true)
+			eventFlagSet(496, true)
 		end
 		return map.npc[1]()
 	end
 end
 
 map.npc[1]=||do
-	if mapFlagGet(435) then
+	if eventFlagGet(435) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 1, 1)
 			objMove(objIndex, 2, 2)
 		end}
 	end
-	if mapFlagGet(432) then
+	if eventFlagGet(432) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 2, 1)
@@ -310,7 +310,7 @@ map.npc[1]=||do
 
 	--_0b1e4d
 	CountParty()
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		objScript{objIndex=6, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 3, 2)
@@ -322,7 +322,7 @@ map.npc[1]=||do
 			objSetDir(objIndex, 0)
 		end}
 		sleep(1/2)
-	elseif not mapFlagGet(419) then
+	elseif not eventFlagGet(419) then
 		objScript{objIndex=6, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 3, 2)
@@ -334,7 +334,7 @@ map.npc[1]=||do
 			objSetDir(objIndex, 0)
 		end}
 		objScript{
-			objIndex=mapFlagGet(427) and 11 or 50,
+			objIndex=eventFlagGet(427) and 11 or 50,
 			cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 0, 1)
@@ -342,7 +342,7 @@ map.npc[1]=||do
 			end,
 		}
 		sleep(1/2)
-	elseif not mapFlagGet(427) then
+	elseif not eventFlagGet(427) then
 		objSetSolid(51, false)
 		objScript{objIndex=6, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -410,7 +410,7 @@ map.npc[1]=||do
 	dialog"[LOCKE]: The Empire's also totally rotten! It's using magic to enslave the world."
 	sleep(3/4)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(420) then
+	if eventFlagGet(420) then
 		objScript{objIndex=4, cb=|objIndex|do
 			objAction(objIndex, 34, false)
 			sleep(2/15)
@@ -419,7 +419,7 @@ map.npc[1]=||do
 		dialog"[EDGAR]: The Empire and my realm were allies…\nuntil recently."
 		sleep(1/4)
 	end
-	if mapFlagGet(421) then
+	if eventFlagGet(421) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objAction(objIndex, 34, false)
 			sleep(2/15)
@@ -428,7 +428,7 @@ map.npc[1]=||do
 		dialog"[SABIN]: The Empire'll end up owning you!"
 		sleep(1/4)
 	end
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		objScript{objIndex=2, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, false)
 		end}
@@ -452,7 +452,7 @@ map.npc[1]=||do
 		sleep(4/15)
 		objSetDir(objIndex, 2)
 	end}
-	if not mapFlagGet(421) then
+	if not eventFlagGet(421) then
 		for i=1,13 do
 			changeSpritePalette{func=4, color=3, intensity=3, 6, 6}
 		end
@@ -470,7 +470,7 @@ map.npc[1]=||do
 		objSetDir(objIndex, 3)
 	end}
 	dialog"[SETZER]: Enough![CLEAR]If you…\nIf [CELES] becomes my wife, I'll help. Otherwise…"
-	if not mapFlagGet(421) then
+	if not eventFlagGet(421) then
 		for i=1,13 do
 			changeSpritePalette{func=1, color=3, intensity=2, 6, 6}
 		end
@@ -529,7 +529,7 @@ map.npc[1]=||do
 	end}
 	sleep(1/2)
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		sleep(1/2)
 		objScript{objIndex=2, cb=|objIndex|do
 			objAction(objIndex, 34, false)
@@ -580,7 +580,7 @@ map.npc[1]=||do
 		sleep(6/15)
 		objSetDir(objIndex, 3)
 	end}
-	mapFlagSet(1111, true)
+	eventFlagSet(1111, true)
 	createObj(17)
 	objSetVisible(17, true)
 	sortObjects()
@@ -641,7 +641,7 @@ map.npc[1]=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"[SETZER]: How…unusual!\nA coin with identical sides…!"
-	if mapFlagGet(421) and mapFlagGet(420) then
+	if eventFlagGet(421) and eventFlagGet(420) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetDir(objIndex, 2)
 		end}
@@ -656,7 +656,7 @@ map.npc[1]=||do
 		objSetDir(objIndex, 2)
 	end}
 	dialog"[CELES]: I think you've been hustled, Mr. Gambler."
-	if mapFlagGet(421) and mapFlagGet(420) then
+	if eventFlagGet(421) and eventFlagGet(420) then
 		objScript{objIndex=5, cb=|objIndex|do
 			objSetDir(objIndex, 3)
 		end}
@@ -721,17 +721,17 @@ map.npc[1]=||do
 		objSetDir(objIndex, 1)
 	end}
 	dialog"My life is a chip in your pile! Ante up!"
-	mapFlagSet(93, true)
-	mapFlagSet(460, true)
+	eventFlagSet(93, true)
+	eventFlagSet(460, true)
 	sleep(1)
 	fadeOut(8)
 	waitForFade()
-	mapFlagSet(1111, false)
+	eventFlagSet(1111, false)
 	deleteObj(17)
 	fadeOutSong(192)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	mapFlagSet(1113, true)
+	eventFlagSet(1113, true)
 	setMap{mapIndex=6, dir=3, pos={0x17, 0x06}, noFadeIn=true, async=true}
 
 	--_0b22bb
@@ -841,22 +841,22 @@ map.npc[1]=||do
 	waitForFade()
 	objWaitFor(48)
 	fadeOutSong(64)
-	mapFlagSet(1113, false)
+	eventFlagSet(1113, false)
 	setScreenLocked(false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	sleep(6/4)
 	playSong(27)
-	mapFlagSet(94, true)	-- SouthernContinent_Landed
-	mapFlagSet(441, true)	-- airshipIsVisible
-	mapFlagSet(442, true)	-- airshipIsOnGround
-	mapFlagSet(582, false)
-	mapFlagSet(460, true)	-- songOverride
+	eventFlagSet(94, true)	-- SouthernContinent_Landed
+	eventFlagSet(441, true)	-- airshipIsVisible
+	eventFlagSet(442, true)	-- airshipIsOnGround
+	eventFlagSet(582, false)
+	eventFlagSet(460, true)	-- songOverride
 	setParentMap{mapIndex=0, dir=2, pos={137, 203}}
 	setMap{mapIndex=0, dir=2, pos={0x8c, 0xcb}, vehicle=1, async=true}
 	vehicleScript{cb=|objIndex|do
 		airshipSetPos(137, 202)
 		showVectorApproach()
-		mapFlagSet(460, false)
+		eventFlagSet(460, false)
 	end}
 	setMap{mapIndex=0, dir=2, pos={0x89, 0xcb}, async=true}
 	endScript()
@@ -901,10 +901,10 @@ map.npc[20]=||do
 end
 
 map.touch[0]=map.npc[4]:=||do
-	if not mapFlagGet(125) or mapFlagGet(157) or mapFlagGet(129) then return end
+	if not eventFlagGet(125) or eventFlagGet(157) or eventFlagGet(129) then return end
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(425) then return end
-	if not mapFlagGet(416) then return end
+	if eventFlagGet(425) then return end
+	if not eventFlagGet(416) then return end
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
@@ -1045,7 +1045,7 @@ map.touch[0]=map.npc[4]:=||do
 		objMove(objIndex, 2, 1)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(1138, false)
+	eventFlagSet(1138, false)
 	dialog("CID: But I could really make this thing hum…!", {bottomOfScreen=true})
 	objWaitFor(20)
 	deleteObj(20)
@@ -1127,15 +1127,15 @@ map.touch[0]=map.npc[4]:=||do
 	_0b0e1c()
 	updateParty()
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(1110, false)
-	mapFlagSet(130, true)
-	mapFlagSet(129, true)
-	mapFlagSet(582, false)
+	eventFlagSet(1110, false)
+	eventFlagSet(130, true)
+	eventFlagSet(129, true)
+	eventFlagSet(582, false)
 	setMap{mapIndex=7, dir=1, pos={0x2b, 0x39}, async=true}
 end
 
 map.npc[6]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[TERRA]: …the Espers…\nSomething happened…"
 	else
 		dialog"[TERRA]: I'm all right.\nI'm sure peace is within our grasp!"
@@ -1143,7 +1143,7 @@ map.npc[6]=||do
 	ChangePartyPrompt()
 end
 map.npc[7]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[LOCKE]: I'm sure the Espers were headed for Vector…"
 	else
 		dialog"[LOCKE]: I can't believe we played a major role in it all!"
@@ -1151,7 +1151,7 @@ map.npc[7]=||do
 	ChangePartyPrompt()
 end
 map.npc[8]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[CYAN]: I could feel the warrior spirits of those Espers!"
 	else
 		dialog"[CYAN]: The Empire deserves the worst!"
@@ -1159,7 +1159,7 @@ map.npc[8]=||do
 	ChangePartyPrompt()
 end -- return
 map.npc[9]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[SHADOW]: I think Kefka's out for General Leo's hide!"
 	else
 		dialog"[SHADOW]: ……\nWhy am I here.? [PAUSE]\nFor the money, I guess."
@@ -1167,7 +1167,7 @@ map.npc[9]=||do
 	ChangePartyPrompt()
 end -- return
 map.npc[10]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[EDGAR]: Somehow we need to tap in to the power of those Espers…"
 	else
 		dialog"[EDGAR]: We can't be smug. We must be thinking of our strategy."
@@ -1175,7 +1175,7 @@ map.npc[10]=||do
 	ChangePartyPrompt()
 end -- return
 map.npc[11]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[SABIN]: Let's see what's become of the Empire! Hurry!"
 	else
 		dialog"[SABIN]: Let me at the Empire!"
@@ -1183,7 +1183,7 @@ map.npc[11]=||do
 	ChangePartyPrompt()
 end -- return
 map.npc[12]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[CELES]: Kefka's sure to come up with another demented plan. We need to do something FAST!"
 	else
 		dialog"[CELES]: I was one of the Empire's generals, but I still know evil when I see it."
@@ -1191,7 +1191,7 @@ map.npc[12]=||do
 	ChangePartyPrompt()
 end -- return
 map.npc[13]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[STRAGO]: …I've never seen anyone so sleazy as Kefka."
 	else
 		dialog"[STRAGO]: In all my travels, and in all my years…"
@@ -1199,7 +1199,7 @@ map.npc[13]=||do
 	ChangePartyPrompt()
 end -- return
 map.npc[14]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[RELM]: I'm sure those Espers are all very kind!"
 	else
 		dialog"[RELM]: I know.\nLet me draw their portraits!"
@@ -1207,7 +1207,7 @@ map.npc[14]=||do
 	ChangePartyPrompt()
 end -- return
 map.npc[15]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[SETZER]: Urghh!\nFor the time being, I don't own the skies…"
 	else
 		dialog"[SETZER]: What's the most important thing in life?\nBeing free of obligations![CLEAR]Otherwise, you lose the ability to gamble."
@@ -1215,7 +1215,7 @@ map.npc[15]=||do
 	ChangePartyPrompt()
 end -- return
 map.npc[16]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[MOG]: …puuh…"
 	else
 		dialog"[MOG]: Kupoppo!!"
@@ -1223,7 +1223,7 @@ map.npc[16]=||do
 	ChangePartyPrompt()
 end -- return
 map.npc[17]=||do
-	if mapFlagGet(122) and not mapFlagGet(125) then
+	if eventFlagGet(122) and not eventFlagGet(125) then
 		dialog"[GAU]: …ooh…\n[GAU]…high place.\nNot good…don't like."
 	else
 		dialog"[GAU]: [GAU] become stronger on the Veldt."
@@ -1253,9 +1253,9 @@ map.npc[21]=||do
 				0,1,4,5,2,11,6,9,7,8,3,10, --12
 			} do
 				setCharSwitchFlags(0xe1)
-				if mapFlagGet(416+i) then
+				if eventFlagGet(416+i) then
 					setCharSwitchFlags(0xde)
-					if not mapFlagGet(416+i) then
+					if not eventFlagGet(416+i) then
 						objUnequipAll(i)
 					end
 				end
@@ -1264,9 +1264,9 @@ map.npc[21]=||do
 			-- weird that for the last one they 'return' early
 			-- ... which would skip the sleep(1/2) & setUserControl(true) ...
 			setCharSwitchFlags(0xe1)
-			if not mapFlagGet(428) then return end
+			if not eventFlagGet(428) then return end
 			setCharSwitchFlags(0xde)
-			if mapFlagGet(428) then return end
+			if eventFlagGet(428) then return end
 			objUnequipAll(12)
 
 			sleep(1/2)
@@ -1283,14 +1283,14 @@ map.npc[21]=||do
 				0,1,4,5,2,11,6,9,7,8,3,10, --12
 			} do
 				setCharSwitchFlags(0xe1)
-				if mapFlagGet(416+i) then
+				if eventFlagGet(416+i) then
 					objUnequipAll(i)
 				end
 			end
 
 			-- same as above for #12...
 			setCharSwitchFlags(0xe1)
-			if not mapFlagGet(428) then return end
+			if not eventFlagGet(428) then return end
 			objUnequipAll(12)
 			sleep(1/2)
 			setUserControl(true)

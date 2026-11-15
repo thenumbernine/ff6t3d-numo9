@@ -105,7 +105,7 @@ map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=138, background=63}
 	PostBattle()
 	objSetVisible(16, false)
-	mapFlagSet(1692, false)
+	eventFlagSet(1692, false)
 	fadeIn()
 	waitForFade()
 	_0c1f9f()
@@ -113,8 +113,8 @@ map.npc[0]=||do
 end
 
 map.touch[59]=||do
-	if (not mapFlagGet(433) or not mapFlagGet(724))
-	and (not mapFlagGet(433) or not mapFlagGet(725))
+	if (not eventFlagGet(433) or not eventFlagGet(724))
+	and (not eventFlagGet(433) or not eventFlagGet(725))
 	then
 		return
 	end
@@ -139,8 +139,8 @@ map.touch[59]=||do
 end
 
 map.touch[60]=||do
-	if (not mapFlagGet(435) or not mapFlagGet(724))
-	and (not mapFlagGet(435) or not mapFlagGet(725))
+	if (not eventFlagGet(435) or not eventFlagGet(724))
+	and (not eventFlagGet(435) or not eventFlagGet(725))
 	then
 		return
 	end
@@ -165,24 +165,24 @@ map.touch[60]=||do
 end
 
 map.touch[64]=||do
-	if not mapFlagGet(434) then return end
+	if not eventFlagGet(434) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 2, 3)
 	end}
 end
 map.touch[65]=||do
-	if not mapFlagGet(432) then return end
+	if not eventFlagGet(432) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 3)
 	end}
 end
 
 map.start=||do
-	if not mapFlagGet(720) then
+	if not eventFlagGet(720) then
 		for i=1,6 do
 			changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 		end
-		if not mapFlagGet(559) then goto _0c244f_2 end
+		if not eventFlagGet(559) then goto _0c244f_2 end
 	end
 	--_0c244f
 	objEnableCollisionEvent(16, true)
@@ -190,61 +190,61 @@ map.start=||do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 	end
 ::_0c244f_2::
-	if not (mapFlagGet(674) or mapFlagGet(678)) then
+	if not (eventFlagGet(674) or eventFlagGet(678)) then
 		_0c2523()
-		if not mapFlagGet(559) then goto _0c246e_2 end
+		if not eventFlagGet(559) then goto _0c246e_2 end
 	end
 	--_0c246e
 	_0c251b()
 ::_0c246e_2::
-	if not (mapFlagGet(675) or mapFlagGet(679)) then
+	if not (eventFlagGet(675) or eventFlagGet(679)) then
 		_0c2533()
-		if not mapFlagGet(559) then goto _0c2488_2 end
+		if not eventFlagGet(559) then goto _0c2488_2 end
 	end
 	--_0c2488
 	_0c252b()
 ::_0c2488_2::
-	if not mapFlagGet(676) then
+	if not eventFlagGet(676) then
 		_0c254d()
-		if not mapFlagGet(559) then goto _0c249c_2 end
+		if not eventFlagGet(559) then goto _0c249c_2 end
 	end
 	--_0c249c
 	_0c253b()
 ::_0c249c_2::
-	if mapFlagGet(677) then
+	if eventFlagGet(677) then
 		--_0c255f
 		setMapLayer{layer=1, x=24, y=46, w=1, h=2, data={110, 126}, refresh=true}
 		setMapLayer{layer=1, x=24, y=44, w=1, h=4, data={110, 126, 110, 110}, refresh=true}
 	end
-	if not mapFlagGet(681) then
+	if not eventFlagGet(681) then
 		_0c2596()
-		if not mapFlagGet(559) then goto _0c24ba_2 end
+		if not eventFlagGet(559) then goto _0c24ba_2 end
 	end
 	--_0c24ba
 	_0c25b2()
 ::_0c24ba_2::
-	if not mapFlagGet(721) then
+	if not eventFlagGet(721) then
 		_0c262e()
-		if not mapFlagGet(559) then goto _0c24ce_2 end
+		if not eventFlagGet(559) then goto _0c24ce_2 end
 	end
 	--_0c24ce
 	_0c264f()
 ::_0c24ce_2::
-	if not (mapFlagGet(722) or mapFlagGet(723)) then
+	if not (eventFlagGet(722) or eventFlagGet(723)) then
 		_0c268e()
-		if not mapFlagGet(559) then goto _0c24e8_2 end
+		if not eventFlagGet(559) then goto _0c24e8_2 end
 	end
 	--_0c24e8
 	_0c2670()
 ::_0c24e8_2::
-	if not (mapFlagGet(724) or mapFlagGet(725)) then
+	if not (eventFlagGet(724) or eventFlagGet(725)) then
 		_0c26b9()
-		if not mapFlagGet(559) then goto _0c2502_2 end
+		if not eventFlagGet(559) then goto _0c2502_2 end
 	end
 	--_0c2502
 	_0c26ac()
 ::_0c2502_2::
-	if mapFlagGet(720) then
+	if eventFlagGet(720) then
 		--_0c26c6
 		setMapLayer{layer=1, x=19, y=15, w=1, h=1, data={28}}
 		setMapLayer{layer=1, x=24, y=26, w=1, h=1, data={28}}
@@ -253,7 +253,7 @@ map.start=||do
 			changeBackgroundPalette{func=4, color=7, intensity=3, 5, 7}
 		end
 	end
-	if mapFlagGet(726) then
+	if eventFlagGet(726) then
 		_0c26db()
 	end
 end
@@ -261,19 +261,19 @@ end
 -- hmm not working for first party...
 map.touch[0]=||do
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(417)
-	or mapFlagGet(674)
+	if not eventFlagGet(417)
+	or eventFlagGet(674)
 	then
 		--_0c2717
 		setCharSwitchFlags(0xe4)
-		if not mapFlagGet(418)
-		or mapFlagGet(678)
+		if not eventFlagGet(418)
+		or eventFlagGet(678)
 		then
 			return
 		end
-		mapFlagSet(678, true)
+		eventFlagSet(678, true)
 	else
-		mapFlagSet(674, true)
+		eventFlagSet(674, true)
 	end
 	playSound(187)
 	_0c251b()
@@ -281,29 +281,29 @@ end
 
 map.touch[1]=map.touch[2]:=map.touch[3]:=||do
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(417) or not mapFlagGet(674) then
+	if not eventFlagGet(417) or not eventFlagGet(674) then
 		--_0c273b
 		setCharSwitchFlags(0xe4)
-		if not mapFlagGet(418) or not mapFlagGet(678) then return end
+		if not eventFlagGet(418) or not eventFlagGet(678) then return end
 		playSound(187)
 		_0c2523()
-		mapFlagSet(678, false)
+		eventFlagSet(678, false)
 	else
 		playSound(187)
 		_0c2523()
-		mapFlagSet(674, false)
+		eventFlagSet(674, false)
 	end
 end
 
 map.touch[4]=||do
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(417) or mapFlagGet(675) then
+	if not eventFlagGet(417) or eventFlagGet(675) then
 		--_0c275f
 		setCharSwitchFlags(0xe4)
-		if not mapFlagGet(418) or mapFlagGet(679) then return end
-		mapFlagSet(679, true)
+		if not eventFlagGet(418) or eventFlagGet(679) then return end
+		eventFlagSet(679, true)
 	else
-		mapFlagSet(675, true)
+		eventFlagSet(675, true)
 	end
 	playSound(187)
 	_0c252b()
@@ -311,46 +311,46 @@ end
 
 map.touch[5]=||do
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(417) or not mapFlagGet(675) then
+	if not eventFlagGet(417) or not eventFlagGet(675) then
 		--_0c2783
 		setCharSwitchFlags(0xe4)
-		if not mapFlagGet(418) or not mapFlagGet(679) then return end
+		if not eventFlagGet(418) or not eventFlagGet(679) then return end
 		playSound(187)
 		_0c2533()
-		mapFlagSet(679, false)
+		eventFlagSet(679, false)
 	else
 		playSound(187)
 		_0c2533()
-		mapFlagSet(675, false)
+		eventFlagSet(675, false)
 	end
 end
 map.touch[6]=||do
-	if mapFlagGet(676) then return end
-	mapFlagSet(676, true)
+	if eventFlagGet(676) then return end
+	eventFlagSet(676, true)
 	playSound(46)
 	_0c253b()
 end
 map.touch[7]=map.touch[8]:=map.touch[9]:=||do
-	if not mapFlagGet(676) then return end
-	mapFlagSet(676, false)
+	if not eventFlagGet(676) then return end
+	eventFlagSet(676, false)
 	playSound(46)
 	_0c254d()
 end
 map.touch[10]=map.touch[11]:=map.touch[12]:=map.touch[13]:=map.touch[14]:=map.touch[15]:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(676) then
+	if eventFlagGet(417) and not eventFlagGet(708) and not eventFlagGet(676) then
 		_0c27d7()
-		mapFlagSet(708, true)
+		eventFlagSet(708, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(418) or mapFlagGet(712) or mapFlagGet(676) then return end
+	if not eventFlagGet(418) or eventFlagGet(712) or eventFlagGet(676) then return end
 	_0c27d7()
-	mapFlagSet(712, true)
+	eventFlagSet(712, true)
 	setUserControl(true)
 end
 
 map.touch[16]=||do
-	if mapFlagGet(677) then return end
+	if eventFlagGet(677) then return end
 	shakeScreen(242)
 	playSound(169)
 	setMapLayer{layer=1, x=24, y=44, w=1, h=1, data={241}}
@@ -377,12 +377,12 @@ map.touch[16]=||do
 		changeLayerPriority(0)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	setUserControl(true)
 end
 map.touch[17]=||do
-	if mapFlagGet(677) then return end
-	mapFlagSet(677, true)
+	if eventFlagGet(677) then return end
+	eventFlagSet(677, true)
 	playSound(169)
 	setMapLayer{layer=1, x=24, y=46, w=1, h=2, data={110, 126}, refresh=true}
 	sleep(1/4)
@@ -392,119 +392,119 @@ map.touch[17]=||do
 end
 
 map.touch[26]=||do
-	if mapFlagGet(681) then return end
-	mapFlagSet(681, true)
+	if eventFlagGet(681) then return end
+	eventFlagSet(681, true)
 	playSound(46)
 	_0c25b2()
 end
 map.touch[27]=map.touch[28]:=map.touch[29]:=map.touch[30]:=||do
-	if not mapFlagGet(681) then return end
-	mapFlagSet(681, false)
+	if not eventFlagGet(681) then return end
+	eventFlagSet(681, false)
 	playSound(46)
 	_0c2596()
 end
 map.touch[18]=map.touch[19]:=map.touch[20]:=map.touch[21]:=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(681) then
+	if eventFlagGet(417) and not eventFlagGet(708) and not eventFlagGet(681) then
 		_0c27d7()
-		mapFlagSet(708, true)
+		eventFlagSet(708, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(418) or mapFlagGet(712) or mapFlagGet(681) then return end
+	if not eventFlagGet(418) or eventFlagGet(712) or eventFlagGet(681) then return end
 	_0c27d7()
-	mapFlagSet(712, true)
+	eventFlagSet(712, true)
 	setUserControl(true)
 end
 
 map.touch[31]=||do
-	if mapFlagGet(721) then return end
-	mapFlagSet(721, true)
+	if eventFlagGet(721) then return end
+	eventFlagSet(721, true)
 	playSound(46)
 	_0c264f()
 end
 map.touch[32]=map.touch[33]:=map.touch[34]:=map.touch[35]:=||do
-	if not mapFlagGet(721) then return end
-	mapFlagSet(721, false)
+	if not eventFlagGet(721) then return end
+	eventFlagSet(721, false)
 	playSound(46)
 	_0c262e()
 end
 map.touch[36]=map.touch[37]:=map.touch[38]:=map.touch[39]:=map.touch[40]:=map.touch[41]:=map.touch[42]:=map.touch[43]:=map.touch[44]:=map.touch[45]:=map.touch[46]:=map.touch[47]:=map.touch[48]:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) and not mapFlagGet(708) and not mapFlagGet(721) then
+	if eventFlagGet(417) and not eventFlagGet(708) and not eventFlagGet(721) then
 		_0c27d7()
-		mapFlagSet(708, true)
+		eventFlagSet(708, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(418) or mapFlagGet(712) or mapFlagGet(721) then return end
+	if not eventFlagGet(418) or eventFlagGet(712) or eventFlagGet(721) then return end
 	_0c27d7()
-	mapFlagSet(712, true)
+	eventFlagSet(712, true)
 	setUserControl(true)
 end
 map.touch[49]=||do
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(417) or mapFlagGet(722) then
+	if not eventFlagGet(417) or eventFlagGet(722) then
 		--_0c2999
 		setCharSwitchFlags(0xe4)
-		if not mapFlagGet(418) or mapFlagGet(723) then return end
-		mapFlagSet(723, true)
+		if not eventFlagGet(418) or eventFlagGet(723) then return end
+		eventFlagSet(723, true)
 		playSound(187)
 		_0c2670()
 	else
-		mapFlagSet(722, true)
+		eventFlagSet(722, true)
 		playSound(187)
 		_0c2670()
 	end
 end
 map.touch[50]=map.touch[51]:=map.touch[52]:=map.touch[53]:=||do
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(417) or not mapFlagGet(722) then
+	if not eventFlagGet(417) or not eventFlagGet(722) then
 		setCharSwitchFlags(0xe4)
-		if not mapFlagGet(418) or not mapFlagGet(723) then return end
+		if not eventFlagGet(418) or not eventFlagGet(723) then return end
 		playSound(187)
 		_0c268e()
-		mapFlagSet(723, false)
+		eventFlagSet(723, false)
 	else
 		playSound(187)
 		_0c268e()
-		mapFlagSet(722, false)
+		eventFlagSet(722, false)
 	end
 end
 map.touch[54]=||do
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(417) or mapFlagGet(724) then
+	if not eventFlagGet(417) or eventFlagGet(724) then
 		--_0c29e3
 		setCharSwitchFlags(0xe4)
-		if not mapFlagGet(418) or mapFlagGet(725) then return end
-		mapFlagSet(725, true)
-		mapFlagSet(682, true)
+		if not eventFlagGet(418) or eventFlagGet(725) then return end
+		eventFlagSet(725, true)
+		eventFlagSet(682, true)
 		playSound(187)
 		_0c26ac()
 	else
-		mapFlagSet(724, true)
-		mapFlagSet(682, true)
+		eventFlagSet(724, true)
+		eventFlagSet(682, true)
 		playSound(187)
 		_0c26ac()
 	end
 end
 map.touch[55]=map.touch[56]:=map.touch[57]:=||do
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(417) or not mapFlagGet(724) then
+	if not eventFlagGet(417) or not eventFlagGet(724) then
 		--_0c2a0b
 		setCharSwitchFlags(0xe4)
-		if not mapFlagGet(418) or not mapFlagGet(725) then return end
+		if not eventFlagGet(418) or not eventFlagGet(725) then return end
 		playSound(187)
 		_0c26b9()
-		mapFlagSet(725, false)
-		mapFlagSet(682, false)
+		eventFlagSet(725, false)
+		eventFlagSet(682, false)
 	else
 		playSound(187)
 		_0c26b9()
-		mapFlagSet(724, false)
-		mapFlagSet(682, false)
+		eventFlagSet(724, false)
+		eventFlagSet(682, false)
 	end
 end
 map.touch[58]=||do
-	if mapFlagGet(720) or not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if eventFlagGet(720) or not eventFlagGet(432) or not eventFlagGet(436) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 23, false)
 	end}
@@ -554,8 +554,8 @@ map.touch[58]=||do
 		sleep(8/60)
 	end
 	sleep(2)
-	mapFlagSet(720, true)
-	mapFlagSet(1692, true)
+	eventFlagSet(720, true)
+	eventFlagSet(1692, true)
 	setMap{mapIndex=315, dir=2, pos={0x13, 0x0a}, noFadeIn=true, useStartEvent=true}
 	objSetVisible(49, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -567,59 +567,59 @@ map.touch[58]=||do
 end
 map.touch[61]=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) and not mapFlagGet(709) then
-		mapFlagSet(709, true)
+	if eventFlagGet(417) and not eventFlagGet(709) then
+		eventFlagSet(709, true)
 		playSound(150)
-		if not mapFlagGet(559) then goto _0c2abf_2 end
+		if not eventFlagGet(559) then goto _0c2abf_2 end
 	end
 	--_0c2abf
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(418) or mapFlagGet(713) then return end
-	mapFlagSet(713, true)
+	if not eventFlagGet(418) or eventFlagGet(713) then return end
+	eventFlagSet(713, true)
 	playSound(150)
 ::_0c2abf_2::
-	if mapFlagGet(710) then
+	if eventFlagGet(710) then
 		_0c26db()
 		shakeScreen(242)
 		playSound(187)
-		mapFlagSet(726, true)
+		eventFlagSet(726, true)
 		setUserControl(true)
 	--_0c2ade
-	elseif not mapFlagGet(714) then
+	elseif not eventFlagGet(714) then
 		_0c26db()
 		shakeScreen(242)
 		playSound(187)
-		mapFlagSet(726, true)
+		eventFlagSet(726, true)
 		setUserControl(true)
 	end
 end
 
 map.touch[62]=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) and not mapFlagGet(710) then
-		mapFlagSet(710, true)
+	if eventFlagGet(417) and not eventFlagGet(710) then
+		eventFlagSet(710, true)
 		playSound(150)
-		if not mapFlagGet(559) then goto _0c2b03_2 end
+		if not eventFlagGet(559) then goto _0c2b03_2 end
 	end
 	--_0c2b03
 	setCharSwitchFlags(0xe4)
-	if not mapFlagGet(418) or mapFlagGet(714) then return end
-	mapFlagSet(714, true)
+	if not eventFlagGet(418) or eventFlagGet(714) then return end
+	eventFlagSet(714, true)
 	playSound(150)
 ::_0c2b03_2::
-	if mapFlagGet(709) then
+	if eventFlagGet(709) then
 		_0c26db()
 		shakeScreen(242)
 		playSound(187)
-		mapFlagSet(726, true)
+		eventFlagSet(726, true)
 		setUserControl(true)
 	else
 		--_0c2b22
-		if not mapFlagGet(713) then return end
+		if not eventFlagGet(713) then return end
 		_0c26db()
 		shakeScreen(242)
 		playSound(187)
-		mapFlagSet(726, true)
+		eventFlagSet(726, true)
 		setUserControl(true)
 	end
 end

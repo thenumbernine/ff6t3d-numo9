@@ -14,7 +14,7 @@ local _0ad995 = floatingContinentEvents!._0ad995
 map.touch[0] = commonEvents!.SavePoint
 
 map.touch[1]=||do
-	if mapFlagGet(437) then return end
+	if eventFlagGet(437) then return end
 	setScreenLocked(true)
 	playSound(48)
 	objScript{objIndex=49, block=true, cb=|objIndex|do

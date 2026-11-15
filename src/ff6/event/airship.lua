@@ -29,11 +29,11 @@ local ImperialAirForce = require 'ff6.event.floating-continent'!.ImperialAirForc
 M.BlackjackGround=||do	-- worldScript
 	--_0a0059
 
-	if mapFlagGet(157)			-- Thamasa_Completed
-	and not mapFlagGet(158)		-- FloatingIsland_CanAccess
+	if eventFlagGet(157)			-- Thamasa_Completed
+	and not eventFlagGet(158)		-- FloatingIsland_CanAccess
 	then
 		-- only tested in map3_start to hide the party leader
-		mapFlagSet(701, true)
+		eventFlagSet(701, true)
 		-- this seems to auto-run map3_touch1 aka "FloatingIslandCinematic", which does the jump onto floating island.
 		-- should 158 be set?
 		-- map3_touch1 sets it at the end (and skips this)
@@ -53,9 +53,9 @@ end
 M.AirshipDeck=||do	-- worldScript
 	--_0a0068
 
-	mapFlagSet(582, true)	-- 582 = on airship deck?
+	eventFlagSet(582, true)	-- 582 = on airship deck?
 
-	if mapFlagGet(164) then	-- inWoR
+	if eventFlagGet(164) then	-- inWoR
 		--_0a0078
 		--FalconDeck
 		setMap{mapIndex=11, setParentMap=true, dir=3, pos={0x10, 0x08}, useStartEvent=true}
@@ -74,7 +74,7 @@ local AirshipLiftOff=||do
 		objSetDir(objIndex, 3)
 	end}
 
-	mapFlagSet(582, false)	-- 582 = on airship deck?
+	eventFlagSet(582, false)	-- 582 = on airship deck?
 
 	-- here we are setting to vehicle and ending script
 	-- this is probably what actually sets us on the airship
@@ -99,7 +99,7 @@ end
 -- and maybe all map3 does too?
 --_0af579
 M.AirshipLiftOffPromptFloatingContinent=||do
-	if mapFlagGet(159) then		-- FloatingIsland_CannotAccess
+	if eventFlagGet(159) then		-- FloatingIsland_CannotAccess
 		return AirshipLiftOffPrompt()
 	end
 	dialog("[PROMPT] (Find the Floating Continent)\n[PROMPT] (Lift-off)\n[PROMPT] (Not just yet)", {bottomOfScreen=true})
@@ -112,7 +112,7 @@ M.AirshipLiftOffPromptFloatingContinent=||do
 			setMap{mapIndex=6, zUpper=true, dir=3, pos={0x0f, 0x06}, noFadeIn=true, async=true}
 			updateParty()
 			CountParty()
-			if mapFlagGet(418) then		-- partyCount == 3
+			if eventFlagGet(418) then		-- partyCount == 3
 				return ImperialAirForce()
 			end
 			fadeIn()
@@ -128,7 +128,7 @@ end
 --_0b4188
 local ClearAllBlackjackCharFlags=||do
 	for i=0,13 do
-		mapFlagSet(mapFlagIndex.blackjackFlags+i, false)
+		eventFlagSet(eventFlagIndex.blackjackFlags+i, false)
 	end
 end
 
@@ -136,62 +136,62 @@ end
 -- blackjack / falcon
 -- called by map3, map6, map7, map11
 M.SetAirshipCharFlags=||do
-	if not mapFlagGet(112) then	-- Esperville_done
+	if not eventFlagGet(112) then	-- Esperville_done
 		return ClearAllBlackjackCharFlags()
 	end
 
-	if mapFlagGet(125)		-- Vector_AfterBanquet
-	and not mapFlagGet(157)	-- Thamasa_Completed
-	and not mapFlagGet(374)	-- Airship_IdlePartyVisible
+	if eventFlagGet(125)		-- Vector_AfterBanquet
+	and not eventFlagGet(157)	-- Thamasa_Completed
+	and not eventFlagGet(374)	-- Airship_IdlePartyVisible
 	then
 		return ClearAllBlackjackCharFlags()
 	end
 
 	ClearAllBlackjackCharFlags()
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(416) then mapFlagSet(1143, true) end
-	if not mapFlagGet(417) then mapFlagSet(1144, true) end
-	if not mapFlagGet(418) then mapFlagSet(1145, true) end
-	if not mapFlagGet(419) then mapFlagSet(1146, true) end
-	if not mapFlagGet(420) then mapFlagSet(1147, true) end
-	if not mapFlagGet(421) then mapFlagSet(1148, true) end
-	if not mapFlagGet(422) then mapFlagSet(1149, true) end
-	if not mapFlagGet(423) then mapFlagSet(1150, true) end
-	if not mapFlagGet(424) then mapFlagSet(1151, true) end
-	if not mapFlagGet(425) then mapFlagSet(1152, true) end
-	if not mapFlagGet(426) then mapFlagSet(1153, true) end
-	if not mapFlagGet(427) then mapFlagSet(1154, true) end
-	if not mapFlagGet(428) then mapFlagSet(1155, true) end
-	if not mapFlagGet(429) then mapFlagSet(1156, true) end
+	if not eventFlagGet(416) then eventFlagSet(1143, true) end
+	if not eventFlagGet(417) then eventFlagSet(1144, true) end
+	if not eventFlagGet(418) then eventFlagSet(1145, true) end
+	if not eventFlagGet(419) then eventFlagSet(1146, true) end
+	if not eventFlagGet(420) then eventFlagSet(1147, true) end
+	if not eventFlagGet(421) then eventFlagSet(1148, true) end
+	if not eventFlagGet(422) then eventFlagSet(1149, true) end
+	if not eventFlagGet(423) then eventFlagSet(1150, true) end
+	if not eventFlagGet(424) then eventFlagSet(1151, true) end
+	if not eventFlagGet(425) then eventFlagSet(1152, true) end
+	if not eventFlagGet(426) then eventFlagSet(1153, true) end
+	if not eventFlagGet(427) then eventFlagSet(1154, true) end
+	if not eventFlagGet(428) then eventFlagSet(1155, true) end
+	if not eventFlagGet(429) then eventFlagSet(1156, true) end
 
 	setCharSwitchFlags(0xe1)
 	-- 416 = charSwitch_terra
-	if not mapFlagGet(416) then mapFlagSet(1143, false) end
+	if not eventFlagGet(416) then eventFlagSet(1143, false) end
 	-- 753 = charAvail_locke
-	if not mapFlagGet(753) then mapFlagSet(1144, false) end
-	if not mapFlagGet(418) then mapFlagSet(1145, false) end
-	if not mapFlagGet(419) then mapFlagSet(1146, false) end
-	if not mapFlagGet(420) then mapFlagSet(1147, false) end
-	if not mapFlagGet(421) then mapFlagSet(1148, false) end
-	if not mapFlagGet(422) then mapFlagSet(1149, false) end
-	if not mapFlagGet(423) then mapFlagSet(1150, false) end
-	if not mapFlagGet(424) then mapFlagSet(1151, false) end
-	if not mapFlagGet(425) then mapFlagSet(1152, false) end
-	if not mapFlagGet(426) then mapFlagSet(1153, false) end
-	if not mapFlagGet(427) then mapFlagSet(1154, false) end
-	if not mapFlagGet(428) then mapFlagSet(1155, false) end
-	if not mapFlagGet(429) then mapFlagSet(1156, false) end
+	if not eventFlagGet(753) then eventFlagSet(1144, false) end
+	if not eventFlagGet(418) then eventFlagSet(1145, false) end
+	if not eventFlagGet(419) then eventFlagSet(1146, false) end
+	if not eventFlagGet(420) then eventFlagSet(1147, false) end
+	if not eventFlagGet(421) then eventFlagSet(1148, false) end
+	if not eventFlagGet(422) then eventFlagSet(1149, false) end
+	if not eventFlagGet(423) then eventFlagSet(1150, false) end
+	if not eventFlagGet(424) then eventFlagSet(1151, false) end
+	if not eventFlagGet(425) then eventFlagSet(1152, false) end
+	if not eventFlagGet(426) then eventFlagSet(1153, false) end
+	if not eventFlagGet(427) then eventFlagSet(1154, false) end
+	if not eventFlagGet(428) then eventFlagSet(1155, false) end
+	if not eventFlagGet(429) then eventFlagSet(1156, false) end
 
-	if mapFlagGet(92)
-	and not mapFlagGet(106)	-- MagitekFactory_TrainRideEnd
+	if eventFlagGet(92)
+	and not eventFlagGet(106)	-- MagitekFactory_TrainRideEnd
 	then
-		mapFlagSet(1152, false)
+		eventFlagSet(1152, false)
 	end
 
-	if mapFlagGet(125)		-- Vector_AfterBanquet
-	and not mapFlagGet(157)	-- Thamasa_Completed
+	if eventFlagGet(125)		-- Vector_AfterBanquet
+	and not eventFlagGet(157)	-- Thamasa_Completed
 	then
-		mapFlagSet(1152, false)
+		eventFlagSet(1152, false)
 	end
 end
 
@@ -203,7 +203,7 @@ M.ChangePartyPrompt=||do
 	return callForDialogResult(
 		assert(Return),
 		||do
-			if mapFlagGet(164) then	-- inWoR
+			if eventFlagGet(164) then	-- inWoR
 				--_0a047d
 				_0acb9f()
 				setUserControl(false)
@@ -212,11 +212,11 @@ M.ChangePartyPrompt=||do
 				return
 			end
 			_0b0e1c()
-			if mapFlagGet(106) then	-- MagitekFactory_TrainRideEnd
+			if eventFlagGet(106) then	-- MagitekFactory_TrainRideEnd
 				_0acb9f()
 			end
 			--_0af5bc
-			if not mapFlagGet(106) then	-- MagitekFactory_TrainRideEnd
+			if not eventFlagGet(106) then	-- MagitekFactory_TrainRideEnd
 				--_0af601
 				RestorePartyHP()
 				_0af61a()
@@ -229,12 +229,12 @@ M.ChangePartyPrompt=||do
 			--_0af5c6
 			updateParty()
 			for i=0,13 do
-				mapFlagSet(mapFlagIndex.blackjackFlags+i, false)
+				eventFlagSet(eventFlagIndex.blackjackFlags+i, false)
 			end
-			if not mapFlagGet(582) then
+			if not eventFlagGet(582) then
 				setMap{mapIndex=7, dir=2, pos={0x0a, 0x1e}, noFadeIn=true, useStartEvent=true, async=true}
 			end
-			if mapFlagGet(582) then
+			if eventFlagGet(582) then
 				setMap{mapIndex=7, dir=0, pos={0x28, 0x10}, noFadeIn=true, useStartEvent=true, async=true}
 			end
 			playSound(44)
@@ -248,22 +248,22 @@ end
 --_0af532
 M.AirshipControls=||do
 
-	if not mapFlagGet(435)	-- partyDirLeft
-	or not mapFlagGet(436)	-- pressedA
+	if not eventFlagGet(435)	-- partyDirLeft
+	or not eventFlagGet(436)	-- pressedA
 	then return end
 
-	if mapFlagGet(122)		-- CaveToSealedGate_AirshipCrashed
-	and not mapFlagGet(157)	-- Thamasa_Completed
-	and not mapFlagGet(374)	-- Airship_IdlePartyVisible
+	if eventFlagGet(122)		-- CaveToSealedGate_AirshipCrashed
+	and not eventFlagGet(157)	-- Thamasa_Completed
+	and not eventFlagGet(374)	-- Airship_IdlePartyVisible
 	then return end
 
-	if not mapFlagGet(367) then return end	-- Airship_learnedControls
+	if not eventFlagGet(367) then return end	-- Airship_learnedControls
 
-	if mapFlagGet(158) then	-- FloatingIsland_CanAccess
+	if eventFlagGet(158) then	-- FloatingIsland_CanAccess
 		return M.AirshipLiftOffPromptFloatingContinent()
 	end
 
-	if mapFlagGet(368) then	-- Airship_ready
+	if eventFlagGet(368) then	-- Airship_ready
 		return AirshipLiftOffPrompt()
 	end
 
@@ -273,9 +273,9 @@ M.AirshipControls=||do
 		objSetDir(objIndex, 3)
 	end}
 
-	mapFlagSet(368, true)	-- Airship_ready
-	mapFlagSet(582, false)	-- on airship deck?
-	mapFlagSet(460, false)	-- songOverride
+	eventFlagSet(368, true)	-- Airship_ready
+	eventFlagSet(582, false)	-- on airship deck?
+	eventFlagSet(460, false)	-- songOverride
 
 	setMap{mapIndex=511, dir=2, pos={0x00, 0x00}, vehicle=1}
 	endScript()
@@ -292,14 +292,14 @@ local _0aa747=||do
 	objScript{objIndex=50, cb=|objIndex|do
 		objMoveDiag(objIndex, 3)
 	end}
-	if mapFlagGet(427) then		-- charSwitch_gau
+	if eventFlagGet(427) then		-- charSwitch_gau
 		objSetSolid(52, false)
 		objScript{objIndex=52, cb=|objIndex|do
 			objMove(objIndex, 2, 1)
 		end}
 	end
-	if not mapFlagGet(427)		-- charSwitch_gau
-	and mapFlagGet(419)			-- charSwitch_shadow
+	if not eventFlagGet(427)		-- charSwitch_gau
+	and eventFlagGet(419)			-- charSwitch_shadow
 	then
 		objSetSolid(51, false)
 		objScript{objIndex=51, cb=|objIndex|do
@@ -314,12 +314,12 @@ local _0aa747=||do
 	objSetSolid(52, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setScreenLocked(false)
-	mapFlagSet(367, true)	-- Airship_learnedControls
-	mapFlagSet(1116, false)	-- hide map6_npc1 / blackjack instruction book
+	eventFlagSet(367, true)	-- Airship_learnedControls
+	eventFlagSet(1116, false)	-- hide map6_npc1 / blackjack instruction book
 	deleteObj(17)
-	mapFlagSet(460, false)	-- songOverride
-	mapFlagSet(442, false)	-- airshipIsOnGround
-	mapFlagSet(450, false)	-- disableMainMenu
+	eventFlagSet(460, false)	-- songOverride
+	eventFlagSet(442, false)	-- airshipIsOnGround
+	eventFlagSet(450, false)	-- disableMainMenu
 end
 
 -- only below
@@ -360,7 +360,7 @@ M.BlackjackManual=||do
 		objSetDir(objIndex, 3)
 	end}
 	-- but how can it show on trigger this script if this script can't get triggered until it is shown?
-	mapFlagSet(1116, true)	-- show map6_npc1 / blackjack instruction book (but what if it's already hidden?)
+	eventFlagSet(1116, true)	-- show map6_npc1 / blackjack instruction book (but what if it's already hidden?)
 	createObj(17)
 	fadeIn(8)
 	objSetVisible(9, true)
@@ -375,7 +375,7 @@ M.BlackjackManual=||do
 		objMoveDiag(objIndex, 1)
 		objSetDir(objIndex, 3)
 	end}
-	if mapFlagGet(427) then		-- charSwitch_gau
+	if eventFlagGet(427) then		-- charSwitch_gau
 		objSetVisible(52, true)
 		objScript{objIndex=52, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -383,8 +383,8 @@ M.BlackjackManual=||do
 			objSetDir(objIndex, 3)
 		end}
 	end
-	if not mapFlagGet(427)		-- charSwitch_gau
-	and mapFlagGet(419)			-- charSwitch_shadow
+	if not eventFlagGet(427)		-- charSwitch_gau
+	and eventFlagGet(419)			-- charSwitch_shadow
 	then
 		objSetVisible(51, true)
 		objScript{objIndex=51, cb=|objIndex|do
@@ -451,8 +451,8 @@ end
 M.FloatingIslandCinematic = ||do
 	setMap{mapIndex=10, zUpper=true, dir=3, pos={0x10, 0x06}, noFadeIn=true}
 	playSong(6)
-	mapFlagSet(460, true)				-- songOverride
-	if mapFlagGet(158) then return end	-- FloatingIsland_CanAccess
+	eventFlagSet(460, true)				-- songOverride
+	if eventFlagGet(158) then return end	-- FloatingIsland_CanAccess
 	_0a5d94()
 	sleep(1/2)
 	fadeIn()
@@ -469,7 +469,7 @@ M.FloatingIslandCinematic = ||do
 	end}
 	sleep(1/2)
 	fadeOutSong(32)
-	mapFlagSet(1128, false)
+	eventFlagSet(1128, false)
 	setMap{mapIndex=391, zUpper=true, dir=2, pos={0x08, 0x0a}, noFadeIn=true, useStartEvent=true}
 	playSong(57)
 	objSetVisible(0, false)
@@ -819,7 +819,7 @@ M.FloatingIslandCinematic = ||do
 	deleteObj(9)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	mapFlagSet(582, true)
+	eventFlagSet(582, true)
 	setMap{mapIndex=0, dir=0, pos={0xf9, 0x7e}, vehicle=1, async=true}
 	vehicleScript{cb=|objIndex|do
 		vehicleMove(48, 64)
@@ -837,22 +837,22 @@ M.FloatingIslandCinematic = ||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 2)
 	end}
-	mapFlagSet(158, true)	-- FloatingIsland_CanAccess
-	mapFlagSet(460, false)	-- songOverride
-	mapFlagSet(442, false)	-- airshipIsOnGround
+	eventFlagSet(158, true)	-- FloatingIsland_CanAccess
+	eventFlagSet(460, false)	-- songOverride
+	eventFlagSet(442, false)	-- airshipIsOnGround
 
 	--_0ce4c2
-	mapFlagSet(1590, false)
-	mapFlagSet(1579, false)
-	mapFlagSet(1583, false)
-	mapFlagSet(1584, false)
-	mapFlagSet(1588, false)
-	mapFlagSet(1618, false)
-	mapFlagSet(1631, false)
-	mapFlagSet(1633, false)
-	mapFlagSet(1596, false)
-	mapFlagSet(1591, false)
-	mapFlagSet(1592, false)
+	eventFlagSet(1590, false)
+	eventFlagSet(1579, false)
+	eventFlagSet(1583, false)
+	eventFlagSet(1584, false)
+	eventFlagSet(1588, false)
+	eventFlagSet(1618, false)
+	eventFlagSet(1631, false)
+	eventFlagSet(1633, false)
+	eventFlagSet(1596, false)
+	eventFlagSet(1591, false)
+	eventFlagSet(1592, false)
 
 	M.AirshipLiftOffPromptFloatingContinent()
 end

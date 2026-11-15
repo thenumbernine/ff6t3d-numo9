@@ -10,7 +10,7 @@ map.touch[0] = airshipEvents!.AirshipControls
 map.npc[1] = airshipEvents!.BlackjackManual
 
 map.start=||do
-	if mapFlagGet(582) then
+	if eventFlagGet(582) then
 		playSong(53)
 
 		--_0b2a07

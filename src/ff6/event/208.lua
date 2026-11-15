@@ -18,7 +18,7 @@ local CountParty = commonEvents!.CountParty
 local _0b4928 = require 'ff6.event.jidoor'!._0b4928
 
 map.start=||do
-	if not mapFlagGet(595) then
+	if not eventFlagGet(595) then
 		playSong(55)
 		objScript{objIndex=19, cb=|objIndex|do
 			repeat
@@ -35,7 +35,7 @@ map.start=||do
 		_0b4928()
 	end
 	changeMapPalette(14, 18)
-	if mapFlagGet(595) then
+	if eventFlagGet(595) then
 		playSong(15)
 		changeBackgroundPalette{func=7, color=7, intensity=3}
 	end
@@ -44,7 +44,7 @@ map.start=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(595) or mapFlagGet(576) then return end
+	if not eventFlagGet(595) or eventFlagGet(576) then return end
 	dialog("[RELM]: The stone.!\nWon't you take the stone?!", {bottomOfScreen=true})
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -53,9 +53,9 @@ map.touch[1]=||do
 end
 
 map.npc[4]=||do
-	if not mapFlagGet(432) then return end
-	if mapFlagGet(595) then
-		if not mapFlagGet(576) then
+	if not eventFlagGet(432) then return end
+	if eventFlagGet(595) then
+		if not eventFlagGet(576) then
 			dialog("Where is the stone…?[CLEAR]OWZER: The stone? [PAUSE]\nOver on that bookshelf.", {bottomOfScreen=true})
 		else
 			dialog"OWZER: [RELM]…\nPlease, come back soon…\ncough…wheeze."
@@ -182,13 +182,13 @@ map.npc[4]=||do
 	end}
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(595, true)
+	eventFlagSet(595, true)
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if not mapFlagGet(595) then return end
-	if mapFlagGet(576) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
+	if not eventFlagGet(595) then return end
+	if eventFlagGet(576) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 33, false)
 	end}
@@ -196,7 +196,7 @@ map.touch[0]=||do
 	playSound(141)
 	giveEsper(79)
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Starlet.”[END]C"
-	mapFlagSet(576, true)
+	eventFlagSet(576, true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}
@@ -208,10 +208,10 @@ map.touch[0]=||do
 	dialog("[RELM]: I have to go!\nBut fear not, I'll be back to finish this painting![CLEAR]OWZER: I'll be waiting for you!", {bottomOfScreen=true})
 	fadeOut(8)
 	waitForFade()
-	mapFlagSet(1159, false)
+	eventFlagSet(1159, false)
 	sleep(1)
 	CountParty()
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		createObj(8)
 		charSetParty(8, 1)
 		sortObjects()
@@ -220,9 +220,9 @@ map.touch[0]=||do
 	objIncHP(8, math.huge)
 	objIncMP(8, math.huge)
 	objStatusAnd(8, 0x0000)
-	mapFlagSet(760, true)
+	eventFlagSet(760, true)
 	updateParty()
-	mapFlagSet(217, true)
+	eventFlagSet(217, true)
 	setMap{mapIndex=198, dir=2, pos={0x10, 0x0e}, useStartEvent=true, async=true}
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end

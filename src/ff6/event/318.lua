@@ -13,7 +13,7 @@ map.start=||do
 	setMapLayer{layer=1, x=9, y=7, w=1, h=1, data={23}}
 	setMapLayer{layer=1, x=6, y=6, w=2, h=2, data={45, 46, 61, 62}}
 	refreshMapLayerChanges()
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetSpeed(objIndex, 0)
 		repeat
@@ -24,7 +24,7 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(435) or not mapFlagGet(436) then return end
+	if not eventFlagGet(435) or not eventFlagGet(436) then return end
 	setScreenLocked(true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)

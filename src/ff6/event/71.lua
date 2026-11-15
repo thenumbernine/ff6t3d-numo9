@@ -19,7 +19,7 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if not mapFlagGet(264) then
+	if not eventFlagGet(264) then
 		--_0a7668
 		dialog"This cave leads to South Figaro. It's closed now due to construction."
 		return
@@ -97,12 +97,12 @@ map.npc[2]=||do
 	objSetSolid(0, true)
 	objSetSolid(4, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(786, false)
-	mapFlagSet(460, false)
+	eventFlagSet(786, false)
+	eventFlagSet(460, false)
 end
 
 map.touch[0]=map.touch[1]:=||do
-	if mapFlagGet(26) then
+	if eventFlagGet(26) then
 		--_0a5f04
 		setMap{mapIndex=70, zUpper=true, dir=0, pos={0x2f, 0x27}, useStartEvent=true}
 	else

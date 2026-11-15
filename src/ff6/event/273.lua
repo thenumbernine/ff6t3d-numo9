@@ -13,7 +13,7 @@ map.npc[0]=||do
 	PostBattle()
 	objSetVisible(16, false)
 	sortObjects()
-	mapFlagSet(1609, false)
+	eventFlagSet(1609, false)
 	fadeIn()
 	waitForFade()
 end

@@ -135,12 +135,12 @@ local _0c9798=||do
 		objSetSpeed(objIndex, 2)
 	end}
 	setUserControl(true)
-	mapFlagSet(311, false)
-	mapFlagSet(312, true)
+	eventFlagSet(311, false)
+	eventFlagSet(312, true)
 end
 
 map.touch[16]=||do
-	if mapFlagGet(314) then return end
+	if eventFlagGet(314) then return end
 	createObj(18)
 	objScript{objIndex=18, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 10, 10)
@@ -173,29 +173,29 @@ map.touch[16]=||do
 	objSetVisible(18, false)
 	sortObjects()
 	objSetSolid(18, true)
-	mapFlagSet(314, true)
-	mapFlagSet(1583, true)
+	eventFlagSet(314, true)
+	eventFlagSet(1583, true)
 end
 
 local BanquetTalkCounter = require 'ff6.event.vector'!.BanquetTalkCounter
 
 map.npc[3]=map.npc[7]:=||do
 	dialog"I heard you're the strongest of the Returners…so just how strong are you…?"
-	if mapFlagGet(555) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	if eventFlagGet(555) or not eventFlagGet(124) or eventFlagGet(316) then return end
 	eventBattle{eventBattleOptionsIndex=26, background=63}
 	if not battleFlagGet(64) then
 		flashScreenColor(32)
-		if not mapFlagGet(559) then goto _0c8772_2 end
+		if not eventFlagGet(559) then goto _0c8772_2 end
 	end
 	--_0c8758
 	if not battleFlagGet(69) then
 		flashScreenColor(128)
-		if not mapFlagGet(559) then goto _0c8772_2 end
+		if not eventFlagGet(559) then goto _0c8772_2 end
 	end
 	--_0c8765
 	if not battleFlagGet(68) then
 		flashScreenColor(64)
-		if not mapFlagGet(559) then goto _0c8772_2 end
+		if not eventFlagGet(559) then goto _0c8772_2 end
 	end
 	--_0c8772
 	eventVars[0] += 5
@@ -204,25 +204,25 @@ map.npc[3]=map.npc[7]:=||do
 	waitForFade()
 	dialog"Not bad…pretty strong!"
 	BanquetTalkCounter()
-	mapFlagSet(555, true)
+	eventFlagSet(555, true)
 end
 
 map.npc[4]=map.npc[8]:=||do
 	dialog"Someone outta thrash ya!"
-	if mapFlagGet(556) or not mapFlagGet(124) or mapFlagGet(316) then return end
+	if eventFlagGet(556) or not eventFlagGet(124) or eventFlagGet(316) then return end
 	BanquetTalkCounter()
-	mapFlagSet(556, true)
+	eventFlagSet(556, true)
 end
 
 map.npc[6]=||do
 	dialog"I've slain too many people.\nI'll never live a normal life."
-	if mapFlagGet(548) then return end
+	if eventFlagGet(548) then return end
 	BanquetTalkCounter()
-	mapFlagSet(548, true)
+	eventFlagSet(548, true)
 end
 
 map.touch[17]=map.touch[18]:=map.touch[19]:=map.touch[20]:=map.touch[21]:=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=||do
-	if mapFlagGet(123) then
+	if eventFlagGet(123) then
 		setMap{mapIndex=253, dir=2, pos={0x1d, 0x02}, useStartEvent=true}
 	else
 		setMap{mapIndex=242, dir=2, pos={0x1d, 0x02}, useStartEvent=true}
@@ -230,7 +230,7 @@ map.touch[17]=map.touch[18]:=map.touch[19]:=map.touch[20]:=map.touch[21]:=map.to
 end
 
 map.touch[0]=||do
-	if mapFlagGet(123) then return end
+	if eventFlagGet(123) then return end
 	createObj(16)
 	objSetVisible(16, true)
 	sortObjects()
@@ -282,18 +282,18 @@ map.touch[0]=||do
 	objSetVisible(16, false)
 	sortObjects()
 	setUserControl(true)
-	mapFlagSet(311, true)
+	eventFlagSet(311, true)
 	setUserControl(true)
 end
 
 map.touch[1]=||do
-	if mapFlagGet(312) then return map.touch[8]() end
+	if eventFlagGet(312) then return map.touch[8]() end
 	return map.touch[2]()
 end
 
 map.touch[2]=map.touch[3]:=map.touch[4]:=map.touch[5]:=map.touch[6]:=map.touch[7]:=||do
-	if mapFlagGet(123) then return end
-	if not mapFlagGet(311) then return end
+	if eventFlagGet(123) then return end
+	if not eventFlagGet(311) then return end
 	for i=1,3 do
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objAction(objIndex, 31, false)
@@ -306,8 +306,8 @@ map.touch[2]=map.touch[3]:=map.touch[4]:=map.touch[5]:=map.touch[6]:=map.touch[7
 end
 
 map.touch[8]=map.touch[9]:=map.touch[10]:=map.touch[11]:=map.touch[12]:=map.touch[13]:=map.touch[14]:=map.touch[15]:=||do
-	if not mapFlagGet(312) then return end
-	if mapFlagGet(123) then return end
+	if not eventFlagGet(312) then return end
+	if eventFlagGet(123) then return end
 	return _0c9798()
 end
 

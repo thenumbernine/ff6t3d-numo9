@@ -38,20 +38,20 @@ end
 
 map.start=||do
 	battleFlagSet(71, false)
-	mapFlagSet(458, false)
+	eventFlagSet(458, false)
 	objEnableCollisionEvent(16, true)
 	objEnableCollisionEvent(17, true)
 	objEnableCollisionEvent(18, true)
 	for i=1,31 do
 		changeBackgroundPalette{func=4, color=7, intensity=3, 46, 46}
 	end
-	if not mapFlagGet(496) then return end
+	if not eventFlagGet(496) then return end
 	return _0b7dd5()
 end
 
 -- also map280_touch42
 map.touch[0]=map.touch[1]:=map.touch[2]:=map.touch[3]:=map.touch[4]:=map.touch[5]:=map.touch[6]:=map.touch[7]:=map.touch[8]:=map.touch[9]:=map.touch[10]:=map.touch[11]:=map.touch[12]:=map.touch[13]:=map.touch[14]:=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -67,7 +67,7 @@ end
 
 -- also map280_touch35
 map.touch[15]=map.touch[16]:=map.touch[17]:=map.touch[18]:=map.touch[19]:=map.touch[20]:=map.touch[21]:=map.touch[22]:=map.touch[23]:=map.touch[24]:=map.touch[25]:=map.touch[26]:=map.touch[27]:=map.touch[28]:=map.touch[29]:=||do
-	if not mapFlagGet(434) or not mapFlagGet(436) then return end
+	if not eventFlagGet(434) or not eventFlagGet(436) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -82,7 +82,7 @@ map.touch[15]=map.touch[16]:=map.touch[17]:=map.touch[18]:=map.touch[19]:=map.to
 end
 
 map.touch[40]=||do
-	if not mapFlagGet(435) or not mapFlagGet(436) then return end
+	if not eventFlagGet(435) or not eventFlagGet(436) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -98,7 +98,7 @@ end
 
 -- also map280_touch36
 map.touch[41]=||do
-	if not mapFlagGet(433) or not mapFlagGet(436) then return end
+	if not eventFlagGet(433) or not eventFlagGet(436) then return end
 	objSetSolid(49, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -118,11 +118,11 @@ map.touch[30]=map.touch[31]:=map.touch[32]:=map.touch[33]:=map.touch[34]:=map.to
 end
 
 map.touch[42]=||do
-	if mapFlagGet(496) then return end
+	if eventFlagGet(496) then return end
 	playSound(150)
 	setMapLayer{layer=1, x=46, y=17, w=1, h=1, data={9}, refresh=true}
 	_0b6acd()		-- common
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 	_0b7dd5()
 	sleep(1/2)
 	shakeScreen(248)

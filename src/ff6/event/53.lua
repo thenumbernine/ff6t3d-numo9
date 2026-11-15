@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Cave to South Figaro: Siegfried's Tunnel
 
 map.touch[0]=||do
-	if not mapFlagGet(921) then return end
+	if not eventFlagGet(921) then return end
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 		sleep(2/15)
@@ -33,11 +33,11 @@ map.touch[0]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(921, false)
+	eventFlagSet(921, false)
 end
 
 map.start=||do
-	if not mapFlagGet(198) then return end
+	if not eventFlagGet(198) then return end
 	setMapLayer{layer=1, x=21, y=56, w=1, h=1, data={17}, refresh=true}
 end
 

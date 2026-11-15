@@ -17,8 +17,8 @@ local _0a5713=||do
 	stopTimer(0)
 	dialog"CID: I feel much better!\nThanks, [CELES]!"
 
-	if mapFlagGet(179) then return end	-- 179 = SolitaryIsland_CidRecovered
-	mapFlagSet(179, true)
+	if eventFlagGet(179) then return end	-- 179 = SolitaryIsland_CidRecovered
+	eventFlagSet(179, true)
 
 	sleep(3/4)
 	objScript{objIndex=49, cb=|objIndex|do
@@ -41,24 +41,24 @@ local _0a5713=||do
 		objMove(objIndex, 1, 4)
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(872, false)
-	mapFlagSet(871, false)
-	mapFlagSet(878, true)
+	eventFlagSet(872, false)
+	eventFlagSet(871, false)
+	eventFlagSet(878, true)
 end -- return
 
 map.npc[0]=map.npc[1]:=||do
 	SolitaryIslandInitFish()
 
-	if mapFlagGet(179) then	-- 179 = SolitaryIsland_CidRecovered
+	if eventFlagGet(179) then	-- 179 = SolitaryIsland_CidRecovered
 		return _0a5713()
 	end
 
-	if mapFlagGet(180) then	-- 180 = SolitaryIsland_CidDied
+	if eventFlagGet(180) then	-- 180 = SolitaryIsland_CidDied
 		--_0a5419
 		dialog"……"
 
-		if mapFlagGet(178) then return end	-- 178 = SolitaryIsland_FoundDeadCid
-		mapFlagSet(178, true)
+		if eventFlagGet(178) then return end	-- 178 = SolitaryIsland_FoundDeadCid
+		eventFlagSet(178, true)
 
 		stopTimer(0)
 		MoveToFaceUpAtNPC()
@@ -142,9 +142,9 @@ map.npc[0]=map.npc[1]:=||do
 		end}
 		sleep(1)
 		setScreenLocked(false)
-		mapFlagSet(880, true)
-		mapFlagSet(881, false)
-		mapFlagSet(460, true)
+		eventFlagSet(880, true)
+		eventFlagSet(881, false)
+		eventFlagSet(460, true)
 		setParentMap{mapIndex=1, dir=3, pos={73, 231}}
 		setMap{mapIndex=1, dir=0, pos={0x4b, 0xf0}}
 		worldScript{cb=|objIndex|do
@@ -157,27 +157,27 @@ map.npc[0]=map.npc[1]:=||do
 		return
 	end
 
-	if not mapFlagGet(496) then return end	-- localControl
+	if not eventFlagGet(496) then return end	-- localControl
 
-	if mapFlagGet(466)	-- rareItem_yummyFish
-	or mapFlagGet(467)	-- rareItem_normalFish
-	or mapFlagGet(468)	-- rareItem_rottenFish
-	or mapFlagGet(469)	-- rareItem_fish
+	if eventFlagGet(466)	-- rareItem_yummyFish
+	or eventFlagGet(467)	-- rareItem_normalFish
+	or eventFlagGet(468)	-- rareItem_rottenFish
+	or eventFlagGet(469)	-- rareItem_fish
 	then
-		if mapFlagGet(466) then		-- rareItem_yummyFish
-			mapFlagSet(466, false)	-- rareItem_yummyFish
+		if eventFlagGet(466) then		-- rareItem_yummyFish
+			eventFlagSet(466, false)	-- rareItem_yummyFish
 			eventVars[7] += 32
 		end
-		if mapFlagGet(467) then		-- rareItem_normalFish
-			mapFlagSet(467, false)	-- rareItem_normalFish
+		if eventFlagGet(467) then		-- rareItem_normalFish
+			eventFlagSet(467, false)	-- rareItem_normalFish
 			eventVars[7] += 16
 		end
-		if mapFlagGet(468) then		-- rareItem_rottenFish
-			mapFlagSet(468, false)	-- rareItem_rottenFish
+		if eventFlagGet(468) then		-- rareItem_rottenFish
+			eventFlagSet(468, false)	-- rareItem_rottenFish
 			eventVars[7] -= 4
 		end
-		if mapFlagGet(469) then		-- rareItem_fish
-			mapFlagSet(469, false)	-- rareItem_fish
+		if eventFlagGet(469) then		-- rareItem_fish
+			eventFlagSet(469, false)	-- rareItem_fish
 			eventVars[7] -= 16
 		end
 		dialog"[CELES]: Granddad, here's a fish! Eat up!\nCID: Oh! Yum…\nChomp, munch, chew…"
@@ -185,51 +185,51 @@ map.npc[0]=map.npc[1]:=||do
 
 	-- eventVar[7] = Cid's health
 	eventVarCmp(eventVars[7], 256)
-	if mapFlagGet(417) then return _0a5713() end
+	if eventFlagGet(417) then return _0a5713() end
 
 	eventVarCmp(eventVars[7], 230)
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		--_0a5746
 		dialog"CID: My dear,\nI…feel I'm not going to be around much longer…"
 		return
 	end
 	eventVarCmp(eventVars[7], 200)
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		--_0a574a
 		dialog"CID: [CELES], thanks for all you've done for me!"
 		return
 	end
 	eventVarCmp(eventVars[7], 160)
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		--_0a574e
 		dialog"CID: Hackack!!\nI feel a little better!"
 		return
 	end
 	eventVarCmp(eventVars[7], 120)
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		--_0a5752
 		dialog"CID: Cough…wheeze.\nI can't bear this any longer…"
 		return
 	end
 	eventVarCmp(eventVars[7], 90)
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		--_0a5756
 		dialog"CID: I…I'm not long for this cruel new world…"
 		return
 	end
 	eventVarCmp(eventVars[7], 60)
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		--_0a575a
 		dialog"CID: My worst nightmare is to think of you alone here on this wretched island…hack…wheeze!!"
 		return
 	end
 
-	-- eventVarCmp(x, y); mapFlagGet(416) <-> x == y
-	-- eventVarCmp(x, y); mapFlagGet(417) <-> x > y
-	-- eventVarCmp(x, y); mapFlagGet(418) <-> x < y
+	-- eventVarCmp(x, y); eventFlagGet(416) <-> x == y
+	-- eventVarCmp(x, y); eventFlagGet(417) <-> x > y
+	-- eventVarCmp(x, y); eventFlagGet(418) <-> x < y
 	-- so this is "if eventVars[7] > 30"
 	eventVarCmp(eventVars[7], 30)
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		--_0a575e
 		dialog"CID: Cough…hack…ACK!!\nWhile I can still talk, I…wheeze…pant…want to thank you…cough!"
 	else
@@ -247,7 +247,7 @@ map.npc[3]=||do
 		objSetSpeed(objIndex, 1)
 	end}
 	MoveToFaceDownAtNPC()
-	if not mapFlagGet(180) then
+	if not eventFlagGet(180) then
 		createObj(16)
 		objSetVisible(16, true)
 		objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -270,7 +270,7 @@ map.npc[3]=||do
 			sleep(10/15)
 			objMove(objIndex, 2, 1)
 		end}
-		mapFlagSet(460, true)
+		eventFlagSet(460, true)
 		sleep(1/2)
 	end
 	objSetSolid(49, false)
@@ -296,7 +296,7 @@ map.npc[3]=||do
 	objSetVisible(16, true)
 	objSetSolid(49, false)
 	objSetSolid(16, false)
-	if not mapFlagGet(180) then
+	if not eventFlagGet(180) then
 		createObj(17)
 		objSetVisible(17, true)
 		objScript{objIndex=49, cb=|objIndex|do
@@ -309,7 +309,7 @@ map.npc[3]=||do
 		end}
 		fadeIn(8)
 		sleep(16/4)
-		if not mapFlagGet(295) then goto _0a5679_2 end
+		if not eventFlagGet(295) then goto _0a5679_2 end
 	end
 	--_0a5679
 	fadeIn(8)
@@ -382,20 +382,20 @@ map.npc[3]=||do
 	setMap{mapIndex=3, zUpper=true, dir=0, pos={0x08, 0x08}, noFadeIn=true}
 	fadeOutSong(64)
 	waitForSPC(3)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	_0ac7f1()
-	mapFlagSet(877, false)
-	mapFlagSet(871, false)
-	mapFlagSet(883, false)
-	mapFlagSet(884, true)
-	mapFlagSet(889, false)
-	mapFlagSet(890, true)
-	mapFlagSet(896, false)
-	mapFlagSet(897, false)
-	mapFlagSet(898, true)
-	mapFlagSet(919, true)
-	mapFlagSet(630, true)
-	mapFlagSet(695, true)
+	eventFlagSet(877, false)
+	eventFlagSet(871, false)
+	eventFlagSet(883, false)
+	eventFlagSet(884, true)
+	eventFlagSet(889, false)
+	eventFlagSet(890, true)
+	eventFlagSet(896, false)
+	eventFlagSet(897, false)
+	eventFlagSet(898, true)
+	eventFlagSet(919, true)
+	eventFlagSet(630, true)
+	eventFlagSet(695, true)
 	setMap{mapIndex=1, dir=0, pos={0x92, 0xd4}, async=true}
 	worldScript{cb=|objIndex|do
 		objSetVisible(objIndex, true)
@@ -407,10 +407,10 @@ end
 
 map.start=||do
 	changeMapPalette(15, 11)
-	if mapFlagGet(438) or mapFlagGet(179) or mapFlagGet(180) then return end
+	if eventFlagGet(438) or eventFlagGet(179) or eventFlagGet(180) then return end
 	eventVarCmp(eventVars[7], 30)
-	if not mapFlagGet(417) then
-		mapFlagSet(180, true)
+	if not eventFlagGet(417) then
+		eventFlagSet(180, true)
 		return
 	end
 	objScript{objIndex=16, cb=|objIndex|do
@@ -424,7 +424,7 @@ map.start=||do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 2)
 		objEnableAnimation(objIndex)
-		mapFlagSet(496, true)	-- localControl
+		eventFlagSet(496, true)	-- localControl
 	end}
 end
 

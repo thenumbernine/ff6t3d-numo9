@@ -13,7 +13,7 @@ map.start=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(81)
 	else
 		openShopMenu(38)

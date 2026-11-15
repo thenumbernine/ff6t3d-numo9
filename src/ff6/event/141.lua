@@ -19,11 +19,11 @@ timerAddrs[0x0bbea3]=||do
 	waitForFade()
 	setUserControl(false)
 	charSetParty(2, 1)
-	if mapFlagGet(397) then
+	if eventFlagGet(397) then
 		--_0bbee5
-		mapFlagSet(1527, false)
+		eventFlagSet(1527, false)
 		charSetParty(3, 1)
-		mapFlagSet(397, false)
+		eventFlagSet(397, false)
 	end
 
 	--_0bbeb0
@@ -39,63 +39,63 @@ end
 
 -- also map146_touch9, map149_touch0, map149_touch1, map149_touch2, map153_touch5:
 map.touch[0]=||do
-	if mapFlagGet(164) or mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if eventFlagGet(164) or eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	continueSong()
 end
 
 map.touch[1]=||do
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, true)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, true)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=149, dir=3, pos={0x1e, 0x07}, useStartEvent=true}
 end
 map.touch[2]=||do
-	mapFlagSet(1286, true)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	eventFlagSet(1286, true)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=151, dir=3, pos={0x19, 0x08}}
 end
 map.touch[3]=||do
-	mapFlagSet(1286, true)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	eventFlagSet(1286, true)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=151, dir=1, pos={0x02, 0x08}}
 end
 map.touch[4]=||do
-	mapFlagSet(382, true)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, true)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	eventFlagSet(382, true)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, true)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=151, dir=3, pos={0x19, 0x08}}
 end
 
 map.touch[5]=||do
-	mapFlagSet(382, true)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, true)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
+	eventFlagSet(382, true)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, true)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
 	setMap{mapIndex=151, dir=1, pos={0x02, 0x08}}
 end
 map.touch[6]=||do
-	if not mapFlagGet(432) then return end
+	if not eventFlagGet(432) then return end
 	setMap{mapIndex=146, dir=0, pos={0x08, 0x0c}, useStartEvent=true}
-	if mapFlagGet(377) then return end
-	mapFlagSet(377, true)
+	if eventFlagGet(377) then return end
+	eventFlagSet(377, true)
 	dialog"This is the engineer's room.\nGotta stop this thing…!"
 end
 
 map.touch[9]=||do
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		--_0bae77
 		CountParty()
-		if mapFlagGet(419) then
+		if eventFlagGet(419) then
 			--_0bae88
 			SetPartyForCharFlag()
 			partySetChars(5, 2, 3, 255)
@@ -154,11 +154,11 @@ map.touch[9]=||do
 			PartyHideAllExceptLeaderAndGiveUserControl()
 		end
 		-- redundant?
-		--elseif mapFlagGet(418) then return end
+		--elseif eventFlagGet(418) then return end
 		return
 	end
 	CountParty()
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		--_0bad70
 		SetPartyForCharFlag()
 		partySetChars(5, 2, 255, 255)
@@ -220,12 +220,12 @@ map.touch[9]=||do
 		end}
 		PartySetSolid()
 		PartyHideAllExceptLeaderAndGiveUserControl()
-	elseif mapFlagGet(418) then
+	elseif eventFlagGet(418) then
 		--_0badd4
 		setCharSwitchFlags(0xde)
 		sortObjects()
 
-		if mapFlagGet(423) then
+		if eventFlagGet(423) then
 			SetPartyForCharFlag()
 			PartySetNotSolid()
 			partySetChars(5, 2, 255, 255)
@@ -319,13 +319,13 @@ map.touch[9]=||do
 			PartyHideAllExceptLeaderAndGiveUserControl()
 		end
 	-- redundant?
-	--elseif mapFlagGet(417) then return end
+	--elseif eventFlagGet(417) then return end
 	end
 end
 
 map.touch[7]=map.touch[8]:=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(389) or not mapFlagGet(390) or not mapFlagGet(388) then
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
+	if eventFlagGet(389) or not eventFlagGet(390) or not eventFlagGet(388) then
 		--_0bb9d0
 		dialog"Just throw this switch, and…\n[PAUSE]Huh? Nothing's happening!"
 		return
@@ -339,16 +339,16 @@ map.touch[7]=map.touch[8]:=||do
 	shakeScreen(216)
 	sleep(2)
 	dialog"PHANTOM TRAIN: So! You've been slowing my progress!"
-	mapFlagSet(58, true)
-	mapFlagSet(377, false)
+	eventFlagSet(58, true)
+	eventFlagSet(377, false)
 	sleep(3/4)
 	playSound(146)
 	sleep(2)
 	eventBattle{eventBattleOptionsIndex=68, background=33}
 	PostBattle()
 	fadeIn()
-	mapFlagSet(59, true)
-	mapFlagSet(1303, false)
+	eventFlagSet(59, true)
+	eventFlagSet(1303, false)
 	dialog"PHANTOM TRAIN: I will let you go…\n[PAUSE]…but first there is something I must do…"
 	fadeOut(4)
 	waitForFade()
@@ -374,7 +374,7 @@ map.touch[7]=map.touch[8]:=||do
 	sleep(5/4)
 	playSong(60)
 	sleep(3/4)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setLayerVel(1, 20, 0, true)
 	sleep(3/4)
 	setLayerVel(1, 19, 0, true)
@@ -493,7 +493,7 @@ map.touch[7]=map.touch[8]:=||do
 	setMapAnimationSpeed{tile=4, speed=6}
 	fadeIn()
 	waitForFade()
-	mapFlagSet(1527, true)
+	eventFlagSet(1527, true)
 	sleep(3/4)
 	setMapLayer{layer=1, x=48, y=7, w=1, h=2, data={6, 22}, refresh=true}
 	playSound(44)
@@ -1031,22 +1031,22 @@ map.touch[7]=map.touch[8]:=||do
 	setScreenLocked(false)
 	sleep(1)
 	battleFlagSet(75, false)
-	mapFlagSet(460, false)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
-	mapFlagSet(1527, false)
-	mapFlagSet(388, false)
-	mapFlagSet(389, false)
-	mapFlagSet(390, false)
+	eventFlagSet(460, false)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
+	eventFlagSet(1527, false)
+	eventFlagSet(388, false)
+	eventFlagSet(389, false)
+	eventFlagSet(390, false)
 	objSetVisible(49, true)
 	charSetParty(2, 0)
 	charSwitch{
 		{3, ||do
-			mapFlagSet(1527, true)
+			eventFlagSet(1527, true)
 			charSetParty(3, 0)
-			mapFlagSet(397, true)
+			eventFlagSet(397, true)
 		end},
 	}
 	updateParty()

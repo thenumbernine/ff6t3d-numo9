@@ -80,7 +80,7 @@ local _0aed21=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7965
 		setMap{mapIndex=74, zUpper=true, dir=2, pos={0x21, 0x25}, noFadeIn=true}
 	else
@@ -92,7 +92,7 @@ map.touch[1]=||do
 end
 
 map.touch[2]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a79a9
 		setMap{mapIndex=74, zUpper=true, dir=2, pos={0x16, 0x0d}, noFadeIn=true}
 	else
@@ -104,28 +104,28 @@ map.touch[2]=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7b2c
 		dialog"DUNCAN'S WIFE: No, dear! Duncan's still alive and well! He's meditating just north of Narshe."
 		return
 	end
-	if mapFlagGet(630) then
+	if eventFlagGet(630) then
 		--_0a7b30
 		dialog"Peace has been restored, but my husband never returned."
 		return
 	end
-	if mapFlagGet(261) then
+	if eventFlagGet(261) then
 		--_0a7b28
 		dialog"DUNCAN'S WIFE: I'm sure there's a hidden passage under the rich man's house. Find the room that's drafty."
 		return
 	end
-	if mapFlagGet(76) then
+	if eventFlagGet(76) then
 		--_0a7b24
 		dialog"[SABIN]: For 10 years you've treated me like a son. I am eternally grateful!"
 		return
 	end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(16) or not mapFlagGet(421) then
+	if not eventFlagGet(16) or not eventFlagGet(421) then
 		--_0a7b20
 		dialog"My husband, Duncan, is a\nworld-famous martial artist![CLEAR]He's taking his disciples to\nMt. Kolts for meditation and training."
 		return
@@ -195,32 +195,32 @@ map.npc[0]=||do
 	objSetSolid(51, true)
 	objSetSolid(52, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(76, true)
+	eventFlagSet(76, true)
 end
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7b2c
 		dialog"DUNCAN'S WIFE: No, dear! Duncan's still alive and well! He's meditating just north of Narshe."
 		return
 	end
-	if mapFlagGet(630) then
+	if eventFlagGet(630) then
 		--_0a7b30
 		dialog"Peace has been restored, but my husband never returned."
 		return
 	end
-	if mapFlagGet(261) then
+	if eventFlagGet(261) then
 		--_0a7b28
 		dialog"DUNCAN'S WIFE: I'm sure there's a hidden passage under the rich man's house. Find the room that's drafty."
 		return
 	end
-	if mapFlagGet(76) then
+	if eventFlagGet(76) then
 		--_0a7b24
 		dialog"[SABIN]: For 10 years you've treated me like a son. I am eternally grateful!"
 		return
 	end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(16) or not mapFlagGet(421) then
+	if not eventFlagGet(16) or not eventFlagGet(421) then
 		--_0a7b20
 		dialog"My husband, Duncan, is a\nworld-famous martial artist![CLEAR]He's taking his disciples to\nMt. Kolts for meditation and training."
 		return
@@ -290,28 +290,28 @@ map.npc[0]=||do
 	objSetSolid(51, true)
 	objSetSolid(52, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
-	mapFlagSet(76, true)
+	eventFlagSet(76, true)
 end
 
 map.npc[1]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7bc1
 		dialog"I'm so relieved to know my grandchild's alive!"
-	elseif mapFlagGet(630) then
+	elseif eventFlagGet(630) then
 		--_0a7bc5
 		dialog"Now I can relax and drink my cider."
-	elseif mapFlagGet(464) then
+	elseif eventFlagGet(464) then
 		--_0a7bae
-		if not mapFlagGet(263) then
+		if not eventFlagGet(263) then
 			dialog"Ah! Cider!\nGlug, glug, …[CLEAR]Huh? Secret passage?\nWell, there is one that leads to the rich man's house."
 		end
 		--_0a7bb7
 		dialog"Go downstairs and give my grandson the password. It's…uh, umm…\nI forget!"
-		mapFlagSet(263, true)
-	elseif mapFlagGet(260) then
+		eventFlagSet(263, true)
+	elseif eventFlagGet(260) then
 		--_0a7baa
 		dialog"What?!\nNo cider?!"
-	elseif mapFlagGet(259) then
+	elseif eventFlagGet(259) then
 		--_0a7bbd
 		dialog"Hurumph…DOG!"
 	else
@@ -324,12 +324,12 @@ map.npc[2]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		HeeeeeresKefka()
-	elseif mapFlagGet(497) then
+	elseif eventFlagGet(497) then
 		--_0a7c36
 		dialog"Good luck!"
-	elseif mapFlagGet(263) then
+	elseif eventFlagGet(263) then
 		--_0a7c03
 		dialog"The password is…\n[PROMPT]“Rose bud”\n[PROMPT]“Courage”\n[PROMPT]“Failure”"
 		return callForDialogResult(
@@ -347,21 +347,21 @@ map.npc[4]=||do
 				objScript{objIndex=20, block=true, cb=|objIndex|do
 					objMoveDiag(objIndex, 0)
 				end}
-				mapFlagSet(497, true)
+				eventFlagSet(497, true)
 			end,
 			assert(_0a7c28)
 		)
 	else
 		dialog"My grandfather was a servant for the richest man in town."
 
-		if mapFlagGet(496)
-		or not mapFlagGet(261)
+		if eventFlagGet(496)
+		or not eventFlagGet(261)
 		then return end
 
-		if mapFlagGet(260) then
+		if eventFlagGet(260) then
 			--_0a7bf8
 			dialog"Merchant, right?\nYou may proceed."
-			mapFlagSet(496, true)
+			eventFlagSet(496, true)
 			objScript{objIndex=20, cb=|objIndex|do
 				objMove(objIndex, 2, 1)
 				objSetDir(objIndex, 0)
@@ -373,17 +373,17 @@ map.npc[4]=||do
 end
 
 map.npc[3]=||do
-	if mapFlagGet(496) then return end
+	if eventFlagGet(496) then return end
 	dialog"I'm off work.\nGet lost!"
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 2)
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 1)
 	end}
-	mapFlagSet(258, true)
-	mapFlagSet(775, true)
-	mapFlagSet(778, false)
+	eventFlagSet(258, true)
+	eventFlagSet(775, true)
+	eventFlagSet(778, false)
 	objScript{objIndex=19, cb=|objIndex|do
 		objMove(objIndex, 0, 6)
 		objMove(objIndex, 1, 2)
@@ -396,32 +396,32 @@ map.npc[3]=||do
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=0, pos={0x16, 0x0d}, useStartEvent=true}
 end
 
 map.touch[4]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x22, 0x22}, useStartEvent=true}
 end
 
 map.touch[5]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x25, 0x2a}, useStartEvent=true}
 end
 
 map.touch[6]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x2e, 0x29}, useStartEvent=true}
 end
 
 map.touch[7]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x30, 0x24}, useStartEvent=true}
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(29) or mapFlagGet(27) then return end
+	if not eventFlagGet(29) or eventFlagGet(27) then return end
 	SetPartyForCharFlag()
 	objScript{objIndex=1, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -451,11 +451,11 @@ map.touch[0]=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	objSetSolid(1, true)
 	objSetSolid(6, true)
-	mapFlagSet(27, true)
+	eventFlagSet(27, true)
 end
 
 map.start=||do
-	if not mapFlagGet(497) then return end
+	if not eventFlagGet(497) then return end
 	return _0aed21()
 end
 

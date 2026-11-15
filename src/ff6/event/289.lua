@@ -6,7 +6,7 @@ local map = {touch={}, npc={}}
 -- Maranda: Weapon Shop
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(80)
 	else
 		openShopMenu(37)

@@ -19,9 +19,9 @@ local map196_npc3 = require 'ff6.event.196'.npc![3]
 map.npc[0]=map.npc[1]:=map.npc[2]:=map.npc[3]:=map.npc[4]:=map.npc[5]:=map.npc[6]:= map196_npc3
 
 map.touch[0]=||do
-	if mapFlagGet(210) then return end
-	mapFlagSet(460, true)
-	mapFlagSet(1666, true)
+	if eventFlagGet(210) then return end
+	eventFlagSet(460, true)
+	eventFlagSet(1666, true)
 	setMap{mapIndex=181, dir=0, pos={0x0e, 0x14}, noFadeIn=true, useStartEvent=true}
 	playSong(0)
 	fadeIn(8)
@@ -185,8 +185,8 @@ map.touch[0]=||do
 		objMoveDiag(objIndex, 2)
 		objMove(objIndex, 2, 6)
 	end}
-	mapFlagSet(1666, false)
-	mapFlagSet(1667, false)
+	eventFlagSet(1666, false)
+	eventFlagSet(1667, false)
 	setMap{mapIndex=180, dir=3, pos={0x28, 0x38}, noFadeIn=true, useStartEvent=true}
 	objSetSolid(24, false)
 	objSetSolid(16, false)
@@ -530,7 +530,7 @@ map.touch[0]=||do
 	end}
 	sleep(1)
 	setCharSwitchFlags(0xe1)
-	if not mapFlagGet(427) then
+	if not eventFlagGet(427) then
 		dialog("I bumped into Sir [GAU] in Maranda. He said he had to become stronger if he was to face Kefka.[CLEAR]He probably returned to the Veldt.", {bottomOfScreen=true})
 		sleep(1/2)
 	end
@@ -540,13 +540,13 @@ map.touch[0]=||do
 	sleep(6/4)
 	setScreenLocked(false)
 	PartySetSolid()
-	mapFlagSet(460, false)
-	mapFlagSet(210, true)
-	mapFlagSet(900, false)
-	mapFlagSet(1665, false)
-	mapFlagSet(1669, true)
+	eventFlagSet(460, false)
+	eventFlagSet(210, true)
+	eventFlagSet(900, false)
+	eventFlagSet(1665, false)
+	eventFlagSet(1669, true)
 	CountParty()
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		createObj(2)
 		charSetParty(2, 1)
 		sortObjects()
@@ -555,7 +555,7 @@ map.touch[0]=||do
 	objIncHP(2, math.huge)
 	objIncMP(2, math.huge)
 	objStatusAnd(2, 0x0000)
-	mapFlagSet(754, true)
+	eventFlagSet(754, true)
 	setMap{mapIndex=180, dir=2, pos={0x2a, 0x38}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	fadeIn(8)
@@ -568,7 +568,7 @@ map.npc[7]=||do
 end
 
 map.npc[9]=||do
-	if not mapFlagGet(663) then
+	if not eventFlagGet(663) then
 		dialog"Locked!"
 		return
 	end
@@ -579,7 +579,7 @@ map.npc[9]=||do
 	sleep(1/2)
 	dialog"W…why…\n[PAUSE]A child could use this machine!\nThis is a joke! I'll never be afraid of machines again![CLEAR]Found “Machinery Manual”\n……and…… [PAUSE]\n“Book of Secrets.”"
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		SetPartyForCharFlag()
 		PartySetNotSolid()
 		partySetChars(2, 255, 255, 255)
@@ -652,10 +652,10 @@ map.npc[9]=||do
 		PartySetSolid()
 	end
 	--_0c434c
-	mapFlagSet(473, true)
+	eventFlagSet(473, true)
 	objSetVisible(25, false)
 	sortObjects()
-	mapFlagSet(1668, false)
+	eventFlagSet(1668, false)
 	setUserControl(true)
 end
 

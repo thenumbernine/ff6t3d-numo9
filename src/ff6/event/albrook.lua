@@ -9,14 +9,14 @@ M.Start = ||do
 		spcInterrupt(0xff0181)
 		playSong(29)
 	end
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		spcInterrupt(0xff0181)
 		playSong(52)
-	elseif mapFlagGet(155) then
+	elseif eventFlagGet(155) then
 		return _0c5f28()
-	elseif mapFlagGet(154) then
+	elseif eventFlagGet(154) then
 		playSong(7)
-	elseif not mapFlagGet(125) then
+	elseif not eventFlagGet(125) then
 		return _0c5f28()
 	else
 		spcInterrupt(0xff0181)

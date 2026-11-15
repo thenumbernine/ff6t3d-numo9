@@ -26,12 +26,12 @@ map.npc[5] = GetAway
 map.start = docksEvents!.DocksStart
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=0, pos={0x13, 0x36}, useStartEvent=true}
 end
 
 map.touch[3]=map.touch[4]:=||do
-	if not mapFlagGet(72) or mapFlagGet(630) then return end
+	if not eventFlagGet(72) or eventFlagGet(630) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 2)
@@ -63,9 +63,9 @@ map.touch[3]=map.touch[4]:=||do
 	fadeOut(4)
 	waitForFade()
 	objSetVisible(49, false)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setMap{mapIndex=47, zUpper=true, dir=0, pos={0x32, 0x22}, useStartEvent=true, async=true}
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	objScript{objIndex=17, cb=|objIndex|do
 		objMove(objIndex, 0, 8)
 		objMove(objIndex, 3, 2)

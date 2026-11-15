@@ -13,7 +13,7 @@ local TzenStart = require 'ff6.event.tzen'!.Start
 
 map.start=||do
 	TzenStart()
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=21, cb=|objIndex|do
 		repeat
 			objSetSpeed(objIndex, 2)
@@ -83,7 +83,7 @@ map.start=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"Our poor kids'll be back soon, won't they?"
 	else
 		dialog"Most of the town's youths were led off to serve as Imperial troopers."
@@ -91,7 +91,7 @@ map.npc[0]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"Time to put Tzen back together!"
 	else
 		dialog"I heard there's a huge gate deep inside a cave to the east."
@@ -99,7 +99,7 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"Thanks to you people peace has been achieved!"
 	else
 		dialog"Our royal family was slaughtered by the Empire."
@@ -107,7 +107,7 @@ map.npc[2]=||do
 end
 
 map.npc[3]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"The world seems to be getting back to normal…"
 	else
 		dialog"Some friendly advice! There's a weapon called the Guardian.\nIt can't move, but it's very powerful. Run, if you meet it!"
@@ -115,7 +115,7 @@ map.npc[3]=||do
 end
 
 map.npc[5]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"Waaah! I wanna play outside!"
 	else
 		dialog"I said it's dangerous outside,\nso you can't go out!"
@@ -123,7 +123,7 @@ map.npc[5]=||do
 end
 
 map.npc[4]=||do
-	if mapFlagGet(125) then
+	if eventFlagGet(125) then
 		dialog"The Imperial troopers are gone. Now we can live in peace."
 	else
 		dialog"Our kid's still not home.\nEven though we said it was dangerous outside!"
@@ -132,18 +132,18 @@ end
 
 -- also map305_npc0
 map.npc[6]=||do
-	if mapFlagGet(636) then
+	if eventFlagGet(636) then
 		--_0c5e27
 		dialog"Got any juicy gossip?!"
-	elseif mapFlagGet(164) then
+	elseif eventFlagGet(164) then
 		--_0c5df4
 		dialog"The world's going to heck in a hand basket…just look at this weird stone![CLEAR]If you want it, just give me 10 GP.\n[PROMPT] Yes\n[PROMPT] No"
 		return callForDialogResult(
 			||do
 				takeGP(10)
-				if mapFlagGet(446) then return NotEnoughGP() end
+				if eventFlagGet(446) then return NotEnoughGP() end
 				giveEsper(75)
-				mapFlagSet(636, true)
+				eventFlagSet(636, true)
 				playSound(141)
 				dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
 				setUserControl(true)
@@ -155,9 +155,9 @@ map.npc[6]=||do
 		return callForDialogResult(
 			||do
 				takeGP(3000)
-				if mapFlagGet(446) then return NotEnoughGP() end
+				if eventFlagGet(446) then return NotEnoughGP() end
 				giveEsper(75)
-				mapFlagSet(636, true)
+				eventFlagSet(636, true)
 				playSound(141)
 				dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
 				setUserControl(true)

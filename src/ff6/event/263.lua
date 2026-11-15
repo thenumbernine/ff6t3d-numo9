@@ -26,10 +26,10 @@ local _0c79a4=||do
 	sortObjects()
 	sleep(1)
 	dialog("Our friends are all gone…\nWe haven't much time left…\nNo choice but to entrust you with our essences…", {hideBG=true})
-	mapFlagSet(1606, false)
-	mapFlagSet(1607, true)
-	mapFlagSet(1608, true)
-	mapFlagSet(627, false)
+	eventFlagSet(1606, false)
+	eventFlagSet(1607, true)
+	eventFlagSet(1608, true)
+	eventFlagSet(627, false)
 	setUserControl(true)
 end
 
@@ -241,7 +241,7 @@ local _0c7451=||do
 	end}
 	objSetVisible(23, false)
 	sortObjects()
-	mapFlagSet(95, true)
+	eventFlagSet(95, true)
 	setScreenLocked(false)
 	setUserControl(true)
 end
@@ -320,7 +320,7 @@ end
 map.start=||do
 	changeMapPalette(14, 12)
 	changeMapPalette(15, 10)
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=16, cb=|objIndex|do
 		repeat
 			objSetSpeed(objIndex, 0)
@@ -411,7 +411,7 @@ map.start=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(95) then return end
+	if eventFlagGet(95) then return end
 	playSound(205)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -432,10 +432,10 @@ map.touch[1]=||do
 		objMoveDiag(objIndex, 3)
 		objAction(objIndex, 9, true)
 	end}
-	if not mapFlagGet(559) then return _0c7451() end
+	if not eventFlagGet(559) then return _0c7451() end
 end
 map.touch[2]=||do
-	if mapFlagGet(95) then return end
+	if eventFlagGet(95) then return end
 	playSound(205)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -456,10 +456,10 @@ map.touch[2]=||do
 		objMoveDiag(objIndex, 3)
 		objAction(objIndex, 9, true)
 	end}
-	if not mapFlagGet(559) then return _0c7451() end
+	if not eventFlagGet(559) then return _0c7451() end
 end
 map.touch[0]=||do
-	if mapFlagGet(95) then return end
+	if eventFlagGet(95) then return end
 	playSound(205)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -489,7 +489,7 @@ map.touch[3]=||do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 1)
 	end}
-	if not mapFlagGet(559) then return _0c7588() end
+	if not eventFlagGet(559) then return _0c7588() end
 end
 map.touch[5]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -498,7 +498,7 @@ map.touch[5]=||do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 2)
 	end}
-	if not mapFlagGet(559) then return _0c7588() end
+	if not eventFlagGet(559) then return _0c7588() end
 end
 map.touch[4]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -517,7 +517,7 @@ map.touch[6]=||do
 		objDisableAnimation(objIndex)
 		objMoveDiag(objIndex, 1)
 	end}
-	if not mapFlagGet(559) then return _0c75d0() end
+	if not eventFlagGet(559) then return _0c75d0() end
 end
 map.touch[7]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -595,11 +595,11 @@ end
 
 -- also map264_npc4
 map.npc[8]=||do
-	if mapFlagGet(96) then
+	if eventFlagGet(96) then
 		--_0c7986
 		dialog"IFRIT: Gestahl has grabbed our friends and is trying to drain them of their power.[CLEAR]I, too, suffered my turn in one of the glass tubes…"
-		mapFlagSet(626, true)
-		if mapFlagGet(628) then return _0c79a4() end
+		eventFlagSet(626, true)
+		if eventFlagGet(628) then return _0c79a4() end
 		return
 	end
 	playSound(245)
@@ -650,17 +650,17 @@ map.npc[8]=||do
 			objSetDir(objIndex, 3)
 		end}
 	end
-	mapFlagSet(96, true)
-	mapFlagSet(627, true)
+	eventFlagSet(96, true)
+	eventFlagSet(627, true)
 	setUserControl(true)
 end
 
 -- also map264_npc5
 map.npc[9]=||do
-	if not mapFlagGet(96) then return end
+	if not eventFlagGet(96) then return end
 	dialog"SHIVA: They drained our powers, then threw us away to…\nWe haven't long to live."
-	mapFlagSet(628, true)
-	if mapFlagGet(626) then return _0c79a4() end
+	eventFlagSet(628, true)
+	if eventFlagGet(626) then return _0c79a4() end
 end
 
 return map

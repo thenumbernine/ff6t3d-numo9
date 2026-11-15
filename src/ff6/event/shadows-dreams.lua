@@ -5,7 +5,7 @@ local M = {}
 -- Shadow's dreams
 
 local InnDream4=||do
-	if mapFlagGet(40) then return end
+	if eventFlagGet(40) then return end
 	setMap{mapIndex=182, dir=0, pos={0x18, 0x1a}, noFadeIn=true, async=true}
 	tintColors(7, 4, 255)
 	pixelateScreen(1)
@@ -66,11 +66,11 @@ local InnDream4=||do
 	fadeOut(8)
 	waitForFade()
 	sleep(2)
-	mapFlagSet(40, true)
+	eventFlagSet(40, true)
 end
 
 local InnDream3=||do
-	if mapFlagGet(39) then return InnDream4() end
+	if eventFlagGet(39) then return InnDream4() end
 	setMap{mapIndex=170, dir=0, pos={0x08, 0x10}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=5, color=7, intensity=0}
 	changeSpritePalette{func=5, color=7, intensity=0}
@@ -159,12 +159,12 @@ local InnDream3=||do
 	playSound(174)
 	dialog("BARAM: Clyde!\nHow dare you!?", {hideBG=true})
 	fadeOut(8)
-	mapFlagSet(39, true)
+	eventFlagSet(39, true)
 	sleep(2)
 end
 
 local InnDream2=||do
-	if mapFlagGet(38) then return InnDream3() end
+	if eventFlagGet(38) then return InnDream3() end
 	setMap{mapIndex=174, dir=0, pos={0x17, 0x09}, noFadeIn=true, async=true}
 	changeBackgroundPalette{func=5, color=7, intensity=0}
 	for i=1,31 do
@@ -232,7 +232,7 @@ local InnDream2=||do
 	dialog("CLYDE: Great train robbers of the century…\n[SHADOW]…?", {hideBG=true})
 	fadeOut(8)
 	sleep(10/4)
-	mapFlagSet(38, true)
+	eventFlagSet(38, true)
 end
 
 M.InnDream1=||do
@@ -244,7 +244,7 @@ M.InnDream1=||do
 	objSetVisible(50, false)
 	objSetVisible(51, false)
 	objSetVisible(52, false)
-	if mapFlagGet(36) then return InnDream2() end
+	if eventFlagGet(36) then return InnDream2() end
 	setMap{mapIndex=4, dir=0, pos={0x08, 0x07}, noFadeIn=true, async=true}
 	createObj(16)
 	objSetVisible(16, true)
@@ -299,7 +299,7 @@ M.InnDream1=||do
 	fadeOut(8)
 	deleteObj(16)
 	for i=1,2 do _0acdd4() end
-	mapFlagSet(36, true)
+	eventFlagSet(36, true)
 end
 
 return M

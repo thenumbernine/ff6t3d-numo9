@@ -36,21 +36,21 @@ local _0b8294=||do
 end -- return
 
 map.touch[2]=||do
-	if not mapFlagGet(432) or mapFlagGet(496) or not mapFlagGet(50) then return end
-	mapFlagSet(496, true)
+	if not eventFlagGet(432) or eventFlagGet(496) or not eventFlagGet(50) then return end
+	eventFlagSet(496, true)
 	dialog"Need a rest?\n[PROMPT](Yes)\n[PROMPT](No)"
 	return callForDialogResult(
 		||do
 			setCharSwitchFlags(0xde)
 			sortObjects()
 
-			if mapFlagGet(218) or not mapFlagGet(164) or not mapFlagGet(418) then
+			if eventFlagGet(218) or not eventFlagGet(164) or not eventFlagGet(418) then
 				return _0b8294()
 			end
 
 			CountParty()
 
-			if not mapFlagGet(419) then
+			if not eventFlagGet(419) then
 				return _0b8294()
 			end
 
@@ -90,7 +90,7 @@ map.touch[2]=||do
 			waitForFade()
 			charSetParty(2, 0)
 			deleteObj(2)
-			mapFlagSet(1315, true)
+			eventFlagSet(1315, true)
 			createObj(19)
 			sortObjects()
 			objSetVisible(19, true)
@@ -153,7 +153,7 @@ map.touch[2]=||do
 				objSetDir(objIndex, 2)
 			end}
 			sleep(3/4)
-			mapFlagSet(1527, true)
+			eventFlagSet(1527, true)
 			createObj(20)
 			sortObjects()
 			objSetVisible(20, true)
@@ -348,146 +348,146 @@ map.touch[2]=||do
 			fadeOutSong(32)
 			fadeOut(2)
 			waitForFade()
-			mapFlagSet(1527, false)
+			eventFlagSet(1527, false)
 			setScreenLocked(false)
 			objSetSolid(49, true)
 
 			--_0b84ff
 			setCharSwitchFlags(0xe2)
-			if mapFlagGet(416) then
+			if eventFlagGet(416) then
 				--_0b859f
 				charSetParty(0, 0)
 				deleteObj(0)
-				mapFlagSet(1316, true)
-			elseif mapFlagGet(417) then
+				eventFlagSet(1316, true)
+			elseif eventFlagGet(417) then
 				--_0b85a7
 				charSetParty(1, 0)
 				deleteObj(1)
-				mapFlagSet(1317, true)
-			elseif mapFlagGet(419) then
+				eventFlagSet(1317, true)
+			elseif eventFlagGet(419) then
 				--_0b85af
 				charSetParty(3, 0)
 				deleteObj(3)
-				mapFlagSet(1318, true)
-			elseif mapFlagGet(420) then
+				eventFlagSet(1318, true)
+			elseif eventFlagGet(420) then
 				--_0b85b7
 				charSetParty(4, 0)
 				deleteObj(4)
-				mapFlagSet(1319, true)
-			elseif mapFlagGet(421) then
+				eventFlagSet(1319, true)
+			elseif eventFlagGet(421) then
 				--_0b85bf
 				charSetParty(5, 0)
 				deleteObj(5)
-				mapFlagSet(1320, true)
-			elseif mapFlagGet(422) then
+				eventFlagSet(1320, true)
+			elseif eventFlagGet(422) then
 				--_0b85c7
 				charSetParty(6, 0)
 				deleteObj(6)
-				mapFlagSet(1321, true)
-			elseif mapFlagGet(423) then
+				eventFlagSet(1321, true)
+			elseif eventFlagGet(423) then
 				--_0b85cf
 				charSetParty(7, 0)
 				deleteObj(7)
-				mapFlagSet(1322, true)
-			elseif mapFlagGet(424) then
+				eventFlagSet(1322, true)
+			elseif eventFlagGet(424) then
 				--_0b85d7
 				charSetParty(8, 0)
 				deleteObj(8)
-				mapFlagSet(1323, true)
-			elseif mapFlagGet(425) then
+				eventFlagSet(1323, true)
+			elseif eventFlagGet(425) then
 				--_0b85df
 				charSetParty(9, 0)
 				deleteObj(9)
-				mapFlagSet(1324, true)
-			elseif mapFlagGet(426) then
+				eventFlagSet(1324, true)
+			elseif eventFlagGet(426) then
 				--_0b85e7
 				charSetParty(10, 0)
 				deleteObj(10)
-				mapFlagSet(1325, true)
-			elseif mapFlagGet(427) then
+				eventFlagSet(1325, true)
+			elseif eventFlagGet(427) then
 				--_0b85ef
 				charSetParty(11, 0)
 				deleteObj(11)
-				mapFlagSet(1326, true)
-			elseif mapFlagGet(428) then
+				eventFlagSet(1326, true)
+			elseif eventFlagGet(428) then
 				--_0b85f7
 				charSetParty(12, 0)
 				deleteObj(12)
-				mapFlagSet(1327, true)
-			elseif mapFlagGet(429) then
+				eventFlagSet(1327, true)
+			elseif eventFlagGet(429) then
 				--_0b85ff
 				charSetParty(13, 0)
 				deleteObj(13)
-				mapFlagSet(1328, true)
+				eventFlagSet(1328, true)
 			end
 
 			--_0b854f
 			setCharSwitchFlags(0xe2)
-			if mapFlagGet(416) then
+			if eventFlagGet(416) then
 				--_0b8607
 				charSetParty(0, 0)
 				deleteObj(0)
-				mapFlagSet(1329, true)
-			elseif mapFlagGet(417) then
+				eventFlagSet(1329, true)
+			elseif eventFlagGet(417) then
 				--_0b860f
 				charSetParty(1, 0)
 				deleteObj(1)
-				mapFlagSet(1330, true)
-			elseif mapFlagGet(419) then
+				eventFlagSet(1330, true)
+			elseif eventFlagGet(419) then
 				--_0b8617
 				charSetParty(3, 0)
 				deleteObj(3)
-				mapFlagSet(1331, true)
-			elseif mapFlagGet(420) then
+				eventFlagSet(1331, true)
+			elseif eventFlagGet(420) then
 				--_0b861f
 				charSetParty(4, 0)
 				deleteObj(4)
-				mapFlagSet(1332, true)
-			elseif mapFlagGet(421) then
+				eventFlagSet(1332, true)
+			elseif eventFlagGet(421) then
 				--_0b8627
 				charSetParty(5, 0)
 				deleteObj(5)
-				mapFlagSet(1333, true)
-			elseif mapFlagGet(422) then
+				eventFlagSet(1333, true)
+			elseif eventFlagGet(422) then
 				--_0b862f
 				charSetParty(6, 0)
 				deleteObj(6)
-				mapFlagSet(1334, true)
-			elseif mapFlagGet(423) then
+				eventFlagSet(1334, true)
+			elseif eventFlagGet(423) then
 				--_0b8637
 				charSetParty(7, 0)
 				deleteObj(7)
-				mapFlagSet(1335, true)
-			elseif mapFlagGet(424) then
+				eventFlagSet(1335, true)
+			elseif eventFlagGet(424) then
 				--_0b863f
 				charSetParty(8, 0)
 				deleteObj(8)
-				mapFlagSet(1336, true)
-			elseif mapFlagGet(425) then
+				eventFlagSet(1336, true)
+			elseif eventFlagGet(425) then
 				--_0b8647
 				charSetParty(9, 0)
 				deleteObj(9)
-				mapFlagSet(1337, true)
-			elseif mapFlagGet(426) then
+				eventFlagSet(1337, true)
+			elseif eventFlagGet(426) then
 				--_0b864f
 				charSetParty(10, 0)
 				deleteObj(10)
-				mapFlagSet(1338, true)
-			elseif mapFlagGet(427) then
+				eventFlagSet(1338, true)
+			elseif eventFlagGet(427) then
 				--_0b8657
 				charSetParty(11, 0)
 				deleteObj(11)
-				mapFlagSet(1339, true)
-			elseif mapFlagGet(428) then
+				eventFlagSet(1339, true)
+			elseif eventFlagGet(428) then
 				--_0b865f
 				charSetParty(12, 0)
 				deleteObj(12)
-				mapFlagSet(1340, true)
-			elseif mapFlagGet(429) then
+				eventFlagSet(1340, true)
+			elseif eventFlagGet(429) then
 				--_0b8667
 				charSetParty(13, 0)
 				deleteObj(13)
-				mapFlagSet(1341, true)
+				eventFlagSet(1341, true)
 			end
 
 			updateParty()
@@ -510,7 +510,7 @@ map.npc[8]=||do
 	objSetVisible(24, false)
 	deleteObj(23)
 	deleteObj(24)
-	mapFlagSet(1353, false)
+	eventFlagSet(1353, false)
 	sortObjects()
 	dialog("\n[TAB 5]Received the Magicite\n[TAB 14]“Alexandr.”[END]M", {bottomOfScreen=true})
 end
@@ -530,21 +530,21 @@ map.start=||do
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(50) then return end
+	if not eventFlagGet(50) then return end
 	setMap{mapIndex=285, dir=2, pos={0x1c, 0x0e}, useStartEvent=true}
 end
 map.touch[4]=||do
-	if not mapFlagGet(50) then return end
+	if not eventFlagGet(50) then return end
 	setMap{mapIndex=285, dir=2, pos={0x25, 0x0d}, useStartEvent=true}
 end
 map.touch[5]=||do
-	if not mapFlagGet(50) then return end
+	if not eventFlagGet(50) then return end
 	setMap{mapIndex=285, dir=2, pos={0x1c, 0x21}, useStartEvent=true}
 end
 
 map.touch[0]=||do
-	if mapFlagGet(49) then return end
-	mapFlagSet(1292, false)
+	if eventFlagGet(49) then return end
+	eventFlagSet(1292, false)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 3, 26)
 		objSetDir(objIndex, 2)
@@ -672,8 +672,8 @@ map.touch[0]=||do
 		objSetPos(objIndex, 40, 9)
 	end}
 	sleep(3/4)
-	mapFlagSet(460, false)
-	mapFlagSet(49, true)
+	eventFlagSet(460, false)
+	eventFlagSet(49, true)
 	playSong(12)
 	objScript{objIndex=48, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -696,7 +696,7 @@ map.npc[0]=||do
 	objWaitFor(16)
 end
 map.touch[1]=||do
-	if mapFlagGet(125) then return end
+	if eventFlagGet(125) then return end
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)

@@ -29,7 +29,7 @@ end
 
 -- only called by map305
 local _0c5980=||do
-	if mapFlagGet(650) then return end
+	if eventFlagGet(650) then return end
 	stopTimer(0)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -135,12 +135,12 @@ local _0c5980=||do
 	end}
 	setScreenLocked(false)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(422) then
+	if not eventFlagGet(422) then
 		--_0c5a27
 		dialog"[SABIN]!\nYou're alive!"
 	else
 		dialog"[CELES]: [SABIN]!\nYou're alive!"
-		if mapFlagGet(559) then return end
+		if eventFlagGet(559) then return end
 	end
 
 	--_0c5a2a
@@ -177,13 +177,13 @@ local _0c5980=||do
 	end}
 	sleep(1)
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(422) then
+	if not eventFlagGet(422) then
 		sleep(1/2)
 		dialog"We thought everyone was gone…\nWe'd given up all hope…[CLEAR]But… [PAUSE]fortunately, I was wrong! Now I know they're all alive! We need to find everyone! Then…"
 	else
 		sleep(1/2)
 		dialog"[CELES]: I thought everyone was gone.\nI had given up all hope.[CLEAR]But… [PAUSE]fortunately, I was wrong! Now I know they're all alive! We need to find everyone! Then…"
-		if mapFlagGet(559) then return end
+		if eventFlagGet(559) then return end
 	end
 
 	--_0c5a6b
@@ -210,18 +210,18 @@ local _0c5980=||do
 		objSetDir(objIndex, 1)
 	end}
 	sleep(2)
-	mapFlagSet(650, true)
+	eventFlagSet(650, true)
 	fadeOutSong(160)
 	fadeOut(4)
 	waitForFade()
 	sleep(2)
-	mapFlagSet(1640, true)
-	mapFlagSet(1644, false)
-	mapFlagSet(1642, false)
-	mapFlagSet(460, false)
-	mapFlagSet(700, false)
+	eventFlagSet(1640, true)
+	eventFlagSet(1644, false)
+	eventFlagSet(1642, false)
+	eventFlagSet(460, false)
+	eventFlagSet(700, false)
 	CountParty()
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		createObj(5)
 		charSetParty(5, 1)
 		sortObjects()
@@ -231,7 +231,7 @@ local _0c5980=||do
 	objIncHP(5, math.huge)
 	objIncMP(5, math.huge)
 	objStatusAnd(5, 0x0000)
-	mapFlagSet(757, true)
+	eventFlagSet(757, true)
 	setMap{mapIndex=305, dir=2, pos={0x0f, 0x0e}, noFadeIn=true, useStartEvent=true, async=true}
 	updateParty()
 	fadeIn(4)
@@ -241,7 +241,7 @@ local _0c5980=||do
 end
 
 timerAddrs[0x0c592e]=||do
-	mapFlagSet(1642, false)
+	eventFlagSet(1642, false)
 	setMap{mapIndex=305, dir=0, pos={0x0f, 0x09}, noFadeIn=true, useStartEvent=true}
 	objSetVisible(49, false)
 	sortObjects()
@@ -257,15 +257,15 @@ timerAddrs[0x0c592e]=||do
 	end}
 	sleep(2)
 	waitForDialogWindow()
-	mapFlagSet(460, false)
-	mapFlagSet(700, false)
+	eventFlagSet(460, false)
+	eventFlagSet(700, false)
 	fadeOut(4)
 	waitForFade()
 	GameOver()
 end
 
 map.start=||do
-	if not mapFlagGet(650) then
+	if not eventFlagGet(650) then
 		--_0c56ef
 		setMapLayer{layer=1, x=5, y=5, w=7, h=7, data={189, 80, 80, 114, 80, 130, 53, 189, 113, 68, 69, 70, 38, 71, 254, 189, 84, 85, 86, 221, 87, 36, 254, 80, 222, 80, 38, 35, 52, 36, 113, 7, 189, 237, 118, 233, 36, 144, 145, 222, 221, 24, 233, 52, 53, 189, 254, 54, 8}}
 		setMapLayer{layer=1, x=11, y=4, w=9, h=5, data={233, 233, 0, 233, 233, 80, 233, 233, 237, 53, 80, 53, 7, 221, 113, 238, 7, 237, 71, 189, 37, 7, 189, 7, 34, 7, 222, 87, 18, 89, 189, 237, 5, 222, 38, 54, 35, 37, 143, 238, 221, 21, 237, 54, 195}}
@@ -274,14 +274,14 @@ map.start=||do
 	else
 		_0c55bb()
 		_0c565e()
-		if mapFlagGet(559) then return end
+		if eventFlagGet(559) then return end
 	end
 	--_0c57b9
 	setMapLayer{layer=1, x=16, y=17, w=3, h=5, data={62, 195, 195, 195, 24, 24, 189, 237, 237, 189, 189, 53, 254, 221, 36}}
 	setMapLayer{layer=2, x=16, y=17, w=3, h=3, data={100, 254, 202, 205, 205, 206, 0, 0, 80}}
 	refreshMapLayerChanges()
-	if mapFlagGet(650) then
-		if mapFlagGet(438) then return end
+	if eventFlagGet(650) then
+		if eventFlagGet(438) then return end
 		objScript{objIndex=16, cb=|objIndex|do
 			repeat
 				objMove(objIndex, 3, 1)
@@ -332,16 +332,16 @@ map.start=||do
 		end}
 	end
 	--_0c5829
-	if mapFlagGet(650) then return end
+	if eventFlagGet(650) then return end
 	objScript{objIndex=17, block=true, cb=|objIndex|do
 		objAction(objIndex, 22, false)
 	end}
-	if not mapFlagGet(637) or mapFlagGet(650) then return end
+	if not eventFlagGet(637) or eventFlagGet(650) then return end
 	shakeScreen(246)
 end
 
 map.touch[2]=map.touch[3]:=||do
-	if mapFlagGet(637) then return end
+	if eventFlagGet(637) then return end
 	playSong(0)
 	for i=1,3 do
 		flashScreenColor(224)
@@ -425,18 +425,18 @@ map.touch[2]=map.touch[3]:=||do
 	objSetVisible(24, true)
 	objSetVisible(26, true)
 	sortObjects()
-	mapFlagSet(460, true)
-	mapFlagSet(700, true)
-	mapFlagSet(637, true)
-	mapFlagSet(1640, false)
-	mapFlagSet(1642, true)
-	mapFlagSet(1645, true)
-	mapFlagSet(1639, false)
+	eventFlagSet(460, true)
+	eventFlagSet(700, true)
+	eventFlagSet(637, true)
+	eventFlagSet(1640, false)
+	eventFlagSet(1642, true)
+	eventFlagSet(1645, true)
+	eventFlagSet(1639, false)
 	setUserControl(true)
 end
 
 map.touch[0]=map.touch[1]:=||do
-	if not mapFlagGet(637) or mapFlagGet(650) then return end
+	if not eventFlagGet(637) or eventFlagGet(650) then return end
 	createObj(32)
 	objSetVisible(32, true)
 	sortObjects()
@@ -461,15 +461,15 @@ map.touch[0]=map.touch[1]:=||do
 end
 
 map.touch[4]=||do
-	if mapFlagGet(651) then return _0c5980() end
-	if mapFlagGet(652) then return end
+	if eventFlagGet(651) then return _0c5980() end
+	if eventFlagGet(652) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(422) then
+	if not eventFlagGet(422) then
 		--_0c591c
 		dialog"“[SABIN]!!”[CLEAR][SABIN]: Hey! You're alive!!!\nGet in there, quick!"
 	else
 		dialog"[CELES]: [SABIN]![CLEAR][SABIN]: Hey! [CELES]!\n[CELES]: Let's head in!\n[SABIN]: Wait!!"
-		if mapFlagGet(559) then return end
+		if eventFlagGet(559) then return end
 	end
 
 	--_0c591f
@@ -477,12 +477,12 @@ map.touch[4]=||do
 	dialog"[SABIN]: If I move.\nThe whole house'll collapse. First… [PAUSE]save the child that's in there…[CLEAR]I can't hold this up forever, so…\nGet out on the hum…urgh…"
 	sleep(1/2)
 	startTimer{duration=21600, timerIndex=0, showInMenu=true, endsBattle=true, showInMap=true, cb=0x0c592e}
-	mapFlagSet(652, true)
+	eventFlagSet(652, true)
 	setUserControl(true)
 end
 
 map.npc[1]=||do
-	if mapFlagGet(651) then return _0c5980() end
+	if eventFlagGet(651) then return _0c5980() end
 	dialog"[SABIN]: If I move.\nThe whole house'll collapse. First… [PAUSE]save the child that's in there…[CLEAR]I can't hold this up forever, so…\nGet out on the hum…urgh…"
 end
 
@@ -544,18 +544,18 @@ end
 
 -- also map306_npc6
 map.npc[0]=||do
-	if mapFlagGet(636) then
+	if eventFlagGet(636) then
 		--_0c5e27
 		dialog"Got any juicy gossip?!"
-	elseif mapFlagGet(164) then
+	elseif eventFlagGet(164) then
 		--_0c5df4
 		dialog"The world's going to heck in a hand basket…just look at this weird stone![CLEAR]If you want it, just give me 10 GP.\n[PROMPT] Yes\n[PROMPT] No"
 		return callForDialogResult(
 			||do
 				takeGP(10)
-				if mapFlagGet(446) then return NotEnoughGP() end
+				if eventFlagGet(446) then return NotEnoughGP() end
 				giveEsper(75)
-				mapFlagSet(636, true)
+				eventFlagSet(636, true)
 				playSound(141)
 				dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
 				setUserControl(true)
@@ -567,9 +567,9 @@ map.npc[0]=||do
 		return callForDialogResult(
 			||do
 				takeGP(3000)
-				if mapFlagGet(446) then return NotEnoughGP() end
+				if eventFlagGet(446) then return NotEnoughGP() end
 				giveEsper(75)
-				mapFlagSet(636, true)
+				eventFlagSet(636, true)
 				playSound(141)
 				dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Sraphim.”[END]Th"
 				setUserControl(true)

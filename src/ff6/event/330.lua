@@ -116,14 +116,14 @@ end
 
 
 map.touch[0]=map.touch[1]:=||do
-	if mapFlagGet(125) then return end
+	if eventFlagGet(125) then return end
 	spcInterrupt(0x800181)
-	mapFlagSet(635, true)
+	eventFlagSet(635, true)
 end
 map.touch[2]=||do
-	if mapFlagGet(125) then return end
+	if eventFlagGet(125) then return end
 	spcInterrupt(0xff0181)
-	mapFlagSet(635, false)
+	eventFlagSet(635, false)
 end
 
 map.npc[6] = require 'ff6.event.323'.npc![3]
@@ -145,7 +145,7 @@ map.npc[7]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0c5b79
 		dialog"Oh…I think back on how nice the world used to be…"
 		sleep(1/2)
@@ -154,7 +154,7 @@ map.npc[1]=||do
 		fadeOutSong(160)
 		fadeOut(4)
 		waitForFade()
-		mapFlagSet(1633, true)
+		eventFlagSet(1633, true)
 		setMap{mapIndex=330, dir=0, pos={0x0c, 0x14}, noFadeIn=true, async=true}
 		fadeInSong(21, 32, true)
 		_0c5e72()
@@ -175,7 +175,7 @@ map.npc[1]=||do
 		fadeOut(2)
 		waitForFade()
 		sleep(1)
-		mapFlagSet(1633, false)
+		eventFlagSet(1633, false)
 		setMap{mapIndex=330, dir=0, pos={0x0c, 0x14}, noFadeIn=true, useStartEvent=true, async=true}
 		objSetVisible(49, true)
 		sortObjects()
@@ -188,7 +188,7 @@ map.npc[1]=||do
 		sleep(1/2)
 		dialog"…and realize it'll never be the same again…"
 		setUserControl(true)
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		--_0c608a
 		dialog"Since the soldiers are leaving, business is bound to pick up. Oops…better keep my mouth shut."
 	else
@@ -203,7 +203,7 @@ map.npc[2]=map.npc[3]:=map.npc[4]:=map.npc[5]:=||do
 end
 
 map.npc[0]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		openShopMenu(51)
 	else
 		openShopMenu(40)
@@ -211,7 +211,7 @@ map.npc[0]=||do
 end
 
 map.touch[3]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x12, 0x0d}, useStartEvent=true}
 	else
 		setMap{mapIndex=323, dir=2, pos={0x12, 0x0d}, useStartEvent=true}
@@ -219,7 +219,7 @@ map.touch[3]=||do
 end
 
 map.touch[4]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=324, dir=2, pos={0x2c, 0x0e}, useStartEvent=true}
 	else
 		setMap{mapIndex=323, dir=2, pos={0x2c, 0x0e}, useStartEvent=true}
@@ -228,13 +228,13 @@ end
 
 map.start=||do
 	--_0c5f36
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		spcInterrupt(0xff0181)
 		playSong(52)
-	elseif mapFlagGet(125) then
+	elseif eventFlagGet(125) then
 		spcInterrupt(0xff0181)
 		playSong(29)
-	elseif mapFlagGet(635) then
+	elseif eventFlagGet(635) then
 		spcInterrupt(0x800181)
 		playSong(21)
 	else
@@ -242,7 +242,7 @@ map.start=||do
 		playSong(21)
 	end
 
-	if not mapFlagGet(438) then _0c5e72() end
+	if not eventFlagGet(438) then _0c5e72() end
 end
 
 return map

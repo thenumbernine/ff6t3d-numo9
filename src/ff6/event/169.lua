@@ -13,7 +13,7 @@ local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 local MoveToFaceDownAtNPC = commonEvents!.MoveToFaceDownAtNPC
 
 map.npc[1]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		openShopMenu(13)
 	else
 		openShopMenu(56)
@@ -21,14 +21,14 @@ map.npc[1]=||do
 end
 map.npc[2]=||do
 	dialog"You took one look at me and thought I was a loser, right?[CLEAR]You're obligated to buy from me, now!"
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		openShopMenu(16)
 	else
 		openShopMenu(59)
 	end
 end
 map.npc[3]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		openShopMenu(14)
 	else
 		openShopMenu(57)
@@ -36,52 +36,52 @@ map.npc[3]=||do
 end
 
 map.npc[0]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		openShopMenu(15)
 	else
 		openShopMenu(58)
 	end
 end
 map.npc[4]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"Looks like junk, but…"
 	else
 		dialog"After the end of the world,\nI awoke all alone in Doma Castle.[CLEAR]When I would try to sleep there, demons would come for me. Oh! I don't want to remember that!"
 	end
 end
 map.npc[5]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"Have any imported goods?"
 	else
 		dialog"The ship to South Figaro's about to leave."
 	end
 end
 map.npc[6]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"The land to the east, Doma, fell to the Empire."
 	else
 		dialog"While traveling under the desert, Figaro Castle hit an obstacle and came to a halt."
 	end
 end
 map.npc[7]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"Move along, now.\nYou're in the way!"
 	else
 		dialog"The thieves are hanging out at the coffee shop. They all escaped from Figaro Castle."
 	end
 end
 map.npc[8]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"No one can reach Nikeah unless they have a ship!"
 	else
 		dialog"The road you followed here used to be under water."
 	end
 end
 map.npc[9]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a8fb0
 		dialog"I'm hiding away from Kefka."
-	elseif mapFlagGet(68) then
+	elseif eventFlagGet(68) then
 		--_0a8fac
 		dialog"The path leading north is now clear."
 	else
@@ -90,7 +90,7 @@ map.npc[9]=||do
 end
 
 map.npc[10]=||do
-	if mapFlagGet(499) then
+	if eventFlagGet(499) then
 		--_0a921a
 		MoveToFaceDownAtNPC()
 		SetPartyForCharFlag()
@@ -146,33 +146,33 @@ map.npc[10]=||do
 		sleep(1)
 		PartyHideAllExceptLeaderAndGiveUserControl()
 		PartySetSolid()
-		mapFlagSet(886, false)
-		mapFlagSet(888, true)
-	elseif mapFlagGet(497) then
+		eventFlagSet(886, false)
+		eventFlagSet(888, true)
+	elseif eventFlagGet(497) then
 		--_0a9204
-		if not mapFlagGet(498) then
+		if not eventFlagGet(498) then
 			dialog"[CELES]: [EDGAR]?[CLEAR]GERAD: Enough of this nonsense! I have things to do."
-			mapFlagSet(498, true)
+			eventFlagSet(498, true)
 			objScript{objIndex=26, cb=|objIndex|do
 				objMoveDiag(objIndex, 8)
 				objMove(objIndex, 3, 4)
 				objMove(objIndex, 2, 2)
 				objMove(objIndex, 3, 2)
 				objMove(objIndex, 2, 1)
-				mapFlagSet(499, true)
+				eventFlagSet(499, true)
 			end}
 		end
 	else
 		dialog"GERAD: What's your problem?[CLEAR][CELES]: Y…\nyou're [EDGAR], aren't you?!"
-		if not mapFlagGet(496) then
-			mapFlagSet(496, true)
+		if not eventFlagGet(496) then
+			eventFlagSet(496, true)
 			objScript{objIndex=26, cb=|objIndex|do
 				objMove(objIndex, 1, 2)
 				objMove(objIndex, 2, 4)
 				objMove(objIndex, 3, 1)
 				objMove(objIndex, 2, 4)
 				objSetDir(objIndex, 1)
-				mapFlagSet(497, true)
+				eventFlagSet(497, true)
 				repeat
 					objAction(objIndex, 34, true)
 					sleep(1/15)
@@ -185,10 +185,10 @@ map.npc[10]=||do
 end
 
 map.start=||do
-	if mapFlagGet(164) then
-		mapFlagSet(688, true)
+	if eventFlagGet(164) then
+		eventFlagSet(688, true)
 		playSong(29)
-		if mapFlagGet(295) then
+		if eventFlagGet(295) then
 			--_0aed9b
 			playSong(42)
 		end
@@ -197,7 +197,7 @@ map.start=||do
 		--_0aed9b
 		playSong(42)
 	end
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
 			sleep(80/15)
@@ -224,9 +224,9 @@ map.start=||do
 			objMove(objIndex, 1, 2)
 		until false
 	end}
-	if not mapFlagGet(885) then return end
+	if not eventFlagGet(885) then return end
 	setMapLayer{layer=1, x=16, y=54, w=1, h=2, data={4, 20}, refresh=true}
-	mapFlagSet(885, false)
+	eventFlagSet(885, false)
 	local _0aedd5=|objIndex|do
 		objMoveDiag(objIndex, 2)
 		objMove(objIndex, 2, 5)

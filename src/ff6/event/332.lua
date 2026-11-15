@@ -149,7 +149,7 @@ local _0bcfce=||do
 	end}
 	sleep(1)
 	dialog"[TERRA]: But…\n[PAUSE]I want to know what love is…\nnow!"
-	mapFlagSet(1288, true)
+	eventFlagSet(1288, true)
 	createObj(30)
 	sortObjects()
 	objSetVisible(30, true)
@@ -229,7 +229,7 @@ local _0bcfce=||do
 		objMove(objIndex, 1, 6)
 	end}
 	objSetSolid(49, true)
-	mapFlagSet(1286, true)
+	eventFlagSet(1286, true)
 	createObj(29)
 	objScript{objIndex=29, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 15, 13)
@@ -313,14 +313,14 @@ local _0bcfce=||do
 	dialog("[LOCKE]: I think I'm gonna…", {bottomOfScreen=true})
 	fadeOut(2)
 	waitForFade()
-	mapFlagSet(1286, false)
-	mapFlagSet(1297, true)
-	mapFlagSet(1288, false)
-	mapFlagSet(1287, true)
-	mapFlagSet(1314, true)
-	mapFlagSet(1299, false)
-	mapFlagSet(1346, true)
-	mapFlagSet(1381, true)
+	eventFlagSet(1286, false)
+	eventFlagSet(1297, true)
+	eventFlagSet(1288, false)
+	eventFlagSet(1287, true)
+	eventFlagSet(1314, true)
+	eventFlagSet(1299, false)
+	eventFlagSet(1346, true)
+	eventFlagSet(1381, true)
 	setScreenLocked(false)
 	sleep(1)
 	playSong(58)
@@ -380,7 +380,7 @@ local _0bcfce=||do
 		objSetPos(objIndex, 13, 13)
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(134, true)
+	eventFlagSet(134, true)
 	changeBackgroundPalette{func=7, color=6, intensity=3}
 	_0b6a77()
 	fadeIn(8)
@@ -388,7 +388,7 @@ local _0bcfce=||do
 end
 
 map.touch[0]=map.touch[1]:=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		setMap{mapIndex=324, dir=0, pos={0x2c, 0x1c}, useStartEvent=true}
 	else
 		setMap{mapIndex=323, dir=0, pos={0x2c, 0x1c}, useStartEvent=true}
@@ -399,14 +399,14 @@ map.start=||do
 	AlbrookStart()
 
 	--_0bc88e
-	if not mapFlagGet(164) and mapFlagGet(158) then
+	if not eventFlagGet(164) and eventFlagGet(158) then
 		for i=1,6 do
 			changeBackgroundPalette{func=4, color=7, intensity=3}
 		end
 	end
 
-	if mapFlagGet(155) then return end
-	if not mapFlagGet(131) then
+	if eventFlagGet(155) then return end
+	if not eventFlagGet(131) then
 		objScript{objIndex=25, cb=|objIndex|do
 			repeat
 				sleep(15/15)
@@ -419,7 +419,7 @@ map.start=||do
 				objSetDir(objIndex, 3)
 			until false
 		end}
-		if not mapFlagGet(135) then return end
+		if not eventFlagGet(135) then return end
 		objScript{objIndex=23, cb=|objIndex|do
 			objAction(objIndex, 9, true)
 		end}
@@ -453,7 +453,7 @@ map.start=||do
 	setMapLayer{layer=3, x=6, y=10, w=19, h=2, data={7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15}}
 	setMapLayer{layer=3, x=9, y=18, w=16, h=5, data={4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7}}
 	refreshMapLayerChanges()
-	if not mapFlagGet(134) then
+	if not eventFlagGet(134) then
 		for i=1,8 do
 			changeBackgroundPalette{func=4, color=6, intensity=3, 16, 119}
 		end
@@ -470,7 +470,7 @@ end
 
 map.touch[2]=||do
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(157) or not mapFlagGet(427) then return end
+	if eventFlagGet(157) or not eventFlagGet(427) then return end
 	partySetChars(0, 1, 11, 255)
 	sortObjects()
 	SetPartyForCharFlag()
@@ -512,7 +512,7 @@ map.touch[2]=||do
 	end}
 	objSetVisible(11, false)
 	charSetParty(11, 0)
-	mapFlagSet(763, false)
+	eventFlagSet(763, false)
 	sleep(1/4)
 	objScript{objIndex=0, cb=|objIndex|do
 		objSetDir(objIndex, 1)
@@ -529,7 +529,7 @@ map.touch[2]=||do
 	end}
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	mapFlagSet(1591, true)
+	eventFlagSet(1591, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -537,7 +537,7 @@ end
 
 map.touch[3]=||do
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(157) or not mapFlagGet(427) then return end
+	if eventFlagGet(157) or not eventFlagGet(427) then return end
 	partySetChars(0, 1, 11, 255)
 	sortObjects()
 	SetPartyForCharFlag()
@@ -579,7 +579,7 @@ map.touch[3]=||do
 	end}
 	objSetVisible(11, false)
 	charSetParty(11, 0)
-	mapFlagSet(763, false)
+	eventFlagSet(763, false)
 	sleep(1/4)
 	objScript{objIndex=0, cb=|objIndex|do
 		objSetDir(objIndex, 3)
@@ -596,7 +596,7 @@ map.touch[3]=||do
 	end}
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	mapFlagSet(1591, true)
+	eventFlagSet(1591, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -608,7 +608,7 @@ map.npc[9]=||do
 	dialog"General Leo's holding a meeting."
 end
 map.npc[0]=||do
-	if mapFlagGet(134) then return _0bcc80() end
+	if eventFlagGet(134) then return _0bcc80() end
 	dialog"The Magitek Armor's being refurbished."
 end
 map.npc[2]=||do
@@ -616,35 +616,35 @@ map.npc[2]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(134) then
+	if eventFlagGet(134) then
 		dialog"We're almost to Crescent Island."
 	else
 		dialog("General Leo's waiting for you.", {bottomOfScreen=true})
 	end
 end
 map.npc[16]=||do
-	if mapFlagGet(134) then return map.npc[2]() end
+	if eventFlagGet(134) then return map.npc[2]() end
 	dialog"Stay clear of the engine room. It's dangerous."
 end
 map.npc[15]=||do
-	if mapFlagGet(134) then return _0bcc80() end
+	if eventFlagGet(134) then return _0bcc80() end
 	dialog"Stay clear of the engine room. It's dangerous."
 end
 
 map.npc[3]=||do
-	if mapFlagGet(135) then
+	if eventFlagGet(135) then
 		--_0bce36
 		dialog"LEO: Right…let's go."
-		mapFlagSet(131, true)
-		mapFlagSet(1346, false)
-		mapFlagSet(1299, false)
-		mapFlagSet(1286, true)
+		eventFlagSet(131, true)
+		eventFlagSet(1346, false)
+		eventFlagSet(1299, false)
+		eventFlagSet(1286, true)
 		fadeOut(4)
 		fadeOutSong(10)
 		waitForFade()
 		sleep(3/4)
 		playSong(58)
-		mapFlagSet(460, true)
+		eventFlagSet(460, true)
 		sleep(1/2)
 		setMap{mapIndex=0, dir=2, pos={0x8a, 0xce}, async=true}
 		worldScript{cb=|objIndex|do
@@ -667,7 +667,7 @@ map.npc[3]=||do
 		_0b6a77()
 		setScreenLocked(true)
 		sleep(2)
-		mapFlagSet(1346, true)
+		eventFlagSet(1346, true)
 		createObj(16)
 		createObj(18)
 		sortObjects()
@@ -734,9 +734,9 @@ map.npc[3]=||do
 		objWaitFor(29)
 		objWaitFor(27)
 		sleep(3/4)
-		mapFlagSet(1286, false)
-		mapFlagSet(1287, true)
-		mapFlagSet(1346, false)
+		eventFlagSet(1286, false)
+		eventFlagSet(1287, true)
+		eventFlagSet(1346, false)
 		charSetParty(1, 0)
 		sortObjects()
 		objSetSolid(29, true)
@@ -753,7 +753,7 @@ map.npc[3]=||do
 		return
 	end
 
-	if mapFlagGet(133) then
+	if eventFlagGet(133) then
 		--_0bce32
 		dialog("LEO: Please, get some rest.", {bottomOfScreen=true})
 		return
@@ -762,7 +762,7 @@ map.npc[3]=||do
 	objScript{objIndex=25, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 3)
 	end}
-	mapFlagSet(1314, true)
+	eventFlagSet(1314, true)
 	createObj(20)
 	sortObjects()
 	createObj(21)
@@ -775,7 +775,7 @@ map.npc[3]=||do
 	sortObjects()
 	dialog("LEO: There you are. Another of the Empire's generals, and a person I hired in town will be traveling with us.", {bottomOfScreen=true})
 
-	if mapFlagGet(434) then
+	if eventFlagGet(434) then
 		--_0bccbc
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -783,14 +783,14 @@ map.npc[3]=||do
 			objMove(objIndex, 2, 2)
 			objSetDir(objIndex, 0)
 		end}
-	elseif mapFlagGet(432) then
+	elseif eventFlagGet(432) then
 		--_0bccc8
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 3, 1)
 			objSetDir(objIndex, 0)
 		end}
-	elseif mapFlagGet(433) then
+	elseif eventFlagGet(433) then
 		--_0bccd3
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -838,12 +838,12 @@ map.npc[3]=||do
 		objMove(objIndex, 2, 3)
 	end}
 	sleep(1/2)
-	if not mapFlagGet(11) then
+	if not eventFlagGet(11) then
 		--_0bcd24
 		fadeOutSong(16)
 		waitForSPC(3)
 		playSong(135)
-		mapFlagSet(154, true)
+		eventFlagSet(154, true)
 		sleep(1)
 		dialog("I've forsaken the world.\nSome people call me.", {bottomOfScreen=true})
 		objSetVisible(16, false)
@@ -874,7 +874,7 @@ map.npc[3]=||do
 		charSetName(3, 3)
 		charNameChange(3)
 		playSong(7)
-		mapFlagSet(11, true)
+		eventFlagSet(11, true)
 		changeBackgroundPalette{func=5, color=7, intensity=0}
 		fadeIn(16)
 		sleep(2)
@@ -900,9 +900,9 @@ map.npc[3]=||do
 		deleteObj(3)
 		sortObjects()
 		fadeInPrevSong(32)
-		mapFlagSet(154, false)
+		eventFlagSet(154, false)
 	end
-	if mapFlagGet(295) then return end
+	if eventFlagGet(295) then return end
 	--_0bcd99
 	dialog("LEO: Let me introduce.\nGeneral [CELES]…and [SHADOW].", {bottomOfScreen=true})
 	sleep(3/4)
@@ -991,9 +991,9 @@ map.npc[3]=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 3, 1)
 	end}
-	mapFlagSet(132, true)
-	mapFlagSet(133, true)
-	mapFlagSet(1314, false)
+	eventFlagSet(132, true)
+	eventFlagSet(133, true)
+	eventFlagSet(1314, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -1017,7 +1017,7 @@ map.npc[17]=||do
 	setScreenLocked(true)
 	dialog"LEO: You all right?"
 	sleep(1/2)
-	if mapFlagGet(433) then
+	if eventFlagGet(433) then
 		--_0bcf1c
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, true)
@@ -1048,7 +1048,7 @@ map.npc[17]=||do
 			objSetSpeed(objIndex, 1)
 			objMove(objIndex, 2, 1)
 		end}
-	elseif mapFlagGet(432) then
+	elseif eventFlagGet(432) then
 		--_0bcf4a
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objAction(objIndex, 33, false)
@@ -1078,7 +1078,7 @@ map.npc[17]=||do
 			objSetSpeed(objIndex, 1)
 			objMove(objIndex, 2, 1)
 		end}
-	elseif mapFlagGet(435) then
+	elseif eventFlagGet(435) then
 		--_0bcf77
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objAction(objIndex, 34, false)
@@ -1105,7 +1105,7 @@ map.npc[17]=||do
 			objSetSpeed(objIndex, 1)
 			objMove(objIndex, 2, 1)
 		end}
-	elseif mapFlagGet(434) then
+	elseif eventFlagGet(434) then
 		--_0bcfa0
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objAction(objIndex, 32, false)
@@ -1137,15 +1137,15 @@ map.npc[17]=||do
 			objMove(objIndex, 2, 1)
 		end}
 	end
-	if not mapFlagGet(295) then return _0bcfce() end
+	if not eventFlagGet(295) then return _0bcfce() end
 end
 
 map.npc[18]=||do
-	if mapFlagGet(137) then
+	if eventFlagGet(137) then
 		dialog"LEO: [TERRA], we'll continue yesterday's conversation later…"
 	else
 		dialog"LEO: We're almost at Crescent Island. When we disembark, we'll split into two groups.[CLEAR][CELES] and I will form one group. [TERRA], you go with [LOCKE] and [SHADOW].[CLEAR]If you spot the Espers, report at once!"
-		mapFlagSet(137, true)
+		eventFlagSet(137, true)
 		objScript{objIndex=34, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
 			objMove(objIndex, 0, 1)
@@ -1266,9 +1266,9 @@ map.npc[13]=||do
 	createObj(3)
 	charSetParty(3, 1)
 	sortObjects()
-	mapFlagSet(739, true)
+	eventFlagSet(739, true)
 	objSetFullHPMP(3)
-	mapFlagSet(755, true)
+	eventFlagSet(755, true)
 	objStatusAnd(3, 0x4000)
 	objIncHP(3, math.huge)
 	objIncMP(3, math.huge)
@@ -1277,14 +1277,14 @@ map.npc[13]=||do
 	objSetSolid(29, true)
 	objSetSolid(21, true)
 	objSetSolid(22, true)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1297, false)
-	mapFlagSet(1299, false)
-	mapFlagSet(1314, false)
-	mapFlagSet(1346, false)
-	mapFlagSet(1381, false)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1297, false)
+	eventFlagSet(1299, false)
+	eventFlagSet(1314, false)
+	eventFlagSet(1346, false)
+	eventFlagSet(1381, false)
 	battleFlagSet(75, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
@@ -1295,7 +1295,7 @@ map.npc[13]=||do
 		objMove(objIndex, 1, 6)
 		objMove(objIndex, 0, 7)
 		objMove(objIndex, 0, 1)
-		mapFlagSet(460, false)
+		eventFlagSet(460, false)
 		setMap{mapIndex=0, dir=0, pos={0xe8, 0x96}, async=true}
 		endScript()
 	end}

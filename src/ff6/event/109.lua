@@ -14,24 +14,24 @@ end
 
 map.npc[0]=||do
 --[=[ broken?
-	if mapFlagGet(17) then	-- ReturnersHideout_meetBanon
+	if eventFlagGet(17) then	-- ReturnersHideout_meetBanon
 		--_0afa67
-		if mapFlagGet(499) then
+		if eventFlagGet(499) then
 			--_0afab4
 			dialog"Banon?\nHe went outside a moment ago."
-		elseif not mapFlagGet(346) or not mapFlagGet(347) or not mapFlagGet(348) then
+		elseif not eventFlagGet(346) or not eventFlagGet(347) or not eventFlagGet(348) then
 			--_0af962
 			dialog"We're a small organization now, but our membership is starting to soar."
-		elseif mapFlagGet(432) then
+		elseif eventFlagGet(432) then
 			--_0afaa9
 			objScript{objIndex=16, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 3)
 			end}
-			mapFlagSet(349, true)
-			mapFlagSet(499, true)
-		elseif mapFlagGet(435) then
+			eventFlagSet(349, true)
+			eventFlagSet(499, true)
+		elseif eventFlagGet(435) then
 			--_0afa93
 			dialog"Banon?\nHe went outside a moment ago."
 			objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -44,9 +44,9 @@ map.npc[0]=||do
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 3)
 			end}
-			mapFlagSet(349, true)
-			mapFlagSet(499, true)
-			mapFlagSet(1057, true)
+			eventFlagSet(349, true)
+			eventFlagSet(499, true)
+			eventFlagSet(1057, true)
 		else
 			dialog"Banon?\nHe went outside a moment ago."
 			objScript{objIndex=16, cb=|objIndex|do
@@ -54,26 +54,26 @@ map.npc[0]=||do
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 3)
 			end}
-			mapFlagSet(349, true)
-			mapFlagSet(499, true)
-			mapFlagSet(1057, true)
+			eventFlagSet(349, true)
+			eventFlagSet(499, true)
+			eventFlagSet(1057, true)
 		end
-	elseif mapFlagGet(496) then
+	elseif eventFlagGet(496) then
 		--_0af764
 		dialog"King [EDGAR]!\nThis way, please!"
-		mapFlagSet(496, true)
-	elseif not mapFlagGet(432) then
+		eventFlagSet(496, true)
+	elseif not eventFlagGet(432) then
 		--_0af6bc
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 		dialog"King [EDGAR]!\nThis way, please!"
-		if mapFlagGet(435) then
+		if eventFlagGet(435) then
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 0, 1)
 			end}
 		end
 		--_0af6cc
-		if mapFlagGet(434) then
+		if eventFlagGet(434) then
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 1, 1)
@@ -99,7 +99,7 @@ map.npc[0]=||do
 			objSetDir(objIndex, 2)
 		end}
 	else
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 		dialog"King [EDGAR]!\nThis way, please!"
 		objScript{objIndex=16, cb=|objIndex|do
 			objSetSpeed(objIndex, 2)
@@ -118,34 +118,34 @@ map.npc[0]=||do
 			sleep(2/15)
 			objSetDir(objIndex, 2)
 		end}
-		mapFlagSet(797, true)
+		eventFlagSet(797, true)
 	end
 --]=]
 -- [=[
-	if mapFlagGet(17) then	-- ReturnersHideout_meetBanon
+	if eventFlagGet(17) then	-- ReturnersHideout_meetBanon
 		--_0afa67
-		if mapFlagGet(499) then
+		if eventFlagGet(499) then
 			--_0afab4
 			dialog"Banon?\nHe went outside a moment ago."
 			return
 		end
-		if not mapFlagGet(346) or not mapFlagGet(347) or not mapFlagGet(348) then
+		if not eventFlagGet(346) or not eventFlagGet(347) or not eventFlagGet(348) then
 			--_0af962
 			dialog"We're a small organization now, but our membership is starting to soar."
 			return
 		end
-		if mapFlagGet(432) then
+		if eventFlagGet(432) then
 			--_0afaa9
 			objScript{objIndex=16, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 3)
 			end}
-			mapFlagSet(349, true)
-			mapFlagSet(499, true)
+			eventFlagSet(349, true)
+			eventFlagSet(499, true)
 			return
 		end
-		if mapFlagGet(435) then
+		if eventFlagGet(435) then
 			--_0afa93
 			dialog"Banon?\nHe went outside a moment ago."
 			objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -158,9 +158,9 @@ map.npc[0]=||do
 				objMove(objIndex, 1, 1)
 				objSetDir(objIndex, 3)
 			end}
-			mapFlagSet(349, true)
-			mapFlagSet(499, true)
-			mapFlagSet(1057, true)
+			eventFlagSet(349, true)
+			eventFlagSet(499, true)
+			eventFlagSet(1057, true)
 			return
 		end
 		dialog"Banon?\nHe went outside a moment ago."
@@ -169,31 +169,31 @@ map.npc[0]=||do
 			objMove(objIndex, 1, 1)
 			objSetDir(objIndex, 3)
 		end}
-		mapFlagSet(349, true)
-		mapFlagSet(499, true)
-		mapFlagSet(1057, true)
+		eventFlagSet(349, true)
+		eventFlagSet(499, true)
+		eventFlagSet(1057, true)
 		return
 	end
 	-- TODO for some reason 496 is already set, and the guy doesn't walk where he should...
 	-- if it's true then set it to true?
-	if mapFlagGet(496) then
+	if eventFlagGet(496) then
 		--_0af764
 		dialog"King [EDGAR]!\nThis way, please!"
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 		return
 	end
-	if not mapFlagGet(432) then
+	if not eventFlagGet(432) then
 		--_0af6bc
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 		dialog"King [EDGAR]!\nThis way, please!"
-		if mapFlagGet(435) then
+		if eventFlagGet(435) then
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 0, 1)
 			end}
 		end
 		--_0af6cc
-		if mapFlagGet(434) then
+		if eventFlagGet(434) then
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetSpeed(objIndex, 2)
 				objMove(objIndex, 1, 1)
@@ -220,7 +220,7 @@ map.npc[0]=||do
 		end}
 		return
 	end
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 	dialog"King [EDGAR]!\nThis way, please!"
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -239,15 +239,15 @@ map.npc[0]=||do
 		sleep(2/15)
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(797, true)
+	eventFlagSet(797, true)
 --]=]
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(496) then return end
-	if not mapFlagGet(434) then return end
-	if mapFlagGet(497) then return end
-	mapFlagSet(497, true)
+	if not eventFlagGet(496) then return end
+	if not eventFlagGet(434) then return end
+	if eventFlagGet(497) then return end
+	eventFlagSet(497, true)
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 4)
@@ -265,10 +265,10 @@ map.touch[0]=||do
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(496) then return end
-	if not mapFlagGet(432) then return end
-	if mapFlagGet(497) then return end
-	mapFlagSet(497, true)
+	if not eventFlagGet(496) then return end
+	if not eventFlagGet(432) then return end
+	if eventFlagGet(497) then return end
+	eventFlagSet(497, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 2, 2)
@@ -292,10 +292,10 @@ map.touch[2]=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(496) then return end
-	if not mapFlagGet(497) then return end
-	if mapFlagGet(498) then return end
-	mapFlagSet(498, true)
+	if not eventFlagGet(496) then return end
+	if not eventFlagGet(497) then return end
+	if eventFlagGet(498) then return end
+	eventFlagSet(498, true)
 	setUserControl(true)
 	objScript{objIndex=16, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
@@ -324,13 +324,13 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if not mapFlagGet(17) then	-- ReturnersHideout_meetBanon
+	if not eventFlagGet(17) then	-- ReturnersHideout_meetBanon
 		dialog"Not even the Empire'd think of looking here for us!"
 	--_0af98f
-	elseif not mapFlagGet(24) then	-- ReturnersHideout_BanonJoined
+	elseif not eventFlagGet(24) then	-- ReturnersHideout_BanonJoined
 		dialog"The Empire is arresting Returners everywhere.\nWe have to discover some means of fighting back, or…"
 	--_0af78e
-	elseif not mapFlagGet(26) then
+	elseif not eventFlagGet(26) then
 		dialog"We'll handle things here…\nPlease leave for Narshe!"
 	else
 		--_0af798
@@ -340,9 +340,9 @@ end
 
 -- also map110_start, map111_start
 map.start=||do
-	if mapFlagGet(438) then return end
-	if not mapFlagGet(18)	-- ReturnersHideout_meetBanon2
-	or mapFlagGet(606)
+	if eventFlagGet(438) then return end
+	if not eventFlagGet(18)	-- ReturnersHideout_meetBanon2
+	or eventFlagGet(606)
 	then
 		playSong(46)
 	else
@@ -351,7 +351,7 @@ map.start=||do
 end
 
 map.npc[3]=||do
-	mapFlagSet(347, true)
+	eventFlagSet(347, true)
 	dialog"[SABIN]: The only thing I can add is that you can trust my brother implicitly.[CLEAR]He's always been fair with me. You can trust him, [TERRA]…"
 	dialog"But don't you DARE tell him I said that!"
 	setUserControl(true)
@@ -373,17 +373,17 @@ map.npc[3]=||do
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(436)	-- pressedA
-	or not mapFlagGet(434)	-- partyDirDown
+	if not eventFlagGet(436)	-- pressedA
+	or not eventFlagGet(434)	-- partyDirDown
 	then return end
 
-	if not mapFlagGet(18)	-- ReturnersHideout_meetBanon2
-	or mapFlagGet(24)	-- ReturnersHideout_BanonJoined
+	if not eventFlagGet(18)	-- ReturnersHideout_meetBanon2
+	or eventFlagGet(24)	-- ReturnersHideout_BanonJoined
 	then return end
 
-	if mapFlagGet(363) then return end
+	if eventFlagGet(363) then return end
 
-	mapFlagSet(363, true)
+	eventFlagSet(363, true)
 	objScript{objIndex=49, cb=|objIndex|do
 		objAction(objIndex, 9, false)
 	end}
@@ -409,7 +409,7 @@ map.touch[3]=||do
 			end}
 		end,
 		||do
-			mapFlagSet(362, true)
+			eventFlagSet(362, true)
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objSetDir(objIndex, 2)
 			end}

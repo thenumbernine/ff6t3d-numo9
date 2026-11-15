@@ -51,21 +51,21 @@ map.npc[8]=||do
 end
 
 map.npc[9]=||do
-	if not mapFlagGet(664) then	-- 664 = WoRZozo_RustRidForSale
+	if not eventFlagGet(664) then	-- 664 = WoRZozo_RustRidForSale
 		dialog"This place is dangerous!\nAnd don't you dare think about jumping between buildings!"
 		return
 	end
 	--_0a951d
 	dialog"Climb the stairs of the building with the CAFE sign on it, and you can find a path leading to Mt. Zozo."
-	if mapFlagGet(475) then return end
+	if eventFlagGet(475) then return end
 	dialog"With this Rust-Rid you can open that door.[CLEAR]Yours for 1000 GP!\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
 			takeGP(1000)
-			if mapFlagGet(446) then return NotEnoughGP() end
+			if eventFlagGet(446) then return NotEnoughGP() end
 			playSound(141)
 			dialog"Purchased Rust-Rid!"
-			mapFlagSet(475, true)
+			eventFlagSet(475, true)
 		end,
 		assert(Return)
 	)
@@ -114,7 +114,7 @@ map.npc[16]=||do
 		objMoveDiag(objIndex, 1)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(900, false)
+	eventFlagSet(900, false)
 end
 
 map.npc[10]=map.npc[15]:=||do
@@ -122,17 +122,17 @@ map.npc[10]=map.npc[15]:=||do
 end
 
 map.npc[14]=||do
-	if not mapFlagGet(475) then
+	if not eventFlagGet(475) then
 		dialog"Rusted shut."
 	else
 		dialog"Rust dissolved."
 		deleteObj(30)
-		mapFlagSet(854, false)
+		eventFlagSet(854, false)
 	end
 end
 
 map.touch[0]=map.touch[4]:=||do
-	if not mapFlagGet(435) then return end
+	if not eventFlagGet(435) then return end
 	_0a961c()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 15, false)
@@ -144,7 +144,7 @@ map.touch[0]=map.touch[4]:=||do
 end
 
 map.touch[1]=map.touch[5]:=||do
-	if not mapFlagGet(433) then return end
+	if not eventFlagGet(433) then return end
 	_0a961c()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 15, true)
@@ -156,7 +156,7 @@ map.touch[1]=map.touch[5]:=||do
 end
 
 map.touch[2]=map.touch[6]:=||do
-	if not mapFlagGet(435) then return end
+	if not eventFlagGet(435) then return end
 	_0a961c()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 15, false)
@@ -167,7 +167,7 @@ map.touch[2]=map.touch[6]:=||do
 end
 
 map.touch[3]=map.touch[7]:=||do
-	if not mapFlagGet(433) then return end
+	if not eventFlagGet(433) then return end
 	_0a961c()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objAction(objIndex, 15, true)
@@ -178,8 +178,8 @@ map.touch[3]=map.touch[7]:=||do
 end
 
 map.touch[8]=||do
-	if mapFlagGet(437) or not mapFlagGet(434) then return end
-	mapFlagSet(437, true)
+	if eventFlagGet(437) or not eventFlagGet(434) then return end
+	eventFlagSet(437, true)
 	clearOverlay()
 	dialog"Use the crane to go down?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
@@ -262,14 +262,14 @@ map.npc[13]=||do
 	PostBattle()
 	objSetVisible(29, false)
 	battleFlagSet(75, false)
-	mapFlagSet(842, false)
+	eventFlagSet(842, false)
 	fadeIn()
 end
 
 map.start=||do
 	changeMapPalette(14, 12)
 	changeMapPalette(15, 25)
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=26, cb=|objIndex|do
 		repeat
 			sleep(64/15)

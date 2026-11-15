@@ -21,16 +21,16 @@ local _0c6ce4=||do
 end
 
 map.touch[1]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=189, dir=2, pos={0x04, 0x09}, useStartEvent=true}
 end
 
 map.touch[0]=||do
-	if mapFlagGet(164) then return end
-	if mapFlagGet(77) then return end	-- Kohlingen_RachelFlashbackDone
+	if eventFlagGet(164) then return end
+	if eventFlagGet(77) then return end	-- Kohlingen_RachelFlashbackDone
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(417) then return end
-	mapFlagSet(729, true)
+	if not eventFlagGet(417) then return end
+	eventFlagSet(729, true)
 	fadeOutSong(128)
 	SetPartyForCharFlag()
 	partySetChars(1, 255, 255, 255)
@@ -62,7 +62,7 @@ map.touch[0]=||do
 	end}
 	sleep(1)
 	dialog"[LOCKE]: …wasn't able to… [PAUSE]\nsave her when she needed me."
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	playSong(14)
 	sleep(6/4)
 	pixelateScreen(2)
@@ -259,7 +259,7 @@ map.touch[0]=||do
 	sleep(2)
 	fadeOut(4)
 	waitForFade()
-	mapFlagSet(1615, false)
+	eventFlagSet(1615, false)
 	setMap{mapIndex=188, dir=0, pos={0x04, 0x07}, noFadeIn=true, useStartEvent=true, async=true}
 	_0c6ce4()
 	setScreenLocked(true)
@@ -371,7 +371,7 @@ map.touch[0]=||do
 	waitForFade()
 	objSetVisible(1, false)
 	updateParty()
-	mapFlagSet(1615, true)
+	eventFlagSet(1615, true)
 	setMap{mapIndex=197, dir=0, pos={0x27, 0x11}, noFadeIn=true, useStartEvent=true, async=true}
 	setScreenLocked(false)
 	SetPartyForCharFlag()
@@ -443,9 +443,9 @@ map.touch[0]=||do
 		objMove(objIndex, 0, 1)
 	end}
 	sleep(1)
-	mapFlagSet(729, false)
-	mapFlagSet(460, false)
-	mapFlagSet(77, true)	-- Kohlingen_RachelFlashbackDone
+	eventFlagSet(729, false)
+	eventFlagSet(460, false)
+	eventFlagSet(77, true)	-- Kohlingen_RachelFlashbackDone
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	playSong(0)

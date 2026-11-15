@@ -13,20 +13,20 @@ local BanonsMeeting = returnersHideoutEnv!.BanonsMeeting
 -- called from map.npc[0]
 -- right after "Banon: I have a plan! Get everyone together"
 local _0afba6=||do
-	mapFlagSet(1043, false)
-	mapFlagSet(1045, false)
-	mapFlagSet(1046, false)
-	mapFlagSet(1054, false)
-	mapFlagSet(1055, false)
-	mapFlagSet(1056, false)
-	mapFlagSet(1057, false)
-	mapFlagSet(1047, true)
-	mapFlagSet(1048, true)
-	mapFlagSet(1049, true)
-	mapFlagSet(1050, true)
-	mapFlagSet(1051, true)
-	mapFlagSet(460, false)
-	mapFlagSet(19, true)	-- ReturnersHideout_BanonsPlan
+	eventFlagSet(1043, false)
+	eventFlagSet(1045, false)
+	eventFlagSet(1046, false)
+	eventFlagSet(1054, false)
+	eventFlagSet(1055, false)
+	eventFlagSet(1056, false)
+	eventFlagSet(1057, false)
+	eventFlagSet(1047, true)
+	eventFlagSet(1048, true)
+	eventFlagSet(1049, true)
+	eventFlagSet(1050, true)
+	eventFlagSet(1051, true)
+	eventFlagSet(460, false)
+	eventFlagSet(19, true)	-- ReturnersHideout_BanonsPlan
 	fadeOutSong(32)
 	fadeOut(8)
 	waitForFade()
@@ -34,9 +34,9 @@ local _0afba6=||do
 end
 
 map.start=||do
-	if mapFlagGet(438) then return end
-	if not mapFlagGet(18)	-- ReturnersHideout_meetBanon2
-	or mapFlagGet(606)
+	if eventFlagGet(438) then return end
+	if not eventFlagGet(18)	-- ReturnersHideout_meetBanon2
+	or eventFlagGet(606)
 	then
 		playSong(6)
 	else
@@ -48,9 +48,9 @@ map.npc[0]=||do
 	dialog"BANON: Have you made a decision?[CLEAR]Will you become our last ray of hope?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
-			if mapFlagGet(23) then	-- ReturnersHideout_woundedReturner
+			if eventFlagGet(23) then	-- ReturnersHideout_woundedReturner
 				--_0afbc9
-				if mapFlagGet(433) then
+				if eventFlagGet(433) then
 					objScript{objIndex=16, cb=|objIndex|do
 						objAction(objIndex, 34, false)
 						sleep(3/15)
@@ -111,7 +111,7 @@ map.npc[0]=||do
 					end}
 				end
 				--_0afc2b
-				if mapFlagGet(432) then
+				if eventFlagGet(432) then
 					objScript{objIndex=16, cb=|objIndex|do
 						objAction(objIndex, 32, false)
 						sleep(3/15)
@@ -173,11 +173,11 @@ map.npc[0]=||do
 				end
 				--_0afc8d
 				_0afba6()
-				mapFlagSet(606, true)
+				eventFlagSet(606, true)
 				BanonsMeeting()
 				return
 			end
-			if mapFlagGet(432) then
+			if eventFlagGet(432) then
 				objScript{objIndex=16, cb=|objIndex|do
 					objAction(objIndex, 32, false)
 					sleep(2/15)
@@ -239,7 +239,7 @@ map.npc[0]=||do
 				end}
 			end
 			--_0afb31
-			if mapFlagGet(433) then
+			if eventFlagGet(433) then
 				objScript{objIndex=16, cb=|objIndex|do
 					objAction(objIndex, 34, false)
 					sleep(2/15)
@@ -303,14 +303,14 @@ map.npc[0]=||do
 			--_0afb99
 			_0afba6()
 			BanonsMeeting()
-			mapFlagSet(23, true)	-- ReturnersHideout_woundedReturner
-			mapFlagSet(606, true)
+			eventFlagSet(23, true)	-- ReturnersHideout_woundedReturner
+			eventFlagSet(606, true)
 		end,
 		||do
 
-			if not mapFlagGet(20) then
+			if not eventFlagGet(20) then
 
-				if mapFlagGet(433) then
+				if eventFlagGet(433) then
 					objScript{objIndex=0, block=true, cb=|objIndex|do
 						objSetDir(objIndex, 2)
 						sleep(4/15)
@@ -329,7 +329,7 @@ map.npc[0]=||do
 					end}
 				end
 				--_0afcbb
-				if mapFlagGet(432) then
+				if eventFlagGet(432) then
 					objScript{objIndex=0, block=true, cb=|objIndex|do
 						objSetDir(objIndex, 2)
 						sleep(4/15)
@@ -349,8 +349,8 @@ map.npc[0]=||do
 				end
 				--_0afcd8
 				dialog"BANON: I see…"
-				mapFlagSet(20, true)
-				mapFlagSet(1043, false)
+				eventFlagSet(20, true)
+				eventFlagSet(1043, false)
 				setMap{mapIndex=109, zUpper=true, dir=0, pos={0x09, 0x1d}}
 				objScript{objIndex=0, block=true, cb=|objIndex|do
 					objMove(objIndex, 0, 1)
@@ -358,8 +358,8 @@ map.npc[0]=||do
 
 			else
 				--_0afcea
-				if not mapFlagGet(21) then
-					if mapFlagGet(433) then
+				if not eventFlagGet(21) then
+					if eventFlagGet(433) then
 						objScript{objIndex=0, block=true, cb=|objIndex|do
 							objSetDir(objIndex, 2)
 							sleep(4/15)
@@ -380,7 +380,7 @@ map.npc[0]=||do
 						end}
 					end
 					--_0afd10
-					if mapFlagGet(432) then
+					if eventFlagGet(432) then
 						objScript{objIndex=0, block=true, cb=|objIndex|do
 							objSetDir(objIndex, 2)
 							sleep(4/15)
@@ -402,7 +402,7 @@ map.npc[0]=||do
 					end
 					--_0afd30
 					dialog"BANON: I thought as much…"
-					mapFlagSet(21, true)
+					eventFlagSet(21, true)
 					setMap{mapIndex=109, zUpper=true, dir=0, pos={0x09, 0x1d}}
 					objScript{objIndex=0, block=true, cb=|objIndex|do
 						objMove(objIndex, 0, 1)
@@ -410,7 +410,7 @@ map.npc[0]=||do
 					return
 				end
 				--_0afd40
-				if mapFlagGet(433) then
+				if eventFlagGet(433) then
 					objScript{objIndex=0, block=true, cb=|objIndex|do
 						objSetDir(objIndex, 2)
 						sleep(4/15)
@@ -433,7 +433,7 @@ map.npc[0]=||do
 					end}
 				end
 				--_0afd63
-				if mapFlagGet(432) then
+				if eventFlagGet(432) then
 					objScript{objIndex=0, block=true, cb=|objIndex|do
 						objSetDir(objIndex, 2)
 						sleep(4/15)
@@ -457,16 +457,16 @@ map.npc[0]=||do
 				end
 				--_0afd86
 				dialog"BANON: You're sure about this?"
-				mapFlagSet(22, true)
+				eventFlagSet(22, true)
 				setMap{mapIndex=109, zUpper=true, dir=0, pos={0x09, 0x1d}}
 				objScript{objIndex=0, block=true, cb=|objIndex|do
 					objMove(objIndex, 0, 1)
 				end}
-				mapFlagSet(1057, false)
-				mapFlagSet(606, true)
+				eventFlagSet(1057, false)
+				eventFlagSet(606, true)
 				--_0afdcb
 				playSong(5)
-				mapFlagSet(1175, false)
+				eventFlagSet(1175, false)
 				objScript{objIndex=0, block=true, cb=|objIndex|do
 					objSetSpeed(objIndex, 1)
 					objMove(objIndex, 0, 3)
@@ -482,9 +482,9 @@ map.npc[0]=||do
 					objMoveDiag(objIndex, 0)
 				end}
 				MakeNPCs_1_4_5()
-				mapFlagSet(1048, true)
-				mapFlagSet(1049, true)
-				mapFlagSet(1050, true)
+				eventFlagSet(1048, true)
+				eventFlagSet(1049, true)
+				eventFlagSet(1050, true)
 				createObj(21)
 				createObj(22)
 				createObj(23)
@@ -492,11 +492,11 @@ map.npc[0]=||do
 				objSetVisible(21, true)
 				objSetVisible(22, true)
 				objSetVisible(23, true)
-				mapFlagSet(1046, false)
+				eventFlagSet(1046, false)
 				objSetVisible(19, false)
-				mapFlagSet(1045, false)
+				eventFlagSet(1045, false)
 				objSetVisible(18, false)
-				mapFlagSet(1047, true)
+				eventFlagSet(1047, true)
 				createObj(20)
 				setScreenLocked(true)
 				objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -510,9 +510,9 @@ map.npc[0]=||do
 					sleep(12/15)
 				end}
 				fadeOutSong(255)
-				mapFlagSet(460, false)
+				eventFlagSet(460, false)
 				setScreenLocked(true)
-				mapFlagSet(1052, true)
+				eventFlagSet(1052, true)
 				createObj(25)
 				objSetVisible(20, true)
 				sortObjects()
@@ -793,10 +793,10 @@ map.npc[0]=||do
 				end}
 				dialog"BANON: We've no time to dilly-dally. Let's make for Narshe!"
 				objUnequipAll(1)
-				if mapFlagGet(23) then	-- ReturnersHideout_woundedReturner
+				if eventFlagGet(23) then	-- ReturnersHideout_woundedReturner
 					--_0affe8
 					HeadedToNarshe()
-					mapFlagSet(24, true)	-- ReturnersHideout_BanonJoined
+					eventFlagSet(24, true)	-- ReturnersHideout_BanonJoined
 					setUserControl(true)
 					return
 				end
@@ -819,8 +819,8 @@ map.npc[0]=||do
 				end}
 				sleep(1)
 				HeadedToNarshe()
-				mapFlagSet(23, true)	-- ReturnersHideout_woundedReturner
-				mapFlagSet(24, true)	-- ReturnersHideout_BanonJoined
+				eventFlagSet(23, true)	-- ReturnersHideout_woundedReturner
+				eventFlagSet(24, true)	-- ReturnersHideout_BanonJoined
 				setUserControl(true)
 			end
 		end

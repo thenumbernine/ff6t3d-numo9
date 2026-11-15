@@ -14,7 +14,7 @@ local Army = require 'army'
 -- gameState variables, maybe put them in gameState?
 local battleFlagSize = 37
 local treasureFlagSize = 64
-local mapFlagSize = 224
+local eventFlagSize = 224
 
 -- TODO make this 576>>3 and add 8 more bytes into the save files maybe
 -- but the vanilla game only ever saves the first 512 of them so :shrug:
@@ -218,7 +218,7 @@ xpcall(||do
       size=1,
     },
     {
-      name="mapFlagBytes",
+      name="eventFlagBytes",
       ofs=107,
       count=224,
       fields={
@@ -396,9 +396,9 @@ fieldstack:remove()
 			local x = o.gameState[1].treasureFlagBytes[i+1].i
 			if x ~= 0 then gameState.treasureFlagBytes[i] = x end
 		end
-		for i=0,mapFlagSize-1 do
-			local x = o.gameState[1].mapFlagBytes[i+1].i
-			if x ~= 0 then gameState.mapFlagBytes[i] = x end
+		for i=0,eventFlagSize-1 do
+			local x = o.gameState[1].eventFlagBytes[i+1].i
+			if x ~= 0 then gameState.eventFlagBytes[i] = x end
 		end
 		for i=0,formationFlagSize-1 do
 			local x = o.gameState[1].formationFlagBytes[i+1].i
@@ -858,10 +858,10 @@ print('!!! how did you get so many units in your team? !!! only saving '..Client
 			pushbyte(gameState.treasureFlagBytes[i] or 0, 'i')
 			reportstructend'treasureFlagBytes'
 		end
-		for i=0,mapFlagSize-1 do
-			reportstructbegin('mapFlagBytes', mapFlagSize)
-			pushbyte(gameState.mapFlagBytes[i] or 0, 'i')
-			reportstructend'mapFlagBytes'
+		for i=0,eventFlagSize-1 do
+			reportstructbegin('eventFlagBytes', eventFlagSize)
+			pushbyte(gameState.eventFlagBytes[i] or 0, 'i')
+			reportstructend'eventFlagBytes'
 		end
 		for i=0,formationFlagSize-1 do
 			reportstructbegin('formationFlagBytes', formationFlagSize)

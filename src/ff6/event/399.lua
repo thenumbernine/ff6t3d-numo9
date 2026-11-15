@@ -115,11 +115,11 @@ map.npc[0]=||do
 	fadeOutSong(160)
 	fadeOut(2)
 	sleep(48/4)
-	mapFlagSet(460, false)
-	mapFlagSet(873, false)
-	mapFlagSet(874, false)
-	mapFlagSet(875, false)
-	mapFlagSet(876, false)
+	eventFlagSet(460, false)
+	eventFlagSet(873, false)
+	eventFlagSet(874, false)
+	eventFlagSet(875, false)
+	eventFlagSet(876, false)
 	setScreenLocked(false)
 	setMap{mapIndex=400, zUpper=true, dir=0, pos={0x0a, 0x09}, noFadeIn=true, async=true}
 	objScript{objIndex=49, cb=|objIndex|do
@@ -194,10 +194,10 @@ map.npc[0]=||do
 	end}
 	sleep(6/4)
 	dialog"[CELES]: He's alive…\n[PAUSE][LOCKE]'s still alive!!!"
-	mapFlagSet(460, true)
-	mapFlagSet(882, true)
-	mapFlagSet(872, false)
-	mapFlagSet(880, false)
+	eventFlagSet(460, true)
+	eventFlagSet(882, true)
+	eventFlagSet(872, false)
+	eventFlagSet(880, false)
 	_0ac8e1()
 	setParentMap{mapIndex=1, dir=2, pos={76, 240}}
 end
@@ -208,7 +208,7 @@ end
 
 map.start=||do
 	_0ac8f6()
-	if not mapFlagGet(880) then return end
+	if not eventFlagGet(880) then return end
 	objScript{objIndex=16, cb=|objIndex|do
 		objAction(objIndex, 45, false)
 	end}

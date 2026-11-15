@@ -23,10 +23,10 @@ map.touch[5]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(65) then return end
-	if mapFlagGet(388) then return end
+	if eventFlagGet(65) then return end
+	if eventFlagGet(388) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(427) then return end
+	if not eventFlagGet(427) then return end
 	SetPartyForCharFlag()
 	partySetChars(5, 2, 11, 255)
 	sortObjects()
@@ -72,7 +72,7 @@ map.touch[0]=||do
 		objSetDir(objIndex, 1)
 	end}
 	sleep(1/2)
-	mapFlagSet(1527, true)
+	eventFlagSet(1527, true)
 	createObj(16)
 	sortObjects()
 	createObj(17)
@@ -216,15 +216,15 @@ map.touch[0]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 0)
 	end}
-	mapFlagSet(388, true)
-	mapFlagSet(1527, false)
+	eventFlagSet(388, true)
+	eventFlagSet(1527, false)
 end
 
 map.touch[1]=||do
-	if mapFlagGet(65) then return end
-	if mapFlagGet(389) then return end
+	if eventFlagGet(65) then return end
+	if eventFlagGet(389) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(427) then return end
+	if not eventFlagGet(427) then return end
 	SetPartyForCharFlag()
 	partySetChars(5, 2, 11, 255)
 	sortObjects()
@@ -284,7 +284,7 @@ map.touch[1]=||do
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	PartySetSolid()
-	mapFlagSet(389, true)
+	eventFlagSet(389, true)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -292,10 +292,10 @@ map.touch[1]=||do
 end
 
 map.touch[2]=||do
-	if mapFlagGet(65) then return end
-	if mapFlagGet(390) then return end
+	if eventFlagGet(65) then return end
+	if eventFlagGet(390) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(427) then return end
+	if not eventFlagGet(427) then return end
 	SetPartyForCharFlag()
 	partySetChars(5, 2, 11, 255)
 	sortObjects()
@@ -421,15 +421,15 @@ map.touch[2]=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	mapFlagSet(390, true)
+	eventFlagSet(390, true)
 	setUserControl(true)
 end
 
 map.touch[3]=||do
-	if mapFlagGet(65) then return end
-	if mapFlagGet(379) then return end
+	if eventFlagGet(65) then return end
+	if eventFlagGet(379) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(427) then return end
+	if not eventFlagGet(427) then return end
 	SetPartyForCharFlag()
 	partySetChars(5, 2, 11, 255)
 	sortObjects()
@@ -551,7 +551,7 @@ map.touch[3]=||do
 		objMove(objIndex, 3, 3)
 	end}
 	takeGP(500)
-	if mapFlagGet(446) then
+	if eventFlagGet(446) then
 		--_0bc5b2
 		objScript{objIndex=5, cb=|objIndex|do
 			sleep(5/15)
@@ -597,7 +597,7 @@ map.touch[3]=||do
 			objSetDir(objIndex, 2)
 		end}
 		setScreenLocked(false)
-		mapFlagSet(379, true)
+		eventFlagSet(379, true)
 		setUserControl(true)
 	else
 		dialog("[CYAN]: Oh, dear.\nSir [SABIN], let me handle this.", {bottomOfScreen=true})
@@ -645,14 +645,14 @@ map.touch[3]=||do
 			objSetDir(objIndex, 2)
 		end}
 		setScreenLocked(false)
-		mapFlagSet(379, true)
+		eventFlagSet(379, true)
 		setUserControl(true)
 	end
 end
 map.touch[4]=||do
-	if mapFlagGet(65) then return end
+	if eventFlagGet(65) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(427) then return end
+	if not eventFlagGet(427) then return end
 	SetPartyForCharFlag()
 	partySetChars(11, 5, 2, 255)
 	sortObjects()
@@ -707,7 +707,7 @@ map.touch[4]=||do
 		objSetDir(objIndex, 1)
 		objAction(objIndex, 9, true)
 	end}
-	mapFlagSet(1527, true)
+	eventFlagSet(1527, true)
 	createObj(19)
 	sortObjects()
 	playSound(27)
@@ -805,14 +805,14 @@ map.touch[4]=||do
 	deleteObj(16)
 	sortObjects()
 	dialog"[SABIN]: Will this really let us breathe underwater?"
-	mapFlagSet(443, false)
-	mapFlagSet(65, true)
-	mapFlagSet(388, false)
-	mapFlagSet(389, false)
-	mapFlagSet(390, false)
-	mapFlagSet(379, false)
-	mapFlagSet(380, false)
-	mapFlagSet(1527, false)
+	eventFlagSet(443, false)
+	eventFlagSet(65, true)
+	eventFlagSet(388, false)
+	eventFlagSet(389, false)
+	eventFlagSet(390, false)
+	eventFlagSet(379, false)
+	eventFlagSet(380, false)
+	eventFlagSet(1527, false)
 	sleep(1)
 	objScript{objIndex=5, block=true, cb=|objIndex|do
 		objAction(objIndex, 24, false)
@@ -1028,7 +1028,7 @@ map.touch[4]=||do
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	sleep(1)
-	if not mapFlagGet(295) then return _0a8ae3() end
+	if not eventFlagGet(295) then return _0a8ae3() end
 end
 
 return map

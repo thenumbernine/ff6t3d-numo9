@@ -14,8 +14,8 @@ local _0acb25 = commonEvents!._0acb25
 M.BanquetTalkCounter=||do
 	for i=0,23 do
 		local flag = i == 0 and 335 or 511 + i
-		if not mapFlagGet(flag) then
-			mapFlagSet(flag, true)
+		if not eventFlagGet(flag) then
+			eventFlagSet(flag, true)
 			eventVars[0] += 1
 			dialog("         "
 				..(i == 0 and '1 person' or (i+1)..' people')
@@ -80,13 +80,13 @@ local _0c8f62=||do
 	sleep(1/2)
 	dialog"LEO: I'm General Leo\nNice to meet you."
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(421) then
+	if eventFlagGet(421) then
 		sleep(1)
 		dialog("[SABIN]: Didn't I see you at Doma?\n…I'm SURE I did…\nSo that was General Leo…", {bottomOfScreen=true})
 	end
 	--_0c8fb5
 	setCharSwitchFlags(0xde)
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		sleep(6/4)
 		dialog"LEO: You! You're [CYAN], liege to the king of Doma!\nPlease forgive me for not being there to stop Kefka…[CLEAR][CYAN]: ……\nThat wasn't your fault."
 	end
@@ -169,7 +169,7 @@ local _0c8f62=||do
 	objSetVisible(22, false)
 	sortObjects()
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		createObj(11)
 		sortObjects()
 		objScript{objIndex=11, block=true, cb=|objIndex|do
@@ -182,7 +182,7 @@ local _0c8f62=||do
 	end
 	--_0c9042
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(426) then
+	if eventFlagGet(426) then
 		createObj(10)
 		sortObjects()
 		objScript{objIndex=10, block=true, cb=|objIndex|do
@@ -194,16 +194,16 @@ local _0c8f62=||do
 		objUnequipAll(10)
 	end
 	--_0c9058
-	mapFlagSet(752, true)
-	mapFlagSet(753, true)
-	mapFlagSet(754, true)
-	mapFlagSet(756, true)
-	mapFlagSet(757, true)
-	mapFlagSet(761, true)
-	mapFlagSet(758, false)
-	mapFlagSet(755, false)
-	mapFlagSet(759, false)
-	mapFlagSet(760, false)
+	eventFlagSet(752, true)
+	eventFlagSet(753, true)
+	eventFlagSet(754, true)
+	eventFlagSet(756, true)
+	eventFlagSet(757, true)
+	eventFlagSet(761, true)
+	eventFlagSet(758, false)
+	eventFlagSet(755, false)
+	eventFlagSet(759, false)
+	eventFlagSet(760, false)
 	objSetFullHPMP(1)
 	objSetFullHPMP(0)
 	createObj(0)
@@ -337,7 +337,7 @@ local _0c8f62=||do
 	charSetParty(3, 0)
 	sortObjects()
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		charSetParty(11, 0)
 		objSetVisible(11, false)
 		deleteObj(11)
@@ -345,7 +345,7 @@ local _0c8f62=||do
 	end
 	--_0c9154:
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(426) then
+	if eventFlagGet(426) then
 		charSetParty(10, 0)
 		objSetVisible(10, false)
 		deleteObj(10)
@@ -367,14 +367,14 @@ local _0c8f62=||do
 	objSetVisible(9, false)
 	updateParty()
 	RestoreParty()
-	mapFlagSet(1580, false)
-	mapFlagSet(1588, false)
-	mapFlagSet(1590, true)
-	mapFlagSet(1596, true)
-	mapFlagSet(1614, false)
+	eventFlagSet(1580, false)
+	eventFlagSet(1588, false)
+	eventFlagSet(1590, true)
+	eventFlagSet(1596, true)
+	eventFlagSet(1614, false)
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(427) then
-		mapFlagSet(1591, true)
+	if eventFlagGet(427) then
+		eventFlagSet(1591, true)
 		charSetParty(11, 0)
 		objSetVisible(11, false)
 		deleteObj(11)
@@ -382,19 +382,19 @@ local _0c8f62=||do
 	end
 	--_0c919c
 	setCharSwitchFlags(0xe1)
-	if mapFlagGet(426) then
-		mapFlagSet(1592, true)
+	if eventFlagGet(426) then
+		eventFlagSet(1592, true)
 	end
 	--_0c91a5
-	mapFlagSet(125, true)
-	mapFlagSet(460, false)
-	mapFlagSet(700, false)
-	mapFlagSet(1300, false)
-	mapFlagSet(1301, true)
-	mapFlagSet(1628, false)
-	mapFlagSet(1629, true)
-	mapFlagSet(1633, false)
-	mapFlagSet(1635, false)
+	eventFlagSet(125, true)
+	eventFlagSet(460, false)
+	eventFlagSet(700, false)
+	eventFlagSet(1300, false)
+	eventFlagSet(1301, true)
+	eventFlagSet(1628, false)
+	eventFlagSet(1629, true)
+	eventFlagSet(1633, false)
+	eventFlagSet(1635, false)
 	setMap{mapIndex=251, dir=2, pos={0x50, 0x19}, useStartEvent=true, async=true}
 	setScreenLocked(false)
 	setUserControl(true)
@@ -482,17 +482,17 @@ M.IsThereAnythingElse=||do
 		||do
 			dialog"GESTAHL: I understand.\nMy only dream in life is…peace! Now I must ask for a favor…"
 			eventVars[0] += 3
-			if not mapFlagGet(559) then _0c8f0b() end
+			if not eventFlagGet(559) then _0c8f0b() end
 		end,
 		||do
 			dialog"GESTAHL: I understand.\nI've ordered this war to be over! Now I must ask for a favor…"
 			eventVars[0] += 5
-			if not mapFlagGet(559) then _0c8f0b() end
+			if not eventFlagGet(559) then _0c8f0b() end
 		end,
 		||do
 			dialog"GESTAHL: I understand.\nI'm truly sorry for what I've done! Now I must ask for a favor…"
 			eventVars[0] += 1
-			if not mapFlagGet(559) then _0c8f0b() end
+			if not eventFlagGet(559) then _0c8f0b() end
 		end
 	)
 end

@@ -13,7 +13,7 @@ map.npc[0]=||do
 	eventBattle{eventBattleOptionsIndex=139, background=63}
 	PostBattle()
 	objSetVisible(16, false)
-	mapFlagSet(1684, false)
+	eventFlagSet(1684, false)
 	fadeIn()
 	waitForFade()
 	dialog"\n[TAB 6]Got “Pearl Lance”![END]"

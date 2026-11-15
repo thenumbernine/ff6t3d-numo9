@@ -27,14 +27,14 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(496) then return end
+	if eventFlagGet(496) then return end
 	setMapLayer{layer=2, x=24, y=10, w=1, h=2, data={2, 18}, refresh=true}
 	playSound(44)
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 
 map.touch[1]=||do
-	if mapFlagGet(56) then return end
+	if eventFlagGet(56) then return end
 	setScreenLocked(true)
 	SetPartyForCharFlag()
 	objScript{objIndex=2, cb=|objIndex|do
@@ -108,7 +108,7 @@ map.touch[1]=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 1, 1)
 	end}
-	mapFlagSet(56, true)
+	eventFlagSet(56, true)
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
@@ -120,9 +120,9 @@ end
 
 map.touch[2]=||do
 	SetPartyForCharFlag()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	dialog("[SABIN]: Hey!\n[PAUSE]We can get in right here!", {async=true})
-	mapFlagSet(380, false)
+	eventFlagSet(380, false)
 	objScript{objIndex=5, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -203,12 +203,12 @@ map.touch[2]=||do
 	end}
 	objSetVisible(2, false)
 	objSetVisible(3, false)
-	mapFlagSet(1286, false)
-	mapFlagSet(1287, false)
-	mapFlagSet(1288, false)
-	mapFlagSet(1289, false)
-	mapFlagSet(1062, false)
-	mapFlagSet(1063, false)
+	eventFlagSet(1286, false)
+	eventFlagSet(1287, false)
+	eventFlagSet(1288, false)
+	eventFlagSet(1289, false)
+	eventFlagSet(1062, false)
+	eventFlagSet(1063, false)
 	waitForFade()
 	setMap{mapIndex=145, dir=0, pos={0x1a, 0x0b}, async=true}
 	setScreenLocked(false)
@@ -276,7 +276,7 @@ map.touch[2]=||do
 	playSound(146)
 	sleep(3/4)
 	playSong(32)
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	objScript{objIndex=2, cb=|objIndex|do
 		objAction(objIndex, 31, false)
 	end}

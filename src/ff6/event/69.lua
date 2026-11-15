@@ -6,8 +6,8 @@ local map = {touch={}, npc={}}
 -- Cave to South Figaro (Locke/Celes)
 
 map.touch[0]=||do
-	if mapFlagGet(174) then return end
-	mapFlagSet(174, true)
+	if eventFlagGet(174) then return end
+	eventFlagSet(174, true)
 	spcInterrupt(0x400082)
 	playSound(6)
 	nop()
@@ -15,8 +15,8 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(175) then return end
-	mapFlagSet(175, true)
+	if eventFlagGet(175) then return end
+	eventFlagSet(175, true)
 	spcInterrupt(0x800082)
 	playSound(6)
 	nop()
@@ -24,9 +24,9 @@ map.touch[1]=||do
 end
 
 map.start=||do
-	if mapFlagGet(173) then return end
-	mapFlagSet(173, true)
-	mapFlagSet(460, false)
+	if eventFlagGet(173) then return end
+	eventFlagSet(173, true)
+	eventFlagSet(460, false)
 	playSong(24)
 end
 

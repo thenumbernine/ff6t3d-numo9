@@ -18,10 +18,10 @@ map.npc[0] = map231.npc![17]
 
 map.start=||do
 	spcInterrupt(0xff1081)
-	if mapFlagGet(90) then
+	if eventFlagGet(90) then
 		_0ad1d8()
 	end
-	if mapFlagGet(89) then
+	if eventFlagGet(89) then
 		_0ad0c2()
 	end
 end

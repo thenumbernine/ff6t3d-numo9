@@ -14,7 +14,7 @@ map.start=||do
 	setMapLayer{layer=1, x=37, y=5, w=4, h=4, data={237, 237, 237, 7, 221, 254, 80, 221, 237, 189, 237, 37, 221, 238, 237, 114}}
 	setMapLayer{layer=2, x=37, y=4, w=4, h=2, data={220, 205, 206, 66, 1, 1, 1, 206}}
 	refreshMapLayerChanges()
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objScript{objIndex=17, cb=|objIndex|do
 		repeat
 			objMove(objIndex, 3, 4)

@@ -1154,7 +1154,7 @@ skills:insert(Skill:subclass{
 		ent:setAttribute'RemovedFromBattle'
 
 		local gameState = require 'ff6.gamestate'
-		gameState.mapFlagSet(763, false, true)	-- charAvail_gau
+		gameState.eventFlagSet(763, false, true)	-- charAvail_gau
 
 		self.battle:endBattle()
 	end,

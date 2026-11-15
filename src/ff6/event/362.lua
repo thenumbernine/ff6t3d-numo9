@@ -16,7 +16,7 @@ local CountParty = commonEvents!.CountParty
 
 map.start=||do
 	battleFlagSet(56, false)
-	if mapFlagGet(438) then return end
+	if eventFlagGet(438) then return end
 	objSetSolid(16, false)
 	objSetSolid(17, false)
 	objSetSolid(18, false)
@@ -43,7 +43,7 @@ map.start=||do
 			objMove(objIndex, 1, 7)
 		until false
 	end}
-	if not mapFlagGet(186) then
+	if not eventFlagGet(186) then
 		objScript{objIndex=19, cb=|objIndex|do
 			repeat
 				objMove(objIndex, 1, 6)
@@ -111,11 +111,11 @@ map.npc[8]=||do
 	return callForDialogResult(
 		||do
 			takeGP(60000)
-			if mapFlagGet(446) then return NotEnoughGP() end
+			if eventFlagGet(446) then return NotEnoughGP() end
 			takeGP(40000)
-			if mapFlagGet(446) then
+			if eventFlagGet(446) then
 				giveGP(60000)
-				if not mapFlagGet(559) then return NotEnoughGP() end
+				if not eventFlagGet(559) then return NotEnoughGP() end
 			else
 				dialog"Hooey!!!! [PAUSE]\nRight, here's the scoop:\nBeneath the Desert of Figaro lies an ancient castle.[CLEAR]…loaded with treasure.\nBy the way, an old man who lives in the Weapon Shop in Narshe is looking for you…"
 			end
@@ -129,33 +129,33 @@ map.npc[9]=||do
 end
 
 map.touch[1]=||do
-	if mapFlagGet(186) then return end
+	if eventFlagGet(186) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(424) then return end
+	if not eventFlagGet(424) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 0)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then return map.touch[0]() end
+	if not eventFlagGet(559) then return map.touch[0]() end
 end
 
 map.touch[2]=||do
-	if mapFlagGet(186) then return end
+	if eventFlagGet(186) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(424) then return end
+	if not eventFlagGet(424) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMoveDiag(objIndex, 3)
 		objSetDir(objIndex, 0)
 	end}
-	if not mapFlagGet(559) then return map.touch[0]() end
+	if not eventFlagGet(559) then return map.touch[0]() end
 end
 
 map.touch[3]=||do
-	if mapFlagGet(186) then return end
+	if eventFlagGet(186) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(424) then return end
+	if not eventFlagGet(424) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 2)
@@ -165,9 +165,9 @@ map.touch[3]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(186) then return end
+	if eventFlagGet(186) then return end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(424) then return end
+	if not eventFlagGet(424) then return end
 	sleep(1/2)
 	SetPartyForCharFlag()
 	PartySetNotSolid()
@@ -454,7 +454,7 @@ map.touch[0]=||do
 	waitForFade()
 	sleep(2)
 	CountParty()
-	if not mapFlagGet(419) then
+	if not eventFlagGet(419) then
 		createObj(7)
 		charSetParty(7, 1)
 		sortObjects()
@@ -463,12 +463,12 @@ map.touch[0]=||do
 	objIncHP(7, math.huge)
 	objIncMP(7, math.huge)
 	objStatusAnd(7, 0x0000)
-	mapFlagSet(759, true)
+	eventFlagSet(759, true)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
 	PartySetSolid()
-	mapFlagSet(186, true)
-	mapFlagSet(1657, false)
+	eventFlagSet(186, true)
+	eventFlagSet(1657, false)
 	setMap{mapIndex=362, dir=0, pos={0x08, 0x0d}, useStartEvent=true, async=true}
 	setUserControl(true)
 end

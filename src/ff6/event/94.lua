@@ -11,26 +11,26 @@ local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExc
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 map.touch[0]=||do
-	if not mapFlagGet(436) or mapFlagGet(16) or not mapFlagGet(433) then return end
+	if not eventFlagGet(436) or eventFlagGet(16) or not eventFlagGet(433) then return end
 	dialog("[EDGAR]: Flowers…\nHis favorite…", {bottomOfScreen=true})
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 map.touch[1]=||do
-	if not mapFlagGet(436) or mapFlagGet(16) or not mapFlagGet(432) then return end
+	if not eventFlagGet(436) or eventFlagGet(16) or not eventFlagGet(432) then return end
 	dialog("[EDGAR]: And this…\nHis favorite tea…", {bottomOfScreen=true})
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 map.touch[2]=map.touch[3]:=||do
-	if not mapFlagGet(436) or mapFlagGet(16) or not mapFlagGet(432) then return end
+	if not eventFlagGet(436) or eventFlagGet(16) or not eventFlagGet(432) then return end
 	dialog("[EDGAR]: These dishes!\nThey were his favorite!", {bottomOfScreen=true})
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 end
 
 map.touch[4]=||do
-	if mapFlagGet(256) or mapFlagGet(16) then return end
-	if not mapFlagGet(432) then
+	if eventFlagGet(256) or eventFlagGet(16) then return end
+	if not eventFlagGet(432) then
 		--_0a814e
-		if not mapFlagGet(496) then return end
+		if not eventFlagGet(496) then return end
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objMove(objIndex, 2, 1)
 		end}
@@ -55,15 +55,15 @@ map.touch[4]=||do
 			objSetVisible(objIndex, false)
 		end}
 		sortObjects()
-		mapFlagSet(774, true)
+		eventFlagSet(774, true)
 		PartyHideAllExceptLeaderAndGiveUserControl()
 		objSetSolid(49, true)
 		objSetSolid(50, true)
 		objSetSolid(51, true)
 		setMap{mapIndex=93, zUpper=true, dir=2, pos={0x07, 0x0b}}
-		mapFlagSet(496, true)
-		mapFlagSet(256, true)
-		mapFlagSet(496, false)
+		eventFlagSet(496, true)
+		eventFlagSet(256, true)
+		eventFlagSet(496, false)
 		return
 	end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -120,8 +120,8 @@ end
 
 -- TODO also map24_touch1, map162_touch1
 map.touch[5]=map.touch[6]:=map.touch[7]:=||do
-	if mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	fadeOutSong(48)
 	sleep(1)
 	fadeOut(8)

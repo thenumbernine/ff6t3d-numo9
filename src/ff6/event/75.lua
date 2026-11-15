@@ -20,8 +20,8 @@ local _0a7ec0=||do
 	if not battleFlagGet(77) then
 		objSetSprite(1, 14)
 		objSetPal(1, 0)
-		mapFlagSet(259, true)
-		mapFlagSet(260, false)
+		eventFlagSet(259, true)
+		eventFlagSet(260, false)
 	end
 	fadeIn()
 end
@@ -57,7 +57,7 @@ map.npc[6]=||do
 	dialog"This town'll go down fighting! Even with their Magitek Armor, we'll make it tough on 'em!"
 end
 map.npc[7]=||do
-	if mapFlagGet(630) then
+	if eventFlagGet(630) then
 		--_0a77cf
 		dialog"There's nothing like being free!"
 	else
@@ -70,29 +70,29 @@ end
 
 -- also map83_touch4
 map.touch[0]=||do
-	if not mapFlagGet(26) or mapFlagGet(30) or mapFlagGet(496) then return end
-	mapFlagSet(496, true)
+	if not eventFlagGet(26) or eventFlagGet(30) or eventFlagGet(496) then return end
+	eventFlagSet(496, true)
 	playSong(29)
 end
 
 map.npc[17]=map.npc[18]:=||do
-	if mapFlagGet(72) then return map.npc[12]() end
-	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
+	if eventFlagGet(72) then return map.npc[12]() end
+	if not eventFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"Back to your post."
 end
 map.npc[16]=||do
-	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
+	if not eventFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"A detached force is making its way toward Narshe.\nWe'll link up with them soon."
 end
 map.npc[20]=||do
-	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
+	if not eventFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"That clown, Kefka, is on the verge of invading Narshe."
 end
 map.npc[19]=||do
-	if mapFlagGet(497) then return end
-	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
+	if eventFlagGet(497) then return end
+	if not eventFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"Time's up?\nGood! I'll take a break!"
-	mapFlagSet(497, true)
+	eventFlagSet(497, true)
 	objScript{objIndex=35, cb=|objIndex|do
 		objMove(objIndex, 2, 4)
 		objMove(objIndex, 1, 3)
@@ -101,11 +101,11 @@ map.npc[19]=||do
 		objMove(objIndex, 0, 1)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(795, false)
+	eventFlagSet(795, false)
 end
 
 map.npc[21]=||do
-	if not mapFlagGet(259) then
+	if not eventFlagGet(259) then
 		--_0a7e85
 		_0a7eb9()
 		if battleFlagGet(64) then
@@ -121,7 +121,7 @@ map.npc[21]=||do
 end
 
 map.npc[22]=||do
-	if mapFlagGet(259) then
+	if eventFlagGet(259) then
 		dialog"Back to your post."
 		return
 	end
@@ -137,7 +137,7 @@ map.npc[22]=||do
 end
 
 map.npc[10]=||do
-	if mapFlagGet(259) then
+	if eventFlagGet(259) then
 		return _0a85af()
 	end
 	_0a85b3()
@@ -156,7 +156,7 @@ map.npc[10]=||do
 	end
 end
 map.npc[11]=||do
-	if mapFlagGet(259) then
+	if eventFlagGet(259) then
 		return _0a85af()
 	end
 	_0a85b3()
@@ -175,7 +175,7 @@ map.npc[11]=||do
 	end
 end
 map.npc[13]=||do
-	if mapFlagGet(259) then
+	if eventFlagGet(259) then
 		return _0a85af()
 	end
 	_0a85b3()
@@ -201,8 +201,8 @@ end
 local Start3StoryLocke = require 'ff6.event.story-3-fork'!.Start3StoryLocke
 
 map.start=||do
-	if mapFlagGet(438) then return end
-	if not mapFlagGet(10) then
+	if eventFlagGet(438) then return end
+	if not eventFlagGet(10) then
 		createObj(21)
 		objSetVisible(21, true)
 		sortObjects()
@@ -218,7 +218,7 @@ map.start=||do
 			objMove(objIndex, 0, 1)
 			objSetVisible(objIndex, false)
 		end}
-		mapFlagSet(10, true)
+		eventFlagSet(10, true)
 	end
 	Start3StoryLocke()
 end

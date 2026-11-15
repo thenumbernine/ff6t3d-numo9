@@ -11,8 +11,8 @@ map.start=||do
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
-	if mapFlagGet(627) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
+	if eventFlagGet(627) then return end
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objJump(objIndex)
@@ -76,7 +76,7 @@ map.npc[6]=||do
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Ifrit.”[END]\n"
 	playSound(141)
 	flashScreenColor(224)
-	mapFlagSet(1607, false)
+	eventFlagSet(1607, false)
 	objSetVisible(22, false)
 	sortObjects()
 	giveEsper(55)
@@ -87,7 +87,7 @@ map.npc[7]=||do
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Shiva.”[END]E"
 	playSound(141)
 	flashScreenColor(224)
-	mapFlagSet(1608, false)
+	eventFlagSet(1608, false)
 	objSetVisible(23, false)
 	sortObjects()
 	giveEsper(56)

@@ -8,7 +8,7 @@ local map = {touch={}, npc={}}
 local _0b13ff = require 'ff6.event.imperial-camp'!._0b13ff
 
 map.touch[0]=||do
-	if mapFlagGet(125) then return end
+	if eventFlagGet(125) then return end
 	fadeOutSong(10)
 	sleep(6/4)
 	objScript{objIndex=2, block=true, cb=|objIndex|do
@@ -91,7 +91,7 @@ map.touch[0]=||do
 		objEnableAnimation(objIndex)
 	end}
 	playSong(50)
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	sleep(2)
 	objScript{objIndex=2, block=true, cb=|objIndex|do
 		objAction(objIndex, 32, false)
@@ -113,13 +113,13 @@ map.touch[0]=||do
 		objMove(objIndex, 0, 2)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(1298, true)
-	mapFlagSet(1297, false)
-	mapFlagSet(1291, false)
-	mapFlagSet(1281, true)
-	mapFlagSet(50, true)
+	eventFlagSet(1298, true)
+	eventFlagSet(1297, false)
+	eventFlagSet(1291, false)
+	eventFlagSet(1281, true)
+	eventFlagSet(50, true)
 	objSetVisible(49, false)
-	if mapFlagGet(755) then
+	if eventFlagGet(755) then
 		createObj(3)
 		sortObjects()
 		charSetParty(3, 1)
@@ -131,8 +131,8 @@ map.touch[0]=||do
 	charSetParty(5, 1)
 	partySetChars(5, 255, 255, 255)
 	sortObjects()
-	mapFlagSet(1068, true)
-	mapFlagSet(1069, true)
+	eventFlagSet(1068, true)
+	eventFlagSet(1069, true)
 	setMap{mapIndex=119, dir=1, pos={0x08, 0x19}, noFadeIn=true, async=true}
 	fadeIn(8)
 	setScreenLocked(true)
@@ -194,7 +194,7 @@ map.touch[0]=||do
 		objMove(objIndex, 2, 4)
 	end}
 	setScreenLocked(false)
-	mapFlagSet(51, true)
+	eventFlagSet(51, true)
 	setUserControl(true)
 	_0b13ff()
 	objScript{objIndex=19, cb=|objIndex|do

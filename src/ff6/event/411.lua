@@ -34,21 +34,21 @@ local FinalBattleEnding
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(417) and not mapFlagGet(710) then
+	if eventFlagGet(417) and not eventFlagGet(710) then
 		playSound(150)
-		mapFlagSet(710, true)
+		eventFlagSet(710, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(418) and not mapFlagGet(714) then
+	if eventFlagGet(418) and not eventFlagGet(714) then
 		playSound(150)
-		mapFlagSet(714, true)
+		eventFlagSet(714, true)
 	end
 	setCharSwitchFlags(0xe4)
-	if mapFlagGet(419) and not mapFlagGet(718) then
+	if eventFlagGet(419) and not eventFlagGet(718) then
 		playSound(150)
-		mapFlagSet(718, true)
+		eventFlagSet(718, true)
 	end
-	if not mapFlagGet(710) or not mapFlagGet(714) or not mapFlagGet(718) then return end
+	if not eventFlagGet(710) or not eventFlagGet(714) or not eventFlagGet(718) then return end
 	fadeOutSong(192)
 	playSound(103)
 	_0c9ad5()	-- common
@@ -99,10 +99,10 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	fadeOut(2)
 	waitForFade()
 	playSong(0)
-	mapFlagSet(710, false)
-	mapFlagSet(714, false)
-	mapFlagSet(718, false)
-	if mapFlagGet(559) then return end
+	eventFlagSet(710, false)
+	eventFlagSet(714, false)
+	eventFlagSet(718, false)
+	if eventFlagGet(559) then return end
 
 	return FinalBattleEnding()
 end
@@ -156,85 +156,85 @@ end
 -- only FinalBattleEnding
 local _0a3d82=||do
 	setCharSwitchFlags(0xe3)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		objScript{objIndex=0, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 15, 21)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		objScript{objIndex=1, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 15, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(420) then
+	if eventFlagGet(420) then
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 10, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(422) then
+	if eventFlagGet(422) then
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 16, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(421) then
+	if eventFlagGet(421) then
 		objScript{objIndex=5, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 14, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		objScript{objIndex=2, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 17, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		objScript{objIndex=3, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 13, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(423) then
+	if eventFlagGet(423) then
 		objScript{objIndex=7, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 18, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(424) then
+	if eventFlagGet(424) then
 		objScript{objIndex=8, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 12, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(425) then
+	if eventFlagGet(425) then
 		objScript{objIndex=9, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 19, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(426) then
+	if eventFlagGet(426) then
 		objScript{objIndex=10, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 11, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		objScript{objIndex=11, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 20, 22)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if mapFlagGet(428) then
+	if eventFlagGet(428) then
 		objScript{objIndex=12, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 12, 23)
 			objSetDir(objIndex, 0)
 		end}
 	end
-	if not mapFlagGet(429) then return end
+	if not eventFlagGet(429) then return end
 	objScript{objIndex=13, block=true, cb=|objIndex|do
 		objSetPos(objIndex, 19, 23)
 		objSetDir(objIndex, 0)
@@ -1533,9 +1533,9 @@ FinalBattleEnding=||do
 	changeMapPalette(5, 23)
 	objWaitFor(48)
 	for i=1,3 do _0a37d4() end
-	mapFlagSet(922, true)
+	eventFlagSet(922, true)
 	hidePyramidObject()
-	mapFlagSet(460, true)
+	eventFlagSet(460, true)
 	setMap{mapIndex=1, dir=0, pos={0x1a, 0x37}, vehicle=1}
 	vehicleScript{cb=|objIndex|do
 		showLightOfJudgment2()
@@ -2150,8 +2150,8 @@ FinalBattleEnding=||do
 		changeBackgroundPalette{func=1, color=7, intensity=3}
 		sleep(1/60)
 	end
-	mapFlagSet(926, true)
-	mapFlagSet(1013, false)
+	eventFlagSet(926, true)
+	eventFlagSet(1013, false)
 	setMap{mapIndex=1, dir=0, pos={0x3f, 0x68}, vehicle=1}
 	vehicleScript{cb=|objIndex|do
 		showLightOfJudgment1()
@@ -2192,8 +2192,8 @@ FinalBattleEnding=||do
 	objWaitFor(48)
 	dialog("It's over, Kefka!", {hideBG=true,bottomOfScreen=true})
 	changeBackgroundPalette{func=5, color=7, intensity=0, 5, 7}
-	if not mapFlagGet(752) then
-		mapFlagSet(460, true)
+	if not eventFlagGet(752) then
+		eventFlagSet(460, true)
 		_0ac97c()	-- kefkas-tower
 		fadeOut()
 		waitForFade()
@@ -2333,7 +2333,7 @@ FinalBattleEnding=||do
 	spcInterrupt(0x906082)
 	shakeScreen(249)
 	setCharSwitchFlags(0xe3)
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		objSetVisible(0, true)
 		objScript{objIndex=0, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 15, 20)
@@ -2341,7 +2341,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(417) then
+	if eventFlagGet(417) then
 		objSetVisible(1, true)
 		objScript{objIndex=1, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 13, 21)
@@ -2349,7 +2349,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(418) then
+	if eventFlagGet(418) then
 		objSetVisible(2, true)
 		objScript{objIndex=2, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 17, 21)
@@ -2357,7 +2357,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(419) then
+	if eventFlagGet(419) then
 		objSetVisible(3, true)
 		objScript{objIndex=3, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 14, 20)
@@ -2365,7 +2365,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(420) then
+	if eventFlagGet(420) then
 		objSetVisible(4, true)
 		objScript{objIndex=4, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 16, 20)
@@ -2373,7 +2373,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(421) then
+	if eventFlagGet(421) then
 		objSetVisible(5, true)
 		objScript{objIndex=5, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 13, 23)
@@ -2381,7 +2381,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(422) then
+	if eventFlagGet(422) then
 		objSetVisible(6, true)
 		objScript{objIndex=6, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 17, 23)
@@ -2389,7 +2389,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(423) then
+	if eventFlagGet(423) then
 		objSetVisible(7, true)
 		objScript{objIndex=7, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 12, 20)
@@ -2397,7 +2397,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(424) then
+	if eventFlagGet(424) then
 		objSetVisible(8, true)
 		objScript{objIndex=8, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 18, 20)
@@ -2405,7 +2405,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(425) then
+	if eventFlagGet(425) then
 		objSetVisible(9, true)
 		objScript{objIndex=9, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 12, 24)
@@ -2413,7 +2413,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(426) then
+	if eventFlagGet(426) then
 		objSetVisible(10, true)
 		objScript{objIndex=10, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 18, 24)
@@ -2421,7 +2421,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(427) then
+	if eventFlagGet(427) then
 		objSetVisible(11, true)
 		objScript{objIndex=11, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 19, 22)
@@ -2429,7 +2429,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(428) then
+	if eventFlagGet(428) then
 		objSetVisible(12, true)
 		objScript{objIndex=12, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 11, 22)
@@ -2437,7 +2437,7 @@ FinalBattleEnding=||do
 			objEnableAnimation(objIndex)
 		end}
 	end
-	if mapFlagGet(429) then
+	if eventFlagGet(429) then
 		objSetVisible(13, true)
 		objScript{objIndex=13, block=true, cb=|objIndex|do
 			objSetPos(objIndex, 10, 20)
@@ -2453,7 +2453,7 @@ FinalBattleEnding=||do
 	end}
 	dialog"It's breaking up!"
 	_0ac819()	-- kefkas-tower
-	if not mapFlagGet(416) and mapFlagGet(752) then
+	if not eventFlagGet(416) and eventFlagGet(752) then
 		createObj(0)
 		objSetVisible(0, true)
 		objScript{objIndex=0, block=true, cb=|objIndex|do
@@ -2462,9 +2462,9 @@ FinalBattleEnding=||do
 			objMove(objIndex, 0, 6)
 			objSetDir(objIndex, 2)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(417) and mapFlagGet(753) then
+	if not eventFlagGet(417) and eventFlagGet(753) then
 		createObj(1)
 		objSetVisible(1, true)
 		objScript{objIndex=1, cb=|objIndex|do
@@ -2475,9 +2475,9 @@ FinalBattleEnding=||do
 			objMoveDiag(objIndex, 3)
 			objAction(objIndex, 10, true)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(418) and mapFlagGet(754) then
+	if not eventFlagGet(418) and eventFlagGet(754) then
 		createObj(2)
 		objSetVisible(2, true)
 		objScript{objIndex=2, cb=|objIndex|do
@@ -2488,9 +2488,9 @@ FinalBattleEnding=||do
 			objMoveDiag(objIndex, 0)
 			objSetDir(objIndex, 3)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(419) and mapFlagGet(755) then
+	if not eventFlagGet(419) and eventFlagGet(755) then
 		createObj(3)
 		objSetVisible(3, true)
 		objScript{objIndex=3, cb=|objIndex|do
@@ -2500,9 +2500,9 @@ FinalBattleEnding=||do
 			objMoveDiag(objIndex, 3)
 			objSetDir(objIndex, 1)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(420) and mapFlagGet(756) then
+	if not eventFlagGet(420) and eventFlagGet(756) then
 		createObj(4)
 		objSetVisible(4, true)
 		objScript{objIndex=4, cb=|objIndex|do
@@ -2512,9 +2512,9 @@ FinalBattleEnding=||do
 			objMoveDiag(objIndex, 0)
 			objAction(objIndex, 10, false)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(421) and mapFlagGet(757) then
+	if not eventFlagGet(421) and eventFlagGet(757) then
 		createObj(5)
 		objSetVisible(5, true)
 		objScript{objIndex=5, cb=|objIndex|do
@@ -2524,9 +2524,9 @@ FinalBattleEnding=||do
 			objMoveDiag(objIndex, 10)
 			objAction(objIndex, 10, true)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(422) and mapFlagGet(758) then
+	if not eventFlagGet(422) and eventFlagGet(758) then
 		createObj(6)
 		objSetVisible(6, true)
 		objScript{objIndex=6, cb=|objIndex|do
@@ -2536,9 +2536,9 @@ FinalBattleEnding=||do
 			objMoveDiag(objIndex, 5)
 			objSetDir(objIndex, 3)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(423) and mapFlagGet(759) then
+	if not eventFlagGet(423) and eventFlagGet(759) then
 		createObj(7)
 		objSetVisible(7, true)
 		objScript{objIndex=7, cb=|objIndex|do
@@ -2548,9 +2548,9 @@ FinalBattleEnding=||do
 			objMove(objIndex, 3, 3)
 			objSetDir(objIndex, 1)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(424) and mapFlagGet(760) then
+	if not eventFlagGet(424) and eventFlagGet(760) then
 		createObj(8)
 		objSetVisible(8, true)
 		objScript{objIndex=8, cb=|objIndex|do
@@ -2560,9 +2560,9 @@ FinalBattleEnding=||do
 			objMove(objIndex, 1, 3)
 			objAction(objIndex, 9, false)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(425) and mapFlagGet(761) then
+	if not eventFlagGet(425) and eventFlagGet(761) then
 		createObj(9)
 		objSetVisible(9, true)
 		objScript{objIndex=9, cb=|objIndex|do
@@ -2572,9 +2572,9 @@ FinalBattleEnding=||do
 			objMove(objIndex, 3, 3)
 			objAction(objIndex, 10, true)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(426) and mapFlagGet(762) then
+	if not eventFlagGet(426) and eventFlagGet(762) then
 		createObj(10)
 		objSetVisible(10, true)
 		objScript{objIndex=10, cb=|objIndex|do
@@ -2584,9 +2584,9 @@ FinalBattleEnding=||do
 			objMove(objIndex, 1, 3)
 			objAction(objIndex, 10, false)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(427) and mapFlagGet(763) then
+	if not eventFlagGet(427) and eventFlagGet(763) then
 		createObj(11)
 		objSetVisible(11, true)
 		objScript{objIndex=11, cb=|objIndex|do
@@ -2596,9 +2596,9 @@ FinalBattleEnding=||do
 			objMove(objIndex, 1, 4)
 			objAction(objIndex, 9, false)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(428) and mapFlagGet(764) then
+	if not eventFlagGet(428) and eventFlagGet(764) then
 		createObj(12)
 		objSetVisible(12, true)
 		objScript{objIndex=12, cb=|objIndex|do
@@ -2608,9 +2608,9 @@ FinalBattleEnding=||do
 			objMove(objIndex, 3, 4)
 			objSetDir(objIndex, 1)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
-	if not mapFlagGet(429) and mapFlagGet(765) then
+	if not eventFlagGet(429) and eventFlagGet(765) then
 		createObj(13)
 		objSetVisible(13, true)
 		objScript{objIndex=13, cb=|objIndex|do
@@ -2621,15 +2621,15 @@ FinalBattleEnding=||do
 			objMove(objIndex, 0, 1)
 			objSetDir(objIndex, 1)
 		end}
-		mapFlagSet(496, true)
+		eventFlagSet(496, true)
 	end
 	sleep(6/4)
-	if mapFlagGet(496) then
+	if eventFlagGet(496) then
 		dialog"There's no time to lose!\nAirship's just ahead."
 	end
 	createObj(17)
 	objSetSolid(17, false)
-	if not mapFlagGet(752) then
+	if not eventFlagGet(752) then
 		sleep(3/4)
 		objSetVisible(17, true)
 		playSound(24)
@@ -2655,10 +2655,10 @@ FinalBattleEnding=||do
 		spcInterrupt(0x906082)
 		sleep(1/2)
 		dialog"[CELES]: [TERRA]!\nYou're back!"
-		if not mapFlagGet(295) then goto _0a120e_2 end
+		if not eventFlagGet(295) then goto _0a120e_2 end
 	end
 	--_0a120e
-	if mapFlagGet(416) then
+	if eventFlagGet(416) then
 		objScript{objIndex=0, block=true, cb=|objIndex|do
 			objMove(objIndex, 2, 1)
 		end}

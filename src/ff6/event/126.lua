@@ -19,9 +19,9 @@ local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 map.touch[0] = commonEvents!.SavePoint
 
 map.touch[1]=||do
-	if mapFlagGet(404) then return end
+	if eventFlagGet(404) then return end
 	setUserControl(true)
-	mapFlagSet(1350, true)
+	eventFlagSet(1350, true)
 	createObj(20)
 	createObj(21)
 	createObj(22)
@@ -156,11 +156,11 @@ map.touch[1]=||do
 	objSetVisible(20, false)
 	objSetVisible(21, false)
 	pixelateScreen(13)
-	mapFlagSet(404, true)
+	eventFlagSet(404, true)
 	objSetSolid(20, true)
 	objSetSolid(21, true)
 	objSetSolid(22, true)
-	mapFlagSet(1350, false)
+	eventFlagSet(1350, false)
 end
 
 map.start=||do
@@ -236,8 +236,8 @@ map.touch[2]=||do
 	eventBattle{eventBattleOptionsIndex=92, background=63}
 	playSong(0)
 	PostBattle()
-	mapFlagSet(460, true)
-	mapFlagSet(1352, false)
+	eventFlagSet(460, true)
+	eventFlagSet(1352, false)
 	setMap{mapIndex=126, dir=2, pos={0x19, 0x0d}, noFadeIn=true, useStartEvent=true, async=true}
 	createObj(2)
 	charSetParty(2, 1)
@@ -294,7 +294,7 @@ map.touch[2]=||do
 		objSetDir(objIndex, 0)
 	end}
 	sleep(2)
-	mapFlagSet(1350, true)
+	eventFlagSet(1350, true)
 	createObj(25)
 	createObj(26)
 	sortObjects()
@@ -498,7 +498,7 @@ map.touch[2]=||do
 		objAction(objIndex, 9, false)
 	end}
 	sleep(15/4)
-	mapFlagSet(1353, true)
+	eventFlagSet(1353, true)
 	createObj(31)
 	sortObjects()
 	objSetVisible(31, true)
@@ -557,12 +557,12 @@ map.touch[2]=||do
 	fadeOut(4)
 	waitForFade()
 	setScreenLocked(false)
-	mapFlagSet(1350, false)
-	mapFlagSet(1315, false)
+	eventFlagSet(1350, false)
+	eventFlagSet(1315, false)
 	sleep(5/4)
 	setMap{mapIndex=123, dir=2, pos={0x08, 0x08}, noFadeIn=true, useStartEvent=true, async=true}
-	mapFlagSet(218, true)
-	mapFlagSet(401, false)
+	eventFlagSet(218, true)
+	eventFlagSet(401, false)
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
@@ -645,7 +645,7 @@ map.touch[2]=||do
 		objMoveDiag(objIndex, 2)
 	end}
 	PartySetSolid()
-	mapFlagSet(460, false)
+	eventFlagSet(460, false)
 	unlockAllSwdTechs()
 	setScreenLocked(false)
 	PartyHideAllExceptLeaderAndGiveUserControl()

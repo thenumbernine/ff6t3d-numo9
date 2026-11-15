@@ -17,7 +17,7 @@ local ImSoRelieved = southFigaroEvents!.ImSoRelieved
 
 map.npc[0]=||do
 	dialog"…."
-	if mapFlagGet(11) then return end
+	if eventFlagGet(11) then return end
 	SetPartyForCharFlag()
 	partySetChars(4, 1, 0, 255)
 	objSetSolid(1, false)
@@ -82,7 +82,7 @@ map.npc[0]=||do
 	objSetSprite(3, 3)
 	objSetPal(3, 4)
 	charNameChange(3)
-	mapFlagSet(11, true)
+	eventFlagSet(11, true)
 	changeBackgroundPalette{func=5, color=7, intensity=0}
 	changeSpritePalette{func=5, color=7, intensity=0, 0, 63}
 	fadeIn()
@@ -133,7 +133,7 @@ map.npc[0]=||do
 	end}
 end
 map.npc[1]=||do
-	if not mapFlagGet(11) then return end
+	if not eventFlagGet(11) then return end
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -143,11 +143,11 @@ map.npc[1]=||do
 	end}
 end
 map.npc[7]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	dialog"That sweet little girl stopped coming around right after the world ended…"
 end
 map.npc[2]=||do
-	if not mapFlagGet(773) then
+	if not eventFlagGet(773) then
 		--_0a7d27
 		dialog"That guy at the counter…HEY! Where'd he go?"
 	else
@@ -155,13 +155,13 @@ map.npc[2]=||do
 	end
 end
 map.npc[3]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7d45
 		dialog"Figaro Castle disappeared the day the world became…\nunzipped…"
-	elseif mapFlagGet(630) then
+	elseif eventFlagGet(630) then
 		--_0a7d49
 		dialog"There's nothing like being free!"
-	elseif mapFlagGet(16) then
+	elseif eventFlagGet(16) then
 		--_0a7d41
 		dialog"I'm so sorry to hear about Duncan."
 	else
@@ -169,10 +169,10 @@ map.npc[3]=||do
 	end
 end
 map.npc[4]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7d5d
 		dialog"Figaro Castle had an accident under the desert.\nDon't know what happened to its people…"
-	elseif mapFlagGet(630) then
+	elseif eventFlagGet(630) then
 		--_0a7d61
 		dialog"You say peace is really here to stay?"
 	else
@@ -180,17 +180,17 @@ map.npc[4]=||do
 	end
 end
 map.npc[5]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		--_0a7d79
 		dialog"Now all these thieves are demanding all our time.\nPhew…I'm exhausted."
-	elseif mapFlagGet(630) then
+	elseif eventFlagGet(630) then
 		ImSoRelieved()
 	else
 		dialog"The Empire's been invading one town after the next.\nWe're not safe here!"
 	end
 end
 map.npc[6]=||do
-	if mapFlagGet(261) then
+	if eventFlagGet(261) then
 		--_0a7db8
 		MoveToFaceRightAtNPC()
 		dialog"Hey you!\nCome to steal my cider?"
@@ -201,8 +201,8 @@ map.npc[6]=||do
 			if not battleFlagGet(76) then
 				objSetSprite(1, 19)
 				objSetPal(1, 1)
-				mapFlagSet(259, false)
-				mapFlagSet(260, true)
+				eventFlagSet(259, false)
+				eventFlagSet(260, true)
 			end
 			--_0a7dde
 			objSetVisible(22, false)
@@ -225,15 +225,15 @@ map.npc[6]=||do
 				objSetDir(objIndex, 2)
 			end}
 			dialog"Took the old man's cider!"
-			mapFlagSet(775, false)
-			mapFlagSet(464, true)
+			eventFlagSet(775, false)
+			eventFlagSet(464, true)
 			return
 		end
 		return LockeGottaStealClothes()
 	end
-	if mapFlagGet(496) then return end
+	if eventFlagGet(496) then return end
 	dialog"Outta the way!\nI gotta get this cider over to the old man!\nThat's my job![CLEAR]Now scram!"
-	if mapFlagGet(433) then
+	if eventFlagGet(433) then
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objMove(objIndex, 0, 1)
 			objSetDir(objIndex, 2)
@@ -245,7 +245,7 @@ map.npc[6]=||do
 	end}
 	sleep(1/2)
 	setMapLayer{layer=2, x=71, y=36, w=1, h=2, data={186, 247}, refresh=true}
-	mapFlagSet(496, true)
+	eventFlagSet(496, true)
 	sleep(1)
 	objScript{objIndex=22, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
@@ -256,9 +256,9 @@ map.npc[6]=||do
 		objMoveDiag(objIndex, 0)
 		objSetVisible(objIndex, false)
 	end}
-	mapFlagSet(257, true)
-	mapFlagSet(775, false)
-	mapFlagSet(778, true)
+	eventFlagSet(257, true)
+	eventFlagSet(775, false)
+	eventFlagSet(778, true)
 end
 
 map.npc[8]=||do
@@ -266,20 +266,20 @@ map.npc[8]=||do
 end
 
 map.npc[9]=||do
-	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
+	if not eventFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"I heard they grabbed a famous general who turned traitor![CLEAR]She's locked up somewhere in this town."
 end
 map.npc[10]=||do
-	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
+	if not eventFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"Never a dull moment…\nTime to guard the passage under the big mansion…[CLEAR]Oh, well.\nLife is tough…"
 end
 map.npc[11]=||do
-	if not mapFlagGet(259) then return SouthFigaroSoldierTalk() end
+	if not eventFlagGet(259) then return SouthFigaroSoldierTalk() end
 	dialog"I heard there are 2 secret tunnels under the rich man's house.[CLEAR]One leads out of town, the other to one of these houses…"
 end
 
 map.touch[0]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=74, zUpper=true, dir=2, pos={0x16, 0x2c}, useStartEvent=true}
 end
 
@@ -291,16 +291,16 @@ map.npc[13]=||do
 end
 
 map.start=||do
-	if mapFlagGet(460) then goto _0aec4f end
-	if not mapFlagGet(773) then goto _0aec4d end
+	if eventFlagGet(460) then goto _0aec4f end
+	if not eventFlagGet(773) then goto _0aec4d end
 	playSong(7)
-	if not mapFlagGet(295) then goto _0aec4f end
+	if not eventFlagGet(295) then goto _0aec4f end
 ::_0aec4d::
 	playSong(42)
 ::_0aec4f::
-	if mapFlagGet(438) then return end
-	if not mapFlagGet(771) then return end
-	if mapFlagGet(164) then return end
+	if eventFlagGet(438) then return end
+	if not eventFlagGet(771) then return end
+	if eventFlagGet(164) then return end
 	objScript{objIndex=24, cb=|objIndex|do
 		repeat
 			sleep(255/15)

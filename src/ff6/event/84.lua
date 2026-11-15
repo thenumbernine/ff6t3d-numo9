@@ -17,27 +17,27 @@ end
 map.touch[2] = commonEvents!.SavePoint
 
 map.touch[0]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog"An old clock…\nIt's not ticking…"
-	if mapFlagGet(269) then return end
-	if not mapFlagGet(465) then return end
+	if eventFlagGet(269) then return end
+	if not eventFlagGet(465) then return end
 	dialog"[PROMPT](Wind the clock?)\n[PROMPT](Leave it.)"
 	return callForDialogResult(
 		||do
 			playSound(187)
 			_0aecf8()
-			mapFlagSet(269, true)
+			eventFlagSet(269, true)
 		end,
 		assert(Return)
 	)
 end
 map.touch[1]=||do
-	if not mapFlagGet(432) or not mapFlagGet(436) then return end
+	if not eventFlagGet(432) or not eventFlagGet(436) then return end
 	dialog"An old clock…\nIt's ticking…"
 end
 
 map.start=||do
-	if not mapFlagGet(269) then return end
+	if not eventFlagGet(269) then return end
 	return _0aecf8(objIndex)
 end
 

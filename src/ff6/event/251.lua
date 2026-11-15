@@ -26,7 +26,7 @@ end
 timerAddrs[0x0a5eb3] = assert(Return)
 
 map.npc[2]=map.npc[3]:=map.npc[4]:=map.npc[5]:=||do
-	if mapFlagGet(567) then return _0c8a92() end
+	if eventFlagGet(567) then return _0c8a92() end
 	dialog"TROOPERS: We want to test your strength![CLEAR]Won't you fight with us for a couple of minutes?\n[PROMPT] Sure\n[PROMPT] Sorry"
 	return callForDialogResult(
 		||do
@@ -35,17 +35,17 @@ map.npc[2]=map.npc[3]:=map.npc[4]:=map.npc[5]:=||do
 			eventBattle{eventBattleOptionsIndex=30, background=63}
 			if not battleFlagGet(64) then
 				flashScreenColor(32)
-				if not mapFlagGet(559) then goto _0c8a8c end
+				if not eventFlagGet(559) then goto _0c8a8c end
 			end
 			--_0c8a6e
 			if not battleFlagGet(69) then
 				flashScreenColor(128)
-				if not mapFlagGet(559) then goto _0c8a8c end
+				if not eventFlagGet(559) then goto _0c8a8c end
 			end
 			--_0c8a7b
 			if not battleFlagGet(68) then
 				flashScreenColor(64)
-				if not mapFlagGet(559) then goto _0c8a8c end
+				if not eventFlagGet(559) then goto _0c8a8c end
 			end
 			--_0c8a88
 			eventVars[0] += 5
@@ -53,7 +53,7 @@ map.npc[2]=map.npc[3]:=map.npc[4]:=map.npc[5]:=||do
 			stopTimer(0)
 			fadeIn()
 			waitForFade()
-			mapFlagSet(567, true)
+			eventFlagSet(567, true)
 			return _0c8a92()
 		end,
 		assert(Return)
@@ -63,9 +63,9 @@ end
 local IsThereAnythingElse = require 'ff6.event.vector'!.IsThereAnythingElse
 
 map.touch[0]=||do
-	if mapFlagGet(125) then return end
-	if mapFlagGet(437) then return end
-	mapFlagSet(437, true)
+	if eventFlagGet(125) then return end
+	if eventFlagGet(437) then return end
+	eventFlagSet(437, true)
 	dialog"Shall we begin again?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
@@ -102,7 +102,7 @@ map.touch[0]=||do
 				objMove(objIndex, 0, 5)
 			end}
 			PartySetSolid()
-			if mapFlagGet(559) then return end
+			if eventFlagGet(559) then return end
 			return IsThereAnythingElse()
 		end,
 		assert(Return)

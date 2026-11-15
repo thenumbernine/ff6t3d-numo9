@@ -22,7 +22,7 @@ map.npc[17]=||do
 		dialog"GUNGHO: Everything okay?"
 	else
 		dialog"GUNGHO: Hidon's appeared at Ebot's Rock again!"
-		mapFlagSet(1374, true)
+		eventFlagSet(1374, true)
 	end
 end
 
@@ -37,7 +37,7 @@ map.npc[18]=||do
 	objScript{objIndex=22, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
-	if mapFlagGet(218) then
+	if eventFlagGet(218) then
 		dialog("After the end of the world,\nI awoke all alone in Doma Castle.[CLEAR]When I would try to sleep there, demons would come for me. Oh! I don't want to remember that!", {bottomOfScreen=true})
 		return
 	end
@@ -45,7 +45,7 @@ map.npc[18]=||do
 	return callForDialogResult(
 		||do
 			dialog("North of the Veldt is a small, triangular island.", {bottomOfScreen=true})
-			mapFlagSet(460, true)
+			eventFlagSet(460, true)
 			fadeOut(4)
 			waitForFade()
 			setMap{mapIndex=1, dir=2, pos={0xcb, 0x60}, vehicle=1, async=true}
@@ -65,7 +65,7 @@ map.npc[18]=||do
 			setMap{mapIndex=344, zUpper=true, dir=0, pos={0x0a, 0x16}, noFadeIn=true, useStartEvent=true}
 			fadeIn(4)
 			waitForFade()
-			mapFlagSet(460, false)
+			eventFlagSet(460, false)
 			sleep(1/2)
 			dialog("The island is home to a monster that could suck up an entire ocean.[CLEAR]What do you suppose might happen if it sucked you inside? That much I don't know!", {bottomOfScreen=true})
 		end,
@@ -74,16 +74,16 @@ map.npc[18]=||do
 end
 
 map.npc[12]=||do
-	if mapFlagGet(376) then
+	if eventFlagGet(376) then
 		dialog("GUNGHO: What a buffoon!!", {bottomOfScreen=true})
 		return
 	end
 	dialog("I am Gungho.\nWarrior extraordinaire from the town of Thamasa.", {bottomOfScreen=true})
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog("First time I've been back in a while, and the village looks trashed.\nWhat on earth happened?", {bottomOfScreen=true})
 	end
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(423) then
+	if not eventFlagGet(423) then
 		dialog("I've got [STRAGO] on my side now, but what a monumental bag of hot air!", {bottomOfScreen=true})
 		dialog("When you were younger you hunted Hidon, the legendary monster. But you quit before you found it…", {bottomOfScreen=true})
 		return
@@ -145,7 +145,7 @@ map.npc[12]=||do
 		objMove(objIndex, 2, 1)
 		objMove(objIndex, 1, 2)
 	end}
-	mapFlagSet(376, true)
+	eventFlagSet(376, true)
 	PartySetSolid()
 	PartyHideAllExceptLeaderAndGiveUserControl()
 end
@@ -156,33 +156,33 @@ map.start=||do
 	setMapLayer{layer=1, x=50, y=18, w=2, h=7, data={2, 2, 2, 2, 2, 2, 61, 61, 240, 240, 240, 59, 240, 240}}
 	setMapLayer{layer=2, x=50, y=18, w=2, h=7, data={207, 174, 159, 190, 201, 205, 153, 157, 169, 173, 185, 189, 201, 201}}
 	refreshMapLayerChanges()
-	if mapFlagGet(164) then return end
+	if eventFlagGet(164) then return end
 	playSong(29)
 end
 
 -- also map344_touch0
 map.touch[0]=||do
-	if not mapFlagGet(436) or not mapFlagGet(432) then return end
+	if not eventFlagGet(436) or not eventFlagGet(432) then return end
 	dialog("General Leo…", {bottomOfScreen=true})
 end
 
 -- also map344_npc2
 map.npc[9]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"Curse the Empire…Curse Kefka!"
-	elseif not mapFlagGet(415) then
+	elseif not eventFlagGet(415) then
 		dialog"I saw a monster floating in the sky! It looked just like a fish."
-	elseif not mapFlagGet(163) then
+	elseif not eventFlagGet(163) then
 		dialog"If you're looking for the man dressed all in black, he left for the colosseum."
 	else
 		dialog"One day, a man working for an aristocrat in Jidoor came and took that young woman back with him!"
-		mapFlagSet(1392, true)
+		eventFlagSet(1392, true)
 	end
 end
 
 -- also map344_npc3
 map.npc[10]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		dialog"All the fun places are gone now."
 	else
 		dialog"It hurts…"
@@ -191,7 +191,7 @@ end
 
 -- also map344_npc4
 map.npc[11]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		dialog"For the first time in 50 years, Ebot's Rock is above water!\nHead north of town if you want to see it."
 	else
 		dialog"The Espers…are they all…?"

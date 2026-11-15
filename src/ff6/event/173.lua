@@ -16,12 +16,12 @@ map.npc[0]=||do
 	dialog"Chocobo ride for 80 GP.\nHop aboard?\n[PROMPT] Yes\n[PROMPT] No"
 	return callForDialogResult(
 		||do
-			if not mapFlagGet(308) then
+			if not eventFlagGet(308) then
 				_0cd2e4()
 			end
 			--_0a8fc9
 			takeGP(150)
-			if mapFlagGet(446)	-- notEnoughGP
+			if eventFlagGet(446)	-- notEnoughGP
 			then return NotEnoughGP()
 
 			end
@@ -52,7 +52,7 @@ map.npc[0]=||do
 end
 
 map.start=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		playSong(29)
 	else
 		playSong(42)

@@ -39,8 +39,8 @@ end
 
 map.touch[0]=||do
 	setCharSwitchFlags(0xde)
-	if not mapFlagGet(421) then return end
-	if mapFlagGet(687) then return end
+	if not eventFlagGet(421) then return end
+	if eventFlagGet(687) then return end
 	fadeOutSong(160)
 	createObj(16)
 	sortObjects()
@@ -648,9 +648,9 @@ map.touch[0]=||do
 	fadeIn(4)
 	waitForFade()
 	playSong(35)
-	mapFlagSet(687, true)
-	mapFlagSet(1717, false)
-	mapFlagSet(1727, true)
+	eventFlagSet(687, true)
+	eventFlagSet(1717, false)
+	eventFlagSet(1727, true)
 	unlockBumRush()
 	setUserControl(true)
 end

@@ -35,7 +35,7 @@ local _0b522a
 
 local _0b52ea=||do
 	dialog"\n    Not enough money…"
-	if not mapFlagGet(374) then
+	if not eventFlagGet(374) then
 		return _0b522a()
 	end
 end
@@ -51,7 +51,7 @@ local _0b527c=||do
 		objSetDir(objIndex, 0)
 	end}
 	takeGP(20000)
-	if mapFlagGet(446) then return _0b52ea() end
+	if eventFlagGet(446) then return _0b52ea() end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 1)
@@ -93,7 +93,7 @@ local _0b527c=||do
 	playSound(141)
 	giveEsper(76)
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Golem.”[END]\n"
-	mapFlagSet(365, true)
+	eventFlagSet(365, true)
 	playSound(255)
 	dialog"Well, that's all for today!\nCome back again real soon!"
 end
@@ -154,7 +154,7 @@ _0b522a=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 1)
 	end}
-	if not mapFlagGet(374) then return end
+	if not eventFlagGet(374) then return end
 	return _0b527c()
 end
 
@@ -164,7 +164,7 @@ local _0b5af1
 -- called by _0b5b2c & _0b5407 (map.npc[11])
 local _0b52fe=||do
 	dialog"\n    Not enough money…"
-	if not mapFlagGet(374) then
+	if not eventFlagGet(374) then
 		return _0b5af1()
 	end
 end
@@ -181,7 +181,7 @@ local _0b5b2c=||do
 		objSetDir(objIndex, 0)
 	end}
 	takeGP(10000)
-	if mapFlagGet(446) then
+	if eventFlagGet(446) then
 		return _0b52fe()
 	end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -224,7 +224,7 @@ local _0b5b2c=||do
 	playSound(141)
 	giveEsper(72)
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“ZoneSeek.”[END]\n"
-	mapFlagSet(364, true)
+	eventFlagSet(364, true)
 	sleep(1)
 	playSound(255)
 	dialog"Well, that's all for today!\nCome back again real soon!"
@@ -271,7 +271,7 @@ _0b5af1=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 	end}
-	if mapFlagGet(374) then
+	if eventFlagGet(374) then
 		return _0b5b2c()
 	end
 end
@@ -331,7 +331,7 @@ local _0b5508=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 1)
 	end}
-	if not mapFlagGet(374) then return end
+	if not eventFlagGet(374) then return end
 	return _0b5559()
 end
 
@@ -346,10 +346,10 @@ _0b5559=||do
 		objSetDir(objIndex, 0)
 	end}
 	takeGP(20000)
-	if mapFlagGet(446) then
+	if eventFlagGet(446) then
 		--_0b52f4
 		dialog"\n    Not enough money…"
-		if not mapFlagGet(374) then
+		if not eventFlagGet(374) then
 			return _0b5508()
 		end
 		return
@@ -518,7 +518,7 @@ local _0b5407=||do
 		objSetDir(objIndex, 0)
 	end}
 	takeGP(10000)
-	if mapFlagGet(446) then
+	if eventFlagGet(446) then
 		return _0b52fe()
 	end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -561,7 +561,7 @@ local _0b5407=||do
 	playSound(141)
 	giveEsper(72)
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“ZoneSeek.”[END]\n"
-	mapFlagSet(364, true)
+	eventFlagSet(364, true)
 	sleep(1)
 	playSound(255)
 	dialog"Well, that's all for today!\nCome back again real soon!"
@@ -632,7 +632,7 @@ local _0b53a0=||do
 			objScript{objIndex=49, block=true, cb=|objIndex|do
 				objMove(objIndex, 0, 1)
 			end}
-			if not mapFlagGet(374) then return end
+			if not eventFlagGet(374) then return end
 			return _0b5407()
 		end
 	)
@@ -640,7 +640,7 @@ end
 
 -- only called by _0b5197 (map.npc[11])
 local _0b5312=||do
-	if not mapFlagGet(107) or mapFlagGet(364) or math.random() < .5 then
+	if not eventFlagGet(107) or eventFlagGet(364) or math.random() < .5 then
 		return _0b5460()
 	end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -759,7 +759,7 @@ end
 
 -- only called by _0b501d (map.npc[11])
 local _0b5197=||do
-	if not mapFlagGet(107) or mapFlagGet(365) or math.random() < .5 then
+	if not eventFlagGet(107) or eventFlagGet(365) or math.random() < .5 then
 		return _0b5312()
 	end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -1503,7 +1503,7 @@ local _0b5c1d=||do
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 0, 1)
 	end}
-	if not mapFlagGet(374) then return end
+	if not eventFlagGet(374) then return end
 	return _0b5c57()
 end
 
@@ -1549,10 +1549,10 @@ local _0b5be5=||do
 				objSetDir(objIndex, 0)
 			end}
 			takeGP(10000)
-			if mapFlagGet(446) then
+			if eventFlagGet(446) then
 				--_0b5308
 				dialog"\n    Not enough money…"
-				if not mapFlagGet(374) then
+				if not eventFlagGet(374) then
 					return _0b5c1d()
 				end
 				return
@@ -1597,7 +1597,7 @@ local _0b5be5=||do
 			sleep(1)
 			playSound(255)
 			dialog"Well, that's all for today!\nCome back again real soon!"
-			mapFlagSet(605, true)
+			eventFlagSet(605, true)
 		end,
 		assert(_0b5c1d)
 	)
@@ -1605,7 +1605,7 @@ end
 
 -- only called by _0b5a39 (map.npc[11])
 local _0b5b85=||do
-	if mapFlagGet(605) or math.random() < .5 then
+	if eventFlagGet(605) or math.random() < .5 then
 		return _0b5cad()
 	end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -1696,7 +1696,7 @@ end
 
 -- only called by _0b58fa (map.npc[11])
 local _0b5a39=||do
-	if mapFlagGet(364) or math.random() < .5 then
+	if eventFlagGet(364) or math.random() < .5 then
 		return _0b5b85()
 	end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -1796,7 +1796,7 @@ local _0b59df=||do
 		objSetDir(objIndex, 0)
 	end}
 	takeGP(20000)
-	if mapFlagGet(446) then return _0b52ea() end
+	if eventFlagGet(446) then return _0b52ea() end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 1, 1)
@@ -1838,7 +1838,7 @@ local _0b59df=||do
 	playSound(141)
 	giveEsper(76)
 	dialog"\n[TAB 5]Received the Magicite\n[TAB 14]“Golem.”[END]\n"
-	mapFlagSet(365, true)
+	eventFlagSet(365, true)
 	playSound(255)
 	dialog"Well, that's all for today!\nCome back again real soon!"
 end
@@ -1923,7 +1923,7 @@ local _0b5964=||do
 				objSetSpeed(objIndex, 1)
 				objMove(objIndex, 0, 1)
 			end}
-			if not mapFlagGet(374) then return end
+			if not eventFlagGet(374) then return end
 			return _0b59df()
 		end
 	)
@@ -1931,7 +1931,7 @@ end
 
 -- only called by _0b570c (map.npc[11])
 local _0b58fa=||do
-	if not mapFlagGet(107) or mapFlagGet(365) or math.random() < .5 then
+	if not eventFlagGet(107) or eventFlagGet(365) or math.random() < .5 then
 		return _0b5a39()
 	end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -2359,10 +2359,10 @@ local _0b56b4=||do
 		objSetDir(objIndex, 0)
 	end}
 	takeGP(50000)
-	if mapFlagGet(446) then
+	if eventFlagGet(446) then
 		--_0b52e0
 		dialog"\n    Not enough money…"
-		if not mapFlagGet(374) then
+		if not eventFlagGet(374) then
 			return _0b566a()
 		end
 		return
@@ -2408,7 +2408,7 @@ local _0b56b4=||do
 	dialog"\n    Bought a “Hero Ring”!"
 	playSound(255)
 	dialog"Well, that's all for today!\nCome back again real soon!"
-	mapFlagSet(597, true)
+	eventFlagSet(597, true)
 end
 
 -- declared above
@@ -2459,7 +2459,7 @@ _0b566a=||do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
 	end}
-	if not mapFlagGet(374) then return end
+	if not eventFlagGet(374) then return end
 	return _0b56b4()
 end
 
@@ -2513,7 +2513,7 @@ end
 
 -- called by _0b4ecc (by map.npc[11])
 local _0b55b0=||do
-	if math.random() < .5 or mapFlagGet(597) then
+	if math.random() < .5 or eventFlagGet(597) then
 		return _0b570c()
 	end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -2596,10 +2596,10 @@ local _0b4fc7=||do
 		objSetDir(objIndex, 0)
 	end}
 	takeGP(10000)
-	if mapFlagGet(446) then
+	if eventFlagGet(446) then
 		--_0b52d6
 		dialog"\n    Not enough money…"
-		if not mapFlagGet(374) then return _0b4f73() end
+		if not eventFlagGet(374) then return _0b4f73() end
 		return
 	end
 	objScript{objIndex=20, block=true, cb=|objIndex|do
@@ -2701,7 +2701,7 @@ _0b4f73=||do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 1)
 	end}
-	if not mapFlagGet(374) then return end
+	if not eventFlagGet(374) then return end
 	return _0b4fc7()
 end
 
@@ -2742,7 +2742,7 @@ end
 
 -- called by map.npc[11]
 local _0b4ecc=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		return _0b55b0()
 	end
 	if math.random() < .5 then
@@ -2820,7 +2820,7 @@ map.npc[0]=||do
 end
 
 map.npc[1]=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		dialog"Every once in a while something very rare is sold here…"
 	else
 		dialog"I need something that will bring back wayward spirits.[CLEAR]I heard only in the Imperial capital of Vector does such a thing exist."
@@ -2828,9 +2828,9 @@ map.npc[1]=||do
 end
 
 map.npc[2]=||do
-	if not mapFlagGet(164) then
+	if not eventFlagGet(164) then
 		dialog"You like art?\nNo?! Philistines!"
-	elseif not mapFlagGet(496) then
+	elseif not eventFlagGet(496) then
 		dialog"If you want to participate in the bidding, talk to the man near the entrance."
 	else
 		dialog"Didn't get anything today, eh?!"
@@ -2841,7 +2841,7 @@ map.npc[3]=||do
 end
 
 map.npc[6]=||do
-	if mapFlagGet(496) then
+	if eventFlagGet(496) then
 		dialog"Arrrgh!\nI HATE it when that happens!"
 	else
 		dialog"Ho, ho, ho…\nThere's nothing I can't buy!"
@@ -2853,7 +2853,7 @@ map.npc[5]=||do
 end
 
 map.npc[11]=||do
-	if mapFlagGet(496) or not mapFlagGet(107) then
+	if eventFlagGet(496) or not eventFlagGet(107) then
 		--_0b5ec5
 		dialog"Today's auction is over."
 		return
@@ -2863,24 +2863,24 @@ map.npc[11]=||do
 	return callForDialogResult(
 		||do
 			playSong(61)
-			if mapFlagGet(435) then
+			if eventFlagGet(435) then
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objSetSpeed(objIndex, 3)
 					objMoveDiag(objIndex, 3)
 					objMoveDiag(objIndex, 2)
 				end}
-				if not mapFlagGet(374) then goto _0b4e8e end
+				if not eventFlagGet(374) then goto _0b4e8e end
 			end
 			--_0b4e72
-			if mapFlagGet(434) then
+			if eventFlagGet(434) then
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objSetSpeed(objIndex, 3)
 					objMoveDiag(objIndex, 2)
 				end}
-				if not mapFlagGet(374) then goto _0b4e8e end
+				if not eventFlagGet(374) then goto _0b4e8e end
 			end
 			--_0b4e83
-			if mapFlagGet(432) then
+			if eventFlagGet(432) then
 				objScript{objIndex=49, block=true, cb=|objIndex|do
 					objSetSpeed(objIndex, 3)
 					objMoveDiag(objIndex, 3)
@@ -2910,7 +2910,7 @@ map.npc[11]=||do
 				objMove(objIndex, 2, 1)
 			end}
 			setScreenLocked(false)
-			mapFlagSet(496, true)
+			eventFlagSet(496, true)
 		end,
 		assert(Return)
 	)

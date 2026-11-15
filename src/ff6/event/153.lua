@@ -15,31 +15,31 @@ local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 map.touch[4] = commonEvents!.SavePoint
 
 map.touch[6]=||do
-	if not mapFlagGet(164) then return end
+	if not eventFlagGet(164) then return end
 	setMap{mapIndex=143, dir=2, pos={0x30, 0x09}, useStartEvent=true}
 end
 
 map.touch[5] = require 'ff6.event.141'.touch![0]
 
 map.start=||do
-	if mapFlagGet(164) then
+	if eventFlagGet(164) then
 		return _0b6a55()
 	end
 	setMapLayer{layer=1, x=20, y=6, w=2, h=2, data={113, 114, 24, 25}, refresh=true}
 
 	--_0ba5d6
-	if mapFlagGet(392) or mapFlagGet(391) then
+	if eventFlagGet(392) or eventFlagGet(391) then
 		setMapLayer{layer=1, x=5, y=24, w=1, h=1, data={18}, refresh=true}
 	end
 
-	if mapFlagGet(164) then return _0b6a4c() end
+	if eventFlagGet(164) then return _0b6a4c() end
 end
 
 map.touch[2]=||do
 	setMap{mapIndex=151, dir=2, pos={0x13, 0x09}}
 end
 map.touch[1]=||do
-	if mapFlagGet(382) then
+	if eventFlagGet(382) then
 		--_0ba832
 		setMap{mapIndex=151, dir=2, pos={0x13, 0x09}}
 	else
@@ -51,8 +51,8 @@ map.touch[0]=||do
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(432) or mapFlagGet(391) or mapFlagGet(392) then return end
-	mapFlagSet(1282, true)
+	if not eventFlagGet(432) or eventFlagGet(391) or eventFlagGet(392) then return end
+	eventFlagSet(1282, true)
 	createObj(16)
 	sortObjects()
 	objSetVisible(16, true)
@@ -209,8 +209,8 @@ map.touch[3]=||do
 		sleep(3/15)
 		objSetDir(objIndex, 3)
 	end}
-	mapFlagSet(391, true)
-	mapFlagSet(1282, false)
+	eventFlagSet(391, true)
+	eventFlagSet(1282, false)
 	dialog"SIGFRIED: Uwa, ha, ha!\nThis treasure is mine!\n[PAUSE]Ta ta, cretins!"
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)

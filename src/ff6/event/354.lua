@@ -22,7 +22,7 @@ map.start=||do
 end
 
 map.touch[0]=map.touch[1]:=map.touch[2]:=||do
-	if mapFlagGet(115) then return end
+	if eventFlagGet(115) then return end
 	eventBattle{eventBattleOptionsIndex=99, background=63}
 	PostBattle()
 	createObj(19)
@@ -33,7 +33,7 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	objSetVisible(16, false)
 	objSetVisible(17, false)
 	objSetVisible(18, false)
-	mapFlagSet(1713, false)
+	eventFlagSet(1713, false)
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objSetDir(objIndex, 2)
@@ -47,8 +47,8 @@ map.touch[0]=map.touch[1]:=map.touch[2]:=||do
 	sleep(1/2)
 	playSound(141)
 	objSetVisible(19, true)
-	mapFlagSet(1721, true)
-	mapFlagSet(115, true)
+	eventFlagSet(1721, true)
+	eventFlagSet(115, true)
 	_0c17df()
 	setUserControl(true)
 end
@@ -75,7 +75,7 @@ map.npc[4]=||do
 	eventBattle{eventBattleOptionsIndex=136, background=63}
 	PostBattle()
 	objSetVisible(20, false)
-	mapFlagSet(1716, false)
+	eventFlagSet(1716, false)
 	fadeIn()
 	waitForFade()
 	_0c1f9f()	-- common

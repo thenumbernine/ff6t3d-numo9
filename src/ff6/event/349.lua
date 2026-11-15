@@ -65,7 +65,7 @@ map.npc[20]=||do
 end
 
 map.npc[21]=||do
-	if mapFlagGet(496) or not mapFlagGet(409) then
+	if eventFlagGet(496) or not eventFlagGet(409) then
 		dialog"……"
 		return
 	end
@@ -79,11 +79,11 @@ map.npc[21]=||do
 end
 
 map.npc[0]=||do
-	if not mapFlagGet(125) then
+	if not eventFlagGet(125) then
 		dialog("And who might YOU be?", {bottomOfScreen=true})
 		return
 	end
-	mapFlagSet(1283, true)
+	eventFlagSet(1283, true)
 	MoveToFaceUpAtNPC()
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
@@ -119,8 +119,8 @@ map.npc[0]=||do
 	sleep(1)
 	dialog("Whatcha want with me?", {bottomOfScreen=true})
 	sleep(1/2)
-	mapFlagSet(460, true)
-	mapFlagSet(141, true)
+	eventFlagSet(460, true)
+	eventFlagSet(141, true)
 	objSetVisible(0, false)
 	objSetVisible(1, false)
 	objSetVisible(3, false)
@@ -311,7 +311,7 @@ map.npc[0]=||do
 	sleep(6/4)
 	dialog("In her pictures she captures everything:\nforests, water, light…\nthe very essence of life…", {hideBG=true,bottomOfScreen=true})
 	sleep(1/2)
-	mapFlagSet(459, true)
+	eventFlagSet(459, true)
 	objSetSprite(8, 8)
 	objSetPal(8, 3)
 	charSetName(8, 8)
@@ -588,11 +588,11 @@ map.npc[0]=||do
 	end}
 	objSetVisible(20, false)
 	sortObjects()
-	mapFlagSet(459, false)
-	mapFlagSet(460, false)
-	mapFlagSet(1302, false)
-	mapFlagSet(1379, true)
-	mapFlagSet(1283, false)
+	eventFlagSet(459, false)
+	eventFlagSet(460, false)
+	eventFlagSet(1302, false)
+	eventFlagSet(1379, true)
+	eventFlagSet(1283, false)
 	setScreenLocked(false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
@@ -629,15 +629,15 @@ map.npc[5]=||do
 end
 
 map.touch[0]=||do
-	if mapFlagGet(153) then
-		if mapFlagGet(164) then
+	if eventFlagGet(153) then
+		if eventFlagGet(164) then
 			setMap{mapIndex=344, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
-		elseif mapFlagGet(156) then
+		elseif eventFlagGet(156) then
 			setMap{mapIndex=340, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
 		else
 			setMap{mapIndex=341, dir=2, pos={0x1d, 0x0f}, useStartEvent=true}
 		end
-	elseif not mapFlagGet(146) and mapFlagGet(145) then
+	elseif not eventFlagGet(146) and eventFlagGet(145) then
 		fadeOut()
 		waitForFade()
 		setMap{mapIndex=343, dir=2, pos={0x1d, 0x0f}, noFadeIn=true, async=true}
@@ -754,7 +754,7 @@ map.touch[0]=||do
 		playSound(44)
 		setMapLayer{layer=1, x=29, y=12, w=1, h=2, data={4, 20}, refresh=true}
 		sleep(1/4)
-		mapFlagSet(1527, true)
+		eventFlagSet(1527, true)
 		createObj(41)
 		objSetVisible(41, true)
 		objSetSolid(41, false)
@@ -918,9 +918,9 @@ map.touch[0]=||do
 		objWaitFor(7)
 		PartyHideAllExceptLeaderAndGiveUserControl()
 		setUserControl(false)
-		mapFlagSet(146, true)
-		mapFlagSet(1306, false)
-		mapFlagSet(1527, false)
+		eventFlagSet(146, true)
+		eventFlagSet(1306, false)
+		eventFlagSet(1527, false)
 		objSetSolid(39, true)
 		objSetSolid(40, true)
 		objSetSolid(41, true)

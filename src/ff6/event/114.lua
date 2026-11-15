@@ -31,7 +31,7 @@ map.start=||do
 end
 
 map.touch[2]=||do
-	if not mapFlagGet(434) then return end
+	if not eventFlagGet(434) then return end
 	PartySetNotSolid()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -60,12 +60,12 @@ map.touch[2]=||do
 	end}
 	objWaitFor(49)
 	setMap{mapIndex=113, dir=1, pos={0x44, 0x38}, useStartEvent=true}
-	if mapFlagGet(374) then return end
+	if eventFlagGet(374) then return end
 	return LeteRiverLoop()
 end
 
 map.touch[3]=||do
-	if not mapFlagGet(434) then return end
+	if not eventFlagGet(434) then return end
 	PartySetNotSolid()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		changeLayerPriority(2)
@@ -97,7 +97,7 @@ map.touch[3]=||do
 	end}
 	objWaitFor(49)
 	setMap{mapIndex=113, dir=0, pos={0x49, 0x18}, useStartEvent=true}
-	if mapFlagGet(374) then return end
+	if eventFlagGet(374) then return end
 
 	--_0b0869
 	objScript{objIndex=49, cb=|objIndex|do
@@ -164,10 +164,10 @@ map.touch[3]=||do
 		objMove(objIndex, 0, 1)
 	end}
 	objWaitFor(49)
-	if mapFlagGet(374) then return end
+	if eventFlagGet(374) then return end
 
 	--_0b08db
-	while mapFlagGet(599) do
+	while eventFlagGet(599) do
 		--_0b08c2
 		objScript{objIndex=49, block=true, cb=|objIndex|do
 			objSetSpeed(objIndex, 3)
@@ -184,7 +184,7 @@ map.touch[3]=||do
 		endScript()
 	end
 
-	mapFlagSet(1577, true)
+	eventFlagSet(1577, true)
 	objScript{objIndex=16, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 3)
 		objMoveDiag(objIndex, 2)
@@ -213,7 +213,7 @@ map.touch[3]=||do
 		objDisableAnimation(objIndex)
 	end}
 	fadeIn(8)
-	mapFlagSet(26, true)
+	eventFlagSet(26, true)
 	dialog"[SABIN]!!!"
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
