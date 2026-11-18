@@ -194,16 +194,16 @@ local _0c8f62=||do
 		objUnequipAll(10)
 	end
 	--_0c9058
-	eventFlagSet(752, true)
-	eventFlagSet(753, true)
-	eventFlagSet(754, true)
-	eventFlagSet(756, true)
-	eventFlagSet(757, true)
-	eventFlagSet(761, true)
-	eventFlagSet(758, false)
-	eventFlagSet(755, false)
-	eventFlagSet(759, false)
-	eventFlagSet(760, false)
+	eventFlagSet(752, true)		-- charAvail_terra
+	eventFlagSet(753, true)		-- charAvail_locke
+	eventFlagSet(754, true)		-- charAvail_cyan
+	eventFlagSet(756, true)		-- charAvail_edgar
+	eventFlagSet(757, true)		-- charAvail_sabin
+	eventFlagSet(761, true)		-- charAvail_setzer
+	eventFlagSet(758, false)	-- charAvail_celes
+	eventFlagSet(755, false)	-- charAvail_shadow
+	eventFlagSet(759, false)	-- charAvail_strago
+	eventFlagSet(760, false)	-- charAvail_relm
 	objSetFullHPMP(1)
 	objSetFullHPMP(0)
 	createObj(0)

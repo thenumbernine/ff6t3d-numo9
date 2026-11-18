@@ -9,6 +9,7 @@ local commonEvents = require 'ff6.event.common'
 local _0ad015 = commonEvents!._0ad015
 local _0ad00f = commonEvents!._0ad00f
 local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
+local ShadowJoined = commonEvents!.ShadowJoined
 
 map.npc[0]=||do
 	setCharSwitchFlags(0xde)
@@ -61,13 +62,15 @@ map.npc[0]=||do
 			--_0b0aca
 			dialog"[SHADOW]: The Reaper is always just a step behind me…"
 			battleFlagSet(75, true)
-			eventFlagSet(739, true)
+			eventFlagSet(739, true)	-- charInit_shadow
 			charResetStats(3, 3)
 			createObj(3)
 			charSetParty(3, 1)
 			sortObjects()
 			objSetFullHPMP(3)
-			eventFlagSet(755, true)
+
+			ShadowJoined()
+
 			objStatusAnd(3, 0x0000)
 			objStatusOr(3, 0x4000)
 			objIncHP(3, math.huge)

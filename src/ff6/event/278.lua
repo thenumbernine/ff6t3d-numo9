@@ -75,9 +75,13 @@ map.npc[0]=||do
 	end}
 	deleteObj(16)
 	eventFlagSet(1355, false)
-	eventFlagSet(212, true)
-	eventFlagSet(748, true)
-	eventFlagSet(764, true)
+	eventFlagSet(212, true)	-- GogosCave_gotGogo
+	eventFlagSet(748, true)	-- charInit_gogo
+	eventFlagSet(764, true)	-- charAvail_gogo
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Mime'
+
 	CountParty()
 	if eventFlagGet(419) then
 		charSetParty(12, 0)

@@ -1868,8 +1868,12 @@ map.npc[0]=||do
 		changeLayerPriority(0)
 	end}
 	sleep(2)
-	eventFlagSet(70, true)		-- Narshe_afterKefkaBattle
-	eventFlagSet(313, true)		-- Narshe_afterKefkaBattle2
+	eventFlagSet(70, true)			-- Narshe_afterKefkaBattle
+	eventFlagSet(313, true)			-- Narshe_afterKefkaBattle2
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Summoner'
+
 	eventFlagSet(1554, false)
 	eventFlagSet(1565, false)		-- Narshe_KefkaBattle_Soldier1Alive
 	eventFlagSet(1566, false)		-- Narshe_KefkaBattle_Soldier2Alive

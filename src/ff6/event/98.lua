@@ -123,6 +123,12 @@ map.npc[0]=||do
 	charSetParty(5, 0)
 	eventFlagSet(741, true)
 	eventFlagSet(757, true)
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Monk'
+	-- now unlock Pummel for Sabin or else you can't get out of his intro battle
+	gameState.client.ents[6].skillsUnlocked[require 'skills'.Pummel.index] = true
+
 	eventBattle{eventBattleOptionsIndex=66, background=11}
 	PostBattle()
 	charSetParty(5, 1)

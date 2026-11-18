@@ -12,6 +12,7 @@ local _0acfbd = commonEvents!._0acfbd
 local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
 local DogBark = commonEvents!.DogBark
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
+local ShadowJoined = commonEvents!.ShadowJoined
 
 local AlbrookStat = require 'ff6.event.albrook'!.Start
 
@@ -1266,9 +1267,11 @@ map.npc[13]=||do
 	createObj(3)
 	charSetParty(3, 1)
 	sortObjects()
-	eventFlagSet(739, true)
+	eventFlagSet(739, true)	-- charInit_shadow
 	objSetFullHPMP(3)
-	eventFlagSet(755, true)
+
+	ShadowJoined()
+
 	objStatusAnd(3, 0x4000)
 	objIncHP(3, math.huge)
 	objIncMP(3, math.huge)

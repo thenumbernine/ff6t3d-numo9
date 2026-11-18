@@ -1236,6 +1236,11 @@ map.npc[17]=||do
 	sleep(2)
 	dialog("[TERRA]: General Leo…", {bottomOfScreen=true})
 	eventFlagSet(156, true)
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'HolyKnight'
+	gameState.unlockJob'Regulator'
+
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 1)
 		objMove(objIndex, 0, 1)
@@ -1838,13 +1843,13 @@ map.npc[17]=||do
 	deleteObj(16)
 	sortObjects()
 	eventFlagSet(1527, false)
-	eventFlagSet(754, false)
-	eventFlagSet(755, false)
-	eventFlagSet(756, false)
-	eventFlagSet(757, false)
-	eventFlagSet(761, false)
-	eventFlagSet(763, false)
-	eventFlagSet(758, false)
+	eventFlagSet(754, false)	-- charAvail_cyan
+	eventFlagSet(755, false)	-- charAvail_shadow
+	eventFlagSet(756, false)	-- charAvail_edgar
+	eventFlagSet(757, false)	-- charAvail_sabin
+	eventFlagSet(761, false)	-- charAvail_setzer
+	eventFlagSet(763, false)	-- charAvail_gau
+	eventFlagSet(758, false)	-- charAvail_celes
 	objSetFullHPMP(2)
 	objSetFullHPMP(3)
 	objSetFullHPMP(4)
@@ -1852,23 +1857,23 @@ map.npc[17]=||do
 	objSetFullHPMP(9)
 	objSetFullHPMP(11)
 	objSetFullHPMP(6)
-	eventFlagSet(754, true)
-	eventFlagSet(756, true)
-	eventFlagSet(757, true)
-	eventFlagSet(761, true)
-	eventFlagSet(763, true)
-	eventFlagSet(758, true)
+	eventFlagSet(754, true)	-- charAvail_cyan
+	eventFlagSet(756, true)	-- charAvail_edgar
+	eventFlagSet(757, true)	-- charAvail_sabin
+	eventFlagSet(761, true)	-- charAvail_setzer
+	eventFlagSet(763, true)	-- charAvail_gau
+	eventFlagSet(758, true)	-- charAvail_celes
 	--_0c0935 begin
-	if eventFlagGet(762) then
-		eventFlagSet(762, false)
+	if eventFlagGet(762) then		-- charAvail_mog
+		eventFlagSet(762, false)	-- charAvail_mog
 		objSetFullHPMP(10)
-		eventFlagSet(762, true)
+		eventFlagSet(762, true)		-- charAvail_mog
 	end
 	--_0c0935 end
 	objStatusAnd(3, 0x0000)
 	eventFlagSet(460, false)	-- songOverride
-	eventFlagSet(157, true)	-- Thamasa_Completed
-	eventFlagSet(442, true)	-- airshipIsOnGround
+	eventFlagSet(157, true)		-- Thamasa_Completed
+	eventFlagSet(442, true)		-- airshipIsOnGround
 	eventFlagSet(1370, true)
 	eventFlagSet(1369, true)
 	eventFlagSet(1312, false)

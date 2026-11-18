@@ -21,8 +21,8 @@ map.npc[0]=||do
 		createObj(10)
 		objSetSprite(10, 10)
 		objSetPal(10, 5)
-		eventFlagSet(762, true)
-		eventFlagSet(746, true)
+		eventFlagSet(762, true)	-- charAvail_mog
+		eventFlagSet(746, true)	-- charInit_mog
 		sortObjects()
 		sleep(1/2)
 		objScript{objIndex=16, block=true, cb=|objIndex|do
@@ -258,7 +258,7 @@ map.npc[0]=||do
 		objIncHP(10, math.huge)
 		objIncMP(10, math.huge)
 		objStatusAnd(10, 0x0000)
-		eventFlagSet(762, true)
+		eventFlagSet(762, true)	-- charAvail_mog
 		objSetVisible(16, false)
 		sortObjects()
 		eventFlagSet(1677, false)

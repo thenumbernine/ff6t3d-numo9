@@ -7,6 +7,15 @@ local M = {}
 local commonEvents = require 'ff6.event.common'
 local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExceptLeaderAndGiveUserControl
 
+-- since there's a story fork
+-- where multiple places set ReturnersHideout_BanonJoined
+-- and since I'm enabling jobs at that point...
+M.BanonJoined=||do
+	eventFlagSet(24, true)	-- ReturnersHideout_BanonJoined
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'WhiteMage'
+end
+
 -- called by map108_npc0, map109_npc4, map109_npc5, map109_npc6, map109_npc7, map109_npc8, map109_npc9
 --_0b0072
 M.MakeNPCs_1_4_5=||do
@@ -658,9 +667,8 @@ M.BanonsMeeting = ||do
 	end}
 	objUnequipAll(1)
 	M.HeadedToNarshe()
-	eventFlagSet(24, true)	-- ReturnersHideout_BanonJoined
+	M.BanonJoined
 	setUserControl(true)
 end
-
 
 return M

@@ -71,7 +71,9 @@ reallyAddGauToParty=||do
 	gameState.formationBattlePushChar[12].hidden = false
 	gameState.formationBattlePushChar[12].scriptDeleted= false
 
-	GS.eventFlagSet(763, true, true)	-- charAvail_gau
+	gameState.eventFlagSet(763, true, true)	-- charAvail_gau
+	gameState.unlockJob'Trainer'
+	--gameState.unlockJob'BeastMaster'
 
 	ctx().battle?:setGauLeapFlags()	-- TODO this should be written as `args.battle:setGauLeapFlags?()`
 end

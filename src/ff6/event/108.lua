@@ -9,6 +9,7 @@ local returnersHideoutEnv = require 'ff6.event.returners-hideout'
 local MakeNPCs_1_4_5 = returnersHideoutEnv!.MakeNPCs_1_4_5
 local HeadedToNarshe = returnersHideoutEnv!.HeadedToNarshe
 local BanonsMeeting = returnersHideoutEnv!.BanonsMeeting
+local BanonJoined = returnersHideoutEnv!.BanonJoined
 
 -- called from map.npc[0]
 -- right after "Banon: I have a plan! Get everyone together"
@@ -796,31 +797,29 @@ map.npc[0]=||do
 				if eventFlagGet(23) then	-- ReturnersHideout_woundedReturner
 					--_0affe8
 					HeadedToNarshe()
-					eventFlagSet(24, true)	-- ReturnersHideout_BanonJoined
-					setUserControl(true)
-					return
+				else
+					objScript{objIndex=22, block=true, cb=|objIndex|do
+						sleep(8/15)
+						objSetSpeed(objIndex, 2)
+						objMove(objIndex, 1, 4)
+						objSetDir(objIndex, 2)
+					end}
+					objScript{objIndex=0, cb=|objIndex|do
+						objSetDir(objIndex, 0)
+					end}
+					dialog"I understand your unease.\nBut even as we speak, innocent lives are being lost…[CLEAR]Please. We need your abilities.\nThis relic will keep you safe.[CLEAR]\n[TAB 5]Received “Genji Glove”![END]"
+					giveItem(209)
+					objScript{objIndex=0, block=true, cb=|objIndex|do
+						sleep(2/15)
+						objAction(objIndex, 33, false)
+						sleep(2/15)
+						objSetDir(objIndex, 0)
+					end}
+					sleep(1)
+					HeadedToNarshe()
+					eventFlagSet(23, true)	-- ReturnersHideout_woundedReturner
 				end
-				objScript{objIndex=22, block=true, cb=|objIndex|do
-					sleep(8/15)
-					objSetSpeed(objIndex, 2)
-					objMove(objIndex, 1, 4)
-					objSetDir(objIndex, 2)
-				end}
-				objScript{objIndex=0, cb=|objIndex|do
-					objSetDir(objIndex, 0)
-				end}
-				dialog"I understand your unease.\nBut even as we speak, innocent lives are being lost…[CLEAR]Please. We need your abilities.\nThis relic will keep you safe.[CLEAR]\n[TAB 5]Received “Genji Glove”![END]"
-				giveItem(209)
-				objScript{objIndex=0, block=true, cb=|objIndex|do
-					sleep(2/15)
-					objAction(objIndex, 33, false)
-					sleep(2/15)
-					objSetDir(objIndex, 0)
-				end}
-				sleep(1)
-				HeadedToNarshe()
-				eventFlagSet(23, true)	-- ReturnersHideout_woundedReturner
-				eventFlagSet(24, true)	-- ReturnersHideout_BanonJoined
+				BanonJoined()
 				setUserControl(true)
 			end
 		end

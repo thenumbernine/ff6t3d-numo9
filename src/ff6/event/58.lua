@@ -51,6 +51,11 @@ map.npc[0]=||do
 		charSetParty(4, 1)
 		eventFlagSet(740, true)	-- charInit_edgar
 		eventFlagSet(756, true)	-- charAvail_edgar
+
+		local gameState = require 'ff6.gamestate'
+		gameState.unlockJob'Engineer'
+		gameState.unlockJob'Knight'
+
 		objSetVisible(0, false)
 		partySetChars(4, 255, 255, 255)
 		charSetParty(0, 0)

@@ -432,6 +432,11 @@ map.npc[1]=map.npc[5]:=map.npc[6]:=map.npc[7]:=map.npc[8]:=map.npc[9]:=map.npc[1
 	eventFlagSet(1, true)
 	objSetSolid(17, true)
 	eventFlagSet(460, false)
+
+	-- terra intro scene over, unlock terra's jobs:
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'BlackMage'
+	gameState.unlockJob'Chemist'
 end
 
 map.npc[2]=map.npc[3]:=map.npc[4]:=||do

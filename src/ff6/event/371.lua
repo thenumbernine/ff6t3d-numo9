@@ -13,8 +13,8 @@ local PartyHideAllExceptLeaderAndGiveUserControl = commonEvents!.PartyHideAllExc
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 map.touch[0]=||do
-	if not eventFlagGet(151) then return end
-	if eventFlagGet(149) then return end
+	if not eventFlagGet(151) then return end	-- EsperCave_Statues
+	if eventFlagGet(149) then return end		-- EsperCave_Ultros
 	eventFlagSet(1313, true)
 	createObj(16)
 	sortObjects()
@@ -302,7 +302,12 @@ map.touch[0]=||do
 	eventFlagSet(1305, false)
 	PartyHideAllExceptLeaderAndGiveUserControl()
 	setUserControl(false)
-	eventFlagSet(149, true)
+	eventFlagSet(149, true)		-- EsperCave_Ultros
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Artist'
+	gameState.unlockJob'Oracle'
+
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetDir(objIndex, 2)
 	end}
@@ -310,7 +315,7 @@ map.touch[0]=||do
 end
 
 map.touch[1]=||do
-	if eventFlagGet(151) then return end
+	if eventFlagGet(151) then return end	-- EsperCave_Statues
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objSetSpeed(objIndex, 2)
 		objMove(objIndex, 0, 1)
@@ -504,8 +509,8 @@ map.touch[1]=||do
 			objSetDir(objIndex, 2)
 		end}
 	end
-	eventFlagSet(150, true)
-	eventFlagSet(151, true)
+	eventFlagSet(150, true)	-- EsperCave_Statues2
+	eventFlagSet(151, true)	-- EsperCave_Statues
 	eventFlagSet(1313, false)
 	setScreenLocked(false)
 	objScript{objIndex=17, block=true, cb=|objIndex|do

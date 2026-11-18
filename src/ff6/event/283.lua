@@ -171,8 +171,12 @@ map.npc[1]=||do
 	createObj(13)
 	objSetSprite(13, 13)
 	objSetPal(13, 5)
-	eventFlagSet(749, true)
-	eventFlagSet(765, true)
+	eventFlagSet(749, true)	-- charInit_umaro
+	eventFlagSet(765, true)	-- charAvail_umaro
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Berserker'
+
 	sortObjects()
 	MoveToFaceUpAtNPC()
 	SetPartyForCharFlag()

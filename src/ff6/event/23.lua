@@ -219,8 +219,13 @@ map.npc[12]=||do
 	createObj(10)
 	objSetSprite(10, 10)
 	objSetPal(10, 5)
-	eventFlagSet(762, true)
-	eventFlagSet(746, true)
+	eventFlagSet(762, true)	-- charAvail_mog
+	eventFlagSet(746, true)	-- charInit_mog
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Dancer'
+	gameState.unlockJob'Geomancer'
+
 	sortObjects()
 	objScript{objIndex=49, cb=|objIndex|do
 		objDisableAnimation(objIndex)

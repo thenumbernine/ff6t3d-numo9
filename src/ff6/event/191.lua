@@ -18,6 +18,7 @@ local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 local Return = commonEvents!.Return
 local DogBark2 = commonEvents!.DogBark2
 local CountParty = commonEvents!.CountParty
+local ShadowJoined = commonEvents!.ShadowJoined
 
 local kohlingenEvents = require 'ff6.event.kohlingen'
 local PlaySongKidsRunThroughTheCity = kohlingenEvents!.PlaySongKidsRunThroughTheCity
@@ -249,7 +250,7 @@ map.npc[5]=||do
 	objIncHP(9, math.huge)
 	objIncMP(9, math.huge)
 	objStatusAnd(9, 0x0000)
-	eventFlagSet(761, true)
+	eventFlagSet(761, true)	-- charAvail_setzer
 	sleep(12/4)
 	updateParty()
 	objScript{objIndex=49, block=true, cb=|objIndex|do
@@ -343,8 +344,10 @@ local _0c704f=||do
 	charSetParty(3, 1)
 	sortObjects()
 	objSetFullHPMP(3)
-	eventFlagSet(739, true)
-	eventFlagSet(755, true)
+	eventFlagSet(739, true)	-- charInit_shadow
+
+	ShadowJoined()
+
 	objStatusAnd(3, 0x0000)
 	objStatusOr(3, 0x4000)
 	objIncHP(3, math.huge)

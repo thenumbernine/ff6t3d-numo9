@@ -120,7 +120,13 @@ map.npc[0]=||do
 	dialog("Whatcha want with me?", {bottomOfScreen=true})
 	sleep(1/2)
 	eventFlagSet(460, true)
-	eventFlagSet(141, true)
+	eventFlagSet(141, true)		-- Thamasa_StragoAndRelmNamed
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'BlueMage'
+	-- before the Ultros battle, unlock Sketch for Relm
+	gameState.client.ents[9].skillsUnlocked[require 'skills'.Sketch.index] = true
+
 	objSetVisible(0, false)
 	objSetVisible(1, false)
 	objSetVisible(3, false)

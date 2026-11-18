@@ -180,7 +180,7 @@ eventFlagIndex = {
 	Thamasa_ShadowLeft = 146,
 
 	EsperCave_Ultros = 149,
-
+	EsperCave_Statues2 = 150,	-- set same as 151 and never touched again
 	EsperCave_Statues = 151,
 	WoB_EsperCaveVisible = 152,
 	EsperCave_MetEspers = 153,
@@ -713,69 +713,6 @@ end
 		else
 			eventFlagBytes[k] &= ~mask
 		end
-	end
-
-	-- at certain story points unlock certain jobs
-	-- (wouldn't hurt to popup dialog and announce they are unlocked too...)
-	if value then
-		local skills = require 'skills'	-- loop if i put in global scope
-		--if flagIndex == eventFlagIndex!.charAvail_terra then	-- when the intro cutscene starts
-		if flagIndex == eventFlagIndex!.intro_terra then			-- in Arvis' house when you are finally given control
-			-- got terra? unlock BlackMage and Chemist
-			unlockJob'BlackMage'
-			unlockJob'Chemist'
-		elseif flagIndex == eventFlagIndex!.charAvail_locke then	-- right as Locke walks in the door
-			unlockJob'Thief'
-		elseif flagIndex == eventFlagIndex!.charAvail_edgar then	-- init and avail is same time, when Kefka goes to visit Edgar
-			unlockJob'Engineer'
-			unlockJob'Knight'
-		elseif flagIndex == eventFlagIndex!.charAvail_sabin then
-			unlockJob'Monk'
-			-- now unlock Pummel for Sabin or else you can't get out of his intro battle
-			client.ents[6].skillsUnlocked[skills.Pummel.index] = true
-		elseif flagIndex == eventFlagIndex!.ReturnersHideout_BanonJoined then
-			unlockJob'WhiteMage'
-		elseif flagIndex == eventFlagIndex!.charAvail_celes then
-			unlockJob'TimeMage'
-			unlockJob'RuneKnight'
-			-- Celes needs Runic for the Tunnel Arm battle
-			-- but she doesn't need it right?
-			-- and you have time to learn it on your own ...
-			--client.ents[7].skillsUnlocked[skills.Runic.index] = true
-		elseif flagIndex == eventFlagIndex!.charAvail_shadow then
-			unlockJob'Ninja'
-			unlockJob'Archer'
-		--[[ instead I put this in ff6.event.117 _0b0c75
-		elseif flagIndex == eventFlagIndex!.charAvail_cyan then
-			unlockJob'Samurai'
-			unlockJob'Dragoon'
-		--]]
-		elseif flagIndex == eventFlagIndex!.charAvail_gau then
-			unlockJob'Trainer'
-			--unlockJob'BeastMaster'
-		elseif flagIndex == eventFlagIndex!.charAvail_setzer then
-			unlockJob'Gambler'
-		elseif flagIndex == eventFlagIndex!.Narshe_afterKefkaBattle then
-			unlockJob'Summoner'
-		elseif flagIndex == eventFlagIndex!.charAvail_mog then
-			unlockJob'Dancer'
-			unlockJob'Geomancer'
-		elseif flagIndex == eventFlagIndex!.Thamasa_StragoAndRelmNamed then
-			unlockJob'BlueMage'
-			-- before the Ultros battle, unlock Sketch for Relm
-			client.ents[9].skillsUnlocked[skills.Sketch.index] = true
-		elseif flagIndex == eventFlagIndex!.EsperCave_Ultros then
-			unlockJob'Artist'
-			unlockJob'Oracle'
-		elseif flagIndex == eventFlagIndex!.Thamasa_LeosGrave then
-			unlockJob'HolyKnight'
-			unlockJob'Regulator'
-		elseif flagIndex == eventFlagIndex!.charAvail_umaro then
-			unlockJob'Berserker'
-		elseif flagIndex == eventFlagIndex!.charAvail_umaro then
-			unlockJob'Mime'
-		end
-		-- Calculator
 	end
 
 	-- after setting check

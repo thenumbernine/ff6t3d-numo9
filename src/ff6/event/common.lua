@@ -1337,4 +1337,13 @@ M.BirdChirp=||do
 	sleep(1/4)
 end
 
+-- this is me overriding the initial charAvail_shadow to also unlock jobs
+M.ShadowJoined=||do
+	eventFlagSet(755, true)	-- charAvail_shadow
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Ninja'
+	gameState.unlockJob'Archer'
+end
+
 return M

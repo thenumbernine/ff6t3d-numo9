@@ -268,8 +268,12 @@ local _0c818c=||do
 	createObj(9)
 	charSetParty(9, 1)
 	sortObjects()
-	eventFlagSet(745, true)
-	eventFlagSet(761, true)
+	eventFlagSet(745, true)		-- charInit_setzer
+	eventFlagSet(761, true)		-- charAvail_setzer
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Gambler'
+
 	eventFlagSet(1579, false)
 	eventFlagSet(1605, false)
 	eventFlagSet(1613, true)

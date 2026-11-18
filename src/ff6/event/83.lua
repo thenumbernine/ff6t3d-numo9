@@ -145,8 +145,17 @@ local _0a889d=||do
 	dialog("[CELES]: This soldier has something important on him…", {bottomOfScreen=true})
 	createObj(6)
 	charSetParty(6, 1)
-	eventFlagSet(742, true)
-	eventFlagSet(758, true)
+	eventFlagSet(742, true)	-- charInit_celes
+	eventFlagSet(758, true)	-- charAvail_celes
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'TimeMage'
+	gameState.unlockJob'RuneKnight'
+	-- Celes needs Runic for the Tunnel Arm battle
+	-- but she doesn't need it right?
+	-- and you have time to learn it on your own ...
+	--gameState.client.ents[7].skillsUnlocked[require 'skills'.Runic.index] = true
+
 	objSetSolid(16, false)
 	objSetSolid(1, false)
 	eventFlagSet(791, false)

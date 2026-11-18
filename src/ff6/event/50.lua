@@ -561,6 +561,10 @@ map.touch[0]=||do
 	sortObjects()
 	eventFlagSet(737, true)	-- charInit_locke
 	eventFlagSet(753, true)	-- charAvail_locke
+
+	local gameState = require 'ff6.gamestate'
+	gameState.unlockJob'Thief'
+
 	charSetParty(1, 1)
 	charSetParty(0, 0)
 	charSetParty(14, 0)
