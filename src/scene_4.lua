@@ -27,6 +27,7 @@ scene_4.startClient = |:, client|do
 		dirIndex = 1,
 		army = client.army,
 		job = jobs.BlackMage,
+		anim = require 'anims'!.terra,
 	}
 
 	local vicks = BattleEnt(table.union({},
@@ -35,6 +36,7 @@ scene_4.startClient = |:, client|do
 			stage = self.stage,
 			--name = 'Vicks',	-- TODO full baseline
 			--job = jobs.Knight,
+			anim = require 'anims'!.soldier,
 			paletteOffset = 1 << 4,
 			vehicle = 'magitek',
 			standPos = vec3(7, 0, 8),
@@ -48,6 +50,7 @@ scene_4.startClient = |:, client|do
 		{
 			--name = 'Wedge',
 			--job = jobs.Knight,
+			anim = require 'anims'!.soldier,
 			paletteOffset = 1 << 4,
 			stage = self.stage,
 			vehicle = 'magitek',

@@ -17,6 +17,7 @@ scene_tutorial_house.startClient = |:, client|do
 		charBaselineStats[1],
 		{
 			stage = self.stage,
+			anim = require 'anims'!.terra,
 			job = jobs.BlackMage,
 			standPos = vec3(26, 2, 0),
 			dirIndex = 1,

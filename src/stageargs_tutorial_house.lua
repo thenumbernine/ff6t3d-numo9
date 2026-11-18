@@ -243,6 +243,7 @@ BattleEnt{
 	stage = stage,
 	standPos = map104pos(109, 49, 0),
 	--palette=0,
+	anim = require 'anims'!.ghost,
 	job = jobs.Ghost,
 	dirIndex = getDirFromFF6(2),
 	wanderIdle = true,

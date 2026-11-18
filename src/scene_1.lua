@@ -46,6 +46,7 @@ local makeGoodNPC = |stage, canStands|do
 				standPos = findPos(canStands),
 				wanderIdle = true,
 				dirIndex = math.random(0, 3),
+				anim = require 'anims'[math.random(21)],
 				job = table.pickRandom(jobs),
 				onAct = BattleEnt.recruitableOnAct,
 				army = Army{

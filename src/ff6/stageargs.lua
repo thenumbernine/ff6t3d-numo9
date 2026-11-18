@@ -47,6 +47,7 @@ return |stageArgs|do
 				-- pos's are 0 for tilemaps (Door, TouchTrigger)
 				--  but need to be 1 for world voxelmap
 				_2Dto3D = |:,x,y,z| (x,y,z+2)
+			--[[
 			elseif mapIndex == 18 then
 				-- Narshe Intro Cliff
 				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff']
@@ -86,6 +87,7 @@ return |stageArgs|do
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
 				_2Dto3D = |:,x,y,z| (x,y,z+2)
+			--]]
 			end
 		end
 

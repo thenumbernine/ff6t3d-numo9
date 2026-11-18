@@ -51,7 +51,16 @@ local makeGoodNPC = |stage, canStands|do
 				standPos = findPos(canStands),
 				wanderIdle = true,
 				dirIndex = math.random(0, 3),
+				anim = require 'anims'[math.random(21)],
 				job = table.pickRandom(jobs),
+				jobInfo = table.mapi(jobs, |job,i|do
+					local jp = 10000
+					return {
+						unlocked = true,
+						jp = jp,
+						jpTotal = jp,
+					}, job.name
+				end):setmetatable(nil),
 				onAct = BattleEnt.recruitableOnAct,
 				army = Army{
 					affiliation = 'good',		-- TODO more affiliations than this, like teams
@@ -124,15 +133,11 @@ scene.start = |:| do
 		anim = require 'anims'.merchant,
 		onAct = |ent, otherEnt, client|do
 			if not client then return end
-			if 'Yes' == client:prompt({'Yes', 'No'}, 'Change magitech status?') then
-				local srcMagitek = client.army.leader.vehicle == 'magitek'
+			local vehicle = client:prompt({'none', 'magitek', 'chocobo'}, 'Require a vehicle?')
+			if vehicle then
 				for _,e in ipairs(client.army.ents) do
 					if e then
-						if srcMagitek then
-							e.vehicle = nil
-						else
-							e.vehicle = 'magitek'
-						end
+						e.vehicle = vehicle
 					end
 				end
 			end

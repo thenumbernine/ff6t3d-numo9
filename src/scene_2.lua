@@ -49,6 +49,7 @@ scene_2.startClient = |:, client| do
 		standPos = vec3(8, 4, 0),
 		dirIndex = 1,	-- E N W S, so 1=N
 		army = client.army,
+		anim = require 'anims'!.sabin,
 		job = jobs.Monk,
 	}
 	assert.eq(clientEnt, client.army.leader)

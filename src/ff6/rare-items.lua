@@ -1,5 +1,5 @@
 -- rare item names and descs
--- these are 1:1 with mapflags 464-
+-- these are 1:1 with eventFlags 464-
 return {
 	{name="Cider", desc="Cider, taken from a merchant."},
 	{name="Old Clock-Key", desc="An old clock-key,\nfound on a soldier."},
