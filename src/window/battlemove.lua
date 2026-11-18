@@ -10,15 +10,14 @@ args:
 local BattleMoveWindow = TileWithOptionsWindow:subclass()
 
 BattleMoveWindow.getTiles = |:|do
-	local ent = self!.ent
 	--local searchRadius = 3	-- TODO bounding bbox?
-	return self.army.battle:calcEntMoveTiles(ent)
+	return self.army.battle:calcEntMoveTiles(self!.ent)
 end
 
 BattleMoveWindow.onPickTile = |:, tile| do
-	local ent = self.ent
 	local client = self.client
-	local battle = client.army.battle
+	local ent = self.ent
+	local battle = ent.battle
 	-- TODO disable BattleMoveWindow while we wait ...
 	-- disalbe everything while we wait ...
 

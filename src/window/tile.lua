@@ -76,6 +76,10 @@ TileWindow.update = |:|do
 			and self.cursorPos.y >= 0
 			and self.cursorPos.y < stage.size.y
 			then
+				-- TODO instead collect all traversable tiles in this column
+				-- and cycle between them
+				-- for a battle region, zmin/zmax?
+
 				-- move down until solid
 				while self.cursorPos.z > -1 do
 					local blockType = stage:getBlockType(self.cursorPos:unpack())
