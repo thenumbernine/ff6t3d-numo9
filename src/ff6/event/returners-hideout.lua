@@ -667,7 +667,7 @@ M.BanonsMeeting = ||do
 	end}
 	objUnequipAll(1)
 	M.HeadedToNarshe()
-	M.BanonJoined
+	M.BanonJoined()
 	setUserControl(true)
 end
 
