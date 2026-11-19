@@ -2,6 +2,7 @@ local vec2 = require 'vec.vec2'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local fork = require 'util'.fork
+local colors = require 'util'.colors
 local dirNameForIndex = require 'util'.dirNameForIndex
 local drawTextWithBorder = require 'util'.drawTextWithBorder
 local Window = require 'window'
@@ -47,7 +48,7 @@ BattleWindow.refresh = |:|do
 		self.conciseStatsWin:close()
 	end
 
-	local drawJob = self.client.drawJob
+	local drawJob = client.drawJob
 	self.conciseStatsWin = Window{
 		client = client,
 		noInteraction = true,
@@ -75,6 +76,138 @@ BattleWindow.refresh = |:|do
 	}
 	--]]
 
+	if self.upcomingWindow then
+		self.upcomingWindow:close()
+	end
+
+	local maxUpcomingEvents = 8
+	local defs = require 'defs'
+	local animGetFrame = require 'anim'.animGetFrame
+	-- hmm the battle tick loop is actually complicated ...
+	-- maybe I should be doing this there, or at least asking the Battle object to do it for us (with shared code)
+	local battleEntInfo = battle.ents:mapi(|ent,_,t|do
+		return {
+			ent = ent,
+			chargeTime = ent.chargeTime,
+			chargeAction = ent.chargeAction,
+			chargeActionTime = ent.chargeActionTime,
+		}, ent
+	end)
+	self.upcomingEvents = table.mapi(battle.turnReadyEnts, |ent|do
+		return{
+			ent = ent,
+		}
+	end)
+	if #self.upcomingEvents < maxUpcomingEvents then
+		for battleTick=1,1000 do
+			for _,ent in ipairs(battle.ents) do
+				-- tick attrs and see if any resolve too?
+				if not (
+					ent:getAttributeField'stopChargeTimer'
+					or ent.hidden
+					or ent:hasAttribute'RemovedFromBattle'
+				) then
+					-- TODO this is gonna be state-based, and that will change over the time ...
+					local deltaCharge = ent:getDeltaCharge()
+
+					local entInfo = battleEntInfo![ent]
+
+					-- are we in a charging action?
+					if entInfo.chargeAction then
+						entInfo.chargeActionTime -= deltaCharge
+						if entInfo.chargeActionTime <= 0 then
+							self.upcomingEvents:insert{
+								ent = ent,
+								chargeAction = entInfo.chargeAction,
+							}
+							entInfo.chargeActionTime = nil
+							entInfo.chargeAction = nil
+							if #self.upcomingEvents > maxUpcomingEvents then goto done end
+						end
+					end
+
+					entInfo.chargeTime += deltaCharge
+					if entInfo.chargeTime >= defs.battleChargeTimeMax then
+						entInfo.chargeTime = 0
+						self.upcomingEvents:insert{
+							ent = ent,
+						}
+						if #self.upcomingEvents > maxUpcomingEvents then goto done end
+					end
+				end
+			end
+		end
+::done::
+	end
+	self.upcomingWindow = Window{
+		client = client,
+		noInteraction = true,
+		fixed = true,	-- fixed size = no recompute based on lines
+		pos = vec2(UI.size.x - 2 * maxUpcomingEvents - 1, 1),
+		size = vec2(2 * maxUpcomingEvents + 2, 6),
+		draw = |win| do
+			-- for all upcoming turns and actions, draw an icon
+			Window.draw(win)
+			for i,event in ipairs(self.upcomingEvents) do
+				local ent = event.ent
+				-- add on our char here
+				local x = 8 * (win.pos.x + (i-1) * 2)
+				local y = 8 * (win.pos.y + .5)
+
+				local sx, sy
+
+				-- knockoff of Entity draw
+				local spriteIndex = ent.spriteIndex
+				local spriteWidth = ent.spriteWidth or 2
+				local spriteHeight = ent.spriteHeight or 3
+				local hflip
+				local frame
+				if ent.anim then
+					frame, hflip = animGetFrame(
+						ent.anim,
+						ent.seq or 'stand',
+						nil,
+						90
+					)
+				end
+				if frame then
+					spriteIndex = frame.spriteIndex
+					spriteWidth = frame.spriteWidth
+					spriteHeight = frame.spriteHeight
+					-- assume it's a character?
+					sx, sy = 1, 1
+				else
+					-- default, no anim, means monster, scale down by 1/2 or so?
+					sx, sy = .5, .5
+					-- center 'x'
+					--x -= (spriteWidth - 2) * 4
+				end
+				if ent.hflip then hflip = not hflip end
+				if spriteIndex then
+					poke(ramaddr'paletteBlobIndex', ent.palette)
+					spr(
+						spriteIndex,
+						x, y,
+						spriteWidth,		-- w
+						spriteHeight,		-- h
+						hflip and 1 or 0,	-- orientation
+						sx, sy,				-- scaleX, scaleY
+						ent.paletteOffset	-- paletteOffset
+					)
+					poke(ramaddr'paletteBlobIndex', 0)
+				else
+					text(
+						'?',
+						x, y,
+						colors.white,
+						colors.clear,
+						4,	-- scaleX
+						4	-- scaleY
+					)
+				end
+			end
+		end,
+	}
 
 	local BattleMoveWindow = require 'window.battlemove'
 	lines:insert{
@@ -263,9 +396,8 @@ BattleWindow.cancel = |:|do end
 
 -- on close also close
 BattleWindow.close = |:,...|do
-	if self.conciseStatsWin then
-		self.conciseStatsWin:close()
-	end
+	self.conciseStatsWin?:close()
+	self.upcomingWindow?:close()
 	return BattleWindow.super.close(self, ...)
 end
 

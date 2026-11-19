@@ -488,7 +488,6 @@ Battle.incrementTimers = |:|do
 				end
 
 				ent.chargeTime += deltaCharge
-
 				if ent.chargeTime >= defs.battleChargeTimeMax then
 					--ent.chargeTime = defs.battleChargeTimeMax
 					-- set charge time to 0 before performing skill
@@ -873,7 +872,7 @@ Battle.calcMovementTiles = |:, args| do
 			but what about jumping through water?
 			--]]
 			local nbhdTilesToTest = table()
---[[
+--[[ TODO.. I do want horz-diag jumps ... but this is prioritizing them over walking ...
 			for x = math.ceil(tile.pos.x - thisHorzMovement),
 				math.floor(tile.pos.x + thisHorzMovement)
 			do
