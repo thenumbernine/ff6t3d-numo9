@@ -164,20 +164,28 @@ Stage.getBlockType = |:, x, y, z| do
 	return blockTypes[block] or blockTypes.wall
 end
 
+local defaultPlane = {n=vec3(0,0,-1), negDist=-.5}
+local defaultPlanes = table{defaultPlane}:rep(4)
+
 -- accepts floats but casts to ints
 -- returns the 4 planes associated with each tile's quadrants
 -- and the scaleX flag for flipping normals
 Stage.getBlockSurfaceQuadrantPlanes = |:, x, y ,z|do
 	local block = self:getBlock(x, y, z)
 	local blockType = blockTypes[block] or blockTypes.wall
-	if not blockType.solid then return false end	-- 'false' means 'empty'
+	if not blockType.solid then
+		return false	-- 'false' means 'empty'
+	end
 	local meshIndex = (block >> 10) & 0xffff
 	local rotZ = (block >> 26) & 3
 	local rotY = (block >> 28) & 3
 	local rotX = (block >> 30) & 1
 	local scaleX = (block >> 31) & 1
-	if rotX ~= 0 or rotY ~= 0 then return end	-- 'nil' means 'default'
-	return voxelPlanes[meshIndex], scaleX, rotZ
+	if rotX ~= 0 or rotY ~= 0 then
+		return defaultPlanes, scaleX, rotZ
+	else
+		return voxelPlanes[meshIndex], scaleX, rotZ
+	end
 end
 
 -- expects floats. uses them to determine surface quadrant and which plane to use
@@ -188,11 +196,6 @@ end
 Stage.getBlockSurfacePlane = |:, x, y, z| do
 	local ps, scaleX, rotZ = self:getBlockSurfaceQuadrantPlanes(x,y,z)
 	if ps == false then return end	-- 'false' means 'empty'
-
-	if not ps then
-		-- solid but with no defined plane, use z+ plane
-		return 0, 0, 1, -.5
-	end
 
 	-- pick plane per side based on what quadrant were in
 	local ix = math.floor(x)
@@ -1232,5 +1235,8 @@ Stage.entStepShouldBattle = |:, leader, rateModifier|do
 
 	return true
 end
+
+-- used for mixing in the src/stage voxelmaps with the src/ff6/autogen-stage's
+Stage._2Dto3D = |:, ...| ...
 
 return Stage

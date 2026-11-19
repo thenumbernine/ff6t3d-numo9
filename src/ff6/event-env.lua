@@ -548,7 +548,7 @@ curPartySetPos=|x,y|do
 print('curPartySetPos', x, y)
 	for _,e in ipairs(gameState.client.army.ents) do
 		if e then
-			e:setStandPos(x,y,-1)
+			e:setStandPos(gameState.client.stage:_2Dto3D(x,y,-1))
 		end
 	end
 	yield()
@@ -858,12 +858,12 @@ objSetPos = |objIndex, x, y|do
 	local obj = getObj(objIndex)
 	if not obj then return end
 
-	obj:setStandPos(x, y, -1)
+	obj:setStandPos(gameState.client.stage:_2Dto3D(x, y, -1))
 
 	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
-				e:setStandPos(x, y, -1)
+				e:setStandPos(gameState.client.stage:_2Dto3D(x, y, -1))
 			end
 		end
 	end
@@ -880,11 +880,11 @@ objScrollTo = |objIndex|do
 	)))
 	gameState.view:walkAlongPath(range(0, l):mapi(|i| do
 		local f = i / l
-		return vec3(
+		return vec3(gameState.client.stage:_2Dto3D(
 			gameState.view.standPos.x + (obj.standPos.x - gameState.view.standPos.x) * f,
 			gameState.view.standPos.y + (obj.standPos.y - gameState.view.standPos.y) * f,
 			-1
-		)
+		))
 	end))
 end
 
@@ -915,13 +915,17 @@ objMove = |objIndex, ff6dir, dist| do
 		obj.hflip = nil
 	end
 	local v = dirForIndex[obj.dirIndex]
-	local path = range(0,dist):mapi(|i| obj.standPos + v * i)
+	local path = range(0,dist):mapi(|i| do
+		local pos = obj.standPos + v * i
+		-- -1 for standPos
+		return vec3(gameState.client.stage:_2Dto3D(pos.x, pos.y, -1))
+	end)
 	obj:walkAlongPath(path, obj.seq)
 
 	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
-				e:setPos(obj.pos)
+				e:setPos(gameState.client.stage:_2Dto3D(obj.pos.x, obj.pos.y, 0))
 			end
 		end
 	end
@@ -973,7 +977,9 @@ objMoveDiag = |objIndex, moveCmd| do
 	local path = table{
 		obj.standPos:clone(),
 		obj.standPos + delta
-	}
+	}:mapi(|v|do
+		return vec3(gameState.client.stage:_2Dto3D(v.x, v.y, -1))
+	end)
 --print(coroutine.running(), 'objMoveDiag walkAlongPath begin')
 	obj:walkAlongPath(path, obj.seq)
 --print(coroutine.running(), 'objMoveDiag walkAlongPath end')
@@ -983,7 +989,7 @@ objMoveDiag = |objIndex, moveCmd| do
 	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
-				e:setPos(obj.pos)
+				e:setPos(gameState.client.stage:_2Dto3D(obj.pos.x, obj.pos.y, 0))
 			end
 		end
 	end
@@ -1918,7 +1924,14 @@ showLightOfJudgment4 = ||print'showLightOfJudgment4'
 showFalconRiseFromWater = ||do
 	print'showFalconRiseFromWater'
 	gameState.airship.hidden = false
-	gameState.airship:moveToStage(gameState.client.stage, client.army.leader.standPos)
+	gameState.airship:moveToStage(
+		gameState.client.stage,
+		vec3(gameState.client.stage:_2Dto3D(
+			client.army.leader.standPos.x,
+			client.army.leader.standPos.y,
+			-1
+		))
+	)
 	gameState.airship.anim = require 'anims'.falcon
 	gameState.airship.paletteOffset = 128
 end
@@ -1940,7 +1953,7 @@ airshipSetPos = |x, y|do
 	if airship.stage ~= client.stage then
 		airship:moveToStage(client.stage)
 	end
-	airship:setStandPos(x, 255 - y, -1)
+	airship:setStandPos(gameState.client.stage:_2Dto3D(x, 255 - y, -1))
 end
 
 -- world-cmds and vehicle-cmds

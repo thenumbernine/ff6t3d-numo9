@@ -1193,6 +1193,9 @@ refreshViewForVehicle=||do
 	local leader = army.leader
 	if not leader then return end	-- load will call set ent effect flags which will cause refresh view, but shortly after it'll assign leader and correctly call this
 
+	local AutogenStage = require 'ff6.autogen-stage'
+	local mixingIn3DStages = require 'util'.mixingIn3DStages
+
 	local vehicle = leader.vehicle or leader.eventVehicle
 	local view = client.view
 	if vehicle == 'airship' then
@@ -1208,8 +1211,8 @@ refreshViewForVehicle=||do
 			end
 		end
 	-- [[
-	elseif client.stage?.originalIndex == 0
-	and require 'util'.mixingIn3DStages
+	elseif mixingIn3DStages
+	and not AutogenStage:isa(client.stage)
 	then
 		view.tiltUpAngle = 55
 		view.distBase = 5
@@ -1446,14 +1449,11 @@ end
 	-- and move all previously createObj'd objs into it ...
 	-- or just move the clients army into it?
 	-- note there is a separate move-party-to-map command...
-	local yFlippedDestStandPos = vec3(
+	local yFlippedDestStandPos = vec3(newStage:_2Dto3D(
 		destPos.x,
 		newStage.size.y-1-destPos.y,
 		-1
-	)
-	if newStage._2Dto3D then
-		yFlippedDestStandPos = vec3(newStage:_2Dto3D(yFlippedDestStandPos:unpack()))
-	end
+	))
 
 	client.stage = newStage	-- client always use this stage, regardless of his army/ents
 

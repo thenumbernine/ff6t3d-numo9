@@ -16,6 +16,8 @@ local getDirFromFF6 = gameState!.getDirFromFF6
 local vehicleNames = gameState!.vehicleNames
 local stageEnv = require 'ff6.stage-env'
 
+-- TODO do this in main,
+-- but to do so I have to reload the stageargs each time...
 require 'util'.mixingIn3DStages = true
 
 return |stageArgs|do
@@ -32,6 +34,21 @@ return |stageArgs|do
 
 		local _2Dto3D = |:,...|...
 		if require 'util'.mixingIn3DStages then	-- flag for using vanilla or not
+			-- by default, y-flip (from some fixed corner), and z-trace down
+			local _2d3dxofs = 0
+			local _2d3dyofs = 0
+			-- dz == 0 for pos=
+			-- dz == -1 for standPos=
+			-- y is already flipped by the tilemap region size (in ff6/autogen-aux.lua)
+			_2Dto3D = |stage, x,y,dz|do
+				x += _2d3dxofs
+				y += _2d3dyofs
+				for z=0,stage.size.z-1 do
+					if stage:canStand(x,y,z) then return x,y,z+dz+1 end
+				end
+				return x,y,dz
+			end
+
 			-- try out our voxelmap world
 			if mapIndex == 0 then
 				-- WoB
@@ -46,8 +63,9 @@ return |stageArgs|do
 				-- 	but need to be 0 for the world voxelmap
 				-- pos's are 0 for tilemaps (Door, TouchTrigger)
 				--  but need to be 1 for world voxelmap
-				_2Dto3D = |:,x,y,z| (x,y,z+2)
-			--[[
+				-- notice, this works, but i'm working on automation
+				--_2Dto3D = |:,x,y,z| (x,y,z+2)
+			-- [[
 			elseif mapIndex == 18 then
 				-- Narshe Intro Cliff
 				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff']
@@ -60,7 +78,8 @@ return |stageArgs|do
 				-- hmmm how to always map directly down to surface of voxelmap?
 				-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
 				-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
-				_2Dto3D = |:,x,y,z| (x,y-9,z+9)
+				_2d3dxofs = -7
+				--_2d3dyofs = -9
 			elseif mapIndex == 19
 			or mapIndex == 20
 			or mapIndex == 30
@@ -73,7 +92,8 @@ return |stageArgs|do
 				stageArg.drawBackground = Stage.drawBackground_sky
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
-				_2Dto3D = |:,x,y,z| (x,y,z+2)
+				---_2Dto3D = |:,x,y,z| (x,y,z+2)
+				-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
 			elseif mapIndex == 21
 			or mapIndex == 33
 			or mapIndex == 39
@@ -86,7 +106,10 @@ return |stageArgs|do
 				stageArg.drawBackground = Stage.drawBackground_sky
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
-				_2Dto3D = |:,x,y,z| (x,y,z+2)
+				--_2Dto3D = |:,x,y,z| (x,y,z+2)
+				-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
+				_2d3dxofs = -16
+				_2d3dyofs = 10
 			--]]
 			end
 		end

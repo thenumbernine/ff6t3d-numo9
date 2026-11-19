@@ -131,14 +131,11 @@ local hiliteTileSurface = |stage, x,y,z, color| do
 		-- default to z+ plane ...
 		-- ... but this is only hit for empty tiles right? in that case ... ?
 		local a,b,c,d = 0,0,1,-.5
-		local p
-		if ps then	-- ps==nil means use default plane
-			p = ps[i]
-			if p then
-				local n = p.n
-				a,b,c,d = n.x, n.y, n.z, p.negDist
-			-- elseif p == false then keep its value, and use that to skip the next draw
-			end
+		local p = ps[i]
+		if p then
+			local n = p.n
+			a,b,c,d = n.x, n.y, n.z, p.negDist
+		-- elseif p == false then keep its value, and use that to skip the next draw
 		end
 		if p ~= false then	-- p==false means no geometry on this side
 			local u1, v1 = table.unpack(tileCorners[i])
@@ -154,7 +151,6 @@ local hiliteTileSurface = |stage, x,y,z, color| do
 				u1, v1 = -v1, u1
 				u2, v2 = -v2, u2
 			end
-
 
 			-- a x + b y + c z + d = 0
 			-- z = -(a x + b y + d) / c

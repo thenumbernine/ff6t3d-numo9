@@ -79,6 +79,10 @@ onconnect=|connID|do
 	-- TODO test persist file for contents to see if theres a file to load
 	local hasSaveData = client:canLoad()
 
+	-- TODO requires restart ...
+	-- TODO just rebuild src/stages' src/ff6/stageargs
+	--require 'util'.mixingIn3DStages = false
+
 	-- don't do cutscenes until you 'start game' or 'load game' from the menu
 	fork(||do
 		yield()
@@ -96,10 +100,25 @@ onconnect=|connID|do
 					cantSelect = true,
 				},
 				{
-					text = ' Auto-Generated Game',
+					text = ' Original Game',
 					onSelect = |win|do
 						-- close = continue
 						win:close()
+
+						-- global
+						scene = require 'ff6.scene'		-- my attempt to auto-generated the whole game
+						scene?:start()
+					end,
+				},
+				{
+					text = ' Original Game With Voxelmaps',
+					onSelect = |win|do
+						-- close = continue
+						win:close()
+
+						-- TODO requires restart ...
+						-- TODO just rebuild src/stages' src/ff6/stageargs
+						--require 'util'.mixingIn3DStages = true
 
 						-- global
 						scene = require 'ff6.scene'		-- my attempt to auto-generated the whole game
