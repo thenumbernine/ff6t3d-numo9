@@ -907,11 +907,11 @@ local voxelmapNameForIndex = {
 	"Orbonne Monestary",				-- 2 ... maybe I'll get rid of this?
 	"Temp Procedural World",			-- 3 ... got rid of this and replaced with a 1x1x1 ... but I'm too lazy to reorder
 	"Figaro Castle Library",
-	"World of Balance Cube",			-- 5 ... got rid of this too...
-	"World of Balance Cube Side 1",
-	"World of Balance Cube Side 2",
-	"World of Balance Cube Side 3",
-	"World of Balance Cube Side 4",
+	"World of Balance Cube",			-- 5 ... I got rid of this ... maybe I should bring it back? idk.
+	"World of Balance Cube Side 1",		-- 6
+	"World of Balance Cube Side 2",		-- 7
+	"World of Balance Cube Side 3",		-- 8
+	"World of Balance Cube Side 4",		-- 9
 	"World of Balance Cube North Pole",	-- 10
 	"World of Balance Cube South Pole",
 	"Narshe",							-- 12 <-> maps #19, 20, 32

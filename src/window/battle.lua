@@ -159,7 +159,7 @@ BattleWindow.refresh = |:|do
 				if ent.voxelIndex then
 					matpush()
 					mattrans(x+8, y+8, -32)
-					-- hmm it's not drawing...
+					-- TODO hmm it's not drawing...
 					matscale(16, 16, 16)
 					poke(ramaddr'paletteBlobIndex', ent.palette or 0)
 					drawvoxel(ent.voxelIndex, ent.sheetIndex or 0, ent.paletteOffset or 0)
