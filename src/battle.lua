@@ -7,6 +7,7 @@ local dt = require 'util'.dt
 local fork = require 'util'.fork
 local join = require 'util'.join
 local sleep = require 'util'.sleep
+local dirForIndex = require 'util'.dirForIndex
 local BattleEnt = require 'entity.battle'	-- only for statFields, skillFields, equipFields ... maybe move to util or dbgen?
 local Window = require 'window'
 local calc = require 'calc'
@@ -832,7 +833,7 @@ args:
 --]]
 Battle.calcMovementTiles = |:, args| do
 	local stage = self.stage
-	local start = args!.start:clone()
+	local start = args!.start:clone():floor()
 	local horz = args!.horz	-- horizontal movement
 	local vert = args!.vert	-- vertical movement
 	local occludeEnemies = args.occludeEnemies
@@ -859,6 +860,7 @@ Battle.calcMovementTiles = |:, args| do
 		local newTiles = table()
 		for _,tile in ipairs(lastNewTiles) do
 			local thisHorzMovement = math.min(horzJump, tile.movesLeft)
+
 			--[[
 			for all possible movements from this tile ...
 			i.e. move NESW, jump horz, jump vert ...
@@ -871,6 +873,7 @@ Battle.calcMovementTiles = |:, args| do
 			but what about jumping through water?
 			--]]
 			local nbhdTilesToTest = table()
+--[[
 			for x = math.ceil(tile.pos.x - thisHorzMovement),
 				math.floor(tile.pos.x + thisHorzMovement)
 			do
@@ -878,6 +881,14 @@ Battle.calcMovementTiles = |:, args| do
 					math.floor(tile.pos.y + thisHorzMovement)
 				do
 					local horzDist = vec2(x,y):distL1(tile.pos)
+--]]
+-- [[
+			for horzDist=1,thisHorzMovement do
+				for dirIndex=0,3 do
+					local dir = dirForIndex![dirIndex]
+					local x = tile.pos.x + dir.x * horzDist
+					local y = tile.pos.y + dir.y * horzDist
+--]]
 					if horzDist <= horzJump
 					and tile.movesLeft >= horzDist
 					then

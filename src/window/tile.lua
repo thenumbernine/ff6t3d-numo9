@@ -39,6 +39,18 @@ local getScreenSize = require 'numo9.screen'.getScreenSize
 TileWindow.update = |:|do
 	local client = self.client
 
+	if self.zOptions and #self.zOptions > 1 then
+		local t = math.floor(time())
+		if t ~= self.zOptionIndexLastTime then
+			self.zOptionIndexLastTime = t
+			self.zOptionIndex %= #self.zOptions
+			self.zOptionIndex += 1
+			self.cursorPos.z = self.zOptions[self.zOptionIndex]
+			self:onMove()
+			return
+		end
+	end
+
 	-- mouse support
 	local mx, my = peekw(mousePosAddr), peekw(mousePosAddr+2)
 	local lmx, lmy = peekw(lastMousePosAddr), peekw(lastMousePosAddr+2)
@@ -67,6 +79,7 @@ TileWindow.update = |:|do
 	for dirIndex=0,3 do
 		local dirname = dirNameForIndex[dirIndex]
 		if client:btnp(dirname) then
+			self.zOptions = table()
 
 			local view = client.view
 			local dirIndex = (dirIndexForName[dirname] + math.round(view.destAngle / 90) - 1) & 3
@@ -80,30 +93,29 @@ TileWindow.update = |:|do
 				-- and cycle between them
 				-- for a battle region, zmin/zmax?
 
-				-- move down until solid
-				while self.cursorPos.z > -1 do
-					local blockType = stage:getBlockType(self.cursorPos:unpack())
-					if blockType and not blockType.solid then
-						self.cursorPos.z -= 1
-					else
-						break
+				-- another TODO ... cursor validity vs battle-movement validity
+
+				for z=-1,stage.size.z-1 do
+					local blockType = stage:getBlockType(self.cursorPos.x, self.cursorPos.y, z)
+					local blockAboveType = stage:getBlockType(self.cursorPos.x, self.cursorPos.y, z+1)
+					-- solid? canstand?
+					-- who is using the picker?
+					if blockType and blockType.solid
+					and not (blockAboveType and blockAboveType.solid)
+					then
+						self.zOptions:insert(z)
 					end
 				end
-				-- if inspect tile is solid then move it up until it's not ...
-				while self.cursorPos.z <= stage.size.z do
-					local blockType = stage:getBlockType(self.cursorPos:unpack())
-					if blockType and blockType.solid then
-						self.cursorPos.z += 1
-					else
-						break
-					end
+				if #self.zOptions == 0 then
+					self.zOptions:insert(-1)
 				end
-				-- and now step back down
-				if self.cursorPos.z > -1 then self.cursorPos.z -= 1 end
+				self.cursorPos.z = self.zOptions:last()
 			else
 				self.cursorPos.z = -1
+				self.zOptions:insert(-1)
 			end
-
+			self.zOptionIndexLastTime = math.floor(time())
+			self.zOptionIndex = self.zOptions:inf(|z| math.abs(z - self.cursorPos.z)) or 1
 			self:onMove()
 			return true
 		end

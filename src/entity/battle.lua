@@ -1185,10 +1185,6 @@ BattleEnt.resetSeq = |:| do
 	end
 end
 
-BattleEnt.checkReact = |:| do
-	return math.random(100) <= self:stat'brave'
-end
-
 BattleEnt.isCritical = |:| do
 	return self.hp <= self:stat'hpMax' / 6
 end
@@ -1458,7 +1454,9 @@ BattleEnt.beginBattle = |:,battle|do
 	self.battle = battle
 	self:resetSeq()
 	self.chargeTime = 0
+	--[[ FFT style? reset HP
 	self.hp = self:stat'hpMax'
+	--]]
 	self.movesLeft = 0
 	-- reset us to whatever we were last standing on
 	self:setStandPos(self.standPos:unpack())

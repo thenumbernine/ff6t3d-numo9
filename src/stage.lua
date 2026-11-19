@@ -322,7 +322,17 @@ end
 
 -- expects integers
 Stage.canStand=|:, x,y,z| do
+	--[[ for z<0, we still have to test for blocks above ...
 	if not self.bbox:contains(x,y,z) then return z == -1 end
+	--]]
+	-- [[
+	if x < 0 or x >= self.size.x
+	or y < 0 or y >= self.size.y
+	then
+		return z == -1
+	end
+	if z >= self.size.x then return end
+	--]]
 
 	local blockType = self:getBlockType(x,y,z)
 

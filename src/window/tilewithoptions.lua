@@ -71,7 +71,7 @@ TileWithOptionsWindow.refreshOtherEntWin = |:|do
 		self.otherEntWin = nil
 	else
 		self.otherEntIndex = 0
-		self.otherEntIndexLastTime = math.floor(time()) % #self.entsAtTile
+		self.otherEntIndexLastTime = math.floor(time())
 		self.otherEntWin = self.otherEntWin or Window{
 			client = self!.client,
 			noInteraction = true,
