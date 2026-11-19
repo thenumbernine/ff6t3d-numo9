@@ -89,8 +89,9 @@ BattleWindow.refresh = |:|do
 		return {
 			ent = ent,
 			chargeTime = ent.chargeTime,
-			chargeAction = ent.chargeAction,
-			chargeActionTime = ent.chargeActionTime,
+			chargeAction = ent.chargeAction and {
+				time = ent.chargeAction.time,
+			}
 		}, ent
 	end)
 	self.upcomingEvents = table.mapi(battle.turnReadyEnts, |ent|do
@@ -114,13 +115,12 @@ BattleWindow.refresh = |:|do
 
 					-- are we in a charging action?
 					if entInfo.chargeAction then
-						entInfo.chargeActionTime -= deltaCharge
-						if entInfo.chargeActionTime <= 0 then
+						entInfo.chargeAction.time -= deltaCharge
+						if entInfo.chargeAction.time <= 0 then
 							self.upcomingEvents:insert{
 								ent = ent,
 								chargeAction = entInfo.chargeAction,
 							}
-							entInfo.chargeActionTime = nil
 							entInfo.chargeAction = nil
 							if #self.upcomingEvents > maxUpcomingEvents then goto done end
 						end
@@ -154,56 +154,68 @@ BattleWindow.refresh = |:|do
 				local x = 8 * (win.pos.x + (i-1) * 2)
 				local y = 8 * (win.pos.y + .5)
 
-				local sx, sy
-
 				-- knockoff of Entity draw
-				local spriteIndex = ent.spriteIndex
-				local spriteWidth = ent.spriteWidth or 2
-				local spriteHeight = ent.spriteHeight or 3
-				local hflip
-				local frame
-				if ent.anim then
-					frame, hflip = animGetFrame(
-						ent.anim,
-						ent.seq or 'stand',
-						nil,
-						90
-					)
-				end
-				if frame then
-					spriteIndex = frame.spriteIndex
-					spriteWidth = frame.spriteWidth
-					spriteHeight = frame.spriteHeight
-					-- assume it's a character?
-					sx, sy = 1, 1
-				else
-					-- default, no anim, means monster, scale down by 1/2 or so?
-					sx, sy = .5, .5
-					-- center 'x'
-					--x -= (spriteWidth - 2) * 4
-				end
-				if ent.hflip then hflip = not hflip end
-				if spriteIndex then
-					poke(ramaddr'paletteBlobIndex', ent.palette)
-					spr(
-						spriteIndex,
-						x, y,
-						spriteWidth,		-- w
-						spriteHeight,		-- h
-						hflip and 1 or 0,	-- orientation
-						sx, sy,				-- scaleX, scaleY
-						ent.paletteOffset	-- paletteOffset
-					)
+				-- voxelIndex for drawing tombstones on monsters (in src/entity/monster.lua)
+				if ent.voxelIndex then
+					matpush()
+					mattrans(x+8, y+8, -32)
+					-- hmm it's not drawing...
+					matscale(16, 16, 16)
+					poke(ramaddr'paletteBlobIndex', ent.palette or 0)
+					drawvoxel(ent.voxelIndex, ent.sheetIndex or 0, ent.paletteOffset or 0)
 					poke(ramaddr'paletteBlobIndex', 0)
+					matpop()
 				else
-					text(
-						'?',
-						x, y,
-						colors.white,
-						colors.clear,
-						4,	-- scaleX
-						4	-- scaleY
-					)
+					local sx, sy
+
+					local spriteIndex = ent.spriteIndex
+					local spriteWidth = ent.spriteWidth or 2
+					local spriteHeight = ent.spriteHeight or 3
+					local hflip
+					local frame
+					if ent.anim then
+						frame, hflip = animGetFrame(
+							ent.anim,
+							ent.seq or 'stand',
+							nil,
+							90
+						)
+					end
+					if frame then
+						spriteIndex = frame.spriteIndex
+						spriteWidth = frame.spriteWidth
+						spriteHeight = frame.spriteHeight
+						-- assume it's a character?
+						sx, sy = 1, 1
+					else
+						-- default, no anim, means monster, scale down by 1/2 or so?
+						sx, sy = .5, .5
+						-- center 'x'
+						--x -= (spriteWidth - 2) * 4
+					end
+					if ent.hflip then hflip = not hflip end
+					if spriteIndex then
+						poke(ramaddr'paletteBlobIndex', ent.palette)
+						spr(
+							spriteIndex,
+							x, y,
+							spriteWidth,		-- w
+							spriteHeight,		-- h
+							hflip and 1 or 0,	-- orientation
+							sx, sy,				-- scaleX, scaleY
+							ent.paletteOffset	-- paletteOffset
+						)
+						poke(ramaddr'paletteBlobIndex', 0)
+					else
+						text(
+							'?',
+							x, y,
+							colors.white,
+							colors.clear,
+							3,	-- scaleX
+							3	-- scaleY
+						)
+					end
 				end
 			end
 		end,

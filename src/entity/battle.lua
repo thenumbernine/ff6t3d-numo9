@@ -1464,7 +1464,6 @@ end
 
 BattleEnt.endBattle = |:|do
 	self.battle = nil
-	self.chargeActionTime = nil
 	self.chargeAction = nil
 	-- reset attributes?
 	self:removeAttributes(self.attributes)

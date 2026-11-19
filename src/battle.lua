@@ -479,11 +479,10 @@ Battle.incrementTimers = |:|do
 
 				-- are we in a charging action?
 				if ent.chargeAction then
-					ent.chargeActionTime -= deltaCharge
-					if ent.chargeActionTime <= 0 then
-						ent.chargeAction()
+					ent.chargeAction.time -= deltaCharge
+					if ent.chargeAction.time <= 0 then
+						ent.chargeAction:cb()
 						ent.chargeAction = nil
-						ent.chargeActionTime = nil
 					end
 				end
 
@@ -1553,10 +1552,12 @@ Battle.castSpell = |:, skillInst|do
 
 		-- postpone action until charge is finished
 		ent.seq = 'waitForCast'
-		ent.chargeActionTime = spell.chargeActionTime or 5000
-		ent.chargeAction = ||do
-			self:castSpellNow(skillInst)
-		end
+		-- TODO add preview icon
+		ent.chargeAction = {
+			time = spell.chargeActionTime or 5000,
+			cb = || self:castSpellNow(skillInst),
+			-- TODO icon for preview window
+		}
 	end
 
 	if #entsOnTile == 0 then
