@@ -604,9 +604,17 @@ Client.update = |:|do
 			ent.seq = nil
 			local dir = dirForIndex![ent.dirIndex]
 			for _,o in ipairs(stage.ents) do
+if not o.standPos then
+	print('got a bad standPos on:')
+	print('index', _)
+	for k,v in pairs(o) do
+		print(k,v)
+	end
+end
 				if not o.removeMe
 				and not o.scriptDeleted
 				and not o.hidden
+				and (o.say or o.onAct)
 				and o.standPos.x == ent.standPos.x + dir.x
 				and o.standPos.y == ent.standPos.y + dir.y
 				and o.standPos.z == ent.standPos.z + dir.z
