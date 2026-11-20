@@ -918,14 +918,14 @@ objMove = |objIndex, ff6dir, dist| do
 	local path = range(0,dist):mapi(|i| do
 		local pos = obj.standPos + v * i
 		-- -1 for standPos
-		return vec3(gameState.client.stage:_2Dto3D(pos.x, pos.y, -1))
+		return vec3(gameState.client.stage:_2Dto3D_z(pos.x, pos.y, -1))
 	end)
 	obj:walkAlongPath(path, obj.seq)
 
 	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
-				e:setPos(gameState.client.stage:_2Dto3D(obj.pos.x, obj.pos.y, 0))
+				e:setPos(vec3(gameState.client.stage:_2Dto3D_z(obj.pos.x, obj.pos.y, 0)))
 			end
 		end
 	end
@@ -978,7 +978,7 @@ objMoveDiag = |objIndex, moveCmd| do
 		obj.standPos:clone(),
 		obj.standPos + delta
 	}:mapi(|v|do
-		return vec3(gameState.client.stage:_2Dto3D(v.x, v.y, -1))
+		return vec3(gameState.client.stage:_2Dto3D_z(v.x, v.y, -1))
 	end)
 --print(coroutine.running(), 'objMoveDiag walkAlongPath begin')
 	obj:walkAlongPath(path, obj.seq)
@@ -989,7 +989,7 @@ objMoveDiag = |objIndex, moveCmd| do
 	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
-				e:setPos(gameState.client.stage:_2Dto3D(obj.pos.x, obj.pos.y, 0))
+				e:setPos(vec3(gameState.client.stage:_2Dto3D_z(obj.pos.x, obj.pos.y, 0)))
 			end
 		end
 	end

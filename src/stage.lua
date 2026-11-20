@@ -1,5 +1,6 @@
 local range = require 'ext.range'
 local class = require 'ext.class'
+local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local box3 = require 'vec.box3'
 local matpush = require 'numo9.matstack'.push
@@ -45,6 +46,8 @@ Stage.init = |:, args|do
 	-- save before initData()
 	self.originalName = args.originalName
 	self.originalIndex = args.originalIndex
+
+	self._2Dto3D_xyofs = vec2(args._2Dto3D_xyofs or self._2Dto3D_xyofs)
 
 	-- load voxel vs tilemap data
 	self:initData(args)
@@ -1237,6 +1240,40 @@ Stage.entStepShouldBattle = |:, leader, rateModifier|do
 end
 
 -- used for mixing in the src/stage voxelmaps with the src/ff6/autogen-stage's
-Stage._2Dto3D = |:, ...| ...
+
+-- offset xy for initialization, and then lookup z
+-- used for initializing objs & map transitions
+Stage._2Dto3D_xyofs = vec2(0,0)
+Stage._2Dto3D_xy = |:, x, y, z|do
+	x += self._2Dto3D_xyofs.x
+	y += self._2Dto3D_xyofs.y
+	return x, y, z
+end
+
+-- lookup z alone
+-- used for movement of objs within the map
+-- y is already flipped by the tilemap region size (in ff6/autogen-aux.lua)
+-- z0 == 0 for pos=
+-- z0 == -1 for standPos=
+--
+-- standPos's are -1 for tilemaps (NPC, Treasure) ... (cuz they have no voxels)
+-- 	but need to be 0 for the world voxelmap
+-- pos's are 0 for tilemaps (Door, TouchTrigger)
+--  but need to be 1 for world voxelmap
+-- notice, this works, but i'm working on automation
+Stage._2Dto3D_z = |:, x, y, z0|do
+	for z=0,self.size.z-1 do
+		if self:canStand(x,y,z) then
+			if z0 == 0 then	-- setPos
+				return x,y,z+1.1
+			else	-- setStandPos
+				return x,y,z
+			end
+		end
+	end
+	return x,y,z0
+end
+
+Stage._2Dto3D = |:, ...| self:_2Dto3D_z(self:_2Dto3D_xy(...))
 
 return Stage

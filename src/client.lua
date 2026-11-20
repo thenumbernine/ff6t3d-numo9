@@ -966,7 +966,7 @@ Client.render = |:|do
 				.5 * stage.size:len(), 	-- orthoSize
 				view.center 		-- stage.size
 			)
-		elseif require 'util'.mixingIn3DStages then
+		elseif require 'defs'.mixingIn3DStages then
 			-- on whole stage
 			Lights:makeSunLight(
 				32, 		-- orthoSize

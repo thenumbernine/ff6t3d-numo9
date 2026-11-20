@@ -1,3 +1,4 @@
+local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local Stage = require 'stage'
 local anims = require 'anims'
@@ -16,10 +17,6 @@ local getDirFromFF6 = gameState!.getDirFromFF6
 local vehicleNames = gameState!.vehicleNames
 local stageEnv = require 'ff6.stage-env'
 
--- TODO do this in main,
--- but to do so I have to reload the stageargs each time...
-require 'util'.mixingIn3DStages = true
-
 return |stageArgs|do
 	for mapIndex=0,414 do
 
@@ -32,23 +29,8 @@ return |stageArgs|do
 		stageArg.makeAutogenTilemaps = true
 		stageArg.drawBackground = Stage.drawBackground_black
 
-		local _2Dto3D = |:,...|...
-		if require 'util'.mixingIn3DStages then	-- flag for using vanilla or not
-			-- by default, y-flip (from some fixed corner), and z-trace down
-			local _2d3dxofs = 0
-			local _2d3dyofs = 0
-			-- dz == 0 for pos=
-			-- dz == -1 for standPos=
-			-- y is already flipped by the tilemap region size (in ff6/autogen-aux.lua)
-			_2Dto3D = |stage, x,y,dz|do
-				x += _2d3dxofs
-				y += _2d3dyofs
-				for z=0,stage.size.z-1 do
-					if stage:canStand(x,y,z) then return x,y,z+dz+1 end
-				end
-				return x,y,dz
-			end
-
+		stageArg._2Dto3D_xyofs = vec2()
+		if require 'defs'.mixingIn3DStages then	-- flag for using vanilla or not
 			-- try out our voxelmap world
 			if mapIndex == 0 then
 				-- WoB
@@ -59,12 +41,6 @@ return |stageArgs|do
 				stageArg.drawBackground = Stage.drawBackground_sky
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
-				-- standPos's are -1 for tilemaps (NPC, Treasure) ... (cuz they have no voxels)
-				-- 	but need to be 0 for the world voxelmap
-				-- pos's are 0 for tilemaps (Door, TouchTrigger)
-				--  but need to be 1 for world voxelmap
-				-- notice, this works, but i'm working on automation
-				--_2Dto3D = |:,x,y,z| (x,y,z+2)
 			-- [[
 			elseif mapIndex == 18 then
 				-- Narshe Intro Cliff
@@ -78,8 +54,7 @@ return |stageArgs|do
 				-- hmmm how to always map directly down to surface of voxelmap?
 				-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
 				-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
-				_2d3dxofs = -7
-				--_2d3dyofs = -9
+				stageArg._2Dto3D_xyofs:set(-7, 0)--, -9) ... using -9 doesnt work
 			elseif mapIndex == 19
 			or mapIndex == 20
 			or mapIndex == 30
@@ -92,7 +67,6 @@ return |stageArgs|do
 				stageArg.drawBackground = Stage.drawBackground_sky
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
-				---_2Dto3D = |:,x,y,z| (x,y,z+2)
 				-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
 			elseif mapIndex == 21
 			or mapIndex == 33
@@ -106,10 +80,8 @@ return |stageArgs|do
 				stageArg.drawBackground = Stage.drawBackground_sky
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
-				--_2Dto3D = |:,x,y,z| (x,y,z+2)
 				-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
-				_2d3dxofs = -16
-				_2d3dyofs = 10
+				stageArg._2Dto3D_xyofs:set(-16, 10)
 			--]]
 			end
 		end
@@ -120,8 +92,6 @@ return |stageArgs|do
 			-- tweak further our voxelmap stages to act like autogen stages
 			local AutogenStage = require 'ff6.autogen-stage'
 			if not AutogenStage:isa(stage) then
-				stage._2Dto3D = _2Dto3D	-- provide object remapping
-
 				-- stil keep track of aux for tile props stuff
 				local mapAuxInfo = require 'ff6.autogen-stage-aux'
 				stage.aux = mapAuxInfo![1+stage!.originalIndex]
@@ -154,13 +124,13 @@ return |stageArgs|do
 
 			local convertPosAndSize=|soPos, soSize|do
 				local pos2D = vec3(soPos)
-				local pos3D = vec3(_2Dto3D(stage, pos2D:unpack()))
+				local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
 				-- TODO if there's piecewise mappings then this won't transform very well...
 				local size3D
 				if soSize then
 					local size2D = vec3(soSize)
 					local posmax2D = pos2D + size2D - 1
-					local posmax3D = vec3(_2Dto3D(stage, posmax2D:unpack()))
+					local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
 					size3D = posmax3D - pos3D + 1
 				end
 				return pos3D, size3D

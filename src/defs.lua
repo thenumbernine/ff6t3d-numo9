@@ -15,4 +15,7 @@ defs.battleChargeTimeMax = 65536
 -- whether we reset hp & mp (& stats plz) on start
 defs.battleResetStatsOnStart = true	-- false
 
+-- set to 'true' and call `require 'stages'.buildStageArgs()` to mixin 3d-voxelmap with original game
+defs.mixingIn3DStages = false
+
 return defs
