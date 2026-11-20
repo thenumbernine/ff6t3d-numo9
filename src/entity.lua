@@ -1,6 +1,7 @@
 local class = require 'ext.class'
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
+local box3 = require 'vec.box3'
 local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
@@ -28,7 +29,9 @@ local Entity = class()
 
 Entity.name = 'Entity'
 Entity.spriteScale = vec2(1,1)
-Entity.size = vec3(1,1,2)	-- integer size for axis-aligned-bounding-box touch
+-- smaller than a full tile but bigger than a half tile i.e. big enough that you can't fit between two other ents that are tile-centered
+Entity.bbox = box3({-.3, -.3, 0}, {.3, .3, 1.5})	-- axis-aligned-bounding-box touch
+print('Entity.bbox', Entity.bbox)
 Entity.animSpeed = 6
 Entity.walkSpeed = 3.25	-- in tiles-per-second.  3.25 is default for ff6
 Entity.billboardPitch = true
@@ -36,7 +39,7 @@ Entity.billboardYaw = true
 Entity.billboardOfs = vec2()	-- offset in view space to draw sprite from its typical anchor point of bottom-center
 
 Entity.init = |:,args| do
-	-- [[ ok lets see how well I can do this ...
+	--[[ ok lets see how well I can do this ...
 	-- this saves a traceback of where every field value was written
 	local private = {}
 	local where = {}
@@ -76,7 +79,18 @@ Entity.init = |:,args| do
 	self.lastpos = vec3()	-- not used?
 	self.standPos = vec3()	-- contains integer position of the block we're standing on.  it could be floor(pos.z), it could be floor(pos.z-1)
 	self.lastStandPos = vec3()
-	self.size = vec3(args.size or self.size)
+	self.stageBBox = box3(self.bbox)
+
+	-- TODO mins and maxs and bbox as well?
+	if args.size then
+		self.bbox = box3(vec3(), args.size)
+		assert(not args.bbox, "can't init with .bbox and .size")
+	elseif args.bbox then
+		self.bbox = box3(args.bbox)
+	else
+		self.bbox = box3(self.bbox)
+	end
+
 	if args.pos then
 		self:setPos(args.pos)
 	elseif args.standPos then
@@ -170,6 +184,8 @@ Entity.setPosv = |:,x,y,z|do
 	if self.stage:getBlockType(self.standPos:unpack()).empty then
 		self.standPos.z -= 1
 	end
+
+	self:updateStageBBox()
 end
 
 -- sets the entity position to the surface position of the voxel
@@ -392,6 +408,7 @@ Entity.walkAlongPath = |:, path, seq| do
 		self.pos.z = src.z * ifrac + dst.z * frac
 		self.pos.z = self.stage:getSurfaceZ(self.pos.x, self.pos.y, self.standPos.z)
 			or self.pos.z	-- TODO what if getSurfaceZ fails us?
+		self:updateStageBBox()
 		yield()
 		lastTime = t
 	end
@@ -729,5 +746,14 @@ Entity.getAffiliation = |:|
 	self.affiliation
 	or (self.army and self.army.affiliation)
 	or (self.client and self.client.affiliation)
+
+Entity.updateStageBBox=|:|do
+	self.stageBBox.min.x = self.bbox.min.x + self.pos.x
+	self.stageBBox.max.x = self.bbox.max.x + self.pos.x
+	self.stageBBox.min.y = self.bbox.min.y + self.pos.y
+	self.stageBBox.max.y = self.bbox.max.y + self.pos.y
+	self.stageBBox.min.z = self.bbox.min.z + self.pos.z
+	self.stageBBox.max.z = self.bbox.max.z + self.pos.z
+end
 
 return Entity

@@ -371,15 +371,12 @@ Stage.hasBlockingEntAtStandPos = |:, movingEnt, x,y,z| do
 		and not ent.scriptDeleted
 		and ent.solid
 		then
-			local exmin = math.floor(ent.pos.x)
-			local eymin = math.floor(ent.pos.y)
-			local ezmin = math.floor(ent.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
-			local exmax = exmin + ent.size.x - 1
-			local eymax = eymin + ent.size.y - 1
-			local ezmax = ezmin + ent.size.z - 1
-			if exmin <= x and x <= exmax
-			and eymin <= y and y <= eymax
-			and ezmin <= z and z <= ezmax
+			if ent.stageBBox.min.x <= x+1
+			and x <= ent.stageBBox.max.x
+			and ent.stageBBox.min.y <= y+1
+			and y <= ent.stageBBox.max.y
+			and ent.stageBBox.min.z <= z+1
+			and z <= ent.stageBBox.max.z
 			-- if the solid ent is a friendly then it wont block you
 			-- so only if it either has no army, or if its army is unfriendly
 			--  then it blocks, and we bail out of tests.
@@ -634,8 +631,7 @@ end
 
 
 
--- returns all ents whose .pos is (x,y,z)
--- TODO might have to switch this to a bbox touching routine
+-- returns all ents whose .stageBBox touches (x,y,z)..+1
 -- TODO cache ents per tile? cache only tiles used?
 -- TODO include tile+- 1 for non-cube voxels?
 Stage.entsAtPos=|:,x,y,z|do
@@ -645,15 +641,12 @@ Stage.entsAtPos=|:,x,y,z|do
 	local t = table()
 	for _,e in ipairs(self.ents) do
 		if not e.removeMe then
-			local exmin = math.floor(e.pos.x)
-			local eymin = math.floor(e.pos.y)
-			local ezmin = math.floor(e.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
-			local exmax = exmin + e.size.x - 1
-			local eymax = eymin + e.size.y - 1
-			local ezmax = ezmin + e.size.z - 1
-			if exmin <= x and x <= exmax
-			and eymin <= y and y <= eymax
-			and ezmin <= z and z <= ezmax
+			if e.stageBBox.min.x <= x+1
+			and x <= e.stageBBox.max.x
+			and e.stageBBox.min.y <= y+1
+			and y <= e.stageBBox.max.y
+			and e.stageBBox.min.z <= z+1
+			and z <= e.stageBBox.max.z
 			then
 				t:insert(e)
 			end
@@ -1250,6 +1243,7 @@ Stage._2Dto3D_xy = |:, x, y, z|do
 	return x, y, z
 end
 
+-- assign this field to _2Dto3D_z when using 3D stages
 -- lookup z alone
 -- used for movement of objs within the map
 -- y is already flipped by the tilemap region size (in ff6/autogen-aux.lua)

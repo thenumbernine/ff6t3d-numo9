@@ -38,8 +38,8 @@ TouchTrigger.draw = ||do end
 --[[ TODO this is debugging...
 TouchTrigger.draw=|:,client|do
 	matpush()
-	mattrans(self.pos.x, self.pos.y, self.pos.z - .45)	-- cuz its at .5 already?
-	matscale(self.size:unpack())
+	mattrans(self.stageBBox.min:unpack())
+	matscale((self.stageBBox.max - self.stageBBox.min):unpack())
 	drawvoxel(
 		(2 << 10)			-- mesh #2 = quad
 		| 18,				-- 8x8 tile (18,0) = 16x16 tile (9,0)

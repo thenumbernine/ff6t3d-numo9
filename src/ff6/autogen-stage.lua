@@ -737,4 +737,9 @@ AutogenStage.canWanderOnto = |:, e, x, y, z|do
 	return not self:hasBlockingEntAtStandPos(e, x, y, z)
 end
 
+-- AutogenStage leaves positions as-is
+AutogenStage._2Dto3D_xy = |:, ...| ...
+AutogenStage._2Dto3D_z = |:, ...| ...
+AutogenStage._2Dto3D = |:, ...| ...
+
 return AutogenStage

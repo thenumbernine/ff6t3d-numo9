@@ -14,6 +14,7 @@ local getAspectRatio = require 'numo9.screen'.getAspectRatio
 local threads = require 'util'.threads
 local fork = require 'util'.fork
 local Window = require 'window'
+local Stages = require 'stages'
 
 
 
@@ -343,10 +344,9 @@ draw=|connID, ...|do
 	client:render()
 end
 
-local stages = require 'stages'.stages
-
 -- FC API:
 update=||do
+	local stages = Stages.stages
 	for _,stage in pairs(stages) do
 		local ents = stage.ents
 		for _,ent in ipairs(ents) do

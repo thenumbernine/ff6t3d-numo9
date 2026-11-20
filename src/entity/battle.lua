@@ -1206,6 +1206,9 @@ BattleEnt.canUseSpell = |:, spell| do
 	return true
 end
 
+-- welp don't run touch-resolution concurrently...
+local touchResolve = table()
+
 BattleEnt.update = |:| do
 	BattleEnt.super.update(self)
 
@@ -1307,6 +1310,9 @@ because if you set the characters there then they move out of place...
 			self.followFirst = 0
 			self.followLast = 0
 			local stage = self.stage
+			-- TODO cleari to clear integers might be faster...
+			touchResolve:clear()
+			-- TODO sort resolve by distance so you touch the closest tile triggr first
 			for _,e in ipairs(stage.ents) do
 				if not e.removeMe
 				and e.touch
@@ -1322,32 +1328,42 @@ because if you set the characters there then they move out of place...
 						)
 					)
 				)
+				and self.stageBBox:touches(e.stageBBox)
 				then
-					-- what if one touch  moves us?  then we need to keep rechecking...
-					-- (needed or a touch-trigger to change-level will soft-lock)
-					local sx, sy, sz = self.standPos.x, self.standPos.y, self.standPos.z
-					-- TODO .pos or .standPos ?
-					local exmin = math.floor(e.pos.x)
-					local eymin = math.floor(e.pos.y)
-					local ezmin = math.floor(e.pos.z) - 1	-- minus one because that's where standPos is I guess? idk
-					local exmax = exmin + e.size.x - 1
-					local eymax = eymin + e.size.y - 1
-					local ezmax = ezmin + e.size.z - 1
-					if exmin <= sx and sx <= exmax
-					and eymin <= sy and sy <= eymax
-					and ezmin <= sz and sz <= ezmax
-					then
-						e:touch(self)
-						-- if we changed stage then stop checking touches
-						if self.stage ~= stage then return end
-
-						-- if we changed battle then stop checking touches
-						-- FIXME this doesn't help in the battle teleport problem
-						if self.battle then return end
+					local dist = self.pos:distL1(e.pos)
+					for i=1,#touchResolve do
+						local f = touchResolve[i]
+						local fdist = self.pos:distL1(f.pos)
+						if dist < fdist then
+							touchResolve:insert(i, e)
+							goto done
+						end
 					end
+					touchResolve:insert(e)
+::done::
+				end
+			end
+
+			for _,e in ipairs(touchResolve) do
+				-- what if one touch  moves us?  then we need to keep rechecking...
+				-- (needed or a touch-trigger to change-level will soft-lock)
+				e:touch(self)
+
+				-- if we changed stage then stop checking touches
+				if self.stage ~= stage then break end
+
+				-- if we changed battle then stop checking touches
+				-- FIXME this doesn't help in the battle teleport problem
+				if self.battle then break end
+
+				if self.touch then
+					self:touch(e)
+					if self.stage ~= stage then break end
+					if self.battle then break end
 				end
 			end
 		end
+
 		-- this goes slow so
 		-- for now I'll only do it with the leader
 		if self.army.leader == self
@@ -1356,6 +1372,8 @@ because if you set the characters there then they move out of place...
 			self:checkForBattleByProximity()
 		end
 	end
+
+	self:updateStageBBox()
 end
 
 BattleEnt.checkForBattleByProximity=|:, searchRadius|do

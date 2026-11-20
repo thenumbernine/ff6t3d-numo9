@@ -602,12 +602,14 @@ Client.update = |:|do
 	else
 		if self:btnp'a' then
 			ent.seq = nil
-			local standPos = ent.standPos + dirForIndex![ent.dirIndex]
-			local entsAtPos = stage:entsAtStandPos(standPos:unpack())
-			for _,o in ipairs(entsAtPos) do
+			local dir = dirForIndex![ent.dirIndex]
+			for _,o in ipairs(stage.ents) do
 				if not o.removeMe
 				and not o.scriptDeleted
 				and not o.hidden
+				and o.standPos.x == ent.standPos.x + dir.x
+				and o.standPos.y == ent.standPos.y + dir.y
+				and o.standPos.z == ent.standPos.z + dir.z
 				-- army-hidden means 'hide army from menu'
 				-- but its characters right now are the unused ones, who should still be visible on world map
 				-- does that mean you can still talk to them?
@@ -770,6 +772,7 @@ Client.update = |:|do
 			ioldX, ioldY, ioldZ = inewX, inewY, inewZ
 		end
 		ent.standPos:set(inewX, inewY, inewStandZ)
+		ent:updateStageBBox()
 		-- TODO this:?
 		ent.onground = false
 	end

@@ -1,5 +1,6 @@
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
+local box3 = require 'vec.box3'
 local Stage = require 'stage'
 local anims = require 'anims'
 local items = require 'items'
@@ -125,14 +126,15 @@ return |stageArgs|do
 			local convertPosAndSize=|soPos, soSize|do
 				local pos2D = vec3(soPos)
 				local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
-				-- TODO if there's piecewise mappings then this won't transform very well...
 				local size3D
 				if soSize then
+					-- TODO if there's piecewise mappings then size won't transform very well...
 					local size2D = vec3(soSize)
 					local posmax2D = pos2D + size2D - 1
 					local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
 					size3D = posmax3D - pos3D + 1
 				end
+--print('convertPosAndSize', pos3D, size3D)
 				return pos3D, size3D
 			end
 
@@ -226,6 +228,8 @@ return |stageArgs|do
 						-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
 						-- this means z will be 0 instead of -1 for tilemaps
 						so.pos, so.size = convertPosAndSize(so.pos, so.size)
+						so.bbox = box3(vec3(), so.size)
+						so.size = nil
 
 						-- if there's a touch-trigger then there has to be a script for it
 						local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
@@ -235,6 +239,8 @@ return |stageArgs|do
 					end
 				elseif cl == 'Door' then
 					so.pos, so.size = convertPosAndSize(so.pos, so.size)
+					so.bbox = box3(vec3(), so.size)
+					so.size = nil
 
 					-- notice doorInfo.pos is not flipped (i.e. in original game coords) so setMap() can flip it
 					local doorInfo = so.doorInfo
