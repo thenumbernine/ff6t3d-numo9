@@ -55,7 +55,7 @@ return |stageArgs|do
 				-- hmmm how to always map directly down to surface of voxelmap?
 				-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
 				-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
-				stageArg._2Dto3D_xyofs:set(-7, 0)--, -9) ... using -9 doesnt work
+				stageArg._2Dto3D_xyofs:set(-6, 9) -- 0)--, -9) ... using -9 doesnt work
 			elseif mapIndex == 19
 			or mapIndex == 20
 			or mapIndex == 30
@@ -82,7 +82,7 @@ return |stageArgs|do
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
 				-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
-				stageArg._2Dto3D_xyofs:set(-16, 10)
+				stageArg._2Dto3D_xyofs:set(-16, -10) -- 0)-- 10)
 			--]]
 			end
 		end
@@ -115,12 +115,21 @@ return |stageArgs|do
 				stage.doRandomBattleIndex = AutogenStage.doRandomBattleIndex
 				stage.doRandomBattle = AutogenStage.doRandomBattle
 				stage.onClientStep = AutogenStage.onClientStep
+				-- hmm should I 2dto3d this as well?
 				stage.blocksMovement = AutogenStage.blocksMovement
 				stage.getTile = AutogenStage.getTile
 				stage.setTile = AutogenStage.setTile	-- setting tile will also set props, and those determine passability for now, so do this for now
 				stage.getTilePropsForTile55 = AutogenStage.getTilePropsForTile55
-				stage.getTileProps = AutogenStage.getTileProps
-				stage.canWanderOnto = AutogenStage.canWanderOnto
+				-- if we are querying blocked-ness or not then we want to offset
+				-- TODO is there any other time we call getTileProps?
+				stage.getTileProps = |:, layer, x, y|do
+					x, y, z = self:_2Dto3D(x, y, z)
+					return AutogenStage.getTileProps(self, layer, x, y)
+				end
+				stage.canWanderOnto = |:, e, x, y, z|do
+					x, y, z = self:_2Dto3D(x, y, z)
+					return AutogenStage.canWanderOnto(self, e, x, y, z)
+				end
 			end
 
 			local convertPosAndSize=|soPos, soSize|do

@@ -1211,6 +1211,8 @@ end
 
 -- used here and in the autogen levels onClientStep
 Stage.entStepShouldBattle = |:, leader, rateModifier|do
+	if (leader.vehicle or leader.eventVehicle) == 'airship' then return end
+
 	local army = leader.army
 	if not army then
 		return print('!!! DANGER !!! Stages.entStepShouldBattle leader lost army !!!\n'..traceback())

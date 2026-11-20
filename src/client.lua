@@ -604,6 +604,7 @@ Client.update = |:|do
 			ent.seq = nil
 			local dir = dirForIndex![ent.dirIndex]
 			for _,o in ipairs(stage.ents) do
+-- some objs like floating text don't have standPos
 if not o.standPos then
 	print('got a bad standPos on:')
 	print('index', _)
