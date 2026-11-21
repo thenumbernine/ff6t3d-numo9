@@ -47,7 +47,6 @@ return |stageArgs|do
 				stageArg.drawBackground = Stage.drawBackground_sky
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
-			-- [[
 			elseif mapIndex == 18 then
 				-- Narshe Intro Cliff
 				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff']
@@ -60,10 +59,10 @@ return |stageArgs|do
 				-- hmmm how to always map directly down to surface of voxelmap?
 				-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
 				-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
-				stageArg._2Dto3D_xyofs:set(-6, 9) -- 0)--, -9) ... using -9 doesnt work
-			elseif mapIndex == 19
-			or mapIndex == 20
-			or mapIndex == 30
+				stageArg._2Dto3D_xyofs:set(-6, -9)
+			elseif mapIndex == 19	-- Narshe Intro
+			or mapIndex == 20		-- Narshe WoB
+			or mapIndex == 32		-- Narshe WoR
 			then
 				-- Narshe
 				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe']
@@ -74,9 +73,9 @@ return |stageArgs|do
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
 				-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
-			elseif mapIndex == 21
-			or mapIndex == 33
-			or mapIndex == 39
+			elseif mapIndex == 39		-- Intro
+			or mapIndex == 21			-- WoB
+			or mapIndex == 33			-- WoR
 			then
 				-- Narshe North
 				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe 2']
@@ -88,6 +87,29 @@ return |stageArgs|do
 				stageArg.useSunlight = true
 				-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
 				stageArg._2Dto3D_xyofs:set(-16, -10)
+			-- [[
+			elseif mapIndex == 41	-- Intro
+			or mapIndex == 43		-- WoB
+			or mapIndex == 36		-- WoR
+			then
+				-- Narshe North Cave
+				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
+				stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
+				stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
+				stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+				stageArg.drawBackground = Stage.drawBackground_black
+				stageArg.makeAutogenTilemaps = false
+				stageArg.useSunlight = false
+				stageArg.useTorch = true
+				-- minecart crossroads:
+				-- stage 41: orig (38,20) -> yflip (38,43) -> 3d (11, 19, 0)
+				-- stage 43 & 36: orig (108,45) -> yflip (108,18) -> 3d (11, 19, 0)
+				-- (for dif stages it has dif coords...)
+				if mapIndex == 41 then
+					stageArg._2Dto3D_xyofs:set(-17, -24)
+				else
+					stageArg._2Dto3D_xyofs:set(-97, 1)
+				end
 			--]]
 			end
 		end
