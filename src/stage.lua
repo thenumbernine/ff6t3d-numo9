@@ -1207,6 +1207,31 @@ Stage.draw = |:|do
 	poke(ramaddr'paletteBlobIndex', self.palette)
 	voxelmap(self.voxelmapIndex, self.sheet, self.paletteOffset)
 	poke(ramaddr'paletteBlobIndex', 0)
+
+	-- [[ debugging mixing stages...
+	if self.aux then
+		local sx,sy = table.unpack(aux.size)
+		for v=0,sy-1 do
+			for u=0,sx-1 do
+				local x,y,z = self:_2Dto3D(u,v,0)
+				for _,zAndLayers in ipairs(aux.zAndLayers) do
+					local layerIndex = zAndLayers.layer
+					local layer = aux.layers[layerIndex]
+					local ti = tget(layer.tilemap, layer.tilemapOfsX + u, layer.tilemapOfsY + v)
+					matpush()
+					mattrans(x, y, z+1.5)
+					spr(
+						(ti & 0x3ff) | (aux.zAndLayers),
+						0,0,
+						2,2,
+						0,
+						1/16,1/16
+					)
+				end
+			end
+		end
+	end
+	--]]
 end
 
 -- used here and in the autogen levels onClientStep
@@ -1238,6 +1263,7 @@ end
 
 -- offset xy for initialization, and then lookup z
 -- used for initializing objs & map transitions
+-- TODO if I ever do override _2Dto3D and use separate partitions instead of a single translation, I should replace all this with instead a _3Dto2D inverse-function
 Stage._2Dto3D_xyofs = vec2(0,0)
 Stage._2Dto3D_xy = |:, x, y, z|do
 	x += self._2Dto3D_xyofs.x

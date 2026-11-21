@@ -115,20 +115,20 @@ return |stageArgs|do
 				stage.doRandomBattleIndex = AutogenStage.doRandomBattleIndex
 				stage.doRandomBattle = AutogenStage.doRandomBattle
 				stage.onClientStep = AutogenStage.onClientStep
-				-- hmm should I 2dto3d this as well?
-				stage.blocksMovement = AutogenStage.blocksMovement
 				stage.getTile = AutogenStage.getTile
 				stage.setTile = AutogenStage.setTile	-- setting tile will also set props, and those determine passability for now, so do this for now
 				stage.getTilePropsForTile55 = AutogenStage.getTilePropsForTile55
+				-- this calls getTileProps, which will transform coords
+				stage.blocksMovement = AutogenStage.blocksMovement
+				-- input is object x,y,z
+				-- calls 'canStand' and 'getTileProps' so no need to permute its coords
+				stage.canWanderOnto = AutogenStage.canWanderOnto
+				-- input is object x,y,z
 				-- if we are querying blocked-ness or not then we want to offset
 				-- TODO is there any other time we call getTileProps?
 				stage.getTileProps = |:, layer, x, y|do
 					x, y, z = self:_2Dto3D(x, y, z)
 					return AutogenStage.getTileProps(self, layer, x, y)
-				end
-				stage.canWanderOnto = |:, e, x, y, z|do
-					x, y, z = self:_2Dto3D(x, y, z)
-					return AutogenStage.canWanderOnto(self, e, x, y, z)
 				end
 			end
 
