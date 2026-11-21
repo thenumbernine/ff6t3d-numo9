@@ -15,6 +15,7 @@ local threads = require 'util'.threads
 local fork = require 'util'.fork
 local Window = require 'window'
 local Stages = require 'stages'
+local defs = require 'defs'
 
 
 
@@ -82,7 +83,7 @@ onconnect=|connID|do
 
 	-- TODO requires restart ...
 	-- TODO just rebuild src/stages' src/ff6/stageargs
-	require 'defs'.mixingIn3DStages = false
+	defs.mixingIn3DStages = false
 	require 'stages'.buildStageArgs()
 
 	-- don't do cutscenes until you 'start game' or 'load game' from the menu
@@ -120,7 +121,7 @@ onconnect=|connID|do
 
 						-- TODO requires restart ...
 						-- TODO just rebuild src/stages' src/ff6/stageargs
-						require 'defs'.mixingIn3DStages = true
+						defs.mixingIn3DStages = true
 						require 'stages'.buildStageArgs()
 
 						-- global

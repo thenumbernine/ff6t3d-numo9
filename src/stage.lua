@@ -1203,32 +1203,63 @@ Stage.drawBackground_sky = |client, screenWidth, screenHeight| do
 	)
 end
 
-Stage.draw = |:|do
+Stage.draw = |:, client|do
 	poke(ramaddr'paletteBlobIndex', self.palette)
 	voxelmap(self.voxelmapIndex, self.sheet, self.paletteOffset)
 	poke(ramaddr'paletteBlobIndex', 0)
 
 	-- [[ debugging mixing stages...
-	if self.aux then
-		local sx,sy = table.unpack(aux.size)
-		for v=0,sy-1 do
-			for u=0,sx-1 do
-				local x,y,z = self:_2Dto3D(u,v,0)
-				for _,zAndLayers in ipairs(aux.zAndLayers) do
-					local layerIndex = zAndLayers.layer
-					local layer = aux.layers[layerIndex]
-					local ti = tget(layer.tilemap, layer.tilemapOfsX + u, layer.tilemapOfsY + v)
-					matpush()
-					mattrans(x, y, z+1.5)
-					spr(
-						(ti & 0x3ff) | (aux.zAndLayers),
-						0,0,
-						2,2,
-						0,
-						1/16,1/16
-					)
+	local aux = self.aux
+	if debugDraw2D3D then
+		if not aux then
+			print"!!! no aux, can't debug-draw 2D<->3D info"
+		else
+			flushHD2D()
+			poke(ramaddr'HD2DFlags', 0)
+			blend(1)	-- avg
+			poke(ramaddr'cullFace', 0)
+			--poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName.map_dynamic)
+			poke(ramaddr'paletteBlobIndex', self.autogenPalette or paletteBlobIndexForName.map_dynamic)
+			local sx,sy = self.autogenSize:unpack()
+			local r = debugDraw2D3DRadius or 3
+			local cx3d = math.floor(client.view.center.x)
+			local cy3d = math.floor(client.view.center.y)
+			local cx, cy = self:_3Dto2D(cx3d, cy3d, 0)
+			for v=math.clamp(cy-r,0,sy-1),math.clamp(cy+r,0,sy-1) do
+				for u=math.clamp(cx-r,0,sx-1),math.clamp(cx+r,0,sx-1) do
+					local x,y,z = self:_2Dto3D(u,v,0)
+					for _,zAndLayer in ipairs(aux.zAndLayers) do
+						local layerIndex = zAndLayer.layer
+						local layer = aux.layers[layerIndex]
+						if layer then
+							local sheetBlobIndexOffsets = zAndLayer.sheetBlobIndexOffsets
+							local sheetIndex = sheetBlobIndexOffsets[1] + sheetBlobIndexForName['generated map sheet worldmap_0']
+							local ti = tget(layer.tilemap, layer.tilemapOfsX + u, layer.tilemapOfsY + sy-1 - v)
+--print('tilemap', layer.tilemap, 'u', u, 'v', v, 'ti', ('%04x'):format(ti))
+							matpush()
+							mattrans(
+								x, -- - layer.pos[1],
+								y+1, -- - layer.pos[2],
+								z+.1
+							)
+							matscale(1/16, -1/16, 1/16)
+							spr(
+								(ti & 0x3ff) | (sheetIndex << 10),	-- spriteIndex
+								0,0,								-- screenX, screenY
+								2,2,								-- tilesWide, tilesHigh
+								nil,								-- orientation2D
+								nil, nil,							-- scaleX, scaleY
+								self.autogenPaletteOffset or 0		-- paletteOffset
+							)
+							matpop()
+						end
+					end
 				end
 			end
+			poke(ramaddr'paletteBlobIndex', 0)
+			poke(ramaddr'cullFace', useCullFace)
+			blend(-1)
+			poke(ramaddr'HD2DFlags', HD2DFlags)
 		end
 	end
 	--]]
@@ -1297,5 +1328,13 @@ Stage._2Dto3D_z = |:, x, y, z0|do
 end
 
 Stage._2Dto3D = |:, ...| self:_2Dto3D_z(self:_2Dto3D_xy(...))
+
+-- this is going to make assumptions
+-- first that it is for pos, and therefore z=0 (instead of standPos z=-1)
+Stage._3Dto2D = |:,x,y,z|do
+	x -= self._2Dto3D_xyofs.x
+	y -= self._2Dto3D_xyofs.y
+	return x, y, 0
+end
 
 return Stage

@@ -35,11 +35,16 @@ TouchTrigger.touch = |:,who|do
 end
 
 TouchTrigger.draw = ||do end
---[[ TODO this is debugging...
-TouchTrigger.draw=|:,client|do
+
+-- assign this to TouchTrigger.draw to reveal them...
+TouchTrigger.debugDraw=|:,client|do
 	matpush()
 	mattrans(self.stageBBox.min:unpack())
-	matscale((self.stageBBox.max - self.stageBBox.min):unpack())
+	matscale(
+		self.stageBBox.max.x - self.stageBBox.min.x,
+		self.stageBBox.max.y - self.stageBBox.min.y,
+		self.stageBBox.max.z - self.stageBBox.min.z
+	)
 	drawvoxel(
 		(2 << 10)			-- mesh #2 = quad
 		| 18,				-- 8x8 tile (18,0) = 16x16 tile (9,0)
@@ -47,6 +52,5 @@ TouchTrigger.draw=|:,client|do
 	)
 	matpop()
 end
---]]
 
 return TouchTrigger

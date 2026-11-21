@@ -30,6 +30,11 @@ return |stageArgs|do
 		stageArg.makeAutogenTilemaps = true
 		stageArg.drawBackground = Stage.drawBackground_black
 
+		-- such a mess
+		local autogenPalette = stageArg.palette
+		local autogenPaletteOffset = stageArg.paletteOffset
+		local autogenSize = vec2(stageArg.size)
+
 		stageArg._2Dto3D_xyofs = vec2()
 		if require 'defs'.mixingIn3DStages then	-- flag for using vanilla or not
 			-- try out our voxelmap world
@@ -82,7 +87,7 @@ return |stageArgs|do
 				stageArg.makeAutogenTilemaps = false
 				stageArg.useSunlight = true
 				-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
-				stageArg._2Dto3D_xyofs:set(-16, -10) -- 0)-- 10)
+				stageArg._2Dto3D_xyofs:set(-16, -10)
 			--]]
 			end
 		end
@@ -130,6 +135,11 @@ return |stageArgs|do
 					x, y, z = self:_2Dto3D(x, y, z)
 					return AutogenStage.getTileProps(self, layer, x, y)
 				end
+
+				-- for debugDraw2D3D
+				stage.autogenPalette = autogenPalette
+				stage.autogenPaletteOffset = autogenPaletteOffset
+				stage.autogenSize = autogenSize
 			end
 
 			local convertPosAndSize=|soPos, soSize|do

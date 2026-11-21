@@ -10,6 +10,7 @@ local skills = require 'skills'
 local anims = require 'anims'
 local BattleEnt = require 'entity.battle'
 local Army = require 'army'
+local defs = require 'defs'
 
 -- gameState variables, maybe put them in gameState?
 local battleFlagSize = 37
@@ -347,12 +348,18 @@ fieldstack:remove()
 
 		-- TODO offset for save file #
 		local addr = persistBlobAddr
-
 		local saveVer = peekw(addr)
-		local fields = assert.index(fieldsForVersion, saveVer, "can't load that version")
+		local fields = assert.index(
+			fieldsForVersion,
+			saveVer & 0x7fff,
+			"can't load that version"
+		)
 --print(tstamp(), 'readfields() begin')
 		local o = readfields(fields, addr)
 --print(tstamp(), 'readfields() end')
+
+		defs.mixingIn3DStages = 0 ~= 0x8000 & o.version
+		require 'stages'.buildStageArgs()
 
 		-- truncate before debug-serialization
 		-- don't remove so we dont screw up indexing for armies
@@ -712,7 +719,10 @@ assert.eq(self.armies[i], army)
 		local gameState = require 'ff6.gamestate'	-- hmm ... this and multiplayer?
 		local eventEnv = require 'ff6.event-env'
 
-		pushword(currentSaveVer, 'version')
+		pushword(
+			currentSaveVer | (defs.mixingIn3DStages and 0x8000 or 0),
+			'version'
+		)
 
 		-- then save units
 		local allEnts = self.ents

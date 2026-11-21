@@ -850,20 +850,21 @@ end
 -- object-cmds
 objSetPos = |objIndex, x, y|do
 --print('objSetPos', objIndex, x, y)
-	if not gameState.client.stage then
+	local stage = gameState.client.stage
+	if not stage then
 		print("!!! WARNING !!! objSetPos can't y-flip without a stage")
 	else
-		y = gameState.client.stage.size.y - 1 - y
+		y = (stage.autogenSize or stage.size).y - 1 - y
 	end
 	local obj = getObj(objIndex)
 	if not obj then return end
 
-	obj:setStandPos(gameState.client.stage:_2Dto3D(x, y, -1))
+	obj:setStandPos(stage:_2Dto3D(x, y, -1))
 
 	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
-				e:setStandPos(gameState.client.stage:_2Dto3D(x, y, -1))
+				e:setStandPos(stage:_2Dto3D(x, y, -1))
 			end
 		end
 	end

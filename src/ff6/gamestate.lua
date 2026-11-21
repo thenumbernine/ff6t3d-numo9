@@ -1450,7 +1450,9 @@ end
 	-- note there is a separate move-party-to-map command...
 	local yFlippedDestStandPos = vec3(newStage:_2Dto3D(
 		destPos.x,
-		newStage.size.y-1-destPos.y,
+		-- if it's a 3D mixin stage then y-flip by the autogenSize (i.e. the 2D stage's size)
+		-- if that's not there then this is a 2D staeg, and y-flip by its size
+		(newStage.autogenSize or newStage.size).y-1-destPos.y,
 		-1
 	))
 
