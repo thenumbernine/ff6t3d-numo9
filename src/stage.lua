@@ -1180,16 +1180,17 @@ Stage.drawBackground_black = |client, screenWidth, screenHeight| do
 end
 Stage.drawBackground_narsheIntro = |client, screenWidth, screenHeight| do
 	--cls(colors.black)
-	local vehiclePalette = paletteBlobIndexForName!['Narshe Cliff Background']
-	local pushPal = peek(ramaddr'paletteBlobIndex', vehiclePalette)
-	poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName!['Narshe Cliff Background'])
+	local pushPal = peek(ramaddr'paletteBlobIndex')
+	--poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName!['Narshe Cliff Background 2'])
+	poke(ramaddr'paletteBlobIndex', 48)
 	spr(
 		sheetBlobIndexForName!['Narshe Cliff Background'] << 10,
 		0, -4,		-- x, y
 		32, 32,		-- w, h
 		0,
 		screenWidth / 256,			-- scaleX
-		screenHeight / 256 * 1.25	-- scaleY
+		screenHeight / 256 * 1.25,	-- scaleY
+		128			-- paletteOffset
 	)
 	poke(ramaddr'paletteBlobIndex', pushPal)
 end
