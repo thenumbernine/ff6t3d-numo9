@@ -138,7 +138,19 @@ showFrame=|frameIndex|do
 
 		-- also add a light or something?
 		-- but only if it's not daytime?
-		if not client.useSunlight then
+
+		-- welp this became ugly...
+		local clientEnt = client.army.currentEnt
+			or client.army.leader
+		local stage = clientEnt and clientEnt.stage
+			or client.stage
+			or (scene and scene.stage)	-- should I use scene.stage?
+		local useSunlight = true
+		if stage then
+			useSunlight = stage.useSunlight
+		end
+
+		if not stage.useSunlight then
 			Lights.makePointLight(x, y, z - 3)
 		end
 

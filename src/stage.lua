@@ -35,6 +35,8 @@ local blockTypes = {
 
 local Stage = class()
 
+Stage.useSunlight = true
+
 Stage.init = |:, args|do
 	args = args or {}
 	self.index = args!.index 	-- stage index, used for saving
@@ -67,6 +69,7 @@ Stage.init = |:, args|do
 
 	-- copy these so client can get them in its :refreshStage()
 	self.useSunlight = args.useSunlight
+	self.useTorch = args.useTorch
 	self.drawBackground = args.drawBackground
 	self.voxelmapCullSideFlags = args.voxelmapCullSideFlags
 end
@@ -1181,8 +1184,7 @@ end
 Stage.drawBackground_narsheIntro = |client, screenWidth, screenHeight| do
 	--cls(colors.black)
 	local pushPal = peek(ramaddr'paletteBlobIndex')
-	--poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName!['Narshe Cliff Background 2'])
-	poke(ramaddr'paletteBlobIndex', 48)
+	poke(ramaddr'paletteBlobIndex', 48)	-- autogen map #19's palette
 	spr(
 		sheetBlobIndexForName!['Narshe Cliff Background'] << 10,
 		0, -4,		-- x, y
@@ -1190,7 +1192,7 @@ Stage.drawBackground_narsheIntro = |client, screenWidth, screenHeight| do
 		0,
 		screenWidth / 256,			-- scaleX
 		screenHeight / 256 * 1.25,	-- scaleY
-		128			-- paletteOffset
+		128							-- paletteOffset = autogen map #19's paletteOffset
 	)
 	poke(ramaddr'paletteBlobIndex', pushPal)
 end

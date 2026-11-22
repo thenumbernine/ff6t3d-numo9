@@ -40,6 +40,7 @@ end
 scene_3.start = |:| do
 	local loadStage = require 'stages'.loadStage
 	self.stage = loadStage(stageIndexForName!["World of Balance Cube Side 1"])
+	self.stage.useSunlight = true
 
 	-- daytime lighting
 	pokef(ramaddr'lightAmbientColor', .6)
@@ -52,7 +53,6 @@ end
 scene_3.startClient = |:, client, loaded|do
 	client.canTurnCamera = true
 	client.canControlLeader = true
-	client.useSunlight = true
 
 	client.view.angle = 270
 	client.view.destAngle = 270

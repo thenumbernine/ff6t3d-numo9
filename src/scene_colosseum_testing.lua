@@ -103,10 +103,14 @@ scene.start = |:| do
 		pokef(ramaddr'lightAmbientColor', .6)
 		pokef(ramaddr'lightAmbientColor'+4, .5)
 		pokef(ramaddr'lightAmbientColor'+8, .4)
+		self.stage.useSunlight = true
 	else
 		pokef(ramaddr'lightAmbientColor', .4)
 		pokef(ramaddr'lightAmbientColor'+4, .3)
 		pokef(ramaddr'lightAmbientColor'+8, .2)
+		self.stage.useSunlight = false
+		--self.stage.useTorch = 1	-- point light around client
+		self.stage.useTorch = 2	-- spot light on client
 	end
 
 	self.enterCanStands = self.stage.canStands:filteri(|v| v.y < 32)
@@ -222,15 +226,6 @@ scene.startClient = |:, client, loaded| do
 
 	client.canTurnCamera = true
 	client.canControlLeader = true
-
-	-- maybe this should be stageArgs:startClient?
-	-- maybe scene should turn into stageArgs, or stageArgs turn into sceneArgs?
-	client.useSunlight = self.isDay
-	--client.useSunlight = stageArgs[stageIndexForName!["Narshe"]].useSunlight
-	if not self.isDay then
-		--client.useTorch = 1	-- point light around client
-		client.useTorch = 2	-- spot light on client
-	end
 
 	-- new game?
 	if not loaded then

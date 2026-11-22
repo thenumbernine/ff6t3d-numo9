@@ -858,17 +858,14 @@ local paletteBlobNameForIndex = {
 	'Battle Animations #7',
 	'Battle Animations #8',		-- 11
 
-	'World of Balance',			-- 12 - NO LONGER NEEDED.  this is same as 'generated world'
-	'World of Ruin',			-- 13 - NO LONGER NEEDED.  this is same as 'generated world' with offset==0x80)
+	'TODO REMOVEME',			-- 12 - NO LONGER NEEDED
+	'TODO REMOVEME',			-- 13 - NO LONGER NEEDED
 
-	'Narshe Cliff Background',	-- 14 - the old Vehicle palette ... still used by Narshe Cliff Background, I switched because vehicle palette is really just 16-color character palette 7 and 11 (0-based)
+	'TODO REMOVEME',			-- 14 - NO LONGER NEEDED
 
 	'Narshe Indoors',			-- 15 .. goes with sheet "Narshe Indoors" used in voxelmaps 13-23
 
-	-- ... wait how did I mix up these names?
-	-- This one has 8x16 colors whereas #14 "Narshe Cliff Background" has just 2x16.
-	-- This one is identical to stage/19.lua, which is palette #48 / offset 0x80 's 0x80 colors.
-	'Narshe Cliff Background 2',	-- 16
+	'TODO REMOVEME',			-- 16 - NO LONGER NEEDED.
 
 	'Narshe Mines',				-- 17 .. sheet "Narshe Mines"
 	'Narshe Animations',		-- 18 .. sheet "Narshe Animations": narshe town steam, gears, windmill

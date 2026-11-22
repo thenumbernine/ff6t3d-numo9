@@ -1,5 +1,6 @@
 local Lights = require 'numo9.lights'
 local getScreenSize = require 'numo9.screen'.getScreenSize
+local defs = require 'defs'
 local ClientAbs = require 'clientabs'
 local View = require 'view'
 local Threads = require 'ext.threads'
@@ -913,12 +914,6 @@ Client.refreshStage = |:, stage|do
 	-- "stage:onClientLoad(client)" or something:
 	self.drawBackground = stage.drawBackground
 
-	-- lazy hack for now, if a client enters a stage then set its lighting stuff up
-	-- default to true? or only set if args has set?
-	if self.useSunlight == nil then
-		self.useSunlight =  true
-	end
-
 	-- or maybe set it to the stage and poke it every frame?
 	if stage.voxelmapCullSideFlags then
 		poke(ramaddr'voxelmapCullSideFlags', stage.voxelmapCullSideFlags)
@@ -969,8 +964,15 @@ Client.render = |:|do
 
 	Lights:beginFrame()
 
+	local useSunlight = true
+	local useTorch
+	if stage then
+		useSunlight = stage.useSunlight
+		useTorch = stage.useTorch
+	end
+
 	-- daytime?
-	if stage and self.useSunlight then
+	if useSunlight then
 		local vehicle = clientEnt and (clientEnt.vehicle or clientEnt.eventVehicle)
 		local inAirship = vehicle == 'airship'
 		if inAirship then
@@ -978,7 +980,7 @@ Client.render = |:|do
 				.5 * stage.size:len(), 	-- orthoSize
 				view.center 		-- stage.size
 			)
-		elseif require 'defs'.mixingIn3DStages then
+		elseif defs.mixingIn3DStages then
 			-- on whole stage
 			Lights:makeSunLight(
 				32, 		-- orthoSize
@@ -992,26 +994,26 @@ Client.render = |:|do
 			)
 		end
 	else
---[[ spotlight/torchlight on main client only
-	if self.useTorch == 2 then
-		Lights.makeSpotLight(
-			-- pos
-			clientEnt.pos.x - 2 * view.fwdx,
-			clientEnt.pos.y - 2 * view.fwdy,
-			clientEnt.pos.z + 1,
-			view.angle - 90,	-- yaw angle
-			-30,				-- pitch angle
-			60,					-- spotlight outer angle & frustum FOV angle
-			30					-- spotlight inner angle
-		)
-	elseif self.useTorch then
-		Lights.makePointLight(
-			-- pos
-			clientEnt.pos.x - view.fwdx,
-			clientEnt.pos.y - view.fwdy,
-			clientEnt.pos.z + 1
-		)
-	end
+-- [[ spotlight/torchlight on main client only
+		if useTorch == 2 then
+			Lights.makeSpotLight(
+				-- pos
+				clientEnt.pos.x - 2 * view.fwdx,
+				clientEnt.pos.y - 2 * view.fwdy,
+				clientEnt.pos.z + 1,
+				view.angle - 90,	-- yaw angle
+				-30,				-- pitch angle
+				60,					-- spotlight outer angle & frustum FOV angle
+				30					-- spotlight inner angle
+			)
+		elseif useTorch then
+			Lights.makePointLight(
+				-- pos
+				clientEnt.pos.x - view.fwdx,
+				clientEnt.pos.y - view.fwdy,
+				clientEnt.pos.z + 1
+			)
+		end
 --]]
 	end
 
@@ -1026,13 +1028,10 @@ Client.render = |:|do
 	if stage then
 		for _,ent in ipairs(stage.ents) do
 			ent:draw(self)
-		end
 
-		local ent = clientEnt
-		if ent then
-			-- [[ spotlight on any ent you have
-			if not self.useSunlight then
-				if self.useTorch == 2 then
+			--[[ spotlight on any ent you have
+			if not useSunlight then
+				if useTorch == 2 then
 					Lights.makeSpotLight(
 						-- pos
 						ent.pos.x - 2 * view.fwdx,
@@ -1043,7 +1042,7 @@ Client.render = |:|do
 						60,					-- spotlight outer angle & frustum FOV angle
 						20					-- spotlight inner angle
 					)
-				elseif not self.useTorch then
+				elseif not useTorch then
 					-- nothing
 				else -- 1 or non-nil
 					-- [=[ cube sides

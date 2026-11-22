@@ -54,7 +54,7 @@ return |stageArgs|do
 				-- WoB
 				stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
 				stageArg.sheet = sheetBlobIndexForName!['World of Balance']
-				stageArg.palette = paletteBlobIndexForName!['World of Balance']
+				stageArg.palette = paletteBlobIndexForName!['generated world']
 				stageArg.paletteOffset = 0
 				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
 				stageArg.makeAutogenTilemaps = false
@@ -84,7 +84,8 @@ return |stageArgs|do
 				stageArg.paletteOffset = 0
 				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
 				stageArg.makeAutogenTilemaps = false
-				setIsDay(mapIndex ~= 19)
+				--setIsDay(mapIndex ~= 19)	-- intro is night?
+				setIsDay(true)
 				-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
 			elseif mapIndex == 39		-- Intro
 			or mapIndex == 21			-- WoB
@@ -97,10 +98,10 @@ return |stageArgs|do
 				stageArg.paletteOffset = 0
 				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
 				stageArg.makeAutogenTilemaps = false
+				--setIsDay(mapIndex ~= 39)	-- intro is night?
 				setIsDay(true)
 				-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
 				stageArg._2Dto3D_xyofs:set(-16, -10)
-			-- [[
 			elseif mapIndex == 41	-- Intro
 			or mapIndex == 43		-- WoB
 			or mapIndex == 36		-- WoR
@@ -118,10 +119,19 @@ return |stageArgs|do
 				-- stage 43 & 36: orig (108,45) -> yflip (108,18) -> 3d (11, 19, 0)
 				-- (for dif stages it has dif coords...)
 				if mapIndex == 41 then
-					stageArg._2Dto3D_xyofs:set(-17, -24)
+					stageArg._2Dto3D_xyofs:set(-17-10, -24)
 				else
 					stageArg._2Dto3D_xyofs:set(-97, 1)
 				end
+			--[[
+			elseif mapIndex == 42	-- Intro (dest is 86,28) y-flipped (86,35)
+			-- TODO this is a same-map door ...
+			-- so in vanilla game this goes from one section of 43 to another section of 43 ...
+			-- in voxelmap there's no transition at all ... its one stage ...
+			or mapIndex == 43		-- WoB (dest is 73,60) y-flipped (73,3)
+			-- ... same
+			or mapIndex == 36		-- ... same
+			then
 			--]]
 			end
 		end
