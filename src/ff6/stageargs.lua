@@ -102,6 +102,14 @@ return |stageArgs|do
 				setIsDay(true)
 				-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
 				stageArg._2Dto3D_xyofs:set(-16, -10)
+			--[[
+			map 41:
+				x<24 and y<36 -> narshe (intro?) west caves
+				x<48 and y<37 -> narshe intro north caves
+				x<32 -> narshe intro around the corner
+				x<72 and y<28 -> narshe intro northwest caves
+				... there's 9 total...
+			--]]
 			elseif mapIndex == 41	-- Intro
 			or mapIndex == 43		-- WoB
 			or mapIndex == 36		-- WoR
