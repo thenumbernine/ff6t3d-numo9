@@ -93,37 +93,64 @@ local dataBlobNameForIndex = {
 }
 local dataBlobIndexForName = table.map(dataBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
+--[[
+mesh vertex are from ([-32768, 32767] + 1/2) / 256.
+on load vertexes are scaled up by 256
+voxels use unit meshes within [-16384,16384] mapped to [-1/2, 1/2]
+such that in .obj files, -64 maps to mesh coord -16384 maps to voxel coord -1/2
+	and 64 maps to mesh coord 16384 maps to voxel coord 1/2
+mesh texcoords are float [0,1] from ([-128, 127] + 1/2) / 256
+--]]
 local mesh3DNameForIndex = table{
 	[0] = 'cube',
-	'slope',	-- 1
-	'quad',		-- 2
-	'quad uv8',	-- 3
-	'cube with top',	-- 4
-	'slope with sides',	-- 5
-	'cube half high with top',	-- 6
-	'slope half high', -- 7
-	'solid bottom half, slope top half',	-- 8
-	'cube with top and xy edge clipped',	-- 9
-	'quad on x+ side',	-- 10
-	'barrel',			-- 11
-	'half-high wedge for rooftops',	-- 12
-	'well',	-- 13
-	'half-tile high stairs',	-- 14
-	'plus quad', 	-- 15
-	'cube without bottom',	-- 16		-- TODO not needed anymore now that I have voxelmap cull faces
-	'cube with top, mirrored',	-- 17 ... can't 3D orientations do this?
-	'cube mirrored',		-- 18
-	'quarter cube',			-- 19
-	'Narshe sloped chimney',	-- 20
-	'Thamasa square chimney',	-- 21
-	'corner 0,0,0,1',	-- 22
-	'corner 0,1,0,1',	-- 23
-	'corner 0,0,0,1 edgeflip',	-- 24
-	'corner 0,1,1,1',	-- 25
-	'Thamasa tombstone', 	-- 26
-	'offset plus quad',	-- 27, used for world single trees
-	'double plus quad',	-- 28 used for world double trees
-	'offset double plus quad',	-- 29 used for world forests
+	'slope',								-- 1 - slope from x-=z- to x+=z+, with 16x16 texcoords
+	'quad',									-- 2 - quad with 16x16 texcoords, y-flipped so in a RHS system with x-right y-up the sprites will look correct
+	'quad uv8',								-- 3 - quad with 8x8 texcoords, y-flipped so in a RHS system with x-right y-up the sprites will look correct
+	'cube with top',						-- 4 - cube with top = 16x16 texcoords, sides = v+16, bottom = v+32
+	'slope with sides',						-- 5 - slope from x-=z- to x+=z+, with 16x16 texcoords, sides = v+16, bottom = v+32
+	'cube half high with top',				-- 6 - cube like #4 but half high
+	'slope half high', 						-- 7 - slope like #5 but half high (z from -1/2 to 0)
+	'solid bottom half, slope top half',	-- 8 - solid half on bottom, slope on top.
+	'cube with top and xy edge clipped',	-- 9 - cube like #4 but xy edge clipped at y=1/2-x
+	'quad on x+ side',						-- 10 - quad on yz plane, fixed to the x+ side ... basically just the x+ face of our cubes but not quite along x+ so it doesn't occlude.  good for fences.
+											-- - hmm TODO this is for fences ... how to do them with collision ... maybe they should be voxel-centered after all ...
+	'barrel',								-- 11 - rounded cube with top = 16x16 texcoords, sides = v+16, bottom = v+0 (same as top)
+	'half-high wedge for rooftops',			-- 12 - half-high wedge for the tops of houses
+											-- - this is a classic example where no plane of the mesh represents the surface plane (which should be (0,0,1,0)
+	'well',									-- 13 - copy of 11, half high, 40% wider, and maybe with some wood boards set up for the bucket and crank.
+	'half-tile high stairs',				-- 14 - half-tile high with half-tile in front that is stairs, then rounded on sides to extend over the unit bounds by 1/2 or so.
+	'plus quad', 							-- 15 - quad with 16x16 texcoords (like #2) but two of them along the x and y planes so their intersecting axis is along z. used for + trees.
+	'cube without bottom',					-- 16 -- TODO not needed anymore now that I have voxelmap cull faces.  cube like 0 but with no z- side.  good for occluding the bottom of your level.
+	'cube with top, mirrored',				-- 17 ... can't 3D orientations do this? cube like 4 but with ... x-axis mirrored, and handedness converted back to rhs.
+	'cube mirrored',						-- 18 - cube like 0 but with ... x-axis mirrored, and handedness converted back to rhs.
+	'quarter cube',							-- 19 - cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
+	'Narshe sloped chimney',				-- 20
+	'Thamasa square chimney',				-- 21
+	'corner 0,0,0,1',						-- 22 - corner profile: 0,0,0,1.  edges x- and y- are on z=0, then x+ and y+ slope up to z=1 (1 corner up)
+	'corner 0,1,0,1',						-- 23 - corner profile: 0,1,0,1.  center edge along x=y is at z=1, other two corners are at z=-1 (2 corners up saddle)
+	'corner 0,0,0,1 edgeflip',				-- 24 - DON'T USE cuz the center is on edge, so walking is problematic.  corner profile: -,0,0,1.  `z=x+y`, 7/8 is empty and the other 1/8 is a slope from z=-1 to z=0 at the corner.
+	'corner 0,1,1,1',						-- 25 - corner profile: 0,1,1,1.  slope from x-,y- at z- up to middle edge, fits with 24 to make a 2:1 slope along diagonal, also fits with one-corner-down.
+	'Thamasa tombstone', 					-- 26
+	'offset plus quad',						-- 27, used for world single trees. quad + like 15 but offset, used for single trees in the world map
+	'double plus quad',						-- 28 used for world double trees. quad + like 15 but double, used for double trees in the world map
+	'offset double plus quad',				-- 29 used for world forests. quad double + like 27, used for forests in the world map
+	--[[
+30 \
+31  = texture coords unchanged, slope in y- x- y+ dirs
+32 /
+33 \
+34  = 22 (1 up, 3 down) but rotated mesh but with texcoords not rotated
+35 /
+36 \
+37  = 25 (3 up, 1 down) but rotated mesh but with texcoords not rotated
+38 /
+39 = texcordos unchanged slope in x+ dir(why didn't mesh #1 work again? )
+40 \
+41  \_ like 25,36,37,38 but without top clipped, so that there is one continuous plane, and so you don't need a cap of tile 25 on top.
+42  /
+43 /
+
+	--]]
 }
 local mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
@@ -141,7 +168,7 @@ local sheetBlobNameForIndex = {
 	'Characters #11',		-- 10
 
 	'generic',				-- 11 goes with palette "generic"
-	'old quantized world map',	-- 12
+	'old quantized world map',	-- 12 (TODO delete me too?)
 	'Narshe',				-- 13
 
 	'Monsters #1',			-- 14
@@ -817,7 +844,7 @@ assert.eq(494, sheetBlobIndexForName!['BattleAnimEffect0'])
 assert.eq(669, sheetBlobIndexForName!['BattleAnimEffect175'])
 
 local paletteBlobNameForIndex = {
-	[0] = 'generic',			-- 0 = I was using for handmade voxelmaps , then I used it in too many places...
+	[0] = 'generic',			-- 0 = is just a mismash of character and thatch roof cottage stage palettes. I was using for handmade voxelmaps , then I used it in too many places...
 	'map_dynamic',				-- 1 = dynamic palette for map for scripted sequences
 	'old quantized world map',	-- 2 ... still used by the cube world voxelmaps
 	'Narshe',					-- 3

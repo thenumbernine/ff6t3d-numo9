@@ -11,180 +11,32 @@
 - pathfinding of enemies
 - animation of walking
 
-# technical details:
-
-## palettes
-
-palette 0 is just a mismash of character and thatch roof cottage stage palettes.
-palette 1 TODO DELETEME is the old quantized world map palette (sheet #9).
-palette 2 is the palette for narshe (sheet #10)
-palettes 3-13 go with monster sheets #11-21
-palettes 14-21 go with battle animation sheets #22-28
-palette 22 goes with world map sheet #29 and tilemap #0
-palette 23 goes with world map sheet #30 and tilemap #1
-palette 24 goes with sheet #32 for chocobo, magitech, and raft
-palette 25 goes with indoors voxelmaps 13-23 sheet #31
-palette 26 goes with sheet #33 the narshe cliff background
-palette 27 goes with sheet 34 the narshe inner mines
-palette 28 goes with sheet 35
-
-## sheets
-
-sheets 0 - 7 is characters, goes with palette #0.
-	char sprites are 24x16
-	so there are 16 x 10 char sprites per sprite sheet
-	so there are 160 frames in a sprite sheet
-	there are 4 chars per sprite sheet
-	so there are 40 frames per char x 4 chars per sprite sheet
-	( I had to cut out riding animation, and now I regret that, TODO maybe reduce it to 3 per frame ... then I have to move everything around ...)
-
-sheet 8 is the tilemap sheet.  goes with palette #0.
-
-sheet 9 TODO DELETEME is the old quantized world tilesheet which is no longer used, goes with palette #1.
-
-sheet 10 is the narshe tilesheet, goes with palette #2
-
-sheets 11-21 are monster sheets, goes with palettes 3-13.  TODO store tiles only, like battle anim.  TODO bitplanes.  TODO better palettes?
-
-sheets 22-28 are battle animation tile sheets, goes with palettes 14-21.  22-23 are 2bpp, 24-28 are 3bpp.  TODO bitplanes?
-
-sheet 29 goes with tilemap 0, which is the world map generated via ROM export.
-sheet 30 goes with tilemap 1, which is the world map generated via ROM export.
-
-sheet 31 is tile sheet for narshe indoors
-sheet 32 is movement sprites: chocobo, magitech, raft
-sheet 33 is the narshe cliff background
-sheet 34 is narshe inner mines, goes with palette 27
-sheet 35 is narshe steam / chimney smoke, goes with palette 28.  both the palette and the sheet can probably be put somewhere else to save space...
-
-## voxelmaps:
-
-`main.lua`'s `voxelmapNameForIndex` should be the definitive list of indexes.
-
-0 = sabin's house (sheet #8, palette #0)
-1 = thamasa (sheet #8, palette #0)
-2 = orbonne monestary (sheet #8, palette #0)
-3 = temp procedural world I made
-4 = figaro castle library
-5 = world of balance cube-world map, goes with sheet #29 and palette #22)
-
-6-11 = world of balance faces as 144x144x1 voxelmaps, because i'm too lazy to implement walking on walls.
-	they all go with sheet #29 and palette #22
-6 = start side
-7 = east of it
-8 = west of it (where I put vector)
-9 = all ocean, back of the world
-10 = all ocean north pole
-11 = all ocean south pole
-
-12 = narshe, lower, outside. (sheet #10, palette #2)
-13 = narshe 2nd area that leads up to the mines ... and maybe narshe 3rd area snow plains ... and maybe 4th area snowy rocky cliff
-
-14 = narshe weapon shop (1st row 2nd col in sheet ... and 2nd row 2nd's bed)
-15 = narshe armor shop (1st row 1st in sheet)
-16 = narshe item shop (1st row 3rd in sheet)
-17 = narshe relic shop (1st row 4th in sheet)
-18 = narshe inn (2nd row, 1st col, in sheet
-19 = narshe elder's house
-20 = narshe treasure room
-21 = narshe arvis's house
-22 = narshe house of old man in bed downstairs
-23 = narshe tutorial house
-
-24 = narshe intro cliff
-25 = narshe north caves
-
-TODO:
-- caves ... lots of caves ...
-- chocobo stable
-
-## tilemaps:
-
-0 = WoB rip from game, goes with sheet 29 and palette 22
-1 = WoR rip from game, goes with sheet 30 and palette 23
-
-## meshes:
-
-mesh vertex are from ([-32768, 32767] + 1/2) / 256.
-on load vertexes are scaled up by 256
-voxels use unit meshes within [-16384,16384] mapped to [-1/2, 1/2]
-such that in .obj files, -64 maps to mesh coord -16384 maps to voxel coord -1/2
-	and 64 maps to mesh coord 16384 maps to voxel coord 1/2
-mesh texcoords are float [0,1] from ([-128, 127] + 1/2) / 256
-
-0 = cube
-1 = slope from x-=z- to x+=z+, with 16x16 texcoords
-2 = quad with 16x16 texcoords, y-flipped so in a RHS system with x-right y-up the sprites will look correct
-3 = quad with 8x8 texcoords, y-flipped so in a RHS system with x-right y-up the sprites will look correct
-4 = cube with top = 16x16 texcoords, sides = v+16, bottom = v+32
-5 = slope from x-=z- to x+=z+, with 16x16 texcoords, sides = v+16, bottom = v+32
-6 = cube like #4 but half high
-7 = slope like #5 but half high (z from -1/2 to 0)
-8 = solid half on bottom, slope on top.
-9 = cube like #4 but xy edge clipped at y=1/2-x
-10 = quad on yz plane, fixed to the x+ side ... basically just the x+ face of our cubes but not quite along x+ so it doesn't occlude.  good for fences.
-	- hmm TODO this is for fences ... how to do them with collision ... maybe they should be voxel-centered after all ...
-11 = barrel.  rounded cube with top = 16x16 texcoords, sides = v+16, bottom = v+0 (same as top)
-12 = half-high wedge for the tops of houses
-	- this is a classic example where no plane of the mesh represents the surface plane (which should be (0,0,1,0)
-13 = well.  copy of 11, half high, 40% wider, and maybe with some wood boards set up for the bucket and crank.
-14 = half-tile high with half-tile in front that is stairs, then rounded on sides to extend over the unit bounds by 1/2 or so.
-15 = quad with 16x16 texcoords (like #2) but two of them along the x and y planes so their intersecting axis is along z. used for + trees.
-16 = cube like 0 but with no z- side.  good for occluding the bottom of your level.
-17 = cube like 4 but with ... x-axis mirrored, and handedness converted back to rhs.
-18 = cube like 0 but with ... x-axis mirrored, and handedness converted back to rhs.
-19 = cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
-20 = narshe sloped chimney
-21 = thamasa square chimney
-22 = corner profile: 0,0,0,1.  edges x- and y- are on z=0, then x+ and y+ slope up to z=1 (1 corner up)
-23 = corner profile: 0,1,0,1.  center edge along x=y is at z=1, other two corners are at z=-1 (2 corners up saddle)
-24 = DON'T USE cuz the center is on edge, so walking is problematic.  corner profile: -,0,0,1.  `z=x+y`, 7/8 is empty and the other 1/8 is a slope from z=-1 to z=0 at the corner.
-25 = corner profile: 0,1,1,1.  slope from x-,y- at z- up to middle edge, fits with 24 to make a 2:1 slope along diagonal, also fits with one-corner-down.
-26 = tombstone for thamasa
-27 = quad + like 15 but offset, used for single trees in the world map
-28 = quad + like 15 but double, used for double trees in the world map
-29 = quad double + like 27, used for forests in the world map
-30 \
-31  = texture coords unchanged, slope in y- x- y+ dirs
-32 /
-33 \
-34  = 22 (1 up, 3 down) but rotated mesh but with texcoords not rotated
-35 /
-36 \
-37  = 25 (3 up, 1 down) but rotated mesh but with texcoords not rotated
-38 /
-39 = texcordos unchanged slope in x+ dir(why didn't mesh #1 work again? )
-40 \
-41  \_ like 25,36,37,38 but without top clipped, so that there is one continuous plane, and so you don't need a cap of tile 25 on top.
-42  /
-43 /
-
-
-TODO MAYBE one like 23 saddle but with top quad's edges flipped so low has the folding edge, not high.
-
-maybe make a ... cube like 0 except with no z- face.  great for optimizing bottom-borders where you never plan to see the bottom.
-either that or should I give all voxelmaps this flag, for which sides to occlude?
-
-# data blobs
-
-List of blobs is in `scripts/getblobs.rua` and in `blobs.lua`.
-
 # utilities:
 
-`reset.sh`
-- flushes the `code.lua` from any amalgamation of a `n9a x` command that might have been used for debugging
-- resets meshes from their `meshes-with-comments/` version.
-- rebuilds the `voxelplanes.lua` file using the `regen-voxelplanes.rua` script (`.rua` is the lua-langfix extension).
-
-`scripts/build-world-voxelmap.rua` = script for generating the cube-world based on the original ROM.
-
-[tile quantizer)[https://github.com/thenumbernine/quantize-tiles] = is useful.
-
-NuMo9's `extra-scripts/multi-atlas.rua` is also useful.
+- `build-autogen-tilemaps.rua` = build tilemaps used for autogen stages.  placed in `scripts/autogen-tilemaps`.
+- `build-autogen-voxelmaps.rua` = build voxelmaps to-be-used for autogen stages (exclusive with `build-autogen-tilemaps.rua`, and gotta change the code, use one or the other, it's on tilemaps right now.)  placed in `scripts/autogen-voxelmaps`.
+- `build-charstats.rua` = builds `src/ff6/charstats.lua`.
+- `build-espers.lua` = builds `src/ff6/espers.lua`.
+- `build-event-script.rua` = builds `scripts/generated-game-event-script.rua`
+- `build-items.rua` = builds `src/ff6/items.lua`.
+- `build-monster-battle-script.rua` = builds `src/ff6/monster-battle-script.lua`.
+- `build-monster-formations.rua` = builds `src/ff6/monster-formations.lua`.
+- `build-monsters.rua` = builds `src/ff6/monsters.lua`.
+- `build-shops.lua` = builds `src/ff6/shops.lua`.
+- `build-spells.rua` = builds `src/ff6/spells.lua`.
+- `build-stages.rua` = builds `src/ff6/stage/*.lua`.
+- `build-tutorial-house-voxelmap.lua` = old and probably broken.
+- `build-voxelplanes.rua` = builds `src/voxelplanes.lua`.
+- `getblobs.rua` = extracts a few of the `data*.bin` blobs.
+- `mountains.rua` = build info on where mountains go.
+- `build-world-voxelmap.rua` = script for generating the cube-world based on the original ROM.
+- `makesteps.rua`
+- [tile quantizer)[https://github.com/thenumbernine/quantize-tiles] = is useful.
+- NuMo9's `extra-scripts/multi-atlas.rua` is also useful.
 
 # some thoughts on scale, if everything was continuous ...
 
-- world map is 256x256 tilse ...
+- world map is 256x256 tiles ...
 - towns on the world map are 1x1, 2x1, 2x2, 3x2 in size
 	- towns themselves, on the exterior ...
 		- albrook = 64 x 30
@@ -285,78 +137,17 @@ cave indoors:
 - ... so we can put all these into the same sprite-sheet and palette and use with these voxelmaps
 
 
-# todo/bugs
+# TODO/BUGS
 
-- langfix is fixed with transpile-caching, but it would be nice to make it faster to parse eventually.
-	- along with this, a binary-cache would be nice, but then I'd have to change the filename save mechanism.
-
-- finish attack and spells/skills targetting
-
-- subskills and Item has messed up windows
-- a few actions still need to be coded:
-	Sketch, Control, Rage, Mimic, Defend, X Magic, Health, Shock
-
-- need to grey out / disable battlewin while an action plays out (no issuing multiple commands)
-	- it's technically disabled cuz theres an invisible window over it in the stack, but you cant see that.
-
+- finish vanilla targeting for attacks, spells, skills, items, etc
+- spells still target dead units when they shouldn't
+- a few actions still need to be coded: Sketch, Control, Rage, Mimic, Defend, X Magic, Health, Shock
+- subskills can repeatedly trigger and run until the first resolves.  need to grey out upon selection.
 - need a way to run from battles (by moving to border and rolling/begging to leave?)
 - need bigger battle areas?
-
-- oh yeah all the angles are off by 90 because angle=0 corresponds to x+ (like it always does everywhere)
-	- but I coded the view angle to by angle=0 defaults to y+ = fwd (like with the fantasy console, except with y not flipped so y+ is up, as it is in OpenGL)
-
-- spells still target dead units when they shouldn't
-
-- refresh battle window upon changing job or skill mid battle (tho you shouldnt be able to i guess)
-
-- bring back area-generator tile display
-	- should I also bring back 'ok'/'no' to verify?
-	- or nah just do preview while choosing tile?
-
-- move .affiliation to player?
-
-- make battle menu disable while actions are going on ... or else itll let you Fight twice.
-
-pruning old data:
-- get rid of the procedural world, voxelmap #3? or nah, and build another game off this? or nah and do that in another repo?
-- get rid of the cube world for now.
-
 - make sure daylight vs torchlight setup changes upon stage change
-
-- Fight isn't letting me select the tile ... only sometimes ... maybe it was the weapon I was equipped with?
-
-- battle unit hp/mp/status window doesnt update immediately upon damage
-
---------------------------------------------------------------------- TODO LIST RESET ---------------------------------------------------------------------
-
-- after-battle, party should be visible but it isn't ... until it hits another touch-trigger
-- regen the dialog text with proper escape codes in place
-- npcs with no sprite should be .hidden, instead of showing "?", but watch out for how touch now avoids .hidden monsters (because objSetVisible(false) in script means no more touch triggers...)
-- sometimes script should be tracking player but isn't ?  is that right?  like intro to 19 & 41?
-
---------------------------------------------------------------------- TODO LIST RESET AGAIN ---------------------------------------------------------------------
-
 - sometimes when leaving a battle and hitting a set-map-touch-trigger, the map will change but your position won't.
 - need to make beams have proper spell-effects ... and make them line-of-sight, target any tile 3 range, but fire and trace and hit all enemies in a line (even through enemies)
-- for scripted battles, allow for hints on where to place the monsters.
-- playing `objAction` sequences, timing is off.  this goes all the way down into anims.lua and Entity:runAnim()
-- I need to restrict autogen-game L2/R2 party switching to only allow during multi-party events.
+- for scripted battles, allow for hints on where to place the monsters?
 - missing whatever code is in the terra flashback kefka magitek with soliders battle that makes him laugh and say "good good, let your hatred flow!"
-- terra flashback, setmap 244 zigguart top, all soldiers should be visible, but they are not... no start-event ... should no-start-event have default all-visible?  should visibility just not be cleared?  is something else i'm missing?
-- same with when locke jumps down to terra and moogles... all should start visible instead of hidden...
-- hold 'y' to run should double your animation
-- item-skill-menu needs to filter out items you don't have
 - sometimes walking will skate
-- soldier waved1 is missing
-
-
-- one time, when loading in map #50 right before flashback, view was missing.  idk why., couldn't reproduce since.
-- some times in map #51 during 3-party moogle fight, sometimes monsters will start or walk way off course...
-
---------------------------------------------------------------------- TODO LIST RESET AGAIN AGAIN ---------------------------------------------------------------------
-
-Ok Jobs Jobs Jobs...
-What do we have to keep track of per ent?
-- skills unlocked (paid for with JP)
-- jobs will unlock automatically if they are based on prereqs
-- each job will have its respective JP that accumulates as you battle using that job
