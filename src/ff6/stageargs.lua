@@ -23,7 +23,6 @@ return |stageArgs, Stages|do
 	Stages.stageIndexForOriginalIndex = {}
 
 	for mapIndex=0,414 do
-
 		local spawnObjs = table(require('ff6.stage.'..mapIndex))
 		local stageArg = assert(spawnObjs:remove(1))
 		stageArg = table.union({}, stageArg)
@@ -33,174 +32,9 @@ return |stageArgs, Stages|do
 		stageArg.makeAutogenTilemaps = true
 		stageArg.drawBackground = Stage.drawBackground_black
 
-		-- such a mess
-		local autogenPalette = stageArg.palette
-		local autogenPaletteOffset = stageArg.paletteOffset
-		local autogenSize = vec2(stageArg.size)
-
-		stageArg._2Dto3D_xyofs = vec2()
-
--- TODO instead of replacing arbitrary stages
--- I'm going to have to chop up src/dsts into new maps ...
--- that means making a new stage per voxelmap (as i did originally)
--- and transferring to it + 2Dto3D in setMap based on the mapIndex & dest pos
-		if defs.mixingIn3DStages then	-- flag for using vanilla or not
-			local setIsDay = |isDay|do
-				if isDay then
-					stageArg.drawBackground = Stage.drawBackground_sky
-					stageArg.useSunlight = true
-					stageArg.useTorch = nil
-				else
-					stageArg.drawBackground = Stage.drawBackground_black
-					stageArg.useSunlight = false
-					stageArg.useTorch = 1
-				end
-			end
-			-- try out our voxelmap world
-			if mapIndex == 0 then
-				-- WoB
-				stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
-				stageArg.sheet = sheetBlobIndexForName!['World of Balance']
-				stageArg.palette = paletteBlobIndexForName!['generated world']
-				stageArg.paletteOffset = 0
-				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-				stageArg.makeAutogenTilemaps = false
-				setIsDay(true)
-			elseif mapIndex == 18 then
-				-- Narshe Intro Cliff
-				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff']
-				stageArg.sheet = sheetBlobIndexForName!['Narshe']
-				stageArg.palette = paletteBlobIndexForName!['Narshe']
-				stageArg.paletteOffset = 0
-				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-				stageArg.makeAutogenTilemaps = false
-				setIsDay(false)
-				stageArg.drawBackground = Stage.drawBackground_narsheIntro
-				-- hmmm how to always map directly down to surface of voxelmap?
-				-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
-				-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
-				stageArg._2Dto3D_xyofs:set(-6, -9)
-			elseif mapIndex == 19	-- Narshe Intro
-			or mapIndex == 20		-- Narshe WoB
-			or mapIndex == 32		-- Narshe WoR
-			then
-				-- Narshe
-				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe']
-				stageArg.sheet = sheetBlobIndexForName!['Narshe']
-				stageArg.palette = paletteBlobIndexForName!['Narshe']
-				stageArg.paletteOffset = 0
-				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-				stageArg.makeAutogenTilemaps = false
-				--setIsDay(mapIndex ~= 19)	-- intro is night?
-				setIsDay(true)
-				-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
-			elseif mapIndex == 39		-- Intro
-			or mapIndex == 21			-- WoB
-			or mapIndex == 33			-- WoR
-			then
-				-- Narshe North
-				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe 2']
-				stageArg.sheet = sheetBlobIndexForName!['Narshe']
-				stageArg.palette = paletteBlobIndexForName!['Narshe']
-				stageArg.paletteOffset = 0
-				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-				stageArg.makeAutogenTilemaps = false
-				--setIsDay(mapIndex ~= 39)	-- intro is night?
-				setIsDay(true)
-				-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
-				stageArg._2Dto3D_xyofs:set(-16, -10)
-			--[[
-			map 41:
-				x<24 and y<36 -> narshe (intro?) west caves
-				x<48 and y<37 -> narshe intro north caves
-				x<32 -> narshe intro around the corner
-				x<72 and y<28 -> narshe intro northwest caves
-				... there's 9 total...
-			--]]
-			elseif mapIndex == 41	-- Intro
-			or mapIndex == 43		-- WoB
-			or mapIndex == 36		-- WoR
-			then
-				-- Narshe North Cave
-				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
-				stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
-				stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
-				stageArg.paletteOffset = 0
-				stageArg.voxelmapCullSideFlags = 0xff	-- indoors
-				stageArg.makeAutogenTilemaps = false
-				setIsDay(false)
-				-- minecart crossroads:
-				-- stage 41: orig (38,20) -> yflip (38,43) -> 3d (11, 19, 0)
-				-- stage 43 & 36: orig (108,45) -> yflip (108,18) -> 3d (11, 19, 0)
-				-- (for dif stages it has dif coords...)
-				if mapIndex == 41 then
-					stageArg._2Dto3D_xyofs:set(-17-10, -24)
-				else
-					stageArg._2Dto3D_xyofs:set(-97, 1)
-				end
-			--[[
-			elseif mapIndex == 42	-- Intro (dest is 86,28) y-flipped (86,35)
-			-- TODO this is a same-map door ...
-			-- so in vanilla game this goes from one section of 43 to another section of 43 ...
-			-- in voxelmap there's no transition at all ... its one stage ...
-			or mapIndex == 43		-- WoB (dest is 73,60) y-flipped (73,3)
-			-- ... same
-			or mapIndex == 36		-- ... same
-			then
-			--]]
-			end
-		end
-
 		-- Stage only calls this upon load, not upon changing stages
 		-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
 		stageArg.onload = |stage, reload|do
-			-- tweak further our voxelmap stages to act like autogen stages
-			local AutogenStage = require 'ff6.autogen-stage'
-			if not AutogenStage:isa(stage) then
-				-- stil keep track of aux for tile props stuff
-				local mapAuxInfo = require 'ff6.autogen-stage-aux'
-				stage.aux = mapAuxInfo![1+stage!.originalIndex]
-
-				-- (this is in AutogenStage ctor but not (voxelmap) Stage ctor...)
-				stage.randomBattleIndex = stageArg.randomBattleIndex
-				stage.worldRandomBattles = stageArg.worldRandomBattles
-
-				-- (same as AutogenStage:init)
-				-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
-				if stage.randomBattleIndex then
-					stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_nonWorld
-				elseif stage.worldRandomBattles then
-					-- mapIndex = 0 or 1
-					assert(stage.originalIndex == 0 or stage.originalIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(stage.originalIndex))
-					stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_world
-				end
-
-				-- step handles random battles
-				stage.doRandomBattleIndex = AutogenStage.doRandomBattleIndex
-				stage.doRandomBattle = AutogenStage.doRandomBattle
-				stage.onClientStep = AutogenStage.onClientStep
-				stage.getTile = AutogenStage.getTile
-				stage.setTile = AutogenStage.setTile	-- setting tile will also set props, and those determine passability for now, so do this for now
-				stage.getTilePropsForTile55 = AutogenStage.getTilePropsForTile55
-				-- this calls getTileProps, which will transform coords
-				stage.blocksMovement = AutogenStage.blocksMovement
-				-- input is object x,y,z
-				-- calls 'canStand' and 'getTileProps' so no need to permute its coords
-				stage.canWanderOnto = AutogenStage.canWanderOnto
-				-- input is object x,y,z
-				-- if we are querying blocked-ness or not then we want to offset
-				-- TODO is there any other time we call getTileProps?
-				stage.getTileProps = |:, layer, x, y|do
-					x, y, z = self:_2Dto3D(x, y, z)
-					return AutogenStage.getTileProps(self, layer, x, y)
-				end
-
-				-- for debugDraw2D3D
-				stage.autogenPalette = autogenPalette
-				stage.autogenPaletteOffset = autogenPaletteOffset
-				stage.autogenSize = autogenSize
-			end
-
 			local convertPosAndSize=|soPos, soSize|do
 				local pos2D = vec3(soPos)
 				local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
@@ -376,4 +210,208 @@ return |stageArgs, Stages|do
 		stageArgs:insert(stageArg)
 		Stages.stageIndexForOriginalIndex[mapIndex] = #stageArgs
 	end
+
+
+	-- now here separtely, make some 3D versions
+
+
+	local setIsDay = |stageArg, isDay|do
+		if isDay then
+			stageArg.drawBackground = Stage.drawBackground_sky
+			stageArg.useSunlight = true
+			stageArg.useTorch = nil
+		else
+			stageArg.drawBackground = Stage.drawBackground_black
+			stageArg.useSunlight = false
+			stageArg.useTorch = 1
+		end
+	end
+
+	local init = |mapIndex|do
+		local srcStageArg = stageArgs![Stages.stageIndexForOriginalIndex[mapIndex]]
+		local stageArg = table.union({}, srcStageArg)
+		stageArg.name ..= ' - voxelmap version'
+		stageArg.makeAutogenTilemaps = false
+		stageArg._2Dto3D_xyofs = vec2()
+		return stageArg, srcStageArg
+	end
+
+	local finalize = |stageArg, srcStageArg|do
+		local mapIndex = srcStageArg!.originalIndex
+		local autogenPalette = srcStageArg.palette
+		local autogenPaletteOffset = srcStageArg.paletteOffset
+		local autogenSize = vec2(srcStageArg.size)
+		local oldOnLoad = srcStageArg.onload
+
+		stageArg.onload = |stage, reload|do
+			-- stil keep track of aux for tile props stuff
+			local mapAuxInfo = require 'ff6.autogen-stage-aux'
+			stage.aux = mapAuxInfo![1+stage!.originalIndex]
+			local AutogenStage = require 'ff6.autogen-stage'
+
+			-- (this is in AutogenStage ctor but not (voxelmap) Stage ctor...)
+			stage.randomBattleIndex = stageArg.randomBattleIndex
+			stage.worldRandomBattles = stageArg.worldRandomBattles
+
+			-- (same as AutogenStage:init)
+			-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
+			if stage.randomBattleIndex then
+				stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_nonWorld
+			elseif stage.worldRandomBattles then
+				-- mapIndex = 0 or 1
+				assert(stage.originalIndex == 0 or stage.originalIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(stage.originalIndex))
+				stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_world
+			end
+
+			-- step handles random battles
+			stage.doRandomBattleIndex = AutogenStage.doRandomBattleIndex
+			stage.doRandomBattle = AutogenStage.doRandomBattle
+			stage.onClientStep = AutogenStage.onClientStep
+			stage.getTile = AutogenStage.getTile
+			stage.setTile = AutogenStage.setTile	-- setting tile will also set props, and those determine passability for now, so do this for now
+			stage.getTilePropsForTile55 = AutogenStage.getTilePropsForTile55
+			-- this calls getTileProps, which will transform coords
+			stage.blocksMovement = AutogenStage.blocksMovement
+			-- input is object x,y,z
+			-- calls 'canStand' and 'getTileProps' so no need to permute its coords
+			stage.canWanderOnto = AutogenStage.canWanderOnto
+			-- input is object x,y,z
+			-- if we are querying blocked-ness or not then we want to offset
+			-- TODO is there any other time we call getTileProps?
+			stage.getTileProps = |:, layer, x, y|do
+				x, y, z = self:_2Dto3D(x, y, z)
+				return AutogenStage.getTileProps(self, layer, x, y)
+			end
+
+			-- for debugDraw2D3D
+			stage.autogenPalette = autogenPalette
+			stage.autogenPaletteOffset = autogenPaletteOffset
+			stage.autogenSize = autogenSize
+			oldOnLoad(stage, reload)
+		end
+
+		stageArgs:insert(stageArg)
+		if defs.mixingIn3DStages then
+			Stages.stageIndexForOriginalIndex[mapIndex] = #stageArgs
+		end
+	end
+
+	-- WoB
+	do
+		local stageArg, srcStageArg = init(0)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
+		stageArg.sheet = sheetBlobIndexForName!['World of Balance']
+		stageArg.palette = paletteBlobIndexForName!['generated world']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+		setIsDay(stageArg, true)
+		finalize(stageArg, srcStageArg)
+	end
+
+	-- Narshe Intro Cliff
+	do
+		local stageArg, srcStageArg = init(18)
+		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff']
+		stageArg.sheet = sheetBlobIndexForName!['Narshe']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+		stageArg.makeAutogenTilemaps = false
+		setIsDay(stageArg, false)
+		stageArg.drawBackground = Stage.drawBackground_narsheIntro
+		-- hmmm how to always map directly down to surface of voxelmap?
+		-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
+		-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
+		stageArg._2Dto3D_xyofs:set(-6, -9)
+		finalize(stageArg, srcStageArg)
+	end
+
+	-- Narshe
+	for _,mapIndex in ipairs{
+		19,		-- Narshe Intro
+		20,		-- Narshe WoB
+		32		-- Narshe WoR
+	} do
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe']
+		stageArg.sheet = sheetBlobIndexForName!['Narshe']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+		stageArg.makeAutogenTilemaps = false
+		--setIsDay(stageArg, mapIndex ~= 19)	-- intro is night?
+		setIsDay(stageArg, true)
+		-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
+		finalize(stageArg, srcStageArg)
+	end
+
+	-- Narshe North
+	for _,mapIndex in ipairs{
+		39,		-- Intro
+		21,		-- WoB
+		33,		-- WoR
+	} do
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe 2']
+		stageArg.sheet = sheetBlobIndexForName!['Narshe']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+		stageArg.makeAutogenTilemaps = false
+		--setIsDay(stageArg, mapIndex ~= 39)	-- intro is night?
+		setIsDay(stageArg, true)
+		-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
+		stageArg._2Dto3D_xyofs:set(-16, -10)
+		finalize(stageArg, srcStageArg)
+	end
+
+	-- Narshe North Cave
+	--[[
+	map 41:
+		x<24 and y<36 -> narshe (intro?) west caves
+		x<48 and y<37 -> narshe intro north caves
+		x<32 -> narshe intro around the corner
+		x<72 and y<28 -> narshe intro northwest caves
+		... there's 9 total...
+	--]]
+	for _,mapIndex in ipairs{
+		41,		-- Intro
+		43,		-- WoB
+		36,		-- WoR
+	} do
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
+		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		stageArg.makeAutogenTilemaps = false
+		setIsDay(stageArg, false)
+		-- minecart crossroads:
+		-- stage 41: orig (38,20) -> yflip (38,43) -> 3d (11, 19, 0)
+		-- stage 43 & 36: orig (108,45) -> yflip (108,18) -> 3d (11, 19, 0)
+		-- (for dif stages it has dif coords...)
+		if mapIndex == 41 then
+			stageArg._2Dto3D_xyofs:set(-17-10, -24)
+		else
+			stageArg._2Dto3D_xyofs:set(-97, 1)
+		end
+		finalize(stageArg, srcStageArg)
+	--[[
+	elseif mapIndex == 42	-- Intro (dest is 86,28) y-flipped (86,35)
+	-- TODO this is a same-map door ...
+	-- so in vanilla game this goes from one section of 43 to another section of 43 ...
+	-- in voxelmap there's no transition at all ... its one stage ...
+	or mapIndex == 43		-- WoB (dest is 73,60) y-flipped (73,3)
+	-- ... same
+	or mapIndex == 36		-- ... same
+	then
+	--]]
+	end
+
+	-- TODO instead of replacing arbitrary stages
+	-- I'm going to have to chop up src/dsts into new maps ...
+	-- that means making a new stage per voxelmap (as i did originally)
+	-- and transferring to it + 2Dto3D in setMap based on the mapIndex & dest pos
+
 end

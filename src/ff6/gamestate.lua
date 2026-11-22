@@ -1401,7 +1401,7 @@ end
 	print('... prev map', prevStage?.originalIndex)
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
-	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexOriginalIndex![mapIndex])
+	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForOriginalIndex![mapIndex])
 	local sameMap = newStage == prevStage
 	client.stage = newStage
 
