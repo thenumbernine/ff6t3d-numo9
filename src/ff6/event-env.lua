@@ -491,7 +491,7 @@ print('partySetMap', partyIndex, mapIndex)
 	local army = gameState.client.armies[partyIndex]
 	-- TODO to what position on the stage?
 	local Stages = require 'stages'
-	local destStage = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..math.floor(mapIndex)])
+	local destStage = Stages.loadStage(Stages.stageIndexForOriginalIndex![math.floor(mapIndex)])
 	army:moveToStage(destStage)
 
 	--[[

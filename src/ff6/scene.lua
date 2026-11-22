@@ -28,7 +28,7 @@ scene.startClient = |:, client, loaded|do
 	if not loaded then
 
 		-- init stage
-		client.stage = Stages.loadStage(Stages.stageIndexForName!["generated maps #5"])
+		client.stage = Stages.loadStage(Stages.stageIndexForOrginalIndex![5])
 
 		-- TODO
 		-- *) no more default army in client

@@ -1337,7 +1337,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		end
 
 		-- add autogen 2D game levels:
-		require 'ff6.stageargs'(stageArgs)
+		require 'ff6.stageargs'(stageArgs, M)
 	end
 
 	-- save all indexes

@@ -1377,7 +1377,7 @@ end
 			parentMapIndex = math.floor(parentMapIndex)
 			-- y-flip this, but that means loading the stage...
 			-- or at least looking at its voxelmap ...
-			local stageArgs = Stages.stageArgs![Stages.stageIndexForName!['generated maps #'..parentMapIndex]]
+			local stageArgs = Stages.stageArgs![Stages.stageIndexForOriginalIndex![parentMapIndex]]
 			--[[ as voxelmaps
 			local voxelmapIndex = stageArgs!.voxelmapIndex
 			local voxelmapAddr = blobaddr('voxelmap', voxelmapIndex)
@@ -1401,7 +1401,7 @@ end
 	print('... prev map', prevStage?.originalIndex)
 
 	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
-	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForName!["generated maps #"..mapIndex])
+	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexOriginalIndex![mapIndex])
 	local sameMap = newStage == prevStage
 	client.stage = newStage
 

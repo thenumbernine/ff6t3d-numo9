@@ -19,7 +19,9 @@ local getDirFromFF6 = gameState!.getDirFromFF6
 local vehicleNames = gameState!.vehicleNames
 local stageEnv = require 'ff6.stage-env'
 
-return |stageArgs|do
+return |stageArgs, Stages|do
+	Stages.stageIndexForOriginalIndex = {}
+
 	for mapIndex=0,414 do
 
 		local spawnObjs = table(require('ff6.stage.'..mapIndex))
@@ -37,6 +39,11 @@ return |stageArgs|do
 		local autogenSize = vec2(stageArg.size)
 
 		stageArg._2Dto3D_xyofs = vec2()
+
+-- TODO instead of replacing arbitrary stages
+-- I'm going to have to chop up src/dsts into new maps ...
+-- that means making a new stage per voxelmap (as i did originally)
+-- and transferring to it + 2Dto3D in setMap based on the mapIndex & dest pos
 		if defs.mixingIn3DStages then	-- flag for using vanilla or not
 			local setIsDay = |isDay|do
 				if isDay then
@@ -367,5 +374,6 @@ return |stageArgs|do
 		end
 
 		stageArgs:insert(stageArg)
+		Stages.stageIndexForOriginalIndex[mapIndex] = #stageArgs
 	end
 end
