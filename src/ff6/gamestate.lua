@@ -1409,7 +1409,7 @@ end
 			-- top row:
 			if x < 24 and y < 36 then
 				-- Narshe WoR West Cave
-				print('!!! TODO !!! Narshe WoR West Cave')
+print('!!! TODO !!! Narshe WoR West Cave')
 			elseif x < 48 and y < 37 then
 				-- ....... unused - Narshe North Cave
 				print('!!! WARNING !!! jumped to an unused region')
@@ -1441,7 +1441,7 @@ end
 			-- top row:
 			if x < 24 and y < 36 then
 				-- Narshe WoB West Cave
-				print('!!! TODO !!! Narshe WoB West Cave')
+print('!!! TODO !!! Narshe WoB West Cave')
 			elseif x < 48 and y < 37 then
 				-- Narshe Intro North Caves
 				stageIndex = Stage.stageIndexForName!['Narshe North Cave - Intro - voxelmap version']
@@ -1532,9 +1532,64 @@ end
 				stageIndex = Stage.stageIndexForName!['Narshe North Cave - WoB - voxelmap version']
 			end
 
+
+		--[=[ narshe west caves layouts:
+		-- nah, all these are 1:1
+		elseif mapIndex == 48 then
+			if x < 28 then
+				-- ....... unused - 3-way moogle battle (left)
+			elseif x < 48 and y > 40 then
+				-- ....... unused (gfx mismatch) (lower-left)
+			elseif x > 92 and y > 36 then
+				-- ....... unused - moogle home (lower-right)
+			elseif x > 98 then
+				-- ....... unused - moogle cave defense (upper-right)
+			elseif x > 74 and y < 34 then
+				-- west cave #2 (upper 2nd from right)
+				-- south exit goes to Narshe Mountainside goes to cave goes to secret exit
+				-- north exit goes to moogle cave defense
+			else
+				-- ....... unused - Narshe West Cave to Arvis' House
+			end
+
+		elseif mapIndex == 49 then
+			if x < 28 then
+				-- ....... unused - 3-way moogle battle (left)
+			elseif x < 48 and y > 40 then
+				-- ....... unused (gfx mismatch) (lower-left)
+			elseif x > 92 and y > 36 then
+				-- ....... unused - moogle home (lower-right)
+			elseif x > 98 then
+				-- moogle cave defense (upper-right)
+				-- south exit goes to west cave #2
+				-- north exit goes to west cave to Arvis' house
+			elseif x > 74 and y < 34 then
+				-- ....... unused - west cave #2 (upper 2nd from right)
+			else
+				-- ....... unused - Narshe West Cave to Arvis' House
+			end
+
+		elseif mapIndex == 50 then
+			if x < 28 then
+				-- ....... unused - 3-way moogle battle (left)
+			elseif x < 48 and y > 40 then
+				-- ....... unused (gfx mismatch) (lower-left)
+			elseif x > 92 and y > 36 then
+				-- ....... unused - moogle home (lower-right)
+			elseif x > 98 then
+				-- ....... unused - moogle cave defense (upper-right)
+			elseif x > 74 and y < 34 then
+				-- ....... unused - west cave #2 (upper 2nd from right)
+			else
+				-- Narshe West Cave to Arvis' House
+			end
+		--]=]
+
+
 		-- narshe indoors layouts:
 		-- (despite using a layout that is chopped into smaller rooms,
 		--  for the most part map #s and used rooms are 1:1)
+
 
 		elseif mapIndex == 24 then
 			if x < 20 and y < 20 then
