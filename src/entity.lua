@@ -31,7 +31,6 @@ Entity.name = 'Entity'
 Entity.spriteScale = vec2(1,1)
 -- smaller than a full tile but bigger than a half tile i.e. big enough that you can't fit between two other ents that are tile-centered
 Entity.bbox = box3({-.3, -.3, 0}, {.3, .3, 1.5})	-- axis-aligned-bounding-box touch
-print('Entity.bbox', Entity.bbox)
 Entity.animSpeed = 6
 Entity.walkSpeed = 3.25	-- in tiles-per-second.  3.25 is default for ff6
 Entity.billboardPitch = true

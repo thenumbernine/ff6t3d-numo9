@@ -1,6 +1,7 @@
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local box3 = require 'vec.box3'
+local defs = require 'defs'
 local Stage = require 'stage'
 local anims = require 'anims'
 local items = require 'items'
@@ -36,26 +37,38 @@ return |stageArgs|do
 		local autogenSize = vec2(stageArg.size)
 
 		stageArg._2Dto3D_xyofs = vec2()
-		if require 'defs'.mixingIn3DStages then	-- flag for using vanilla or not
+		if defs.mixingIn3DStages then	-- flag for using vanilla or not
+			local setIsDay = |isDay|do
+				if isDay then
+					stageArg.drawBackground = Stage.drawBackground_sky
+					stageArg.useSunlight = true
+					stageArg.useTorch = nil
+				else
+					stageArg.drawBackground = Stage.drawBackground_black
+					stageArg.useSunlight = false
+					stageArg.useTorch = 1
+				end
+			end
 			-- try out our voxelmap world
 			if mapIndex == 0 then
 				-- WoB
 				stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
 				stageArg.sheet = sheetBlobIndexForName!['World of Balance']
 				stageArg.palette = paletteBlobIndexForName!['World of Balance']
+				stageArg.paletteOffset = 0
 				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-				stageArg.drawBackground = Stage.drawBackground_sky
 				stageArg.makeAutogenTilemaps = false
-				stageArg.useSunlight = true
+				setIsDay(true)
 			elseif mapIndex == 18 then
 				-- Narshe Intro Cliff
 				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff']
 				stageArg.sheet = sheetBlobIndexForName!['Narshe']
 				stageArg.palette = paletteBlobIndexForName!['Narshe']
+				stageArg.paletteOffset = 0
 				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-				stageArg.drawBackground = Stage.drawBackground_narsheIntro
 				stageArg.makeAutogenTilemaps = false
-				stageArg.useSunlight = true
+				setIsDay(false)
+				stageArg.drawBackground = Stage.drawBackground_narsheIntro
 				-- hmmm how to always map directly down to surface of voxelmap?
 				-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
 				-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
@@ -68,10 +81,10 @@ return |stageArgs|do
 				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe']
 				stageArg.sheet = sheetBlobIndexForName!['Narshe']
 				stageArg.palette = paletteBlobIndexForName!['Narshe']
+				stageArg.paletteOffset = 0
 				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-				stageArg.drawBackground = Stage.drawBackground_sky
 				stageArg.makeAutogenTilemaps = false
-				stageArg.useSunlight = true
+				setIsDay(mapIndex ~= 19)
 				-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
 			elseif mapIndex == 39		-- Intro
 			or mapIndex == 21			-- WoB
@@ -81,10 +94,10 @@ return |stageArgs|do
 				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe 2']
 				stageArg.sheet = sheetBlobIndexForName!['Narshe']
 				stageArg.palette = paletteBlobIndexForName!['Narshe']
+				stageArg.paletteOffset = 0
 				stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-				stageArg.drawBackground = Stage.drawBackground_sky
 				stageArg.makeAutogenTilemaps = false
-				stageArg.useSunlight = true
+				setIsDay(true)
 				-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
 				stageArg._2Dto3D_xyofs:set(-16, -10)
 			-- [[
@@ -96,11 +109,10 @@ return |stageArgs|do
 				stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
 				stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 				stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
+				stageArg.paletteOffset = 0
 				stageArg.voxelmapCullSideFlags = 0xff	-- indoors
-				stageArg.drawBackground = Stage.drawBackground_black
 				stageArg.makeAutogenTilemaps = false
-				stageArg.useSunlight = false
-				stageArg.useTorch = true
+				setIsDay(false)
 				-- minecart crossroads:
 				-- stage 41: orig (38,20) -> yflip (38,43) -> 3d (11, 19, 0)
 				-- stage 43 & 36: orig (108,45) -> yflip (108,18) -> 3d (11, 19, 0)

@@ -208,12 +208,14 @@ onconnect=|connID|do
 										{},
 									}:append(table{
 										"Colosseum",
+										"Orbonne Monestary",
+										"World of Balance Cube Side 1",
+										"Narshe",
+										"Narshe 2",
+										"Figaro Castle Library",
 										"Sabin's House",
 										"Thamasa",
-										"Orbonne Monestary",
-										"Figaro Castle Library",
-										"Narshe",
-										"World of Balance Cube Side 1",
+										"Narshe Intro Cliff - Intro",
 									}:mapi(|text|{
 										text = text,
 										onSelect = |optionsWin|do

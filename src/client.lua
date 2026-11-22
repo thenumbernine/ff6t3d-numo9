@@ -1026,12 +1026,12 @@ Client.render = |:|do
 	if stage then
 		for _,ent in ipairs(stage.ents) do
 			ent:draw(self)
+		end
 
+		local ent = clientEnt
+		if ent then
 			-- [[ spotlight on any ent you have
-			if ent.army
-			and ent.army.client
-			and not self.useSunlight
-			then
+			if not self.useSunlight then
 				if self.useTorch == 2 then
 					Lights.makeSpotLight(
 						-- pos

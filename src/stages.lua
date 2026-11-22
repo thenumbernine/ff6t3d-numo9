@@ -96,6 +96,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		drawBackground = Stage.drawBackground_sky,
 	}
 
+	-- TODO remove this since I removed the voxelmap
 	stageArgs:insert{
 		name = "Temp Procedural World",
 		voxelmap = "Temp Procedural World",
@@ -193,6 +194,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		--]]
 	end
 
+	-- TODO remove this since I removed the voxelmap
 	stageArgs:insert{
 		name = "World of Balance Cube",
 		voxelmap = "World of Balance Cube",

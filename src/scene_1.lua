@@ -80,7 +80,6 @@ scene_1.start = |:| do
 	self.stage = loadStage(stageIndexForName![self.stageName])
 
 	local Stage = require 'stage'
-	self.stage.drawBackground = Stage.drawBackground_sky
 
 	-- this is for rnadom monster generation ... hmm ...
 	-- ...
@@ -97,10 +96,12 @@ scene_1.start = |:| do
 		pokef(ramaddr'lightAmbientColor', .6)
 		pokef(ramaddr'lightAmbientColor'+4, .5)
 		pokef(ramaddr'lightAmbientColor'+8, .4)
+		self.stage.drawBackground = Stage.drawBackground_sky
 	else
 		pokef(ramaddr'lightAmbientColor', .4)
 		pokef(ramaddr'lightAmbientColor'+4, .3)
 		pokef(ramaddr'lightAmbientColor'+8, .2)
+		self.stage.drawBackground = Stage.drawBackground_black
 	end
 
 	for i=1,self.monsterCount do
@@ -156,11 +157,14 @@ scene_1.startClient = |:, client, loaded| do
 
 	-- maybe this should be stageArgs:startClient?
 	-- maybe scene should turn into stageArgs, or stageArgs turn into sceneArgs?
-	client.useSunlight = self.isDay
 	--client.useSunlight = stageArgs[stageIndexForName!["Narshe"]].useSunlight
-	if not self.isDay then
+	if self.isDay then
+		client.useTorch = nil
+		client.useSunlight = true
+	else
 		--client.useTorch = 1	-- point light around client
 		client.useTorch = 2	-- spot light on client
+		client.useSunlight = false
 	end
 
 	-- new game?

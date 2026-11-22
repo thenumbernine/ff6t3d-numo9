@@ -1315,12 +1315,15 @@ end
 --  but need to be 1 for world voxelmap
 -- notice, this works, but i'm working on automation
 Stage._2Dto3D_z = |:, x, y, z0|do
-	for z=0,self.size.z-1 do
-		if self:canStand(x,y,z) then
-			if z0 == 0 then	-- setPos
-				return x,y,z+1.1
-			else	-- setStandPos
-				return x,y,z
+	if x >= 0 and x < self.size.x
+	and y >= 0 and y < self.size.y then
+		for z=0,self.size.z-1 do
+			if self:canStand(x,y,z) then
+				if z0 == 0 then	-- setPos
+					return x,y,z+1.1
+				else	-- setStandPos
+					return x,y,z
+				end
 			end
 		end
 	end
