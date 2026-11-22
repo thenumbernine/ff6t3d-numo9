@@ -3,6 +3,7 @@ local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local fork = require 'util'.fork
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local defs = require 'defs'
 
 -- the event script glue layer and battle script glue layer have some overlaps...
 -- maybe I should rename this to src/ff6/common or util or env-common something...
@@ -1210,7 +1211,7 @@ refreshViewForVehicle=||do
 			end
 		end
 	-- [[
-	elseif require 'defs'.mixingIn3DStages
+	elseif defs.mixingIn3DStages
 	and not AutogenStage:isa(client.stage)
 	then
 		view.tiltUpAngle = 55
@@ -1378,19 +1379,14 @@ end
 			-- y-flip this, but that means loading the stage...
 			-- or at least looking at its voxelmap ...
 			local stageArgs = Stages.stageArgs![Stages.stageIndexForOriginalIndex![parentMapIndex]]
-			--[[ as voxelmaps
-			local voxelmapIndex = stageArgs!.voxelmapIndex
-			local voxelmapAddr = blobaddr('voxelmap', voxelmapIndex)
-			local sx, sy = peekl(voxelmapAddr), peekl(voxelmapAddr+4)
-			--]]
-			-- [[ as tilemaps
-			local sx, sy = table.unpack(stageArgs.size)
-			--]]
 			-- NOTICE stageargs Door onPlayerTouch *without* delay, and this at view.standPos, works
 			-- (but I was sus that battles on step on door touch were messing up the  door destination ...)
 			-- so I added yield() before setMap, but that made view.stadnPos here always on the door location and you get trapped when trying to leave
 			-- so I kept the yield there and changed this to lastStandPos
-			parentMapPos:set(view.standPos.x, sy-1-view.standPos.y)
+			parentMapPos:set(
+				view.standPos.x,
+				(stageArgs.autogenSize or stageArgs.size).y - 1 - view.standPos.y
+			)
 			-- but this is setting airship parentMapPos to {0,0} always...
 			--parentMapPos:set(view.lastStandPos.x, sy-1-view.lastStandPos.y)
 			print('setMap setting parent mapIndex', parentMapIndex, parentMapPos)
@@ -1400,8 +1396,328 @@ end
 	local prevStage = client.stage
 	print('... prev map', prevStage?.originalIndex)
 
-	--{mapIndex=23, dir=2, pos={0x12, 0x19}, noFadeIn=true}
-	local newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForOriginalIndex![mapIndex])
+
+	-- if we're using defs.mixingIn3DStages
+	-- then, depending on your mapIndex & destPos, pick your voxel stage, and use that instead
+	local newStage, freshlyLoaded
+	if defs.mixingIn3DStages then
+		local stageIndex = Stages.mixing3DStageIndexForOriginalIndex[mapIndex]
+			or Stages.stageIndexForOriginalIndex![mapIndex]
+
+		-- narshe north mines maps:
+		if mapIndex == 36 then
+			-- top row:
+			if x < 24 and y < 36 then
+				-- Narshe WoR West Cave
+				print('!!! TODO !!! Narshe WoR West Cave')
+			elseif x < 48 and y < 37 then
+				-- ....... unused - Narshe North Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 72 and y < 28 then
+				-- Narshe WoR North Cave #2
+				stageIndex = Stage.stageIndexForName!['Narshe North Cave #2 - WoR - voxelmap version']
+			elseif x < 100 and y < 32 then
+				-- ....... unused - Tritoch Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif y < 20 then
+				-- Narshe WoR North Bridge Cave
+				stageIndex = Stage.stageIndexForName!['Narshe North Bridge Cave - WoR - voxelmap version']
+			-- bottom row:
+			elseif x < 32 then
+				-- Narshe WoR North Cave #3
+				stageIndex = Stage.stageIndexForName!['Narshe North Cave #2 - WoR - voxelmap version']
+			elseif x < 60 then
+				-- ....... unused (gfx mismatch)
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 90 then
+				-- Narshe WoR Tritoch Cave
+				stageIndex = Stage.stageIndexForName!['Narshe Tritoch Cave - WoR - voxelmap version']
+			else
+				-- Narshe WoR North Cave
+				stageIndex = Stage.stageIndexForName!['Narshe North Cave - WoR - voxelmap version']
+			end
+		--elseif mapIndex == 40 then	-- unused map
+		elseif mapIndex == 41 then
+			-- top row:
+			if x < 24 and y < 36 then
+				-- Narshe WoB West Cave
+				print('!!! TODO !!! Narshe WoB West Cave')
+			elseif x < 48 and y < 37 then
+				-- Narshe Intro North Caves
+				stageIndex = Stage.stageIndexForName!['Narshe North Cave - Intro - voxelmap version']
+			elseif x < 72 and y < 28 then
+				-- Narshe WoB North Cave #2
+				stageIndex = Stage.stageIndexForName!['Narshe North Cave #2 - WoB - voxelmap version']
+			elseif x < 100 and y < 32 then
+				-- ....... unused - Tritoch Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif y < 20 then
+				-- Narshe WoB North Bridge Cave
+				stageIndex = Stage.stageIndexForName!['Narshe North Bridge Cave - WoB - voxelmap version']
+			-- bottom row:
+			elseif x < 32 then
+				-- Narshe WoB North cave #3
+				stageIndex = Stage.stageIndexForName!['Narshe North Cave #2 - WoR - voxelmap version']
+			elseif x < 60 then
+				-- ....... unused (gfx mismatch)
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 90 then
+				-- ....... unused - Tritoch Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			else
+				-- ....... unused - Narshe North Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			end
+			-- notice for this tile-layout there are 4 other rooms, namely for tritoch rooms, but there's no doors, so you can't reach them in mapIndex==41 ...
+		elseif mapIndex == 42 then
+			-- top row:
+			if x < 24 and y < 36 then
+				-- ....... unused - Narshe West Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 48 and y < 37 then
+				-- ....... unused - Narshe North Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 72 and y < 28 then
+				-- ....... unused - Narshe North Cave #2
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 100 and y < 32 then
+				-- Narshe Intro Tritoch Cave
+				stageIndex = Stage.stageIndexForName!['Narshe Tritoch Cave - Intro - voxelmap version']
+			elseif y < 20 then
+				-- ....... unused - Narshe North Bridge Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			-- bottom row:
+			elseif x < 32 then
+				-- ....... unused - Narshe North Cave #3
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 60 then
+				-- ....... unused (gfx mismatch)
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 90 then
+				-- ....... unused - Narshe Tritoch Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			else
+				-- ....... unused - Narshe North Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			end
+		elseif mapIndex == 43 then
+			-- top row:
+			if x < 24 and y < 36 then
+				-- ....... unused - Narshe West Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 48 and y < 37 then
+				-- ....... unused - Narshe North Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 72 and y < 28 then
+				-- ....... unused - Narshe North Cave #2
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 100 and y < 32 then
+				-- ....... unused - Tritoch Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif y < 20 then
+				-- ....... unused - Narshe North Bridge Cave
+				print('!!! WARNING !!! jumped to an unused region')
+			-- bottom row:
+			elseif x < 32 then
+				-- ....... unused - Narshe North Cave #3
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 60 then
+				-- ....... unused (gfx mismatch)
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 90 then
+				-- Narshe WoB Tritoch Cave
+				stageIndex = Stage.stageIndexForName!['Narshe Tritoch Cave - WoB - voxelmap version']
+			else
+				-- Narshe WoB North Cave
+				stageIndex = Stage.stageIndexForName!['Narshe North Cave - WoB - voxelmap version']
+			end
+
+		-- narshe indoors layouts:
+		-- (despite using a layout that is chopped into smaller rooms,
+		--  for the most part map #s and used rooms are 1:1)
+
+		elseif mapIndex == 24 then
+			if x < 20 and y < 20 then
+				-- ....... unused - armor shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 36 and y < 20 then
+				-- weapon shop
+				stageIndex = Stage.stageIndexForName!['Narshe Weapon Shop - voxelmap version']
+			elseif x < 50 and y < 20 then
+				-- ....... unused - item shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 72 and y < 20 then
+				-- ....... unused - relic shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 90 and y < 20 then
+				-- ....... unused - treasure house
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 30 then
+				-- ....... unused - inn
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 50 then
+				-- weapon shop room #2
+				stageIndex = Stage.stageIndexForName!['Narshe Weapon Shop Room #2 - voxelmap version']
+			elseif x < 72 then
+				-- ....... unused - arvis' house
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 92 then
+				-- ....... unused - sick dude's house
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif y < 32 then
+				-- ....... unused - elder's house
+				print('!!! WARNING !!! jumped to an unused region')
+			else
+				-- ....... unused (gfx mismatch)
+				print('!!! WARNING !!! jumped to an unused region')
+			end
+		--[[ 1:1
+		elseif mapIndex == 25 then
+			if x < 20 and y < 20 then
+				-- armor shop
+			elseif x < 36 and y < 20 then
+				-- ....... unused - weapon shop
+			elseif x < 50 and y < 20 then
+				-- ....... unused - item shop
+			elseif x < 72 and y < 20 then
+				-- ....... unused - relic shop
+			elseif x < 90 and y < 20 then
+				-- ....... unused - treasure house
+			elseif x < 30 then
+				-- ....... unused - inn
+			elseif x < 50 then
+				-- ....... unused - weapon shop room #2
+			elseif x < 72 then
+				-- ....... unused - arvis' house
+			elseif x < 92 then
+				-- ....... unused - sick dude's house
+			elseif y < 32 then
+				-- ....... unused - elder's house
+			else
+				-- ....... unused (gfx mismatch)
+			end
+		--]]
+		--[[ 1:1
+		elseif mapIndex == 26 then
+			if x < 20 and y < 20 then
+				-- ....... unused - armor shop
+			elseif x < 36 and y < 20 then
+				-- ....... unused - weapon shop
+			elseif x < 50 and y < 20 then
+				-- item shop
+			elseif x < 72 and y < 20 then
+				-- ....... unused - relic shop
+			elseif x < 90 and y < 20 then
+				-- ....... unused - treasure house
+			elseif x < 30 then
+				-- ....... unused - inn
+			elseif x < 50 then
+				-- ....... unused - weapon shop room #2
+			elseif x < 72 then
+				-- ....... unused - arvis' house
+			elseif x < 92 then
+				-- ....... unused - sick dude's house
+			elseif y < 32 then
+				-- ....... unused - elder's house
+			else
+				-- ....... unused (gfx mismatch)
+			end
+		--]]
+		--[[ 1:1
+		elseif mapIndex == 27 then
+			if x < 20 and y < 20 then
+				-- ....... unused - armor shop
+			elseif x < 36 and y < 20 then
+				-- ....... unused - weapon shop
+			elseif x < 50 and y < 20 then
+				-- ....... unused - item shop
+			elseif x < 72 and y < 20 then
+				-- relic shop
+			elseif x < 90 and y < 20 then
+				-- ....... unused - treasure house
+			elseif x < 30 then
+				-- ....... unused - inn
+			elseif x < 50 then
+				-- ....... unused - weapon shop room #2
+			elseif x < 72 then
+				-- ....... unused - arvis' house
+			elseif x < 92 then
+				-- ....... unused - sick dude's house
+			elseif y < 32 then
+				-- ....... unused - elder's house
+			else
+				-- ....... unused (gfx mismatch)
+			end
+		--]]
+		--[[ 1:1
+		elseif mapIndex == 28 then
+			if x < 20 and y < 20 then
+				-- ....... unused - armor shop
+			elseif x < 36 and y < 20 then
+				-- ....... unused - weapon shop
+			elseif x < 50 and y < 20 then
+				-- ....... unused - item shop
+			elseif x < 72 and y < 20 then
+				-- ....... unused - relic shop
+			elseif x < 90 and y < 20 then
+				-- ....... unused - treasure house
+			elseif x < 30 then
+				-- inn
+			elseif x < 50 then
+				-- ....... unused - weapon shop room #2
+			elseif x < 72 then
+				-- ....... unused - arvis' house
+			elseif x < 92 then
+				-- ....... unused - sick dude's house
+			elseif y < 32 then
+				-- ....... unused - elder's house
+			else
+				-- ....... unused (gfx mismatch)
+			end
+		--]]
+		-- mapIndex == 29 is unused
+		elseif mapIndex == 30 then
+			if x < 20 and y < 20 then
+				-- ....... unused - armor shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 36 and y < 20 then
+				-- ....... unused - weapon shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 50 and y < 20 then
+				-- ....... unused - item shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 72 and y < 20 then
+				-- ....... unused - relic shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 90 and y < 20 then
+				-- treasure house
+				stageIndex = Stage.stageIndexForName!['Narshe Treasure House - voxelmap version']
+			elseif x < 30 then
+				-- ....... unused - inn
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 50 then
+				-- ....... unused - weapon shop room #2
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 72 then
+				-- arvis' house
+				stageIndex = Stage.stageIndexForName!["Narshe Arvis' House - voxelmap version"]
+			elseif x < 92 then
+				-- sick dude's house
+				stageIndex = Stage.stageIndexForName!["Narshe Old Man's House - voxelmap version"]
+			elseif y < 32 then
+				-- elder's house
+				stageIndex = Stage.stageIndexForName!["Narshe Elder's House - voxelmap version"]
+			else
+				-- ....... unused (gfx mismatch)
+				print('!!! WARNING !!! jumped to an unused region')
+			end
+		end
+
+		newStage, freshlyLoaded = Stages.loadStage(stageIndex)
+	else
+		newStage, freshlyLoaded = Stages.loadStage(Stages.stageIndexForOriginalIndex![mapIndex])
+	end
+
 	local sameMap = newStage == prevStage
 	client.stage = newStage
 
@@ -1452,7 +1768,7 @@ end
 		destPos.x,
 		-- if it's a 3D mixin stage then y-flip by the autogenSize (i.e. the 2D stage's size)
 		-- if that's not there then this is a 2D staeg, and y-flip by its size
-		(newStage.autogenSize or newStage.size).y-1-destPos.y,
+		(newStage.autogenSize or newStage.size).y - 1 - destPos.y,
 		-1
 	))
 

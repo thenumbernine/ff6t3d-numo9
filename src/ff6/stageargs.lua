@@ -1,7 +1,6 @@
 local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local box3 = require 'vec.box3'
-local defs = require 'defs'
 local Stage = require 'stage'
 local anims = require 'anims'
 local items = require 'items'
@@ -21,6 +20,7 @@ local stageEnv = require 'ff6.stage-env'
 
 return |stageArgs, Stages|do
 	Stages.stageIndexForOriginalIndex = {}
+	Stages.mixing3DStageIndexForOriginalIndex = {}
 
 	for mapIndex=0,414 do
 		local spawnObjs = table(require('ff6.stage.'..mapIndex))
@@ -291,14 +291,13 @@ return |stageArgs, Stages|do
 		end
 
 		stageArgs:insert(stageArg)
-		if defs.mixingIn3DStages then
-			Stages.stageIndexForOriginalIndex[mapIndex] = #stageArgs
-		end
+		Stages.mixing3DStageIndexForOriginalIndex[mapIndex] = #stageArgs
 	end
 
 	-- WoB
 	do
-		local stageArg, srcStageArg = init(0)
+		local mapIndex = 0
+		local stageArg, srcStageArg = init(mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
 		stageArg.sheet = sheetBlobIndexForName!['World of Balance']
 		stageArg.palette = paletteBlobIndexForName!['generated world']
@@ -310,13 +309,13 @@ return |stageArgs, Stages|do
 
 	-- Narshe Intro Cliff
 	do
-		local stageArg, srcStageArg = init(18)
+		local mapIndex = 18
+		local stageArg, srcStageArg = init(mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
 		stageArg.paletteOffset = 0
 		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-		stageArg.makeAutogenTilemaps = false
 		setIsDay(stageArg, false)
 		stageArg.drawBackground = Stage.drawBackground_narsheIntro
 		-- hmmm how to always map directly down to surface of voxelmap?
@@ -338,7 +337,6 @@ return |stageArgs, Stages|do
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
 		stageArg.paletteOffset = 0
 		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-		stageArg.makeAutogenTilemaps = false
 		--setIsDay(stageArg, mapIndex ~= 19)	-- intro is night?
 		setIsDay(stageArg, true)
 		-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
@@ -357,7 +355,6 @@ return |stageArgs, Stages|do
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
 		stageArg.paletteOffset = 0
 		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
-		stageArg.makeAutogenTilemaps = false
 		--setIsDay(stageArg, mapIndex ~= 39)	-- intro is night?
 		setIsDay(stageArg, true)
 		-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
@@ -366,52 +363,304 @@ return |stageArgs, Stages|do
 	end
 
 	-- Narshe North Cave
-	--[[
-	map 41:
-		x<24 and y<36 -> narshe (intro?) west caves
-		x<48 and y<37 -> narshe intro north caves
-		x<32 -> narshe intro around the corner
-		x<72 and y<28 -> narshe intro northwest caves
-		... there's 9 total...
-	--]]
-	for _,mapIndex in ipairs{
-		41,		-- Intro
-		43,		-- WoB
-		36,		-- WoR
+	for _,info in ipairs{
+		-- minecart crossroads:
+		{Intro=41},	-- (38, 20)  -> yflip (38, 43)  -> 3d (11, 19)
+		{WoB=43},	-- (108, 45) -> yflip (108, 18) -> 3d (11, 19)
+		{WoR=36},	-- (108, 45) -> yflip (108, 18) -> 3d (11, 19)
 	} do
+		local suffix, mapIndex = next(info)
 		local stageArg, srcStageArg = init(mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
 		stageArg.paletteOffset = 0
 		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
-		stageArg.makeAutogenTilemaps = false
 		setIsDay(stageArg, false)
-		-- minecart crossroads:
-		-- stage 41: orig (38,20) -> yflip (38,43) -> 3d (11, 19, 0)
-		-- stage 43 & 36: orig (108,45) -> yflip (108,18) -> 3d (11, 19, 0)
-		-- (for dif stages it has dif coords...)
-		if mapIndex == 41 then
-			stageArg._2Dto3D_xyofs:set(-17-10, -24)
+		if suffix == 'Intro' then
+			stageArg._2Dto3D_xyofs:set(-38+11, -43+19)
 		else
-			stageArg._2Dto3D_xyofs:set(-97, 1)
+			stageArg._2Dto3D_xyofs:set(-108+11, -18+19)
 		end
 		finalize(stageArg, srcStageArg)
-	--[[
-	elseif mapIndex == 42	-- Intro (dest is 86,28) y-flipped (86,35)
-	-- TODO this is a same-map door ...
-	-- so in vanilla game this goes from one section of 43 to another section of 43 ...
-	-- in voxelmap there's no transition at all ... its one stage ...
-	or mapIndex == 43		-- WoB (dest is 73,60) y-flipped (73,3)
-	-- ... same
-	or mapIndex == 36		-- ... same
-	then
-	--]]
+		-- there's multiple rooms for maps 41,43,36 so we can't only identify them by their map # ...
+		stageArg.name = 'Narshe North Cave - '..suffix..' - voxelmap version'
 	end
 
-	-- TODO instead of replacing arbitrary stages
-	-- I'm going to have to chop up src/dsts into new maps ...
-	-- that means making a new stage per voxelmap (as i did originally)
-	-- and transferring to it + 2Dto3D in setMap based on the mapIndex & dest pos
+	-- Narshe Tritoch Cave
+	for _,info in ipairs{
+		-- base of stairs (notice in 2d there's 3 stair tiles while in 3d there's 2 stair tiles)
+		{Intro=42},	-- (87, 12) -> y-flipped (87, 51) -> 3d (15,48)
+		{WoB=43},	-- (74, 44) -> y-flipped (74, 19) -> 3d (15,48)
+		{WoR=36},	-- (74, 44) -> y-flipped (74, 19) -> 3d (15,48)
+	} do
+		local suffix, mapIndex = next(info)
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
+		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		if suffix == 'Intro' then
+			stageArg._2Dto3D_xyofs:set(-87+15, -51+48)
+		else
+			stageArg._2Dto3D_xyofs:set(-74+15, -19+48)
+		end
+		finalize(stageArg, srcStageArg)
+		-- there's multiple rooms for maps 42,43,36 so we can't only identify them by their map # ...
+		stageArg.name = 'Narshe Tritoch Cave - '..suffix..' - voxelmap version'
+	end
 
+	-- Narshe North Cave #2
+	for _,mapIndex in ipairs{
+		{WoB=41},
+		{WoR=36},
+	} do
+		local suffix, mapIndex = next(info)
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
+		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- minecart corner
+		-- (63, 11) -> y-flipped (63, 52) -> 3d (28, 19)
+		stageArg._2Dto3D_xyofs:set(-63+28, -52+19)
+		finalize(stageArg, srcStageArg)
+		-- there's multiple rooms for maps 41,36 so we can't only identify them by their map # ...
+		stageArg.name = 'Narshe North Cave #2 - '..suffix..' - voxelmap version'
+	end
+
+	-- Narshe North Cave #3
+	for _,mapIndex in ipairs{
+		{WoB=41},
+		{WoR=36},
+	} do
+		local suffix, mapIndex = next(info)
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
+		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- corner intersecting exits: (25, 51) -> y-flipped (25, 12) -> 3d (22, 15)
+		stageArg._2Dto3D_xyofs:set(-25+22, -12+15)
+		finalize(stageArg, srcStageArg)
+		-- there's multiple rooms for maps 41,36 so we can't only identify them by their map # ...
+		stageArg.name = 'Narshe North Cave #3 - '..suffix..' - voxelmap version'
+	end
+
+	-- Narshe North Bridge Cave
+	for _,mapIndex in ipairs{
+		{WoB=41},
+		{WoR=36},
+	} do
+		local suffix, mapIndex = next(info)
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
+		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- box: (114, 12) -> y-flipped (114, 51) -> 3d (27, 31)
+		stageArg._2Dto3D_xyofs:set(-114+27, -51+31)
+		finalize(stageArg, srcStageArg)
+		-- there's multiple rooms for maps 41,36 so we can't only identify them by their map # ...
+		stageArg.name = 'Narshe North Bridge Cave - '..suffix..' - voxelmap version'
+	end
+
+	-- Narshe Weapon Shop
+	do
+		local mapIndex = 24
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Weapon Shop"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- table base: (24, 9) -> y-flipped (24, 54) -> 3d (2, 20)
+		stageArg._2Dto3D_xyofs:set(-24+2, -54+20)
+		finalize(stageArg, srcStageArg)
+		stageArg.name = 'Narshe Weapon Shop - voxelmap version'
+	end
+
+	-- Narshe Weapon Shop Room #2
+	do
+		local mapIndex = 24
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Weapon Shop"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- pisspot: (47, 49) -> y-flipped (47, 14) -> 3d (10, 12)
+		stageArg._2Dto3D_xyofs:set(-47+10, -14+12)
+		finalize(stageArg, srcStageArg)
+		stageArg.name = 'Narshe Weapon Shop Room #2 - voxelmap version'
+	end
+
+	-- Narshe Armor Shop
+	do
+		local mapIndex = 25
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Armor Shop"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- counter corner: (8, 8) -> y-flipped (8, 55) -> 3d (5, 19)
+		stageArg._2Dto3D_xyofs:set(-8+5, -55+19)
+		finalize(stageArg, srcStageArg)
+	end
+
+	-- Narshe Item Shop
+	do
+		local mapIndex = 26
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Item Shop"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- counter corner: (45, 9) -> y-flipped (45, 54) -> 3d (4, 8)
+		stageArg._2Dto3D_xyofs:set(-45+4, -54+8)
+		finalize(stageArg, srcStageArg)
+	end
+
+	-- Narshe Relic Shop
+	do
+		local mapIndex = 27
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Relic Shop"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- counter corner: (65, 8) -> y-flipped (65, 55) -> 3d (11, 10)
+		stageArg._2Dto3D_xyofs:set(-65+11, -55+10)
+		finalize(stageArg, srcStageArg)
+	end
+
+	-- Narshe Inn
+	do
+		local mapIndex = 28
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Inn"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- counter corner: (5, 39) -> y-flipped (5, 14) -> 3d (3, 10)
+		stageArg._2Dto3D_xyofs:set(-5+3, -14+10)
+		finalize(stageArg, srcStageArg)
+	end
+
+	-- Narshe Treasure House
+	do
+		local mapIndex = 30
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Treasure House"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- armor: (76, 9) -> y-flipped (76, 54) -> 3d (1, 12)
+		stageArg._2Dto3D_xyofs:set(-76+1, -54+12)
+		finalize(stageArg, srcStageArg)
+		stageArg.name = 'Narshe Treasure House - voxelmap version'
+	end
+
+	-- Narshe Arvis' House
+	do
+		local mapIndex = 30
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Arvis' House"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- fireplace: (62, 35) -> y-flipped (62, 28) -> 3d (10, 8)
+		stageArg._2Dto3D_xyofs:set(-62+10, -28+8)
+		finalize(stageArg, srcStageArg)
+		stageArg.name = "Narshe Arvis' House - voxelmap version"
+	end
+
+	-- Narshe Old Man's House
+	do
+		local mapIndex = 30
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Old Man's House"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- clock: (83, 31) -> y-flipped (83, 32) -> 3d (6, 19)
+		stageArg._2Dto3D_xyofs:set(-83+6, -32+19)
+		finalize(stageArg, srcStageArg)
+		stageArg.name = "Narshe Old Man's House - voxelmap version"
+	end
+
+	-- Narshe Elder's House
+	do
+		local mapIndex = 30
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Elder's House"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- fireplace: (109, 13) -> y-flipped (109, 50) -> 3d (7, 16)
+		stageArg._2Dto3D_xyofs:set(-109+7, -50+16)
+		finalize(stageArg, srcStageArg)
+		stageArg.name = "Narshe Elder's House - voxelmap version"
+	end
+
+	-- Tutorial House Main
+	do
+		local mapIndex = 104
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Tutorial House"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- pissbucket: (106, 47) -> y-flipped (106, 16) -> 3d (23, 9)
+		stageArg._2Dto3D_xyofs:set(-106+23, -16+9)
+		finalize(stageArg, srcStageArg)
+	end
+
+	-- Tutorial House Room #3
+	for _,mapIndex in ipairs{105, 106, 107} do
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Tutorial House"]
+		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
+		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
+		setIsDay(stageArg, false)
+		-- pisspot: (61, 28) -> y-flipped (61, 35) -> 3d (9, 21)
+		if mapIndex == 105 then
+			stageArg._2Dto3D_xyofs:set(-61+9, -35+21)
+		elseif mapIndex == 106 then
+			stageArg._2Dto3D_xyofs:set(-61+19, -35+21)
+		elseif mapIndex == 107 then
+			stageArg._2Dto3D_xyofs:set(-61+29, -35+21)
+		end
+		finalize(stageArg, srcStageArg)
+	end
 end
