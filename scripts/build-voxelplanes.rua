@@ -9,7 +9,7 @@ local plane3d = require 'vec-ffi.create_plane'{ctype='double', dim=3}
 -- chdir to the ff6t3d dir
 path(arg[0]):getdir()'..':cd()
 
--- [[
+--[[
 local clipdir = path'clipmesh'
 clipdir:mkdir(true)
 --]]
@@ -174,7 +174,7 @@ end
 				sideMesh:removeEmptyTris()
 				sideMesh:removeUnusedVtxs()
 
-				-- [=[
+				--[=[
 				sideMesh.mtlFilenames = {'../mesh3d.mtl'}
 				OBJLoader:save(clipdir/(f:getext()..'-'..i..'.obj'), sideMesh)
 				--]=]
