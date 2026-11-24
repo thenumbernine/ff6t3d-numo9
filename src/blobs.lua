@@ -123,7 +123,7 @@ local mesh3DNameForIndex = table{
 	'cube without bottom',					-- 16 -- TODO not needed anymore now that I have voxelmap cull faces.  cube like 0 but with no z- side.  good for occluding the bottom of your level.
 	'cube with top, mirrored',				-- 17 ... can't 3D orientations do this? cube like 4 but with ... x-axis mirrored, and handedness converted back to rhs.
 	'cube mirrored',						-- 18 - cube like 0 but with ... x-axis mirrored, and handedness converted back to rhs.
-	'quarter cube',							-- 19 - cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
+	'bottom quarter cube',					-- 19 - cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
 	'Narshe sloped chimney',				-- 20
 	'Thamasa square chimney',				-- 21
 	'corner 0,0,0,1',						-- 22 - corner profile: 0,0,0,1.  edges x- and y- are on z=0, then x+ and y+ slope up to z=1 (1 corner up)
@@ -134,23 +134,21 @@ local mesh3DNameForIndex = table{
 	'offset plus quad',						-- 27, used for world single trees. quad + like 15 but offset, used for single trees in the world map
 	'double plus quad',						-- 28 used for world double trees. quad + like 15 but double, used for double trees in the world map
 	'offset double plus quad',				-- 29 used for world forests. quad double + like 27, used for forests in the world map
-	--[[
-30 \
-31  = texture coords unchanged, slope in y- x- y+ dirs
-32 /
-33 \
-34  = 22 (1 up, 3 down) but rotated mesh but with texcoords not rotated
-35 /
-36 \
-37  = 25 (3 up, 1 down) but rotated mesh but with texcoords not rotated
-38 /
-39 = texcordos unchanged slope in x+ dir(why didn't mesh #1 work again? )
-40 \
-41  \_ like 25,36,37,38 but without top clipped, so that there is one continuous plane, and so you don't need a cap of tile 25 on top.
-42  /
-43 /
-
-	--]]
+	'slope in y-, texcoords unchanged',		-- 30
+	'slope in x-, texcoords unchanged',		-- 31
+	'slope in y+, texcoords unchanged',		-- 32
+	'corner 1,0,0,0, texcoords unchanged',	-- 33
+	'corner 0,1,0,0, texcoords unchanged',	-- 34
+	'corner 0,0,1,0, texcoords unchanged',	-- 35
+	'corner 1,0,1,1, texcoords unchanged',	-- 36
+	'corner 1,1,0,1, texcoords unchanged',	-- 37
+	'corner 1,1,1,0, texcoords unchanged',	-- 38
+	'slope in x+, texcoords unchanged',		-- 39
+	'corner 0,1,2,1, texcoords unchanged',	-- 40
+	'corner 1,0,1,2, texcoords unchanged',	-- 41
+	'corner 2,1,0,1, texcoords unchanged',	-- 42
+	'corner 1,2,1,0, texcoords unchanged',	-- 43
+	'top quarter cube',						-- 44
 }
 local mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
