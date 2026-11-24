@@ -149,6 +149,7 @@ local mesh3DNameForIndex = table{
 	'corner 2,1,0,1, texcoords unchanged',	-- 42
 	'corner 1,2,1,0, texcoords unchanged',	-- 43
 	'top quarter cube',						-- 44
+	'stairs',								-- 45 = minecraft-style stairs
 }
 local mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
@@ -929,18 +930,18 @@ local paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,n
 
 -- voxelmap name for key
 local voxelmapNameForIndex = {
-	[0] = "Sabin's House",
-	"Thamasa",
+	[0] = "Sabin's House",				-- 0
+	"Thamasa",							-- 1
 	"Orbonne Monestary",				-- 2 ... maybe I'll get rid of this?
 	"Temp Procedural World",			-- 3 ... got rid of this and replaced with a 1x1x1 ... but I'm too lazy to reorder
-	"Figaro Castle Library",
+	"Figaro Castle Library",			-- 4
 	"World of Balance Cube",			-- 5 ... I got rid of this ... maybe I should bring it back? idk.
 	"World of Balance Cube Side 1",		-- 6
 	"World of Balance Cube Side 2",		-- 7
 	"World of Balance Cube Side 3",		-- 8
 	"World of Balance Cube Side 4",		-- 9
 	"World of Balance Cube North Pole",	-- 10
-	"World of Balance Cube South Pole",
+	"World of Balance Cube South Pole",	-- 11
 	"Narshe",							-- 12 <-> maps #19, 20, 32
 	"Narshe 2",							-- 13 <-> maps #21, 33, 39
 	"Narshe Weapon Shop",				-- 14 <-> map #24
