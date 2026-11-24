@@ -155,7 +155,7 @@ local mesh3DNameForIndex = table{
 local mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
 local sheetBlobNameForIndex = {
-	[0] = 'Characters #1',	-- 0
+	[0] = 'Characters #1',			-- 0
 	'Characters #2',
 	'Characters #3',
 	'Characters #4',
@@ -165,13 +165,13 @@ local sheetBlobNameForIndex = {
 	'Characters #8',
 	'Characters #9',
 	'Characters #10',
-	'Characters #11',		-- 10
+	'Characters #11',				-- 10
 
-	'generic',				-- 11 goes with palette "generic"
-	'old quantized world map',	-- 12 (TODO delete me too?)
-	'Narshe',				-- 13
+	'generic',						-- 11 goes with palette "generic"
+	'old quantized world map',		-- 12 (TODO delete me too?)
+	'Narshe',						-- 13
 
-	'Monsters #1',			-- 14
+	'Monsters #1',					-- 14
 	'Monsters #2',
 	'Monsters #3',
 	'Monsters #4',
@@ -180,24 +180,24 @@ local sheetBlobNameForIndex = {
 	'Monsters #7',
 	'Monsters #8',
 	'Monsters #9',
-	'Monsters #10',			-- 23
+	'Monsters #10',					-- 23
 
-	'Battle Animations #1',	-- 24	-- NO LONGER USED
+	'Battle Animations #1',			-- 24	-- NO LONGER USED
 	'Battle Animations #2',			-- NO LONGER USED
 	'Battle Animations #3',			-- NO LONGER USED
 	'Battle Animations #4',			-- NO LONGER USED
 	'Battle Animations #5',			-- NO LONGER USED
 	'Battle Animations #6',			-- NO LONGER USED
-	'Battle Animations #7',	-- 30	-- NO LONGER USED
+	'Battle Animations #7',			-- 30	-- NO LONGER USED
 
-	'World of Balance',		-- 31 ... very similar to genearted tileset 0, but with extra billboards for 3D voxel popups
-	'World of Ruin',		-- 32 ... identical to generated map sheet 1 but I reserve the right to add things to it
+	'World of Balance',				-- 31 ... very similar to genearted tileset 0, but with extra billboards for 3D voxel popups
+	'World of Ruin',				-- 32 ... identical to generated map sheet 1 but I reserve the right to add things to it
 
-	'Narshe Indoors',		-- 33
-	'Vehicles',				-- 34 .. chocobo, magitek, raft, airship ... copied from ff6lib's run-vehicle-sheet.lua to produce its worldgfx/vehicle-sheet.png
-	'Narshe Cliff Background',	-- 35
-	'Narshe Mines',			-- 36
-	'Narshe Animations',	-- 37	steam, smoke, gears
+	'Narshe Indoors',				-- 33
+	'Vehicles',						-- 34 .. chocobo, magitek, raft, airship ... copied from ff6lib's run-vehicle-sheet.lua to produce its worldgfx/vehicle-sheet.png
+	'Narshe Cliff Background',		-- 35
+	'Narshe Mines',					-- 36
+	'Narshe Animations',			-- 37	steam, smoke, gears
 
 	-- generated from scripts/build-prelim-tilemaps.rua ...
 
