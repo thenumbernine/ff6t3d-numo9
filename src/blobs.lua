@@ -150,6 +150,7 @@ local mesh3DNameForIndex = table{
 	'corner 1,2,1,0, texcoords unchanged',	-- 43
 	'top quarter cube',						-- 44
 	'stairs',								-- 45 = minecraft-style stairs
+	'stairs y+, texcoords unchanged',		-- 46 = minecraft-style stairs
 }
 local mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
@@ -960,7 +961,7 @@ local voxelmapNameForIndex = {
 	"Colosseum",						-- 27
 	"World of Balance FlatWorld",		-- 28 <-> map #0
 	"Narshe West Caves #1 & #2",		-- 29
-	"Narshe Moogle Caves",				-- 30
+	"Narshe Moogle Caves",				-- 30 (use sheet 113 for moogle hay)
 }
 local voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
