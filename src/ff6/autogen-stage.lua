@@ -202,7 +202,7 @@ AutogenStage.onClientStep = |:, playerEnt|do
 	-- what to test for ...
 	if self.originalIndex >= 3 then
 --print('step')
-		local x, y = playerEnt.standPos.x, playerEnt.standPos.y
+		local x, y = self:_3Dto2D(playerEnt.standPos.x, playerEnt.standPos.y, 0)
 --print('x,y', x, y)
 		local tile55 = self:getTile(1, x, y)
 --print('tile55', ('0x%02x'):format(tile55))
@@ -655,8 +655,10 @@ end
 -- expects integers in numo9 (y-flipped from vanilla) coordinates
 -- returns the numo9 8x8 tile (i.e. 10-bits) ... or should I return the 16x6 (8-bits) tile?
 AutogenStage.getTile = |:, layer, x, y|do
-	if x < 0 or x >= self.size.x
-	or y < 0 or y >= self.size.y
+	-- oh man what a mess ... the autogenSize stuff is for when my Stage's steal a bunch of methods from AutogenStage's
+	-- TODO proper way is NOT THIS but instead to reimplement everything for the stage-of-autogen-stage
+	if x < 0 or x >= (self.autogenSize or self.size).x
+	or y < 0 or y >= (self.autogenSize or self.size).y
 	then return end
 
 	local aux = self!.aux
@@ -667,13 +669,13 @@ AutogenStage.getTile = |:, layer, x, y|do
 
 	local tx = layerInfo.tilemapOfsX + x
 	-- TODO ever need to wrap?
-	local ty = layerInfo.tilemapOfsY + self.size.y - 1 - y
+	local ty = layerInfo.tilemapOfsY + (self.autogenSize or self.size).y - 1 - y
 	return tget(layerInfo.tilemap, tx, ty)
 end
 
 AutogenStage.setTile = |:, layer, x, y, value|do
-	if x < 0 or x >= self.size.x
-	or y < 0 or y >= self.size.y
+	if x < 0 or x >= (self.autogenSize or self.size).x
+	or y < 0 or y >= (self.autogenSize or self.size).y
 	then return end
 
 	local aux = self!.aux
@@ -684,7 +686,7 @@ AutogenStage.setTile = |:, layer, x, y, value|do
 
 	local tx = layerInfo.tilemapOfsX + x
 	-- TODO ever need to wrap?
-	local ty = layerInfo.tilemapOfsY + self.size.y - 1 - y
+	local ty = layerInfo.tilemapOfsY + (self.autogenSize or self.size).y - 1 - y
 	tset(layerInfo.tilemap, tx, ty, value)
 end
 
@@ -709,8 +711,8 @@ end
 -- for idleWander characters i.e. npcs
 -- expects integers
 AutogenStage.canWanderOnto = |:, e, x, y, z|do
-	if x < 0 or x >= self.size.x
-	or y < 0 or y >= self.size.y
+	if x < 0 or x >= (self.autogenSize or self.size).x
+	or y < 0 or y >= (self.autogenSize or self.size).y
 	then return false end
 
 	if not self.originalIndex then

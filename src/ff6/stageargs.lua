@@ -279,7 +279,7 @@ return |stageArgs, Stages|do
 			-- if we are querying blocked-ness or not then we want to offset
 			-- TODO is there any other time we call getTileProps?
 			stage.getTileProps = |:, layer, x, y|do
-				x, y, z = self:_2Dto3D(x, y, z)
+				x, y, z = self:_3Dto2D(x, y, z)
 				return AutogenStage.getTileProps(self, layer, x, y)
 			end
 
@@ -292,6 +292,25 @@ return |stageArgs, Stages|do
 
 		stageArgs:insert(stageArg)
 		Stages.mixing3DStageIndexForOriginalIndex[mapIndex] = #stageArgs
+	end
+
+	local build3Dto2D=|stageArg, srcStageArg|do
+		local lookup = {}
+		for y=0,srcStageArg.size[2]-1 do
+			for x=0,srcStageArg.size[1]-1 do
+				local nx, ny = stageArg:_2Dto3D_xy(x, y, 0)
+				if nx ~= x or ny ~= y then
+					lookup[nx] ??= {}
+					lookup[nx][ny] ??= {}
+					lookup[nx][ny] = {x, y}
+				end
+			end
+		end
+		stageArg._3Dto2D = |:, x, y, z|do
+			local v = lookup[x]?[y]
+			if v then return v[1], v[2], 0 end
+			return x, y, 0
+		end
 	end
 
 	-- WoB
@@ -341,6 +360,34 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, true)
 		-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
 		finalize(stageArg, srcStageArg)
+		-- wow this one needs no xyofs ... for the main ground floor at least ....
+		-- for the stairs tho ...
+		stageArg._2Dto3D_xy = |:, x, y, z|do
+			-- stairs to armor shop
+			if x == 43 and y >= 43 and y <= 50 then return x, y-4, z end
+			-- stairs to Arvis house
+			if x == 48 and y >= 35 and y <= 37 then return x, math.clamp(y-1, 34, 35), z end
+			if x >= 47 and x <= 48 and y == 38 then return x, y-2, z end
+			if x == 47 and y >= 39 and y <= 40 then return x, 37, z end
+			if x >= 47 and x <= 50 and y == 41 then return x, y-3, z end
+			if x >= 49 and x <= 51 and y >= 39 and y <= 40 then return x, y-3, z end
+			if x == 50 and y >= 42 and y <= 43 then return x, y-4, z end
+			-- upper ledge
+			if x >= 51
+			or (x == 50 and y >= 24 and y <= 34)
+			or (x == 49 and y >= 24 and y <= 32)
+			or (x == 48 and y >= 27 and y <= 31)
+			or (x >= 46 and y >= 44)
+			-- walkway
+			or y == 55
+			or (x <= 29 and y >= 51)
+			then
+				return x, y-4, z
+			end
+			-- default
+			return x, y, z
+		end
+		build3Dto2D(stageArg, srcStageArg)
 	end
 
 	-- Narshe North
@@ -358,8 +405,27 @@ return |stageArgs, Stages|do
 		--setIsDay(stageArg, mapIndex ~= 39)	-- intro is night?
 		setIsDay(stageArg, true)
 		-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
-		stageArg._2Dto3D_xyofs:set(-16, -10)
 		finalize(stageArg, srcStageArg)
+
+		--stageArg._2Dto3D_xyofs:set(-16, -10)
+		stageArg._2Dto3D_xy=|:,x,y,z|do
+			if y >= 31 then
+				return x-16, y-12, z
+			elseif y >= 27 then
+				return x-16, y-11, z
+			else
+				return x-16,y-10,z
+			end
+		end
+		stageArg._3Dto2D_xy=|:,x,y,z|do
+			if y >= 31-12 then
+				return x+16, y+12, 0
+			elseif y >= 27-11 then
+				return x+16, y+11, 0
+			else
+				return x+16, y+10, 0
+			end
+		end
 	end
 
 	-- Narshe North Cave

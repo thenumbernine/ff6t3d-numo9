@@ -11,12 +11,15 @@ local InnFadeIn = commonEvents!.InnFadeIn
 local InnNormal = commonEvents!.InnNormal
 local Return = commonEvents!.Return
 
+local narsheEvents = require 'ff6.event.narshe'
+local InitSong = narsheEvents!.InitSong
+
 map.touch[0]=||do
 	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x29, 0x26}, useStartEvent=true}
 end
 
-map.start = require 'ff6.event.30'!.start
+map.start = InitSong
 
 map.npc[0]=||do
 	dialog"200 GP per night!\nNeed a rest?\n[PROMPT] Sure\n[PROMPT] Nope"

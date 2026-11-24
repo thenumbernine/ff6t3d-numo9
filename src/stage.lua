@@ -50,6 +50,8 @@ Stage.init = |:, args|do
 	self.originalIndex = args.originalIndex
 
 	self._2Dto3D_xyofs = vec2(args._2Dto3D_xyofs or self._2Dto3D_xyofs)
+	self._2Dto3D_xy = args._2Dto3D_xy
+	self._3Dto2D_xy = args._3Dto2D_xy
 
 	-- load voxel vs tilemap data
 	self:initData(args)
@@ -1335,11 +1337,15 @@ end
 
 Stage._2Dto3D = |:, ...| self:_2Dto3D_z(self:_2Dto3D_xy(...))
 
--- this is going to make assumptions
--- first that it is for pos, and therefore z=0 (instead of standPos z=-1)
-Stage._3Dto2D = |:,x,y,z|do
+Stage._3Dto2D_xy = |:, x, y, z|do
 	x -= self._2Dto3D_xyofs.x
 	y -= self._2Dto3D_xyofs.y
+	return x, y, z
+end
+-- this is going to make assumptions
+-- first that it is for pos, and therefore z=0 (instead of standPos z=-1)
+Stage._3Dto2D = |:, x, y, z|do
+	x, y, z = self:_3Dto2D_xy(x, y, z)
 	return x, y, 0
 end
 

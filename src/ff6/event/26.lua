@@ -5,12 +5,15 @@ local map = {touch={}, npc={}}
 ---------------- map26_ ----------------
 -- Narshe: Item Shop
 
+local narsheEvents = require 'ff6.event.narshe'
+local InitSong = narsheEvents!.InitSong
+
 map.touch[0]=||do
 	if not eventFlagGet(164) then return end
 	setMap{mapIndex=32, dir=2, pos={0x29, 0x18}, useStartEvent=true}
 end
 
-map.start = require 'ff6.event.30'!.start
+map.start = InitSong
 
 map.npc[0]=||do
 	if eventFlagGet(164) then

@@ -15,7 +15,10 @@ local SetCharFlagForDir = commonEvents!.SetCharFlagForDir
 local SetPartyForCharFlag = commonEvents!.SetPartyForCharFlag
 
 local ChooseAScenarioKupo = require 'ff6.event.story-3-fork'!.ChooseAScenarioKupo
-local NarsheKefkaBattleRevealNPCsForParty = require 'ff6.event.narshe'!.NarsheKefkaBattleRevealNPCsForParty
+
+local narsheEvents = require 'ff6.event.narshe'
+local InitSong = narsheEvents!.InitSong
+local NarsheKefkaBattleRevealNPCsForParty = narsheEvents!.NarsheKefkaBattleRevealNPCsForParty
 
 local _0cc241=||do
 	dialog"Change group members?\n[PROMPT] Yes\n[PROMPT] No"
@@ -83,14 +86,7 @@ map.touch[6]=||do
 end
 
 -- also map24_start, map25_start, map26_start, map27_start, map28_start, map29_start
-map.start=||do
-	if eventFlagGet(460) then return end
-	if eventFlagGet(164) then
-		playSong(79)
-	else
-		playSong(23)
-	end
-end
+map.start=InitSong
 
 map.npc[22]=||do
 	dialog"NARSHE'S ELDER: Our battle lies before us. We must make ourselves ready."

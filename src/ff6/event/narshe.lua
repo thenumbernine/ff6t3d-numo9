@@ -7,6 +7,16 @@ local M = {}
 local commonEvents = require 'ff6.event.common'
 local _0acb9f = commonEvents!._0acb9f
 
+-- map24_start, map25_start, map26_start, map27_start, map28_start, map29_start, map30_start
+M.InitSong=||do
+	if eventFlagGet(460) then return end
+	if eventFlagGet(164) then
+		playSong(79)
+	else
+		playSong(23)
+	end
+end
+
 --_0cb1e7:
 M.NarsheOpenSecretCave=||do
 	setMapLayer{layer=1, x=14, y=54, w=3, h=3, data={246, 247, 210, 82, 0, 248, 98, 0, 97}}

@@ -915,11 +915,12 @@ objMove = |objIndex, ff6dir, dist| do
 		obj.seq = nil
 		obj.hflip = nil
 	end
-	local v = dirForIndex[obj.dirIndex]
+	local dir = dirForIndex[obj.dirIndex]
 	local path = range(0,dist):mapi(|i| do
-		local pos = obj.standPos + v * i
+		local posX = obj.standPos.x + dir.x * i
+		local posY = obj.standPos.y + dir.y * i
 		-- -1 for standPos
-		return vec3(gameState.client.stage:_2Dto3D_z(pos.x, pos.y, -1))
+		return vec3(gameState.client.stage:_2Dto3D_z(posX, posY, -1))
 	end)
 	obj:walkAlongPath(path, obj.seq)
 

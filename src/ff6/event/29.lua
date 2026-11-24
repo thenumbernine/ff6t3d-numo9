@@ -5,6 +5,9 @@ local map = {touch={}, npc={}}
 ---------------- map29_ ----------------
 -- Narshe: Cafe
 
-map.start = require 'ff6.event.30'!.start
+local narsheEvents = require 'ff6.event.narshe'
+local InitSong = narsheEvents!.InitSong
+
+map.start = InitSong
 
 return map
