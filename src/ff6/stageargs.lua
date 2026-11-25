@@ -294,6 +294,7 @@ return |stageArgs, Stages|do
 		Stages.mixing3DStageIndexForOriginalIndex[mapIndex] = #stageArgs
 	end
 
+	--[[
 	local build3Dto2D=|stageArg, srcStageArg|do
 		local lookup = {}
 		for y=0,srcStageArg.size[2]-1 do
@@ -312,6 +313,7 @@ return |stageArgs, Stages|do
 			return x, y, 0
 		end
 	end
+	--]]
 
 	-- WoB
 	do
@@ -387,7 +389,32 @@ return |stageArgs, Stages|do
 			-- default
 			return x, y, z
 		end
-		build3Dto2D(stageArg, srcStageArg)
+		-- improvised from the above function
+		stageArg._3Dto2D = |:, x, y, z|do
+			-- stairs to armor shop
+			if x == 43 and y >= 43-4 and y <= 50-4 then return x, y+4, 0 end
+			-- stairs to Arvis house
+			if x == 48 and y >= 34 and y <= 35 then return x, y+1, 0 end
+			if x >= 47 and x <= 48 and y == 36 then return x, y+2, 0 end
+			if x == 47 and y == 37 then return x, 39, 0 end
+			if x >= 47 and x <= 50 and y == 41-3 then return x, y+3, 0 end
+			if x >= 49 and x <= 51 and y >= 39-3 and y <= 40-3 then return x, y+3, 0 end
+			if x == 50 and y >= 42-4 and y <= 43-4 then return x, y+4, 0 end
+			-- upper ledge
+			if x >= 51
+			or (x == 50 and y >= 24-4 and y <= 34-4)
+			or (x == 49 and y >= 24-4 and y <= 32-4)
+			or (x == 48 and y >= 27-4 and y <= 31-4)
+			or (x >= 46 and y >= 44-4)
+			-- walkway
+			or y == 55-4
+			or (x <= 29 and y >= 51-4)
+			then
+				return x, y+4, 0
+			end
+			-- default
+			return x, y, 0
+		end
 	end
 
 	-- Narshe North
@@ -414,10 +441,10 @@ return |stageArgs, Stages|do
 			elseif y >= 27 then
 				return x-16, y-11, z
 			else
-				return x-16,y-10,z
+				return x-16, y-10, z
 			end
 		end
-		stageArg._3Dto2D_xy=|:,x,y,z|do
+		stageArg._3Dto2D=|:,x,y,z|do
 			if y >= 31-12 then
 				return x+16, y+12, 0
 			elseif y >= 27-11 then
@@ -715,7 +742,7 @@ return |stageArgs, Stages|do
 		local stageArg, srcStageArg = init(mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Tutorial House"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
-		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.palette = paletteBlobIndexForName!['Narshe Indoors']
 		stageArg.paletteOffset = 0
 		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
 		setIsDay(stageArg, false)

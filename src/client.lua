@@ -889,6 +889,17 @@ end
 		if scene.onClientStep then
 			scene:onClientStep(ent)
 		end
+
+if debugDraw2D3D then
+	local vec3 = require 'vec.vec3'
+	local v = ent.pos:clone():floor()
+	print('new pos', v)
+	local c = vec3(stage:_3Dto2D(v:unpack()))
+	print('new 3D->2D pos', c)
+	local d = vec3(stage:_2Dto3D(c:unpack()))
+	print('new 3D->2D->3D pos', d)
+end
+
 	end
 
 	if not ent.battle

@@ -50,7 +50,9 @@ Stage.init = |:, args|do
 	self.originalIndex = args.originalIndex
 
 	self._2Dto3D_xyofs = vec2(args._2Dto3D_xyofs or self._2Dto3D_xyofs)
+	self._2Dto3D = args._2Dto3D
 	self._2Dto3D_xy = args._2Dto3D_xy
+	self._3Dto2D = args._3Dto2D
 	self._3Dto2D_xy = args._3Dto2D_xy
 
 	-- load voxel vs tilemap data
@@ -1227,12 +1229,18 @@ Stage.draw = |:, client|do
 			poke(ramaddr'paletteBlobIndex', self.autogenPalette or paletteBlobIndexForName.map_dynamic)
 			local sx,sy = self.autogenSize:unpack()
 			local r = debugDraw2D3DRadius or 3
+
+			-- view center is set to the ent that the client is following
 			local cx3d = math.floor(client.view.center.x)
 			local cy3d = math.floor(client.view.center.y)
-			local cx, cy = self:_3Dto2D(cx3d, cy3d, 0)
+			local cz3d = math.floor(client.view.center.z)
+
+			-- convert stage 3D pos to y-flipped 2d-stage pos...
+			local cx, cy, cz = self:_3Dto2D(cx3d, cy3d, cz3d)
 			for v=math.clamp(cy-r,0,sy-1),math.clamp(cy+r,0,sy-1) do
 				for u=math.clamp(cx-r,0,sx-1),math.clamp(cx+r,0,sx-1) do
-					local x,y,z = self:_2Dto3D(u,v,0)
+					-- convert back to 3d to decide where to draw
+					local re3dx,re3dy,re3dz = self:_2Dto3D(u,v,cz)
 					for _,zAndLayer in ipairs(aux.zAndLayers) do
 						local layerIndex = zAndLayer.layer
 						local layer = aux.layers[layerIndex]
@@ -1243,9 +1251,9 @@ Stage.draw = |:, client|do
 --print('tilemap', layer.tilemap, 'u', u, 'v', v, 'ti', ('%04x'):format(ti))
 							matpush()
 							mattrans(
-								x, -- - layer.pos[1],
-								y+1, -- - layer.pos[2],
-								z+.1
+								re3dx,		-- layer.pos[1],
+								re3dy+1,	-- layer.pos[2],
+								re3dz+.1
 							)
 							matscale(1/16, -1/16, 1/16)
 							spr(
