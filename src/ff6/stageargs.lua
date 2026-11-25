@@ -728,7 +728,7 @@ return |stageArgs, Stages|do
 		local stageArg, srcStageArg = init(mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Tutorial House"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
-		stageArg.palette = paletteBlobIndexForName!['Narshe']
+		stageArg.palette = paletteBlobIndexForName!['Narshe Indoors']
 		stageArg.paletteOffset = 0
 		stageArg.voxelmapCullSideFlags = 0xff	-- indoors
 		setIsDay(stageArg, false)
@@ -737,7 +737,7 @@ return |stageArgs, Stages|do
 		finalize(stageArg, srcStageArg)
 	end
 
-	-- Tutorial House Room #3
+	-- Tutorial House Rooms #1-#3
 	for _,mapIndex in ipairs{105, 106, 107} do
 		local stageArg, srcStageArg = init(mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Tutorial House"]
