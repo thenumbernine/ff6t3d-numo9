@@ -31,6 +31,7 @@ return |stageArgs, Stages|do
 		stageArg.voxelmapCullSideFlags = 0
 		stageArg.makeAutogenTilemaps = true
 		stageArg.drawBackground = Stage.drawBackground_black
+		stageArg.size = vec2(stageArg.size)
 
 		-- Stage only calls this upon load, not upon changing stages
 		-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
@@ -240,7 +241,7 @@ return |stageArgs, Stages|do
 		local mapIndex = srcStageArg!.originalIndex
 		local autogenPalette = srcStageArg.palette
 		local autogenPaletteOffset = srcStageArg.paletteOffset
-		local autogenSize = vec2(srcStageArg.size)
+		local autogenSize = srcStageArg.size:clone()
 		local oldOnLoad = srcStageArg.onload
 
 		stageArg.onload = |stage, reload|do
@@ -297,8 +298,8 @@ return |stageArgs, Stages|do
 	--[[
 	local build3Dto2D=|stageArg, srcStageArg|do
 		local lookup = {}
-		for y=0,srcStageArg.size[2]-1 do
-			for x=0,srcStageArg.size[1]-1 do
+		for y=0,srcStageArg.size.y-1 do
+			for x=0,srcStageArg.size.x-1 do
 				local nx, ny = stageArg:_2Dto3D_xy(x, y, 0)
 				if nx ~= x or ny ~= y then
 					lookup[nx] ??= {}

@@ -74,7 +74,7 @@ local AutogenStage = Stage:subclass()
 
 AutogenStage.initData = |:, args|do
 	-- vec3 to be voxelmap-stage-compat
-	self.size = args!.size -> (|size| vec3(size![1], size![2], 0))
+	self.size = vec3(args!.size!.x, args!.size!.y, 0)
 	local aux = mapAuxInfo![1+self!.originalIndex]
 	self.aux = aux
 
