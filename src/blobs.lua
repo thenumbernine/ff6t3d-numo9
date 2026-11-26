@@ -858,25 +858,18 @@ local paletteBlobNameForIndex = {
 	'Battle Animations #7',
 	'Battle Animations #8',		-- 11
 
-	'TODO REMOVEME',			-- 12 - NO LONGER NEEDED
-	'TODO REMOVEME',			-- 13 - NO LONGER NEEDED
+	'Narshe Indoors',			-- 12 .. goes with sheet "Narshe Indoors" used in voxelmaps 13-23
 
-	'TODO REMOVEME',			-- 14 - NO LONGER NEEDED
+	'Narshe Mines',				-- 13 .. sheet "Narshe Mines"
+	'Narshe Animations',		-- 14 .. sheet "Narshe Animations": narshe town steam, gears, windmill
 
-	'Narshe Indoors',			-- 15 .. goes with sheet "Narshe Indoors" used in voxelmaps 13-23
+	'Characters #1',			-- 15 \_ sheets: "Characters #1"-8 <-> ff6.characterPaletteIndexes[]
+	'Characters #2',			-- 16 /
 
-	'TODO REMOVEME',			-- 16 - NO LONGER NEEDED.
-
-	'Narshe Mines',				-- 17 .. sheet "Narshe Mines"
-	'Narshe Animations',		-- 18 .. sheet "Narshe Animations": narshe town steam, gears, windmill
-
-	'Characters #1',			-- 19 \_ sheets: "Characters #1"-8 <-> ff6.characterPaletteIndexes[]
-	'Characters #2',			-- 20 /
-
-	'Monsters #1',				-- 21
+	'Monsters #1',				-- 17
 	'Monsters #2',
 	'Monsters #3',
-	'Monsters #4',
+	'Monsters #4',				-- 20
 	'Monsters #5',
 	'Monsters #6',
 	'Monsters #7',
@@ -886,19 +879,19 @@ local paletteBlobNameForIndex = {
 	'Monsters #11',
 	'Monsters #12',
 	'Monsters #13',
-	'Monsters #14',
+	'Monsters #14',				-- 30
 	'Monsters #15',
 	'Monsters #16',
 	'Monsters #17',
 	'Monsters #18',
 	'Monsters #19',
 	'Monsters #20',
-	'Monsters #21',				-- 41
+	'Monsters #21',				-- 37
 
 	-- generated from scripts/build-stages.lua
-	'generated maps #0',		-- 42
+	'generated maps #0',		-- 38
 	'generated maps #1',
-	'generated maps #2',
+	'generated maps #2',		-- 40
 	'generated maps #3',
 	'generated maps #4',
 	'generated maps #5',
@@ -908,7 +901,7 @@ local paletteBlobNameForIndex = {
 	'generated maps #9',
 	'generated maps #10',
 	'generated maps #11',
-	'generated maps #12',
+	'generated maps #12',		-- 50
 	'generated maps #13',
 	'generated maps #14',
 	'generated maps #15',
@@ -918,14 +911,14 @@ local paletteBlobNameForIndex = {
 	'generated maps #19',
 	'generated maps #20',
 	'generated maps #21',
-	'generated maps #22',
-	'generated maps #23',		-- 65
-	'generated world',			-- 66
-	'generated airship',		-- 67
-	'generated serpent trench',	-- 68
+	'generated maps #22',		-- 60
+	'generated maps #23',		-- 61
+	'generated world',			-- 62
+	'generated airship',		-- 63
+	'generated serpent trench',	-- 64
 
-	'Character Menu #1',		-- 69 from ff6.menuPortraitPalette[]
-	'Character Menu #2',		-- 70
+	'Character Menu #1',		-- 65 from ff6.menuPortraitPalette[]
+	'Character Menu #2',		-- 66
 }
 local paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
