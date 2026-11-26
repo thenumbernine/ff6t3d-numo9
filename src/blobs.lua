@@ -177,13 +177,13 @@ local sheetBlobNameForIndex = {
 	'Monsters #9',
 	'Monsters #10',					-- 23
 
-	'Battle Animations #1',			-- 24	-- NO LONGER USED
-	'Battle Animations #2',			-- NO LONGER USED
-	'Battle Animations #3',			-- NO LONGER USED
-	'Battle Animations #4',			-- NO LONGER USED
-	'Battle Animations #5',			-- NO LONGER USED
-	'Battle Animations #6',			-- NO LONGER USED
-	'Battle Animations #7',			-- 30	-- NO LONGER USED
+	'Battle Animations #1',			-- 24		-- NO LONGER USED
+	'Battle Animations #2',						-- NO LONGER USED
+	'Battle Animations #3',						-- NO LONGER USED
+	'Battle Animations #4',						-- NO LONGER USED
+	'Battle Animations #5',						-- NO LONGER USED
+	'Battle Animations #6',						-- NO LONGER USED
+	'Battle Animations #7',			-- 30		-- NO LONGER USED
 
 	'World of Balance',				-- 31 ... very similar to genearted tileset 0, but with extra billboards for 3D voxel popups
 	'World of Ruin',				-- 32 ... identical to generated map sheet 1 but I reserve the right to add things to it
