@@ -872,4 +872,56 @@ return |stageArgs, Stages|do
 		-- map 41 & 36 have multiple rooms & voxelmaps so the voxelmap stages need unique names
 		stageArg.name = 'Narshe West Cave #3 - '..suffix..' - voxelmap version'
 	end
+
+
+	-- TODO Narshe North Mountain & Cliff
+
+--[[ Figaro Castle stages:
+everything8215<->fantasy-console names: layout=tilemap, tileset=16x16-sheet, gfx=8x8-sheet
+
+OUTDOORS:
+
+54 = "submersion mode engaged" map					(layout=105,106;	tileset=0,0;	gfx=0,1,2,3;		palette=0)
+55 = figaro castle default outdoors					(layout=11,12;		tileset=0,0;	gfx=0,1,2,3;		palette=0)
+56 = kefka marching to narshe through the desert	(layout=159,0;		tileset=0,0;	gfx=0,1,2,3;		palette=0)
+
+INDOORS:
+
+maps=57,58,59,60:									(layout=19,20;		tileset=10,11;	gfx=15,16,17,18;	palette=6)
+(top row)
+59	figaro left shop
+59	figaro room before throneroom
+59	figaro right shop
+57	figaro matron's room
+59	figaro stairs down-left beneath library
+60	figaro door right of main, to library
+59	figaro stairs up above throneroom
+(bottom row)
+59	figaro entrance hallway
+59	figaro door left of main room with 4 beds.
+59	figaro stairs down-right beneath 4 beds
+59	figaro stairs up-right: right tower's bedroom
+58	figaro throneroom
+
+maps=61,62,63,64,65,66: 							(layout=87,88;		tileset=31,32;	gfx=15,16,17,18;	palette=6)
+(top row)
+62	figaro basement room before engine
+64	figaro basement engine
+63	figaro stairs down-left from basement
+63	figaro stairs down-right from basement
+65	figaro basement engine treasure room
+63	figaro basement south treasure room
+	(bad gfx) opera changing room
+	(bad gfx) opera stairs up-left to rafters
+	(bad gfx) opera stairs up-right to switches
+(bottom row)
+61	figaro "that's danger" room
+61	figaro prison
+	(bad gfx) opera main room
+	south-figaro basement treasure room
+	south-figaro prison treasure room
+66	figaro basement upper-left regal-crown room
+
+67 = figaro nighttime coin-flipping flashback scene	(layout=105,349;	tileset=0,42;	gfx=0,1,53,64;		palette=0)
+--]]
 end

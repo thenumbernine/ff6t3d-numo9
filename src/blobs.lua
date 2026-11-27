@@ -950,6 +950,7 @@ local voxelmapNameForIndex = {
 	"World of Balance FlatWorld",		-- 28 <-> map #0
 	"Narshe West Caves #1 & #2",		-- 29
 	"Narshe Moogle Caves",				-- 30 (use sheet 113 for moogle hay)
+	"Figaro Castle",					-- 31 ... sheet 144, palette 38, same as orig map #55
 }
 local voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
