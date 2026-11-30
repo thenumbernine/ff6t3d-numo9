@@ -177,13 +177,14 @@ local sheetBlobNameForIndex = {
 	'Monsters #9',
 	'Monsters #10',					-- 23
 
-	'Battle Animations #1',			-- 24		-- NO LONGER USED
-	'Battle Animations #2',						-- NO LONGER USED
-	'Battle Animations #3',						-- NO LONGER USED
-	'Battle Animations #4',						-- NO LONGER USED
-	'Battle Animations #5',						-- NO LONGER USED
-	'Battle Animations #6',						-- NO LONGER USED
-	'Battle Animations #7',			-- 30		-- NO LONGER USED
+	'Figaro Castle',				-- 24
+
+	'NO LONGER USED',						-- NO LONGER USED
+	'NO LONGER USED',						-- NO LONGER USED
+	'NO LONGER USED',						-- NO LONGER USED
+	'NO LONGER USED',						-- NO LONGER USED
+	'NO LONGER USED',						-- NO LONGER USED
+	'NO LONGER USED',				-- 30	-- NO LONGER USED
 
 	'World of Balance',				-- 31 ... very similar to genearted tileset 0, but with extra billboards for 3D voxel popups
 	'World of Ruin',				-- 32 ... identical to generated map sheet 1 but I reserve the right to add things to it
@@ -914,6 +915,8 @@ local paletteBlobNameForIndex = {
 
 	'Character Menu #1',		-- 65 from ff6.menuPortraitPalette[]
 	'Character Menu #2',		-- 66
+
+	'Figaro Castle',			-- 67 ... combining vanilla map-palette #0 (Figaro Castle Outdoors) & #6 (Figaro Castle Indoors)
 }
 local paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 
@@ -950,7 +953,7 @@ local voxelmapNameForIndex = {
 	"World of Balance FlatWorld",		-- 28 <-> map #0
 	"Narshe West Caves #1 & #2",		-- 29
 	"Narshe Moogle Caves",				-- 30 (use sheet 113 for moogle hay)
-	"Figaro Castle",					-- 31 ... sheet 144, palette 38, same as orig map #55
+	"Figaro Castle",					-- 31 ... sheet 24, palette 67 (vanilla-map-palettes #0 and #6 combined, same as all vanilla Figaro Castle maps use)
 }
 local voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
