@@ -348,11 +348,12 @@ return |stageArgs, Stages|do
 	end
 
 	-- Narshe
-	for _,mapIndex in ipairs{
-		19,		-- Narshe Intro
-		20,		-- Narshe WoB
-		32		-- Narshe WoR
+	for _,info in ipairs{
+		{Intro=19},
+		{WoB=20},
+		{WoR=32},
 	} do
+		local suffix, mapIndex = next(info)
 		local stageArg, srcStageArg = init(mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe']
@@ -419,11 +420,12 @@ return |stageArgs, Stages|do
 	end
 
 	-- Narshe North
-	for _,mapIndex in ipairs{
-		39,		-- Intro
-		21,		-- WoB
-		33,		-- WoR
+	for _,info in ipairs{
+		{Intro=39},
+		{WoB=21},
+		{WoR=33},
 	} do
+		local suffix, mapIndex = next(info)
 		local stageArg, srcStageArg = init(mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe 2']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe']
@@ -924,4 +926,36 @@ maps=61,62,63,64,65,66: 							(layout=87,88;		tileset=31,32;	gfx=15,16,17,18;	p
 
 67 = figaro nighttime coin-flipping flashback scene	(layout=105,349;	tileset=0,42;	gfx=0,1,53,64;		palette=0)
 --]]
+
+	do
+		local mapIndex = 55
+		local stageArg, srcStageArg = init(mapIndex)
+		stageArg.voxelmapIndex = voxelmapIndexForName!["Figaro Castle"]
+		stageArg.sheet = sheetBlobIndexForName!['Figaro Castle']
+		stageArg.palette = paletteBlobIndexForName!['Figaro Castle']
+		stageArg.paletteOffset = 0
+		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
+		setIsDay(stageArg, false)
+		finalize(stageArg, srcStageArg)
+		stageArg.name = "Figaro Castle - voxelmap version"
+
+		-- TODO:
+		stageArg._2Dto3D_xy=|:,x,y,z|do
+			if x >= 26 and x <= 30 and y <= 25 then
+				-- front door area, first step, 2d y-flipped (28, 22) -> 3d (39, 15)
+				return x-28+39, y-22+15, z
+			else
+				-- TODO
+				return x, y, z
+			end
+		end
+		stageArg._3Dto2D=|:,x,y,z|do
+			if x >= 26-28+39 and x <= 30-28+39 and y <= 25-22+15 then
+				return x+28-39, y+22-15, 0
+			else
+				-- TODO
+				return x, y, 0
+			end
+		end
+	end
 end

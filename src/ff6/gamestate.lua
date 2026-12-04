@@ -1406,7 +1406,103 @@ end
 
 		local x, y = destPos:unpack()
 
-		-- narshe north mines maps:
+		-- mapIndex == 19 is Narshe Intro
+		-- mapIndex == 20 is Narshe WoB
+		-- mapIndex == 21 is Narshe North WoB
+		-- mapIndex == 22 is Narshe North Hilltop WoB
+		-- mapIndex == 23 is Narshe North Cliff WoB
+
+		-- ========= NARSHE INDOORS LAYOUTS =========
+
+		-- (despite using a layout that is chopped into smaller rooms,
+		--  for the most part map #s and used rooms are 1:1)
+
+		if mapIndex == 24 then
+			if x < 20 and y < 20 then
+				-- ....... unused - armor shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 36 and y < 20 then
+				-- weapon shop
+				stageIndex = Stages.stageIndexForName!['Narshe Weapon Shop - voxelmap version']
+			elseif x < 50 and y < 20 then
+				-- ....... unused - item shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 72 and y < 20 then
+				-- ....... unused - relic shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 90 and y < 20 then
+				-- ....... unused - treasure house
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 30 then
+				-- ....... unused - inn
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 50 then
+				-- weapon shop room #2
+				stageIndex = Stages.stageIndexForName!['Narshe Weapon Shop Room #2 - voxelmap version']
+			elseif x < 72 then
+				-- ....... unused - arvis' house
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 92 then
+				-- ....... unused - sick dude's house
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif y < 32 then
+				-- ....... unused - elder's house
+				print('!!! WARNING !!! jumped to an unused region')
+			else
+				-- ....... unused (gfx mismatch)
+				print('!!! WARNING !!! jumped to an unused region')
+			end
+		-- mapIndex == 25 is 1:1 with Narshe Armor Shop
+		-- mapIndex == 26 is 1:1 with Narshe Item Shop
+		-- mapIndex == 27 is 1:1 with Narshe Relic Shop
+		-- mapIndex == 28 is 1:1 with Narshe Inn
+		-- mapIndex == 29 is unused
+		elseif mapIndex == 30 then
+			if x < 20 and y < 20 then
+				-- ....... unused - armor shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 36 and y < 20 then
+				-- ....... unused - weapon shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 50 and y < 20 then
+				-- ....... unused - item shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 72 and y < 20 then
+				-- ....... unused - relic shop
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 90 and y < 20 then
+				-- treasure house
+				stageIndex = Stages.stageIndexForName!['Narshe Treasure House - voxelmap version']
+			elseif x < 30 then
+				-- ....... unused - inn
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 50 then
+				-- ....... unused - weapon shop room #2
+				print('!!! WARNING !!! jumped to an unused region')
+			elseif x < 72 then
+				-- arvis' house
+				stageIndex = Stages.stageIndexForName!["Narshe Arvis' House - voxelmap version"]
+			elseif x < 92 then
+				-- sick dude's house
+				stageIndex = Stages.stageIndexForName!["Narshe Old Man's House - voxelmap version"]
+			elseif y < 32 then
+				-- elder's house
+				stageIndex = Stages.stageIndexForName!["Narshe Elder's House - voxelmap version"]
+			else
+				-- ....... unused (gfx mismatch)
+				print('!!! WARNING !!! jumped to an unused region')
+			end
+		-- mapIndex == 31 is unused
+
+		-- ========= narshe outdoors =========
+
+		-- mapIndex == 32 is Narshe WoR
+		-- mapIndex == 33 is Narshe North WoR
+		-- mapIndex == 34 is Narshe North Hilltop WoR
+		-- mapIndex == 35 is Narshe North Cliff WoR
+
+		-- ========= narshe north mines maps =========
+
 		if mapIndex == 36 then
 			-- top row:
 			if x < 24 and y < 36 then
@@ -1534,46 +1630,9 @@ end
 				stageIndex = Stages.stageIndexForName!['Narshe North Cave - WoB - voxelmap version']
 			end
 
-		elseif mapIndex == 38 then
-			if x < 28 then
-				-- ....... unused - 3-way moogle battle (left)
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 48 and y > 40 then
-				-- ....... unused (gfx mismatch) (lower-left)
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x > 92 and y > 36 then
-				-- ....... unused - moogle home (lower-right)
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x > 98 then
-				-- ....... unused - moogle Security Checkpoint (upper-right)
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x > 74 and y < 34 then
-				-- ....... unused - west cave #2 (upper 2nd from right)
-				print('!!! WARNING !!! jumped to an unused region')
-			else
-				-- WoR Narshe West Cave #1 to Arvis' House
-				stageIndex = Stages.stageIndexForName!['Narshe West Cave #1 - WoR - voxelmap version']
-			end
+		-- ========= narshe west caves layouts =========
 
-		-- narshe west caves layouts:
-
-		--[[ 37 is 1:1 WoR Narshe Cave 3-Way Battle
-		elseif mapIndex == 37 then
-			if x < 28 then
-				-- 3-Way Moogle Battle (left)
-			elseif x < 48 and y > 40 then
-				-- ....... unused (gfx mismatch) (lower-left)
-			elseif x > 92 and y > 36 then
-				-- ....... unused - WoR Moogle Home (lower-right)
-			elseif x > 98 then
-				-- ....... unused - moogle Security Checkpoint (upper-right)
-			elseif x > 74 and y < 34 then
-				-- ....... unused - West Cave #2 (upper 2nd from right)
-			else
-				-- ....... unused - Narshe West Cave to Arvis' House
-			end
-		--]]
-
+		-- mapIndex == 37 is 1:1 WoR Narshe Cave 3-Way Battle
 		elseif mapIndex == 38 then
 			if x < 28 then
 				-- ....... unused - 3-way moogle battle (left)
@@ -1592,288 +1651,24 @@ end
 				stageIndex = Stages.stageIndexForName!['Narshe West Cave #1 - WoR - voxelmap version']
 			end
 
-		--[[ 1:1 WoR Narshe Moogle Cave
-		elseif mapIndex == 44 then
-			if x < 28 then
-				-- ....... unused - 3-way moogle battle (left)
-			elseif x < 48 and y > 40 then
-				-- ....... unused (gfx mismatch) (lower-left)
-			elseif x > 92 and y > 36 then
-				-- WoR Moogle Home (lower-right)
-			elseif x > 98 then
-				-- ....... unused - moogle Security Checkpoint (upper-right)
-			elseif x > 74 and y < 34 then
-				-- ....... unused - West Cave #2 (upper 2nd from right)
-			else
-				-- ....... unused - Narshe West Cave to Arvis' House
-			end
-		--]]
-
-		-- 45, 46 is unused
-		-- 47 is South Figaro sneaking out ...
-
-		--[[ 1:1
-		elseif mapIndex == 48 then
-			if x < 28 then
-				-- ....... unused - 3-way moogle battle (left)
-			elseif x < 48 and y > 40 then
-				-- ....... unused (gfx mismatch) (lower-left)
-			elseif x > 92 and y > 36 then
-				-- ....... unused - moogle home (lower-right)
-			elseif x > 98 then
-				-- ....... unused - moogle Security Checkpoint (upper-right)
-			elseif x > 74 and y < 34 then
-				-- WoB West Cave #2 (upper 2nd from right)
-			else
-				-- ....... unused - Narshe West Cave to Arvis' House
-			end
-		--]=]
-		--[[ 1:1
-		elseif mapIndex == 49 then
-			if x < 28 then
-				-- ....... unused - 3-way moogle battle (left)
-			elseif x < 48 and y > 40 then
-				-- ....... unused (gfx mismatch) (lower-left)
-			elseif x > 92 and y > 36 then
-				-- ....... unused - moogle home (lower-right)
-			elseif x > 98 then
-				-- WoB Narshe Security Checkpoint (upper-right)
-			elseif x > 74 and y < 34 then
-				-- ....... unused - west cave #2 (upper 2nd from right)
-			else
-				-- ....... unused - Narshe West Cave to Arvis' House
-			end
-		--]]
-		--[[ 1:1
-		elseif mapIndex == 50 then
-			if x < 28 then
-				-- ....... unused - 3-way moogle battle (left)
-			elseif x < 48 and y > 40 then
-				-- ....... unused (gfx mismatch) (lower-left)
-			elseif x > 92 and y > 36 then
-				-- ....... unused - moogle home (lower-right)
-			elseif x > 98 then
-				-- ....... unused - moogle Security Checkpoint (upper-right)
-			elseif x > 74 and y < 34 then
-				-- ....... unused - west cave #2 (upper 2nd from right)
-			else
-				-- WoB Narshe West Cave #1 to Arvis' House
-			end
-		--]]
-		--[[ 51 is 1:1 WoB Narshe Cave 3-Way Battle
-		elseif mapIndex == 51 then
-			if x < 28 then
-				-- WoB 3-Way Moogle battle (left)
-			elseif x < 48 and y > 40 then
-				-- ....... unused (gfx mismatch) (lower-left)
-			elseif x > 92 and y > 36 then
-				-- ....... unused - Moogle Home (lower-right)
-			elseif x > 98 then
-				-- ....... unused - moogle Security Checkpoint (upper-right)
-			elseif x > 74 and y < 34 then
-				-- ....... unused - West Cave #2 (upper 2nd from right)
-			else
-				-- ....... unused - Narshe West Cave to Arvis' House
-			end
-		--]]
-		--[[ 52 is 1:1 WoB Narshe Moogle Cave
-		elseif mapIndex == 52 then
-			if x < 28 then
-				-- ....... unused WoB 3-Way Moogle battle (left)
-			elseif x < 48 and y > 40 then
-				-- ....... unused (gfx mismatch) (lower-left)
-			elseif x > 92 and y > 36 then
-				-- Moogle Home (lower-right)
-			elseif x > 98 then
-				-- ....... unused - moogle Security Checkpoint (upper-right)
-			elseif x > 74 and y < 34 then
-				-- ....... unused - West Cave #2 (upper 2nd from right)
-			else
-				-- ....... unused - Narshe West Cave to Arvis' House
-			end
-		--]]
-		-- 53 = south figaro turtle cave
-
-		-- narshe indoors layouts:
-		-- (despite using a layout that is chopped into smaller rooms,
-		--  for the most part map #s and used rooms are 1:1)
+		-- mapIndex == 44 is 1:1 WoR Narshe Moogle Cave
+		-- mapIndex == 48 is 1:1 with Narshe WoB West Cave #2
+		-- mapIndex == 49 is 1:1 with Narshe WoB Security Checkpoint
+		-- mapIndex == 50 is 1:1 with Narshe WoB West Cave #1
+		-- mapIndex == 51 is 1:1 WoB Narshe Cave 3-Way Battle
+		-- mapIndex == 52 is 1:1 WoB Narshe Moogle Cave
 
 
-		elseif mapIndex == 24 then
-			if x < 20 and y < 20 then
-				-- ....... unused - armor shop
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 36 and y < 20 then
-				-- weapon shop
-				stageIndex = Stages.stageIndexForName!['Narshe Weapon Shop - voxelmap version']
-			elseif x < 50 and y < 20 then
-				-- ....... unused - item shop
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 72 and y < 20 then
-				-- ....... unused - relic shop
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 90 and y < 20 then
-				-- ....... unused - treasure house
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 30 then
-				-- ....... unused - inn
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 50 then
-				-- weapon shop room #2
-				stageIndex = Stages.stageIndexForName!['Narshe Weapon Shop Room #2 - voxelmap version']
-			elseif x < 72 then
-				-- ....... unused - arvis' house
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 92 then
-				-- ....... unused - sick dude's house
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif y < 32 then
-				-- ....... unused - elder's house
-				print('!!! WARNING !!! jumped to an unused region')
-			else
-				-- ....... unused (gfx mismatch)
-				print('!!! WARNING !!! jumped to an unused region')
-			end
-		--[[ 1:1
-		elseif mapIndex == 25 then
-			if x < 20 and y < 20 then
-				-- armor shop
-			elseif x < 36 and y < 20 then
-				-- ....... unused - weapon shop
-			elseif x < 50 and y < 20 then
-				-- ....... unused - item shop
-			elseif x < 72 and y < 20 then
-				-- ....... unused - relic shop
-			elseif x < 90 and y < 20 then
-				-- ....... unused - treasure house
-			elseif x < 30 then
-				-- ....... unused - inn
-			elseif x < 50 then
-				-- ....... unused - weapon shop room #2
-			elseif x < 72 then
-				-- ....... unused - arvis' house
-			elseif x < 92 then
-				-- ....... unused - sick dude's house
-			elseif y < 32 then
-				-- ....... unused - elder's house
-			else
-				-- ....... unused (gfx mismatch)
-			end
-		--]]
-		--[[ 1:1
-		elseif mapIndex == 26 then
-			if x < 20 and y < 20 then
-				-- ....... unused - armor shop
-			elseif x < 36 and y < 20 then
-				-- ....... unused - weapon shop
-			elseif x < 50 and y < 20 then
-				-- item shop
-			elseif x < 72 and y < 20 then
-				-- ....... unused - relic shop
-			elseif x < 90 and y < 20 then
-				-- ....... unused - treasure house
-			elseif x < 30 then
-				-- ....... unused - inn
-			elseif x < 50 then
-				-- ....... unused - weapon shop room #2
-			elseif x < 72 then
-				-- ....... unused - arvis' house
-			elseif x < 92 then
-				-- ....... unused - sick dude's house
-			elseif y < 32 then
-				-- ....... unused - elder's house
-			else
-				-- ....... unused (gfx mismatch)
-			end
-		--]]
-		--[[ 1:1
-		elseif mapIndex == 27 then
-			if x < 20 and y < 20 then
-				-- ....... unused - armor shop
-			elseif x < 36 and y < 20 then
-				-- ....... unused - weapon shop
-			elseif x < 50 and y < 20 then
-				-- ....... unused - item shop
-			elseif x < 72 and y < 20 then
-				-- relic shop
-			elseif x < 90 and y < 20 then
-				-- ....... unused - treasure house
-			elseif x < 30 then
-				-- ....... unused - inn
-			elseif x < 50 then
-				-- ....... unused - weapon shop room #2
-			elseif x < 72 then
-				-- ....... unused - arvis' house
-			elseif x < 92 then
-				-- ....... unused - sick dude's house
-			elseif y < 32 then
-				-- ....... unused - elder's house
-			else
-				-- ....... unused (gfx mismatch)
-			end
-		--]]
-		--[[ 1:1
-		elseif mapIndex == 28 then
-			if x < 20 and y < 20 then
-				-- ....... unused - armor shop
-			elseif x < 36 and y < 20 then
-				-- ....... unused - weapon shop
-			elseif x < 50 and y < 20 then
-				-- ....... unused - item shop
-			elseif x < 72 and y < 20 then
-				-- ....... unused - relic shop
-			elseif x < 90 and y < 20 then
-				-- ....... unused - treasure house
-			elseif x < 30 then
-				-- inn
-			elseif x < 50 then
-				-- ....... unused - weapon shop room #2
-			elseif x < 72 then
-				-- ....... unused - arvis' house
-			elseif x < 92 then
-				-- ....... unused - sick dude's house
-			elseif y < 32 then
-				-- ....... unused - elder's house
-			else
-				-- ....... unused (gfx mismatch)
-			end
-		--]]
-		-- mapIndex == 29 is unused
-		elseif mapIndex == 30 then
-			if x < 20 and y < 20 then
-				-- ....... unused - armor shop
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 36 and y < 20 then
-				-- ....... unused - weapon shop
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 50 and y < 20 then
-				-- ....... unused - item shop
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 72 and y < 20 then
-				-- ....... unused - relic shop
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 90 and y < 20 then
-				-- treasure house
-				stageIndex = Stages.stageIndexForName!['Narshe Treasure House - voxelmap version']
-			elseif x < 30 then
-				-- ....... unused - inn
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 50 then
-				-- ....... unused - weapon shop room #2
-				print('!!! WARNING !!! jumped to an unused region')
-			elseif x < 72 then
-				-- arvis' house
-				stageIndex = Stages.stageIndexForName!["Narshe Arvis' House - voxelmap version"]
-			elseif x < 92 then
-				-- sick dude's house
-				stageIndex = Stages.stageIndexForName!["Narshe Old Man's House - voxelmap version"]
-			elseif y < 32 then
-				-- elder's house
-				stageIndex = Stages.stageIndexForName!["Narshe Elder's House - voxelmap version"]
-			else
-				-- ....... unused (gfx mismatch)
-				print('!!! WARNING !!! jumped to an unused region')
-			end
+		-- mapIndex == 39 is Narshe North Intro
+		-- mapIndex == 45, 46 is unused blank maps
+		-- mapIndex == 47 is South Figaro sneaking out
+
+		-- mapIndex == 53 is South Figaro Turtle Cave ... there's 3 other parts to this layout, but gfx mismatch
+
+		-- ========= figaro castle =========
+
+		-- mapIndex == 54 is submersion mode
+
 		end
 
 		newStage, freshlyLoaded = Stages.loadStage(stageIndex)
