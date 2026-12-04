@@ -139,21 +139,21 @@ local baseDataBlobIndex = 14
 
 --[[ one master file
 local f = assert(cartDir'data14.bin':open'w')
-f:write'-- generated with ff6t3d/scripts/build-stages.lua\n\n'
+f:write'-- generated with ff6t3d/scripts/build-stages.rua\n\n'
 f:write'return {\n'
 --]]
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	-- [[ one file per stage - as script
 	local f = assert((outSrcDir/(mapIndex..'.lua')):open'w')
 	f:write'-- codeUnarchivedFormat = plain-lua\n'
-	f:write'-- codeBlobFormat = binary-lua\n'
+	f:write'-- codeBlobFormat = plain-lua\n'
 	f:write'\n'
-	f:write'-- generated with ff6t3d/scripts/build-stages.lua\n\n'
+	f:write'-- generated with ff6t3d/scripts/build-stages.rua\n\n'
 	f:write('return {\n')
 	--]]
 	--[[ one file per stage - as data
 	local f = assert((cartDir('data'..(baseDataBlobIndex+mapIndex)..'.bin'):open'w'))
-	f:write'-- generated with ff6t3d/scripts/build-stages.lua\n\n'
+	f:write'-- generated with ff6t3d/scripts/build-stages.rua\n\n'
 	f:write('return {\n')
 	--]]
 

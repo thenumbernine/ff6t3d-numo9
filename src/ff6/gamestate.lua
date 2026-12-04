@@ -1503,7 +1503,7 @@ end
 
 		-- ========= narshe north mines maps =========
 
-		if mapIndex == 36 then
+		elseif mapIndex == 36 then
 			-- top row:
 			if x < 24 and y < 36 then
 				-- Narshe WoR West Cave
