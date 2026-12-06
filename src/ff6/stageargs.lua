@@ -18,203 +18,284 @@ local getDirFromFF6 = gameState!.getDirFromFF6
 local vehicleNames = gameState!.vehicleNames
 local stageEnv = require 'ff6.stage-env'
 
+
+local initVoxelmapStage = |stageArgs, Stages, mapIndex|do
+	local srcStageArg = stageArgs![Stages.stageIndexForOriginalIndex[mapIndex]]
+	local stageArg = table.union({}, srcStageArg)
+	stageArg.name ..= ' - voxelmap version'
+	stageArg.makeAutogenTilemaps = false
+	stageArg._2Dto3D_xyofs = vec2()
+	return stageArg, srcStageArg
+end
+
+local finalizeVoxelmapStage = |stageArgs, Stages, stageArg, srcStageArg|do
+	local mapIndex = srcStageArg!.originalIndex
+	local autogenPalette = srcStageArg.palette
+	local autogenPaletteOffset = srcStageArg.paletteOffset
+	local autogenSize = srcStageArg.size:clone()
+	local oldOnLoad = srcStageArg.onload
+
+	stageArg.onload = |stage, reload|do
+		-- stil keep track of aux for tile props stuff
+		local mapAuxInfo = require 'ff6.autogen-stage-aux'
+		stage.aux = mapAuxInfo![1+stage!.originalIndex]
+		local AutogenStage = require 'ff6.autogen-stage'
+
+		-- (this is in AutogenStage ctor but not (voxelmap) Stage ctor...)
+		stage.randomBattleIndex = stageArg.randomBattleIndex
+		stage.worldRandomBattles = stageArg.worldRandomBattles
+
+		-- (same as AutogenStage:init)
+		-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
+		if stage.randomBattleIndex then
+			stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_nonWorld
+		elseif stage.worldRandomBattles then
+			-- mapIndex = 0 or 1
+			assert(stage.originalIndex == 0 or stage.originalIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(stage.originalIndex))
+			stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_world
+		end
+
+		-- step handles random battles
+		stage.doRandomBattleIndex = AutogenStage.doRandomBattleIndex
+		stage.doRandomBattle = AutogenStage.doRandomBattle
+		stage.onClientStep = AutogenStage.onClientStep
+		stage.getTile = AutogenStage.getTile
+		stage.setTile = AutogenStage.setTile	-- setting tile will also set props, and those determine passability for now, so do this for now
+		stage.getTilePropsForTile55 = AutogenStage.getTilePropsForTile55
+		-- this calls getTileProps, which will transform coords
+		stage.blocksMovement = AutogenStage.blocksMovement
+		-- input is object x,y,z
+		-- calls 'canStand' and 'getTileProps' so no need to permute its coords
+		stage.canWanderOnto = AutogenStage.canWanderOnto
+		-- input is object x,y,z
+		-- if we are querying blocked-ness or not then we want to offset
+		-- TODO is there any other time we call getTileProps?
+		stage.getTileProps = |:, layer, x, y|do
+			x, y, z = self:_3Dto2D(x, y, z)
+			return AutogenStage.getTileProps(self, layer, x, y)
+		end
+
+		-- for debugDraw2D3D
+		stage.autogenPalette = autogenPalette
+		stage.autogenPaletteOffset = autogenPaletteOffset
+		stage.autogenSize = autogenSize
+		oldOnLoad(stage, reload)
+	end
+
+	stageArgs:insert(stageArg)
+	Stages.mixing3DStageIndexForOriginalIndex[mapIndex] = #stageArgs
+end
+
+
 return |stageArgs, Stages|do
 	Stages.stageIndexForOriginalIndex = {}
 	Stages.mixing3DStageIndexForOriginalIndex = {}
 
-	for mapIndex=0,414 do
-		local spawnObjs = table(require('ff6.stage.'..mapIndex))
-		local stageArg = assert(spawnObjs:remove(1))
-		stageArg = table.union({}, stageArg)
-		assert.eq(stageArg.class, 'World')
-		stageArg.class = nil
-		stageArg.voxelmapCullSideFlags = 0
-		stageArg.makeAutogenTilemaps = true
-		stageArg.drawBackground = Stage.drawBackground_black
-		stageArg.size = vec2(stageArg.size)
+	for isVox=0,1 do
+		for mapIndex=0,414 do
+			local found, srcSpawnObjs = pcall(require, 'ff6.stage.'..(isVox==1 and 'vox-' or '')..mapIndex)
+			if found then
+				local spawnObjs = table(srcSpawnObjs)
+				local stageArg = assert(spawnObjs:remove(1))
+				stageArg = table.union({}, stageArg)
+				assert.eq(stageArg.class, 'World')
+				stageArg.class = nil
+				stageArg.voxelmapCullSideFlags = stageArg.voxelmapCullSideFlags or 0
+				stageArg.drawBackground = Stage[stageArg.drawBackground]
+				stageArg.size = vec2(stageArg.size)
 
-		-- Stage only calls this upon load, not upon changing stages
-		-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
-		stageArg.onload = |stage, reload|do
-			local convertPosAndSize=|soPos, soSize|do
-				local pos2D = vec3(soPos)
-				local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
-				local size3D
-				if soSize then
-					-- TODO if there's piecewise mappings then size won't transform very well...
-					local size2D = vec3(soSize)
-					local posmax2D = pos2D + size2D - 1
-					local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
-					size3D = posmax3D - pos3D + 1
-				end
---print('convertPosAndSize', pos3D, size3D)
-				return pos3D, size3D
-			end
+				if isVox == 0 then
+					-- Stage only calls this upon load, not upon changing stages
+					-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
+					stageArg.onload = |stage, reload|do
+						local convertPosAndSize=|soPos, soSize|do
+							local pos2D = vec3(soPos)
+							local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
+							local size3D
+							if soSize then
+								-- TODO if there's piecewise mappings then size won't transform very well...
+								local size2D = vec3(soSize)
+								local posmax2D = pos2D + size2D - 1
+								local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
+								size3D = posmax3D - pos3D + 1
+							end
+			--print('convertPosAndSize', pos3D, size3D)
+							return pos3D, size3D
+						end
 
-			local npcs = table()
-			stage.npcs = npcs
-			local doors = table()
-			stage.doors = doors
-			local treasures = table()
-			stage.treasures = treasures
+						local npcs = table()
+						stage.npcs = npcs
+						local doors = table()
+						stage.doors = doors
+						local treasures = table()
+						stage.treasures = treasures
 
-			--local mapFuncs = pcall(require, 'ff6.event.'..mapIndex) -> (|a,b| a and b)
-			local mapFuncs
-			xpcall(||do
-				mapFuncs = require('ff6.event.'..mapIndex)
-			end, |err|do
-				if not err:match'module.*not found$' then
-					print('failed to require ff6.event.'..mapIndex)
-					print(err)
-					print(traceback())
-				end
-			end)
+						--local mapFuncs = pcall(require, 'ff6.event.'..mapIndex) -> (|a,b| a and b)
+						local mapFuncs
+						xpcall(||do
+							mapFuncs = require('ff6.event.'..mapIndex)
+						end, |err|do
+							if not err:match'module.*not found$' then
+								print('failed to require ff6.event.'..mapIndex)
+								print(err)
+								print(traceback())
+							end
+						end)
 
-			for _,so in ipairs(spawnObjs) do
-				so = table.union({}, so)
-				local cl = so.class
-				so.class = nil
-				so.stage = stage
-				if cl == 'NPC' then
-					so.standPos = convertPosAndSize(so.standPos)
+						for _,so in ipairs(spawnObjs) do
+							so = table.union({}, so)
+							local cl = so.class
+							so.class = nil
+							so.stage = stage
+							if cl == 'NPC' then
+								so.standPos = convertPosAndSize(so.standPos)
 
-					so.anim = anims[so.animIndex]
-					so.animIndex = nil
+								so.anim = anims[so.animIndex]
+								so.animIndex = nil
 
-					-- "animated" npcs don't have a dir so just use down
-					so.dirIndex = getDirFromFF6(so.ff6DirIndex or 2)
-					so.ff6DirIndex = nil
+								-- "animated" npcs don't have a dir so just use down
+								so.dirIndex = getDirFromFF6(so.ff6DirIndex or 2)
+								so.ff6DirIndex = nil
 
-					so.walkSpeed = getWalkSpeedFromFF6(so.ff6WalkSpeed)
-					so.ff6WalkSpeed = nil
+								so.walkSpeed = getWalkSpeedFromFF6(so.ff6WalkSpeed)
+								so.ff6WalkSpeed = nil
 
-					local npcIndex = so!.npcIndex
-					so.npcIndex = nil
+								local npcIndex = so!.npcIndex
+								so.npcIndex = nil
 
-					if so.eventVehicle then
-						so.eventVehicle = vehicleNames[so.eventVehicle]
-					end
+								if so.eventVehicle then
+									so.eventVehicle = vehicleNames[so.eventVehicle]
+								end
 
-					so.solid = true
+								so.solid = true
 
-					local ent = Entity(so)
-					npcs:insert(ent)
+								local ent = Entity(so)
+								npcs:insert(ent)
 
-					-- keep track of this for the sake of push/pop object-scripts when you talk to this npc
-					ent.npcIndex = npcIndex
+								-- keep track of this for the sake of push/pop object-scripts when you talk to this npc
+								ent.npcIndex = npcIndex
 
-					--local npcCB = mapFuncs?.npc[npcIndex]
-					local npcCB = mapFuncs and mapFuncs.npc[npcIndex]
-					if npcCB then
-						ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
-					end
-				elseif cl == 'Treasure' then
-					so.standPos = convertPosAndSize(so.standPos)
-					local soItems = so.items
-					if soItems then
-						so.items = table()
-						for i,itemName in ipairs(soItems) do
-							local item = items[itemName]
-							if item then
-								so.items:insert(item)
+								--local npcCB = mapFuncs?.npc[npcIndex]
+								local npcCB = mapFuncs and mapFuncs.npc[npcIndex]
+								if npcCB then
+									ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
+								end
+							elseif cl == 'Treasure' then
+								so.standPos = convertPosAndSize(so.standPos)
+								local soItems = so.items
+								if soItems then
+									so.items = table()
+									for i,itemName in ipairs(soItems) do
+										local item = items[itemName]
+										if item then
+											so.items:insert(item)
+										else
+											print("!!! WARNING !!! couldn't find item "..tostring(itemName))
+										end
+									end
+								end
+								local t = Treasure(so)
+								-- hide treasures, rely on map
+								-- TODO .hidden for vanilla only? "scriptHidden" or "ff6Hidden"
+								--  and then another for ".invisible" for just show-nothing.
+								t.draw = ||do end
+								treasures:insert(t)
+							elseif cl == 'TouchTrigger' then
+								local touchIndex = so!.touchIndex
+								so.touchIndex = nil
+								if not mapFuncs then
+									print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(touchIndex)..' needs mapFuncs')
+								elseif not mapFuncs.touch then
+									print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(touchIndex)..' needs mapFuncs.touch')
+								elseif not mapFuncs.touch[touchIndex] then
+									print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(touchIndex)..' needs mapFuncs.touch['..tostring(touchIndex)..']')
+								else
+									-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
+									-- this means z will be 0 instead of -1 for tilemaps
+									so.pos, so.size = convertPosAndSize(so.pos, so.size)
+									so.bbox = box3(vec3(), so.size)
+									so.size = nil
+
+									-- if there's a touch-trigger then there has to be a script for it
+									local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
+									so.onPlayerTouch = |...| stageEnv.mapTouch(touchCB, ...)
+
+									doors:insert(TouchTrigger(so))
+								end
+							elseif cl == 'Door' then
+								so.pos, so.size = convertPosAndSize(so.pos, so.size)
+								so.bbox = box3(vec3(), so.size)
+								so.size = nil
+
+								-- notice doorInfo.pos is not flipped (i.e. in original game coords) so setMap() can flip it
+								local doorInfo = so.doorInfo
+								so.doorInfo = nil
+								doorInfo.entrance = true
+								so.onPlayerTouch = |touchTriggerEnt, who| do
+									-- only operate on human players
+									local client = who.client
+									if not client then return end
+
+									-- airship can't trigger doors in world map
+									if (who.vehicle or who.eventVehicle) == 'airship' then return end
+
+									-- wait neither this nor its start wont count as an event-script thread...
+									-- ... and that means, when start is done, it wont reveal your party
+									-- ... and that means we can't just reveal them here either because start might fork and then start's fork would get bad non-leader positions...
+									-- but to fix this ...
+									-- ... we can
+									-- 1) set visibility here
+									-- 2) run the start-event on a new thread ...
+									-- ... but it is supposed to block sometimes, so bad idea?
+
+									local parentMapPos = gameState.view.standPos:clone()
+									eventEnv.run(|| do
+										-- TODO setMap is going to change the player stage
+										-- and then move the player
+										-- but then its touch will continue and keep hitting things from the old stage...
+
+										-- wait for other position setters to finish, esp if you just ended a battle
+										--for i=1,5 do yield() end
+										setMap(doorInfo)
+										-- but doing so messes up view.standPos for assining to parentMapPos so ...
+										-- so reset it here
+										--[[
+										if doorInfo.setParentMap then
+											gameState.parentMapPos:set(
+												parentMapPos.x,
+												gameState.client.stage.size.y-1-parentMapPos.y
+											)
+										end
+										--]]
+									end)
+								end
+
+								local door = TouchTrigger(so)
+								doors:insert(door)
+								-- save for debugging
+								door.doorInfo = doorInfo
 							else
-								print("!!! WARNING !!! couldn't find item "..tostring(itemName))
+								error('idk what kind of class is '..tostring(cl))
 							end
 						end
 					end
-					local t = Treasure(so)
-					-- hide treasures, rely on map
-					-- TODO .hidden for vanilla only? "scriptHidden" or "ff6Hidden"
-					--  and then another for ".invisible" for just show-nothing.
-					t.draw = ||do end
-					treasures:insert(t)
-				elseif cl == 'TouchTrigger' then
-					local touchIndex = so!.touchIndex
-					so.touchIndex = nil
-					if not mapFuncs then
-						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(touchIndex)..' needs mapFuncs')
-					elseif not mapFuncs.touch then
-						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(touchIndex)..' needs mapFuncs.touch')
-					elseif not mapFuncs.touch[touchIndex] then
-						print('!!! ERROR !!! map '..mapIndex..' TouchTrigger '..tostring(touchIndex)..' needs mapFuncs.touch['..tostring(touchIndex)..']')
-					else
-						-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
-						-- this means z will be 0 instead of -1 for tilemaps
-						so.pos, so.size = convertPosAndSize(so.pos, so.size)
-						so.bbox = box3(vec3(), so.size)
-						so.size = nil
 
-						-- if there's a touch-trigger then there has to be a script for it
-						local touchCB = mapFuncs.touch![touchIndex] -- ![] because touch always needs a callback
-						so.onPlayerTouch = |...| stageEnv.mapTouch(touchCB, ...)
 
-						doors:insert(TouchTrigger(so))
-					end
-				elseif cl == 'Door' then
-					so.pos, so.size = convertPosAndSize(so.pos, so.size)
-					so.bbox = box3(vec3(), so.size)
-					so.size = nil
-
-					-- notice doorInfo.pos is not flipped (i.e. in original game coords) so setMap() can flip it
-					local doorInfo = so.doorInfo
-					so.doorInfo = nil
-					doorInfo.entrance = true
-					so.onPlayerTouch = |touchTriggerEnt, who| do
-						-- only operate on human players
-						local client = who.client
-						if not client then return end
-
-						-- airship can't trigger doors in world map
-						if (who.vehicle or who.eventVehicle) == 'airship' then return end
-
-						-- wait neither this nor its start wont count as an event-script thread...
-						-- ... and that means, when start is done, it wont reveal your party
-						-- ... and that means we can't just reveal them here either because start might fork and then start's fork would get bad non-leader positions...
-						-- but to fix this ...
-						-- ... we can
-						-- 1) set visibility here
-						-- 2) run the start-event on a new thread ...
-						-- ... but it is supposed to block sometimes, so bad idea?
-
-						local parentMapPos = gameState.view.standPos:clone()
-						eventEnv.run(|| do
-							-- TODO setMap is going to change the player stage
-							-- and then move the player
-							-- but then its touch will continue and keep hitting things from the old stage...
-
-							-- wait for other position setters to finish, esp if you just ended a battle
-							--for i=1,5 do yield() end
-							setMap(doorInfo)
-							-- but doing so messes up view.standPos for assining to parentMapPos so ...
-							-- so reset it here
-							--[[
-							if doorInfo.setParentMap then
-								gameState.parentMapPos:set(
-									parentMapPos.x,
-									gameState.client.stage.size.y-1-parentMapPos.y
-								)
-							end
-							--]]
-						end)
-					end
-
-					local door = TouchTrigger(so)
-					doors:insert(door)
-					-- save for debugging
-					door.doorInfo = doorInfo
-				else
-					error('idk what kind of class is '..tostring(cl))
+					stageArgs:insert(stageArg)
+					Stages.stageIndexForOriginalIndex[mapIndex] = #stageArgs
+				elseif isVox == 1 then
+					local srcStageArg = stageArgs![Stages.stageIndexForOriginalIndex[mapIndex]]
+					finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 				end
 			end
 		end
-
-		stageArgs:insert(stageArg)
-		Stages.stageIndexForOriginalIndex[mapIndex] = #stageArgs
 	end
 
 
-	-- now here separtely, make some 3D versions
-
+--[[
+now here separtely, make some 3D versions
+for the sake of the new level editor, i should copy args from ff6/stage/*.lua into another location
+--]]
 
 	local setIsDay = |stageArg, isDay|do
 		if isDay then
@@ -226,73 +307,6 @@ return |stageArgs, Stages|do
 			stageArg.useSunlight = false
 			stageArg.useTorch = 1
 		end
-	end
-
-	local init = |mapIndex|do
-		local srcStageArg = stageArgs![Stages.stageIndexForOriginalIndex[mapIndex]]
-		local stageArg = table.union({}, srcStageArg)
-		stageArg.name ..= ' - voxelmap version'
-		stageArg.makeAutogenTilemaps = false
-		stageArg._2Dto3D_xyofs = vec2()
-		return stageArg, srcStageArg
-	end
-
-	local finalize = |stageArg, srcStageArg|do
-		local mapIndex = srcStageArg!.originalIndex
-		local autogenPalette = srcStageArg.palette
-		local autogenPaletteOffset = srcStageArg.paletteOffset
-		local autogenSize = srcStageArg.size:clone()
-		local oldOnLoad = srcStageArg.onload
-
-		stageArg.onload = |stage, reload|do
-			-- stil keep track of aux for tile props stuff
-			local mapAuxInfo = require 'ff6.autogen-stage-aux'
-			stage.aux = mapAuxInfo![1+stage!.originalIndex]
-			local AutogenStage = require 'ff6.autogen-stage'
-
-			-- (this is in AutogenStage ctor but not (voxelmap) Stage ctor...)
-			stage.randomBattleIndex = stageArg.randomBattleIndex
-			stage.worldRandomBattles = stageArg.worldRandomBattles
-
-			-- (same as AutogenStage:init)
-			-- currently only for autogen stages, so I'll use some generated-stage-specific stuff here ...
-			if stage.randomBattleIndex then
-				stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_nonWorld
-			elseif stage.worldRandomBattles then
-				-- mapIndex = 0 or 1
-				assert(stage.originalIndex == 0 or stage.originalIndex == 1, "worldRandomBattles only works for mapIndex 0 or 1, got "..tostring(stage.originalIndex))
-				stage.getRandomBattleIndexAndRateModifier = AutogenStage.getRandomBattleIndexAndRateModifier_world
-			end
-
-			-- step handles random battles
-			stage.doRandomBattleIndex = AutogenStage.doRandomBattleIndex
-			stage.doRandomBattle = AutogenStage.doRandomBattle
-			stage.onClientStep = AutogenStage.onClientStep
-			stage.getTile = AutogenStage.getTile
-			stage.setTile = AutogenStage.setTile	-- setting tile will also set props, and those determine passability for now, so do this for now
-			stage.getTilePropsForTile55 = AutogenStage.getTilePropsForTile55
-			-- this calls getTileProps, which will transform coords
-			stage.blocksMovement = AutogenStage.blocksMovement
-			-- input is object x,y,z
-			-- calls 'canStand' and 'getTileProps' so no need to permute its coords
-			stage.canWanderOnto = AutogenStage.canWanderOnto
-			-- input is object x,y,z
-			-- if we are querying blocked-ness or not then we want to offset
-			-- TODO is there any other time we call getTileProps?
-			stage.getTileProps = |:, layer, x, y|do
-				x, y, z = self:_3Dto2D(x, y, z)
-				return AutogenStage.getTileProps(self, layer, x, y)
-			end
-
-			-- for debugDraw2D3D
-			stage.autogenPalette = autogenPalette
-			stage.autogenPaletteOffset = autogenPaletteOffset
-			stage.autogenSize = autogenSize
-			oldOnLoad(stage, reload)
-		end
-
-		stageArgs:insert(stageArg)
-		Stages.mixing3DStageIndexForOriginalIndex[mapIndex] = #stageArgs
 	end
 
 	--[[
@@ -316,23 +330,24 @@ return |stageArgs, Stages|do
 	end
 	--]]
 
-	-- WoB
+	--[[ WoB
 	do
 		local mapIndex = 0
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"]
 		stageArg.sheet = sheetBlobIndexForName!['World of Balance']
 		stageArg.palette = paletteBlobIndexForName!['generated world']
 		stageArg.paletteOffset = 0
 		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
 		setIsDay(stageArg, true)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 	end
+	--]]
 
 	-- Narshe Intro Cliff
 	do
 		local mapIndex = 18
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -344,7 +359,7 @@ return |stageArgs, Stages|do
 		-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
 		-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
 		stageArg._2Dto3D_xyofs:set(-6, -9)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 	end
 
 	-- Narshe
@@ -354,7 +369,7 @@ return |stageArgs, Stages|do
 		{WoR=32},
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -363,7 +378,7 @@ return |stageArgs, Stages|do
 		--setIsDay(stageArg, mapIndex ~= 19)	-- intro is night?
 		setIsDay(stageArg, true)
 		-- orig (37,56) -> yflip (37,7) -> 3d (37,7)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		-- wow this one needs no xyofs ... for the main ground floor at least ....
 		-- for the stairs tho ...
 		stageArg._2Dto3D_xy = |:, x, y, z|do
@@ -426,7 +441,7 @@ return |stageArgs, Stages|do
 		{WoR=33},
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe 2']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -435,7 +450,7 @@ return |stageArgs, Stages|do
 		--setIsDay(stageArg, mapIndex ~= 39)	-- intro is night?
 		setIsDay(stageArg, true)
 		-- orig (26,52) -> yflip (26,1) -> 3d (10,1)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 
 		--stageArg._2Dto3D_xyofs:set(-16, -10)
 		stageArg._2Dto3D_xy=|:,x,y,z|do
@@ -466,7 +481,7 @@ return |stageArgs, Stages|do
 		{WoR=36},	-- (108, 45) -> yflip (108, 18) -> 3d (11, 19)
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -478,7 +493,7 @@ return |stageArgs, Stages|do
 		else
 			stageArg._2Dto3D_xyofs:set(-108+11, -18+19)
 		end
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		-- there's multiple rooms for maps 41,43,36 so we can't only identify them by their map # ...
 		stageArg.name = 'Narshe North Cave - '..suffix..' - voxelmap version'
 	end
@@ -491,7 +506,7 @@ return |stageArgs, Stages|do
 		{WoR=36},	-- (74, 44) -> y-flipped (74, 19) -> 3d (15,48)
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -503,7 +518,7 @@ return |stageArgs, Stages|do
 		else
 			stageArg._2Dto3D_xyofs:set(-74+15, -19+48)
 		end
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		-- there's multiple rooms for maps 42,43,36 so we can't only identify them by their map # ...
 		stageArg.name = 'Narshe Tritoch Cave - '..suffix..' - voxelmap version'
 	end
@@ -514,7 +529,7 @@ return |stageArgs, Stages|do
 		{WoR=36},
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -524,7 +539,7 @@ return |stageArgs, Stages|do
 		-- minecart corner
 		-- (63, 11) -> y-flipped (63, 52) -> 3d (28, 19)
 		stageArg._2Dto3D_xyofs:set(-63+28, -52+19)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		-- there's multiple rooms for maps 41,36 so we can't only identify them by their map # ...
 		stageArg.name = 'Narshe North Cave #2 - '..suffix..' - voxelmap version'
 	end
@@ -535,7 +550,7 @@ return |stageArgs, Stages|do
 		{WoR=36},
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -544,7 +559,7 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- corner intersecting exits: (25, 51) -> y-flipped (25, 12) -> 3d (22, 15)
 		stageArg._2Dto3D_xyofs:set(-25+22, -12+15)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		-- there's multiple rooms for maps 41,36 so we can't only identify them by their map # ...
 		stageArg.name = 'Narshe North Cave #3 - '..suffix..' - voxelmap version'
 	end
@@ -555,7 +570,7 @@ return |stageArgs, Stages|do
 		{WoR=36},
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe North Caves']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -564,7 +579,7 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- box: (114, 12) -> y-flipped (114, 51) -> 3d (27, 31)
 		stageArg._2Dto3D_xyofs:set(-114+27, -51+31)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		-- there's multiple rooms for maps 41,36 so we can't only identify them by their map # ...
 		stageArg.name = 'Narshe North Bridge Cave - '..suffix..' - voxelmap version'
 	end
@@ -572,7 +587,7 @@ return |stageArgs, Stages|do
 	-- Narshe Weapon Shop
 	do
 		local mapIndex = 24
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Weapon Shop"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -581,14 +596,14 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- table base: (24, 9) -> y-flipped (24, 54) -> 3d (2, 20)
 		stageArg._2Dto3D_xyofs:set(-24+2, -54+20)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = 'Narshe Weapon Shop - voxelmap version'
 	end
 
 	-- Narshe Weapon Shop Room #2
 	do
 		local mapIndex = 24
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Weapon Shop"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -597,14 +612,14 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- pisspot: (47, 49) -> y-flipped (47, 14) -> 3d (10, 12)
 		stageArg._2Dto3D_xyofs:set(-47+10, -14+12)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = 'Narshe Weapon Shop Room #2 - voxelmap version'
 	end
 
 	-- Narshe Armor Shop
 	do
 		local mapIndex = 25
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Armor Shop"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -613,13 +628,13 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- counter corner: (8, 8) -> y-flipped (8, 55) -> 3d (5, 19)
 		stageArg._2Dto3D_xyofs:set(-8+5, -55+19)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 	end
 
 	-- Narshe Item Shop
 	do
 		local mapIndex = 26
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Item Shop"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -628,13 +643,13 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- counter corner: (45, 9) -> y-flipped (45, 54) -> 3d (4, 8)
 		stageArg._2Dto3D_xyofs:set(-45+4, -54+8)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 	end
 
 	-- Narshe Relic Shop
 	do
 		local mapIndex = 27
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Relic Shop"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -643,13 +658,13 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- counter corner: (65, 8) -> y-flipped (65, 55) -> 3d (11, 10)
 		stageArg._2Dto3D_xyofs:set(-65+11, -55+10)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 	end
 
 	-- Narshe Inn
 	do
 		local mapIndex = 28
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Inn"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -658,13 +673,13 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- counter corner: (5, 39) -> y-flipped (5, 14) -> 3d (3, 10)
 		stageArg._2Dto3D_xyofs:set(-5+3, -14+10)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 	end
 
 	-- Narshe Treasure House
 	do
 		local mapIndex = 30
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Treasure House"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -673,14 +688,14 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- armor: (76, 9) -> y-flipped (76, 54) -> 3d (1, 12)
 		stageArg._2Dto3D_xyofs:set(-76+1, -54+12)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = 'Narshe Treasure House - voxelmap version'
 	end
 
 	-- Narshe Arvis' House
 	do
 		local mapIndex = 30
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Arvis' House"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Indoors']
@@ -689,14 +704,14 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- fireplace: (62, 35) -> y-flipped (62, 28) -> 3d (10, 8)
 		stageArg._2Dto3D_xyofs:set(-62+10, -28+8)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = "Narshe Arvis' House - voxelmap version"
 	end
 
 	-- Narshe Old Man's House
 	do
 		local mapIndex = 30
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Old Man's House"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -705,14 +720,14 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- clock: (83, 31) -> y-flipped (83, 32) -> 3d (6, 19)
 		stageArg._2Dto3D_xyofs:set(-83+6, -32+19)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = "Narshe Old Man's House - voxelmap version"
 	end
 
 	-- Narshe Elder's House
 	do
 		local mapIndex = 30
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Elder's House"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe']
@@ -721,14 +736,14 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- fireplace: (109, 13) -> y-flipped (109, 50) -> 3d (7, 16)
 		stageArg._2Dto3D_xyofs:set(-109+7, -50+16)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = "Narshe Elder's House - voxelmap version"
 	end
 
 	-- Tutorial House Main
 	do
 		local mapIndex = 104
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Tutorial House"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Indoors']
@@ -737,12 +752,12 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- pissbucket: (106, 47) -> y-flipped (106, 16) -> 3d (23, 9)
 		stageArg._2Dto3D_xyofs:set(-106+23, -16+9)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 	end
 
 	-- Tutorial House Rooms #1-#3
 	for _,mapIndex in ipairs{105, 106, 107} do
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Narshe Tutorial House"]
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Indoors']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Indoors']
@@ -757,7 +772,7 @@ return |stageArgs, Stages|do
 		elseif mapIndex == 107 then
 			stageArg._2Dto3D_xyofs:set(-61+29, -35+21)
 		end
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 	end
 
 	-- Narshe West Cave #1
@@ -766,7 +781,7 @@ return |stageArgs, Stages|do
 		{WoR=38},	-- many:1 with voxelmap
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe West Caves #1 & #2']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -775,7 +790,7 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- save point: (66, 41) -> y-flipped (66, 22) -> 3d (39, 31)
 		stageArg._2Dto3D_xyofs:set(-66+39, -22+31)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = 'Narshe West Cave #1 - '..suffix..' - voxelmap version'
 	end
 
@@ -785,7 +800,7 @@ return |stageArgs, Stages|do
 		{WoR=38},	-- many:1 with voxelmap
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe West Caves #1 & #2']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -794,7 +809,7 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- beneath door: (111, 12) -> y-flipped (111, 51) -> 3d (10, 44)
 		stageArg._2Dto3D_xyofs:set(-111+10, -51+44)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = 'Narshe Security Checkpoint - '..suffix..' - voxelmap version'
 	end
 
@@ -804,7 +819,7 @@ return |stageArgs, Stages|do
 		{WoR=38},	-- many:1 with voxelmap
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe West Caves #1 & #2']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -813,7 +828,7 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- center of brdige: (86, 22) -> y-flipped (86, 41) -> 3d (17, 12)
 		stageArg._2Dto3D_xyofs:set(-86+17, -41+12)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = 'Narshe West Cave #2 - '..suffix..' - voxelmap version'
 	end
 
@@ -823,7 +838,7 @@ return |stageArgs, Stages|do
 		{WoR=37},	-- 1:1
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Moogle Caves']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -832,7 +847,7 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- terra: (14, 12) -> y-flipped (14, 51) -> 3d (29, 33)
 		stageArg._2Dto3D_xyofs:set(-14+29, -51+33)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = 'Narshe Moogle Caves 3-Way Battle - '..suffix..' - voxelmap version'
 	end
 
@@ -842,7 +857,7 @@ return |stageArgs, Stages|do
 		{WoR=44},	-- 1:1
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe Moogle Caves']
 		stageArg.sheet = 113	-- 2d level's sheet
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -851,7 +866,7 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- mog: (121, 46) -> y-flipped (121, 17) -> 3d (29, 54)
 		stageArg._2Dto3D_xyofs:set(-121+29, -17+54)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = 'Narshe Moogle Caves - '..suffix..' - voxelmap version'
 	end
 
@@ -861,7 +876,7 @@ return |stageArgs, Stages|do
 		{WoR=36},
 	} do
 		local suffix, mapIndex = next(info)
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!['Narshe West Caves']
 		stageArg.sheet = sheetBlobIndexForName!['Narshe Mines']
 		stageArg.palette = paletteBlobIndexForName!['Narshe Mines']
@@ -870,7 +885,7 @@ return |stageArgs, Stages|do
 		setIsDay(stageArg, false)
 		-- tile under switch: (5, 29) -> y-flipped (5, 34) -> 3d (5, 7)
 		stageArg._2Dto3D_xyofs:set(-5+5, -34+7)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		-- map 41 & 36 have multiple rooms & voxelmaps so the voxelmap stages need unique names
 		stageArg.name = 'Narshe West Cave #3 - '..suffix..' - voxelmap version'
 	end
@@ -929,14 +944,14 @@ maps=61,62,63,64,65,66: 							(layout=87,88;		tileset=31,32;	gfx=15,16,17,18;	p
 
 	do
 		local mapIndex = 55
-		local stageArg, srcStageArg = init(mapIndex)
+		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
 		stageArg.voxelmapIndex = voxelmapIndexForName!["Figaro Castle"]
 		stageArg.sheet = sheetBlobIndexForName!['Figaro Castle']
 		stageArg.palette = paletteBlobIndexForName!['Figaro Castle']
 		stageArg.paletteOffset = 0
 		stageArg.voxelmapCullSideFlags = 0x20	-- outdoors
 		setIsDay(stageArg, false)
-		finalize(stageArg, srcStageArg)
+		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 		stageArg.name = "Figaro Castle - voxelmap version"
 
 		-- TODO:
