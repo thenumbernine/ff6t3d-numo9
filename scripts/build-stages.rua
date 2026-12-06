@@ -277,7 +277,7 @@ these are all outside vs inside flags:
 		f:write('\t', '{\n')
 		--f:write('\t', 'npcs['..npcIndexPlus1..'] = Entity{\n')
 		f:write('\t\t', 'class = "NPC",\n')
-		f:write('\t\t', 'standPos = {'..x..', '..y..', -1},\n')
+		f:write('\t\t', 'pos = {'..x..', '..y..', 0},\n')
 
 		f:write('\t\t', 'animIndex = '..(1+n.graphics)..',\n')
 
@@ -370,7 +370,7 @@ these are all outside vs inside flags:
 		f:write('\t', '{\n')
 		--f:write('\t', 'treasures:insert(Treasure{\n')
 		f:write('\t\t', 'class = "Treasure",\n')
-		f:write('\t\t', 'standPos = {'..x..', '..y..', -1},\n')
+		f:write('\t\t', 'pos = {'..x..', '..y..', 0},\n')
 		f:write('\t\t', "treasureFlagIndex = "..t.flag..",\n")
 		if t.type == 0 then
 			f:write('\t\t', 'treasureEmpty = true,\n')
