@@ -1316,7 +1316,7 @@ Stage._2Dto3D_xy = |:, x, y, z|do
 			if x >= region[1] and x < region[1] + region[5]
 			and y >= region[2] and y < region[2] + region[6]
 			then
-				return x - region[1] + region[3], y - region[2] + region[4]
+				return x - region[1] + region[3], y - region[2] + region[4], z
 			end
 		end
 	end
@@ -1361,7 +1361,7 @@ Stage._3Dto2D_xy = |:, x, y, z|do
 			if x >= region[3] and x < region[3] + region[5]
 			and y >= region[4] and y < region[4] + region[6]
 			then
-				return x - region[3] + region[1], y - region[4] + region[2]
+				return x - region[3] + region[1], y - region[4] + region[2], z
 			end
 		end
 	end

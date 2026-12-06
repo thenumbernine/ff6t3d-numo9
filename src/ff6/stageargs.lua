@@ -104,10 +104,6 @@ return |stageArgs, Stages|do
 				stageArg.drawBackground = Stage[stageArg.drawBackground]
 				stageArg.size = vec2(stageArg.size)
 
--- but if I set it here then voxelmap will get it too...
-stageArg.palette = paletteBlobIndexForName.map_dynamic
-stageArg.paletteOffset = 0
-
 				if isVox == 0 then
 					-- Stage only calls this upon load, not upon changing stages
 					-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
@@ -440,7 +436,7 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 	end
 	--]]
 
-	-- Narshe North
+	--[[ Narshe North
 	for _,info in ipairs{
 		{Intro=39},
 		{WoB=21},
@@ -478,8 +474,9 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 			end
 		end
 	end
+	--]]
 
-	-- Narshe North Cave
+	--[[ Narshe North Cave
 	for _,info in ipairs{
 		-- minecart crossroads:
 		{Intro=41},	-- (38, 20)  -> yflip (38, 43)  -> 3d (11, 19)
@@ -503,8 +500,9 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 		-- there's multiple rooms for maps 41,43,36 so we can't only identify them by their map # ...
 		stageArg.name = 'Narshe North Cave - '..suffix..' - voxelmap version'
 	end
+	--]]
 
-	-- Narshe Tritoch Cave
+	--[[ Narshe Tritoch Cave
 	for _,info in ipairs{
 		-- base of stairs (notice in 2d there's 3 stair tiles while in 3d there's 2 stair tiles)
 		{Intro=42},	-- (87, 12) -> y-flipped (87, 51) -> 3d (15,48)
@@ -528,8 +526,9 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 		-- there's multiple rooms for maps 42,43,36 so we can't only identify them by their map # ...
 		stageArg.name = 'Narshe Tritoch Cave - '..suffix..' - voxelmap version'
 	end
+	--]]
 
-	-- Narshe North Cave #2
+	--[[ Narshe North Cave #2
 	for _,info in ipairs{
 		{WoB=41},
 		{WoR=36},
@@ -549,8 +548,9 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 		-- there's multiple rooms for maps 41,36 so we can't only identify them by their map # ...
 		stageArg.name = 'Narshe North Cave #2 - '..suffix..' - voxelmap version'
 	end
+	--]]
 
-	-- Narshe North Cave #3
+	--[[ Narshe North Cave #3
 	for _,info in ipairs{
 		{WoB=41},
 		{WoR=36},
@@ -569,8 +569,9 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 		-- there's multiple rooms for maps 41,36 so we can't only identify them by their map # ...
 		stageArg.name = 'Narshe North Cave #3 - '..suffix..' - voxelmap version'
 	end
+	--]]
 
-	-- Narshe North Bridge Cave
+	--[[ Narshe North Bridge Cave
 	for _,info in ipairs{
 		{WoB=41},
 		{WoR=36},
@@ -895,7 +896,7 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 		-- map 41 & 36 have multiple rooms & voxelmaps so the voxelmap stages need unique names
 		stageArg.name = 'Narshe West Cave #3 - '..suffix..' - voxelmap version'
 	end
-
+	--]]
 
 	-- TODO Narshe North Mountain & Cliff
 
@@ -948,6 +949,7 @@ maps=61,62,63,64,65,66: 							(layout=87,88;		tileset=31,32;	gfx=15,16,17,18;	p
 67 = figaro nighttime coin-flipping flashback scene	(layout=105,349;	tileset=0,42;	gfx=0,1,53,64;		palette=0)
 --]]
 
+	--[[
 	do
 		local mapIndex = 55
 		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
@@ -979,4 +981,5 @@ maps=61,62,63,64,65,66: 							(layout=87,88;		tileset=31,32;	gfx=15,16,17,18;	p
 			end
 		end
 	end
+	--]]
 end
