@@ -374,49 +374,57 @@ local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 numo9_editorDrawObject = |o|do
 	if o.class == 'World' then
-		--[[
-		require 'ff6.autogen-stage'.draw(o, client)
-		--]]
-		-- [[
-		local sizeX, sizeY = o.size[1], o.size[2]
-		matpush()
-		mattrans(0, sizeY, 0)
-		matscale(1/16, -1/16, 1/16)
-		poke(ramaddr'paletteBlobIndex', o.palette or 0)
-		local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
-		local baseSheetIndex = sheetBlobIndexForName['generated map sheet worldmap_0']
-		local mapIndex = o.originalIndex
-		if not mapIndex then
-print("can't find o.originalIndex, bailing...")
-			return
-		end
-		local aux = require 'ff6.autogen-stage-aux'[mapIndex+1]
-		if not aux then
-print("can't find aux for "..tostring(mapIndex)..", bailing...")
-			return
-		end
-		for i,zAndLayer in ipairs(aux.zAndLayers) do
-			local sheetBlobIndexOffsets = zAndLayer.sheetBlobIndexOffsets
-			local numAnimFrames = #sheetBlobIndexOffsets
-			if numAnimFrames > 0 then
-				local layer = zAndLayer.layer
-				local layerInfo = aux.layers[layer]
-				if layerInfo then
-					local sheetIndex = sheetBlobIndexOffsets[1] + baseSheetIndex
-					tilemap(
-						layerInfo.tilemapOfsX,		-- tileX
-						layerInfo.tilemapOfsY,		-- tileY
-						sizeX, sizeY,				-- tilesWide, tilesHigh
-						0, 0,						-- screenX, screenY
-						0,							-- tilemapIndexOffset ... use (paletteOffset & 0xe0) << 5 ?
-						true,						-- draw16x16Sprites
-						sheetIndex,					-- sheetIndex
-						layerInfo.tilemap			-- tilemapIndex
-					)
+		if o.makeAutogenTilemaps then
+			--[[
+			require 'ff6.autogen-stage'.draw(o, client)
+			--]]
+			-- [[
+			local sizeX, sizeY = o.size[1], o.size[2]
+			matpush()
+			mattrans(0, sizeY, 0)
+			matscale(1/16, -1/16, 1/16)
+			poke(ramaddr'paletteBlobIndex', o.palette or 0)
+			local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
+			local baseSheetIndex = sheetBlobIndexForName['generated map sheet worldmap_0']
+			local mapIndex = o.originalIndex
+			if not mapIndex then
+	print("can't find o.originalIndex, bailing...")
+				return
+			end
+			local aux = require 'ff6.autogen-stage-aux'[mapIndex+1]
+			if not aux then
+	print("can't find aux for "..tostring(mapIndex)..", bailing...")
+				return
+			end
+			for i,zAndLayer in ipairs(aux.zAndLayers) do
+				local sheetBlobIndexOffsets = zAndLayer.sheetBlobIndexOffsets
+				local numAnimFrames = #sheetBlobIndexOffsets
+				if numAnimFrames > 0 then
+					local layer = zAndLayer.layer
+					local layerInfo = aux.layers[layer]
+					if layerInfo then
+						local sheetIndex = sheetBlobIndexOffsets[1] + baseSheetIndex
+						tilemap(
+							layerInfo.tilemapOfsX,		-- tileX
+							layerInfo.tilemapOfsY,		-- tileY
+							sizeX, sizeY,				-- tilesWide, tilesHigh
+							0, 0,						-- screenX, screenY
+							0,							-- tilemapIndexOffset ... use (paletteOffset & 0xe0) << 5 ?
+							true,						-- draw16x16Sprites
+							sheetIndex,					-- sheetIndex
+							layerInfo.tilemap			-- tilemapIndex
+						)
+					end
 				end
 			end
+			matpop()
+			poke(ramaddr'paletteBlobIndex', 0)
+			--]]
+		else
+			-- voxelmap version
+			poke(ramaddr'paletteBlobIndex', o.palette)
+			voxelmap(o.voxelmapIndex, o.sheet, o.paletteOffset)
+			poke(ramaddr'paletteBlobIndex', 0)
 		end
-		matpop()
-		--]]
 	end
 end

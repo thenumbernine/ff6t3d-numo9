@@ -50,6 +50,7 @@ Stage.init = |:, args|do
 	self.originalIndex = args.originalIndex
 
 	self._2Dto3D_xyofs = vec2(args._2Dto3D_xyofs or self._2Dto3D_xyofs)
+	self._2Dto3D_regions = args._2Dto3D_regions	-- table of {srcx,srcy, dstx,dsty, w,h}
 	self._2Dto3D = args._2Dto3D
 	self._2Dto3D_xy = args._2Dto3D_xy
 	self._3Dto2D = args._3Dto2D
@@ -1310,6 +1311,15 @@ end
 -- TODO if I ever do override _2Dto3D and use separate partitions instead of a single translation, I should replace all this with instead a _3Dto2D inverse-function
 Stage._2Dto3D_xyofs = vec2(0,0)
 Stage._2Dto3D_xy = |:, x, y, z|do
+	if self._2Dto3D_regions then
+		for _,region in ipairs(self._2Dto3D_regions) do
+			if x >= region[1] and x < region[1] + region[5]
+			and y >= region[2] and y < region[2] + region[6]
+			then
+				return x - region[1] + region[3], y - region[2] + region[4]
+			end
+		end
+	end
 	x += self._2Dto3D_xyofs.x
 	y += self._2Dto3D_xyofs.y
 	return x, y, z
@@ -1346,6 +1356,15 @@ end
 Stage._2Dto3D = |:, ...| self:_2Dto3D_z(self:_2Dto3D_xy(...))
 
 Stage._3Dto2D_xy = |:, x, y, z|do
+	if self._2Dto3D_regions then
+		for _,region in ipairs(self._2Dto3D_regions) do
+			if x >= region[3] and x < region[3] + region[5]
+			and y >= region[4] and y < region[4] + region[6]
+			then
+				return x - region[3] + region[1], y - region[4] + region[2]
+			end
+		end
+	end
 	x -= self._2Dto3D_xyofs.x
 	y -= self._2Dto3D_xyofs.y
 	return x, y, z

@@ -39,12 +39,11 @@ outSrcDir:mkdir()
 local outPalDir = path'palettes'
 outPalDir:mkdir()
 
-local blobs = assert(loadfile'../src/blobs.lua')()
-
 package.path ..= ';../src/?.lua'
-local voxelmapIndexForName = require 'blobs'!.voxelmapIndexForName
-local sheetBlobIndexForName = require 'blobs'!.sheetBlobIndexForName
-local paletteBlobIndexForName = require 'blobs'!.paletteBlobIndexForName
+local blobs = require 'blobs'
+local voxelmapIndexForName = blobs!.voxelmapIndexForName
+local sheetBlobIndexForName = blobs!.sheetBlobIndexForName
+local paletteBlobIndexForName = blobs!.paletteBlobIndexForName
 
 --[=[
 -- then add numo9s location to the requires...
@@ -142,24 +141,102 @@ end
 local cartDir = path'..'
 local baseDataBlobIndex = 14
 
+
+
+local voxinfos = {}
+
+local setIsDay = |isDay||stageArg|do
+	if isDay then
+		stageArg.drawBackground ??= 'drawBackground_sky'
+		stageArg.useSunlight = true
+		stageArg.useTorch = nil
+	else
+		stageArg.drawBackground ??= 'drawBackground_black'
+		stageArg.useSunlight = false
+		stageArg.useTorch = 1
+	end
+	return stageArg
+end
+
+-- WoB
+voxinfos[0] = {
+	voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"],
+	sheet = sheetBlobIndexForName!['World of Balance'],
+	palette = paletteBlobIndexForName!['generated world'],
+	paletteOffset = 0,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	_2Dto3D_regions = {{0,0,0,0,256,256}},
+} -> setIsDay(true)
+
+--  Narshe Intro Cliff
+voxinfos[18] = {
+	voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff'],
+	sheet = sheetBlobIndexForName!['Narshe'],
+	palette = paletteBlobIndexForName!['Narshe'],
+	paletteOffset = 0,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	drawBackground = 'drawBackground_narsheIntro',
+	-- hmmm how to always map directly down to surface of voxelmap?
+	-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
+	-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
+	_2Dto3D_xyofs = {-6, -9},
+	_2Dto3D_regions = {{
+		0,0,	-- from x y
+		-6,-9,	-- to x y
+		32,32,	-- w h
+	}},
+} -> setIsDay(false)
+
+-- Narshe
+for _,info in ipairs{
+	{Intro=19},
+	{WoB=20},
+	{WoR=32},
+} do
+	local suffix, mapIndex = next(info)
+	voxinfos[mapIndex] = {
+		voxelmapIndex = voxelmapIndexForName!['Narshe'],
+		sheet = sheetBlobIndexForName!['Narshe'],
+		palette = paletteBlobIndexForName!['Narshe'],
+		paletteOffset = 0,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
+		_2Dto3D_regions = {
+			-- stairs to armor shop
+			{43,43, 43,39, 1,8},
+			-- stairs to Arvis house
+			{48,35, 48,34, 1,2},
+			{48,37, 48,35, 1,1},
+			{47,38, 47,36, 2,1},
+			{47,39, 47,37, 1,1},
+			{47,40, 47,37, 1,1},
+			{47,41, 47,38, 4,1},
+			{49,39, 49,36, 3,2},
+			{50,42, 50,38, 1,2},
+			-- upper ledge
+			{51,0, 51,-4, 13, 64},
+			{50,24, 50,20, 1,11},
+			{49,24, 49,20, 1,9},
+			{48,27, 48,23, 1,5},
+			{46,44, 46,40, 18,20},
+			-- walkway
+			{0,55, 0,51, 1,64},
+			{0,51, 0,47, 30,13},
+			-- default
+			{0,0, 0,0, 64,64},
+		},
+	}
+	-- -> setIsDay(mapIndex ~= 19)	-- intro is night?
+	-> setIsDay(true)
+end
+
 --[[ one master file
 local f = assert(cartDir'data14.bin':open'w')
 f:write'-- generated with ff6t3d/scripts/build-stages.rua\n\n'
 f:write'return {\n'
 --]]
-local hasVox = {
-	[0] = {
-		voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"],
-		sheet = sheetBlobIndexForName!['World of Balance'],
-		palette = paletteBlobIndexForName!['generated world'],
-		paletteOffset = 0,
-		voxelmapCullSideFlags = 0x20,	-- outdoors
-		drawBackground = 'drawBackground_sky',
-	},
-}
 for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 	for isVox=0,1 do
-		local voxinfo = isVox==1 and hasVox[mapIndex] or nil
+		local voxinfo = isVox==1 and voxinfos[mapIndex] or nil
 		if isVox==0 or voxinfo  then
 			-- [[ one file per stage - as script
 			local f = assert((outSrcDir/((isVox==1 and 'vox-' or '')..mapIndex..'.lua')):open'w')
@@ -208,23 +285,6 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 			f:write('\t\t', 'sheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],\n')
 			--]]
 			f:write('\t\t', 'size = {'..mapWidth..', '..mapHeight..'},\n')
-			-- TODO based on palette
-			local paletteBlobIndex
-			local paletteOffset = 0
-			if mapIndex == 0 then
-				paletteBlobIndex = blobs.paletteBlobIndexForName!['generated world']
-			elseif mapIndex == 1 then
-				paletteBlobIndex = blobs.paletteBlobIndexForName!['generated world']
-				paletteOffset = 0x80
-			elseif mapIndex == 2 then
-				paletteBlobIndex = blobs.paletteBlobIndexForName!['generated serpent trench']
-			else
-				local paletteIndex = mapInfo.map.palette << 7	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
-				paletteBlobIndex = blobs.paletteBlobIndexForName!['generated maps #0'] + (paletteIndex >> 8)
-				paletteOffset = paletteIndex & 0xff
-			end
-			f:write('\t\t', 'palette = '..paletteBlobIndex..',\n')
-			f:write('\t\t', 'paletteOffset = '..paletteOffset..',\n')
 			--[[
 		exit border will turn into parent map
 			exitBorderDestStageIndex = "Narshe",
@@ -272,13 +332,32 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 			elseif mapIndex == 0 or mapIndex == 1 then
 				f:write('\t\t', 'worldRandomBattles = true,\n')
 			end
+
 			if not voxinfo then
 				f:write('\t\t', 'makeAutogenTilemaps = true,\n')
 				f:write('\t\t', 'drawBackground = "drawBackground_black",\n')
+
+				-- TODO based on palette
+				local paletteBlobIndex
+				local paletteOffset = 0
+				if mapIndex == 0 then
+					paletteBlobIndex = paletteBlobIndexForName!['generated world']
+				elseif mapIndex == 1 then
+					paletteBlobIndex = paletteBlobIndexForName!['generated world']
+					paletteOffset = 0x80
+				elseif mapIndex == 2 then
+					paletteBlobIndex = paletteBlobIndexForName!['generated serpent trench']
+				else
+					local paletteIndex = mapInfo.map.palette << 7	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
+					paletteBlobIndex = paletteBlobIndexForName!['generated maps #0'] + (paletteIndex >> 8)
+					paletteOffset = paletteIndex & 0xff
+				end
+				f:write('\t\t', 'palette = '..paletteBlobIndex..',\n')
+				f:write('\t\t', 'paletteOffset = '..paletteOffset..',\n')
+
 			else
-				f:write('\t\t', 'makeAutogenTilemaps = false,\n')
 				for _,k in ipairs(table.keys(voxinfo):sort()) do
-					f:write('\t\t', k, ' = ', tolua(voxinfo[k]), ',\n')
+					f:write('\t\t', k, ' = ', tolua(voxinfo[k]):gsub('\n', '\n\t\t'), ',\n')
 				end
 			end
 			f:write('\t', '},\n')
@@ -328,13 +407,13 @@ for _,mapIndex in ipairs(range(0,game.countof(game.maps)-1)) do
 				local paletteBlobIndex, paletteOffset
 				if n.showRider_or_specialGraphics ~= 0 then
 					local paletteIndex = table.last(game.palettesForSprites[game.spriteNames[n.graphics]] or {0})
-					paletteBlobIndex = blobs.paletteBlobIndexForName!['Characters #1'] + (paletteIndex >> 4)
+					paletteBlobIndex = paletteBlobIndexForName!['Characters #1'] + (paletteIndex >> 4)
 					paletteOffset = paletteIndex << 4
 				else
 					-- npcs can only have palettes 0-7, right? only 3 bits?
 					assert.le(0, n.palette)
 					assert.lt(n.palette, 8)
-					paletteBlobIndex = blobs.paletteBlobIndexForName!.map_dynamic
+					paletteBlobIndex = paletteBlobIndexForName!.map_dynamic
 					paletteOffset = (n.palette + 8) << 4
 				end
 

@@ -369,6 +369,9 @@ AutogenStage.draw = |:, client|do
 
 	local t = time()
 
+	local paletteOffset = self.paletteOffset
+	--local paletteOffset = 0
+
 	self.animFrameIndex = math.floor(t * 15)
 
 --[[
@@ -417,7 +420,7 @@ type==8 <-> "disabled"
 
 					for i=0,numColors-1 do
 						local ii = ((i + firstColor) & 0xff)
-						local rgba5551 = pal((ii + self.paletteOffset) + (self.palette << 8))	-- should we inc past 128 into the next map palette?
+						local rgba5551 = pal((ii + paletteOffset) + (self.palette << 8))	-- should we inc past 128 into the next map palette?
 						local r,g,b,a = rgba_5551_to_4ch(rgba5551)
 						r *= intensity
 						g *= intensity

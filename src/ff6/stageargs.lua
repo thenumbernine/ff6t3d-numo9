@@ -104,6 +104,10 @@ return |stageArgs, Stages|do
 				stageArg.drawBackground = Stage[stageArg.drawBackground]
 				stageArg.size = vec2(stageArg.size)
 
+-- but if I set it here then voxelmap will get it too...
+stageArg.palette = paletteBlobIndexForName.map_dynamic
+stageArg.paletteOffset = 0
+
 				if isVox == 0 then
 					-- Stage only calls this upon load, not upon changing stages
 					-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
@@ -344,7 +348,7 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 	end
 	--]]
 
-	-- Narshe Intro Cliff
+	--[[ Narshe Intro Cliff
 	do
 		local mapIndex = 18
 		local stageArg, srcStageArg = initVoxelmapStage(stageArgs, Stages, mapIndex)
@@ -361,8 +365,9 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 		stageArg._2Dto3D_xyofs:set(-6, -9)
 		finalizeVoxelmapStage(stageArgs, Stages, stageArg, srcStageArg)
 	end
+	--]]
 
-	-- Narshe
+	--[[ Narshe
 	for _,info in ipairs{
 		{Intro=19},
 		{WoB=20},
@@ -433,6 +438,7 @@ for the sake of the new level editor, i should copy args from ff6/stage/*.lua in
 			return x, y, 0
 		end
 	end
+	--]]
 
 	-- Narshe North
 	for _,info in ipairs{
