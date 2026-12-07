@@ -271,6 +271,11 @@ return |stageArgs, Stages|do
 			stageArg.drawBackground = Stage[stageArg.drawBackground]
 			stageArg.size = vec2(stageArg.size)
 
+			-- in level editor it's just 'voxelmap' so...
+			-- but TODO replace it in Stage and in all the stageargs
+			stageArg.voxelmapIndex = stageArg.voxelmap
+			stageArg.voxelmap = nil
+
 			local srcStageArg = stageArgs![Stages.stageIndexForOriginalIndex[mapIndex]]
 
 			local autogenPalette = srcStageArg.palette

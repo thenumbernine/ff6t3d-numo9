@@ -383,8 +383,7 @@ numo9_editorDrawObject = |o,os|do
 		local mapIndex = mo!.originalIndex
 		local sizeX, sizeY = mo.size[1], mo.size[2]
 		matpush()
-		mattrans(0, sizeY-ty-th, 0)
-		matscale(1/16, -1/16, 1/16)
+		mattrans(0, -16*th, 0)
 		poke(ramaddr'paletteBlobIndex', mo.palette or 0)
 		local aux = require 'ff6.autogen-stage-aux'![mapIndex+1]
 		for i,zAndLayer in ipairs(aux.zAndLayers) do
@@ -407,7 +406,7 @@ numo9_editorDrawObject = |o,os|do
 				end
 			end
 		end
-			poke(ramaddr'paletteBlobIndex', 0)
+		poke(ramaddr'paletteBlobIndex', 0)
 		matpop()
 	elseif o.class == 'World' then
 		if o.makeAutogenTilemaps then
@@ -446,11 +445,6 @@ numo9_editorDrawObject = |o,os|do
 			poke(ramaddr'paletteBlobIndex', 0)
 			matpop()
 			--]]
-		else
-			-- voxelmap version
-			poke(ramaddr'paletteBlobIndex', o.palette)
-			voxelmap(o.voxelmapIndex, o.sheet, o.paletteOffset)
-			poke(ramaddr'paletteBlobIndex', 0)
 		end
 	end
 end

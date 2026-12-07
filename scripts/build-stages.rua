@@ -504,7 +504,6 @@ these are all outside vs inside flags:
 		region[5] ??= mapWidth
 		region[6] ??= mapHeight
 
-
 		f:write('\t', '{\n')
 		f:write('\t\t', 'class = "2D-to-3D region",\n')
 		-- "pos" is the destination, i.e. where it shows up in the 3D version
@@ -513,6 +512,7 @@ these are all outside vs inside flags:
 		-- "tileBBox" is the source pos and region size
 		f:write('\t\t', 'tilePos = {'..region[1]..', '..region[2]..'},\n')
 		f:write('\t\t', 'tileSize = {'..region[5]..', '..region[6]..'},\n')
+		f:write('\t\t', 'scale = {1/16, -1/16, 1/16},\n')
 		f:write('\t', '},\n')
 	end
 
@@ -552,7 +552,7 @@ local voxinfos = table()
 -- WoB
 voxinfos:insert({
 	originalIndex = 0,
-	voxelmapIndex = voxelmapIndexForName!["World of Balance FlatWorld"],
+	voxelmap = voxelmapIndexForName!["World of Balance FlatWorld"],
 	sheet = sheetBlobIndexForName!['World of Balance'],
 	palette = paletteBlobIndexForName!['generated world'],
 	paletteOffset = 0,
@@ -563,7 +563,7 @@ voxinfos:insert({
 --  Narshe Intro Cliff
 voxinfos:insert({
 	originalIndex = 18,
-	voxelmapIndex = voxelmapIndexForName!['Narshe Intro Cliff'],
+	voxelmap = voxelmapIndexForName!['Narshe Intro Cliff'],
 	sheet = sheetBlobIndexForName!['Narshe'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -589,7 +589,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe'],
+		voxelmap = voxelmapIndexForName!['Narshe'],
 		sheet = sheetBlobIndexForName!['Narshe'],
 		palette = paletteBlobIndexForName!['Narshe'],
 		paletteOffset = 0,
@@ -630,7 +630,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe 2'],
+		voxelmap = voxelmapIndexForName!['Narshe 2'],
 		sheet = sheetBlobIndexForName!['Narshe'],
 		palette = paletteBlobIndexForName!['Narshe'],
 		paletteOffset = 0,
@@ -656,7 +656,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe North Caves'],
+		voxelmap = voxelmapIndexForName!['Narshe North Caves'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -681,7 +681,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe North Caves'],
+		voxelmap = voxelmapIndexForName!['Narshe North Caves'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -704,7 +704,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe North Caves'],
+		voxelmap = voxelmapIndexForName!['Narshe North Caves'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -727,7 +727,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe North Caves'],
+		voxelmap = voxelmapIndexForName!['Narshe North Caves'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -749,7 +749,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe North Caves'],
+		voxelmap = voxelmapIndexForName!['Narshe North Caves'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -766,7 +766,7 @@ end
 -- Narshe Weapon Shop
 voxinfos:insert({
 	originalIndex = 24,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Weapon Shop"],
+	voxelmap = voxelmapIndexForName!["Narshe Weapon Shop"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -781,7 +781,7 @@ voxinfos:insert({
 -- Narshe Weapon Shop Room #2
 voxinfos:insert({
 	originalIndex = 24,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Weapon Shop"],
+	voxelmap = voxelmapIndexForName!["Narshe Weapon Shop"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -796,7 +796,7 @@ voxinfos:insert({
 -- Narshe Armor Shop
 voxinfos:insert({
 	originalIndex = 25,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Armor Shop"],
+	voxelmap = voxelmapIndexForName!["Narshe Armor Shop"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -810,7 +810,7 @@ voxinfos:insert({
 -- Narshe Item Shop
 voxinfos:insert({
 	originalIndex = 26,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Item Shop"],
+	voxelmap = voxelmapIndexForName!["Narshe Item Shop"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -824,7 +824,7 @@ voxinfos:insert({
 -- Narshe Relic Shop
 voxinfos:insert({
 	originalIndex = 27,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Relic Shop"],
+	voxelmap = voxelmapIndexForName!["Narshe Relic Shop"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -838,7 +838,7 @@ voxinfos:insert({
 -- Narshe Inn
 voxinfos:insert({
 	originalIndex = 28,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Inn"],
+	voxelmap = voxelmapIndexForName!["Narshe Inn"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -852,7 +852,7 @@ voxinfos:insert({
 -- Narshe Treasure House
 voxinfos:insert({
 	originalIndex = 30,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Treasure House"],
+	voxelmap = voxelmapIndexForName!["Narshe Treasure House"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -867,7 +867,7 @@ voxinfos:insert({
 -- Narshe Arvis' House
 voxinfos:insert({
 	originalIndex = 30,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Arvis' House"],
+	voxelmap = voxelmapIndexForName!["Narshe Arvis' House"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe Indoors'],
 	paletteOffset = 0,
@@ -882,7 +882,7 @@ voxinfos:insert({
 -- Narshe Old Man's House
 voxinfos:insert({
 	originalIndex = 30,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Old Man's House"],
+	voxelmap = voxelmapIndexForName!["Narshe Old Man's House"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -897,7 +897,7 @@ voxinfos:insert({
 -- Narshe Elder's House
 voxinfos:insert({
 	originalIndex = 30,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Elder's House"],
+	voxelmap = voxelmapIndexForName!["Narshe Elder's House"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe'],
 	paletteOffset = 0,
@@ -912,7 +912,7 @@ voxinfos:insert({
 -- Tutorial House Main
 voxinfos:insert({
 	originalIndex = 104,
-	voxelmapIndex = voxelmapIndexForName!["Narshe Tutorial House"],
+	voxelmap = voxelmapIndexForName!["Narshe Tutorial House"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe Indoors'],
 	paletteOffset = 0,
@@ -927,7 +927,7 @@ voxinfos:insert({
 for _,mapIndex in ipairs{105, 106, 107} do
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!["Narshe Tutorial House"],
+		voxelmap = voxelmapIndexForName!["Narshe Tutorial House"],
 		sheet = sheetBlobIndexForName!['Narshe Indoors'],
 		palette = paletteBlobIndexForName!['Narshe Indoors'],
 		paletteOffset = 0,
@@ -951,7 +951,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe West Caves #1 & #2'],
+		voxelmap = voxelmapIndexForName!['Narshe West Caves #1 & #2'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -972,7 +972,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe West Caves #1 & #2'],
+		voxelmap = voxelmapIndexForName!['Narshe West Caves #1 & #2'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -993,7 +993,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe West Caves #1 & #2'],
+		voxelmap = voxelmapIndexForName!['Narshe West Caves #1 & #2'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -1014,7 +1014,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe Moogle Caves'],
+		voxelmap = voxelmapIndexForName!['Narshe Moogle Caves'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -1035,7 +1035,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe Moogle Caves'],
+		voxelmap = voxelmapIndexForName!['Narshe Moogle Caves'],
 		sheet = 113,	-- 2d level's sheet
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -1056,7 +1056,7 @@ for _,info in ipairs{
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
-		voxelmapIndex = voxelmapIndexForName!['Narshe West Caves'],
+		voxelmap = voxelmapIndexForName!['Narshe West Caves'],
 		sheet = sheetBlobIndexForName!['Narshe Mines'],
 		palette = paletteBlobIndexForName!['Narshe Mines'],
 		paletteOffset = 0,
@@ -1121,7 +1121,7 @@ maps=61,62,63,64,65,66: 							(layout=87,88;		tileset=31,32;	gfx=15,16,17,18;	p
 
 voxinfos:insert({
 	originalIndex = 55,
-	voxelmapIndex = voxelmapIndexForName!["Figaro Castle"],
+	voxelmap = voxelmapIndexForName!["Figaro Castle"],
 	sheet = sheetBlobIndexForName!['Figaro Castle'],
 	palette = paletteBlobIndexForName!['Figaro Castle'],
 	paletteOffset = 0,
