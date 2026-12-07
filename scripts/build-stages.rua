@@ -231,6 +231,13 @@ these are all outside vs inside flags:
 		f:write('\t\t', 'worldRandomBattles = true,\n')
 	end
 
+	-- write these last
+	local _2Dto3D_regions
+	if voxinfo then
+		_2Dto3D_regions = voxinfo._2Dto3D_regions
+		voxinfo._2Dto3D_regions = nil
+	end
+
 	if not voxinfo then
 		f:write('\t\t', 'makeAutogenTilemaps = true,\n')
 		f:write('\t\t', 'drawBackground = "drawBackground_black",\n')
@@ -254,13 +261,6 @@ these are all outside vs inside flags:
 		f:write('\t\t', 'paletteOffset = '..paletteOffset..',\n')
 
 	else
-		if voxinfo._2Dto3D_regions then
-			for _,region in ipairs(voxinfo._2Dto3D_regions) do
-				region[5] ??= mapWidth
-				region[6] ??= mapHeight
-			end
-		end
-
 		for _,k in ipairs(table.keys(voxinfo):sort()) do
 			if k ~= 'name' then
 				f:write('\t\t', k, ' = ', tolua(voxinfo[k]):gsub('\n', '\n\t\t'), ',\n')
@@ -497,6 +497,25 @@ these are all outside vs inside flags:
 		f:write('\t', '},\n')
 	end
 
+	-- now for the sake of editor manipulation,
+	-- insert a dummy tilemap object for each 2D-3D region
+	-- (and eventually phase out the _2Dto3D_regions key and instead use these)
+	for _,region in ipairs(_2Dto3D_regions ?? {}) do
+		region[5] ??= mapWidth
+		region[6] ??= mapHeight
+
+
+		f:write('\t', '{\n')
+		f:write('\t\t', 'class = "2D-to-3D region",\n')
+		-- "pos" is the destination, i.e. where it shows up in the 3D version
+		-- TODO put the z-level at either above the top or somewhere else where you can see it overlaid with the world
+		f:write('\t\t', 'pos = {'..region[3]..', '..region[4]..', -1},\n')
+		-- "tileBBox" is the source pos and region size
+		f:write('\t\t', 'tilePos = {'..region[1]..', '..region[2]..'},\n')
+		f:write('\t\t', 'tileSize = {'..region[5]..', '..region[6]..'},\n')
+		f:write('\t', '},\n')
+	end
+
 	f:write'}\n'
 	f:close()
 end
@@ -596,8 +615,6 @@ for _,info in ipairs{
 			-- walkway
 			{0,55, 0,51, 1,64},
 			{0,51, 0,47, 30,13},
-			-- default
-			{0,0, 0,0, nil,nil},
 		},
 	}
 	-- -> setIsDay(mapIndex ~= 19)	-- intro is night?

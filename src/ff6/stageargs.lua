@@ -34,6 +34,19 @@ return |stageArgs, Stages|do
 			stageArg.drawBackground = Stage[stageArg.drawBackground]
 			stageArg.size = vec2(stageArg.size)
 
+			-- replace any "2D-to-3D regions" with entries in here:
+			stageArg._2Dto3D_regions ??= {}
+			setmetatable(stageArg._2Dto3D_regions, table)
+			spawnObjs = spawnObjs:filteri(|o|do
+				if o.class ~= '2D-to-3D region' then return true end
+				stageArg._2Dto3D_regions:insert{
+					o.tilePos[1], o.tilePos[2],
+					o.pos[1], o.pos[2],
+					o.tileSize[1], o.tileSize[2],
+				}
+				return false
+			end)
+
 			-- Stage only calls this upon load, not upon changing stages
 			-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
 			stageArg.onload = |stage, reload|do
@@ -84,12 +97,13 @@ return |stageArgs, Stages|do
 					so.class = nil
 					so.stage = stage
 					if cl == 'NPC' then
-						so.standPos = vec3(stage:_2Dto3D(vec3(
+						so.standPos = vec3(stage:_2Dto3D(
 							math.floor(so.pos[1]),
 							math.floor(so.pos[2]),
-							math.floor(so.pos[3]) - 1	-- -1 cuz standPos
+							math.floor(so.pos[3] or 0) - 1	-- -1 cuz standPos
 							-- or if I assign args.pos and just trust it to do the z-1 itself?
-						)))
+						))
+						so.pos = nil
 
 						so.anim = anims[so.animIndex]
 						so.animIndex = nil
@@ -122,12 +136,13 @@ return |stageArgs, Stages|do
 							ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
 						end
 					elseif cl == 'Treasure' then
-						so.standPos = vec3(stage:_2Dto3D(vec3(
+						so.standPos = vec3(stage:_2Dto3D(
 							math.floor(so.pos[1]),
 							math.floor(so.pos[2]),
 							math.floor(so.pos[3]) - 1	-- -1 cuz standPos
 							-- or if I assign args.pos and just trust it to do the z-1 itself?
-						)))
+						))
+						so.pos = nil
 
 						local soItems = so.items
 						if soItems then
