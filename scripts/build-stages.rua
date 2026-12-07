@@ -512,10 +512,12 @@ these are all outside vs inside flags:
 		-- "pos" is the destination, i.e. where it shows up in the 3D version
 		-- TODO put the z-level at either above the top or somewhere else where you can see it overlaid with the world
 		f:write('\t\t', 'pos = {'..x..', '..y..', -1},\n')
-		-- "tileBBox" is the source pos and region size
+		f:write('\t\t', 'scale = {1/16, -1/16, 1/16},\n')
+		-- "tilePos"/"tileSize" is the source pos and region size
 		f:write('\t\t', 'tilePos = {'..tx..', '..ty..'},\n')
 		f:write('\t\t', 'tileSize = {'..tw..', '..th..'},\n')
-		f:write('\t\t', 'scale = {1/16, -1/16, 1/16},\n')
+		-- tell the editor's intersection code to treat it like a tilemap
+		f:write('\t\t', 'isTilemap = true,\n')
 		f:write('\t', '},\n')
 	end
 
