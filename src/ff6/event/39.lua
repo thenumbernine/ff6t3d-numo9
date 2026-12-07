@@ -9,7 +9,7 @@ local commonEvents = require 'ff6.event.common'
 local PostBattle = commonEvents!.PostBattle
 
 map.touch[3]=||do
-	if eventFlagGet(305) then return end
+	if eventFlagGet(305) then return end	-- NarsheGuards5
 	createObj(16)
 	createObj(17)
 	createObj(18)
@@ -94,12 +94,12 @@ map.touch[3]=||do
 	sortObjects()
 	fadeIn()
 	waitForFade()
-	eventFlagSet(305, true)
+	eventFlagSet(305, true)	-- NarsheGuards5
 	setUserControl(true)
 end
 
 map.touch[1]=||do
-	if eventFlagGet(299) then return end
+	if eventFlagGet(299) then return end	-- Narshe_EnteredCave
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 3, 1)
 		objSetDir(objIndex, 0)
@@ -108,7 +108,7 @@ map.touch[1]=||do
 end
 
 map.touch[2]=||do
-	if eventFlagGet(299) then return end
+	if eventFlagGet(299) then return end	-- Narshe_EnteredCave
 	objScript{objIndex=49, block=true, cb=|objIndex|do
 		objMove(objIndex, 1, 1)
 		objSetDir(objIndex, 0)
@@ -117,7 +117,7 @@ map.touch[2]=||do
 end
 
 map.touch[0]=||do
-	if eventFlagGet(299) then return end
+	if eventFlagGet(299) then return end	-- Narshe_EnteredCave
 	objScript{objIndex=0, block=true, cb=|objIndex|do
 		objScrollTo(objIndex)
 	end}
@@ -185,7 +185,7 @@ map.touch[0]=||do
 	sortObjects()
 	objSetSolid(14, true)
 	objSetSolid(15, true)
-	eventFlagSet(299, true)
+	eventFlagSet(299, true)	-- Narshe_EnteredCave
 end
 
 return map

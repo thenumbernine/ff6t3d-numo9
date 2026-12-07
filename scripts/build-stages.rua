@@ -279,7 +279,8 @@ these are all outside vs inside flags:
 	--]]
 	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
 		local npcIndex = npcIndexPlus1 - 1
-		local x, y = n.x, mapHeight-1 - n.y
+		local x = n.x
+		local y = mapHeight-1 - n.y
 
 		local vehicle = n.vehicle_or_animSpeed
 		local specialNPC = n.showRider_or_specialGraphics
@@ -290,7 +291,7 @@ these are all outside vs inside flags:
 		f:write('\t', '{\n')
 		--f:write('\t', 'npcs['..npcIndexPlus1..'] = Entity{\n')
 		f:write('\t\t', 'class = "NPC",\n')
-		f:write('\t\t', 'pos = {'..x..', '..y..', 0},\n')
+		f:write('\t\t', 'pos = {'..(x+.5)..', '..(y+.5)..', 0},\n')
 
 		f:write('\t\t', 'animIndex = '..(1+n.graphics)..',\n')
 
@@ -383,7 +384,7 @@ these are all outside vs inside flags:
 		f:write('\t', '{\n')
 		--f:write('\t', 'treasures:insert(Treasure{\n')
 		f:write('\t\t', 'class = "Treasure",\n')
-		f:write('\t\t', 'pos = {'..x..', '..y..', 0},\n')
+		f:write('\t\t', 'pos = {'..(x+.5)..', '..(y+.5)..', 0},\n')
 		f:write('\t\t', "treasureFlagIndex = "..t.flag..",\n")
 		if t.type == 0 then
 			f:write('\t\t', 'treasureEmpty = true,\n')

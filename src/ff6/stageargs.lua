@@ -37,8 +37,11 @@ return |stageArgs, Stages|do
 			-- Stage only calls this upon load, not upon changing stages
 			-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
 			stageArg.onload = |stage, reload|do
-				local convertPosAndSize=|soPos, soSize|do
-					local pos2D = vec3(soPos)
+				-- used by class=TouchTrigger and class=Door (both use entity.touchtrigger)
+				local convertPosAndSizeToPosAndBBox=|soPos, soSize|do
+					local pos2Df = vec3(soPos)
+					local pos2D = pos2Df:clone():floor()
+					--local fpart = pos2Df - pos2D
 					local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
 					local size3D
 					if soSize then
@@ -48,8 +51,12 @@ return |stageArgs, Stages|do
 						local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
 						size3D = posmax3D - pos3D + 1
 					end
-	--print('convertPosAndSize', pos3D, size3D)
-					return pos3D, size3D
+					-- hmm, treat these as corners, then use the center for pos and bbox to span to size
+					local bbox = box3.empty()
+					bbox:stretch(pos3D)
+					bbox:stretch(pos3D + size3D)
+					pos3D = bbox:center()
+					return pos3D, bbox - pos3D
 				end
 
 				local npcs = table()
@@ -77,7 +84,12 @@ return |stageArgs, Stages|do
 					so.class = nil
 					so.stage = stage
 					if cl == 'NPC' then
-						so.standPos = convertPosAndSize(so.standPos)
+						so.standPos = vec3(stage:_2Dto3D(vec3(
+							math.floor(so.pos[1]),
+							math.floor(so.pos[2]),
+							math.floor(so.pos[3]) - 1	-- -1 cuz standPos
+							-- or if I assign args.pos and just trust it to do the z-1 itself?
+						)))
 
 						so.anim = anims[so.animIndex]
 						so.animIndex = nil
@@ -110,7 +122,13 @@ return |stageArgs, Stages|do
 							ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
 						end
 					elseif cl == 'Treasure' then
-						so.standPos = convertPosAndSize(so.standPos)
+						so.standPos = vec3(stage:_2Dto3D(vec3(
+							math.floor(so.pos[1]),
+							math.floor(so.pos[2]),
+							math.floor(so.pos[3]) - 1	-- -1 cuz standPos
+							-- or if I assign args.pos and just trust it to do the z-1 itself?
+						)))
+
 						local soItems = so.items
 						if soItems then
 							so.items = table()
@@ -141,8 +159,7 @@ return |stageArgs, Stages|do
 						else
 							-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
 							-- this means z will be 0 instead of -1 for tilemaps
-							so.pos, so.size = convertPosAndSize(so.pos, so.size)
-							so.bbox = box3(vec3(), so.size)
+							so.pos, so.bbox = convertPosAndSizeToPosAndBBox(so.pos, so.size)
 							so.size = nil
 
 							-- if there's a touch-trigger then there has to be a script for it
@@ -152,8 +169,7 @@ return |stageArgs, Stages|do
 							doors:insert(TouchTrigger(so))
 						end
 					elseif cl == 'Door' then
-						so.pos, so.size = convertPosAndSize(so.pos, so.size)
-						so.bbox = box3(vec3(), so.size)
+						so.pos, so.bbox = convertPosAndSizeToPosAndBBox(so.pos, so.size)
 						so.size = nil
 
 						-- notice doorInfo.pos is not flipped (i.e. in original game coords) so setMap() can flip it
