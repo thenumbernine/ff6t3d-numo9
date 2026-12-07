@@ -59,42 +59,42 @@ local voxels = {
 	desert = tc5(14,1),
 }
 
-local voxelmapSet = |voxelmapIndex, srcx, srcy, ...|do
-	local sizez = peekl(blobaddr('voxelmap', voxelmapIndex)+8)
+local voxelmapSet = |voxelmap, srcx, srcy, ...|do
+	local sizez = peekl(blobaddr('voxelmap', voxelmap)+8)
 	for z=0,sizez-1 do
 		local vox = select(z+1, ...)
 		if type(vox) == 'string' then vox = voxels![vox] end
-		vset(voxelmapIndex, srcx, 255-srcy, z, vox or voxels.empty)
+		vset(voxelmap, srcx, 255-srcy, z, vox or voxels.empty)
 	end
 end
-local voxelmapSetGrass = |voxelmapIndex, srcx, srcy, ...|
-	voxelmapSet(voxelmapIndex, srcx, srcy, 'grass', 'grass', ...)
+local voxelmapSetGrass = |voxelmap, srcx, srcy, ...|
+	voxelmapSet(voxelmap, srcx, srcy, 'grass', 'grass', ...)
 
-local voxelmapShowFigaroCastle = |voxelmapIndex, srcx, srcy|do
+local voxelmapShowFigaroCastle = |voxelmap, srcx, srcy|do
 	local mesh = 10 << 10
 	local dstx, dsty = 4, 13	-- Figaro tiles
-	voxelmapSet(voxelmapIndex, srcx+0, srcy+0,
+	voxelmapSet(voxelmap, srcx+0, srcy+0,
 		'desert', 'desert',
 		0x88000000 | mesh | tc5(dstx+0,dsty+1),
 		0x88000000 | mesh | tc5(dstx+0,dsty+0))
-	voxelmapSet(voxelmapIndex, srcx+1, srcy+0,
+	voxelmapSet(voxelmap, srcx+1, srcy+0,
 		'desert', 'desert',
 		0x0c000000 | mesh | tc5(dstx+1,dsty+1),
 		0x0c000000 | mesh | tc5(dstx+1,dsty+0))
-	voxelmapSet(voxelmapIndex, srcx+0, srcy+1,
+	voxelmapSet(voxelmap, srcx+0, srcy+1,
 		'desert', 'desert',
 		0x8c000000 | mesh | tc5(dstx+0,dsty+1),
 		0x8c000000 | mesh | tc5(dstx+0,dsty+0))
-	voxelmapSet(voxelmapIndex, srcx+1, srcy+1,
+	voxelmapSet(voxelmap, srcx+1, srcy+1,
 		'desert', 'desert',
 		0x08000000 | mesh | tc5(dstx+1,dsty+1),
 		0x08000000 | mesh | tc5(dstx+1,dsty+0))
 end
 
-local voxelmapRegionSetWater = |info, voxelmapIndex|do
+local voxelmapRegionSetWater = |info, voxelmap|do
 	for y=0,info.h-1 do
 		for x=0,info.w-1 do
-			voxelmapSet(voxelmapIndex, info.x+x, info.y+y, tc5(6,0))
+			voxelmapSet(voxelmap, info.x+x, info.y+y, tc5(6,0))
 		end
 	end
 end
@@ -113,8 +113,8 @@ map.start=||do
 				0x37,0x38,
 				0x47,0x48,
 			},
-			_3D = |info, voxelmapIndex|
-				voxelmapShowFigaroCastle(voxelmapIndex, info.x, info.y),
+			_3D = |info, voxelmap|
+				voxelmapShowFigaroCastle(voxelmap, info.x, info.y),
 		},
 		{	-- show figaro castle near kohlingen
 			eventFlag=0x10c,
@@ -124,8 +124,8 @@ map.start=||do
 				0x37,0x38,
 				0x47,0x48,
 			},
-			_3D = |info, voxelmapIndex|
-				voxelmapShowFigaroCastle(voxelmapIndex, info.x, info.y),
+			_3D = |info, voxelmap|
+				voxelmapShowFigaroCastle(voxelmap, info.x, info.y),
 		},
 		{	-- remove mountains blocking nikeah
 			eventFlag=0x044,
@@ -138,7 +138,7 @@ map.start=||do
 				0x18,0x18,0x18,0x19,0x06,
 				0x18,0x18,0x18,0x19,0x06,
 			},
-			_3D = |info, voxelmapIndex|do
+			_3D = |info, voxelmap|do
 				for _,loc in ipairs{
 					{116, 47}, {117, 47}, {118, 47}, {119, 47}, {120, 47},
 					{116, 48}, {117, 48}, {118, 48}, {119, 48}, {120, 48},
@@ -147,7 +147,7 @@ map.start=||do
 					{116, 51}, {117, 51}, {118, 51},
 					{116, 52}, {117, 52}, {118, 52},	-- this is grass anyways but it will be a slope
 				} do
-					voxelmapSetGrass(voxelmapIndex, loc[1], loc[2])
+					voxelmapSetGrass(voxelmap, loc[1], loc[2])
 				end
 			end,
 		},
@@ -159,9 +159,9 @@ map.start=||do
 				0x41,
 				0x18,
 			},
-			_3D = |info, voxelmapIndex|do
-				voxelmapSetGrass(voxelmapIndex, info.x, info.y, tc5(1,4))
-				voxelmapSetGrass(voxelmapIndex, info.x, info.y+1)
+			_3D = |info, voxelmap|do
+				voxelmapSetGrass(voxelmap, info.x, info.y, tc5(1,4))
+				voxelmapSetGrass(voxelmap, info.x, info.y+1)
 			end,
 		},
 		{	-- hide floating continent (part 1)
@@ -198,11 +198,11 @@ map.start=||do
 			}:append(
 				table{6}:rep(15*11)
 			),
-			_3D = |info, voxelmapIndex|do
+			_3D = |info, voxelmap|do
 				for y=0,info.h-1 do
 					-- skip the first 2 cols
 					for x=3,info.w-1 do
-						voxelmapSet(voxelmapIndex, info.x+x, info.y+y, tc5(6,0))
+						voxelmapSet(voxelmap, info.x+x, info.y+y, tc5(6,0))
 					end
 				end
 			end,
@@ -257,18 +257,18 @@ map.start=||do
 				0x41,
 				0x18,
 			},
-			_3D = |info, voxelmapIndex|do
-				voxelmapSetGrass(voxelmapIndex, info.x, info.y, tc5(1,4))
-				voxelmapSetGrass(voxelmapIndex, info.x, info.y+1)
+			_3D = |info, voxelmap|do
+				voxelmapSetGrass(voxelmap, info.x, info.y, tc5(1,4))
+				voxelmapSetGrass(voxelmap, info.x, info.y+1)
 			end,
 		},
 	} do
 		info.layer=1
 		if eventFlagGet(info.eventFlag) then
 			setMapLayer(info)
-			local voxelmapIndex = gameState.client.stage.voxelmapIndex
-			if voxelmapIndex then
-				info?:_3D(voxelmapIndex)
+			local voxelmap = gameState.client.stage.voxelmap
+			if voxelmap then
+				info?:_3D(voxelmap)
 			end
 		end
 	end

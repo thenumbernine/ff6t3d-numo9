@@ -1,8 +1,9 @@
 return |stageArgs|do
 
 local vec3 = require 'vec.vec3'
-local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
-local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
+local sheetBlobIndexForName = require 'blobs'!.sheetBlobIndexForName
+local paletteBlobIndexForName = require 'blobs'!.paletteBlobIndexForName
+local voxelmapIndexForName = require 'blobs'!.voxelmapIndexForName
 local jobs = require 'jobs'
 local anims = require 'anims'
 local ClientAbs = require 'clientabs'
@@ -18,7 +19,7 @@ local items = require 'items'
 
 stageArgs:insert{
 	name = "Narshe Tutorial House",
-	voxelmap = "Narshe Tutorial House",
+	voxelmap = voxelmapIndexForName!["Narshe Tutorial House"],
 	sheet = sheetBlobIndexForName!['Narshe Indoors'],
 	palette = paletteBlobIndexForName!['Narshe Indoors'],
 	exitBorderDestStageIndex = "Narshe",

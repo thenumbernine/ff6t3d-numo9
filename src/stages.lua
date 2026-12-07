@@ -89,7 +89,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 
 	stageArgs:insert{
 		name = "Orbonne Monestary",
-		voxelmap = "Orbonne Monestary",
+		voxelmap = voxelmapIndexForName!["Orbonne Monestary"],
 		sheet = sheetBlobIndexForName!['generic'],
 		palette = paletteBlobIndexForName!['generic'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -99,7 +99,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 	-- TODO remove this since I removed the voxelmap
 	stageArgs:insert{
 		name = "Temp Procedural World",
-		voxelmap = "Temp Procedural World",
+		voxelmap = voxelmapIndexForName!["Temp Procedural World"],
 		sheet = sheetBlobIndexForName!['generic'],
 		palette = paletteBlobIndexForName!['generic'],
 		voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -121,7 +121,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		local cubeSideSize = 144
 		x = math.clamp(x, 0, cubeSideSize-1)
 		y = math.clamp(y, 0, cubeSideSize-1)
-		local worldSide = self.voxelmapIndex - voxelmapIndexForName['World of Balance Cube Side 1']
+		local worldSide = self.voxelmap - voxelmapIndexForName['World of Balance Cube Side 1']
 		local addr = blobaddr('data', dataBlobIndexForName.worldTilePropLayout) + ((x + cubeSideSize * (y + cubeSideSize * worldSide)) << 2)
 		local v = peekl(addr)
 
@@ -197,7 +197,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 	-- TODO remove this since I removed the voxelmap
 	stageArgs:insert{
 		name = "World of Balance Cube",
-		voxelmap = "World of Balance Cube",
+		voxelmap = voxelmapIndexForName!["World of Balance Cube"],
 			-- TODO rebuild this but with the better world tiles
 		sheet = sheetBlobIndexForName!['old quantized world map'],
 		palette = paletteBlobIndexForName!['old quantized world map'],
@@ -226,7 +226,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 	}
 	stageArgs:insert{
 		name = "World of Balance Cube Side 1",
-		voxelmap = "World of Balance Cube Side 1",
+		voxelmap = voxelmapIndexForName!["World of Balance Cube Side 1"],
 		sheet = sheetBlobIndexForName!['World of Balance'],
 		palette = paletteBlobIndexForName!['generated world'],
 		onClientStep = onClientStepWorld,
@@ -292,7 +292,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 	}
 	stageArgs:insert{
 		name = "World of Balance Cube Side 2",
-		voxelmap = "World of Balance Cube Side 2",
+		voxelmap = voxelmapIndexForName!["World of Balance Cube Side 2"],
 		sheet = sheetBlobIndexForName!['World of Balance'],
 		palette = paletteBlobIndexForName!['generated world'],
 		onClientStep = onClientStepWorld,
@@ -336,7 +336,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 	}
 	stageArgs:insert{
 		name = "World of Balance Cube Side 3",
-		voxelmap = "World of Balance Cube Side 3",
+		voxelmap = voxelmapIndexForName!["World of Balance Cube Side 3"],
 		sheet = sheetBlobIndexForName!['World of Balance'],
 		palette = paletteBlobIndexForName!['generated world'],
 		onClientStep = onClientStepWorld,
@@ -371,7 +371,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 	}
 	stageArgs:insert{
 		name = "World of Balance Cube Side 4",
-		voxelmap = "World of Balance Cube Side 4",
+		voxelmap = voxelmapIndexForName!["World of Balance Cube Side 4"],
 		sheet = sheetBlobIndexForName!['World of Balance'],
 		palette = paletteBlobIndexForName!['generated world'],
 		onClientStep = onClientStepWorld,
@@ -405,7 +405,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 	}
 	stageArgs:insert{
 		name = "World of Balance Cube North Pole",
-		voxelmap = "World of Balance Cube North Pole",
+		voxelmap = voxelmapIndexForName!["World of Balance Cube North Pole"],
 		sheet = sheetBlobIndexForName!['World of Balance'],
 		palette = paletteBlobIndexForName!['generated world'],
 		onClientStep = onClientStepWorld,
@@ -441,7 +441,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 	}
 	stageArgs:insert{
 		name = "World of Balance Cube South Pole",
-		voxelmap = "World of Balance Cube South Pole",
+		voxelmap = voxelmapIndexForName!["World of Balance Cube South Pole"],
 		sheet = sheetBlobIndexForName!['World of Balance'],
 		palette = paletteBlobIndexForName!['generated world'],
 		onClientStep = onClientStepWorld,
@@ -628,7 +628,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 
 		stageArgs:insert{
 			name = "Narshe",
-			voxelmap = "Narshe",
+			voxelmap = voxelmapIndexForName!["Narshe"],
 			sheet = sheetBlobIndexForName!['Narshe'],
 			palette = paletteBlobIndexForName!['Narshe'],
 			voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -727,7 +727,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		-- tempted to merge this with Narshe ...
 		stageArgs:insert{
 			name = "Narshe 2",
-			voxelmap = "Narshe 2",
+			voxelmap = voxelmapIndexForName!["Narshe 2"],
 			sheet = sheetBlobIndexForName!['Narshe'],
 			palette = paletteBlobIndexForName!['Narshe'],
 			voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -772,7 +772,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe Weapon Shop",
-			voxelmap = "Narshe Weapon Shop",
+			voxelmap = voxelmapIndexForName!["Narshe Weapon Shop"],
 			sheet = sheetBlobIndexForName!['Narshe Indoors'],
 			palette = paletteBlobIndexForName!['Narshe Indoors'],
 			exitBorderDestStageIndex = "Narshe",
@@ -798,7 +798,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe Armor Shop",
-			voxelmap = "Narshe Armor Shop",
+			voxelmap = voxelmapIndexForName!["Narshe Armor Shop"],
 			sheet = sheetBlobIndexForName!['Narshe Indoors'],
 			palette = paletteBlobIndexForName!['Narshe Indoors'],
 			exitBorderDestStageIndex = "Narshe",
@@ -830,7 +830,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe Item Shop",
-			voxelmap = "Narshe Item Shop",
+			voxelmap = voxelmapIndexForName!["Narshe Item Shop"],
 			sheet = sheetBlobIndexForName!['Narshe Indoors'],
 			palette = paletteBlobIndexForName!['Narshe Indoors'],
 			exitBorderDestStageIndex = "Narshe",
@@ -856,7 +856,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe Relic Shop",
-			voxelmap = "Narshe Relic Shop",
+			voxelmap = voxelmapIndexForName!["Narshe Relic Shop"],
 			sheet = sheetBlobIndexForName!['Narshe Indoors'],
 			palette = paletteBlobIndexForName!['Narshe Indoors'],
 			exitBorderDestStageIndex = "Narshe",
@@ -882,7 +882,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe Inn",
-			voxelmap = "Narshe Inn",
+			voxelmap = voxelmapIndexForName!["Narshe Inn"],
 			sheet = sheetBlobIndexForName!['Narshe Indoors'],
 			palette = paletteBlobIndexForName!['Narshe Indoors'],
 			exitBorderDestStageIndex = "Narshe",
@@ -908,7 +908,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe Elder's House",
-			voxelmap = "Narshe Elder's House",
+			voxelmap = voxelmapIndexForName!["Narshe Elder's House"],
 			sheet = sheetBlobIndexForName!['Narshe Indoors'],
 			palette = paletteBlobIndexForName!['Narshe Indoors'],
 			exitBorderDestStageIndex = "Narshe",
@@ -934,7 +934,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe Treasure House",
-			voxelmap = "Narshe Treasure House",
+			voxelmap = voxelmapIndexForName!["Narshe Treasure House"],
 			sheet = sheetBlobIndexForName!['Narshe Indoors'],
 			palette = paletteBlobIndexForName!['Narshe Indoors'],
 			exitBorderDestStageIndex = "Narshe",
@@ -960,7 +960,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe Arvis' House",
-			voxelmap = "Narshe Arvis' House",
+			voxelmap = voxelmapIndexForName!["Narshe Arvis' House"],
 			sheet = sheetBlobIndexForName!['Narshe Indoors'],
 			palette = paletteBlobIndexForName!['Narshe Indoors'],
 			exitBorderDestStageIndex = "Narshe",
@@ -986,7 +986,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe Old Man's House",
-			voxelmap = "Narshe Old Man's House",
+			voxelmap = voxelmapIndexForName!["Narshe Old Man's House"],
 			sheet = sheetBlobIndexForName!['Narshe Indoors'],
 			palette = paletteBlobIndexForName!['Narshe Indoors'],
 			exitBorderDestStageIndex = "Narshe",
@@ -1015,7 +1015,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 
 		stageArgs:insert{
 			name = "Narshe North Caves",
-			voxelmap = "Narshe North Caves",
+			voxelmap = voxelmapIndexForName!["Narshe North Caves"],
 			sheet = sheetBlobIndexForName!['Narshe Mines'],
 			palette = paletteBlobIndexForName!['Narshe Mines'],
 			exitBorderDestStageIndex = "Narshe 2",
@@ -1066,7 +1066,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 
 		stageArgs:insert{
 			name = 'Narshe Intro Cliff - Intro',
-			voxelmap = 'Narshe Intro Cliff',
+			voxelmap = voxelmapIndexForName!['Narshe Intro Cliff'],
 			sheet = sheetBlobIndexForName!['Narshe'],
 			palette = paletteBlobIndexForName!['Narshe'],
 			exitBorderDestStageIndex = "Narshe",
@@ -1078,7 +1078,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		}
 		stageArgs:insert{
 			name = "Narshe - Intro",
-			voxelmap = "Narshe",
+			voxelmap = voxelmapIndexForName!["Narshe"],
 			sheet = sheetBlobIndexForName!['Narshe'],
 			palette = paletteBlobIndexForName!['Narshe'],
 			voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -1164,7 +1164,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 		-- merge this and Narshe?
 		stageArgs:insert{
 			name = "Narshe 2 - Intro",
-			voxelmap = "Narshe 2",
+			voxelmap = voxelmapIndexForName!["Narshe 2"],
 			sheet = sheetBlobIndexForName!['Narshe'],
 			palette = paletteBlobIndexForName!['Narshe'],
 			voxelmapCullSideFlags = 0x20,	-- outdoors
@@ -1200,7 +1200,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 
 		stageArgs:insert{
 			name = "Narshe North Caves - Intro",
-			voxelmap = "Narshe North Caves",
+			voxelmap = voxelmapIndexForName!["Narshe North Caves"],
 			sheet = sheetBlobIndexForName!['Narshe Mines'],
 			palette = paletteBlobIndexForName!['Narshe Mines'],
 			exitBorderDestStageIndex = "Narshe 2",
@@ -1225,7 +1225,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 				local setTritochCaveDoor = |v|do
 					for i=0,2 do
 						for j=0,2 do
-							vset(stage.voxelmapIndex, 14+i, 32, 1+j, v)
+							vset(stage.voxelmap, 14+i, 32, 1+j, v)
 						end
 					end
 				end
@@ -1277,7 +1277,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 
 		stageArgs:insert{
 			name = "Sabin's House",
-			voxelmap = "Sabin's House",
+			voxelmap = voxelmapIndexForName!["Sabin's House"],
 			sheet = sheetBlobIndexForName!['generic'],
 			palette = paletteBlobIndexForName!['generic'],
 			exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
@@ -1289,7 +1289,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 
 		stageArgs:insert{
 			name = "Figaro Castle Library",
-			voxelmap = "Figaro Castle Library",
+			voxelmap = voxelmapIndexForName!["Figaro Castle Library"],
 			sheet = sheetBlobIndexForName!['generic'],
 			palette = paletteBlobIndexForName!['generic'],
 			exitBorderDestStageIndex = "World of Balance Cube Side 1",	-- Entrance's map
@@ -1301,7 +1301,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 
 		stageArgs:insert{
 			name = "Thamasa",
-			voxelmap = "Thamasa",
+			voxelmap = voxelmapIndexForName!["Thamasa"],
 			sheet = sheetBlobIndexForName!['generic'],
 			palette = paletteBlobIndexForName!['generic'],
 			exitBorderDestStageIndex = "World of Balance Cube Side 2",	-- Entrance's map
@@ -1316,7 +1316,7 @@ local buildStageArgs = M.buildStageArgs := ||do
 
 		stageArgs:insert{
 			name = 'Colosseum',
-			voxelmap = 'Colosseum',
+			voxelmap = voxelmapIndexForName!['Colosseum'],
 			sheet = sheetBlobIndexForName!['generic'],
 			palette = paletteBlobIndexForName!['generic'],
 			--exitBorderDestStageIndex = "World of Ruin Cube Side idk",
@@ -1328,13 +1328,6 @@ local buildStageArgs = M.buildStageArgs := ||do
 				-- TODO load NPCs
 			end,
 		}
-
-		-- store the voxelmapIndex for these
-		-- TODO does stage-args ever need voxelmapIndex?
-		--  or can I just save it in Stage in ctor only?
-		for index,args in ipairs(stageArgs) do
-			args.voxelmapIndex = voxelmapIndexForName![args.voxelmap]
-		end
 
 		-- add autogen 2D game levels:
 		require 'ff6.stageargs'(stageArgs, M)
