@@ -39,11 +39,11 @@ return |stageArgs, Stages|do
 			setmetatable(stageArg._2Dto3D_regions, table)
 			spawnObjs = spawnObjs:filteri(|o|do
 				if o.class ~= '2D-to-3D region' then return true end
-				stageArg._2Dto3D_regions:insert{
-					o.tilePos[1], o.tilePos[2],
-					o.pos[1], o.pos[2],
-					o.tileSize[1], o.tileSize[2],
-				}
+				local x, y = o.pos[1], o.pos[2]
+				local tx, ty = o.tilePos[1], o.tilePos[2]
+				local tw, th = o.tileSize[1], o.tileSize[2]
+				y -= th
+				stageArg._2Dto3D_regions:insert{tx, ty, x, y, tw, th}
 				return false
 			end)
 

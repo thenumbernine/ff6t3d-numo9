@@ -382,8 +382,6 @@ numo9_editorDrawObject = |o,os|do
 		local mo = os![1]
 		local mapIndex = mo!.originalIndex
 		local sizeX, sizeY = mo.size[1], mo.size[2]
-		matpush()
-		mattrans(0, -16*th, 0)
 		poke(ramaddr'paletteBlobIndex', mo.palette or 0)
 		local aux = require 'ff6.autogen-stage-aux'![mapIndex+1]
 		for i,zAndLayer in ipairs(aux.zAndLayers) do
@@ -407,7 +405,6 @@ numo9_editorDrawObject = |o,os|do
 			end
 		end
 		poke(ramaddr'paletteBlobIndex', 0)
-		matpop()
 	elseif o.class == 'World' then
 		if o.makeAutogenTilemaps then
 			--[[

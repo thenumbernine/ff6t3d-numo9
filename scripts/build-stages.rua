@@ -504,14 +504,17 @@ these are all outside vs inside flags:
 		region[5] ??= mapWidth
 		region[6] ??= mapHeight
 
+		local tx, ty, x, y, tw, th = table.unpack(region)
+		y += th
+
 		f:write('\t', '{\n')
 		f:write('\t\t', 'class = "2D-to-3D region",\n')
 		-- "pos" is the destination, i.e. where it shows up in the 3D version
 		-- TODO put the z-level at either above the top or somewhere else where you can see it overlaid with the world
-		f:write('\t\t', 'pos = {'..region[3]..', '..region[4]..', -1},\n')
+		f:write('\t\t', 'pos = {'..x..', '..y..', -1},\n')
 		-- "tileBBox" is the source pos and region size
-		f:write('\t\t', 'tilePos = {'..region[1]..', '..region[2]..'},\n')
-		f:write('\t\t', 'tileSize = {'..region[5]..', '..region[6]..'},\n')
+		f:write('\t\t', 'tilePos = {'..tx..', '..ty..'},\n')
+		f:write('\t\t', 'tileSize = {'..tw..', '..th..'},\n')
 		f:write('\t\t', 'scale = {1/16, -1/16, 1/16},\n')
 		f:write('\t', '},\n')
 	end
