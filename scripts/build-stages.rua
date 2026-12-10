@@ -243,31 +243,33 @@ these are all outside vs inside flags:
 		--]]
 	end
 
+	local vanillaPalette
+	local vanillaPaletteOffset = 0
+	if mapIndex == 0 then
+		vanillaPalette = paletteBlobIndexForName!['generated world']
+	elseif mapIndex == 1 then
+		vanillaPalette = paletteBlobIndexForName!['generated world']
+		vanillaPaletteOffset = 0x80
+	elseif mapIndex == 2 then
+		vanillaPalette = paletteBlobIndexForName!['generated serpent trench']
+	else
+		local paletteIndex = mapInfo.map.palette << 7	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
+		vanillaPalette = paletteBlobIndexForName!['generated maps #0'] + (paletteIndex >> 8)
+		vanillaPaletteOffset = paletteIndex & 0xff
+	end
+
 	if not voxinfo then
 		f:write('\t\t', 'makeAutogenTilemaps = true,\n')
 		f:write('\t\t', 'drawBackground = "drawBackground_black",\n')
-
-		-- TODO based on palette
-		local paletteBlobIndex
-		local paletteOffset = 0
-		if mapIndex == 0 then
-			paletteBlobIndex = paletteBlobIndexForName!['generated world']
-		elseif mapIndex == 1 then
-			paletteBlobIndex = paletteBlobIndexForName!['generated world']
-			paletteOffset = 0x80
-		elseif mapIndex == 2 then
-			paletteBlobIndex = paletteBlobIndexForName!['generated serpent trench']
-		else
-			local paletteIndex = mapInfo.map.palette << 7	-- map palettes are 16 x 8 x 48 ... each map palette index is 16x8=128 rgba entries
-			paletteBlobIndex = paletteBlobIndexForName!['generated maps #0'] + (paletteIndex >> 8)
-			paletteOffset = paletteIndex & 0xff
-		end
-		f:write('\t\t', 'palette = '..paletteBlobIndex..',\n')
-		f:write('\t\t', 'paletteOffset = '..paletteOffset..',\n')
-
+		f:write('\t\t', 'palette = '..vanillaPalette..',\n')
+		f:write('\t\t', 'paletteOffset = '..vanillaPaletteOffset..',\n')
 	else
+		voxinfo.autogenPalette = vanillaPalette
+		voxinfo.autogenPaletteOffset = vanillaPaletteOffset
 		for _,k in ipairs(table.keys(voxinfo):sort()) do
-			if k ~= 'name' then
+			if k ~= 'name'
+			and k ~= 'originalIndex'
+			then
 				f:write('\t\t', k, ' = ', tolua(voxinfo[k]):gsub('\n', '\n\t\t'), ',\n')
 			end
 		end

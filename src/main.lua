@@ -377,29 +377,28 @@ local baseSheetIndex = sheetBlobIndexForName['generated map sheet worldmap_0']
 numo9_editorDrawObject = |o,os|do
 	if o.class == '2D-to-3D region' then
 		local tx, ty = o.tilePos[1], o.tilePos[2]
+		-- TODO or just 'size' and make that a 2D / rect property?
 		local tw, th = o.tileSize[1], o.tileSize[2]
 
 		local mo = os![1]
 		local mapIndex = mo!.originalIndex
 		local sizeX, sizeY = mo.size[1], mo.size[2]
-		poke(ramaddr'paletteBlobIndex', mo.palette or 0)
+		poke(ramaddr'paletteBlobIndex', mo.autogenPalette or 0)
 		local aux = require 'ff6.autogen-stage-aux'![mapIndex+1]
 		for i,zAndLayer in ipairs(aux.zAndLayers) do
 			local sheetBlobIndexOffsets = zAndLayer.sheetBlobIndexOffsets
-			local numAnimFrames = #sheetBlobIndexOffsets
-			if numAnimFrames > 0 then
-				local layer = zAndLayer.layer
-				local layerInfo = aux.layers[layer]
+			if #sheetBlobIndexOffsets > 0 then
+				local layerInfo = aux.layers[zAndLayer.layer]
 				if layerInfo then
-					local sheetIndex = sheetBlobIndexOffsets[1] + baseSheetIndex
 					tilemap(
-						tx, ty,					-- tileX, tileY
-						tw, th,					-- tilesWide, tilesHigh
-						0, 0,					-- screenX, screenY
-						0,						-- tilemapIndexOffset
-						true,					-- draw16x16Sprites
-						sheetIndex,				-- sheetIndex
-						layerInfo.tilemap		-- tilemapIndex
+						layerInfo.tilemapOfsX + tx,					-- tileX
+						layerInfo.tilemapOfsY + ty,					-- tileY
+						tw, th,										-- tilesWide, tilesHigh
+						0, 0,										-- screenX, screenY
+						((mo.autogenPaletteOffset or 0) & 0xe0) << 5,	-- tilemapIndexOffset
+						true,										-- draw16x16Sprites
+						sheetBlobIndexOffsets[1] + baseSheetIndex,	-- sheetIndex
+						layerInfo.tilemap							-- tilemapIndex
 					)
 				end
 			end
@@ -420,8 +419,7 @@ numo9_editorDrawObject = |o,os|do
 			local aux = require 'ff6.autogen-stage-aux'![mapIndex+1]
 			for i,zAndLayer in ipairs(aux.zAndLayers) do
 				local sheetBlobIndexOffsets = zAndLayer.sheetBlobIndexOffsets
-				local numAnimFrames = #sheetBlobIndexOffsets
-				if numAnimFrames > 0 then
+				if #sheetBlobIndexOffsets > 0 then
 					local layer = zAndLayer.layer
 					local layerInfo = aux.layers[layer]
 					if layerInfo then
