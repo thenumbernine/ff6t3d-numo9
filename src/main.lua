@@ -376,6 +376,7 @@ local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local baseSheetIndex = sheetBlobIndexForName['generated map sheet worldmap_0']
 numo9_editorDrawObject = |o,os|do
 	if o.class == '2D-to-3D region' then
+		blend(1)
 		local tx, ty = o.tilePos[1], o.tilePos[2]
 		-- TODO or just 'size' and make that a 2D / rect property?
 		local tw, th = o.tileSize[1], o.tileSize[2]
@@ -404,6 +405,7 @@ numo9_editorDrawObject = |o,os|do
 			end
 		end
 		poke(ramaddr'paletteBlobIndex', 0)
+		blend(-1)
 	elseif o.class == 'World' then
 		if o.makeAutogenTilemaps then
 			--[[
