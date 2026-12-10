@@ -273,8 +273,8 @@ return |stageArgs, Stages|do
 
 			local srcStageArg = stageArgs![Stages.stageIndexForOriginalIndex[mapIndex]]
 
-			local autogenPalette = srcStageArg.palette
-			local autogenPaletteOffset = srcStageArg.paletteOffset
+			local autogenPalette = srcStageArg.palette				-- also == stageArgs.autogenPalette, but Stage doesn't save it ...
+			local autogenPaletteOffset = srcStageArg.paletteOffset	-- also == stageArgs.autogenPaletteOffset, but Stage doesn't save it...
 			local autogenSize = srcStageArg.size:clone()
 			local oldOnLoad = srcStageArg.onload
 
