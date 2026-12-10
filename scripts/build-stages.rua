@@ -231,11 +231,16 @@ these are all outside vs inside flags:
 		f:write('\t\t', 'worldRandomBattles = true,\n')
 	end
 
-	-- write these last
 	local _2Dto3D_regions
 	if voxinfo then
+	--[[ write these last
 		_2Dto3D_regions = voxinfo._2Dto3D_regions
 		voxinfo._2Dto3D_regions = nil
+		--]]
+		-- [[ or if it must be done manually ... just prep each voxel stage with a single region
+		_2Dto3D_regions = table{{0,0,0,0}}
+		voxinfo._2Dto3D_regions = nil
+		--]]
 	end
 
 	if not voxinfo then
