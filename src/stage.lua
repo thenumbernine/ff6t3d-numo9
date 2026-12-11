@@ -1189,7 +1189,7 @@ end
 Stage.drawBackground_narsheIntro = |client, screenWidth, screenHeight| do
 	--cls(colors.black)
 	local pushPal = peek(ramaddr'paletteBlobIndex')
-	poke(ramaddr'paletteBlobIndex', 48)	-- autogen map #19's palette
+	poke(ramaddr'paletteBlobIndex', paletteBlobIndexForName!['generated maps #6'])	-- autogen map #19's palette
 	spr(
 		sheetBlobIndexForName!['Narshe Cliff Background'] << 10,
 		0, -4,		-- x, y
