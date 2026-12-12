@@ -7,6 +7,7 @@
 -- vehicle ... ???
 
 local range = require 'ext.range'
+local vec2 = require 'vec.vec2'
 local vec3 = require 'vec.vec3'
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
 local dirForIndex = require 'util'.dirForIndex
@@ -491,7 +492,18 @@ print('partySetMap', partyIndex, mapIndex)
 	local army = gameState.client.armies[partyIndex]
 	-- TODO to what position on the stage?
 	local Stages = require 'stages'
-	local destStage = Stages.loadStage(Stages.stageIndexForOriginalIndex![math.floor(mapIndex)])
+	local destStage = Stages.loadStage(
+		gameState.get2Dor3DStageIndex(
+			math.floor(mapIndex),
+			-- chicken-and-egg... what stage to set to? depends on where we are going, which we dont know...
+			--dest stage's ._3Dto2D(army.leader.standPos)
+			-- meh
+			vec2(
+				army.leader.standPos.x,
+				(army.leader.stage.autogenSize or army.leader.stage.size).y - 1 - army.leader.standPos.y
+			)
+		)
+	)
 	army:moveToStage(destStage)
 
 	--[[
@@ -1928,7 +1940,7 @@ showFalconRiseFromWater = ||do
 	gameState.airship.hidden = false
 	gameState.airship:moveToStage(
 		gameState.client.stage,
-		vec3(gameState.client.stage:_2Dto3D(
+		vec3(gameState.client.stage:_2Dto3D_z(
 			client.army.leader.standPos.x,
 			client.army.leader.standPos.y,
 			-1

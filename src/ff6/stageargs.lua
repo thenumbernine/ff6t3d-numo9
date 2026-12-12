@@ -270,6 +270,9 @@ return |stageArgs, Stages|do
 			local has2Dto3DdTheSpawnObjs
 			local srcStageArg = stageArgs![Stages.stageIndexForOriginalIndex[mapIndex]]
 
+			-- i made this a generated stage arg, but really just use srcStageArg.size so theres no need to store/risk anything failing
+			stageArg.autogenSize = vec2(srcStageArg.size)
+
 			local oldOnLoad = srcStageArg.onload
 			stageArg.onload = |stage, reload|do
 				-- stil keep track of aux for tile props stuff
@@ -344,11 +347,20 @@ return |stageArgs, Stages|do
 								-- TODO if there's piecewise mappings then size won't transform very well...
 								local size2D = vec3(so.size[1], so.size[2], so.size[3] or 1)
 								local posmax2D = pos2D + size2D - 1
-								local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
-								local size3D = posmax3D - pos3D + 1
-								so.size = {size3D:unpack()}
+								local posmax3D = vec3(stage:_2Dto3D(posmax2D.x, posmax2D.y, math.max(0, posmax2D.z)))
+								local posL = vec3(
+									math.min(pos3D.x, posmax3D.x),
+									math.min(pos3D.y, posmax3D.y),
+									math.min(pos3D.z, posmax3D.z))
+								local posR = vec3(
+									math.max(pos3D.x, posmax3D.x),
+									math.max(pos3D.y, posmax3D.y),
+									math.max(pos3D.z, posmax3D.z))
+								so.size = {(posR - posL + 1):unpack()}
+								so.pos = {posL:unpack()}
+							else
+								so.pos = {pos3D:unpack()}
 							end
-							so.pos = {pos3D:unpack()}
 							-- ... and let the vanilla loader do the bbox centering etc
 						end
 					end

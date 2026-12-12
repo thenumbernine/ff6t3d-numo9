@@ -1323,7 +1323,7 @@ Stage._2Dto3D_xy = |:, x, y, z|do
 				return
 					x - region[1] + region[3],
 					y - region[2] + region[4],
-					z + region[7]	-- z + region[7]	-- z
+					z + region[7]
 			end
 		end
 	end
@@ -1350,7 +1350,11 @@ Stage._2Dto3D_z = |:, x, y, z3d, z2d|do
 		for z=z3d,self.size.z-1 do
 			if self:canStand(x,y,z) then
 				-- offset by the initially-passed 0-for-pos, -1-for-standPos
-				return x, y, z + 1.001 + z2d
+				if z2d == -1 then
+					return x, y, z
+				else
+					return x, y, z + 1.001
+				end
 			end
 		end
 	end
