@@ -890,6 +890,7 @@ end
 			scene:onClientStep(ent)
 		end
 
+--[[ show 2D/3D movement of client only
 if debugDraw2D3D then
 	local vec3 = require 'vec.vec3'
 	local v = ent.pos:clone():floor()
@@ -899,7 +900,7 @@ if debugDraw2D3D then
 	local d = vec3(stage:_2Dto3D(c:unpack()))
 	print('new 3D->2D->3D pos', d)
 end
-
+--]]
 	end
 
 	if not ent.battle

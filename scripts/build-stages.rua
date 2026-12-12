@@ -259,13 +259,17 @@ these are all outside vs inside flags:
 	end
 
 	if not voxinfo then
+		-- this is only used by loadStage()
+		-- I could/should use the spawnobj's .class property instead?  `class='stage'` vs `class='ff6.autogen-stage'`
 		f:write('\t\t', 'makeAutogenTilemaps = true,\n')
+
 		f:write('\t\t', 'drawBackground = "drawBackground_black",\n')
 		f:write('\t\t', 'palette = '..vanillaPalette..',\n')
 		f:write('\t\t', 'paletteOffset = '..vanillaPaletteOffset..',\n')
 	else
 		voxinfo.autogenPalette = vanillaPalette
 		voxinfo.autogenPaletteOffset = vanillaPaletteOffset
+		voxinfo.autogenSize = {mapWidth, mapHeight}
 		for _,k in ipairs(table.keys(voxinfo):sort()) do
 			if k ~= 'name'
 			and k ~= 'originalIndex'
@@ -298,7 +302,7 @@ these are all outside vs inside flags:
 		f:write('\t', '{\n')
 		--f:write('\t', 'npcs['..npcIndexPlus1..'] = Entity{\n')
 		f:write('\t\t', 'class = "NPC",\n')
-		f:write('\t\t', 'pos = {'..(x+.5)..', '..(y+.5)..', 0},\n')
+		f:write('\t\t', 'pos = {'..(x+.5)..', '..(y+.5)..'},\n')
 
 		f:write('\t\t', 'animIndex = '..(1+n.graphics)..',\n')
 
@@ -391,7 +395,7 @@ these are all outside vs inside flags:
 		f:write('\t', '{\n')
 		--f:write('\t', 'treasures:insert(Treasure{\n')
 		f:write('\t\t', 'class = "Treasure",\n')
-		f:write('\t\t', 'pos = {'..(x+.5)..', '..(y+.5)..', 0},\n')
+		f:write('\t\t', 'pos = {'..(x+.5)..', '..(y+.5)..'},\n')
 		f:write('\t\t', "treasureFlagIndex = "..t.flag..",\n")
 		if t.type == 0 then
 			f:write('\t\t', 'treasureEmpty = true,\n')
@@ -421,7 +425,7 @@ these are all outside vs inside flags:
 		f:write('\t', '{\n')
 		--f:write('\t', 'doors:insert(TouchTrigger{\n')
 		f:write('\t\t', 'class = "TouchTrigger",\n')
-		f:write('\t\t', 'pos = {'..x..', '..y..', 0},\n')
+		f:write('\t\t', 'pos = {'..x..', '..y..'},\n')
 		f:write('\t\t', 'size = {1, 1, 1},\n')
 		--f:write('\t\t', 'onPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),\n')
 		--f:write('\t\t', "touchID = 'map", tostring(mapIndex), '_touch', tostring(touchTriggerIndex), "',\n")
@@ -439,7 +443,7 @@ these are all outside vs inside flags:
 		f:write('\t', '{\n')
 		--f:write('\t', 'doors:insert(TouchTrigger{\n')
 		f:write('\t\t', 'class = "Door",\n')
-		f:write('\t\t', 'pos = {'..x..', '..y..', 0},\n')
+		f:write('\t\t', 'pos = {'..x..', '..y..'},\n')
 		f:write('\t\t', 'size = {1, 1, 1},\n')
 		f:write('\t\t', 'doorInfo = {\n')
 		--f:write('\t\t', 'onPlayerTouch = entranceSetMap{\n')
@@ -480,7 +484,7 @@ these are all outside vs inside flags:
 		f:write('\t', '{\n')
 		--f:write('\t', 'doors:insert(TouchTrigger{\n')
 		f:write('\t\t', 'class = "Door",\n')
-		f:write('\t\t', 'pos = {'..x..', '..y..', 0},\n')
+		f:write('\t\t', 'pos = {'..x..', '..y..'},\n')
 		f:write('\t\t', 'size = {'..sizeX..', '..sizeY..', 1},\n')
 		f:write('\t\t', 'doorInfo = {\n')
 		--f:write('\t\t', 'onPlayerTouch = entranceSetMap{\n')
@@ -504,28 +508,44 @@ these are all outside vs inside flags:
 		f:write('\t', '},\n')
 	end
 
-	-- now for the sake of editor manipulation,
-	-- insert a dummy tilemap object for each 2D-3D region
-	-- (and eventually phase out the _2Dto3D_regions key and instead use these)
-	for _,region in ipairs(_2Dto3D_regions ?? {}) do
-		region[5] ??= mapWidth
-		region[6] ??= mapHeight
+	if _2Dto3D_regions then
+		assert(voxinfo)
+		--[[
+		local vf = assert(io.open('../voxelmap'..voxinfo.voxelmap..'.vox', 'rb'))
+		local voxsizestr = vf:read(12)
+		local voxsizeptr = ffi.cast('int*', voxsizestr)
+		local vsx, vsy, vsz = voxsizeptr[0], voxsizeptr[1], voxsizeptr[2]
+		vf:close()
+		--]]
 
-		local tx, ty, x, y, tw, th = table.unpack(region)
-		y += th
+		-- now for the sake of editor manipulation,
+		-- insert a dummy tilemap object for each 2D-3D region
+		-- (and eventually phase out the _2Dto3D_regions key and instead use these)
+		for _,region in ipairs(_2Dto3D_regions) do
+			region[5] ??= mapWidth
+			region[6] ??= mapHeight
 
-		f:write('\t', '{\n')
-		f:write('\t\t', 'class = "2D-to-3D region",\n')
-		-- "pos" is the destination, i.e. where it shows up in the 3D version
-		-- TODO put the z-level at either above the top or somewhere else where you can see it overlaid with the world
-		f:write('\t\t', 'pos = {'..x..', '..y..', -1},\n')
-		f:write('\t\t', 'scale = {1/16, -1/16, 1/16},\n')
-		-- "tilePos"/"tileSize" is the source pos and region size
-		f:write('\t\t', 'tilePos = {'..tx..', '..ty..'},\n')
-		f:write('\t\t', 'tileSize = {'..tw..', '..th..'},\n')
-		-- tell the editor's intersection code to treat it like a tilemap
-		f:write('\t\t', 'isTilemap = true,\n')
-		f:write('\t', '},\n')
+			-- default to voxelmap size z, and then in 2Dto3D remapping track down to 0 for first canStand position
+			--region[7] ??= vsz-1
+			-- nah default to z=0 and trace up
+			region[7] ??= 0
+
+			local tx, ty, x, y, tw, th, z = table.unpack(region)
+			y += th
+
+			f:write('\t', '{\n')
+			f:write('\t\t', 'class = "2D-to-3D region",\n')
+			-- "pos" is the destination, i.e. where it shows up in the 3D version
+			-- TODO put the z-level at either above the top or somewhere else where you can see it overlaid with the world
+			f:write('\t\t', 'pos = {'..x..', '..y..', '..z..'},\n')
+			f:write('\t\t', 'scale = {1/16, -1/16, 1/16},\n')
+			-- "tilePos"/"tileSize" is the source pos and region size
+			f:write('\t\t', 'tilePos = {'..tx..', '..ty..'},\n')
+			f:write('\t\t', 'tileSize = {'..tw..', '..th..'},\n')
+			-- tell the editor's intersection code to treat it like a tilemap
+			f:write('\t\t', 'isTilemap = true,\n')
+			f:write('\t', '},\n')
+		end
 	end
 
 	f:write'}\n'
@@ -585,8 +605,8 @@ voxinfos:insert({
 	-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
 	-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
 	_2Dto3D_regions = {{
-		0,0,		-- from x y
-		-6,-9,		-- to x y
+		0,0,		-- 2d x y
+		-6,-9,		-- 3d x y
 		nil,nil,	-- w h
 	}},
 } -> setIsDay(false))
@@ -624,8 +644,8 @@ for _,info in ipairs{
 			{48,27, 48,27-4, 1,5},
 			{46,44, 46,44-4, 18,20},
 			-- walkway
-			{0,55, 0,55-4, 64,1},
-			{0,51, 0,51-4, 30,13},
+			{0,55, 0,55-4, 64,1, 12},	-- z=12
+			{0,51, 0,51-4, 30,13, 12},
 		},
 	}
 	-- -> setIsDay(mapIndex ~= 19)	-- intro is night?
@@ -885,7 +905,7 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0xff,	-- indoors
 	-- fireplace: (62, 35) -> y-flipped (62, 28) -> 3d (10, 8)
 	_2Dto3D_regions = {
-		{0,0, -62+10, -28+8},
+		{0,0, -62+10,-28+8, 128,64},
 	},
 	name = "Narshe Arvis' House - voxelmap version",
 } -> setIsDay(false))

@@ -548,7 +548,7 @@ curPartySetPos=|x,y|do
 print('curPartySetPos', x, y)
 	for _,e in ipairs(gameState.client.army.ents) do
 		if e then
-			e:setStandPos(gameState.client.stage:_2Dto3D(x,y,-1))
+			e:setStandPos(vec3(gameState.client.stage:_2Dto3D(x, y, -1)):floor():unpack())
 		end
 	end
 	yield()
@@ -859,12 +859,12 @@ objSetPos = |objIndex, x, y|do
 	local obj = getObj(objIndex)
 	if not obj then return end
 
-	obj:setStandPos(stage:_2Dto3D(x, y, -1))
+	obj:setStandPos(vec3(stage:_2Dto3D(x, y, -1)):floor():unpack())
 
 	if objIsLeader(objIndex) then
 		for _,e in ipairs(gameState.client.army.ents) do
 			if e and e ~= obj and e.hidden then
-				e:setStandPos(stage:_2Dto3D(x, y, -1))
+				e:setStandPos(vec3(stage:_2Dto3D(x, y, -1)):floor():unpack())
 			end
 		end
 	end
@@ -1955,7 +1955,7 @@ airshipSetPos = |x, y|do
 	if airship.stage ~= client.stage then
 		airship:moveToStage(client.stage)
 	end
-	airship:setStandPos(gameState.client.stage:_2Dto3D(x, 255 - y, -1))
+	airship:setStandPos(vec3(gameState.client.stage:_2Dto3D(x, 255 - y, -1)):floor():unpack())
 end
 
 -- world-cmds and vehicle-cmds

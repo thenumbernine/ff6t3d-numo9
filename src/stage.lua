@@ -54,6 +54,10 @@ Stage.init = |:, args|do
 	self._2Dto3D_xy = args._2Dto3D_xy
 	self._3Dto2D = args._3Dto2D
 	self._3Dto2D_xy = args._3Dto2D_xy
+	-- saving for our 2d/3d crap
+	self.autogenPalette = args.autogenPalette
+	self.autogenPaletteOffset = args.autogenPaletteOffset
+	self.autogenSize = args.autogenSize and vec2(args.autogenSize) or nil
 
 	-- load voxel vs tilemap data
 	self:initData(args)
@@ -1308,13 +1312,18 @@ end
 -- offset xy for initialization, and then lookup z
 -- used for initializing objs & map transitions
 -- TODO if I ever do override _2Dto3D and use separate partitions instead of a single translation, I should replace all this with instead a _3Dto2D inverse-function
+-- 'z' is the initial 'z' ... now it's just 0 i think
+--  and regions 7th var holds the destination z ...
 Stage._2Dto3D_xy = |:, x, y, z|do
 	if self._2Dto3D_regions then
 		for _,region in ipairs(self._2Dto3D_regions) do
 			if x >= region[1] and x < region[1] + region[5]
 			and y >= region[2] and y < region[2] + region[6]
 			then
-				return x - region[1] + region[3], y - region[2] + region[4], z
+				return
+					x - region[1] + region[3],
+					y - region[2] + region[4],
+					z + region[7]	-- z + region[7]	-- z
 			end
 		end
 	end
@@ -1333,23 +1342,25 @@ end
 -- pos's are 0 for tilemaps (Door, TouchTrigger)
 --  but need to be 1 for world voxelmap
 -- notice, this works, but i'm working on automation
-Stage._2Dto3D_z = |:, x, y, z0|do
+Stage._2Dto3D_z = |:, x, y, z3d, z2d|do
+	z2d = z2d or z3d
 	if x >= 0 and x < self.size.x
 	and y >= 0 and y < self.size.y then
-		for z=0,self.size.z-1 do
+		-- trace up, not down, so i can use z=0 as the hint for the default
+		for z=z3d,self.size.z-1 do
 			if self:canStand(x,y,z) then
-				if z0 == 0 then	-- setPos
-					return x,y,z+1.1
-				else	-- setStandPos
-					return x,y,z
-				end
+				-- offset by the initially-passed 0-for-pos, -1-for-standPos
+				return x, y, z + 1.001 + z2d
 			end
 		end
 	end
-	return x,y,z0
+	return x, y, z3d
 end
 
-Stage._2Dto3D = |:, ...| self:_2Dto3D_z(self:_2Dto3D_xy(...))
+Stage._2Dto3D = |:, x, y, z| do
+	local x2d, y2d, z2d = self:_2Dto3D_xy(x, y, z)
+	return self:_2Dto3D_z(x2d, y2d, z2d, z)
+end
 
 Stage._3Dto2D_xy = |:, x, y, z|do
 	if self._2Dto3D_regions then

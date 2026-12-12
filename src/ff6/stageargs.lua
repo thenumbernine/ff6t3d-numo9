@@ -37,6 +37,9 @@ return |stageArgs, Stages|do
 			-- Stage only calls this upon load, not upon changing stages
 			-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
 			stageArg.onload = |stage, reload, overrideSpawnObjs|do
+				-- should be equivalent of `not stageArg.makeAutogenTilemaps`
+				local isVoxelmap = not not overrideSpawnObjs
+
 				-- allow the voxelmap calling into this to override spawnObjs with its own
 				local spawnObjs = overrideSpawnObjs or spawnObjs
 
@@ -127,10 +130,12 @@ return |stageArgs, Stages|do
 							end
 						end
 						local t = Treasure(so)
-						-- hide treasures, rely on map
-						-- TODO .hidden for vanilla only? "scriptHidden" or "ff6Hidden"
-						--  and then another for ".invisible" for just show-nothing.
-						t.draw = ||do end
+						if not isVoxelmap then
+							-- hide treasures, rely on map
+							-- TODO .hidden for vanilla only? "scriptHidden" or "ff6Hidden"
+							--  and then another for ".invisible" for just show-nothing.
+							t.draw = ||do end
+						end
 						treasures:insert(t)
 					elseif cl == 'TouchTrigger' then
 						local touchIndex = so!.touchIndex
@@ -144,8 +149,8 @@ return |stageArgs, Stages|do
 						else
 							-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
 							-- this means z will be 0 instead of -1 for tilemaps
-							so.pos = vec3(so.pos)
-							so.bbox = box3(so.pos, so.pos + vec3(so.size))
+							so.pos = vec3(so.pos[1], so.pos[2], so.pos[3] or 0)
+							so.bbox = box3(so.pos, so.pos + vec3(so.size[1], so.size[2], so.size[3] or 1))
 							-- recenter for touch distance sorting
 							so.pos = so.bbox:center()
 							so.bbox -= so.pos
@@ -158,8 +163,8 @@ return |stageArgs, Stages|do
 							doors:insert(TouchTrigger(so))
 						end
 					elseif cl == 'Door' then
-						so.pos = vec3(so.pos)
-						so.bbox = box3(so.pos, so.pos + vec3(so.size))
+						so.pos = vec3(so.pos[1], so.pos[2], so.pos[3] or 0)
+						so.bbox = box3(so.pos, so.pos + vec3(so.size[1], so.size[2], so.size[3] or 1))
 						-- recenter for touch distance sorting
 						so.pos = so.bbox:center()
 						so.bbox -= so.pos
@@ -253,22 +258,19 @@ return |stageArgs, Stages|do
 			setmetatable(stageArg._2Dto3D_regions, table)
 			spawnObjs = spawnObjs:filteri(|o|do
 				if o.class ~= '2D-to-3D region' then return true end
-				local x, y = o.pos[1], o.pos[2]
+				local x, y, z = o.pos[1], o.pos[2], o.pos[3]
 				local tx, ty = o.tilePos[1], o.tilePos[2]
 				local tw, th = o.tileSize[1], o.tileSize[2]
 				y -= th
-				local region = {tx, ty, x, y, tw, th}
+				local region = {tx, ty, x, y, tw, th, z}
 				stageArg._2Dto3D_regions:insert(region)
 				return false
 			end)
 
+			local has2Dto3DdTheSpawnObjs
 			local srcStageArg = stageArgs![Stages.stageIndexForOriginalIndex[mapIndex]]
 
-			local autogenPalette = srcStageArg.palette				-- also == stageArgs.autogenPalette, but Stage doesn't save it ...
-			local autogenPaletteOffset = srcStageArg.paletteOffset	-- also == stageArgs.autogenPaletteOffset, but Stage doesn't save it...
-			local autogenSize = srcStageArg.size:clone()
 			local oldOnLoad = srcStageArg.onload
-
 			stageArg.onload = |stage, reload|do
 				-- stil keep track of aux for tile props stuff
 				local mapAuxInfo = require 'ff6.autogen-stage-aux'
@@ -309,47 +311,46 @@ return |stageArgs, Stages|do
 					return AutogenStage.getTileProps(self, layer, x, y)
 				end
 
-				-- for debugDraw2D3D
-				stage.autogenPalette = autogenPalette
-				stage.autogenPaletteOffset = autogenPaletteOffset
-				stage.autogenSize = autogenSize
 
 				-- and now that we have our 2D-3D mappings,
 				-- redo our spawnObjs to be compatible with the 3D stage
 				-- gotta do this after stage is ctor'd so we can use its _2Dto3D method
-				for i=1,#spawnObjs do
-					local so = table.union({}, spawnObjs[i])
-					spawnObjs[i] = so
-					if so.class == 'NPC'
-					or so.class == 'Treasure'
-					then
-						so.pos = {stage:_2Dto3D(
-							math.floor(so.pos[1]),
-							math.floor(so.pos[2]),
-							math.floor(so.pos[3] or 0)
-						)}
-						-- then leave the default onload to offset by z-1 and wrap in vec3
-					elseif so.class == 'TouchTrigger'
-					or so.class == 'Door'
-					then
-						-- used by class=TouchTrigger and class=Door (both use entity.touchtrigger)
-						local soPos = so.pos
-						local soSize = so.size
-						local pos2Df = vec3(soPos)
-						local pos2D = pos2Df:clone():floor()
-						--local fpart = pos2Df - pos2D
-						local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
-						local size3D
-						if soSize then
-							-- TODO if there's piecewise mappings then size won't transform very well...
-							local size2D = vec3(soSize)
-							local posmax2D = pos2D + size2D - 1
-							local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
-							size3D = posmax3D - pos3D + 1
+				-- BUT onload is called multiple times!
+				-- SO only do this the first time!
+				-- (i can do this before stage ctor if I just move the 2Dto3D functions into this func, but they are also needed in the event-env and gamestate
+				if not has2Dto3DdTheSpawnObjs then
+					has2Dto3DdTheSpawnObjs = true
+					for i=1,#spawnObjs do
+						local so = table.union({}, spawnObjs[i])
+						spawnObjs[i] = so
+						if so.class == 'NPC'
+						or so.class == 'Treasure'
+						then
+							so.pos = {stage:_2Dto3D(
+								math.floor(so.pos[1]),
+								math.floor(so.pos[2]),
+								math.floor(so.pos[3] or 0)
+							)}
+							-- then leave the default onload to offset by z-1 and wrap in vec3
+						elseif so.class == 'TouchTrigger'
+						or so.class == 'Door'
+						then
+							-- used by class=TouchTrigger and class=Door (both use entity.touchtrigger)
+							local pos2Df = vec3(so.pos[1], so.pos[2], so.pos[3] or 0)
+							local pos2D = pos2Df:clone():floor()
+							--local fpart = pos2Df - pos2D
+							local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
+							if so.size then
+								-- TODO if there's piecewise mappings then size won't transform very well...
+								local size2D = vec3(so.size[1], so.size[2], so.size[3] or 1)
+								local posmax2D = pos2D + size2D - 1
+								local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
+								local size3D = posmax3D - pos3D + 1
+								so.size = {size3D:unpack()}
+							end
+							so.pos = {pos3D:unpack()}
+							-- ... and let the vanilla loader do the bbox centering etc
 						end
-						-- hmm, treat these as corners, then use the center for pos and bbox to span to size
-						so.pos = {pos3D:unpack()}
-						so.size = {size3D:unpack()}
 					end
 				end
 

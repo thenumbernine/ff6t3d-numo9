@@ -236,6 +236,18 @@ Entity.update = |:|do
 	then
 		self:doWanderIdle()
 	end
+
+-- [[ show 2D/3D movement of all ents
+if debugDraw2D3D then
+	local v = self.pos:clone():floor()
+	if v ~= self.debugLastRecordedPos then
+		self.debugLastRecordedPos = v
+		local c = vec3(self.stage:_3Dto2D(v:unpack()))
+		local d = vec3(self.stage:_2Dto3D(c:unpack()))
+		print(self.stage.ents:findi(self), self.name, 'pos', v, '3D->2D pos', c, '3D->2D->3D pos', d)
+	end
+end
+--]]
 end
 
 --Entity.nextWanderIdleTime = 0
