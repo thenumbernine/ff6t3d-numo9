@@ -36,28 +36,9 @@ return |stageArgs, Stages|do
 
 			-- Stage only calls this upon load, not upon changing stages
 			-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
-			stageArg.onload = |stage, reload|do
-				-- used by class=TouchTrigger and class=Door (both use entity.touchtrigger)
-				local convertPosAndSizeToPosAndBBox=|soPos, soSize|do
-					local pos2Df = vec3(soPos)
-					local pos2D = pos2Df:clone():floor()
-					--local fpart = pos2Df - pos2D
-					local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
-					local size3D
-					if soSize then
-						-- TODO if there's piecewise mappings then size won't transform very well...
-						local size2D = vec3(soSize)
-						local posmax2D = pos2D + size2D - 1
-						local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
-						size3D = posmax3D - pos3D + 1
-					end
-					-- hmm, treat these as corners, then use the center for pos and bbox to span to size
-					local bbox = box3.empty()
-					bbox:stretch(pos3D)
-					bbox:stretch(pos3D + size3D)
-					pos3D = bbox:center()
-					return pos3D, bbox - pos3D
-				end
+			stageArg.onload = |stage, reload, overrideSpawnObjs|do
+				-- allow the voxelmap calling into this to override spawnObjs with its own
+				local spawnObjs = overrideSpawnObjs or spawnObjs
 
 				local npcs = table()
 				stage.npcs = npcs
@@ -84,12 +65,13 @@ return |stageArgs, Stages|do
 					so.class = nil
 					so.stage = stage
 					if cl == 'NPC' then
-						so.standPos = vec3(stage:_2Dto3D(
+						so.standPos = vec3(
 							math.floor(so.pos[1]),
 							math.floor(so.pos[2]),
-							math.floor(so.pos[3] or 0) - 1	-- -1 cuz standPos
+							math.floor(so.pos[3] or 0) - 1
+							-- z-1 cuz standPos
 							-- or if I assign args.pos and just trust it to do the z-1 itself?
-						))
+						)
 						so.pos = nil
 
 						so.anim = anims[so.animIndex]
@@ -123,12 +105,13 @@ return |stageArgs, Stages|do
 							ent.onAct = |:, ...| stageEnv.npcAct(npcCB, self, ...)
 						end
 					elseif cl == 'Treasure' then
-						so.standPos = vec3(stage:_2Dto3D(
+						so.standPos = vec3(
 							math.floor(so.pos[1]),
 							math.floor(so.pos[2]),
-							math.floor(so.pos[3]) - 1	-- -1 cuz standPos
+							math.floor(so.pos[3] or 0) - 1
+							-- z-1 cuz standPos
 							-- or if I assign args.pos and just trust it to do the z-1 itself?
-						))
+						)
 						so.pos = nil
 
 						local soItems = so.items
@@ -161,7 +144,11 @@ return |stageArgs, Stages|do
 						else
 							-- use pos instead of standPos because size is >1x1x1 so position is arbitrary (not dependent on the tile it is "standing" on)
 							-- this means z will be 0 instead of -1 for tilemaps
-							so.pos, so.bbox = convertPosAndSizeToPosAndBBox(so.pos, so.size)
+							so.pos = vec3(so.pos)
+							so.bbox = box3(so.pos, so.pos + vec3(so.size))
+							-- recenter for touch distance sorting
+							so.pos = so.bbox:center()
+							so.bbox -= so.pos
 							so.size = nil
 
 							-- if there's a touch-trigger then there has to be a script for it
@@ -171,7 +158,11 @@ return |stageArgs, Stages|do
 							doors:insert(TouchTrigger(so))
 						end
 					elseif cl == 'Door' then
-						so.pos, so.bbox = convertPosAndSizeToPosAndBBox(so.pos, so.size)
+						so.pos = vec3(so.pos)
+						so.bbox = box3(so.pos, so.pos + vec3(so.size))
+						-- recenter for touch distance sorting
+						so.pos = so.bbox:center()
+						so.bbox -= so.pos
 						so.size = nil
 
 						-- notice doorInfo.pos is not flipped (i.e. in original game coords) so setMap() can flip it
@@ -226,7 +217,6 @@ return |stageArgs, Stages|do
 					end
 				end
 			end
-
 
 			stageArgs:insert(stageArg)
 			Stages.stageIndexForOriginalIndex[mapIndex] = #stageArgs
@@ -323,7 +313,47 @@ return |stageArgs, Stages|do
 				stage.autogenPalette = autogenPalette
 				stage.autogenPaletteOffset = autogenPaletteOffset
 				stage.autogenSize = autogenSize
-				oldOnLoad(stage, reload)
+
+				-- and now that we have our 2D-3D mappings,
+				-- redo our spawnObjs to be compatible with the 3D stage
+				-- gotta do this after stage is ctor'd so we can use its _2Dto3D method
+				for i=1,#spawnObjs do
+					local so = table.union({}, spawnObjs[i])
+					spawnObjs[i] = so
+					if so.class == 'NPC'
+					or so.class == 'Treasure'
+					then
+						so.pos = {stage:_2Dto3D(
+							math.floor(so.pos[1]),
+							math.floor(so.pos[2]),
+							math.floor(so.pos[3] or 0)
+						)}
+						-- then leave the default onload to offset by z-1 and wrap in vec3
+					elseif so.class == 'TouchTrigger'
+					or so.class == 'Door'
+					then
+						-- used by class=TouchTrigger and class=Door (both use entity.touchtrigger)
+						local soPos = so.pos
+						local soSize = so.size
+						local pos2Df = vec3(soPos)
+						local pos2D = pos2Df:clone():floor()
+						--local fpart = pos2Df - pos2D
+						local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
+						local size3D
+						if soSize then
+							-- TODO if there's piecewise mappings then size won't transform very well...
+							local size2D = vec3(soSize)
+							local posmax2D = pos2D + size2D - 1
+							local posmax3D = vec3(stage:_2Dto3D(posmax2D:unpack()))
+							size3D = posmax3D - pos3D + 1
+						end
+						-- hmm, treat these as corners, then use the center for pos and bbox to span to size
+						so.pos = {pos3D:unpack()}
+						so.size = {size3D:unpack()}
+					end
+				end
+
+				oldOnLoad(stage, reload, spawnObjs)
 			end
 
 			stageArgs:insert(stageArg)
