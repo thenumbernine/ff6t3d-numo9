@@ -34,19 +34,6 @@ return |stageArgs, Stages|do
 			stageArg.drawBackground = Stage[stageArg.drawBackground]
 			stageArg.size = vec2(stageArg.size)
 
-			-- replace any "2D-to-3D regions" with entries in here:
-			stageArg._2Dto3D_regions ??= {}
-			setmetatable(stageArg._2Dto3D_regions, table)
-			spawnObjs = spawnObjs:filteri(|o|do
-				if o.class ~= '2D-to-3D region' then return true end
-				local x, y = o.pos[1], o.pos[2]
-				local tx, ty = o.tilePos[1], o.tilePos[2]
-				local tw, th = o.tileSize[1], o.tileSize[2]
-				y -= th
-				stageArg._2Dto3D_regions:insert{tx, ty, x, y, tw, th}
-				return false
-			end)
-
 			-- Stage only calls this upon load, not upon changing stages
 			-- ff6.gamestate calls this upon changing maps (setMap) because it has a lot more vanilla behavior in setMap
 			stageArg.onload = |stage, reload|do
@@ -270,6 +257,20 @@ return |stageArgs, Stages|do
 			stageArg.voxelmapCullSideFlags = stageArg.voxelmapCullSideFlags or 0
 			stageArg.drawBackground = Stage[stageArg.drawBackground]
 			stageArg.size = vec2(stageArg.size)
+
+			-- replace any "2D-to-3D regions" with entries in here:
+			stageArg._2Dto3D_regions ??= {}
+			setmetatable(stageArg._2Dto3D_regions, table)
+			spawnObjs = spawnObjs:filteri(|o|do
+				if o.class ~= '2D-to-3D region' then return true end
+				local x, y = o.pos[1], o.pos[2]
+				local tx, ty = o.tilePos[1], o.tilePos[2]
+				local tw, th = o.tileSize[1], o.tileSize[2]
+				y -= th
+				local region = {tx, ty, x, y, tw, th}
+				stageArg._2Dto3D_regions:insert(region)
+				return false
+			end)
 
 			local srcStageArg = stageArgs![Stages.stageIndexForOriginalIndex[mapIndex]]
 
