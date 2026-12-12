@@ -948,9 +948,14 @@ voxinfos:insert({
 	palette = paletteBlobIndexForName!['Narshe Indoors'],
 	paletteOffset = 0,
 	voxelmapCullSideFlags = 0xff,	-- indoors
-	-- pissbucket: (106, 47) -> y-flipped (106, 16) -> 3d (23, 9)
 	_2Dto3D_regions = {
-		{0,0, -106+23, -16+9},
+		-- pissbucket: (106, 47) -> y-flipped (106, 16) -> 3d (23, 9)
+		-- TODO the entrance is left one, but the exit to room #1 and pisspot are aligned
+		{104,0, 21,-16+9, 128-104,64},
+		-- next room's tile in front of door: (99, 16) -> 3d (15, 16)
+		{96,0, 12,-16+9, 8,64},
+		-- next room's tile in front of door: (93, 16) -> 3d (5, 16)
+		{91,0, 3,-16+9, 5,64},
 	},
 } -> setIsDay(false))
 

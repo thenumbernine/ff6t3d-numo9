@@ -1677,7 +1677,7 @@ end
 			)
 			-- but this is setting airship parentMapPos to {0,0} always...
 			--parentMapPos:set(view.lastStandPos.x, sy-1-view.lastStandPos.y)
-			print('setMap setting parent mapIndex', parentMapIndex, parentMapPos)
+print('setMap setting parent mapIndex', parentMapIndex, parentMapPos)
 		end
 	end
 
