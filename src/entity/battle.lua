@@ -1241,7 +1241,9 @@ because if you set the characters there then they move out of place...
 		-- if we're not the selected army ...
 		army
 		and army.client
-		and army.client.army == army
+		-- add this condition for only current army to follow-the-leader
+		-- remove this condition for all clients armies to follow-the-leader ... and to touch-resolve too
+		--and army.client.army == army
 	) then
 		if self.wanderIdle then
 			self:doWanderIdle()
