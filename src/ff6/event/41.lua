@@ -5,8 +5,21 @@ local map = {touch={}, npc={}}
 ---------------- map41_ ----------------
 -- Narshe Caves: Intro North Mines & West Cave to south exit
 
+local gameState = require 'ff6.gamestate'
+
 local commonEvents = require 'ff6.event.common'
 local PostBattle = commonEvents!.PostBattle
+
+local voxelmapSetBarrier = |vox|do
+	local voxelmap = gameState.client.stage.voxelmap
+	if not voxelmap then return end
+	local y = 32
+	for x=14,16 do
+		for z=1,3 do
+			vset(voxelmap, x,y,z, vox)
+		end
+	end
+end
 
 map.touch[3] = commonEvents!.SavePoint
 
@@ -97,15 +110,7 @@ map.touch[0]=||do
 	setMapLayer{layer=2, x=41, y=5, w=3, h=3, data={28, 135, 12, 135, 135, 28, 146, 146, 146}}
 
 	-- 3D version:
-	local voxelmap = gameState.client.stage.voxelmap
-	if voxelmap then
-		for x=14,16 do
-			local y = 32
-			for z=1,3 do
-				vset(voxelmap, x,y,z, 0xffffffff)
-			end
-		end
-	end
+	voxelmapSetBarrier(0xffffffff)
 
 	playSound(25)
 	refreshMapLayerChanges()
@@ -136,8 +141,12 @@ end
 --_0c9ef2:
 map.start=||do
 	if not eventFlagGet(300) then
+		-- 2D version:
 		setMapLayer{layer=1, x=41, y=5, w=3, h=4, data={29, 13, 13, 150, 146, 12, 91, 91, 91, 17, 17, 17}, refresh=true}
 		setMapLayer{layer=2, x=41, y=5, w=3, h=4, data={95, 95, 95, 95, 95, 95, 146, 146, 146, 146, 146, 146}, refresh=true}
+
+		-- 3D version:
+		voxelmapSetBarrier(0x40000b9e)
 	end
 	if eventFlagGet(1) then return end
 	objSetVehicle(0, 2, true)
