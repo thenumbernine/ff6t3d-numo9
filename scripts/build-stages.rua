@@ -705,9 +705,9 @@ end
 -- Narshe Tritoch Cave
 for _,info in ipairs{
 	-- base of stairs (notice in 2d there's 3 stair tiles while in 3d there's 2 stair tiles)
-	{Intro=42},	-- (87, 12) -> y-flipped (87, 51) -> 3d (15,48)
-	{WoB=43},	-- (74, 44) -> y-flipped (74, 19) -> 3d (15,48)
-	{WoR=36},	-- (74, 44) -> y-flipped (74, 19) -> 3d (15,48)
+	{Intro=42},	-- (87, 12) -> y-flipped (87, 51) -> 3d (15,52)
+	{WoB=43},	-- (74, 44) -> y-flipped (74, 19) -> 3d (15,52)
+	{WoR=36},	-- (74, 44) -> y-flipped (74, 19) -> 3d (15,52)
 } do
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
@@ -719,8 +719,8 @@ for _,info in ipairs{
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		_2Dto3D_regions = {
 			suffix == 'Intro'
-			and {0,0, -87+15,-51+48}
-			or {0,0, -74+15,-19+48},
+			and {0,0, -87+15,-51+52}
+			or {0,0, -74+15,-19+52},
 		},
 		-- there's multiple rooms for maps 42,43,36 so we can't only identify them by their map # ...
 		name = 'Narshe Tritoch Cave - '..suffix..' - voxelmap version',

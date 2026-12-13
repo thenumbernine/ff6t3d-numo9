@@ -91,8 +91,22 @@ map.touch[0]=||do
 		objSetSpeed(objIndex, 3)
 		objMove(objIndex, 0, 3)
 	end}
+
+	-- 2D version:
 	setMapLayer{layer=1, x=41, y=5, w=3, h=4, data={17, 13, 17, 17, 146, 17, 146, 146, 146, 146, 146, 146}}
 	setMapLayer{layer=2, x=41, y=5, w=3, h=3, data={28, 135, 12, 135, 135, 28, 146, 146, 146}}
+
+	-- 3D version:
+	local voxelmap = gameState.client.stage.voxelmap
+	if voxelmap then
+		for x=14,16 do
+			local y = 32
+			for z=1,3 do
+				vset(voxelmap, x,y,z, 0xffffffff)
+			end
+		end
+	end
+
 	playSound(25)
 	refreshMapLayerChanges()
 	shakeScreen(243)
