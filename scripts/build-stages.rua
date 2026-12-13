@@ -1165,8 +1165,30 @@ voxinfos:insert({
 	name = "Figaro Castle - voxelmap version",
 	-- TODO:
 	_2Dto3D_regions = {
-		-- front door area, first step, 2d y-flipped (28, 22) -> 3d (39, 15)
-		{26,0, 26-28+39, 0-22+15, 5,26},
+		-- front door area, first step is 2d y-flipped (28, 22) -> 3d (39, 15, 18)
+		{25,20, 25-28+39, 20-22+15, 7,12, 18-1},
+		-- next outside area north, left pillar corner is y-flipped (26,37) -> 3d (37, 32, 23)
+		{26,31, 26-26+37, 31-37+32, 5,7, 23-1},
+		-- left entrance, step before door is y-flipped (23, 37) -> 3d (30, 32, 22)
+		{20,34, 20-23+30, 34-37+32, 6,9, 22-1},
+		-- right entrance, step before door is y-flipped (33, 37) -> 3d (48, 32, 22)
+		{31,34, 31-33+48, 34-37+32, 6,9, 22-1},
+		-- door before main hall y-flipped (28, 40) -> 3d (39, 54, 24)
+		{20,43, 20-28+39, 43-40+54, 17,12, 24-1},
+		-- top of main hall, stair y-flipped (28, 56) -> 3d (39, 87, 34)
+		{25,55, 25-28+39, 55-56+87, 7,4, 34-1},
+		-- exit from main to left tower, bottom step, y-flipped (23, 30) -> 3d (34, 30, 18)
+		{20,20, 20-23+34, 20-30+30, 5,13, 18-1},
+		-- left tower bottom step, y-flipped (12, 34) -> 3d (20, 34, 18)
+		{0,20, 0-12+20, 20-34+34, 20,19, 18-1},
+		-- top of left tower, stair y-flipped (12, 44) -> 3d (17, 46, 24)
+		{0,38, 0-12+17,38-44+46, 20,64-38, 24-1},
+		-- exit from main to right tower, bottom step y-flipped (33, 30) -> 3d (44, 30, 18)
+		{32,20, 32-33+44, 20-30+30, 5,13, 18-1},
+		-- right tower bottom step y-flipped (44, 34) -> 3d (62, 35, 18)
+		{37,20, 37-44+62, 20-34+35, 64-36,19, 18-1},
+		-- top of right tower, stair y-flipped (44, 44) -> 3d (65, 45, 23)  (oops it's not centered, it's against the north side...)
+		{37,38, 37-44+65, 38-44+45, 64-37,64-38, 23-1},
 	},
 } -> setIsDay(false))
 
