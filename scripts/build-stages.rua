@@ -1168,64 +1168,86 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = "Figaro Castle - voxelmap version",
 	_2Dto3D_regions = {
-		-- front door area, first step is 2d y-flipped (28, 22) -> 3d (39, 15, 18)
-		{25,20, 25-28+39, 20-22+15, 7,7, 18-1},
-		-- next outside area north, left pillar corner is y-flipped (26,37) -> 3d (37, 32, 23)
-		{26,31, 26-26+37, 31-37+32, 5,7, 23-1},
+		-- front door area, first step is 2d y-flipped (28, 22) -> 3d (39, 17, 18)
+		{25,20, 25-28+39, 20-22+17, 7,7, 18-1},
+		-- next outside area north, left pillar corner is y-flipped (26,37) -> 3d (37, 34, 23)
+		{26,31, 26-26+37, 31-37+34, 5,7, 23-1},
 
-		-- left entrance, (22, 36) -> 3d (29, 31, 22)
-		{24,34, 35,29, 2,4, 22-1},
-		{24,36, 34,31, 1,2, 22-1},
-		{24,36, 33,31, 1,2, 22-1},
-		{24,36, 32,31, 1,2, 22-1},
-		{24,36, 31,31, 1,2, 22-1},
-		{23,36, 30,31, 1,4, 22-1},
-		{22,36, 29,31, 1,2, 22-1},
-		{21,36, 27,31, 2,2, 22-1},
+		-- left entrance, (22, 36) -> 3d (29, 33, 22)
+		{24,34, 35,31, 2,4, 22-1},
+		{24,36, 34,33, 1,2, 22-1},
+		{24,36, 33,33, 1,2, 22-1},
+		{24,36, 32,33, 1,2, 22-1},
+		{24,36, 31,33, 1,2, 22-1},
+		{23,36, 30,33, 1,4, 22-1},
+		{22,36, 29,33, 1,2, 22-1},
+		{21,36, 27,33, 2,2, 22-1},
 
-		-- right entrance, step before door is y-flipped (33, 37) -> 3d (48, 32, 22)
-		{31,34, 42,29, 2,4, 22-1},
-		{32,36, 44,31, 1,2, 22-1},
-		{32,36, 45,31, 1,2, 22-1},
-		{32,36, 46,31, 1,2, 22-1},
-		{32,36, 47,31, 1,2, 22-1},
-		{33,36, 48,31, 1,4, 22-1},
-		{34,36, 49,31, 1,2, 22-1},
-		{34,36, 50,31, 2,2, 22-1},
+		-- right entrance, step before door is y-flipped (33, 37) -> 3d (48, 34, 22)
+		{31,34, 42,31, 2,4, 22-1},
+		{32,36, 44,33, 1,2, 22-1},
+		{32,36, 45,33, 1,2, 22-1},
+		{32,36, 46,33, 1,2, 22-1},
+		{32,36, 47,33, 1,2, 22-1},
+		{33,36, 48,33, 1,4, 22-1},
+		{34,36, 49,33, 1,2, 22-1},
+		{34,36, 50,33, 2,2, 22-1},
 
-		-- door before main hall y-flipped (28, 48) -> 3d (39, 56, 24)
-		{20,43, 20-28+39, 43-48+56, 17,12, 24-1},
-		-- top of main hall, stair y-flipped (28, 56) -> 3d (39, 87, 34)
-		{25,55, 25-28+39, 55-56+87, 7,4, 34-1},
+		-- door before main hall y-flipped (28, 48) -> 3d (39, 58, 24)
+		{20,43, 20-28+39, 43-48+58, 17,12, 24-1},
+		-- top of main hall, stair y-flipped (28, 56) -> 3d (39, 89, 34)
+		{25,55, 25-28+39, 55-56+89, 7,4, 34-1},
 
-		-- exit from main to left tower, bottom step, y-flipped (23, 30) -> 3d (34, 30, 18)
-		{20,20, 20-23+34, 20-30+30, 5,13, 18-1},
-		-- left tower bottom step, y-flipped (12, 34) -> 3d (20, 34, 18)
-		{0,20, 0-12+20, 20-34+34, 20,19, 18-1},
-		-- top of left tower, stair y-flipped (12, 44) -> 3d (17, 46, 24)
-		{0,38, 0-12+17,38-44+46, 20,64-38, 24-1},
+		-- exit from main to left tower, bottom step, y-flipped (23, 30) -> 3d (34, 32, 18)
+		{20,20, 20-23+34, 20-30+32, 5,13, 18-1},
+		-- left tower bottom step, y-flipped (12, 34) -> 3d (20, 36, 18)
+		{0,20, 0-12+20, 20-34+36, 20,19, 18-1},
+		-- top of left tower, stair y-flipped (12, 44) -> 3d (17, 48, 24)
+		{0,38, 0-12+17,38-44+48, 20,64-38, 24-1},
 
-		-- exit from main to right tower, bottom step y-flipped (33, 30) -> 3d (44, 30, 18)
-		{32,20, 32-33+44, 20-30+30, 5,13, 18-1},
-		-- right tower bottom step y-flipped (44, 34) -> 3d (62, 35, 18)
-		{37,20, 37-44+62, 20-34+35, 64-36,19, 18-1},
-		-- top of right tower, stair y-flipped (44, 44) -> 3d (65, 45, 23)  (oops it's not centered, it's against the north side...)
-		{37,38, 37-44+65, 38-44+45, 64-37,64-38, 25-1},
+		-- exit from main to right tower, bottom step y-flipped (33, 30) -> 3d (44, 32, 18)
+		{32,20, 32-33+44, 20-30+32, 5,13, 18-1},
+		-- right tower bottom step y-flipped (44, 34) -> 3d (62, 37, 18)
+		{37,20, 37-44+62, 20-34+37, 64-36,19, 18-1},
+		-- top of right tower, stair y-flipped (44, 44) -> 3d (65, 47, 23)  (oops it's not centered, it's against the north side...)
+		{37,38, 37-44+65, 38-44+47, 64-37,64-38, 25-1},
 
 		-- bottom 20 rows, make sure 2d x=28 maps to 3d x=39 for kefka to walk up
-		{0,0, 0-28+39,0, 64,20, 17-1},
-		{0,0, -64-28+39,0, 64,20, 17-1},
-		{0,0, 64-28+39,0, 64,20, 17-1},
+		-- also align the top y-flipped=19 to 3d y=14
+		{0,0, 0-28+39,0-19+14, 64,20, 17-1},
+		--[[ these cause the outer boundary door to be too big
+		{0,0, -64-28+39,0-19+12, 64,20, 17-1},
+		{0,0, 64-28+39,0-19+12, 64,20, 17-1},
+		--]]
 
-		-- default everywhere else sand...
-		{0,0, 0,20, 64,20, 17-1},
-		{0,0, 64,20, 64,20, 17-1},
-		{0,0, 0,40, 64,20, 17-1},
-		{0,0, 64,40, 64,20, 17-1},
-		{0,0, 0,60, 64,20, 17-1},
-		{0,0, 64,60, 64,20, 17-1},
-		{0,0, 0,80, 64,20, 17-1},
-		{0,0, 64,80, 64,20, 17-1},
+		--[[ default everywhere else sand...
+		-- maybe this is messing up kefka...
+		{0,0, 0,0, 20,20, 17-1},
+		{0,0, 20,0, 20,20, 17-1},
+		{0,0, 40,0, 20,20, 17-1},
+		{0,0, 60,0, 20,20, 17-1},
+		{0,0, 80,0, 20,20, 17-1},
+		{0,0, 0,20, 20,20, 17-1},
+		{0,0, 20,20, 20,20, 17-1},
+		{0,0, 40,20, 20,20, 17-1},
+		{0,0, 60,20, 20,20, 17-1},
+		{0,0, 80,20, 20,20, 17-1},
+		{0,0, 0,40, 20,20, 17-1},
+		{0,0, 20,40, 20,20, 17-1},
+		{0,0, 40,40, 20,20, 17-1},
+		{0,0, 60,40, 20,20, 17-1},
+		{0,0, 80,40, 20,20, 17-1},
+		{0,0, 0,60, 20,20, 17-1},
+		{0,0, 20,60, 20,20, 17-1},
+		{0,0, 40,60, 20,20, 17-1},
+		{0,0, 60,60, 20,20, 17-1},
+		{0,0, 80,60, 20,20, 17-1},
+		{0,0, 0,80, 20,20, 17-1},
+		{0,0, 20,80, 20,20, 17-1},
+		{0,0, 40,80, 20,20, 17-1},
+		{0,0, 60,80, 20,20, 17-1},
+		{0,0, 80,80, 20,20, 17-1},
+		--]]
 	},
 } -> setIsDay(true))
 
@@ -1239,8 +1261,8 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Entrance Hallway - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile between stairways, y-flipped (12, 16) -> 3d (39, 21, 19)
-		{9,13, 9-12+39, 13-16+21, 7,10, 19-1},
+		-- tile between stairways, y-flipped (12, 16) -> 3d (39, 23, 19)
+		{9,13, 9-12+39, 13-16+23, 7,10, 19-1},
 	},
 } -> setIsDay(true))
 
@@ -1254,8 +1276,8 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Hallway Before Throneroom - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile before top door, y-flipped (27, 48) -> 3d (39, 72, 25)
-		{22,34, 22-27+39, 34-48+72, 11,21, 25-1},
+		-- tile before top door, y-flipped (27, 48) -> 3d (39, 74, 25)
+		{22,34, 22-27+39, 34-48+74, 11,21, 25-1},
 	},
 } -> setIsDay(true))
 
@@ -1269,8 +1291,8 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Left Shop - voxelmap version',
 	_2Dto3D_regions = {
-		-- shop owner, y-flipped (10, 50) -> 3d (31, 74, 24)
-		{9,44, 9-10+31, 44-50+74, 3,8, 24-1},
+		-- shop owner, y-flipped (10, 50) -> 3d (31, 76, 24)
+		{9,44, 9-10+31, 44-50+76, 3,8, 24-1},
 	},
 } -> setIsDay(true))
 
@@ -1284,8 +1306,8 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Right Shop - voxelmap version',
 	_2Dto3D_regions = {
-		-- shop owner, y-flipped (44, 48) -> 3d (47, 72, 24)
-		{43,44, 43-44+47, 44-48+72, 3,8, 24-1},
+		-- shop owner, y-flipped (44, 48) -> 3d (47, 74, 24)
+		{43,44, 43-44+47, 44-48+74, 3,8, 24-1},
 	},
 } -> setIsDay(true))
 
@@ -1299,8 +1321,8 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Left Beds - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile before center door, y-flipped (47, 7) -> 3d (30, 38, 22)
-		{44,2, 44-47+30, 2-7+38, 10,17, 22-1},
+		-- tile before center door, y-flipped (47, 7) -> 3d (30, 40, 22)
+		{44,2, 44-47+30, 2-7+40, 10,17, 22-1},
 	},
 } -> setIsDay(true))
 
@@ -1314,19 +1336,19 @@ voxinfos:insert({
 	name = 'Figaro Castle - Royal Bedroom - voxelmap version',
 	_2Dto3D_regions = {
 		-- stairs down
-		{64,39, 17,37, 1,1, 21-1},
-		{65,38, 18,37, 1,1, 20-1},
-		{66,37, 19,37, 1,1, 19-1},
-		{67,36, 20,37, 1,1, 18-1},
-		{67,35, 20,36, 1,1, 18-1},
+		{64,39, 17,39, 1,1, 21-1},
+		{65,38, 18,39, 1,1, 20-1},
+		{66,37, 19,39, 1,1, 19-1},
+		{67,36, 20,39, 1,1, 18-1},
+		{67,35, 20,38, 1,1, 18-1},
 
 		-- stairs up
-		{63,48, 16,46, 1,1, 23-1},
-		{64,49, 17,46, 1,1, 24-1},
-		{65,50, 18,46, 1,1, 25-1},
+		{63,48, 16,48, 1,1, 23-1},
+		{64,49, 17,48, 1,1, 24-1},
+		{65,50, 18,48, 1,1, 25-1},
 
-		-- tile after stairs, y-flipped (63, 39) -> 3d (16, 37, 21)
-		{56,35, 56-63+16, 35-39+37, 12,18, 21-1},
+		-- tile after stairs, y-flipped (63, 39) -> 3d (16, 39, 21)
+		{56,35, 56-63+16, 35-39+39, 12,18, 21-1},
 	},
 } -> setIsDay(true))
 
@@ -1340,11 +1362,11 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Beneath Left Beds - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile after stairs, y-flipped (67, 19) -> 3d (35, 36, 18)
-		{64,13, 64-67+35, 13-19+36, 5,7, 18-1},
+		-- tile after stairs, y-flipped (67, 19) -> 3d (35, 38, 18)
+		{64,13, 64-67+35, 13-19+38, 5,7, 18-1},
 		-- stairs
-		{65,20, 34,36, 1,1, 19-1},
-		{64,21, 33,36, 1,1, 20-1},
+		{65,20, 34,38, 1,1, 19-1},
+		{64,21, 33,38, 1,1, 20-1},
 	},
 } -> setIsDay(true))
 
@@ -1358,8 +1380,8 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Beneath Library - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile after stairs, y-flipped (79, 51) -> 3d (40, 39, 18)
-		{78,45, 78-79+40, 45-51+39, 5,9, 18-1},
+		-- tile after stairs, y-flipped (79, 51) -> 3d (40, 41, 18)
+		{78,45, 78-79+40, 45-51+41, 5,9, 18-1},
 	},
 } -> setIsDay(true))
 
@@ -1373,8 +1395,8 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Right Tower With Bed - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile after stairs, y-flipped (83, 14) -> 3d (65, 39, 21)
-		{79,10, 79-83+65, 10-14+39, 7,12, 21-1},
+		-- tile after stairs, y-flipped (83, 14) -> 3d (65, 41, 21)
+		{79,10, 79-83+65, 10-14+41, 7,12, 21-1},
 	},
 } -> setIsDay(true))
 
@@ -1387,8 +1409,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Library - voxelmap version',
 	_2Dto3D_regions = {
-		-- first step, y-flipped (103, 37) -> 3d (48, 37, 22)
-		{96,33, 96-103+48, 33-37+37, 14,20, 22-1},
+		-- first step, y-flipped (103, 37) -> 3d (48, 39, 22)
+		{96,33, 96-103+48, 33-37+39, 14,20, 22-1},
 	},
 } -> setIsDay(true))
 
@@ -1401,8 +1423,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Throne Room - voxelmap version',
 	_2Dto3D_regions = {
-		-- first step, y-flipped (102, 20) -> 3d (39, 92, 26)
-		{96,7, 96-102+39, 7-20+92, 13,21, 26-1},
+		-- first step, y-flipped (102, 20) -> 3d (39, 94, 26)
+		{96,7, 96-102+39, 7-20+94, 13,21, 26-1},
 	},
 } -> setIsDay(true))
 
@@ -1416,12 +1438,12 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Room Above Throne Room - voxelmap version',
 	_2Dto3D_regions = {
-		-- beneath north step, y-flipped (123, 52) -> 3d (39, 85, 32)
+		-- beneath north step, y-flipped (123, 52) -> 3d (39, 87, 32)
 		-- setting to 32 means bottom stair door triggers go to roof
 		-- but setting to 24 means those doors work but all else ends up in room beneath us
 		-- hmmmmmmm
 		-- TODO need separate regions for those doors
-		{119,47, 119-123+39, 47-52+85, 9,10, 32-1},
+		{119,47, 119-123+39, 47-52+87, 9,10, 32-1},
 	},
 } -> setIsDay(true))
 
@@ -1434,8 +1456,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Submersion Room - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile after entrance stairs, y-flipped (8, 29) -> 3d (29, 21, 12)
-		{0,23, 0-8+29, 23-29+21, 16,15, 12-1},
+		-- tile after entrance stairs, y-flipped (8, 29) -> 3d (29, 23, 12)
+		{0,23, 0-8+29, 23-29+23, 16,15, 12-1},
 	},
 } -> setIsDay(true))
 
@@ -1448,8 +1470,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Prison - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile after entrance stairs, y-flipped (30, 30) -> 3d (48, 21, 12)
-		{21,15, 21-30+48, 15-30+21, 17,20, 12-1},
+		-- tile after entrance stairs, y-flipped (30, 30) -> 3d (48, 23, 12)
+		{21,15, 21-30+48, 15-30+23, 17,20, 12-1},
 	},
 } -> setIsDay(true))
 
@@ -1462,8 +1484,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Basement Hallway to Engine Room - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile after entrance stairs, y-flipped (10, 49) -> 3d (17, 20, 5)
-		{0,42, 0-10+17, 42-49+20, 17,22, 5-1},
+		-- tile after entrance stairs, y-flipped (10, 49) -> 3d (17, 22, 5)
+		{0,42, 0-10+17, 42-49+22, 17,22, 5-1},
 	},
 } -> setIsDay(true))
 
@@ -1476,8 +1498,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Basement Left Stairs Down - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile after entrance stairs, y-flipped (44, 53) -> 3d (6, 24, 0)
-		{43,47, 43-44+6, 47-53+24, 6,13, 0-1},
+		-- tile after entrance stairs, y-flipped (44, 53) -> 3d (6, 26, 0)
+		{43,47, 43-44+6, 47-53+26, 6,13, 0-1},
 	},
 } -> setIsDay(true))
 
@@ -1490,8 +1512,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Basement Right Stairs Down - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile after entrance stairs, y-flipped (56, 56) -> 3d (24, 29, 0)
-		{52,47, 52-56+24, 47-56+29, 6,16, 0-1},
+		-- tile after entrance stairs, y-flipped (56, 56) -> 3d (24, 31, 0)
+		{52,47, 52-56+24, 47-56+31, 6,16, 0-1},
 	},
 } -> setIsDay(true))
 
@@ -1504,8 +1526,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Basement South Treasure Room - voxelmap version',
 	_2Dto3D_regions = {
-		-- tile after entrance door, y-flipped (84, 58) -> 3d (15, 18, 0)
-		{79,45, 79-84+15, 45-58+18, 11,18, 0-1},
+		-- tile after entrance door, y-flipped (84, 58) -> 3d (15, 20, 0)
+		{79,45, 79-84+15, 45-58+20, 11,18, 0-1},
 	},
 } -> setIsDay(true))
 
@@ -1518,8 +1540,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Engine Room - voxelmap version',
 	_2Dto3D_regions = {
-		-- gerads tile, y-flipped (29, 47) -> 3d (15, 35, 0)
-		{22,41, 22-29+15, 41-47+35, 15,22, 0-1},
+		-- gerads tile, y-flipped (29, 47) -> 3d (15, 37, 0)
+		{22,41, 22-29+15, 41-47+37, 15,22, 0-1},
 	},
 } -> setIsDay(true))
 
@@ -1532,8 +1554,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Engine Treasure Room - voxelmap version',
 	_2Dto3D_regions = {
-		-- gerads tile, y-flipped (68, 53) -> 3d (15, 54, 0)
-		{64,45, 64-68+15, 45-53+54, 9,18, 0-1},
+		-- gerads tile, y-flipped (68, 53) -> 3d (15, 56, 0)
+		{64,45, 64-68+15, 45-53+56, 9,18, 0-1},
 	},
 } -> setIsDay(true))
 
@@ -1546,8 +1568,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Regal Crown Room - voxelmap version',
 	_2Dto3D_regions = {
-		-- gerads tile, y-flipped (3, 10) -> 3d (10, 30, 5)
-		{1,6, 1-3+10, 6-10+30, 5,11, 5-1},
+		-- gerads tile, y-flipped (3, 10) -> 3d (10, 32, 5)
+		{1,6, 1-3+10, 6-10+32, 5,11, 5-1},
 	},
 } -> setIsDay(true))
 
@@ -1560,8 +1582,8 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Coin Toss Scene - voxelmap version',
 	_2Dto3D_regions = {
-		-- center stairs, y-flipped (28, 24) -> 3d (39, 83, 36)
-		{26,22, 26-28+39, 22-24+83, 5,5, 36-1},
+		-- center stairs, y-flipped (28, 24) -> 3d (39, 85, 36)
+		{26,22, 26-28+39, 22-24+85, 5,5, 36-1},
 	},
 } -> setIsDay(true))
 

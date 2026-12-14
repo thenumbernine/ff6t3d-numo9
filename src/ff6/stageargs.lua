@@ -178,6 +178,8 @@ return |stageArgs, Stages|do
 							-- only operate on human players
 							local client = who.client
 							if not client then return end
+							-- first frame when view isn't yet constructed, dont let this run
+							if not gameState.view then return end
 
 							-- airship can't trigger doors in world map
 							if (who.vehicle or who.eventVehicle) == 'airship' then return end
