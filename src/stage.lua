@@ -210,6 +210,10 @@ end
 Stage.getBlockSurfacePlane = |:, x, y, z| do
 	local ps, scaleX, rotZ = self:getBlockSurfaceQuadrantPlanes(x,y,z)
 	if ps == false then return end	-- 'false' means 'empty'
+	if ps == nil then
+		-- ... then voxelPlanes[meshIndex] is nil... so just use default for now...
+		ps = defaultPlanes
+	end
 
 	-- pick plane per side based on what quadrant were in
 	local ix = math.floor(x)

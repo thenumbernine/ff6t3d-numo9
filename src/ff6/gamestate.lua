@@ -1520,6 +1520,104 @@ get2Dor3DStageIndex = |mapIndex, destPos|do
 	-- ========= figaro castle =========
 
 	-- mapIndex == 54 is submersion mode
+	-- mapIndex == 55 is outdoors, fully maps to a single voxelmap stage
+	-- mapIndex == 56 is kefka marching through desert (TODO new voxelmap scene ... or just use tilemap ...)
+
+	-- ========= figaro castle indoors layouts =========
+
+	-- mapIndex == 57 is king's bedroom, maps to single voxelmap
+	-- mapIndex == 58 is throneroom, maps to single voxelmap
+	elseif mapIndex == 59 then
+		if x < 20 and y < 35 then
+			-- left shop
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Left Shop - voxelmap version']
+		elseif x < 20 then
+			-- entrance hallway
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Entrance Hallway - voxelmap version']
+		elseif x < 40 then
+			-- room before throneroom
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Hallway Before Throneroom - voxelmap version']
+		elseif x < 55 and y < 35 then
+			-- right shop
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Right Shop - voxelmap version']
+		elseif x < 55 then
+			-- left side's 4 beds ... not used with map 59
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Left Beds - voxelmap version']
+		elseif x < 75 and y < 35 then
+			-- king's bedroom
+			--stageIndex = Stages.stageIndexForName!['Figaro Castle - Royal Bedroom - voxelmap version']
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif x < 75 then
+			-- left side stairs beneath 4 beds
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Beneath Left Beds - voxelmap version']
+		elseif x < 90 and y < 35 then
+			-- right side stairs beneath library
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Beneath Library - voxelmap version']
+		elseif x < 90 then
+			-- right tower with bed
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Right Tower With Bed - voxelmap version']
+		elseif x < 115 and y < 35 then
+			-- library
+			--stageIndex = Stages.stageIndexForName!['Figaro Castle - Library - voxelmap version']
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif x < 115 then
+			-- throneroom
+			--stageIndex = Stages.stageIndexForName!['Figaro Castle - Throne Room - voxelmap version']
+			print('!!! WARNING !!! jumped to an unused region')
+		else
+			-- room above room before throneroom
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Room Above Throne Room - voxelmap version']
+		end
+	-- mapIndex == 60 is library, maps to single voxelmap
+
+	-- ========= figaro castle basement / opera house / south figaro basement layouts =========
+
+	elseif mapIndex == 61 then
+		if x < 20 and y < 23 then
+			-- 62: figaro castle basement hallway to engine room
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif x < 20 and y < 43 then
+			-- 61: figaro castle basement "go to kohlingen?"
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Submersion Room - voxelmap version']
+		elseif x < 20 then
+			-- 66: figaro castle basement regal crown room
+		elseif x < 40 and y < 25 then
+			-- 64: figaro castle basement engine room
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif x < 40 then
+			-- 61: figaro castle basement prison
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Prison - voxelmap version']
+		elseif x < 50 and y < 23 then
+			-- 63: figaro castle basement stairs down left
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Basement Left Stairs Down - voxelmap version']
+		elseif x < 60 and y < 23 then
+			-- 63: figaro castle basement stairs down right
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Basement Right Stairs Down - voxelmap version']
+		elseif x < 77 and y < 23 then
+			-- 65: figaro castle basement soul saber room
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif x < 92 and y < 23 then
+			-- 63: figaro castle basement south treasure room
+			stageIndex = Stages.stageIndexForName!['Figaro Castle - Basement South Treasure Room - voxelmap version']
+		elseif x < 88 and y >= 23 then
+			-- opera main room, wrong gfx tileset
+		elseif x < 108 and y < 28 then
+			-- opera rehersal room, wrong gfx tileset
+		elseif x < 104 and y >= 28 then
+			-- south figaro basement stairs downleft to treasures
+		elseif y < 20 then
+			-- opera stairs up and left to rafters
+		elseif y < 40 then
+			-- opera stairs up and right to controls
+		else
+			-- south figaro basement prison
+		end
+
+	--elseif mapIndex == 62 then	-- 1 tile layout
+	--elseif mapIndex == 64 then	-- 1 tile layout
+	--elseif mapIndex == 65 then	-- 1 tile layout
+	--elseif mapIndex == 66 then	-- 1 tile layout
+	--elseif mapIndex == 67 then	-- actually has no objects, just used in script
 
 	end
 
