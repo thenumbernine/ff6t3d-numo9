@@ -384,6 +384,10 @@ numo9_editorDrawObject = |o,os|do
 		local mo = os![1]
 		local mapIndex = mo!.originalIndex
 		local sizeX, sizeY = mo.size[1], mo.size[2]
+
+		-- y-flip ty ? TODO bake it into the level file and the save/load
+		ty = sizeY - ty - th
+
 		poke(ramaddr'paletteBlobIndex', mo.autogenPalette or 0)
 		local aux = require 'ff6.autogen-stage-aux'![mapIndex+1]
 		for i,zAndLayer in ipairs(aux.zAndLayers) do

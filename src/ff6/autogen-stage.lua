@@ -276,7 +276,7 @@ AutogenStage.blocksMovement = |:, x, y|do
 	end
 
 	-- while we're here,
-	-- also cycle thru all doors and touch-triggers
+	-- also cycle thru all doors
 	-- and if any are on solid tiles then clear their solid state
 	-- because vanilla ff6 handles door and touch testing before solid movement testing
 	for _,d in ipairs(self.doors) do

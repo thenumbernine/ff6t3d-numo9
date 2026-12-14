@@ -1211,6 +1211,21 @@ voxinfos:insert({
 		{37,20, 37-44+62, 20-34+35, 64-36,19, 18-1},
 		-- top of right tower, stair y-flipped (44, 44) -> 3d (65, 45, 23)  (oops it's not centered, it's against the north side...)
 		{37,38, 37-44+65, 38-44+45, 64-37,64-38, 25-1},
+
+		-- bottom 20 rows, make sure 2d x=28 maps to 3d x=39 for kefka to walk up
+		{0,0, 0-28+39,0, 64,20, 17-1},
+		{0,0, -64-28+39,0, 64,20, 17-1},
+		{0,0, 64-28+39,0, 64,20, 17-1},
+
+		-- default everywhere else sand...
+		{0,0, 0,20, 64,20, 17-1},
+		{0,0, 64,20, 64,20, 17-1},
+		{0,0, 0,40, 64,20, 17-1},
+		{0,0, 64,40, 64,20, 17-1},
+		{0,0, 0,60, 64,20, 17-1},
+		{0,0, 64,60, 64,20, 17-1},
+		{0,0, 0,80, 64,20, 17-1},
+		{0,0, 64,80, 64,20, 17-1},
 	},
 } -> setIsDay(true))
 
@@ -1298,6 +1313,18 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = 'Figaro Castle - Royal Bedroom - voxelmap version',
 	_2Dto3D_regions = {
+		-- stairs down
+		{64,39, 17,37, 1,1, 21-1},
+		{65,38, 18,37, 1,1, 20-1},
+		{66,37, 19,37, 1,1, 19-1},
+		{67,36, 20,37, 1,1, 18-1},
+		{67,35, 20,36, 1,1, 18-1},
+
+		-- stairs up
+		{63,48, 16,46, 1,1, 23-1},
+		{64,49, 17,46, 1,1, 24-1},
+		{65,50, 18,46, 1,1, 25-1},
+
 		-- tile after stairs, y-flipped (63, 39) -> 3d (16, 37, 21)
 		{56,35, 56-63+16, 35-39+37, 12,18, 21-1},
 	},
@@ -1314,7 +1341,10 @@ voxinfos:insert({
 	name = 'Figaro Castle - Beneath Left Beds - voxelmap version',
 	_2Dto3D_regions = {
 		-- tile after stairs, y-flipped (67, 19) -> 3d (35, 36, 18)
-		{64,13, 64-67+35, 13-19+36, 5,9, 18-1},
+		{64,13, 64-67+35, 13-19+36, 5,7, 18-1},
+		-- stairs
+		{65,20, 34,36, 1,1, 19-1},
+		{64,21, 33,36, 1,1, 20-1},
 	},
 } -> setIsDay(true))
 
