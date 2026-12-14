@@ -1168,6 +1168,16 @@ voxinfos:insert({
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = "Figaro Castle - voxelmap version",
 	_2Dto3D_regions = {
+		-- first off remap specifically the bigdoors bounding the map, to make sure they don't transform weird.  lucky nothing else is on their tiles.  oh wait, a bunch of npcs in the upper-left corner are ...
+		-- but even these regions overlap at the doors' origins ... will that screw things up?  I might have to just manually specify which door goes where soon...
+		-- also ... the sizes don't span the whole of the voxelmap stage ...
+		-- either (a) split each edge-rect into two pieces and remap mins/maxs to recalc sizes (already doing?) to allow boxes to resize
+		-- or (b) just manually override these objects
+		{0,16, 0,0, 1,48, 17-1},
+		{54,16, 79,0, 1,48, 17-1},
+		{0,20, 0,0, 64,1, 17-1},
+		{0,63, 0,101, 64,1, 17-1},
+
 		-- front door area, first step is 2d y-flipped (28, 22) -> 3d (39, 17, 18)
 		{25,20, 25-28+39, 20-22+17, 7,7, 18-1},
 		-- next outside area north, left pillar corner is y-flipped (26,37) -> 3d (37, 34, 23)
