@@ -1155,6 +1155,10 @@ maps=61,62,63,64,65,66: 							(layout=87,88;		tileset=31,32;	gfx=15,16,17,18;	p
 67 = figaro nighttime coin-flipping flashback scene	(layout=105,349;	tileset=0,42;	gfx=0,1,53,64;		palette=0)
 --]]
 
+-- TODO all the indoor maps views work
+-- if view.distBase=3, view.altBase=4
+-- or view.distBase=1, view.altBase=3
+
 voxinfos:insert({
 	originalIndex = 55,
 	voxelmap = voxelmapIndexForName!["Figaro Castle"],
@@ -1165,13 +1169,30 @@ voxinfos:insert({
 	name = "Figaro Castle - voxelmap version",
 	_2Dto3D_regions = {
 		-- front door area, first step is 2d y-flipped (28, 22) -> 3d (39, 15, 18)
-		{25,20, 25-28+39, 20-22+15, 7,12, 18-1},
+		{25,20, 25-28+39, 20-22+15, 7,7, 18-1},
 		-- next outside area north, left pillar corner is y-flipped (26,37) -> 3d (37, 32, 23)
 		{26,31, 26-26+37, 31-37+32, 5,7, 23-1},
-		-- left entrance, step before door is y-flipped (23, 37) -> 3d (30, 32, 22)
-		{20,34, 20-23+30, 34-37+32, 6,9, 22-1},
+
+		-- left entrance, (22, 36) -> 3d (29, 31, 22)
+		{24,34, 35,29, 2,4, 22-1},
+		{24,36, 34,31, 1,2, 22-1},
+		{24,36, 33,31, 1,2, 22-1},
+		{24,36, 32,31, 1,2, 22-1},
+		{24,36, 31,31, 1,2, 22-1},
+		{23,36, 30,31, 1,4, 22-1},
+		{22,36, 29,31, 1,2, 22-1},
+		{21,36, 27,31, 2,2, 22-1},
+
 		-- right entrance, step before door is y-flipped (33, 37) -> 3d (48, 32, 22)
-		{31,34, 31-33+48, 34-37+32, 6,9, 22-1},
+		{31,34, 42,29, 2,4, 22-1},
+		{32,36, 44,31, 1,2, 22-1},
+		{32,36, 45,31, 1,2, 22-1},
+		{32,36, 46,31, 1,2, 22-1},
+		{32,36, 47,31, 1,2, 22-1},
+		{33,36, 48,31, 1,4, 22-1},
+		{34,36, 49,31, 1,2, 22-1},
+		{34,36, 50,31, 2,2, 22-1},
+
 		-- door before main hall y-flipped (28, 48) -> 3d (39, 56, 24)
 		{20,43, 20-28+39, 43-48+56, 17,12, 24-1},
 		-- top of main hall, stair y-flipped (28, 56) -> 3d (39, 87, 34)
@@ -1366,7 +1387,11 @@ voxinfos:insert({
 	name = 'Figaro Castle - Room Above Throne Room - voxelmap version',
 	_2Dto3D_regions = {
 		-- beneath north step, y-flipped (123, 52) -> 3d (39, 85, 32)
-		{119,47, 119-123+39, 47-52+85, 9,10, 24-1},	-- lower it so the lowest triggers can z+ rise to the bottom of the stairs (or else they end up on the roof)
+		-- setting to 32 means bottom stair door triggers go to roof
+		-- but setting to 24 means those doors work but all else ends up in room beneath us
+		-- hmmmmmmm
+		-- TODO need separate regions for those doors
+		{119,47, 119-123+39, 47-52+85, 9,10, 32-1},
 	},
 } -> setIsDay(true))
 
