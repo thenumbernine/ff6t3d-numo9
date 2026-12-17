@@ -20,9 +20,10 @@ local Army = require 'army'
 local UI = require 'ui'
 
 
-Lights.sunlight.lightCalcSides = 1 | 4
-Lights.MakeLight.lightCalcSides = 1 | 4
-Lights.MakeSpotLight.lightCalcSides = 1 | 4
+-- 1 = geom depth-write to lightmap, 2 = light-calcs on frontface, 8 = illuminate out of clip volume
+Lights.sunlight.lightEnableFlags = 1 | 2 | 8
+Lights.MakeLight.lightEnableFlags = 1 | 2 | 8
+Lights.MakeSpotLight.lightEnableFlags = 1 | 2 | 8
 
 -- global for console's sake but meh
 useCullFace = true
