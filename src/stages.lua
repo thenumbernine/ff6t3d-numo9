@@ -51,7 +51,31 @@ local loadStage = M.loadStage := |index|do
 
 	stage?:onload()
 
+	-- called here or on entity moveToStage
+	M.refreshClients()
+
 	return stage, true
+end
+
+M.refreshClients = ||do
+	-- TODO a better way to do this
+	-- but entity stage changes aren't/shouldn't be common, so ...
+	for _,stage in pairs(M.stages) do
+		stage.clients = {}
+	end
+	for _,client in pairs(clients) do
+		if client.stage then
+			client.stage.clients[client] = true
+		end
+		for _,ent in ipairs(client.ents) do
+			if ent.stage then
+				ent.stage.clients[client] = true
+			end
+		end
+		-- also army.stage?
+		-- should I get rid of army.stage?
+	end
+
 end
 
 local unloadStage = M.unloadStage := |index|do

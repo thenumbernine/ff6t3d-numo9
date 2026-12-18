@@ -193,7 +193,14 @@ end
 -- TODO rename ent.standPos to ent.tilePos and setStandPos to setTilePos
 Entity.setStandPos = |:,ix,iy,iz|do
 	if not self.stage:canStand(ix,iy,iz) then
-		print("*** "..tostring(self.name).." tried to setStandPos on a tile that you can't stand", ix, iy, iz, "*** ... reverting to previous standPos", self.standPos)
+		local entIndex = self.stage?.ents?:findi(self)
+		print("*** Entity from stage="
+			..tostring(self.stage?.name)
+			.." index="..tostring(entIndex)
+			.." name="..tostring(self.name)
+			.." anim="..tostring(self.anim?.name)
+			.." tried to setStandPos on a tile that you can't stand: "..table{ix, iy, iz}:mapi(tostring):concat', '.." *** ... reverting to previous standPos "..tostring(self.standPos)
+		)
 		--print(traceback())
 		return
 	end
@@ -752,6 +759,8 @@ Entity.moveToStage = |:, destStage, destStandPos|do
 	end
 	self:setStandPos(self.standPos:unpack())
 --trace('relocated ent to stage', destStage.index, 'standPos', self.standPos)
+
+	require 'stages'.refreshClients()
 end
 
 Entity.getAffiliation = |:|

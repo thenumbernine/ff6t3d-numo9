@@ -351,13 +351,16 @@ end
 update=||do
 	local stages = Stages.stages
 	for _,stage in pairs(stages) do
-		local ents = stage.ents
-		for _,ent in ipairs(ents) do
-			ent:update()
-		end
-		for i=#ents,1,-1 do
-			if ents[i].removeMe then
-				ents:remove(i)
+		-- only update stages with clients in them
+		if stage.clients and next(stage.clients) then
+			local ents = stage.ents
+			for _,ent in ipairs(ents) do
+				ent:update()
+			end
+			for i=#ents,1,-1 do
+				if ents[i].removeMe then
+					ents:remove(i)
+				end
 			end
 		end
 	end

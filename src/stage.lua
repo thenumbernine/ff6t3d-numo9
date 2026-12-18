@@ -88,6 +88,9 @@ Stage.initData = |:, args|do
 	self.size = vec3(peekl(addr),peekl(addr+4),peekl(addr+8)):map(|x| tonumber(x))
 
 	self.sheet = args.sheet or sheetBlobIndexForName!['generic']
+
+	-- track which clienst are using this stage
+	self.clients = {}
 end
 
 
