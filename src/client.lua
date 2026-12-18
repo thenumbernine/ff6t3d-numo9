@@ -922,6 +922,7 @@ end
 -- and battle requires all ents to be in armies
 Client.getStage = |:| self.army.leader.stage
 
+-- call this after setting client.sage
 Client.refreshStage = |:, stage|do
 	-- instead do it here
 	-- "stage:onClientLoad(client)" or something:
@@ -934,6 +935,9 @@ Client.refreshStage = |:, stage|do
 
 	-- reset encounter counter
 	self.encounterStepCounter = 0
+
+	-- refresh all clients on all stages
+	require 'stages'.refreshClients()
 end
 
 Client.render = |:|do
