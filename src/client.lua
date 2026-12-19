@@ -19,11 +19,10 @@ local Army = require 'army'
 -- I'm writing and reading .size and .bbox to this between main.lua and window.lua ...
 local UI = require 'ui'
 
-
 -- 1 = geom depth-write to lightmap, 2 = light-calcs on frontface, 8 = illuminate out of clip volume
-Lights.sunlight.lightEnableFlags = 1 | 2 | 8
-Lights.MakeLight.lightEnableFlags = 1 | 2 | 8
-Lights.MakeSpotLight.lightEnableFlags = 1 | 2 | 8
+Lights.sunlight.lightEnableFlags = Lights.LIGHT_ENABLED_UPDATE_DEPTH_TEX | Lights.LIGHT_ENABLED_UPDATE_CALCS_FRONT -- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
+Lights.MakeLight.lightEnableFlags = Lights.LIGHT_ENABLED_UPDATE_DEPTH_TEX | Lights.LIGHT_ENABLED_UPDATE_CALCS_FRONT -- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
+Lights.MakeSpotLight.lightEnableFlags = Lights.LIGHT_ENABLED_UPDATE_DEPTH_TEX | Lights.LIGHT_ENABLED_UPDATE_CALCS_FRONT -- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
 
 -- global for console's sake but meh
 useCullFace = true
@@ -990,26 +989,15 @@ Client.render = |:|do
 
 	-- daytime?
 	if useSunlight then
-		local vehicle = clientEnt and (clientEnt.vehicle or clientEnt.eventVehicle)
-		local inAirship = vehicle == 'airship'
-		if inAirship then
-			Lights:makeSunLight(
-				.5 * stage.size:len(), 	-- orthoSize
-				view.center 		-- stage.size
-			)
-		elseif defs.mixingIn3DStages then
-			-- on whole stage
-			Lights:makeSunLight(
-				32, 		-- orthoSize
-				view.center -- stage.size
-			)
-		else
-			-- on client only
-			Lights:makeSunLight(
-				16,		-- orthoSize
-				view.center
-			)
-		end
+		local vec3 = require 'vec.vec3'
+		local fwd = vec3(view.fwdx, view.fwdy, 0)
+		local addr1 = Lights:makeSunLight(16, view.center)-- + fwd * (16))
+		--local addr2 = Lights:makeSunLight(32, view.center + fwd * (16+32))
+		--local addr3 = Lights:makeSunLight(64, view.center + fwd * (16+32*2+64))
+		-- tell CSR to skip past the batch upon hit
+		--pokew(addr1 + Lights.lightHitNextIndex, Lights.count)
+		--pokew(addr2 + Lights.lightHitNextIndex, Lights.count)
+		--pokew(addr3 + Lights.lightHitNextIndex, Lights.count)
 	else
 -- [[ spotlight/torchlight on main client only
 		if useTorch == 2 then

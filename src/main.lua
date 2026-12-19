@@ -36,18 +36,19 @@ HD2DFlags_useDoF = 0x80
 HD2DFlags = 0xff
 
 -- these don't look so great at the moment:
-HD2DFlags &= ~HD2DFlags_useSSAO		-- disable SSAO
 HD2DFlags &= ~HD2DFlags_useHDR		-- disable HDR
 HD2DFlags &= ~HD2DFlags_useDoF		-- disable DoF
 
 useFlushHD2D = true
 
 poke(ramaddr'voxelmapCullSideFlags', 0xff)
+
+pokef(ramaddr'ssaoInfluence', 1.25)
+
 pokef(ramaddr'dofFocalDist', 9)
 pokef(ramaddr'dofFocalRange', 1)
 pokef(ramaddr'dofAperature', .3)
 pokef(ramaddr'dofBlurMax', 1)
-
 --[[ good looking DoF blur:
 pokef(ramaddr'dofFocalDist', 9)
 pokef(ramaddr'dofFocalRange', 1)
@@ -212,10 +213,14 @@ onconnect=|connID|do
 										"World of Balance Cube Side 1",
 										"Narshe",
 										"Narshe 2",
+										"Narshe North Caves",
 										"Figaro Castle Library",
 										"Sabin's House",
 										"Thamasa",
 										"Narshe Intro Cliff - Intro",
+										-- autogen mixin
+										'Narshe West Cave #1 - WoB - voxelmap version',
+										"Figaro Castle - voxelmap version",
 									}:mapi(|text|{
 										text = text,
 										onSelect = |optionsWin|do
