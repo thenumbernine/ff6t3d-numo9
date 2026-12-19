@@ -995,9 +995,9 @@ Client.render = |:|do
 		--local addr2 = Lights:makeSunLight(32, view.center + fwd * (16+32))
 		--local addr3 = Lights:makeSunLight(64, view.center + fwd * (16+32*2+64))
 		-- tell CSR to skip past the batch upon hit
-		--pokew(addr1 + Lights.lightHitNextIndex, Lights.count)
-		--pokew(addr2 + Lights.lightHitNextIndex, Lights.count)
-		--pokew(addr3 + Lights.lightHitNextIndex, Lights.count)
+		--pokew(addr1 + Lights.lightHitNextIndexOffset, Lights.count)
+		--pokew(addr2 + Lights.lightHitNextIndexOffset, Lights.count)
+		--pokew(addr3 + Lights.lightHitNextIndexOffset, Lights.count)
 	else
 -- [[ spotlight/torchlight on main client only
 		if useTorch == 2 then
