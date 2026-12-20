@@ -484,41 +484,31 @@ these are all outside vs inside flags:
 	--]]
 	for npcIndexPlus1,n in ipairs(mapInfo.npcs) do
 		local npcIndex = npcIndexPlus1 - 1
-		local x = n.x
-		local y = mapHeight-1 - n.y
-		local dst = {
+		local so = {
 			class = 'NPC',
 			pos = {n.x + .5, mapHeight - 1 - n.y + .5},
 		}
-		_xformObject?(voxinfo, dst, npcIndex)
 
 		local vehicle = n.vehicle_or_animSpeed
 		local specialNPC = n.showRider_or_specialGraphics
 		local specialAndNotVehicle = specialNPC ~= 0 and vehicle == 0
 
-		f:write'\n'
-		f:write('\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n, '\n')
-		f:write('\t', '{\n')
-		--f:write('\t', 'npcs['..npcIndexPlus1..'] = Entity{\n')
-		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
-		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
-
-		f:write('\t\t', 'animIndex = '..(1+n.graphics)..',\n')
+		so.animIndex = 1+n.graphics
 
 		-- the npc itself has a 'specialNPC' flag, but that info should've been associated with the sprite instead of the npc ...
 		local specialType = game.spriteSpecial[game.spriteNames[n.graphics]]
 		if specialType == '32x32' then
 			-- fun fact, increasing billboardOfs.x moved it left and not right
-			f:write('\t\t', 'billboardOfs = {-.25, 1},\n')
+			so.billboardOfs = {-.25, 1}
 		elseif specialType then
-			f:write('\t\t', 'billboardOfs = {.25, 0},\n')
+			so.billboardOfs = {.25, 0}
 		end
 		if n.hflip ~= 0 then
 			if specialType then
-				f:write('\t\t', 'spriteScale = {-1, 1},\n')
+				so.spriteScale = {-1, 1}
 			else
 				-- walkign clears hflip but doesnt clear spriteScale (so with spriteScale ppl walk backwards...)
-				f:write('\t\t', 'hfilp = true,\n')
+				so.hfilp = true
 			end
 		end
 
@@ -535,190 +525,154 @@ these are all outside vs inside flags:
 			paletteOffset = (n.palette + 8) << 4
 		end
 
-		f:write('\t\t', 'palette = '..paletteBlobIndex..',\n')
-		f:write('\t\t', 'paletteOffset = '..paletteOffset..',\n')
+		so.palette = paletteBlobIndex
+		so.paletteOffset = paletteOffset
 
 		-- NPC visibility flag index:
-		f:write('\t\t', 'npcFlag = '..n.flag..',\n')
+		so.npcFlag = n.flag
 
 		if specialAndNotVehicle then
 			--[[
-			f:write('\t\t', 'specialGraphics = true,\n')
+			so.specialGraphics = true
 			--]]
 		else
 			if vehicle ~= 0
 			and n.showRider_or_specialGraphics == 0
 			then
-				f:write('\t\t', 'vehicleHideRider = true,\n')
+				so.vehicleHideRider = true
 			end
 		end
 
 		if n.movement == 0 then	-- none
 		elseif n.movement == 1 then -- user
-			f:write('\t\t', 'movementIsScriptControlled_TODO = true,\n')
+			so.movementIsScriptControlled_TODO = true
 		elseif n.movement == 2 then	-- script (address?)
-			f:write('\t\t', 'movementIsUserControlled_TODO = true,\n')
+			so.movementIsUserControlled_TODO = true
 		elseif n.movement == 3 then	-- random
-			f:write('\t\t', 'wanderIdle = true,\n')
+			so.wanderIdle = true
 		else
-			f:write('\t\t', 'movementIsUnknown_TODO = '..n.movement..',\n')
+			so.movementIsUnknown_TODO = n.movement
 		end
-		f:write('\t\t', 'ff6WalkSpeed = '..n.speed..',\n')
+		so.ff6WalkSpeed = n.speed
 		if n.animation ~= 0 then
 			-- maybe conflated terminology with my own animation system?
-			f:write('\t\t', 'animation = ', n.animation, ',\n')
+			so.animation = n.animation
 			if n.vehicle_or_animSpeed ~= 0 then
-				f:write('\t\t', 'animSpeed = '..n.vehicle_or_animSpeed..',\n')
+				so.animSpeed = n.vehicle_or_animSpeed
 			end
-			f:write('\t\t', 'animType = '..n.dir_or_animType..',\n')
+			so.animType = n.dir_or_animType
 		else
 			if not specialAndNotVehicle
 			and vehicle ~= 0
 			then
-				f:write('\t\t', 'eventVehicle = '..n.vehicle_or_animSpeed..',\n')
+				so.eventVehicle = n.vehicle_or_animSpeed
 			end
-			f:write('\t\t', 'ff6DirIndex = '..n.dir_or_animType..',\n')
+			so.ff6DirIndex = n.dir_or_animType
 		end
-		f:write('\t\t', 'npcIndex = ', npcIndex, ',\n')
+		so.npcIndex =  npcIndex
 
-		--f:write('\t\t', 'onAct = |...| npcAct("map'..mapIndex..'_npc'..npcIndex..'", ...)\n')
-		f:write('\t', '},\n')
+		_xformObject?(voxinfo, so, npcIndex)
+
+		f:write'\n'
+		f:write('\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n, '\n')
+		f:write('\t', tolua(so):gsub('\n', '\n\t'), ',\n')
 	end
 
 	for treasureIndexPlus1,t in ipairs(mapInfo.treasures) do
 		local treasureIndex = treasureIndexPlus1-1
-		local dst = {
+		local so = {
 			class = 'Treasure',
 			pos = {t.pos.x + .5, mapHeight - 1 - t.pos.y + .5},
+			treasureFlagIndex = t.flag
 		}
-		_xformObject?(voxinfo, dst, treasureIndex)
-		f:write('\n')
-		f:write('\t', '-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t, '\n')
-		f:write('\t', '{\n')
-		--f:write('\t', 'treasures:insert(Treasure{\n')
-		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
-		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
-		f:write('\t\t', "treasureFlagIndex = "..t.flag..",\n")
 		if t.type == 0 then
-			f:write('\t\t', 'treasureEmpty = true,\n')
+			so.treasureEmpty = true
 		elseif t.type == 1 then
-			-- TODO onAct, 'runScript(|| battle{eventBattleOptionsIndex='..t.battleOrItemOrGP..'}'	-- and background too?
-			-- points to game.monsterEventBattles[t.battleOrItemOrGP]
-			-- or just hardcode it for now:
-			f:write('\t\t', "eventBattleOptionsIndex = "..t.battleOrItemOrGP..",\n")
-			-- then if you want, ff6.formation2s[i] holds all the extra info, like music, back, pincer, etc
+			so.eventBattleOptionsIndex = t.battleOrItemOrGP
 		elseif t.type == 2 then
-			--f:write('\t\t', "itemIndex="..t.battleOrItemOrGP..',\n')
-			f:write('\t\t', "items = {'"..game.itemNames[t.battleOrItemOrGP].."'},\n")
+			--so.itemIndex=t.battleOrItemOrGP
+			so.items = {tostring(game.itemNames[t.battleOrItemOrGP])}
 		elseif t.type == 4 then
-			f:write('\t\t', "gold = "..(t.battleOrItemOrGP * 100)..",\n")
+			so.gold = t.battleOrItemOrGP * 100
 		else
 			error("error('TODO t.type=="..tostring(t.type).."',")
 		end
-		f:write('\t', '},\n')
+
+		_xformObject?(voxinfo, so, treasureIndex)
+		f:write('\n')
+		f:write('\t', '-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t, '\n')
+		f:write('\t', tolua(so):gsub('\n', '\n\t'), ',\n')
 	end
 
 	for touchTriggerIndexPlus1,t in ipairs(mapInfo.touchTriggers) do
 		local touchTriggerIndex = touchTriggerIndexPlus1-1
-		local dst = {
+		local so = {
 			class = 'TouchTrigger',
 			pos = {t.pos.x, mapHeight - 1 - t.pos.y},
 			size = {1, 1, 1},
+			--onPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),
+			--touchID = 'map'..mapIndex..'_touch'..touchTriggerIndex
+			touchIndex = touchTriggerIndex,
 		}
-		_xformObject?(voxinfo, dst, touchTriggerIndex)
+		_xformObject?(voxinfo, so, touchTriggerIndex)
 		f:write('\n')
 		f:write('\t', '-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t, '\n')
-		f:write('\t', '{\n')
-		--f:write('\t', 'doors:insert(TouchTrigger{\n')
-		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
-		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
-		f:write('\t\t', 'size = '..tolua(dst.size)..',\n')
-		--f:write('\t\t', 'onPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),\n')
-		--f:write('\t\t', "touchID = 'map", tostring(mapIndex), '_touch', tostring(touchTriggerIndex), "',\n")
-		f:write('\t\t', 'touchIndex = ', tostring(touchTriggerIndex), ',\n')
-		f:write('\t', '},\n')
+		f:write('\t', tolua(so):gsub('\n', '\n\t'), ',\n')
 	end
 
 	for doorIndexPlus1,d in ipairs(mapInfo.doors) do
 		local doorIndex = doorIndexPlus1-1
-		local dst = {
+		local so = {
 			class = 'Door',
 			pos = {d.pos.x, mapHeight-1 - d.pos.y},
 			size = {1, 1, 1},
+			--onPlayerTouch = 'entranceSetMap',
+			doorInfo = {
+				mapIndex = d.mapIndex,
+				pos = {d.dest.x, d.dest.y},	-- vanilla coords
+				dir = {d.destFacingDir},	-- vanilla dir
+				-- TODO implement these
+				zUpper = d.zLevel ~= 0 or nil,
+				setParentMap = d.setParentMap ~= 0 or nil,
+				showDestName = d.showDestName ~= 0 or nil,
+				unknown_3_6 = d.unknown_3_6 ~= 0 or nil,
+			},
 		}
-		_xformObject?(voxinfo, dst, doorIndex)
-
+		_xformObject?(voxinfo, so, doorIndex)
 		f:write('\n')
 		f:write('\t', '-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d, '\n')
-		f:write('\t', '{\n')
-		--f:write('\t', 'doors:insert(TouchTrigger{\n')
-		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
-		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
-		f:write('\t\t', 'size = '..tolua(dst.size)..',\n')
-		f:write('\t\t', 'doorInfo = {\n')
-		--f:write('\t\t', 'onPlayerTouch = entranceSetMap{\n')
-		f:write('\t\t\t', 'mapIndex = '..d.mapIndex..',\n')
-		f:write('\t\t\t', 'pos = {'..d.dest.x..', '..d.dest.y..'},\n')
-		f:write('\t\t\t', 'dir = '..d.destFacingDir..',\n')
-		-- TODO implement these
-		if d.zLevel ~= 0 then
-			f:write('\t\t\t', 'zUpper = true,\n')
-		end
-		if d.setParentMap ~= 0 then
-			f:write('\t\t\t', 'setParentMap = true,\n')
-		end
-		if d.showDestName ~= 0 then
-			f:write('\t\t\t', 'showDestName = true,\n')
-		end
-		if d.unknown_3_6 ~= 0 then
-			f:write('\t\t\t', 'unknown_3_6 = '..d.unknown_3_6..',\n')
-		end
-		f:write('\t\t', '},\n')
-		f:write('\t', '},\n')
+		f:write('\t', tolua(so):gsub('\n', '\n\t'), ',\n')
 	end
 
 	for doorIndexPlus1,d in ipairs(mapInfo.bigDoors) do
 		local doorIndex = doorIndexPlus1-1
-		local dst = {
+		local so = {
 			class = 'Door',
 			pos = {d.pos.x, mapHeight-1 - d.pos.y},
 			size = {1,1,1},
+			--onPlayerTouch = 'entranceSetMap',
+			doorInfo = {
+				mapIndex = d.mapIndex,
+				pos = {d.dest.x, d.dest.y},	-- vanilla coords
+				dir = {d.destFacingDir},	-- vanilla dir
+				-- TODO implement these
+				zUpper = d.zLevel ~= 0 or nil,
+				setParentMap = d.setParentMap ~= 0 or nil,
+				showDestName = d.showDestName ~= 0 or nil,
+				unknown_3_6 = d.unknown_3_6 ~= 0 or nil,
+			},
 		}
 		if d.vertical == 0 then
-			dst.size[1] += d.length
+			so.size[1] += d.length
 		else
-			dst.size[2] += d.length
-			dst.pos[2] -= d.length
+			so.size[2] += d.length
+			so.pos[2] -= d.length
 		end
-		_xformObject?(voxinfo, dst, doorIndex, true)
+		_xformObject?(voxinfo, so, doorIndex, true)
 
 		f:write('\n')
 		f:write('\t', '-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d, '\n')
-		f:write('\t', '{\n')
-		--f:write('\t', 'doors:insert(TouchTrigger{\n')
-		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
-		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
-		f:write('\t\t', 'size = '..tolua(dst.size)..',\n')
-		f:write('\t\t', 'doorInfo = {\n')
-		--f:write('\t\t', 'onPlayerTouch = entranceSetMap{\n')
-		f:write('\t\t\t', 'mapIndex = '..d.mapIndex..',\n')
-		f:write('\t\t\t', 'pos = {'..d.dest.x..', '..d.dest.y..'},\n')
-		f:write('\t\t\t', 'dir = '..d.destFacingDir..',\n')
-		-- TODO implement these
-		if d.zLevel ~= 0 then
-			f:write('\t\t\t', 'zUpper = true,\n')
-		end
-		if d.setParentMap ~= 0 then
-			f:write('\t\t\t', 'setParentMap = true,\n')
-		end
-		if d.showDestName ~= 0 then
-			f:write('\t\t\t', 'showDestName = true,\n')
-		end
-		if d.unknown_3_6 ~= 0 then
-			f:write('\t\t\t', 'unknown_3_6 = '..d.unknown_3_6..',\n')
-		end
-		f:write('\t\t', '},\n')
-		f:write('\t', '},\n')
+		f:write('\t', tolua(so):gsub('\n', '\n\t'), ',\n')
 	end
 
 	-- now for the sake of editor manipulation,
@@ -763,38 +717,38 @@ end
 -- ================================================
 
 
-defaultXFormObject = |voxinfo, obj, index, bigdoor|do
+defaultXFormObject = |voxinfo, so, index, bigdoor|do
 	-- default...
 	-- 1) cache the class=='World' voxelmap Stage in voxinfo.stage or somewhere
 	--    (this will be done after voxinfo args are copied into worldObj args so dont worry about the stage getting serialized)
-	if obj.class == 'World' then
-		assert.index(obj, '_2Dto3D_regions')
-		voxinfo.stage = Stage(obj)
+	if so.class == 'World' then
+		assert.index(so, '_2Dto3D_regions')
+		voxinfo.stage = Stage(so)
 
 	-- 2) do the pos & size remapping on all other args via the Stage's _2Dto3D function
 	--   this will also use the Stage's canStadn and size, hence hwy we need to load it.
-	elseif obj.class == 'NPC'
-	or obj.class == 'Treasure'
+	elseif so.class == 'NPC'
+	or so.class == 'Treasure'
 	then
---local oldpos = obj.pos
-		obj.pos = {voxinfo!.stage:_2Dto3D(
-			math.floor(obj.pos[1]),
-			math.floor(obj.pos[2]),
-			math.floor(obj.pos[3] or 0)
+--local oldpos = so.pos
+		so.pos = {voxinfo!.stage:_2Dto3D(
+			math.floor(so.pos[1]),
+			math.floor(so.pos[2]),
+			math.floor(so.pos[3] or 0)
 		)}
---print('map='..voxinfo.stage.voxelmap..' index='..index..' class='..obj.class..' from='..tolua(oldpos)..' to='..tolua(obj.pos))
-	elseif obj.class == 'TouchTrigger'
-	or obj.class == 'Door'
+--print('map='..voxinfo.stage.voxelmap..' index='..index..' class='..so.class..' from='..tolua(oldpos)..' to='..tolua(so.pos))
+	elseif so.class == 'TouchTrigger'
+	or so.class == 'Door'
 	then
---local oldpos, oldsize  = obj.pos, obj.size
+--local oldpos, oldsize  = so.pos, so.size
 		-- used by class=TouchTrigger and class=Door (both use entity.touchtrigger)
-		local pos2Df = vec3(obj.pos[1], obj.pos[2], obj.pos[3] or 0)
+		local pos2Df = vec3(so.pos[1], so.pos[2], so.pos[3] or 0)
 		local pos2D = pos2Df:clone():floor()
 		--local fpart = pos2Df - pos2D
 		local pos3D = vec3(voxinfo!.stage:_2Dto3D(pos2D:unpack()))
-		if obj.size then
+		if so.size then
 			-- TODO if there's piecewise mappings then size won't transform very well...
-			local size2D = vec3(obj.size[1], obj.size[2], obj.size[3] or 1)
+			local size2D = vec3(so.size[1], so.size[2], so.size[3] or 1)
 			local posmax2D = pos2D + size2D - 1
 			local posmax3D = vec3(voxinfo!.stage:_2Dto3D(posmax2D.x, posmax2D.y, math.max(0, posmax2D.z)))
 			local posL = vec3(
@@ -805,14 +759,14 @@ defaultXFormObject = |voxinfo, obj, index, bigdoor|do
 				math.max(pos3D.x, posmax3D.x),
 				math.max(pos3D.y, posmax3D.y),
 				math.max(pos3D.z, posmax3D.z))
-			obj.size = {(posR - posL + 1):unpack()}
-			obj.pos = {posL:unpack()}
+			so.size = {(posR - posL + 1):unpack()}
+			so.pos = {posL:unpack()}
 		else
-			obj.pos = {pos3D:unpack()}
+			so.pos = {pos3D:unpack()}
 		end
 		-- ... and let the vanilla loader do the bbox centering etc
 
---print('map='..voxinfo.stage.voxelmap..' index='..index..' class='..obj.class..' frompos='..tolua(oldpos)..' fromsize='..tolua(oldsize)..' topos='..tolua(obj.pos)..' tosize='..tolua(obj.size))
+--print('map='..voxinfo.stage.voxelmap..' index='..index..' class='..so.class..' frompos='..tolua(oldpos)..' fromsize='..tolua(oldsize)..' topos='..tolua(so.pos)..' tosize='..tolua(so.size))
 	end
 	-- then later specific voxinfo's can override positions and sizes as they see fit
 	-- and now we don't need to do this transforming upon voxelmap load
@@ -1432,47 +1386,36 @@ voxinfos:insert({
 	paletteOffset = 0,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = "Figaro Castle - voxelmap version",
-	_xformObject = |voxinfo, obj, index, bigdoor|do
-		defaultXFormObject(voxinfo, obj, index, bigdoor)
+	_xformObject = |voxinfo, so, index, bigdoor|do
+		defaultXFormObject(voxinfo, so, index, bigdoor)
 		-- using regions to remap bigdoors is not going so smooth so here we are
 		-- TODO this will still go through the remapper *unless* ...
 		-- *) we duplicate the remapping code in here as well (or just include it here)
 		-- *) and we remap all objects
 		-- *) and then last we run this function on them
-		if obj.class == 'Door' and bigdoor then	-- bigdoor is a separate arg because doors and bigdoors use the same classname
+		if so.class == 'Door' and bigdoor then	-- bigdoor is a separate arg because doors and bigdoors use the same classname
 			local z = 18				-- or whatever the sand floor level is
 			local vsx, vsy = 80, 102	-- or whatever the voxelmap xy size is
 			if index == 0 then
-				obj.pos = {0,15,z}	-- hug the entrance
-				obj.size = {vsx,1,1}
+				so.pos = {0,15,z}	-- hug the entrance
+				so.size = {vsx,1,1}
 			elseif index == 1 then
-				obj.pos = {vsx-1,0,z}
-				obj.size = {1,vsy,1}
+				so.pos = {vsx-1,0,z}
+				so.size = {1,vsy,1}
 			elseif index == 2 then
-				obj.pos = {0,vsy-1,z}
-				obj.size = {vsx,1,1}
+				so.pos = {0,vsy-1,z}
+				so.size = {vsx,1,1}
 			elseif index == 3 then
-				obj.pos = {0,0,z}
-				obj.size = {1,vsy,1}
+				so.pos = {0,0,z}
+				so.size = {1,vsy,1}
 			end
 		end
 	end,
 	_2Dto3D_regions = {
-		-- first off remap specifically the bigdoors bounding the map, to make sure they don't transform weird.  lucky nothing else is on their tiles.  oh wait, a bunch of npcs in the upper-left corner are ...
-		-- but even these regions overlap at the doors' origins ... will that screw things up?  I might have to just manually specify which door goes where soon...
-		-- also ... the sizes don't span the whole of the voxelmap stage ...
-		-- either (a) split each edge-rect into two pieces and remap mins/maxs to recalc sizes (already doing?) to allow boxes to resize
-		--{0,16, 0,0, 1,48, 17-1},
-		--{54,16, 79,0, 1,48, 17-1},
-		--{0,20, 0,0, 64,1, 17-1},
-		--{0,63, 0,101, 64,1, 17-1},
-		-- or it looks like thhis doesnt cleanly transform all of them
-		-- so just manually override these objects
-
 		-- front door area, first step is 2d y-flipped (28, 22) -> 3d (39, 17, 18)
 		{25,20, 25-28+39, 20-22+17, 7,7, 18-1},
 		-- next outside area north, left pillar corner is y-flipped (26,37) -> 3d (37, 34, 23)
-		{26,31, 26-26+37, 31-37+34, 5,7, 23-1},
+		{26,31, 26-26+37, 31-37+34, 5,7, 21-1},
 
 		-- left entrance, (22, 36) -> 3d (29, 33, 22)
 		{24,34, 35,31, 2,4, 22-1},
@@ -1696,8 +1639,19 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Beneath Library - voxelmap version',
 	_2Dto3D_regions = {
+		-- stairs up and right
+		{80,51, 41,41, 1,1, 20-1},
+		{81,52, 42,41, 1,1, 21-1},
+		{82,53, 43,41, 1,1, 22-1},
 		-- tile after stairs, y-flipped (79, 51) -> 3d (40, 41, 18)
-		{78,45, 78-79+40, 45-51+41, 5,9, 18-1},
+		{78,50, 78-79+40, 50-51+41, 2,2, 18-1},
+		-- then lots of filler space, since this is such a mismatched room from 2d to 3d
+		{78,46, 39,36, 5,4, 18-1},
+		{78,46, 42,36, 5,4, 18-1},
+		{78,46, 39,33, 5,4, 18-1},
+		{78,46, 42,33, 5,4, 18-1},
+		-- and finally the south door
+		{80,45, 44,32, 1,1, 18-1},
 	},
 } -> setIsDay(false))
 
@@ -1712,6 +1666,14 @@ voxinfos:insert({
 	-- map 59 has multiple rooms so
 	name = 'Figaro Castle - Right Tower With Bed - voxelmap version',
 	_2Dto3D_regions = {
+		-- stairs down and right
+		{82,14, 64,41, 1,1, 21-1},
+		{81,13, 63,41, 1,1, 20-1},
+		{80,12, 63,41, 1,1, 20-1},	-- oops one stairs is longer than the other, so dup 3d
+		{79,10, 62,39, 1,1, 19-1},
+		-- stairs up and right
+		{84,20, 66,47, 1,1, 24-1},
+		{85,21, 67,47, 1,1, 25-1},
 		-- tile after stairs, y-flipped (83, 14) -> 3d (65, 41, 21)
 		{79,10, 79-83+65, 10-14+41, 7,12, 21-1},
 	},
@@ -1727,6 +1689,9 @@ voxinfos:insert({
 	viewDistBase=1, viewAltBase=3,	-- indoors view distance
 	name = 'Figaro Castle - Library - voxelmap version',
 	_2Dto3D_regions = {
+		-- stairs down and left
+		{97,38, 42,41, 1,1, 22-1},
+		{96,37, 41,41, 1,1, 21-1},
 		-- first step, y-flipped (103, 37) -> 3d (48, 39, 22)
 		{96,33, 96-103+48, 33-37+39, 14,20, 22-1},
 	},
@@ -1759,11 +1724,7 @@ voxinfos:insert({
 	name = 'Figaro Castle - Room Above Throne Room - voxelmap version',
 	_2Dto3D_regions = {
 		-- beneath north step, y-flipped (123, 52) -> 3d (39, 87, 32)
-		-- setting to 32 means bottom stair door triggers go to roof
-		-- but setting to 24 means those doors work but all else ends up in room beneath us
-		-- hmmmmmmm
-		-- TODO need separate regions for those doors
-		{119,47, 119-123+39, 47-52+87, 9,10, 32-1},
+		{119,47, 119-123+39, 47-52+87, 9,10, 30-1},
 	},
 } -> setIsDay(false))
 
@@ -1777,8 +1738,16 @@ voxinfos:insert({
 	viewDistBase=1, viewAltBase=3,	-- indoors view distance
 	name = 'Figaro Castle - Submersion Room - voxelmap version',
 	_2Dto3D_regions = {
+		-- stairs up
+		{10,30, 31,23, 1,1, 13-1},
+		{11,31, 32,23, 1,1, 14-1},
+		-- stairs down
+		{3,27, 24,22, 1,1, 12-1},
+		{2,26, 23,22, 1,1, 11-1},
 		-- tile after entrance stairs, y-flipped (8, 29) -> 3d (29, 23, 12)
 		{0,23, 0-8+29, 23-29+23, 16,15, 12-1},
+		-- you also gotta map the prison or else they will end up in here ...
+		{21,15, 21-30+48, 15-30+23, 17,20, 12-1},
 	},
 } -> setIsDay(false))
 
@@ -1792,8 +1761,14 @@ voxinfos:insert({
 	viewDistBase=1, viewAltBase=3,	-- indoors view distance
 	name = 'Figaro Castle - Prison - voxelmap version',
 	_2Dto3D_regions = {
+		-- stairs up
+		{29,30, 47,23, 1,1, 13-1},
+		{28,31, 46,23, 1,1, 14-1},
+		{27,32, 45,23, 1,1, 15-1},
 		-- tile after entrance stairs, y-flipped (30, 30) -> 3d (48, 23, 12)
 		{21,15, 21-30+48, 15-30+23, 17,20, 12-1},
+		-- map the submersion room as well cuz npcs from both are spawned
+		{0,23, 0-8+29, 23-29+23, 16,15, 12-1},
 	},
 } -> setIsDay(false))
 
