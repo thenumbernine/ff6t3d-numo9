@@ -50,14 +50,14 @@ Stage.init = |:, args|do
 	self.originalIndex = args.originalIndex
 
 	self._2Dto3D_regions = args._2Dto3D_regions	-- table of {srcx,srcy, dstx,dsty, w,h}
-	self._2Dto3D = args._2Dto3D
-	self._2Dto3D_xy = args._2Dto3D_xy
-	self._3Dto2D = args._3Dto2D
-	self._3Dto2D_xy = args._3Dto2D_xy
 	-- saving for our 2d/3d crap
 	self.autogenPalette = args.autogenPalette
 	self.autogenPaletteOffset = args.autogenPaletteOffset
 	self.autogenSize = args.autogenSize and vec2(args.autogenSize) or nil
+
+	-- gamestate setMap if these are set then set the view props (for indoors esp)
+	self.viewDistBase = args.viewDistBase
+	self.viewAltBase = args.viewAltBase
 
 	-- load voxel vs tilemap data
 	self:initData(args)

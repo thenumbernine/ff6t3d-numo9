@@ -1195,6 +1195,7 @@ refreshViewForVehicle=||do
 	if not leader then return end	-- load will call set ent effect flags which will cause refresh view, but shortly after it'll assign leader and correctly call this
 
 	local AutogenStage = require 'ff6.autogen-stage'
+	local stage = client.stage
 
 	local vehicle = leader.vehicle or leader.eventVehicle
 	local view = client.view
@@ -1212,11 +1213,11 @@ refreshViewForVehicle=||do
 		end
 	-- [[
 	elseif defs.mixingIn3DStages
-	and not AutogenStage:isa(client.stage)
+	and not AutogenStage:isa(stage)
 	then
 		view.tiltUpAngle = 55
-		view.distBase = 5
-		view.altBase = 7
+		view.distBase = stage.viewDistBase or 5
+		view.altBase = stage.viewAltBase or 7
 	--]]
 	else
 		-- align to 90

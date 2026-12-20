@@ -36,6 +36,10 @@ Lights.MakeSpotLight.lightEnableFlags =
 	| Lights.LIGHT_ENABLED_UPDATE_CALCS_BACK
 	-- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
 
+-- don't do 45 or it'll align with my voxels and then get depth errors
+Lights.sunlight.yaw = -30
+Lights.sunlight.pitch = 30
+
 -- global for console's sake but meh
 useCullFace = true
 
@@ -1002,9 +1006,9 @@ Client.render = |:|do
 	-- daytime?
 	if useSunlight then
 		local vec3 = require 'vec.vec3'
-		local sunx = view.center.x - 10 * math.sin(math.rad(Lights.sunlight.pitch)) * math.cos(math.rad(Lights.sunlight.yaw))
-		local suny = view.center.y - 10 * math.sin(math.rad(Lights.sunlight.pitch)) * math.sin(math.rad(Lights.sunlight.yaw))
-		local sunz = view.center.z - 10 * math.cos(math.rad(Lights.sunlight.pitch))
+		local sunx = view.center.x + 10 * math.sin(math.rad(Lights.sunlight.pitch)) * math.cos(math.rad(Lights.sunlight.yaw))
+		local suny = view.center.y + 10 * math.sin(math.rad(Lights.sunlight.pitch)) * math.sin(math.rad(Lights.sunlight.yaw))
+		local sunz = view.center.z + 10 * math.cos(math.rad(Lights.sunlight.pitch))
 		Lights.sunlight.znear = -4
 		Lights.sunlight.zfar = 30
 		Lights:makeSunLight(64, sunx, suny, sunz)
