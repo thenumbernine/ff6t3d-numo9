@@ -20,9 +20,21 @@ local Army = require 'army'
 local UI = require 'ui'
 
 -- 1 = geom depth-write to lightmap, 2 = light-calcs on frontface, 8 = illuminate out of clip volume
-Lights.sunlight.lightEnableFlags = Lights.LIGHT_ENABLED_UPDATE_DEPTH_TEX | Lights.LIGHT_ENABLED_UPDATE_CALCS_FRONT -- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
-Lights.MakeLight.lightEnableFlags = Lights.LIGHT_ENABLED_UPDATE_DEPTH_TEX | Lights.LIGHT_ENABLED_UPDATE_CALCS_FRONT -- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
-Lights.MakeSpotLight.lightEnableFlags = Lights.LIGHT_ENABLED_UPDATE_DEPTH_TEX | Lights.LIGHT_ENABLED_UPDATE_CALCS_FRONT -- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
+Lights.sunlight.lightEnableFlags =
+	Lights.LIGHT_ENABLED_UPDATE_DEPTH_TEX
+	| Lights.LIGHT_ENABLED_UPDATE_CALCS_FRONT
+	| Lights.LIGHT_ENABLED_UPDATE_CALCS_BACK
+	-- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
+Lights.MakeLight.lightEnableFlags =
+	Lights.LIGHT_ENABLED_UPDATE_DEPTH_TEX
+	| Lights.LIGHT_ENABLED_UPDATE_CALCS_FRONT
+	| Lights.LIGHT_ENABLED_UPDATE_CALCS_BACK
+	-- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
+Lights.MakeSpotLight.lightEnableFlags =
+	Lights.LIGHT_ENABLED_UPDATE_DEPTH_TEX
+	| Lights.LIGHT_ENABLED_UPDATE_CALCS_FRONT
+	| Lights.LIGHT_ENABLED_UPDATE_CALCS_BACK
+	-- | Lights.LIGHT_ENABLED_OUTSIDE_CLIP
 
 -- global for console's sake but meh
 useCullFace = true
@@ -990,14 +1002,18 @@ Client.render = |:|do
 	-- daytime?
 	if useSunlight then
 		local vec3 = require 'vec.vec3'
-		local fwd = vec3(view.fwdx, view.fwdy, 0)
-		local addr1 = Lights:makeSunLight(16, view.center)-- + fwd * (16))
-		--local addr2 = Lights:makeSunLight(32, view.center + fwd * (16+32))
-		--local addr3 = Lights:makeSunLight(64, view.center + fwd * (16+32*2+64))
+		local sunx = view.center.x - 10 * math.sin(math.rad(Lights.sunlight.pitch)) * math.cos(math.rad(Lights.sunlight.yaw))
+		local suny = view.center.y - 10 * math.sin(math.rad(Lights.sunlight.pitch)) * math.sin(math.rad(Lights.sunlight.yaw))
+		local sunz = view.center.z - 10 * math.cos(math.rad(Lights.sunlight.pitch))
+		Lights.sunlight.znear = -4
+		Lights.sunlight.zfar = 30
+		Lights:makeSunLight(64, sunx, suny, sunz)
+		--local addr2 = Lights:makeSunLight(32, (view.center + fwd * (16+32)):unpack())
+		--local addr3 = Lights:makeSunLight(64, (view.center + fwd * (16+32*2+64)):unpack())
 		-- tell CSR to skip past the batch upon hit
-		--pokew(addr1 + Lights.lightHitNextIndexOffset, Lights.count)
-		--pokew(addr2 + Lights.lightHitNextIndexOffset, Lights.count)
-		--pokew(addr3 + Lights.lightHitNextIndexOffset, Lights.count)
+		--pokew(addr1 + Lights.lightHitIncIndexOffset, Lights.count - index#1)
+		--pokew(addr2 + Lights.lightHitIncIndexOffset, Lights.count - index#2)
+		--pokew(addr3 + Lights.lightHitIncIndexOffset, Lights.count - index#3)
 	else
 -- [[ spotlight/torchlight on main client only
 		if useTorch == 2 then

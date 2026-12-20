@@ -39,11 +39,183 @@ outSrcDir:mkdir()
 local outPalDir = path'palettes'
 outPalDir:mkdir()
 
+-- put it first so vec3 is pulled from include/ instead of root lua projects
+package.path = '../../include/?.lua;'..package.path
+local vec3 = require 'vec.vec3'
+
 package.path ..= ';../src/?.lua'
 local blobs = require 'blobs'
 local voxelmapIndexForName = blobs!.voxelmapIndexForName
 local sheetBlobIndexForName = blobs!.sheetBlobIndexForName
 local paletteBlobIndexForName = blobs!.paletteBlobIndexForName
+
+-- hmm TODO for this to work it will need the full numo9 api ...
+-- like vget, vget, blob stuff, etc...
+-- so here I go at implementing what I need to get numo9 files to work:
+-- (tempted to add a new numo9 file for 'setup env' ... or just load numo9 itself here and just use its env to load code...)
+-- ... but it is getting a bit unruly, like i have to provide lots up front to load Stage ...
+-- so here's a stripped-down version
+-- if you really want then TODO create a superclass of Stage that is Stage-without-FF6-stuff and require it here as well, such that it skips the numo9 api or something
+-- [[
+local vector = require 'stl.vector-lua'
+local voxelPlanes = require 'voxelplanes'
+local Stage = class()
+Stage.init=|:,args|do
+	self.voxelmap = args.voxelmap
+	self._2Dto3D_regions = args._2Dto3D_regions
+	local data = assert(path('../voxelmap'..(self.voxelmap == 0 and '' or self.voxelmap)..'.vox'):read())
+	self.datav = vector('uint32_t', math.ceil(#data/4))
+	ffi.copy(self.datav.v, data, #data)
+	self.size = vec3(self.datav.v[0], self.datav.v[1], self.datav.v[2]):map(|x|tonumber(x))
+end
+local blockTypes = {
+	[0xffffffff] = {empty = true},
+	wall = {solid = true},
+	treeTop = {solid = true, cantStand = true},
+}
+Stage.vget = |:,x,y,z|do
+	x,y,z = math.floor(x),math.floor(y),math.floor(z)
+	if x < 0 or x >= self.size.x
+	or y < 0 or y >= self.size.y
+	or z < 0 or z >= self.size.z
+	then return 0xffffffff end
+	return self.datav.v[3 + x + self.size.x * (y + self.size.y * z)]
+end
+Stage.getBlock = |:, x, y, z| do
+	local block = z < 0 and 0 or self:vget(x, y, z)
+	if self.voxelmap == voxelmapIndexForName!["World of Balance FlatWorld"] then
+		local tile = block & 0x3ff
+		if tile == 0xda or tile == 0xdc or tile == 0xde or tile == 0x11a
+		or tile == 0x11c or tile == 0x11e or tile == 0x15a or tile == 0x15c or tile == 0x15e
+		or tile == 0xd2 or tile == 0xd4 or tile == 0xd6 or tile == 0xd8
+		or tile == 0x112 or tile == 0x114 or tile == 0x116 or tile == 0x118
+		or tile == 0x156 or tile == 0x158 or tile == 0x102 or tile == 0x106
+		or tile == 0xca or tile == 0xcc or tile == 0x10c or tile == 0x10a
+		or tile == 0xce or tile == 0xd0 or tile == 0x10e or tile == 0x110
+		or tile == 0x144 or tile == 0x146 or tile == 0x184 or tile == 0x186
+		or tile == 0x24e or tile == 0x250 or tile == 0x28e or tile == 0x290
+		or tile == 0x344 or tile == 0x346 or tile == 0x348 or tile == 0x34a
+		or tile == 0x384 or tile == 0x386 or tile == 0x388 or tile == 0x38a
+		or tile == 0x3c6 or tile == 0x3c8 or tile == 0x3ca
+		then
+			return 0xffffffff
+		end
+	end
+	return block
+end
+Stage.getBlockType = |:, x, y, z| do
+	local block = self:getBlock(x, y, z)
+	if block & 0x3ffffff == 0x84e or block & 0x3ffffff == 0x3c4e then
+		return blockTypes.treeTop
+	end
+	return blockTypes[block] or blockTypes.wall
+end
+local defaultPlane = {n=vec3(0,0,-1), negDist=-.5}
+local defaultPlanes = table{defaultPlane}:rep(4)
+Stage.getBlockSurfaceQuadrantPlanes = |:, x, y ,z|do
+	local block = self:getBlock(x, y, z)
+	local blockType = blockTypes[block] or blockTypes.wall
+	if not blockType.solid then
+		return false
+	end
+	local meshIndex = (block >> 10) & 0xffff
+	local rotZ = (block >> 26) & 3
+	local rotY = (block >> 28) & 3
+	local rotX = (block >> 30) & 1
+	local scaleX = (block >> 31) & 1
+	if rotX ~= 0 or rotY ~= 0 then
+		return defaultPlanes, scaleX, rotZ
+	else
+		return voxelPlanes[meshIndex], scaleX, rotZ
+	end
+end
+Stage.getBlockSurfacePlane = |:, x, y, z| do
+	local ps, scaleX, rotZ = self:getBlockSurfaceQuadrantPlanes(x,y,z)
+	if ps == false then return end
+	if ps == nil then
+		ps = defaultPlanes
+	end
+	local ix = math.floor(x)
+	local iy = math.floor(y)
+	local fx = x - (ix + .5)
+	local fy = y - (iy + .5)
+	local p
+	if fy > -fx then
+		if fy < fx then
+			p = ps[1]
+		else
+			p = ps[2]
+		end
+	else
+		if fy > fx then
+			p = ps[3]
+		else
+			p = ps[4]
+		end
+	end
+	if p == false then return end
+	local nx, ny, nz = p.n:unpack()
+	if scaleX == 1 then nx = -nx end
+	for i=0,rotZ-1 do
+		nx, ny = -ny, nx
+	end
+	return nx, ny, nz, p.negDist
+end
+Stage.canStand=|:, x,y,z| do
+	if x < 0 or x >= self.size.x
+	or y < 0 or y >= self.size.y
+	then
+		return z == -1
+	end
+	if z >= self.size.x then return end
+	local blockType = self:getBlockType(x,y,z)
+	if not blockType then return end
+	if not blockType.solid then return end
+	if blockType.cantStand then return end
+	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
+	if not a then return end
+	local blockAbove = self:getBlockType(x, y, z+1)
+	if blockAbove and blockAbove.solid then return false end
+	return true
+end
+
+Stage._2Dto3D_xy = |:, x, y, z|do
+	if self._2Dto3D_regions then
+		for _,region in ipairs(self._2Dto3D_regions) do
+			if x >= region[1] and x < region[1] + region[5]
+			and y >= region[2] and y < region[2] + region[6]
+			then
+				return
+					x - region[1] + region[3],
+					y - region[2] + region[4],
+					z + region[7]
+			end
+		end
+	end
+	return x, y, z
+end
+Stage._2Dto3D_z = |:, x, y, z3d, z2d|do
+	z2d = z2d or z3d
+	if x >= 0 and x < self.size.x
+	and y >= 0 and y < self.size.y then
+		for z=z3d,self.size.z-1 do
+			if self:canStand(x,y,z) then
+				if z2d == -1 then
+					return x, y, z
+				else
+					return x, y, z + 1.001
+				end
+			end
+		end
+	end
+	return x, y, z3d
+end
+Stage._2Dto3D = |:, x, y, z| do
+	local x2d, y2d, z2d = self:_2Dto3D_xy(x, y, z)
+	return self:_2Dto3D_z(x2d, y2d, z2d, z)
+end
+--]]
+
 
 --[=[
 -- then add numo9s location to the requires...
@@ -160,29 +332,32 @@ local buildLevel=|args|do
 	local layerSizes = mapInfo.layerSizes
 	local mapWidth, mapHeight = layerSizes[1].x, layerSizes[1].y
 
+	local worldObj = {}
+
 	-- this is the name to be used for stageIndexForName, voxelmapIndexForName, sheetBlobIndexForName, paletteBlobIndexForName, etc
 	local nameIndex = mapInfo.map.name.i
-	local originalName = nameIndex >= 0 and nameIndex < #game.mapNames and tostring(game.mapNames[nameIndex]) or nil
-	if originalName == '' then originalName = nil end
-	local ident = table{tostring(mapIndex), originalName}:concat' - '
+	worldObj.originalName = nameIndex >= 0
+		and nameIndex < #game.mapNames
+		and tostring(game.mapNames[nameIndex])
+		or nil
+	if worldObj.originalName == '' then worldObj.originalName = nil end
 
-	-- game args:
-	f:write('\t', '-- map ', ident, '\n')
-	f:write('\t', '{\n')
-	f:write('\t\t', 'class = "World",\n')
-	local name = voxinfo?.name
-		or 'generated maps #'..mapIndex..(voxinfo and ' - voxelmap version' or '')
-	f:write('\t\t', 'name = ', tolua(name), ',\n')
-	if originalName then
-		f:write('\t\t', 'originalName = '..tolua(originalName)..',\n')
-	end
-	f:write('\t\t', 'originalIndex = '..mapIndex..',\n')
+	worldObj.class = 'World'
+	-- TODO worldObj is basically voxinfo now
+	-- if we also run _xformObject on worldObj then voxinfo can be 'voxXform' or something that transforms the Stage (args) and its ent args
+	worldObj.name = voxinfo?.name
+		or 'generated maps #'..mapIndex..(
+			voxinfo and ' - voxelmap version' or ''
+		)
+	worldObj.originalIndex = mapIndex
+	worldObj.size = {mapWidth, mapHeight}
+
 	--[[ for use with autogen voxelmap (scripts/build-prelim-voxelmaps.rua)
-	f:write('\t\t', 'voxelmap = "generated maps #'..mapIndex..'",\n')
+	worldObj.voxelmap = "generated maps #'..mapIndex
 	-- TODO based on tiles
-	f:write('\t\t', 'sheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"],\n')
+	worldObj.sheet = sheetBlobIndexForName!["generated maps #'..mapIndex..'"]
 	--]]
-	f:write('\t\t', 'size = {'..mapWidth..', '..mapHeight..'},\n')
+
 	--[[
 exit border will turn into parent map
 	exitBorderDestStageIndex = "Narshe",
@@ -221,27 +396,35 @@ these are all outside vs inside flags:
 		'showTimer',
 	} do
 		if 0 ~= mapInfo.map[field] then
-			f:write('\t\t', field..' = true,\n')
+			worldObj[field] = true
 		end
 	end
 	if mapInfo.map.enableBattles ~= 0 then
 		-- lookup into map's 4 formation options
-		f:write('\t\t', 'randomBattleIndex = '..game.mapRandomBattleOptions[mapIndex]..',\n')
+		worldObj.randomBattleIndex = game.mapRandomBattleOptions[mapIndex]
 	elseif mapIndex == 0 or mapIndex == 1 then
-		f:write('\t\t', 'worldRandomBattles = true,\n')
+		worldObj.worldRandomBattles = true
 	end
 
-	local _2Dto3D_regions
-	if voxinfo then
-		-- [[ write these last
-		_2Dto3D_regions = voxinfo._2Dto3D_regions
-		voxinfo._2Dto3D_regions = nil
-		--]]
-		--[[ or if it must be done manually ... just prep each voxel stage with a single region
-		_2Dto3D_regions = table{{0,0,0,0}}
-		voxinfo._2Dto3D_regions = nil
-		--]]
+	-- populate defaults before using it in Stage's 2D/3D remapping
+	for _,region in ipairs(voxinfo?._2Dto3D_regions or {}) do
+		region[5] ??= mapWidth
+		region[6] ??= mapHeight
+
+		-- default to voxelmap size z, and then in 2Dto3D remapping track down to 0 for first canStand position
+		--region[7] ??= vsz-1
+		-- nah default to z=0 and trace up
+		region[7] ??= 0
 	end
+
+	-- use this for obj prop xform only, dont' save it
+	local _xformObject
+	if voxinfo then
+		-- if we are in 3d mode then at least use the default-transform
+		_xformObject = voxinfo._xformObject or defaultXFormObject
+	end
+	-- if we don't have voxinfo, i.e. we are in 2D mode, then don't transform anything
+	voxinfo?._xformObject = nil
 
 	local vanillaPalette
 	local vanillaPaletteOffset = 0
@@ -261,24 +444,35 @@ these are all outside vs inside flags:
 	if not voxinfo then
 		-- this is only used by loadStage()
 		-- I could/should use the spawnobj's .class property instead?  `class='stage'` vs `class='ff6.autogen-stage'`
-		f:write('\t\t', 'makeAutogenTilemaps = true,\n')
-
-		f:write('\t\t', 'drawBackground = "drawBackground_black",\n')
-		f:write('\t\t', 'palette = '..vanillaPalette..',\n')
-		f:write('\t\t', 'paletteOffset = '..vanillaPaletteOffset..',\n')
+		worldObj.makeAutogenTilemaps = true
+		worldObj.drawBackground = "drawBackground_black"
+		worldObj.palette = vanillaPalette
+		worldObj.paletteOffset = vanillaPaletteOffset
 	else
 		voxinfo.autogenPalette = vanillaPalette
 		voxinfo.autogenPaletteOffset = vanillaPaletteOffset
 		voxinfo.autogenSize = {mapWidth, mapHeight}
 		for _,k in ipairs(table.keys(voxinfo):sort()) do
-			if k ~= 'name'
-			and k ~= 'originalIndex'
+			if k ~= 'name'				-- already printed above
+			and k ~= 'originalIndex'	-- already printed above
 			then
-				f:write('\t\t', k, ' = ', tolua(voxinfo[k]):gsub('\n', '\n\t\t'), ',\n')
+				worldObj[k] = voxinfo[k]
 			end
 		end
 	end
-	f:write('\t', '},\n')
+
+	_xformObject?(voxinfo, worldObj)
+
+	-- ok now that we've build the Stage from the worldObj, remove _2Dto3D_regions
+	-- reassign worldObj._2Dto3D_regions
+	local _2Dto3D_regions = worldObj._2Dto3D_regions
+	worldObj._2Dto3D_regions = nil	-- don't serialize in World, instead serialize in separate individual objects (for editor's sake)
+
+	f:write('\t', '-- map ',
+		table{tostring(mapIndex), worldObj.originalName}:concat' - ',
+		'\n')
+	f:write('\t', tolua(worldObj):gsub('\n', '\n\t'), ',\n')
+
 	--[[ game args:
 	f:write('\t', 'onload = |stage|do\n')
 	f:write('\t\t', 'local npcs = table()\n')	-- keep track of npcs for the generated script's object commands
@@ -292,6 +486,11 @@ these are all outside vs inside flags:
 		local npcIndex = npcIndexPlus1 - 1
 		local x = n.x
 		local y = mapHeight-1 - n.y
+		local dst = {
+			class = 'NPC',
+			pos = {n.x + .5, mapHeight - 1 - n.y + .5},
+		}
+		_xformObject?(voxinfo, dst, npcIndex)
 
 		local vehicle = n.vehicle_or_animSpeed
 		local specialNPC = n.showRider_or_specialGraphics
@@ -301,8 +500,8 @@ these are all outside vs inside flags:
 		f:write('\t-- maps['..mapIndex..'].npcs['..npcIndex..'] = '..n, '\n')
 		f:write('\t', '{\n')
 		--f:write('\t', 'npcs['..npcIndexPlus1..'] = Entity{\n')
-		f:write('\t\t', 'class = "NPC",\n')
-		f:write('\t\t', 'pos = {'..(x+.5)..', '..(y+.5)..'},\n')
+		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
+		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
 
 		f:write('\t\t', 'animIndex = '..(1+n.graphics)..',\n')
 
@@ -388,14 +587,17 @@ these are all outside vs inside flags:
 
 	for treasureIndexPlus1,t in ipairs(mapInfo.treasures) do
 		local treasureIndex = treasureIndexPlus1-1
-		local x = t.pos.x
-		local y = mapHeight-1 - t.pos.y
+		local dst = {
+			class = 'Treasure',
+			pos = {t.pos.x + .5, mapHeight - 1 - t.pos.y + .5},
+		}
+		_xformObject?(voxinfo, dst, treasureIndex)
 		f:write('\n')
 		f:write('\t', '-- maps['..mapIndex..'].treasures['..treasureIndex..'] = '..t, '\n')
 		f:write('\t', '{\n')
 		--f:write('\t', 'treasures:insert(Treasure{\n')
-		f:write('\t\t', 'class = "Treasure",\n')
-		f:write('\t\t', 'pos = {'..(x+.5)..', '..(y+.5)..'},\n')
+		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
+		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
 		f:write('\t\t', "treasureFlagIndex = "..t.flag..",\n")
 		if t.type == 0 then
 			f:write('\t\t', 'treasureEmpty = true,\n')
@@ -418,15 +620,19 @@ these are all outside vs inside flags:
 
 	for touchTriggerIndexPlus1,t in ipairs(mapInfo.touchTriggers) do
 		local touchTriggerIndex = touchTriggerIndexPlus1-1
-		local x = t.pos.x
-		local y = mapHeight-1 - t.pos.y
+		local dst = {
+			class = 'TouchTrigger',
+			pos = {t.pos.x, mapHeight - 1 - t.pos.y},
+			size = {1, 1, 1},
+		}
+		_xformObject?(voxinfo, dst, touchTriggerIndex)
 		f:write('\n')
 		f:write('\t', '-- maps['..mapIndex..'].touchTriggers['..touchTriggerIndex..'] = '..t, '\n')
 		f:write('\t', '{\n')
 		--f:write('\t', 'doors:insert(TouchTrigger{\n')
-		f:write('\t\t', 'class = "TouchTrigger",\n')
-		f:write('\t\t', 'pos = {'..x..', '..y..'},\n')
-		f:write('\t\t', 'size = {1, 1, 1},\n')
+		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
+		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
+		f:write('\t\t', 'size = '..tolua(dst.size)..',\n')
 		--f:write('\t\t', 'onPlayerTouch = |...| mapTouch("map'..mapIndex..'_touch'..touchTriggerIndex..'", ...),\n')
 		--f:write('\t\t', "touchID = 'map", tostring(mapIndex), '_touch', tostring(touchTriggerIndex), "',\n")
 		f:write('\t\t', 'touchIndex = ', tostring(touchTriggerIndex), ',\n')
@@ -435,16 +641,20 @@ these are all outside vs inside flags:
 
 	for doorIndexPlus1,d in ipairs(mapInfo.doors) do
 		local doorIndex = doorIndexPlus1-1
-		local x = d.pos.x
-		local y = mapHeight-1 - d.pos.y
+		local dst = {
+			class = 'Door',
+			pos = {d.pos.x, mapHeight-1 - d.pos.y},
+			size = {1, 1, 1},
+		}
+		_xformObject?(voxinfo, dst, doorIndex)
 
 		f:write('\n')
 		f:write('\t', '-- maps['..mapIndex..'].doors['..doorIndex..'] = '..d, '\n')
 		f:write('\t', '{\n')
 		--f:write('\t', 'doors:insert(TouchTrigger{\n')
-		f:write('\t\t', 'class = "Door",\n')
-		f:write('\t\t', 'pos = {'..x..', '..y..'},\n')
-		f:write('\t\t', 'size = {1, 1, 1},\n')
+		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
+		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
+		f:write('\t\t', 'size = '..tolua(dst.size)..',\n')
 		f:write('\t\t', 'doorInfo = {\n')
 		--f:write('\t\t', 'onPlayerTouch = entranceSetMap{\n')
 		f:write('\t\t\t', 'mapIndex = '..d.mapIndex..',\n')
@@ -469,23 +679,26 @@ these are all outside vs inside flags:
 
 	for doorIndexPlus1,d in ipairs(mapInfo.bigDoors) do
 		local doorIndex = doorIndexPlus1-1
-		local x = d.pos.x
-		local y = mapHeight-1 - d.pos.y
-
-		local sizeX, sizeY = 1, 1
+		local dst = {
+			class = 'Door',
+			pos = {d.pos.x, mapHeight-1 - d.pos.y},
+			size = {1,1,1},
+		}
 		if d.vertical == 0 then
-			sizeX = sizeX + d.length
+			dst.size[1] += d.length
 		else
-			sizeY = sizeY + d.length
-			y -= d.length
+			dst.size[2] += d.length
+			dst.pos[2] -= d.length
 		end
+		_xformObject?(voxinfo, dst, doorIndex, true)
+
 		f:write('\n')
 		f:write('\t', '-- maps['..mapIndex..'].bigdoors['..doorIndex..'] = '..d, '\n')
 		f:write('\t', '{\n')
 		--f:write('\t', 'doors:insert(TouchTrigger{\n')
-		f:write('\t\t', 'class = "Door",\n')
-		f:write('\t\t', 'pos = {'..x..', '..y..'},\n')
-		f:write('\t\t', 'size = {'..sizeX..', '..sizeY..', 1},\n')
+		f:write('\t\t', 'class = '..tolua(dst.class)..',\n')
+		f:write('\t\t', 'pos = '..tolua(dst.pos)..',\n')
+		f:write('\t\t', 'size = '..tolua(dst.size)..',\n')
 		f:write('\t\t', 'doorInfo = {\n')
 		--f:write('\t\t', 'onPlayerTouch = entranceSetMap{\n')
 		f:write('\t\t\t', 'mapIndex = '..d.mapIndex..',\n')
@@ -508,28 +721,12 @@ these are all outside vs inside flags:
 		f:write('\t', '},\n')
 	end
 
+	-- now for the sake of editor manipulation,
+	-- insert a dummy tilemap object for each 2D-3D region
+	-- (and eventually phase out the _2Dto3D_regions key and instead use these)
 	if _2Dto3D_regions then
 		assert(voxinfo)
-		--[[
-		local vf = assert(io.open('../voxelmap'..voxinfo.voxelmap..'.vox', 'rb'))
-		local voxsizestr = vf:read(12)
-		local voxsizeptr = ffi.cast('int*', voxsizestr)
-		local vsx, vsy, vsz = voxsizeptr[0], voxsizeptr[1], voxsizeptr[2]
-		vf:close()
-		--]]
-
-		-- now for the sake of editor manipulation,
-		-- insert a dummy tilemap object for each 2D-3D region
-		-- (and eventually phase out the _2Dto3D_regions key and instead use these)
 		for _,region in ipairs(_2Dto3D_regions) do
-			region[5] ??= mapWidth
-			region[6] ??= mapHeight
-
-			-- default to voxelmap size z, and then in 2Dto3D remapping track down to 0 for first canStand position
-			--region[7] ??= vsz-1
-			-- nah default to z=0 and trace up
-			region[7] ??= 0
-
 			local tx, ty, x, y, tw, th, z = table.unpack(region)
 			y += th
 
@@ -566,6 +763,82 @@ end
 -- ================================================
 
 
+defaultXFormObject = |voxinfo, obj, index, bigdoor|do
+	-- default...
+	-- 1) cache the class=='World' voxelmap Stage in voxinfo.stage or somewhere
+	--    (this will be done after voxinfo args are copied into worldObj args so dont worry about the stage getting serialized)
+	if obj.class == 'World' then
+		assert.index(obj, '_2Dto3D_regions')
+		voxinfo.stage = Stage(obj)
+
+	-- 2) do the pos & size remapping on all other args via the Stage's _2Dto3D function
+	--   this will also use the Stage's canStadn and size, hence hwy we need to load it.
+	elseif obj.class == 'NPC'
+	or obj.class == 'Treasure'
+	then
+local oldpos = obj.pos
+		obj.pos = {voxinfo!.stage:_2Dto3D(
+			math.floor(obj.pos[1]),
+			math.floor(obj.pos[2]),
+			math.floor(obj.pos[3] or 0)
+		)}
+print('map='..voxinfo.stage.voxelmap..' index='..index..' class='..obj.class
+	..' from='..tolua(oldpos)..' to='..tolua(obj.pos))
+	elseif obj.class == 'TouchTrigger'
+	or obj.class == 'Door'
+	then
+local oldpos = obj.pos
+local oldsize = obj.size
+		-- used by class=TouchTrigger and class=Door (both use entity.touchtrigger)
+		local pos2Df = vec3(obj.pos[1], obj.pos[2], obj.pos[3] or 0)
+		local pos2D = pos2Df:clone():floor()
+		--local fpart = pos2Df - pos2D
+		local pos3D = vec3(voxinfo!.stage:_2Dto3D(pos2D:unpack()))
+		if obj.size then
+			-- TODO if there's piecewise mappings then size won't transform very well...
+			local size2D = vec3(obj.size[1], obj.size[2], obj.size[3] or 1)
+			local posmax2D = pos2D + size2D - 1
+			local posmax3D = vec3(voxinfo!.stage:_2Dto3D(posmax2D.x, posmax2D.y, math.max(0, posmax2D.z)))
+			local posL = vec3(
+				math.min(pos3D.x, posmax3D.x),
+				math.min(pos3D.y, posmax3D.y),
+				math.min(pos3D.z, posmax3D.z))
+			local posR = vec3(
+				math.max(pos3D.x, posmax3D.x),
+				math.max(pos3D.y, posmax3D.y),
+				math.max(pos3D.z, posmax3D.z))
+			obj.size = {(posR - posL + 1):unpack()}
+			obj.pos = {posL:unpack()}
+		else
+			obj.pos = {pos3D:unpack()}
+		end
+		-- ... and let the vanilla loader do the bbox centering etc
+
+print('map='..voxinfo.stage.voxelmap..' index='..index..' class='..obj.class
+	..' frompos='..tolua(oldpos)..' fromsize='..tolua(oldsize)
+	..' topos='..tolua(obj.pos)..' tosize='..tolua(obj.size))
+	end
+	-- then later specific voxinfo's can override positions and sizes as they see fit
+	-- and now we don't need to do this transforming upon voxelmap load
+end
+
+
+--[[
+args:
+	_2d={x,y}	= lower-left corner in 2d (y-flipped) coordinates
+	_3d={x,y,z}	= lower-left corner in 3d coordinates
+	size={x,y}	= size
+--]]
+local Region = |args|{
+	args._3d[1],
+	args._3d[2],
+	args._2d[1],
+	args._2d[2],
+	args.size?[1],
+	args.size?[2],
+	args._3d[3],
+}
+
 local setIsDay = |isDay||stageArg|do
 	if isDay then
 		stageArg.drawBackground ??= 'drawBackground_sky'
@@ -589,7 +862,7 @@ voxinfos:insert({
 	palette = paletteBlobIndexForName!['generated world'],
 	paletteOffset = 0,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
-	_2Dto3D_regions = {{0,0,0,0,256,256}},
+	_2Dto3D_regions = {Region{_2d={0,0},_3d={0,0,0}}},
 } -> setIsDay(true))
 
 --  Narshe Intro Cliff
@@ -604,11 +877,7 @@ voxinfos:insert({
 	-- hmmm how to always map directly down to surface of voxelmap?
 	-- orig (11,10) -> yflip (11,21) -> 3d (4,12,8)
 	-- orig (11,21) -> yflip (11,10) -> 3d (4,1,7)
-	_2Dto3D_regions = {{
-		0,0,		-- 2d x y
-		-6,-9,		-- 3d x y
-		nil,nil,	-- w h
-	}},
+	_2Dto3D_regions = {Region{_2d={-6,-9}, _3d={0,0,0}}},
 } -> setIsDay(false))
 
 -- Narshe
@@ -951,11 +1220,11 @@ voxinfos:insert({
 	_2Dto3D_regions = {
 		-- pissbucket: (106, 47) -> y-flipped (106, 16) -> 3d (23, 9)
 		-- TODO the entrance is left one, but the exit to room #1 and pisspot are aligned
-		{104,0, 21,-16+9, 128-104,64},
+		{104,0, 21,-16+9, 128-104,22},
 		-- next room's tile in front of door: (99, 16) -> 3d (15, 16)
-		{96,0, 12,-16+9, 8,64},
+		{96,0, 12,-16+9, 8,22},
 		-- next room's tile in front of door: (93, 16) -> 3d (5, 16)
-		{91,0, 3,-16+9, 5,64},
+		{91,0, 3,-16+9, 5,22},
 	},
 } -> setIsDay(false))
 
@@ -1167,16 +1436,42 @@ voxinfos:insert({
 	paletteOffset = 0,
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	name = "Figaro Castle - voxelmap version",
+	_xformObject = |voxinfo, obj, index, bigdoor|do
+		defaultXFormObject(voxinfo, obj, index, bigdoor)
+		-- using regions to remap bigdoors is not going so smooth so here we are
+		-- TODO this will still go through the remapper *unless* ...
+		-- *) we duplicate the remapping code in here as well (or just include it here)
+		-- *) and we remap all objects
+		-- *) and then last we run this function on them
+		if obj.class == 'Door' and bigdoor then	-- bigdoor is a separate arg because doors and bigdoors use the same classname
+			local z = 18				-- or whatever the sand floor level is
+			local vsx, vsy = 80, 102	-- or whatever the voxelmap xy size is
+			if index == 0 then
+				obj.pos = {0,0,z}
+				obj.size = {vsx,1,1}
+			elseif index == 1 then
+				obj.pos = {vsx-1,0,z}
+				obj.size = {1,vsy,1}
+			elseif index == 2 then
+				obj.pos = {0,vsy-1,z}
+				obj.size = {vsx,1,1}
+			elseif index == 3 then
+				obj.pos = {0,0,z}
+				obj.size = {1,vsy,1}
+			end
+		end
+	end,
 	_2Dto3D_regions = {
 		-- first off remap specifically the bigdoors bounding the map, to make sure they don't transform weird.  lucky nothing else is on their tiles.  oh wait, a bunch of npcs in the upper-left corner are ...
 		-- but even these regions overlap at the doors' origins ... will that screw things up?  I might have to just manually specify which door goes where soon...
 		-- also ... the sizes don't span the whole of the voxelmap stage ...
 		-- either (a) split each edge-rect into two pieces and remap mins/maxs to recalc sizes (already doing?) to allow boxes to resize
-		-- or (b) just manually override these objects
-		{0,16, 0,0, 1,48, 17-1},
-		{54,16, 79,0, 1,48, 17-1},
-		{0,20, 0,0, 64,1, 17-1},
-		{0,63, 0,101, 64,1, 17-1},
+		--{0,16, 0,0, 1,48, 17-1},
+		--{54,16, 79,0, 1,48, 17-1},
+		--{0,20, 0,0, 64,1, 17-1},
+		--{0,63, 0,101, 64,1, 17-1},
+		-- or it looks like thhis doesnt cleanly transform all of them
+		-- so just manually override these objects
 
 		-- front door area, first step is 2d y-flipped (28, 22) -> 3d (39, 17, 18)
 		{25,20, 25-28+39, 20-22+17, 7,7, 18-1},

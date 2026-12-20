@@ -316,58 +316,6 @@ return |stageArgs, Stages|do
 					return AutogenStage.getTileProps(self, layer, x, y)
 				end
 
-
-				-- and now that we have our 2D-3D mappings,
-				-- redo our spawnObjs to be compatible with the 3D stage
-				-- gotta do this after stage is ctor'd so we can use its _2Dto3D method
-				-- BUT onload is called multiple times!
-				-- SO only do this the first time!
-				-- (i can do this before stage ctor if I just move the 2Dto3D functions into this func, but they are also needed in the event-env and gamestate
-				if not has2Dto3DdTheSpawnObjs then
-					has2Dto3DdTheSpawnObjs = true
-					for i=1,#spawnObjs do
-						local so = table.union({}, spawnObjs[i])
-						spawnObjs[i] = so
-						if so.class == 'NPC'
-						or so.class == 'Treasure'
-						then
-							so.pos = {stage:_2Dto3D(
-								math.floor(so.pos[1]),
-								math.floor(so.pos[2]),
-								math.floor(so.pos[3] or 0)
-							)}
-							-- then leave the default onload to offset by z-1 and wrap in vec3
-						elseif so.class == 'TouchTrigger'
-						or so.class == 'Door'
-						then
-							-- used by class=TouchTrigger and class=Door (both use entity.touchtrigger)
-							local pos2Df = vec3(so.pos[1], so.pos[2], so.pos[3] or 0)
-							local pos2D = pos2Df:clone():floor()
-							--local fpart = pos2Df - pos2D
-							local pos3D = vec3(stage:_2Dto3D(pos2D:unpack()))
-							if so.size then
-								-- TODO if there's piecewise mappings then size won't transform very well...
-								local size2D = vec3(so.size[1], so.size[2], so.size[3] or 1)
-								local posmax2D = pos2D + size2D - 1
-								local posmax3D = vec3(stage:_2Dto3D(posmax2D.x, posmax2D.y, math.max(0, posmax2D.z)))
-								local posL = vec3(
-									math.min(pos3D.x, posmax3D.x),
-									math.min(pos3D.y, posmax3D.y),
-									math.min(pos3D.z, posmax3D.z))
-								local posR = vec3(
-									math.max(pos3D.x, posmax3D.x),
-									math.max(pos3D.y, posmax3D.y),
-									math.max(pos3D.z, posmax3D.z))
-								so.size = {(posR - posL + 1):unpack()}
-								so.pos = {posL:unpack()}
-							else
-								so.pos = {pos3D:unpack()}
-							end
-							-- ... and let the vanilla loader do the bbox centering etc
-						end
-					end
-				end
-
 				oldOnLoad(stage, reload, spawnObjs)
 			end
 
