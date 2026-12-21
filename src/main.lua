@@ -428,6 +428,7 @@ numo9_editorDrawObject = |o,os|do
 			matpush()
 			mattrans(0, sizeY, 0)
 			matscale(1/16, -1/16, 1/16)
+			local paletteOffset = o.paletteOffset or 0
 			poke(ramaddr'paletteBlobIndex', o.palette or 0)
 			local mapIndex = o!.originalIndex
 			local aux = require 'ff6.autogen-stage-aux'![mapIndex+1]
@@ -443,7 +444,7 @@ numo9_editorDrawObject = |o,os|do
 							layerInfo.tilemapOfsY,		-- tileY
 							sizeX, sizeY,				-- tilesWide, tilesHigh
 							0, 0,						-- screenX, screenY
-							0,							-- tilemapIndexOffset ... use (paletteOffset & 0xe0) << 5 ?
+							(paletteOffset & 0xe0) << 5,-- tilemapIndexOffset
 							true,						-- draw16x16Sprites
 							sheetIndex,					-- sheetIndex
 							layerInfo.tilemap			-- tilemapIndex

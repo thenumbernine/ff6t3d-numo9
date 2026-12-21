@@ -470,7 +470,6 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 				local layoutptr = ffi.cast('uint8_t*', layoutData)
 				local layerSize = mapInfo.layerSizes[layerIndex]
 
-				--local hist ={}
 				for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
 					for x=0,tonumber(size.x)-1 do
 						-- offset in the renderer
@@ -482,24 +481,54 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 						local dstY = y + tilemapOfs.y
 						local ptr = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (dstX + dstY * tilemapImg.width))
 						ptr[0] = tile44to55(tile16x16Index)
-
-						--[=[ histogram of tiles used per map?
-						hist[ptr[0]] ??= 0
-						hist[ptr[0]] += 1
-						--]=]
-						-- but really I want to know how many unique 16x16's of splatted layer1,2,3 (invariant to square-isomorphisms) are be used
-						-- this becomes tricky when you also consider that script can replace tiles in specific layers ... and when it does, a new splat has to be considered. (i.e. removing bars from Tritoch cave, still needs to re-render to consider the gruond tiles)
-						-- so I guess this should be histogram'ing layer {1,2,3} tile values
-						-- ... also note that maps = multiple rooms
-						-- and that a room's traversability is much smaller than a map
-						-- i.e. 'Entrance to South Figaro Cave' #71 uses a 64x64 tile-layout, but only ever shows less than 16x16 of it
-						-- and on that example, outside the visible bounds of the map/room are animated tiles displaying garbage, so those are eating up counted unique tiles unnecessarily.
-						-- and that map specifically, the width is 23 (good), but the height is 56 meanwhile only 12-16 possible height is ever viewable.
-						-- triple bad luck, the oob-animated-tiles, in their matching tile-layout where these regions are used (mt kolts map 95), the tiles that are animated in #71 are *NOT* animated in #95, so the false-animation is just wasting tiles.
-						-- (I think #71's clipped-height is so tall, 56, because the map structure only has clipped-map-sizes, not clipped-map-offsets... so there's no way of telling the engine that only region [0,41]->[23,56] is used, just that [0,0]->[23,56] is used.)
 					end
 				end
---print('map='..mapIndex..' layoutKey='..layoutKey..' #hist='..#table.keys(hist))	--..' hist='..tolua(hist, {indent=false}))
+
+				--[[
+				histogram of tiles used per map?
+				but really I want to know how many unique 16x16's of splatted layer1,2,3 (invariant to square-isomorphisms) are be used
+				this becomes tricky when you also consider that script can replace tiles in specific layers ... and when it does, a new splat has to be considered. (i.e. removing bars from Tritoch cave, still needs to re-render to consider the gruond tiles)
+				so I guess this should be histogram'ing layer {1,2,3} tile values
+				... also note that maps = multiple rooms
+				and that a room's traversability is much smaller than a map
+				i.e. 'Entrance to South Figaro Cave' #71 uses a 64x64 tile-layout, but only ever shows less than 16x16 of it
+				and on that example, outside the visible bounds of the map/room are animated tiles displaying garbage, so those are eating up counted unique tiles unnecessarily.
+				and that map specifically, the width is 23 (good), but the height is 56 meanwhile only 12-16 possible height is ever viewable.
+				triple bad luck, the oob-animated-tiles, in their matching tile-layout where these regions are used (mt kolts map 95), the tiles that are animated in #71 are *NOT* animated in #95, so the false-animation is just wasting tiles.
+				(I think #71's clipped-height is so tall, 56, because the map structure only has clipped-map-sizes, not clipped-map-offsets... so there's no way of telling the engine that only region [0,41]->[23,56] is used, just that [0,0]->[23,56] is used.)
+
+				so to consider:
+				- occlude opaque tiles when counting.  if it's not opaque then enum layers separately. in fact, if any are opaque, only then is when you need to separate z-layers. otherwise no.
+				- do we want to bother with z-level? at the moment I'm not, since this is a 3D game not a 2D game
+				- offset layers by their positions
+				- - then composite, then calc unique tiles?
+				- and if any kind of scrolling goes on, you have to enum each tile separately
+				- animated tiles too.
+				--]]
+				--[=[
+				local hist = {}
+				-- TODO custom size per map, since lots could be trimmed further
+				local tminx = 0
+				local tminy = 0
+				local tmaxx = math.max(size.x, map.size.x)
+				local tmaxy = math.max(size.y, map.size.y)
+				local predefBounds = ({
+					[71] = {0,41, 23,56},
+				})[mapIndex]
+				if predefBounds then
+					tminx, tminy, tmaxx, tmaxy = table.unpack(predefBounds)
+				end
+				for y=tminy,tmaxy-1 do
+					for x=tminx,tmaxx-1 do
+						local dstX = x + tilemapOfs.x
+						local dstY = y + tilemapOfs.y
+						local tile55 = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (dstX + dstY * tilemapImg.width))[0]
+						hist[tile55] ??= 0
+						hist[tile55] += 1
+					end
+				end
+				print('map='..mapIndex..' layoutKey='..layoutKey..' #hist='..#table.keys(hist))	--..' hist='..tolua(hist, {indent=false}))
+				--]=]
 
 				-- what about event-script tile setting?
 				-- should I set position here or in renderer?
