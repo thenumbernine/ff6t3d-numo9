@@ -49,30 +49,16 @@ local voxelmapIndexForName = blobs!.voxelmapIndexForName
 local sheetBlobIndexForName = blobs!.sheetBlobIndexForName
 local paletteBlobIndexForName = blobs!.paletteBlobIndexForName
 
--- hmm TODO for this to work it will need the full numo9 api ...
--- like vget, vget, blob stuff, etc...
--- so here I go at implementing what I need to get numo9 files to work:
--- (tempted to add a new numo9 file for 'setup env' ... or just load numo9 itself here and just use its env to load code...)
--- ... but it is getting a bit unruly, like i have to provide lots up front to load Stage ...
--- so here's a stripped-down version
--- if you really want then TODO create a superclass of Stage that is Stage-without-FF6-stuff and require it here as well, such that it skips the numo9 api or something
--- [[
+-- [[ make a Stage but without relying on numo9 api
 local vector = require 'stl.vector-lua'
-local voxelPlanes = require 'voxelplanes'
-local Stage = class()
-Stage.init=|:,args|do
-	self.voxelmap = args.voxelmap
-	self._2Dto3D_regions = args._2Dto3D_regions
+local Stage = require 'stage-abs':subclass()
+Stage.initData=|:,args|do
+	Stage.super.initData(self, args)
 	local data = assert(path('../voxelmap'..(self.voxelmap == 0 and '' or self.voxelmap)..'.vox'):read())
 	self.datav = vector('uint32_t', math.ceil(#data/4))
 	ffi.copy(self.datav.v, data, #data)
 	self.size = vec3(self.datav.v[0], self.datav.v[1], self.datav.v[2]):map(|x|tonumber(x))
 end
-local blockTypes = {
-	[0xffffffff] = {empty = true},
-	wall = {solid = true},
-	treeTop = {solid = true, cantStand = true},
-}
 Stage.vget = |:,x,y,z|do
 	x,y,z = math.floor(x),math.floor(y),math.floor(z)
 	if x < 0 or x >= self.size.x
@@ -80,139 +66,6 @@ Stage.vget = |:,x,y,z|do
 	or z < 0 or z >= self.size.z
 	then return 0xffffffff end
 	return self.datav.v[3 + x + self.size.x * (y + self.size.y * z)]
-end
-Stage.getBlock = |:, x, y, z| do
-	local block = z < 0 and 0 or self:vget(x, y, z)
-	if self.voxelmap == voxelmapIndexForName!["World of Balance FlatWorld"] then
-		local tile = block & 0x3ff
-		if tile == 0xda or tile == 0xdc or tile == 0xde or tile == 0x11a
-		or tile == 0x11c or tile == 0x11e or tile == 0x15a or tile == 0x15c or tile == 0x15e
-		or tile == 0xd2 or tile == 0xd4 or tile == 0xd6 or tile == 0xd8
-		or tile == 0x112 or tile == 0x114 or tile == 0x116 or tile == 0x118
-		or tile == 0x156 or tile == 0x158 or tile == 0x102 or tile == 0x106
-		or tile == 0xca or tile == 0xcc or tile == 0x10c or tile == 0x10a
-		or tile == 0xce or tile == 0xd0 or tile == 0x10e or tile == 0x110
-		or tile == 0x144 or tile == 0x146 or tile == 0x184 or tile == 0x186
-		or tile == 0x24e or tile == 0x250 or tile == 0x28e or tile == 0x290
-		or tile == 0x344 or tile == 0x346 or tile == 0x348 or tile == 0x34a
-		or tile == 0x384 or tile == 0x386 or tile == 0x388 or tile == 0x38a
-		or tile == 0x3c6 or tile == 0x3c8 or tile == 0x3ca
-		then
-			return 0xffffffff
-		end
-	end
-	return block
-end
-Stage.getBlockType = |:, x, y, z| do
-	local block = self:getBlock(x, y, z)
-	if block & 0x3ffffff == 0x84e or block & 0x3ffffff == 0x3c4e then
-		return blockTypes.treeTop
-	end
-	return blockTypes[block] or blockTypes.wall
-end
-local defaultPlane = {n=vec3(0,0,-1), negDist=-.5}
-local defaultPlanes = table{defaultPlane}:rep(4)
-Stage.getBlockSurfaceQuadrantPlanes = |:, x, y ,z|do
-	local block = self:getBlock(x, y, z)
-	local blockType = blockTypes[block] or blockTypes.wall
-	if not blockType.solid then
-		return false
-	end
-	local meshIndex = (block >> 10) & 0xffff
-	local rotZ = (block >> 26) & 3
-	local rotY = (block >> 28) & 3
-	local rotX = (block >> 30) & 1
-	local scaleX = (block >> 31) & 1
-	if rotX ~= 0 or rotY ~= 0 then
-		return defaultPlanes, scaleX, rotZ
-	else
-		return voxelPlanes[meshIndex], scaleX, rotZ
-	end
-end
-Stage.getBlockSurfacePlane = |:, x, y, z| do
-	local ps, scaleX, rotZ = self:getBlockSurfaceQuadrantPlanes(x,y,z)
-	if ps == false then return end
-	if ps == nil then
-		ps = defaultPlanes
-	end
-	local ix = math.floor(x)
-	local iy = math.floor(y)
-	local fx = x - (ix + .5)
-	local fy = y - (iy + .5)
-	local p
-	if fy > -fx then
-		if fy < fx then
-			p = ps[1]
-		else
-			p = ps[2]
-		end
-	else
-		if fy > fx then
-			p = ps[3]
-		else
-			p = ps[4]
-		end
-	end
-	if p == false then return end
-	local nx, ny, nz = p.n:unpack()
-	if scaleX == 1 then nx = -nx end
-	for i=0,rotZ-1 do
-		nx, ny = -ny, nx
-	end
-	return nx, ny, nz, p.negDist
-end
-Stage.canStand=|:, x,y,z| do
-	if x < 0 or x >= self.size.x
-	or y < 0 or y >= self.size.y
-	then
-		return z == -1
-	end
-	if z >= self.size.x then return end
-	local blockType = self:getBlockType(x,y,z)
-	if not blockType then return end
-	if not blockType.solid then return end
-	if blockType.cantStand then return end
-	local a,b,c,d = self:getBlockSurfacePlane(x,y,z)
-	if not a then return end
-	local blockAbove = self:getBlockType(x, y, z+1)
-	if blockAbove and blockAbove.solid then return false end
-	return true
-end
-
-Stage._2Dto3D_xy = |:, x, y, z|do
-	if self._2Dto3D_regions then
-		for _,region in ipairs(self._2Dto3D_regions) do
-			if x >= region[1] and x < region[1] + region[5]
-			and y >= region[2] and y < region[2] + region[6]
-			then
-				return
-					x - region[1] + region[3],
-					y - region[2] + region[4],
-					z + region[7]
-			end
-		end
-	end
-	return x, y, z
-end
-Stage._2Dto3D_z = |:, x, y, z3d, z2d|do
-	z2d = z2d or z3d
-	if x >= 0 and x < self.size.x
-	and y >= 0 and y < self.size.y then
-		for z=z3d,self.size.z-1 do
-			if self:canStand(x,y,z) then
-				if z2d == -1 then
-					return x, y, z
-				else
-					return x, y, z + 1.001
-				end
-			end
-		end
-	end
-	return x, y, z3d
-end
-Stage._2Dto3D = |:, x, y, z| do
-	local x2d, y2d, z2d = self:_2Dto3D_xy(x, y, z)
-	return self:_2Dto3D_z(x2d, y2d, z2d, z)
 end
 --]]
 
