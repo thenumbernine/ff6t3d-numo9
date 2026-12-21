@@ -451,9 +451,9 @@ map.touch[0]=||do
 	playSong(0)
 end
 
-local map195_npc2 = require 'ff6.event.196'.npc![2]
-map.npc[2] = map195_npc2
-map.npc[3] = map195_npc3
+local map195 = require 'ff6.event.195'
+map.npc[2] = map195.npc![2]
+map.npc[3] = map195.npc![3]
 
 map.start = require 'ff6.event.194'!.start
 
