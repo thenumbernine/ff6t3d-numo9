@@ -5,7 +5,6 @@ local matpush = require 'numo9.matstack'.push
 local matpop = require 'numo9.matstack'.pop
 local sheetBlobIndexForName = require 'blobs'.sheetBlobIndexForName
 local paletteBlobIndexForName = require 'blobs'.paletteBlobIndexForName
-local voxelPlanes = require 'voxelplanes'
 local Army = require 'army'
 local Battle = require 'battle'
 local ClientAbs = require 'clientabs'

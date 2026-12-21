@@ -3,6 +3,20 @@
 v1 did a unique tile reduction from 512 to 256 and outputted a 1-voxel-high voxelmap 1:1 with the vanilla ff6 tilemaps.
 v2 here will output two sheets per map, (as the vanilla game uses), and all 5(?) multiple layers, so that voxels <-> tiles are 1:1, and none are removed/replaced.
 ... but it'll take double the required sheets... but maybe that will be less than the 1-unique-per-415-maps?
+
+
+Thoughts on both this and build-autogen-voxelmaps ...
+build-autogen-voxelmaps doesn't work for 2D stages and even for generating good templates for 3D stages because the 2D stages require 5 different sprite-sheets:
+- layer 1 tileset z-lo
+- layer 1 tileset z-hi
+- layer 2 tileset z-lo
+- layer 2 tileset z-hi
+- layer 3 tileset
+... plus animations, means possibly up to 256 x 5 x 4(animation frames) tiles.
+Not all stages use all those tiles, so remapping & compressing sounds like a great idea.
+If you do compress tiles used, keep note that some tiles like doors and treasure-chests have affixed script-dependent values.  But remapping means somewhere the original index is maintained so that should be no problem.
+Another longterm goal of tile-remapping/compression would be to make use of the numo9 glsl animation-maps, so intead of swapping out entire sheets, or of writing to tilemaps every frame, you can just set which animation-map frame is being used.
+
 --]]
 local vec2i = require 'vec-ffi.vec2i'
 local vec3i = require 'vec-ffi.vec3i'
@@ -355,7 +369,7 @@ for mapIndex=0,game.countof(game.maps)-1 do
 				end
 
 				if not tileSheetCacheEntry then
-print('using sheetIndex', sheetIndex, 'in map', mapIndex, 'layer', layerIndex, 'z', zIndex, 'animFrame', animFrameIndex)
+--print('using sheetIndex', sheetIndex, 'in map', mapIndex, 'layer', layerIndex, 'z', zIndex, 'animFrame', animFrameIndex)
 					sheetImg.palette = mapInfo!.palette
 					sheetImg:save(outDir('sheet'..numsuffix(sheetIndex)..'.png'))
 
@@ -445,7 +459,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 			local layoutKey = worldInfo
 				and 'world-'..mapIndex
 				or map['layout'..layerIndex]..'_'..size.x..'_'..size.y
---print(mapIndex, 'layout', layoutKey)
+--print('map', mapIndex, 'layoutKey', layoutKey)
 			local layoutTilemapEntry = mapRegionPerLayout[layoutKey]
 			if not layoutTilemapEntry then
 
@@ -456,6 +470,7 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 				local layoutptr = ffi.cast('uint8_t*', layoutData)
 				local layerSize = mapInfo.layerSizes[layerIndex]
 
+				--local hist ={}
 				for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
 					for x=0,tonumber(size.x)-1 do
 						-- offset in the renderer
@@ -467,8 +482,24 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 						local dstY = y + tilemapOfs.y
 						local ptr = ffi.cast('uint16_t*', tilemapImg.buffer + tilemapImg.channels * (dstX + dstY * tilemapImg.width))
 						ptr[0] = tile44to55(tile16x16Index)
+
+						--[=[ histogram of tiles used per map?
+						hist[ptr[0]] ??= 0
+						hist[ptr[0]] += 1
+						--]=]
+						-- but really I want to know how many unique 16x16's of splatted layer1,2,3 (invariant to square-isomorphisms) are be used
+						-- this becomes tricky when you also consider that script can replace tiles in specific layers ... and when it does, a new splat has to be considered. (i.e. removing bars from Tritoch cave, still needs to re-render to consider the gruond tiles)
+						-- so I guess this should be histogram'ing layer {1,2,3} tile values
+						-- ... also note that maps = multiple rooms
+						-- and that a room's traversability is much smaller than a map
+						-- i.e. 'Entrance to South Figaro Cave' #71 uses a 64x64 tile-layout, but only ever shows less than 16x16 of it
+						-- and on that example, outside the visible bounds of the map/room are animated tiles displaying garbage, so those are eating up counted unique tiles unnecessarily.
+						-- and that map specifically, the width is 23 (good), but the height is 56 meanwhile only 12-16 possible height is ever viewable.
+						-- triple bad luck, the oob-animated-tiles, in their matching tile-layout where these regions are used (mt kolts map 95), the tiles that are animated in #71 are *NOT* animated in #95, so the false-animation is just wasting tiles.
+						-- (I think #71's clipped-height is so tall, 56, because the map structure only has clipped-map-sizes, not clipped-map-offsets... so there's no way of telling the engine that only region [0,41]->[23,56] is used, just that [0,0]->[23,56] is used.)
 					end
 				end
+--print('map='..mapIndex..' layoutKey='..layoutKey..' #hist='..#table.keys(hist))	--..' hist='..tolua(hist, {indent=false}))
 
 				-- what about event-script tile setting?
 				-- should I set position here or in renderer?
@@ -502,6 +533,26 @@ print('map '..mapIndex..' layer '..layerIndex..' z '..zIndex
 		end
 	end
 
+	--[[ attempting to pick out unique tile splats of layers 1,2,3 together
+	-- (animations will blow this up x4)
+	-- problem: any map that uses offsetting-layers cannot make use of compressing splatted-layer-tiles
+	do
+		local tile = ffi.new('uint8_t[?]', 16*16)
+		local hist = {}
+		for y=0,tonumber(size.y)-1 do	-- from bottom to top of 2D map, per-row (important for north-facing-stairs sake)
+			for x=0,tonumber(size.x)-1 do
+
+				for layerIndex=1,3 do
+					local layout = mapInfo.layouts[layerIndex]
+					local layoutData = layout and layout.data
+					if layoutData then
+					end
+				end
+
+			end
+		end
+	end
+	--]]
 
 	--[[ colorMaths used
 	colorMath=1,
