@@ -19,3 +19,119 @@ While there are citations of sources scattered throughout these various repos, t
 You can find posted updates to the Cartridge and the Fantasy Console at my [NuMo9 Discord](https://discord.gg/5mRZPNHccB).
 
 Meanwhile most my devlog posts have been at the FF6T3D Discord channel in [FFV Central](https://ff5central.com/discord/).
+
+# Features:
+
+- Play through using original 2D stages & gameplay or with 3D voxelmaps and billboards.
+- Jobs, JP, Skill Learning & Skill Equipping.
+
+# Jobs
+
+I'm designing this to be something of a crossover between Final Fantasy VI and Final Fantasy Tactics.
+I"m drawing from FFT for its job and skill divisions (and a bit from the other FF's, see [this spreadsheet](https://docs.google.com/spreadsheets/d/1hTUEQmy6kMqzP8L0FDJWCoTTecgsY6Xls6Gj3p4yDRU/edit?usp=sharing)).
+
+The original spell behavior is mostly there.  I've ported over what spells/skills align to the original games as best I saw fit, and will continue to add more skills to get the jobs to line up with FFT's equivalent jobs (i.e. adding movement skills which otherwise wouldn't exist in FFVI).
+
+At the moment I am unlocking jobs as they relate to specific characters at certain events in the story.
+
+JP is rewarded similar to FFT, upon successful action.
+
+Here's the job list so far, along with when they unlock:
+
+- BlackMage - unlocked when you get Terra
+- Chemist - unlocked when you get Terra
+- RuneKnight - unlocked when you get Celes
+- TimeMage - unlocked when you get Celes
+- Thief - unlocked when you get Locke
+- Engineer - unlocked when you get Edgar
+- Knight - unlocked when you get Edgar
+- Monk - unlocked when you get Sabin
+- WhiteMage - unlocked when you get Banon
+- Ninja - unlocked when you get Shadow
+- Archer - unlocked when you get Shadow
+- Samurai - unlocked when you get Cyan
+- Dragoon - unlocked when you get Cyan
+- Trainer - unlocked when you get Gau
+- Summoner - unlocked after you meet Kefka at Narshe
+- Gambler - unlocked when you get Setzer
+- Dancer - unlocked when you get Mog
+- Geomancer - unlocked when you get Mog
+- HolyKnight - unlocked after you meet Kefka at Thamasa
+- Regulator - unlocked after you meet Kefka at Thamasa
+- BlueMage - unlocked when you get Strago
+- Artist - unlocked when you get Relm
+- Oracle - unlocked when you get Relm
+- Mime - unlocked when you get Gogo
+- Berserker - unlocked when you get Umaro
+
+Nothing is set in stone right now.
+
+A few sugestion have been to have jobs unlock with certain espers.
+
+I am tempted to also add job prerequisites, so that some grinding is necessary before allowing one character to switch to any other job, but I haven't done this yet.
+
+
+# Voxelmap Stage Progress So Far
+
+For the most part I am making stages to be 1:1 tile with the original.
+
+I took some liberties in some places.  I designed Figaro Castle to be one contiguous voxelmap , which meant stretching out and rearranging a lot of the outdoors architecture.
+
+I am very very tempted to convert the whole thing into a voxelmap open world.  Very tempted.
+
+Here are the stages, in roughly the order they appear in the game:
+
+### WoB
+- ✅ WoB world map
+- ✅ narshe outdoors
+- ✅ figaro castle
+- ❌ cave to south figaro
+- ❌ south figaro
+- ✅ sabin's house
+- ❌ mt kolts ... maybe more than 1 voxelmap for this one ..
+- ❌ returners hideout
+- ❌ lete river
+- ❌ gau's dad's house
+- ❌ imperial base
+- ❌ doma castle
+- ❌ phantom forest
+- ❌ phantom train
+- ❌ baron falls
+- ❌ mobliz
+- ❌ crescent mountain cave WoB
+- ❌ serpent trench
+- ❌ nikeah
+- ❌ narshe hilltop
+- ✅ narshe indoors
+- ❌ kohlingen
+- ❌ dragon's neck crazy guy
+- ❌ jidoor
+- ❌ zozo
+- ❌ opera house
+- ❌ vector
+- ❌ albrook
+- ❌ maranda
+- ❌ tzen
+- ❌ magitek factory
+- ❌ imperial base
+- ❌ phoenix cave / cave of sealed gate
+- ❌ vector emperor ziggurat
+- ❌ esperville
+- ✅ thamasa ... already done
+- ❌ cave of the statues
+- ❌ floating continent
+
+### WoR
+- ❌ WoB world map
+- ❌ solitary island
+- ❌ daryl's tomb
+- ✅ colosseu
+- ❌ jidoor owzer's house
+- ❌ mt zozo
+- ❌ fanatic's tower
+- ❌ crescent mountain cave WoR
+- ❌ ebot's rock
+- ❌ phoenix cave
+- ❌ zozo's lair
+- ❌ umaro's cave
+- ❌ kefka's tower
