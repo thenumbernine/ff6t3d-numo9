@@ -23,6 +23,7 @@ Meanwhile most my devlog posts have been at the FF6T3D Discord channel in [FFV C
 # Features:
 
 - Play through using original 2D stages & gameplay or with 3D voxelmaps and billboards.
+- Lighting, SSAO,HDR, Blurring, "HD2D" effects.
 - Jobs, JP, Skill Learning & Skill Equipping.
 
 # Jobs
