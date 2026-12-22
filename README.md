@@ -78,7 +78,7 @@ I am tempted to also add job prerequisites, so that some grinding is necessary b
 
 For the most part I am making stages to be 1:1 tile with the original.
 
-I took some liberties in some places.  I designed Figaro Castle to be one contiguous voxelmap , which meant stretching out and rearranging a lot of the outdoors architecture.
+I took some liberties in some places.  I designed Figaro Castle to be one contiguous voxelmap , which meant stretching out and rearranging a lot of the outdoors architecture.  This process turned out to be a bit slower than the typical 1:1 stages, so maybe I won't do that again, but at the same time I am building up the F.C. features as I go to hopefully make the process smoother and easier.
 
 I am very very tempted to convert the whole thing into a voxelmap open world.  Very tempted.
 
