@@ -25,6 +25,8 @@ Meanwhile most my devlog posts have been at the FF6T3D Discord channel in [FFV C
 - Play through using original 2D stages & gameplay or with 3D voxelmaps and billboards.
 - Lighting, SSAO,HDR, Blurring, "HD2D" effects.
 - Jobs, JP, Skill Learning & Skill Equipping.
+- Chocobos now boost movement in battle, true to FFT.  This means they can't be used to dodge battles like in FFVI, but I at least added a 50% boost to dodging battles.  Chocobo colors and breeding soon, and maybe treating them as separate units in battle (like FFT).
+- Multi-Party battles.  While the original FFVI only has a few places for this, I've designed the underlying "cart" "engine" to allow for instant-switching of multiple parties, and designed that multiple battles can run simultaneously.  The multiple-simultanous-battles is disabled for the original game's playthrough because it tends to make the scenerios of defending from oncoming armies much more difficult, instead it stays true to the original of pausing per each battle.  However the capabilities are present.
 
 # Jobs
 
