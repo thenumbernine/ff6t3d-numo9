@@ -85,6 +85,8 @@ A few battle event scripts and animations still aren't connected.  Intro Tritoch
 
 The next big step is to design the voxelmap stages.
 
+Oh yeah, there's no sound.  My computer doesn't have speakers.  I don't have a job.  I'm probably not going to be able to fix my speakers and work on porting sound any time soon.
+
 # Voxelmap Stage Progress So Far
 
 For the most part I am making stages to be 1:1 tile with the original.
