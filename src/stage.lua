@@ -42,8 +42,9 @@ Stage.init = |:, args|do
 	self.viewDistBase = args.viewDistBase
 	self.viewAltBase = args.viewAltBase
 
-	-- load voxel vs tilemap data
-	self:initData(args)
+	-- assign _2Dto3D_regions
+	-- calls initData which load voxel vs tilemap data
+	Stage.super.init(self, args)
 
 	self.bbox = box3(vec3(0,0,0), self.size-1)	-- TODO this is only for floor()'d coordinates, not float ones
 	self.palette = args.palette or paletteBlobIndexForName!['generic']

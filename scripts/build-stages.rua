@@ -1749,7 +1749,121 @@ voxinfos:insert({
 } -> setIsDay(false))
 
 
--- 68 is cave to south figaro...
+--[[
+
+cave entrance mountain layout (42,43,0):
+(0,0)->(23,22) = map 71: West Entrance to South Figaro Cave
+(0,23)->(41,63) & (0,32)->(63,63) = Mt Kolts Outside
+(24,2)->(63,31) = Mt Kolts Outside Top Roundabout
+
+south figaro cave layout (23,24,160):
+(0,32)->(36,63) = south figaro cave main ... 72=WoB before Celes, 69=WoB after Celes, 68=WoR
+(9,19)->(22,33) = south figaro cave exit room ... 72=WoB before Celes, 69=WoB after Celes, 68=WoR
+(37,21)->(63,43) = turtle room ... 73=WoB before Celes, 70=WoB after Celes, 90=WoR
+(37,44)->(63,63) = south figaro cave overpass to treasure ... 73=WoB before Celes, 70=WoB after Celes, 90=WoR
+(23,0)->(50,20) = map 150 WoR Mobliz basement #2 Terra and Katarin
+(51,0)->(63,20) = south figaro cave overpass to exit ... 72=WoB before Celes, 69=WoB after Celes, 68=WoR
+
+... then 74 = South Figaro...
+--]]
+
+-- WoB South Figaro Cave Entrance
+voxinfos:insert({
+	originalIndex = 71,
+	voxelmap = voxelmapIndexForName!["Figaro Cave Entrance"],
+	sheet = sheetBlobIndexForName!['Narshe Mines'],
+	palette = paletteBlobIndexForName!['Narshe Mines'],
+	paletteOffset = 0,
+	voxelmapCullSideFlags = 0xff,	-- indoors
+	_2Dto3D_regions = {
+		-- left soldier y-flipped (10,14) 3d (10,9,3)
+		{0,0, 0-10+10, 0-14+9, 24,23, 3},
+	},
+} -> setIsDay(false))
+
+for _,info in ipairs{
+	{Intro=73},
+	{WoB=70},
+	{WoR=90},
+} do
+	local suffix, mapIndex = next(info)
+	voxinfos:insert({
+		originalIndex = mapIndex,
+		voxelmap = voxelmapIndexForName!["Figaro Cave Entrance"],
+		sheet = sheetBlobIndexForName!['Narshe Mines'],
+		palette = paletteBlobIndexForName!['Narshe Mines'],
+		paletteOffset = 0,
+		voxelmapCullSideFlags = 0xff,	-- indoors
+		_2Dto3D_regions = {
+			-- turtle y-flipped (45,36) 3d (8,24,3)
+			{37,21, 37-45+8, 21-36+24, 27,23, 3},
+		},
+		name = 'South Figaro Cave Turtle Room - '..suffix..' - voxelmap version'
+	} -> setIsDay(false))
+
+	voxinfos:insert({
+		originalIndex = mapIndex,
+		voxelmap = voxelmapIndexForName!["Figaro Cave"],
+		sheet = sheetBlobIndexForName!['Narshe Mines'],
+		palette = paletteBlobIndexForName!['Narshe Mines'],
+		paletteOffset = 0,
+		voxelmapCullSideFlags = 0xff,	-- indoors
+		_2Dto3D_regions = {
+			-- treasure y-flipped (52, 49) 3d (15, 36, 6)
+			{37,44, 37-52+15, 44-49+36, 27,20, 6},
+		},
+		name = 'South Figaro Cave Treasure Overpass - '..suffix..' - voxelmap version'
+	} -> setIsDay(false))
+end
+
+for _,info in ipairs{
+	{Intro=72},
+	{WoB=69},
+	{WoR=68},
+} do
+	local suffix, mapIndex = next(info)
+	voxinfos:insert({
+		originalIndex = mapIndex,
+		voxelmap = voxelmapIndexForName!["Figaro Cave"],
+		sheet = sheetBlobIndexForName!['Narshe Mines'],
+		palette = paletteBlobIndexForName!['Narshe Mines'],
+		paletteOffset = 0,
+		voxelmapCullSideFlags = 0xff,	-- indoors
+		_2Dto3D_regions = {
+			-- first intersection y-flipped (10, 54) 3d (10, 34, 2)
+			{0,32, 0-10+10, 32-54+34, 37,32, 2},
+		},
+		name = 'South Figaro Cave Main - '..suffix..' - voxelmap version'
+	} -> setIsDay(false))
+
+	voxinfos:insert({
+		originalIndex = mapIndex,
+		voxelmap = voxelmapIndexForName!["Figaro Cave"],
+		sheet = sheetBlobIndexForName!['Narshe Mines'],
+		palette = paletteBlobIndexForName!['Narshe Mines'],
+		paletteOffset = 0,
+		voxelmapCullSideFlags = 0xff,	-- indoors
+		_2Dto3D_regions = {
+			-- middle tile y-flipped (58, 9) 3d (14, 25, 8)
+			{51,0, 51-58+14, 0-9+25, 13,21, 6-1},
+		},
+		name = 'South Figaro Cave Overpass to Exit - '..suffix..' - voxelmap version'
+	} -> setIsDay(false))
+
+	voxinfos:insert({
+		originalIndex = mapIndex,
+		voxelmap = voxelmapIndexForName!["Figaro Cave"],
+		sheet = sheetBlobIndexForName!['Narshe Mines'],
+		palette = paletteBlobIndexForName!['Narshe Mines'],
+		paletteOffset = 0,
+		voxelmapCullSideFlags = 0xff,	-- indoors
+		_2Dto3D_regions = {
+			-- base of stairs y-flipped (14, 27) 3d (11, 8, 2)
+			{9,19, 9-14+11, 19-27+8, 14,25, 2},
+		},
+		name = 'South Figaro Cave Exit - '..suffix..' - voxelmap version'
+	} -> setIsDay(false))
+end
 
 
 -- finalize voxelmap stages

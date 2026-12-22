@@ -1620,6 +1620,167 @@ get2Dor3DStageIndex = |mapIndex, destPos|do
 	--elseif mapIndex == 66 then	-- 1 tile layout
 	--elseif mapIndex == 67 then	-- actually has no objects, just used in script
 
+	-- entrance to south figaro caves is 1:1 with voxelmap
+	--elseif mapIndex == 71 then
+
+	-- south figaro caves
+	elseif mapIndex == 68 then
+		if 0 <= x and x <= 36
+		and 32 <= 63-y and 63-y <= 63
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Main - WoR - voxelmap version']
+		elseif 9 <= x and x <= 22
+		and 19 <= 63-y and 63-y <= 33
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Exit - WoR - voxelmap version']
+		elseif 37 <= x and x <= 63
+		and 21 <= 63-y and 63-y <= 43
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 37 <= x and x <= 63
+		and 44 <= 63-y and 63-y <= 63
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 23 <= x and x <= 50
+		and 0 <= 63-y and 63-y <= 20
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 51 <= x and x <= 63
+		and 0 <= 63-y and 63-y <= 20
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Overpass to Exit - WoR - voxelmap version']
+		end
+	elseif mapIndex == 69 then
+		if 0 <= x and x <= 36
+		and 32 <= 63-y and 63-y <= 63
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Main - WoB - voxelmap version']
+		elseif 9 <= x and x <= 22
+		and 19 <= 63-y and 63-y <= 33
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Exit - WoB - voxelmap version']
+		elseif 37 <= x and x <= 63
+		and 21 <= 63-y and 63-y <= 43
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 37 <= x and x <= 63
+		and 44 <= 63-y and 63-y <= 63
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 23 <= x and x <= 50
+		and 0 <= 63-y and 63-y <= 20
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 51 <= x and x <= 63
+		and 0 <= 63-y and 63-y <= 20
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Overpass to Exit - WoB - voxelmap version']
+		end
+	elseif mapIndex == 72 then
+		if 0 <= x and x <= 36
+		and 32 <= 63-y and 63-y <= 63
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Main - Intro - voxelmap version']
+		elseif 9 <= x and x <= 22
+		and 19 <= 63-y and 63-y <= 33
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Exit - Intro - voxelmap version']
+		elseif 37 <= x and x <= 63
+		and 21 <= 63-y and 63-y <= 43
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 37 <= x and x <= 63
+		and 44 <= 63-y and 63-y <= 63
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 23 <= x and x <= 50
+		and 0 <= 63-y and 63-y <= 20
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 51 <= x and x <= 63
+		and 0 <= 63-y and 63-y <= 20
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Overpass to Exit - Intro - voxelmap version']
+		end
+
+	elseif mapIndex == 70 then
+		if 0 <= x and x <= 36
+		and 32 <= 63-y and 63-y <= 63
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 9 <= x and x <= 22
+		and 19 <= 63-y and 63-y <= 33
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 37 <= x and x <= 63
+		and 21 <= 63-y and 63-y <= 43
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Turtle Room - WoB - voxelmap version']
+		elseif 37 <= x and x <= 63
+		and 44 <= 63-y and 63-y <= 63
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Treasure Overpass - WoB - voxelmap version']
+		elseif 23 <= x and x <= 50
+		and 0 <= 63-y and 63-y <= 20
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 51 <= x and x <= 63
+		and 0 <= 63-y and 63-y <= 20
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		end
+	elseif mapIndex == 73 then
+		if 0 <= x and x <= 36
+		and 32 <= 63-y and 63-y <= 63
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 9 <= x and x <= 22
+		and 19 <= 63-y and 63-y <= 33
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 37 <= x and x <= 63
+		and 21 <= 63-y and 63-y <= 43
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Turtle Room - Intro - voxelmap version']
+		elseif 37 <= x and x <= 63
+		and 44 <= 63-y and 63-y <= 63
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Treasure Overpass - Intro - voxelmap version']
+		elseif 23 <= x and x <= 50
+		and 0 <= 63-y and 63-y <= 20
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 51 <= x and x <= 63
+		and 0 <= 63-y and 63-y <= 20
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		end
+	elseif mapIndex == 90 then
+		if 0 <= x and x <= 36
+		and 32 <= 63-y and 63-y <= 63
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 9 <= x and x <= 22
+		and 19 <= 63-y and 63-y <= 33
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 37 <= x and x <= 63
+		and 21 <= 63-y and 63-y <= 43
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Turtle Room - WoR - voxelmap version']
+		elseif 37 <= x and x <= 63
+		and 44 <= 63-y and 63-y <= 63
+		then
+			stageIndex = Stages.stageIndexForName!['South Figaro Cave Treasure Overpass - WoR - voxelmap version']
+		elseif 23 <= x and x <= 50
+		and 0 <= 63-y and 63-y <= 20
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		elseif 51 <= x and x <= 63
+		and 0 <= 63-y and 63-y <= 20
+		then
+			print('!!! WARNING !!! jumped to an unused region')
+		end
 	end
 
 	return stageIndex
