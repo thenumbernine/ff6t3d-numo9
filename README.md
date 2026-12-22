@@ -1,5 +1,13 @@
 # Final Fantasy VI 3D Tactical-RPG
 
+[![original mode, Narshe Battle](https://i.ytimg.com/vi/NpzIKsCcoU8/hqdefault.jpg)](https://www.youtube.com/watch?v=NpzIKsCcoU8)
+
+[![voxel mode, Narshe Intro](https://i.ytimg.com/vi/EUv8v0D50rg/hqdefault.jpg)](https://www.youtube.com/watch?v=EUv8v0D50rg)
+
+[![Sabin reading from the Figaro Library](https://i.ytimg.com/vi/uhR-NuW4b0Y/hqdefault.jpg)](https://www.youtube.com/watch?v=uhR-NuW4b0Y)
+
+[![early prgress in voxelmap](https://i.ytimg.com/vi/PhINJhQlxKQ/hqdefault.jpg)](https://www.youtube.com/watch?v=PhINJhQlxKQ)
+
 This is my remake of Final Fantasy VI but as a Tactical-RPG and with stages swapped out for voxelmap stages.
 
 It is implemented as a "cartridge" of my [NuMo9](https://github.com/thenumbernine/numo9) Fantasy-Console.
