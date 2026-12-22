@@ -103,7 +103,7 @@ Here are the stages, in roughly the order they appear in the game:
 - ✅ WoB world map
 - ✅ narshe outdoors
 - ✅ figaro castle
-- ❌ cave to south figaro
+- ✅ cave to south figaro
 - ❌ south figaro
 - ✅ sabin's house
 - ❌ mt kolts ... maybe more than 1 voxelmap for this one ..
