@@ -1,3 +1,5 @@
+[![BuyMeACoffee](https://img.shields.io/badge/BuyMeA-Coffee-tan.svg)](https://buymeacoffee.com/thenumbernine)<br>
+
 # Final Fantasy VI 3D Tactical-RPG
 
 [![original mode, Narshe Battle](https://i.ytimg.com/vi/NpzIKsCcoU8/hqdefault.jpg)](https://www.youtube.com/watch?v=NpzIKsCcoU8)
