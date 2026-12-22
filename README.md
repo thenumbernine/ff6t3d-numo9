@@ -20,7 +20,7 @@ You can find posted updates to the Cartridge and the Fantasy Console at my [NuMo
 
 Meanwhile most my devlog posts have been at the FF6T3D Discord channel in [FFV Central](https://ff5central.com/discord/).
 
-# Features:
+# Features
 
 - Play through using original 2D stages & gameplay or with 3D voxelmaps and billboards.
 - Lighting, SSAO,HDR, Blurring, "HD2D" effects.
@@ -73,6 +73,17 @@ A few sugestion have been to have jobs unlock with certain espers.
 
 I am tempted to also add job prerequisites, so that some grinding is necessary before allowing one character to switch to any other job, but I haven't done this yet.
 
+# Progress
+
+The original 2D version of the game is (🤞) fully playable.
+
+The original 2D version does not respect z-order of layers.  I know that's gonna offend a lot of people, but hey, it is only there as a stepping stone to the 3D version.  Maybe I'll polish it out into its own thing later, after the 3D stages are all done.
+
+With regards to battles, it is currently only and always a Tactical-RPG, even in 2D mode.
+
+A few battle event scripts and animations still aren't connected.  Intro Tritoch battle script fails to show electricity.  The "M.m.m.magic?" dialog isn't hooked up just yet.
+
+The next big step is to design the voxelmap stages.
 
 # Voxelmap Stage Progress So Far
 
