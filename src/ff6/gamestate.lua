@@ -1361,7 +1361,7 @@ local layouts = table{
 		},
 		{	-- north bridge cave
 			test = |x,y| y < 20,
-			[36] = 'Narshe North Bridge Cave - WoR - voxelmap version'
+			[36] = 'Narshe North Bridge Cave - WoR - voxelmap version',
 			[41] = 'Narshe North Bridge Cave - WoB - voxelmap version',
 		},
 		-- bottom row:
@@ -1570,7 +1570,7 @@ local layouts = table{
 		},
 		{	-- terra and katarin mobliz cave #2
 			test = |x,y| 23 <= x and x <= 50 and 0 <= 63-y and 63-y <= 20,
-			--[150] = TODO 
+			--[150] = TODO
 		},
 		{
 			test = |x,y| 51 <= x and x <= 63 and 0 <= 63-y and 63-y <= 20,
@@ -1579,7 +1579,7 @@ local layouts = table{
 			[72] = 'South Figaro Cave Overpass to Exit - Intro - voxelmap version',
 		},
 	},
-}:map(|v| Layout(v)
+}:map(|v| Layout(v))
 
 --[[
 get the 2d stage index,
