@@ -1240,6 +1240,348 @@ refreshViewForVehicle=||do
 end
 
 --[[
+vanilla game layouts chopped into rooms so I can reassemble them into voxelmap stages
+ORDER MATTERS. Room sections are evaluated in order, the first that hits returns.
+so a region does not necessarily define the room, but the region with all previous regions subtracted does.
+coordinates are unflipped.
+--]]
+local class = require 'ext.class'
+local Layout = class()
+Layout.init=|:,rooms|do
+	for i,room in ipairs(rooms) do
+		self[i] = room
+	end
+	-- each room should have .test and [mapIndex] -> stage name | true when it's just one room in the whole map
+
+	-- I can't help but feel like I did this backwards...
+	-- use this for looking up the layout up-front
+	self.allOrigMaps = table()
+	for _,room in ipairs(self) do
+		for mapIndex,stageIndex in pairs(room) do
+			if type(mapIndex) == 'number' then
+				self.allOrigMaps[mapIndex] = true
+			end
+		end
+	end
+end
+Layout.getRoom=|:,x,y| table.findi(self, nil, |room| room.test(x,y))
+Layout.getStageIndex=|:,mapIndex,x,y|do
+	local roomIndex, room = self:getRoom(x,y)
+	if not room then
+		print('!!! WARNING !!! jumped to an unused region')
+		return
+	end
+	local stageInfo = room![mapIndex]
+	if type(stageInfo) == 'string' then
+		local Stages = require 'stages'
+		return Stages.stageIndexForName![stageInfo]
+	elseif stageInfo == true then
+		-- we can assert that no other mapIndex mapping in this Layout goes anywhere
+		-- 'true' is used when a mapIndex maps to only one room,
+		-- and therefore to only one voxelmap
+		return	-- so we can use default
+	else
+		error("stageInfo didn't make sense "..tostring(stageInfo).." for mapIndex "..mapIndex)
+	end
+end
+
+local layouts = table{
+	-- layouts = {111, 112, 0}
+	-- used by maps 8, 24, 25, 26, 27, 28, 30, 290, 350, 29 (unused/empty)
+	['narshe indoors'] = {
+		{	-- armor shop
+			test = |x,y| x < 20 and y < 20,
+			[25] = true,
+		},
+		{	-- weapon shop
+			test = |x,y| x < 36 and y < 20,
+			[24] = 'Narshe Weapon Shop - voxelmap version',
+		},
+		{	-- item shop
+			test = |x,y| x < 50 and y < 20,
+			[26] = true,
+			[290] = true,
+			[350] = true,
+		},
+		{	-- relic shop
+			test = |x,y| x < 72 and y < 20,
+			[27] = true,
+		},
+		{	-- treasure house
+			test = |x,y| x < 90 and y < 20,
+			[30] = 'Narshe Treasure House - voxelmap version',
+		},
+		{	-- inn
+			test = |x,y| x < 30,
+			[28] = true,
+		},
+		{	-- weapon shop room #2
+			test = |x,y| x < 50,
+			[24] = 'Narshe Weapon Shop Room #2 - voxelmap version',
+		},
+		{	-- arvis' house
+			test = |x,y| x < 72,
+			[30] = "Narshe Arvis' House - voxelmap version",
+		},
+		{	-- sick dude's house
+			test = |x,y| x < 92,
+			[30] = "Narshe Old Man's House - voxelmap version",
+		},
+		{	-- elder's house
+			test = |x,y| y < 32,
+			[30] = "Narshe Elder's House - voxelmap version",
+		},
+		{	-- blackjack intro room	-- different gfx from the others
+			test = |x,y| true,
+			[8] = true,
+		},
+	},
+
+	-- layouts={125, 126, 158}
+	-- used by maps 36, 41, 42, 43, 154, 183, 40 (unused/empty)
+	['narshe north mines'] = {
+		-- top row:
+		{	-- west cave
+			test = |x,y| x < 24 and y < 36,
+			[36] = 'Narshe West Cave #3 - WoR - voxelmap version',
+			[41] = 'Narshe West Cave #3 - WoB - voxelmap version',
+		},
+		{	-- unused? north cave
+			test = |x,y| x < 48 and y < 37,
+			[41] = 'Narshe North Cave - Intro - voxelmap version',
+		},
+		{	-- north cave #2
+			test = |x,y| x < 72 and y < 28,
+			[36] = 'Narshe North Cave #2 - WoR - voxelmap version',
+			[41] = 'Narshe North Cave #2 - WoB - voxelmap version',
+		},
+		{	-- intro tritoch cave
+			test = |x,y| x < 100 and y < 32,
+			[42] = 'Narshe Tritoch Cave - Intro - voxelmap version',
+		},
+		{	-- north bridge cave
+			test = |x,y| y < 20,
+			[36] = 'Narshe North Bridge Cave - WoR - voxelmap version'
+			[41] = 'Narshe North Bridge Cave - WoB - voxelmap version',
+		},
+		-- bottom row:
+		{	-- north cave #3
+			test = |x,y| x < 32,
+			[36] = 'Narshe North Cave #3 - WoR - voxelmap version',
+			[41] = 'Narshe North Cave #3 - WoB - voxelmap version',
+		},
+		{	-- mobliz WoR basement cave #1
+			test = |x,y| x < 60,
+			--[154] = TODO first visit
+			--[183] = TODO second visit
+		},
+		{	-- another WoR tritoch cave
+			test = |x,y| x < 90,
+			[36] = 'Narshe Tritoch Cave - WoR - voxelmap version',
+			[43] = 'Narshe Tritoch Cave - WoB - voxelmap version',
+		},
+		{	-- another WoR north cave
+			test = ||true,
+			[36] = 'Narshe North Cave - WoR - voxelmap version',
+			[43] = 'Narshe North Cave - WoB - voxelmap version',
+		},
+	},
+
+	-- layouts={153, 154, either 0 or 235},
+	-- used by maps 37,38,44,48,49,50,51,52,111
+	['narshe west caves'] = {
+		{	-- 3-way moogle battle
+			test = |x,y| x < 28,	-- left
+			[37] = true,	-- WoR
+			[51] = true,	-- WoB
+		},
+		{	-- idk
+			test = |x,y| x < 48 and y > 40,	-- lower-left
+		},
+		{	-- moogle home
+			test = |x,y| x > 92 and y > 36,	-- lower-right
+			[44] = true,	-- WoR
+			[52] = true,	-- WoB
+		},
+		{	-- security checkpoint
+			test = |x,y| x > 98,	-- upper-right
+			[38] = 'Narshe Security Checkpoint - WoR - voxelmap version',
+			[49] = true,	-- WoB
+		},
+		{	-- west cave #2	-- upper 2nd from right
+			[38] = 'Narshe West Cave #2 - WoR - voxelmap version',
+			[48] = true,	-- WoB
+		},
+		{	-- WoR west cave #1 to Arvis' house
+			test = ||true,
+			[38] = 'Narshe West Cave #1 - WoR - voxelmap version',
+			[50] = true,	-- WoB
+		},
+	},
+
+	-- layouts={19, 20, 0}
+	-- used by maps 57,58,59,60
+	['figaro castle indoors'] = {
+		{	-- left shop
+			test = |x,y| x < 20 and y < 35,
+			[59] = 'Figaro Castle - Left Shop - voxelmap version',
+		},
+		{	-- entrance hallway
+			test = |x,y|  x < 20,
+			[59] = 'Figaro Castle - Entrance Hallway - voxelmap version',
+		},
+		{	-- room before throneroom
+			test = |x,y| x < 40,
+			[59] = 'Figaro Castle - Hallway Before Throneroom - voxelmap version',
+		},
+		{	-- right shop
+			test = |x,y| x < 55 and y < 35,
+			[59] = 'Figaro Castle - Right Shop - voxelmap version',
+		},
+		{	-- left side 4 beds
+			test = |x,y| x < 55,
+			[59] = 'Figaro Castle - Left Beds - voxelmap version',
+		},
+		{	-- king's bedroom
+			test = |x,y| x < 75 and y < 35,
+			[57] = true,
+		},
+		{	-- left side stairs beneath 4 beds
+			test = |x,y| x < 75,
+			[59] = 'Figaro Castle - Beneath Left Beds - voxelmap version',
+		},
+		{	-- right side stairs beneath library
+			test = |x,y| x < 90 and y < 35,
+			[59] = 'Figaro Castle - Beneath Library - voxelmap version',
+		},
+		{	-- right tower with bed
+			test = |x,y| x < 90,
+			[59] = 'Figaro Castle - Right Tower With Bed - voxelmap version',
+		},
+		{	-- library
+			test = |x,y| x < 115 and y < 35,
+			[60] = true,
+		},
+		{	-- throne room
+			test = |x,y| x < 115,
+			[58] = true,
+		},
+		{	-- room above throne room
+			test = ||true,
+			[59] = 'Figaro Castle - Room Above Throne Room - voxelmap version',
+		},
+	},
+
+	-- layouts={87, 88, 0}
+	-- used by maps 61,62,63,64,65,66,89,232,237,238
+	['figaro castle basement'] = {
+		{	-- figaro castle basement - hallway to engine room
+			test = |x,y| x < 20 and y < 23,
+			[62] = true,
+		},
+		{	-- figaro castle basement - go to kohlingen?
+			test = |x,y| x < 20 and y < 43,
+			[61] = 'Figaro Castle - Submersion Room - voxelmap version',
+		},
+		{	-- figaro castle basement - regal crown room
+			test = |x,y| x < 20,
+			[66] = true,
+		},
+		{	-- figaro castle basement - engine room
+			test = |x,y| x < 40 and y < 25,
+			[64] = true,
+		},
+		{	-- figaro castle basement - prison
+			test = |x,y| x < 40,
+			[61] = 'Figaro Castle - Prison - voxelmap version',
+		},
+		{	-- figaro castle basement - stairs down left
+			test = |x,y| x < 50 and y < 23,
+			[63] =  'Figaro Castle - Basement Left Stairs Down - voxelmap version',
+		},
+		{	-- figaro castle basement - stairs down right
+			test = |x,y| x < 60 and y < 23,
+			[63] = 'Figaro Castle - Basement Right Stairs Down - voxelmap version',
+		},
+		{	-- figaro castle basement - soul saber room
+			test = |x,y| x < 77 and y < 23,
+			[65] = true,
+		},
+		{	-- figaro castle basement - south treasure room
+			test = |x,y| x < 92 and y < 23,
+			[63] = 'Figaro Castle - Basement South Treasure Room - voxelmap version',
+		},
+		{	-- opera house main room
+			test = |x,y| x < 88 and y >= 23,
+			--[237] = TODO
+		},
+		{	-- opera house back stage
+			test = |x,y| x < 108 and y < 28,
+			--[238] = TODO
+		},
+		{	-- south figaro basement stairs down left to treasure
+			test = |x,y| x < 104 and y >= 28,
+			--[89] = TODO
+		},
+		{	-- opera house stairs up and left to rafters
+			test = |x,y| y < 20,
+			--[232] = TODO \_ wonder what the difference is?
+			--[237] = TODO /
+			--[238] = TODO
+		},
+		{	-- opera house stairs up and right to controls
+			test = |x,y| y < 40,
+			--[232] = TODO
+			--[237] = TODO
+			--[238] = TODO
+		},
+		{	-- south figaro basement prison
+			test = ||true,
+			--[89] = TODO
+		},
+	},
+
+	-- layouts={23, 24, 160}
+	-- used by maps 68,69,70,72,73,90,150
+	['south figaro caves'] = {
+		{
+			test = |x,y| 0 <= x and x <= 36 and 32 <= 63-y and 63-y <= 63,
+			[68] = 'South Figaro Cave Main - WoR - voxelmap version',
+			[69] = 'South Figaro Cave Main - WoB - voxelmap version',
+			[72] = 'South Figaro Cave Main - Intro - voxelmap version',
+		},
+		{
+			test = |x,y| 9 <= x and x <= 22 and 19 <= 63-y and 63-y <= 33,
+			[68] = 'South Figaro Cave Exit - WoR - voxelmap version',
+			[69] = 'South Figaro Cave Exit - WoB - voxelmap version',
+			[72] = 'South Figaro Cave Exit - Intro - voxelmap version',
+		},
+		{
+			test = |x,y| 37 <= x and x <= 63 and 21 <= 63-y and 63-y <= 43,
+			[70] = 'South Figaro Cave Turtle Room - WoB - voxelmap version',
+			[73] = 'South Figaro Cave Turtle Room - Intro - voxelmap version',
+			[90] = 'South Figaro Cave Turtle Room - WoR - voxelmap version',
+		},
+		{
+			test = |x,y| 37 <= x and x <= 63 and 44 <= 63-y and 63-y <= 63,
+			[70] = 'South Figaro Cave Treasure Overpass - WoB - voxelmap version',
+			[73] = 'South Figaro Cave Treasure Overpass - Intro - voxelmap version',
+			[90] = 'South Figaro Cave Treasure Overpass - WoR - voxelmap version',
+		},
+		{	-- terra and katarin mobliz cave #2
+			test = |x,y| 23 <= x and x <= 50 and 0 <= 63-y and 63-y <= 20,
+			--[150] = TODO 
+		},
+		{
+			test = |x,y| 51 <= x and x <= 63 and 0 <= 63-y and 63-y <= 20,
+			[68] = 'South Figaro Cave Overpass to Exit - WoR - voxelmap version',
+			[69] = 'South Figaro Cave Overpass to Exit - WoB - voxelmap version',
+			[72] = 'South Figaro Cave Overpass to Exit - Intro - voxelmap version',
+		},
+	},
+}:map(|v| Layout(v)
+
+--[[
 get the 2d stage index,
 or for defs.mixingIn3DStages get the 3d one
 (this will involve picking it based on your destination position)
@@ -1265,252 +1607,24 @@ get2Dor3DStageIndex = |mapIndex, destPos|do
 	-- mapIndex == 22 is Narshe North Hilltop WoB
 	-- mapIndex == 23 is Narshe North Cliff WoB
 
-	-- ========= NARSHE INDOORS LAYOUTS =========
+	-- used by maps 8, 24, 25, 26, 27, 28, 30, 290, 350, 29 (unused/empty)
+	if layouts!['narshe indoors'].allOrigMaps[mapIndex] then
+		stageIndex = layouts!['narshe indoors']:getStageIndex(mapIndex, x, y) or stageIndex
 
-	-- (despite using a layout that is chopped into smaller rooms,
-	--  for the most part map #s and used rooms are 1:1)
-
-	if mapIndex == 24 then
-		if x < 20 and y < 20 then
-			-- ....... unused - armor shop
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 36 and y < 20 then
-			-- weapon shop
-			stageIndex = Stages.stageIndexForName!['Narshe Weapon Shop - voxelmap version']
-		elseif x < 50 and y < 20 then
-			-- ....... unused - item shop
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 72 and y < 20 then
-			-- ....... unused - relic shop
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 90 and y < 20 then
-			-- ....... unused - treasure house
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 30 then
-			-- ....... unused - inn
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 50 then
-			-- weapon shop room #2
-			stageIndex = Stages.stageIndexForName!['Narshe Weapon Shop Room #2 - voxelmap version']
-		elseif x < 72 then
-			-- ....... unused - arvis' house
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 92 then
-			-- ....... unused - sick dude's house
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif y < 32 then
-			-- ....... unused - elder's house
-			print('!!! WARNING !!! jumped to an unused region')
-		else
-			-- ....... unused (gfx mismatch)
-			print('!!! WARNING !!! jumped to an unused region')
-		end
-	-- mapIndex == 25 is 1:1 with Narshe Armor Shop
-	-- mapIndex == 26 is 1:1 with Narshe Item Shop
-	-- mapIndex == 27 is 1:1 with Narshe Relic Shop
-	-- mapIndex == 28 is 1:1 with Narshe Inn
-	-- mapIndex == 29 is unused
-	elseif mapIndex == 30 then
-		if x < 20 and y < 20 then
-			-- ....... unused - armor shop
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 36 and y < 20 then
-			-- ....... unused - weapon shop
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 50 and y < 20 then
-			-- ....... unused - item shop
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 72 and y < 20 then
-			-- ....... unused - relic shop
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 90 and y < 20 then
-			-- treasure house
-			stageIndex = Stages.stageIndexForName!['Narshe Treasure House - voxelmap version']
-		elseif x < 30 then
-			-- ....... unused - inn
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 50 then
-			-- ....... unused - weapon shop room #2
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 72 then
-			-- arvis' house
-			stageIndex = Stages.stageIndexForName!["Narshe Arvis' House - voxelmap version"]
-		elseif x < 92 then
-			-- sick dude's house
-			stageIndex = Stages.stageIndexForName!["Narshe Old Man's House - voxelmap version"]
-		elseif y < 32 then
-			-- elder's house
-			stageIndex = Stages.stageIndexForName!["Narshe Elder's House - voxelmap version"]
-		else
-			-- ....... unused (gfx mismatch)
-			print('!!! WARNING !!! jumped to an unused region')
-		end
 	-- mapIndex == 31 is unused
-
-	-- ========= narshe outdoors =========
 
 	-- mapIndex == 32 is Narshe WoR
 	-- mapIndex == 33 is Narshe North WoR
 	-- mapIndex == 34 is Narshe North Hilltop WoR
 	-- mapIndex == 35 is Narshe North Cliff WoR
 
-	-- ========= narshe north mines maps =========
+	-- used by maps 36, 41, 42, 43, 154, 183, 40 (unused/empty)
+	elseif layouts!['narshe north mines'].allOrigMaps[mapIndex] then
+		stageIndex = layouts!['narshe north mines']:getStageIndex(mapIndex, x, y) or stageIndex
 
-	elseif mapIndex == 36 then
-		-- top row:
-		if x < 24 and y < 36 then
-			-- Narshe WoR West Cave
-			stageIndex = Stages.stageIndexForName!['Narshe West Cave #3 - WoR - voxelmap version']
-		elseif x < 48 and y < 37 then
-			-- ....... unused - Narshe North Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 72 and y < 28 then
-			-- Narshe WoR North Cave #2
-			stageIndex = Stages.stageIndexForName!['Narshe North Cave #2 - WoR - voxelmap version']
-		elseif x < 100 and y < 32 then
-			-- ....... unused - Tritoch Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif y < 20 then
-			-- Narshe WoR North Bridge Cave
-			stageIndex = Stages.stageIndexForName!['Narshe North Bridge Cave - WoR - voxelmap version']
-		-- bottom row:
-		elseif x < 32 then
-			-- Narshe WoR North Cave #3
-			stageIndex = Stages.stageIndexForName!['Narshe North Cave #2 - WoR - voxelmap version']
-		elseif x < 60 then
-			-- ....... unused (gfx mismatch)
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 90 then
-			-- Narshe WoR Tritoch Cave
-			stageIndex = Stages.stageIndexForName!['Narshe Tritoch Cave - WoR - voxelmap version']
-		else
-			-- Narshe WoR North Cave
-			stageIndex = Stages.stageIndexForName!['Narshe North Cave - WoR - voxelmap version']
-		end
-	--elseif mapIndex == 40 then	-- unused map
-	elseif mapIndex == 41 then
-		-- top row:
-		if x < 24 and y < 36 then
-			-- Narshe WoB West Cave
-			stageIndex = Stages.stageIndexForName!['Narshe West Cave #3 - WoB - voxelmap version']
-		elseif x < 48 and y < 37 then
-			-- Narshe Intro North Caves
-			stageIndex = Stages.stageIndexForName!['Narshe North Cave - Intro - voxelmap version']
-		elseif x < 72 and y < 28 then
-			-- Narshe WoB North Cave #2
-			stageIndex = Stages.stageIndexForName!['Narshe North Cave #2 - WoB - voxelmap version']
-		elseif x < 100 and y < 32 then
-			-- ....... unused - Tritoch Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif y < 20 then
-			-- Narshe WoB North Bridge Cave
-			stageIndex = Stages.stageIndexForName!['Narshe North Bridge Cave - WoB - voxelmap version']
-		-- bottom row:
-		elseif x < 32 then
-			-- Narshe WoB North cave #3
-			stageIndex = Stages.stageIndexForName!['Narshe North Cave #2 - WoR - voxelmap version']
-		elseif x < 60 then
-			-- ....... unused (gfx mismatch)
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 90 then
-			-- ....... unused - Tritoch Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		else
-			-- ....... unused - Narshe North Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		end
-		-- notice for this tile-layout there are 4 other rooms, namely for tritoch rooms, but there's no doors, so you can't reach them in mapIndex==41 ...
-	elseif mapIndex == 42 then
-		-- top row:
-		if x < 24 and y < 36 then
-			-- ....... unused - Narshe West Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 48 and y < 37 then
-			-- ....... unused - Narshe North Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 72 and y < 28 then
-			-- ....... unused - Narshe North Cave #2
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 100 and y < 32 then
-			-- Narshe Intro Tritoch Cave
-			stageIndex = Stages.stageIndexForName!['Narshe Tritoch Cave - Intro - voxelmap version']
-		elseif y < 20 then
-			-- ....... unused - Narshe North Bridge Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		-- bottom row:
-		elseif x < 32 then
-			-- ....... unused - Narshe North Cave #3
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 60 then
-			-- ....... unused (gfx mismatch)
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 90 then
-			-- ....... unused - Narshe Tritoch Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		else
-			-- ....... unused - Narshe North Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		end
-	elseif mapIndex == 43 then
-		-- top row:
-		if x < 24 and y < 36 then
-			-- ....... unused - Narshe West Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 48 and y < 37 then
-			-- ....... unused - Narshe North Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 72 and y < 28 then
-			-- ....... unused - Narshe North Cave #2
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 100 and y < 32 then
-			-- ....... unused - Tritoch Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif y < 20 then
-			-- ....... unused - Narshe North Bridge Cave
-			print('!!! WARNING !!! jumped to an unused region')
-		-- bottom row:
-		elseif x < 32 then
-			-- ....... unused - Narshe North Cave #3
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 60 then
-			-- ....... unused (gfx mismatch)
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 90 then
-			-- Narshe WoB Tritoch Cave
-			stageIndex = Stages.stageIndexForName!['Narshe Tritoch Cave - WoB - voxelmap version']
-		else
-			-- Narshe WoB North Cave
-			stageIndex = Stages.stageIndexForName!['Narshe North Cave - WoB - voxelmap version']
-		end
-
-	-- ========= narshe west caves layouts =========
-
-	-- mapIndex == 37 is 1:1 WoR Narshe Cave 3-Way Battle
-	elseif mapIndex == 38 then
-		if x < 28 then
-			-- ....... unused - 3-way moogle battle (left)
-		elseif x < 48 and y > 40 then
-			-- ....... unused (gfx mismatch) (lower-left)
-		elseif x > 92 and y > 36 then
-			-- ....... unused - moogle home (lower-right)
-		elseif x > 98 then
-			-- Narshe WoR Security Checkpoint (upper-right)
-			stageIndex = Stages.stageIndexForName!['Narshe Security Checkpoint - WoR - voxelmap version']
-		elseif x > 74 and y < 34 then
-			-- Narshe WoR West Cave #2 (upper 2nd from right)
-			stageIndex = Stages.stageIndexForName!['Narshe West Cave #2 - WoR - voxelmap version']
-		else
-			-- Narshe WoR West Cave #1 to Arvis' House
-			stageIndex = Stages.stageIndexForName!['Narshe West Cave #1 - WoR - voxelmap version']
-		end
-
-	-- mapIndex == 44 is 1:1 WoR Narshe Moogle Cave
-	-- mapIndex == 48 is 1:1 with Narshe WoB West Cave #2
-	-- mapIndex == 49 is 1:1 with Narshe WoB Security Checkpoint
-	-- mapIndex == 50 is 1:1 with Narshe WoB West Cave #1
-	-- mapIndex == 51 is 1:1 WoB Narshe Cave 3-Way Battle
-	-- mapIndex == 52 is 1:1 WoB Narshe Moogle Cave
-
+	-- used by maps 37,38,44,48,49,50,51,52,111
+	elseif layouts!['narshe west caves'].allOrigMaps[mapIndex] then
+		stageIndex = layouts!['narshe west caves ']:getStageIndex(mapIndex, x, y) or stageIndex
 
 	-- mapIndex == 39 is Narshe North Intro
 	-- mapIndex == 45, 46 is unused blank maps
@@ -1524,263 +1638,23 @@ get2Dor3DStageIndex = |mapIndex, destPos|do
 	-- mapIndex == 55 is outdoors, fully maps to a single voxelmap stage
 	-- mapIndex == 56 is kefka marching through desert (TODO new voxelmap scene ... or just use tilemap ...)
 
-	-- ========= figaro castle indoors layouts =========
+	-- used by maps 57,58,59,60
+	elseif layouts!['figaro castle indoors'].allOrigMaps[mapIndex] then
+		stageIndex = layouts!['figaro castle indoors ']:getStageIndex(mapIndex, x, y) or stageIndex
 
-	-- mapIndex == 57 is king's bedroom, maps to single voxelmap
-	-- mapIndex == 58 is throneroom, maps to single voxelmap
-	elseif mapIndex == 59 then
-		if x < 20 and y < 35 then
-			-- left shop
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Left Shop - voxelmap version']
-		elseif x < 20 then
-			-- entrance hallway
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Entrance Hallway - voxelmap version']
-		elseif x < 40 then
-			-- room before throneroom
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Hallway Before Throneroom - voxelmap version']
-		elseif x < 55 and y < 35 then
-			-- right shop
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Right Shop - voxelmap version']
-		elseif x < 55 then
-			-- left side's 4 beds ... not used with map 59
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Left Beds - voxelmap version']
-		elseif x < 75 and y < 35 then
-			-- king's bedroom
-			--stageIndex = Stages.stageIndexForName!['Figaro Castle - Royal Bedroom - voxelmap version']
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 75 then
-			-- left side stairs beneath 4 beds
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Beneath Left Beds - voxelmap version']
-		elseif x < 90 and y < 35 then
-			-- right side stairs beneath library
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Beneath Library - voxelmap version']
-		elseif x < 90 then
-			-- right tower with bed
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Right Tower With Bed - voxelmap version']
-		elseif x < 115 and y < 35 then
-			-- library
-			--stageIndex = Stages.stageIndexForName!['Figaro Castle - Library - voxelmap version']
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 115 then
-			-- throneroom
-			--stageIndex = Stages.stageIndexForName!['Figaro Castle - Throne Room - voxelmap version']
-			print('!!! WARNING !!! jumped to an unused region')
-		else
-			-- room above room before throneroom
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Room Above Throne Room - voxelmap version']
-		end
-	-- mapIndex == 60 is library, maps to single voxelmap
+	-- used by maps 61,62,63,64,65,66,89,232,237,238
+	elseif layouts!['figaro castle basement'].allOrigMaps[mapIndex] then
+		stageIndex = layouts!['figaro castle basement']:getStageIndex(mapIndex, x, y) or stageIndex
 
-	-- ========= figaro castle basement / opera house / south figaro basement layouts =========
-
-	elseif mapIndex == 61 then
-		if x < 20 and y < 23 then
-			-- 62: figaro castle basement hallway to engine room
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 20 and y < 43 then
-			-- 61: figaro castle basement "go to kohlingen?"
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Submersion Room - voxelmap version']
-		elseif x < 20 then
-			-- 66: figaro castle basement regal crown room
-		elseif x < 40 and y < 25 then
-			-- 64: figaro castle basement engine room
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 40 then
-			-- 61: figaro castle basement prison
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Prison - voxelmap version']
-		elseif x < 50 and y < 23 then
-			-- 63: figaro castle basement stairs down left
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Basement Left Stairs Down - voxelmap version']
-		elseif x < 60 and y < 23 then
-			-- 63: figaro castle basement stairs down right
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Basement Right Stairs Down - voxelmap version']
-		elseif x < 77 and y < 23 then
-			-- 65: figaro castle basement soul saber room
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif x < 92 and y < 23 then
-			-- 63: figaro castle basement south treasure room
-			stageIndex = Stages.stageIndexForName!['Figaro Castle - Basement South Treasure Room - voxelmap version']
-		elseif x < 88 and y >= 23 then
-			-- opera main room, wrong gfx tileset
-		elseif x < 108 and y < 28 then
-			-- opera rehersal room, wrong gfx tileset
-		elseif x < 104 and y >= 28 then
-			-- south figaro basement stairs downleft to treasures
-		elseif y < 20 then
-			-- opera stairs up and left to rafters
-		elseif y < 40 then
-			-- opera stairs up and right to controls
-		else
-			-- south figaro basement prison
-		end
-
-	--elseif mapIndex == 62 then	-- 1 tile layout
-	--elseif mapIndex == 64 then	-- 1 tile layout
-	--elseif mapIndex == 65 then	-- 1 tile layout
-	--elseif mapIndex == 66 then	-- 1 tile layout
 	--elseif mapIndex == 67 then	-- actually has no objects, just used in script
 
 	-- entrance to south figaro caves is 1:1 with voxelmap
 	--elseif mapIndex == 71 then
 
-	-- south figaro caves
-	elseif mapIndex == 68 then
-		if 0 <= x and x <= 36
-		and 32 <= 63-y and 63-y <= 63
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Main - WoR - voxelmap version']
-		elseif 9 <= x and x <= 22
-		and 19 <= 63-y and 63-y <= 33
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Exit - WoR - voxelmap version']
-		elseif 37 <= x and x <= 63
-		and 21 <= 63-y and 63-y <= 43
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 37 <= x and x <= 63
-		and 44 <= 63-y and 63-y <= 63
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 23 <= x and x <= 50
-		and 0 <= 63-y and 63-y <= 20
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 51 <= x and x <= 63
-		and 0 <= 63-y and 63-y <= 20
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Overpass to Exit - WoR - voxelmap version']
-		end
-	elseif mapIndex == 69 then
-		if 0 <= x and x <= 36
-		and 32 <= 63-y and 63-y <= 63
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Main - WoB - voxelmap version']
-		elseif 9 <= x and x <= 22
-		and 19 <= 63-y and 63-y <= 33
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Exit - WoB - voxelmap version']
-		elseif 37 <= x and x <= 63
-		and 21 <= 63-y and 63-y <= 43
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 37 <= x and x <= 63
-		and 44 <= 63-y and 63-y <= 63
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 23 <= x and x <= 50
-		and 0 <= 63-y and 63-y <= 20
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 51 <= x and x <= 63
-		and 0 <= 63-y and 63-y <= 20
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Overpass to Exit - WoB - voxelmap version']
-		end
-	elseif mapIndex == 72 then
-		if 0 <= x and x <= 36
-		and 32 <= 63-y and 63-y <= 63
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Main - Intro - voxelmap version']
-		elseif 9 <= x and x <= 22
-		and 19 <= 63-y and 63-y <= 33
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Exit - Intro - voxelmap version']
-		elseif 37 <= x and x <= 63
-		and 21 <= 63-y and 63-y <= 43
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 37 <= x and x <= 63
-		and 44 <= 63-y and 63-y <= 63
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 23 <= x and x <= 50
-		and 0 <= 63-y and 63-y <= 20
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 51 <= x and x <= 63
-		and 0 <= 63-y and 63-y <= 20
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Overpass to Exit - Intro - voxelmap version']
-		end
+	-- used by maps 68,69,70,72,73,90,150
+	elseif layouts!['south figaro caves'].allOrigMaps[mapIndex] then
+		stageIndex = layouts!['south figaro caves']:getStageIndex(mapIndex, x, y) or stageIndex
 
-	elseif mapIndex == 70 then
-		if 0 <= x and x <= 36
-		and 32 <= 63-y and 63-y <= 63
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 9 <= x and x <= 22
-		and 19 <= 63-y and 63-y <= 33
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 37 <= x and x <= 63
-		and 21 <= 63-y and 63-y <= 43
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Turtle Room - WoB - voxelmap version']
-		elseif 37 <= x and x <= 63
-		and 44 <= 63-y and 63-y <= 63
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Treasure Overpass - WoB - voxelmap version']
-		elseif 23 <= x and x <= 50
-		and 0 <= 63-y and 63-y <= 20
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 51 <= x and x <= 63
-		and 0 <= 63-y and 63-y <= 20
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		end
-	elseif mapIndex == 73 then
-		if 0 <= x and x <= 36
-		and 32 <= 63-y and 63-y <= 63
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 9 <= x and x <= 22
-		and 19 <= 63-y and 63-y <= 33
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 37 <= x and x <= 63
-		and 21 <= 63-y and 63-y <= 43
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Turtle Room - Intro - voxelmap version']
-		elseif 37 <= x and x <= 63
-		and 44 <= 63-y and 63-y <= 63
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Treasure Overpass - Intro - voxelmap version']
-		elseif 23 <= x and x <= 50
-		and 0 <= 63-y and 63-y <= 20
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 51 <= x and x <= 63
-		and 0 <= 63-y and 63-y <= 20
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		end
-	elseif mapIndex == 90 then
-		if 0 <= x and x <= 36
-		and 32 <= 63-y and 63-y <= 63
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 9 <= x and x <= 22
-		and 19 <= 63-y and 63-y <= 33
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 37 <= x and x <= 63
-		and 21 <= 63-y and 63-y <= 43
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Turtle Room - WoR - voxelmap version']
-		elseif 37 <= x and x <= 63
-		and 44 <= 63-y and 63-y <= 63
-		then
-			stageIndex = Stages.stageIndexForName!['South Figaro Cave Treasure Overpass - WoR - voxelmap version']
-		elseif 23 <= x and x <= 50
-		and 0 <= 63-y and 63-y <= 20
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		elseif 51 <= x and x <= 63
-		and 0 <= 63-y and 63-y <= 20
-		then
-			print('!!! WARNING !!! jumped to an unused region')
-		end
 	end
 
 	return stageIndex
