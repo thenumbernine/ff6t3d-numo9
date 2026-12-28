@@ -1,0 +1,582 @@
+========== MULTIPLE ROOMS PER MAP ==========
+
+DONE narshe indoors
+maps[8] layouts={111, 112, 0}
+maps[24] layouts={111, 112, 0}
+maps[25] layouts={111, 112, 0}
+maps[26] layouts={111, 112, 0}
+maps[27] layouts={111, 112, 0}
+maps[28] layouts={111, 112, 0}
+maps[29] layouts={111, 112, 0}
+maps[30] layouts={111, 112, 0}
+maps[290] layouts={111, 112, 0}
+maps[350] layouts={111, 112, 0}
+
+DONE narshe north mines
+maps[36] layouts={125, 126, 158}
+maps[40] layouts={125, 126, 158}
+maps[41] layouts={125, 126, 158}
+maps[42] layouts={125, 126, 158}
+maps[43] layouts={125, 126, 158}
+maps[154] layouts={125, 126, 158}
+maps[183] layouts={125, 126, 158}
+
+DONE narshe west caves
+maps[37] layouts={153, 154, 0}
+maps[38] layouts={153, 154, 235}
+maps[44] layouts={153, 154, 0}
+maps[48] layouts={153, 154, 235}
+maps[49] layouts={153, 154, 0}
+maps[50] layouts={153, 154, 235}
+maps[51] layouts={153, 154, 0}
+maps[52] layouts={153, 154, 0}
+maps[111] layouts={153, 154, 0}
+
+figaro outdoors rooftops
+maps[54] layouts={105, 106, 0}	<- submersion mode
+maps[67] layouts={105, 349, 0}	<- night-time coin-flip flashback
+
+DONE figaro castle indoors
+maps[57] layouts={19, 20, 0}
+maps[58] layouts={19, 20, 0}
+maps[59] layouts={19, 20, 0}
+maps[60] layouts={19, 20, 0}
+
+DONE figaro castle basement
+maps[61] layouts={87, 88, 0}
+maps[62] layouts={87, 88, 0}
+maps[63] layouts={87, 88, 0}
+maps[64] layouts={87, 88, 0}
+maps[65] layouts={87, 88, 0}
+maps[66] layouts={87, 88, 0}
+maps[89] layouts={87, 88, 0}
+maps[232] layouts={87, 88, 0}
+maps[237] layouts={87, 88, 0}
+maps[238] layouts={87, 88, 0}
+
+DONE south figaro cave
+maps[68] layouts={23, 24, 160}
+maps[69] layouts={23, 24, 160}
+maps[70] layouts={23, 24, 160}
+maps[72] layouts={23, 24, 160}
+maps[73] layouts={23, 24, 160}
+maps[90] layouts={23, 24, 160}
+maps[150] layouts={23, 24, 160}
+
+maps[53] layouts={228, 229, 0}		<- cave from south figaro caves to figaro castle
+maps[175] layouts={228, 229, 230}	<-serpent trench caves
+
+south figaro indoors
+maps[15] layouts={32, 33, 0}
+maps[31] layouts={32, 33, 0}
+maps[76] layouts={32, 33, 0}
+maps[77] layouts={32, 33, 0}
+maps[78] layouts={32, 33, 0}
+maps[79] layouts={32, 33, 0}
+maps[80] layouts={32, 33, 0}
+maps[85] layouts={32, 33, 0}
+maps[86] layouts={32, 33, 0}
+maps[173] layouts={32, 33, 0}
+maps[205] layouts={32, 33, 0}
+
+mt kolts outdoors, south figaro cave outdoors entrance
+maps[71] layouts={42, 43, 0}	<- done only this so far (and voxelmap tiles are wrong)
+maps[95] layouts={42, 43, 0}
+maps[96] layouts={42, 43, 0}
+maps[97] layouts={42, 43, 98}
+maps[99] layouts={42, 43, 98}
+maps[101] layouts={42, 43, 0}
+maps[102] layouts={42, 43, 0}
+maps[108] layouts={42, 43, 0}
+maps[136] layouts={42, 173, 330}
+maps[381] layouts={42, 42, 0}
+
+airship indoors
+maps[7] layouts={183, 184, 0}
+maps[12] layouts={183, 184, 0}
+
+narshe north
+maps[21] layouts={113, 114, 190}
+maps[33] layouts={113, 114, 98}
+maps[39] layouts={113, 114, 190}
+maps[103] layouts={113, 114, 190}	<- vargas save point
+maps[218] layouts={113, 114, 190}	<- esperville cave
+
+south figaro indoors #2: rich man's house, inn, shop, celes' holding room
+maps[81] layouts={52, 53, 0}
+maps[82] layouts={52, 53, 0}
+maps[88] layouts={52, 53, 0}
+maps[171] layouts={52, 53, 0}
+maps[172] layouts={52, 53, 0}
+maps[288] layouts={52, 53, 0}
+
+south figaro basement to escape
+maps[83] layouts={69, 70, 0}
+maps[84] layouts={69, 70, 0}
+maps[87] layouts={69, 70, 0}
+maps[277] layouts={69, 70, 0}
+
+more indoors
+maps[92] layouts={50, 51, 0}	<- cave from turtle pond to figaro prison, room #1
+maps[94] layouts={50, 51, 0}	<- inn
+maps[116] layouts={50, 51, 0}	<- gau's dad
+maps[128] layouts={50, 51, 0}
+maps[186] layouts={50, 51, 0}
+maps[325] layouts={50, 51, 0}
+maps[326] layouts={50, 51, 0}
+maps[327] layouts={50, 51, 0}
+maps[328] layouts={50, 51, 0}
+maps[330] layouts={50, 51, 0}
+maps[397] layouts={50, 51, 0}
+
+maps[104] layouts={237, 238, 239}	<- tutorial house main hall
+maps[298] layouts={237, 238, 239}	<- daryl's tomb entrance hall
+maps[299] layouts={237, 238, 239}	<- daryl's tomb, half of the rooms rooms
+maps[300] layouts={237, 238, 239}	<- daryl's tomb, other half of rooms
+
+maps[105] layouts={17, 18, 0}		<- tutorial house
+maps[106] layouts={17, 18, 0}		<- tutorial house
+maps[107] layouts={17, 18, 0}		<- tutorial house
+maps[191] layouts={17, 18, 0}		<- kohlingen inn
+maps[192] layouts={17, 18, 0}		<- unused
+maps[193] layouts={17, 18, 0}		<- unused
+maps[194] layouts={17, 18, 0}		<- kohlingen shops
+maps[195] layouts={17, 18, 282}		<- kohlingen crazy old man's house
+maps[196] layouts={17, 18, 0}		<- maranda, pen pal's house
+maps[197] layouts={17, 18, 0}		<- kohlingen rachel's house
+
+maps[109] layouts={89, 90, 223}		<- returner's hideout, main room
+maps[110] layouts={89, 90, 223}		<- returner's hideout, other rooms
+maps[112] layouts={89, 90, 223}		<- returner's hideout, hallway to lete river
+
+doma castle indoors
+maps[123] layouts={119, 120, 0}
+maps[124] layouts={119, 120, 0}
+maps[126] layouts={119, 120, 0}
+
+maps[160] layouts={95, 96, 0}	<- mobliz inn
+maps[161] layouts={95, 96, 0}	<- mobliz weapon and armor shop
+maps[311] layouts={95, 96, 0}	<- tzen collapsing house
+maps[312] layouts={95, 96, 0}	<- tzen relic shop
+maps[345] layouts={95, 96, 0}	<- thamasa weapon and armor shop (same room as mobliz weapon and armor shop?)
+maps[346] layouts={95, 96, 0}	<- thamasa inn (same room as mobliz inn?)
+maps[347] layouts={95, 96, 0}	<- thamasa item shop
+maps[348] layouts={95, 96, 0}	<- thamasa elder's house
+maps[349] layouts={95, 96, 0}	<- thamasa strago's house
+maps[412] layouts={95, 96, 0}	<- final save point after fighting statues at kefka's tower (different gfx)
+
+maps[162] layouts={93, 94, 0}	<- mobliz relic shop
+maps[163] layouts={93, 94, 0}	<- mobliz carrier pidgeon shop (map is named "armor shop" interestingly)
+maps[164] layouts={93, 94, 0}	<- mobliz item shop
+maps[165] layouts={93, 94, 0}	<- mobliz carrier pidgeon basement
+
+mt zozo indoors
+maps[179] layouts={263, 264, 265}	<- first main 3 rooms
+maps[180] layouts={263, 264, 265}	<- cyan's private room
+
+indoors of jidoor, maranda, tzen
+maps[200] layouts={123, 124, 0}	<- jidoor auction house
+maps[201] layouts={123, 124, 0}	<- jidoor item shop / gau gets dressed
+maps[202] layouts={123, 124, 0}	<- jidoor relic shop
+maps[203] layouts={123, 124, 0}	<- jidoor armor shop
+maps[204] layouts={123, 124, 0}	<- jidoor weapon shop
+maps[206] layouts={123, 124, 0}	<- jidoor inn
+maps[207] layouts={123, 124, 0}	<- jidoor owzer's evil house rooms
+maps[208] layouts={123, 124, 0}	<- jidoor owzer's room
+maps[209] layouts={123, 124, 0}	<- jidoor owzer's gallery
+maps[289] layouts={123, 124, 0}	<- maranda weapon shop
+maps[307] layouts={123, 124, 0}	<- tzen item shop
+maps[308] layouts={123, 124, 0}	<- tzen inn
+maps[309] layouts={123, 124, 0}	<- tzen weapon shop
+maps[310] layouts={123, 124, 0}	<- tzen armor shop
+
+maps[212] layouts={243, 244, 305}	<- gogo's lair, unused
+maps[276] layouts={243, 244, 305}	<- gogo's lair, first and last rooms
+maps[279] layouts={243, 244, 0}		<- gogo's lair, save point
+maps[280] layouts={243, 244, 0}		<- gogo's lair, crush and jump rooms
+
+maps[225] layouts={117, 118, 0}		<- zozo indoors
+maps[226] layouts={117, 118, 0}		<- zozo top of tower where terra is
+
+maps[245] layouts={133, 134, 0}	<- vector inn
+maps[246] layouts={133, 134, 0}	<- vector weapon shop
+maps[247] layouts={133, 134, 0}	<- vector cafe
+maps[248] layouts={133, 134, 0}	<- vector armor shop
+maps[249] layouts={133, 134, 0}	<- vector pledge your allegience room
+maps[378] layouts={133, 134, 0}	<- imperial base indoors, upstairs and downstairs room
+maps[379] layouts={133, 134, 0}	<- unused
+
+maps[250] layouts={30, 31, 0}	<- vector indoors rooms
+maps[251] layouts={30, 31, 0}	<- vector banquet room
+maps[252] layouts={30, 31, 0}	<- vector infirmary
+maps[331] layouts={30, 31, 0}	<- kefka's tower toilet with atma weapon
+
+maps[254] layouts={315, 316, 0}		<- kefka's tower, 2nd button room
+maps[255] layouts={315, 316, 0}		<- kefka's tower, 3rd button room
+maps[257] layouts={315, 316, 0}		<- unused
+maps[291] layouts={315, 316, 0}		<- kefka's tower, save pt after button room
+maps[292] layouts={315, 316, 309}	<- kefka's tower, left first button junction
+maps[304] layouts={315, 316, 0}		<- kefka's tower, hallway
+maps[329] layouts={315, 316, 0}		<- kefka's tower, mover room
+maps[335] layouts={315, 316, 309}	<- kefka's tower, dragon room
+maps[354] layouts={315, 316, 0}		<- kefka's tower, hallway to button room and other dragon and statue
+maps[355] layouts={315, 316, 309}	<- kefka's tower, button room and statue
+maps[411] layouts={315, 316, 309}	<- kefka's tower, final room
+
+kefka's tower, indoors
+maps[256] layouts={310, 314, 0}		<- unused
+maps[287] layouts={310, 314, 0}
+maps[293] layouts={310, 314, 0}
+maps[294] layouts={310, 314, 0}
+maps[295] layouts={310, 314, 0}
+maps[303] layouts={310, 314, 0}
+maps[338] layouts={310, 314, 0}
+maps[339] layouts={310, 314, 0}
+
+maps[264] layouts={115, 116, 0}		<- magitek factory, esper trash room
+maps[265] layouts={115, 116, 0}		<- unused
+maps[267] layouts={115, 116, 247}	<- kefka's tower, stairway
+maps[268] layouts={115, 116, 323}	<- magitek factory, cracked glass, magicite, morphed terra ... ???
+maps[269] layouts={115, 116, 247}	<- magitek factory, final stairway again
+maps[270] layouts={115, 116, 0}		<- magitek factory, save room
+maps[271] layouts={115, 116, 247}	<- magitek factory, first tube room
+maps[272] layouts={115, 116, 0}		<- magitek factory, elevator and minecart room
+maps[273] layouts={115, 116, 0}		<- magitek factory, number 123u03248043 battle room
+maps[352] layouts={115, 116, 323}	<- kefka's tower, broken test tube room
+
+crescent cave WoR
+maps[275] layouts={278, 279, 280}	<- unused / wrong size
+maps[353] layouts={278, 279, 347}	<- crescent cave WoR
+
+umaro's cave
+maps[281] layouts={40, 41, 348}
+maps[282] layouts={40, 41, 348}
+maps[283] layouts={40, 41, 348}
+
+kefka's tower indoors factory area
+maps[296] layouts={334, 335, 322}
+maps[410] layouts={334, 335, 322}
+
+phoenix cave basement
+maps[313] layouts={283, 284, 296}
+maps[314] layouts={283, 284, 296}	<- unused
+
+esper cave
+maps[371] layouts={149, 150, 336}	<- esper cave statue room
+maps[372] layouts={149, 150, 0}		<- esper cave, outdoor area
+
+cave to the sealed gate
+maps[382] layouts={38, 39, 0}
+maps[383] layouts={38, 39, 0}
+maps[384] layouts={38, 39, 0}
+maps[385] layouts={38, 39, 0}
+maps[386] layouts={38, 39, 0}
+maps[387] layouts={38, 39, 0}		<- unused
+maps[388] layouts={38, 39, 0}		<- unused
+
+cave to the ancient castle
+maps[401] layouts={266, 267, 0}
+maps[402] layouts={266, 267, 0}
+
+ancient castle indoors
+maps[406] layouts={268, 269, 0}
+maps[408] layouts={268, 269, 0}
+
+========== ONE ROOM PER MAP ==========
+
+blackjack
+maps[6] layouts={185, 186, 0}
+maps[10] layouts={185, 186, 0}
+maps[13] layouts={185, 0, 0}
+
+falcon
+maps[11] layouts={187, 186, 0}
+maps[17] layouts={187, 186, 0}
+
+chocobo stables
+maps[14] layouts={293, 294, 0}
+maps[16] layouts={293, 294, 0}
+
+narshe intro cliff
+maps[18] layouts={109, 108, 0}
+
+narshe south
+maps[19] layouts={54, 55, 157}
+maps[20] layouts={54, 55, 157}
+maps[32] layouts={54, 55, 98}
+
+narshe north hilltop kefka battle area
+maps[22] layouts={62, 63, 0}
+maps[34] layouts={62, 63, 0}
+
+narshe hilltop where tritoch is sitting
+maps[23] layouts={107, 108, 222}
+maps[35] layouts={107, 108, 222}
+maps[211] layouts={107, 108, 0}
+
+south figaro
+maps[47] layouts={7, 8, 317}
+maps[74] layouts={7, 8, 317}
+maps[75] layouts={7, 8, 317}
+
+figaro castle outdoors
+maps[55] layouts={11, 12, 0}
+
+figaro castle desert sand / kefka's march
+maps[56] layouts={159, 0, 0}
+
+south figaro docks
+maps[91] layouts={60, 61, 328}
+maps[220] layouts={60, 61, 328}
+
+sabin's house & duncan's house
+maps[93] layouts={21, 22, 0}
+maps[127] layouts={21, 22, 0}
+
+lete river
+maps[113] layouts={25, 26, 27}
+maps[190] layouts={25, 26, 27}
+
+gau's dad's house
+maps[115] layouts={166, 167, 0}
+maps[131] layouts={166, 167, 0}
+
+phoenix cave
+maps[118] layouts={58, 59, 0}		<- unused / bad gfx / bad size even
+maps[315] layouts={58, 59, 295}		<- phoenix cave upstairs
+maps[316] layouts={58, 59, 295}		<- phoenix cave upstairs, unused
+
+doma castle
+maps[120] layouts={9, 10, 0}
+maps[121] layouts={9, 10, 0}
+maps[125] layouts={9, 10, 0}
+maps[210] layouts={9, 10, 0}
+maps[285] layouts={9, 10, 0}
+
+daryl's tomb outside
+maps[122] layouts={181, 182, 0}		<- unused / bad gfx
+maps[297] layouts={181, 182, 0}		<- daryl's tomb, outside
+
+hilltop
+maps[129] layouts={172, 43, 0}
+maps[156] layouts={172, 173, 330}
+maps[181] layouts={172, 43, 0}
+
+phantom forest
+maps[130] layouts={225, 199, 200}
+maps[133] layouts={225, 199, 200}
+
+phantom forest 2
+maps[135] layouts={227, 199, 200}
+maps[174] layouts={227, 199, 200}
+
+phantom train station
+maps[138] layouts={64, 156, 0}
+maps[139] layouts={64, 156, 0}
+maps[141] layouts={64, 212, 0}
+maps[143] layouts={64, 155, 0}
+
+phantom train station #2
+maps[140] layouts={73, 156, 0}
+maps[142] layouts={73, 212, 0}
+
+train car
+maps[145] layouts={65, 66, 0}
+maps[322] layouts={65, 66, 0}
+
+mobliz
+maps[148] layouts={3, 4, 260}
+maps[157] layouts={3, 4, 260}
+
+mobliz WoR
+maps[158] layouts={129, 130, 262}
+maps[184] layouts={129, 130, 262}
+
+veldt river
+maps[159] layouts={179, 180, 331}		<- gau's intro
+maps[170] layouts={179, 180, 0}			<- clyde's dream
+
+crescent cave
+maps[167] layouts={194, 195, 0}
+maps[213] layouts={194, 195, 0}
+
+mt zozo outside
+maps[176] layouts={141, 43, 98}
+maps[214] layouts={141, 43, 0}
+
+mountain cliff
+maps[177] layouts={151, 152, 98}	<- mt zozo item cliff
+maps[318] layouts={151, 152, 0}		<- phoenix cave entrance
+
+thamasa outside
+maps[182] layouts={5, 6, 0}
+maps[302] layouts={5, 6, 0}
+maps[340] layouts={5, 6, 0}
+maps[341] layouts={5, 6, 0}
+maps[342] layouts={5, 6, 0}
+maps[343] layouts={5, 6, 285}
+maps[344] layouts={5, 6, 0}
+
+kohlingen outside
+maps[188] layouts={1, 2, 221}
+maps[189] layouts={1, 2, 221}
+
+jidoor outside
+maps[198] layouts={121, 122, 0}
+maps[392] layouts={121, 122, 258}
+
+opera stage
+maps[231] layouts={103, 104, 0}
+maps[233] layouts={103, 104, 0}
+maps[234] layouts={103, 104, 0}
+maps[235] layouts={103, 104, 0}
+maps[239] layouts={103, 104, 0}
+
+vector outdoors
+maps[240] layouts={85, 86, 0}
+maps[242] layouts={85, 86, 0}
+
+vector top
+maps[241] layouts={203, 204, 0}
+maps[244] layouts={203, 204, 0}
+
+kefka's tower, outdoors
+maps[261] layouts={280, 297, 98}
+maps[334] layouts={280, 297, 98}
+
+tzen
+maps[305] layouts={233, 234, 0}
+maps[306] layouts={233, 234, 0}
+
+albrook
+maps[323] layouts={13, 14, 319}
+maps[324] layouts={13, 14, 319}
+
+kefka final battle
+maps[336] layouts={299, 321, 296}
+maps[356] layouts={299, 300, 296}
+maps[357] layouts={299, 325, 325}
+
+fanatic's tower
+maps[359] layouts={251, 252, 98}
+maps[360] layouts={251, 252, 98}
+maps[361] layouts={251, 252, 98}
+maps[363] layouts={251, 252, 98}
+
+fanatic's tower indoors
+maps[365] layouts={273, 286, 0}
+maps[367] layouts={273, 286, 0}
+maps[368] layouts={273, 286, 0}
+maps[369] layouts={273, 286, 0}
+maps[370] layouts={273, 286, 0}
+
+floating continent
+maps[376] layouts={99, 100, 0}
+maps[393] layouts={99, 0, 98}
+maps[394] layouts={99, 100, 98}
+
+maps[389] layouts={254, 255, 98}	<- world ruin cutscene
+maps[395] layouts={254, 255, 0}
+
+solitary island beach
+maps[398] layouts={205, 206, 207}
+maps[400] layouts={205, 206, 207}
+maps[403] layouts={205, 206, 207}
+
+========== ONE-OFF LAYOUTS LAYOUTS ==========
+
+<- but truth is, any of these can have multiple rooms so long as it populates all rooms with objects with one single map
+maps[98] layouts={147, 148, 0}
+maps[100] layouts={45, 46, 47}
+maps[114] layouts={306, 307, 308}
+maps[117] layouts={28, 29, 0}
+maps[119] layouts={219, 220, 0}
+maps[132] layouts={198, 199, 200}
+maps[134] layouts={226, 199, 200}
+maps[144] layouts={188, 189, 0}
+maps[146] layouts={67, 68, 0}
+maps[147] layouts={71, 72, 0}
+maps[149] layouts={75, 76, 0}
+maps[151] layouts={79, 80, 0}
+maps[152] layouts={81, 82, 0}
+maps[153] layouts={91, 92, 0}
+maps[155] layouts={170, 171, 174}
+maps[166] layouts={196, 197, 0}
+maps[168] layouts={163, 164, 165}
+maps[169] layouts={34, 35, 318}
+maps[178] layouts={145, 43, 98}
+maps[185] layouts={213, 214, 236}
+maps[187] layouts={192, 193, 329}
+maps[216] layouts={249, 199, 250}
+maps[217] layouts={137, 138, 246}
+maps[219] layouts={175, 176, 177}
+maps[221] layouts={83, 84, 97}
+maps[236] layouts={232, 231, 0}
+maps[243] layouts={201, 202, 0}
+maps[253] layouts={101, 102, 140}
+maps[258] layouts={340, 341, 0}
+maps[259] layouts={342, 343, 346}
+maps[260] layouts={344, 345, 0}
+maps[262] layouts={161, 162, 338}
+maps[263] layouts={215, 216, 339}
+maps[266] layouts={256, 257, 0}
+maps[274] layouts={210, 211, 248}
+maps[278] layouts={142, 146, 277}
+maps[284] layouts={56, 57, 320}
+maps[301] layouts={276, 281, 0}
+maps[317] layouts={191, 326, 0}
+maps[319] layouts={127, 128, 0}
+maps[320] layouts={144, 110, 131}
+maps[321] layouts={132, 261, 0}
+maps[332] layouts={15, 16, 327}
+maps[333] layouts={322, 323, 324}
+maps[337] layouts={303, 304, 337}
+maps[351] layouts={78, 178, 224}
+maps[358] layouts={311, 312, 313}
+maps[362] layouts={74, 77, 98}
+maps[364] layouts={253, 272, 98}
+maps[366] layouts={287, 288, 0}
+maps[373] layouts={139, 173, 330}
+maps[374] layouts={143, 43, 0}
+maps[375] layouts={240, 241, 242}
+maps[377] layouts={135, 136, 0}
+maps[390] layouts={36, 37, 0}
+maps[391] layouts={217, 218, 0}
+maps[396] layouts={208, 209, 0}
+maps[399] layouts={48, 49, 0}
+maps[404] layouts={289, 290, 0}
+maps[405] layouts={291, 292, 0}
+maps[407] layouts={270, 271, 0}
+maps[409] layouts={332, 333, 0}
+maps[413] layouts={274, 275, 0}
+maps[414] layouts={272, 273, 0}
+
+========== NOT EMPTY ZERO LAYOUTS ==========
+
+maps[137] layouts={0, 156, 0}
+maps[215] layouts={0, 186, 0}
+maps[380] layouts={0, 100, 0}
+
+========== WORLD MAPS ETC ==========
+
+world maps / empty maps
+maps[0] layouts={0, 0, 0}
+maps[1] layouts={0, 0, 0}
+maps[2] layouts={0, 0, 0}
+maps[45] layouts={0, 0, 0}
+maps[46] layouts={0, 0, 0}
+maps[199] layouts={0, 0, 0}
+maps[222] layouts={0, 0, 0}
+maps[223] layouts={0, 0, 0}
+maps[224] layouts={0, 0, 0}
+maps[227] layouts={0, 0, 0}
+maps[228] layouts={0, 0, 0}
+maps[229] layouts={0, 0, 0}
+maps[230] layouts={0, 0, 0}
+maps[286] layouts={0, 0, 0}
+
+empty maps
+maps[3] layouts={259, 0, 0}
+maps[4] layouts={259, 0, 0}
+maps[5] layouts={259, 0, 0}
+maps[9] layouts={259, 0, 0}

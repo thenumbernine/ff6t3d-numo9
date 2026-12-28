@@ -956,6 +956,7 @@ local voxelmapNameForIndex = {
 	"Figaro Castle",					-- 31 ... sheet 24, palette 67 (vanilla-map-palettes #0 and #6 combined, same as all vanilla Figaro Castle maps use)
 	"Figaro Cave Entrance",				-- 32
 	"Figaro Cave",						-- 33
+	"South Figaro",						-- 34
 }
 local voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)
 

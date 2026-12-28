@@ -8,7 +8,7 @@ this script is gonna ...
 - pop out args for Stage ctor, including their onLoad which creates entities for everything ... npcs, treasures, doors, bigdoors, touch-triggers.
 - make palettes, and output the paletteBlobNameForIndex
 
-( to do with the hand tuned script of everything)
+(to do with the hand tuned script of everything)
 ... but not doing anything for voxelmaps just yet.
 --]]
 
@@ -1817,8 +1817,8 @@ for _,info in ipairs{
 end
 
 for _,info in ipairs{
-	{Intro=72},
-	{WoB=69},
+	{Intro=72},				-- "Intro" is first-time-through in WoB
+	{WoB=69},				-- "WoB" is 3-way scenerio with Locke & Celes
 	{WoR=68},
 } do
 	local suffix, mapIndex = next(info)
@@ -1864,6 +1864,41 @@ for _,info in ipairs{
 		name = 'South Figaro Cave Exit - '..suffix..' - voxelmap version'
 	} -> setIsDay(false))
 end
+
+for _,info in ipairs{
+	{WoB=75},
+	{WoR=74},
+	{Occupied=47},	-- escaping past the docks in a treasure chest, while under Empire occupation
+} do
+	local suffix, mapIndex = next(info)
+	voxinfos:insert({
+		originalIndex = mapIndex,
+		voxelmap = voxelmapIndexForName!["South Figaro"],
+		sheet = sheetBlobIndexForName!['generic'],
+		palette = paletteBlobIndexForName!['generic'],
+		paletteOffset = 0,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
+		_2Dto3D_regions = {
+			{0,0, 0,16, 64,64, 0},
+		},
+		name = 'South Figaro - '..suffix..' - voxelmap version'
+	} -> setIsDay(true))
+end
+
+-- 91 is the dest of the WoB door, and WoR to, since it has the pirates...
+--- 220 also uses this layout but seems to not be used ...
+voxinfos:insert({
+	originalIndex = 91,
+	voxelmap = voxelmapIndexForName!["South Figaro"],
+	sheet = sheetBlobIndexForName!['generic'],
+	palette = paletteBlobIndexForName!['generic'],
+	paletteOffset = 0,
+	voxelmapCullSideFlags = 0x20,	-- outdoors
+	_2Dto3D_regions = {
+		{0,0, 1,0, 16,16, 0},
+	},
+	name = 'South Figaro Docks - '..suffix..' - voxelmap version'
+} -> setIsDay(true))
 
 
 -- finalize voxelmap stages
