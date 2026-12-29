@@ -1874,9 +1874,11 @@ for _,info in ipairs{
 	voxinfos:insert({
 		originalIndex = mapIndex,
 		voxelmap = voxelmapIndexForName!["South Figaro"],
-		sheet = sheetBlobIndexForName!['generic'],
-		palette = paletteBlobIndexForName!['generic'],
-		paletteOffset = 0,
+		-- South Figaro uses tileset=5, 6 and gfxs=10_11_7_8
+		-- sheets used by 2D South Figaro: 133-142, 301-309
+		sheet = sheetBlobIndexForName!['South Figaro - voxelmap'],
+		palette = 39,			-- 2D South Figaro's palette
+		paletteOffset = 128,	-- 2D South Figaro's palette-offset
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		_2Dto3D_regions = {
 			{0,0, 0,16, 64,64, 0},

@@ -833,6 +833,8 @@ local sheetBlobNameForIndex = {
 	'BattleAnimEffect175',		-- 669
 
 	'Character Menu',			-- 670 from ff6.characterMenuImages / ff6.characterMenuImageOffsets / ff6.characterMenuImageTileLayout
+
+	'South Figaro - voxelmap',	-- 671
 }
 local sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 assert.eq(493, sheetBlobIndexForName!['generated map sheet layer=3_z=0_gfxs=14_49_14_14_gfxLayer3=11_anim=4_640'])
@@ -842,8 +844,8 @@ assert.eq(669, sheetBlobIndexForName!['BattleAnimEffect175'])
 local paletteBlobNameForIndex = {
 	[0] = 'generic',			-- 0 = is just a mismash of character and thatch roof cottage stage palettes. I was using for handmade voxelmaps , then I used it in too many places...
 	'map_dynamic',				-- 1 = dynamic palette for map for scripted sequences
-	'old quantized world map',	-- 2 ... still used by the cube world voxelmaps
-	'Narshe',					-- 3
+	'old quantized world map',	-- 2 ... still used by the cube world voxelmaps ... which I'm tempted to get rid of ... unless I make one giant voxel-world ... this is also tempting ...
+	'Narshe',					-- 3 ... for voxelmap
 
 	'Battle Animations #1',		-- 4
 	'Battle Animations #2',
@@ -856,7 +858,7 @@ local paletteBlobNameForIndex = {
 
 	'Narshe Indoors',			-- 12 .. goes with sheet "Narshe Indoors" used in voxelmaps 13-23
 
-	'Narshe Mines',				-- 13 .. sheet "Narshe Mines"
+	'Narshe Mines',				-- 13 .. sheet "Narshe Mines", voxelmap-edition
 	'Narshe Animations',		-- 14 .. sheet "Narshe Animations": narshe town steam, gears, windmill
 
 	'Characters #1',			-- 15 \_ sheets: "Characters #1"-8 <-> ff6.characterPaletteIndexes[]
@@ -885,30 +887,104 @@ local paletteBlobNameForIndex = {
 	'Monsters #21',				-- 37
 
 	-- generated from scripts/build-stages.lua
+	-- each ff6-map-palette has 128 colors to it, so there's 2 ff6-map-palettes per numo9-palette
+
+	-- ff6 palette #0 used by maps 0, 1, 2, 45, 46, 54, 55, 56, 67, 199, 222, 223, 224, 227, 228, 229, 230, 236, 286
+	-- ff6 palette #1 used by maps 93, 115, 159, 170, 182, 185, 302, 340, 341, 342, 389
 	'generated maps #0',		-- 38
-	'generated maps #1',
+
+	-- ff6 palette #2 used by maps 120, 121, 125, 210, 285, 407
+	-- ff6 palette #3 used by maps 47, 75, 169, 198, 284, 306, 323, 392
+	'generated maps #1',		-- 39
+
+	-- ff6 palette #4 used by maps 91, 122, 187, 220, 332
+	-- ff6 palette #5 used by maps 37, 44, 51, 52, 53, 68, 69, 70, 72, 73, 90, 92, 114, 315, 316, 353, 358, 382, 383, 401, 402, 404, 405
 	'generated maps #2',		-- 40
+
+	-- ff6 palette #6 used by maps 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 89, 123, 124, 126, 232, 237, 238, 406, 408, 413
+	-- ff6 palette #7 used by maps 113, 168, 190, 390
 	'generated maps #3',
+
+	-- ff6 palette #8 used by maps 117, 118, 119
+	-- ff6 palette #9 used by maps 100, 103, 155, 167, 179, 180, 212, 213, 218, 276, 277, 278, 279, 280, 371, 375
 	'generated maps #4',
+
+	-- ff6 palette #10 used by maps 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 171, 172, 173, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 245, 246, 247, 248, 249, 288, 289, 290, 307, 308, 309, 310, 311, 312, 325, 326, 327, 328, 330, 378, 379
+	-- ff6 palette #11 used by maps 231, 233, 235, 239
 	'generated maps #5',
+
+	-- ff6 palette #12 used by maps 19, 20, 21, 32, 33, 39
+	-- ff6 palette #13 used by maps 18, 22, 23, 34, 35, 211
 	'generated maps #6',
+
+	-- ff6 palette #14 used by maps 137, 138, 139, 140, 141, 142, 143
+	-- ff6 palette #15 used by maps 3, 4, 5, 9, 144, 145, 146, 147, 149, 151, 152, 153, 321, 322
 	'generated maps #7',
+
+	-- ff6 palette #16 used by maps 221
+	-- ff6 palette #17 used by maps 240, 242, 253, 377
 	'generated maps #8',
+
+	-- ff6 palette #18 used by maps 109, 110, 111, 112, 150, 154, 183, 219
+	-- ff6 palette #19 used by maps 376, 380, 393, 394
 	'generated maps #9',
+
+	-- ff6 palette #20 used by maps 225, 226, 365, 366, 367, 368, 369, 370
+	-- ff6 palette #21 used by maps 36, 38, 40, 41, 42, 43, 48, 49, 50, 175, 281, 282, 283, 319, 320
 	'generated maps #10',
+
+	-- ff6 palette #22 used by maps 16, 127, 131, 158, 184, 189, 217, 297, 344, 396, 414
+	-- ff6 palette #23 used by maps 71, 95, 96, 97, 98, 99, 101, 102, 108, 129, 136, 156, 166, 176, 177, 178, 181, 318, 372, 373, 374, 381
 	'generated maps #11',
+
+	-- ff6 palette #24 used by maps 254, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 292, 296, 333, 352, 355, 409, 410
+	-- ff6 palette #25 used by maps 6, 10, 13, 215
 	'generated maps #12',		-- 50
+
+	-- ff6 palette #26 used by maps 7, 8, 12
+	-- ff6 palette #27 used by maps 317
 	'generated maps #13',
+
+	-- ff6 palette #28 used by maps 130, 132, 133, 134, 135, 174, 216
+	-- ff6 palette #29 used by maps 241, 243, 244, 257, 258, 260, 329, 337
 	'generated maps #14',
+
+	-- ff6 palette #30 used by maps 398, 400, 403
+	-- ff6 palette #31 used by maps 250, 251, 252, 255, 291, 304, 331, 335, 354, 412
 	'generated maps #15',
+
+	-- ff6 palette #32 used by maps 275, 313, 314, 384, 385, 386, 387, 388
+	-- ff6 palette #33 used by maps 391
 	'generated maps #16',
+
+	-- ff6 palette #34 used by maps 256, 259, 261, 287, 293, 294, 295, 303, 334, 336, 338, 339, 357, 411
+	-- ff6 palette #35 used by maps 351
 	'generated maps #17',
+
+	-- ff6 palette #36 used by maps 15, 94, 116, 128, 160, 161, 162, 163, 164, 165, 186, 191, 192, 193, 194, 195, 196, 197, 345, 346, 347, 348, 349, 350, 397
+	-- ff6 palette #37 used by maps 24, 25, 26, 27, 28, 29, 30, 31, 104, 105, 106, 107
 	'generated maps #18',
+
+	-- ff6 palette #38 used by maps 14, 148, 157, 188, 343, 395
+	-- ff6 palette #39 used by maps 234
 	'generated maps #19',
+
+	-- ff6 palette #40 used by maps 298, 299, 300
+	-- ff6 palette #41 used by maps 74, 305, 324
 	'generated maps #20',
+
+	-- ff6 palette #42 used by maps 359, 360, 361, 362, 363, 364
+	-- ff6 palette #43 used by maps 356
 	'generated maps #21',
+
+	-- ff6 palette #44 used by maps 399
+	-- ff6 palette #45 used by maps 11, 17
 	'generated maps #22',		-- 60
+
+	-- ff6 palette #46 used by maps 301
+	-- ff6 palette #47 used by maps 214
 	'generated maps #23',		-- 61
+
 	'generated world',			-- 62
 	'generated airship',		-- 63
 	'generated serpent trench',	-- 64
