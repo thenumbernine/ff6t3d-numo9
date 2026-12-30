@@ -1892,9 +1892,9 @@ end
 voxinfos:insert({
 	originalIndex = 91,
 	voxelmap = voxelmapIndexForName!["South Figaro"],
-	sheet = sheetBlobIndexForName!['generic'],
-	palette = paletteBlobIndexForName!['generic'],
-	paletteOffset = 0,
+	sheet = sheetBlobIndexForName!['South Figaro - voxelmap'],
+	palette = 39,			-- 2D South Figaro's palette
+	paletteOffset = 128,	-- 2D South Figaro's palette-offset
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	_2Dto3D_regions = {
 		{0,0, 1,0, 16,16, 0},
