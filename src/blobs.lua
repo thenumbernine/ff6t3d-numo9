@@ -97,7 +97,7 @@ such that in .obj files, -64 maps to mesh coord -16384 maps to voxel coord -1/2
 mesh texcoords are float [0,1] from ([-128, 127] + 1/2) / 256
 --]]
 local mesh3DNameForIndex = table{
-	[0] = 'cube',
+	[0] = 'cube',							-- 0 = cube, 16x16 texels
 	'slope',								-- 1 - slope from x-=z- to x+=z+, with 16x16 texcoords
 	'quad',									-- 2 - quad with 16x16 texcoords, y-flipped so in a RHS system with x-right y-up the sprites will look correct
 	'quad uv8',								-- 3 - quad with 8x8 texcoords, y-flipped so in a RHS system with x-right y-up the sprites will look correct
@@ -115,9 +115,12 @@ local mesh3DNameForIndex = table{
 	'well',									-- 13 - copy of 11, half high, 40% wider, and maybe with some wood boards set up for the bucket and crank.
 	'half-tile high stairs',				-- 14 - half-tile high with half-tile in front that is stairs, then rounded on sides to extend over the unit bounds by 1/2 or so.
 	'plus quad', 							-- 15 - quad with 16x16 texcoords (like #2) but two of them along the x and y planes so their intersecting axis is along z. used for + trees.
+
 	'cube without bottom',					-- 16 -- TODO not needed anymore now that I have voxelmap cull faces.  cube like 0 but with no z- side.  good for occluding the bottom of your level.
+
 	'cube with top, mirrored',				-- 17 ... can't 3D orientations do this? cube like 4 but with ... x-axis mirrored, and handedness converted back to rhs.
 	'cube mirrored',						-- 18 - cube like 0 but with ... x-axis mirrored, and handedness converted back to rhs.
+
 	'bottom quarter cube',					-- 19 - cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
 	'Narshe sloped chimney',				-- 20
 	'Thamasa square chimney',				-- 21
@@ -146,6 +149,8 @@ local mesh3DNameForIndex = table{
 	'top quarter cube',						-- 44
 	'stairs',								-- 45 = minecraft-style stairs
 	'stairs y+, texcoords unchanged',		-- 46 = minecraft-style stairs
+	'cube half on x- side',					-- 47 = cube split down center, only x- side remaining.
+	'cube with abs tc',						-- 48 = cube but instead of maintaining orientation of texcoords on all horizontal faces, I just use the vertex coords for tex-coords as-is, so that the plus side is mirror the minus side for X & Y ... & Z too why not.
 }
 local mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
