@@ -96,9 +96,9 @@ maps[7] layouts={183, 184, 0}
 maps[12] layouts={183, 184, 0}
 
 narshe north
-maps[21] layouts={113, 114, 190}
-maps[33] layouts={113, 114, 98}
-maps[39] layouts={113, 114, 190}
+maps[21] layouts={113, 114, 190}	<- DONE - narshe north
+maps[33] layouts={113, 114, 98}		<- DONE - narshe north
+maps[39] layouts={113, 114, 190}	<- DONE - narshe north
 maps[103] layouts={113, 114, 190}	<- vargas save point
 maps[218] layouts={113, 114, 190}	<- esperville cave
 
@@ -284,6 +284,11 @@ maps[408] layouts={268, 269, 0}
 
 ========== ONE ROOM PER MAP ==========
 
+DONE sabin's house & duncan's house
+maps[93] layouts={21, 22, 0}
+maps[127] layouts={21, 22, 0}
+
+
 blackjack
 maps[6] layouts={185, 186, 0}
 maps[10] layouts={185, 186, 0}
@@ -297,10 +302,10 @@ chocobo stables
 maps[14] layouts={293, 294, 0}
 maps[16] layouts={293, 294, 0}
 
-narshe intro cliff
+DONE narshe intro cliff
 maps[18] layouts={109, 108, 0}
 
-narshe south
+DONE narshe south
 maps[19] layouts={54, 55, 157}
 maps[20] layouts={54, 55, 157}
 maps[32] layouts={54, 55, 98}
@@ -314,24 +319,20 @@ maps[23] layouts={107, 108, 222}
 maps[35] layouts={107, 108, 222}
 maps[211] layouts={107, 108, 0}
 
-south figaro
+DONE south figaro
 maps[47] layouts={7, 8, 317}
 maps[74] layouts={7, 8, 317}
 maps[75] layouts={7, 8, 317}
 
-figaro castle outdoors
+DONE figaro castle outdoors
 maps[55] layouts={11, 12, 0}
 
-figaro castle desert sand / kefka's march
-maps[56] layouts={159, 0, 0}
-
-south figaro docks
+DONE south figaro docks
 maps[91] layouts={60, 61, 328}
 maps[220] layouts={60, 61, 328}
 
-sabin's house & duncan's house
-maps[93] layouts={21, 22, 0}
-maps[127] layouts={21, 22, 0}
+figaro castle desert sand / kefka's march
+maps[56] layouts={159, 0, 0}
 
 lete river
 maps[113] layouts={25, 26, 27}

@@ -101,12 +101,21 @@ Here are the stages, in roughly the order they appear in the game:
 
 ### WoB
 - ✅ WoB world map
-- ✅ narshe outdoors
+- ✅ narshe
+- - ✅ outdoors
+- - ✅ indoors
+- - ✅ north mines
+- - ✅ west caves
+- - ❌ hilltop
 - ✅ figaro castle
 - ✅ cave to south figaro
+- - ❌ WoR cave from turtle room to castle prison
 - ❌ south figaro
-- ✅ sabin's house
-- ❌ mt kolts ... maybe more than 1 voxelmap for this one ..
+- - ✅ outdoors
+- - ❌ indoors
+- ✅ sabin's / duncan's house
+- - ❌ change its palette
+- ❌ mt kolts
 - ❌ returners hideout
 - ❌ lete river
 - ❌ gau's dad's house
@@ -119,8 +128,6 @@ Here are the stages, in roughly the order they appear in the game:
 - ❌ crescent mountain cave WoB
 - ❌ serpent trench
 - ❌ nikeah
-- ❌ narshe hilltop
-- ✅ narshe indoors
 - ❌ kohlingen
 - ❌ dragon's neck crazy guy
 - ❌ jidoor
@@ -135,7 +142,7 @@ Here are the stages, in roughly the order they appear in the game:
 - ❌ phoenix cave / cave of sealed gate
 - ❌ vector emperor ziggurat
 - ❌ esperville
-- ✅ thamasa ... already done
+- ✅ thamasa
 - ❌ cave of the statues
 - ❌ floating continent
 
@@ -143,7 +150,7 @@ Here are the stages, in roughly the order they appear in the game:
 - ❌ WoB world map
 - ❌ solitary island
 - ❌ daryl's tomb
-- ✅ colosseu
+- ✅ colosseum
 - ❌ jidoor owzer's house
 - ❌ mt zozo
 - ❌ fanatic's tower

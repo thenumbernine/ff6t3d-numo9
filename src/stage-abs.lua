@@ -109,6 +109,21 @@ StageAbs.getBlock = |:, x, y, z| do
 		then
 			return 0xffffffff
 		end
+	elseif self.voxelmap == voxelmapIndexForName['South Figaro'] then
+		-- SOUTH FIGARO
+		local tile = block & 0x3ff
+		local mesh = (block >> 10) & 0xffff
+		-- door:
+		if tile == 0x308
+		or tile == 0x2c8
+		-- fence
+		or mesh == 50
+		or mesh == 10
+		-- sign
+		or mesh == 2
+		then
+			return 0xffffffff
+		end
 	end
 
 	return block
