@@ -1016,21 +1016,22 @@ Client.render = |:|do
 		local sunz = view.center.z + 10 * math.cos(math.rad(Lights.sunlight.pitch))
 		Lights.sunlight.znear = -4
 		Lights.sunlight.zfar = 30
-		-- [[
+		--[[
 		Lights:makeSunLight(64, sunx, suny, sunz)
 		--]]
-		--[[ can I get CSR to work?
-		local addr1 = Lights:makeSunLight(16, sunx, suny, sunz)
-		local dist2 = 16+32
-		local addr2 = Lights:makeSunLight(32,
-			view.center.x + view.fwdx * dist2,
-			view.center.y + view.fwdy * dist2,
-			view.center.z) -- + view.fwdz * dist2)
-		local dist3 = 16+32*2+64
-		local addr3 = Lights:makeSunLight(64,
-			view.center.x + view.fwdx * dist3,
-			view.center.y + view.fwdy * dist3,
-			view.center.z) -- + view.fwdz * dist3)
+		-- [[ can I get CSR to work?
+		-- somehow this is looking worse...
+		local addr1 = Lights:makeSunLight(64, sunx, suny, sunz)
+--		local dist2 = 16+32
+		local addr2 = Lights:makeSunLight(256, sunx, suny, sunz)
+--			view.center.x + view.fwdx * dist2,
+--			view.center.y + view.fwdy * dist2,
+--			view.center.z) -- + view.fwdz * dist2)
+--		local dist3 = 16+32*2+64
+		local addr3 = Lights:makeSunLight(1024, sunx, suny, sunz)
+--			view.center.x + view.fwdx * dist3,
+--			view.center.y + view.fwdy * dist3,
+--			view.center.z) -- + view.fwdz * dist3)
 		-- tell CSR to skip past the batch upon hit
 		pokew(addr1 + Lights.lightHitIncIndexOffset, 2)
 		pokew(addr2 + Lights.lightHitIncIndexOffset, 1)
