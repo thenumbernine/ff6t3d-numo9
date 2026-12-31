@@ -9,9 +9,6 @@ Treasure.name = 'Treasure'
 Treasure.solid = false
 Treasure.canBattle = false
 
--- TODO just use spriteIndex spriteWidth spriteHeight
-Treasure.anim = anims!.treasure_chest
-
 -- require 'ff6.charstats'.characterPaletteIndexes[1+84],
 -- where 84 is the treasure_chest sprite
 -- and that might be in the require 'charstats'.spritesForChars, but I haven't filled it out all the way
@@ -25,6 +22,14 @@ Treasure.gold = 0
 
 Treasure.init=|:,args|do
 	Treasure.super.init(self, args)
+
+	if self.stage.getTile then
+		local tile = self.stage:getTile(1, self.standPos:unpack())
+		-- if its tile is not a treasure chest then hide it
+		if tile ~= 68 and tile ~= 70 then
+			self.invisible = true
+		end
+	end
 
 	-- show the 'empty' message
 	self.treasureEmpty = args.treasureEmpty
@@ -117,7 +122,8 @@ Treasure.openChest=|:|do
 	-- ... this way at least you could have dif tilesheets with dif treasure chest tiles at dif locs in them.
 	-- but nah, i guess all tile sheets must have chest and open-chest in the same place.
 	local stage = self.stage
-	if stage.getTile and stage.setTile then	-- if i'ts a vanilla stage
+	-- if it's a vanilla stage
+	if stage and stage.getTile and stage.setTile then
 		local x, y = self.standPos:unpack()
 		-- self pos y is flipped for FC coords
 		-- but tilemap locations are vanilla coords

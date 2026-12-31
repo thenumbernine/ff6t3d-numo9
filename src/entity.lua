@@ -493,7 +493,8 @@ Entity.vehicleCharYOfs = {
 }
 Entity.chocoboHeadTailOfs = -.5
 Entity.draw = |:,client|do
-	if self.hidden then return end
+	if self.hidden then return end			-- this is event-script-hidden which means a lot more than just not drawn ...
+	if self.invisible then return end		-- and since I have anim==nil as a '?', I'll have .invisible as my 'skip :draw()'
 	if self.scriptDeleted then return end
 	-- hmmmmm there are script sequences when characters not in the party (i.e. in hidden-army) are in script play
 	-- and likewise there are times when characters not-in-the-party , if they were following you , they'd be dragged around with you on-screen

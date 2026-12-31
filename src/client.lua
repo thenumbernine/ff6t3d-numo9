@@ -1,3 +1,4 @@
+local vec3 = require 'vec.vec3'
 local Lights = require 'numo9.lights'
 local getScreenSize = require 'numo9.screen'.getScreenSize
 local defs = require 'defs'
@@ -635,7 +636,9 @@ end
 				and (o.say or o.onAct)
 				and o.standPos.x == ent.standPos.x + dir.x
 				and o.standPos.y == ent.standPos.y + dir.y
-				and o.standPos.z == ent.standPos.z + dir.z
+				and (o.standPos.z == ent.standPos.z + dir.z
+					or o.standPos.z == ent.standPos.z + dir.z + 1	-- check treasures on the tile above the one in front of you ... I guess this is how I will make treasures-in-barrels work ...
+				)
 				-- army-hidden means 'hide army from menu'
 				-- but its characters right now are the unused ones, who should still be visible on world map
 				-- does that mean you can still talk to them?
@@ -991,6 +994,9 @@ Client.render = |:|do
 	end
 	view:setup()
 
+	-- NOTE TO SELF, try to setup all the lights before doing any geometry rendering...
+	-- otherwise the light matrices will be off by one frame (right?)
+
 	--updateLightsThisFrame = 0 == 0x1f & peekl(ramaddr'romUpdateCounter')
 	updateLightsThisFrame = true
 
@@ -1005,19 +1011,31 @@ Client.render = |:|do
 
 	-- daytime?
 	if useSunlight then
-		local vec3 = require 'vec.vec3'
 		local sunx = view.center.x + 10 * math.sin(math.rad(Lights.sunlight.pitch)) * math.cos(math.rad(Lights.sunlight.yaw))
 		local suny = view.center.y + 10 * math.sin(math.rad(Lights.sunlight.pitch)) * math.sin(math.rad(Lights.sunlight.yaw))
 		local sunz = view.center.z + 10 * math.cos(math.rad(Lights.sunlight.pitch))
 		Lights.sunlight.znear = -4
 		Lights.sunlight.zfar = 30
+		-- [[
 		Lights:makeSunLight(64, sunx, suny, sunz)
-		--local addr2 = Lights:makeSunLight(32, (view.center + fwd * (16+32)):unpack())
-		--local addr3 = Lights:makeSunLight(64, (view.center + fwd * (16+32*2+64)):unpack())
+		--]]
+		--[[ can I get CSR to work?
+		local addr1 = Lights:makeSunLight(16, sunx, suny, sunz)
+		local dist2 = 16+32
+		local addr2 = Lights:makeSunLight(32,
+			view.center.x + view.fwdx * dist2,
+			view.center.y + view.fwdy * dist2,
+			view.center.z) -- + view.fwdz * dist2)
+		local dist3 = 16+32*2+64
+		local addr3 = Lights:makeSunLight(64,
+			view.center.x + view.fwdx * dist3,
+			view.center.y + view.fwdy * dist3,
+			view.center.z) -- + view.fwdz * dist3)
 		-- tell CSR to skip past the batch upon hit
-		--pokew(addr1 + Lights.lightHitIncIndexOffset, Lights.count - index#1)
-		--pokew(addr2 + Lights.lightHitIncIndexOffset, Lights.count - index#2)
-		--pokew(addr3 + Lights.lightHitIncIndexOffset, Lights.count - index#3)
+		pokew(addr1 + Lights.lightHitIncIndexOffset, 2)
+		pokew(addr2 + Lights.lightHitIncIndexOffset, 1)
+		--pokew(addr3 + Lights.lightHitIncIndexOffset, 0)
+		--]]
 	else
 -- [[ spotlight/torchlight on main client only
 		if useTorch == 2 then
