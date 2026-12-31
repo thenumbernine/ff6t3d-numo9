@@ -37,7 +37,6 @@ HD2DFlags = 0xff
 
 -- these don't look so great at the moment:
 HD2DFlags &= ~HD2DFlags_useHDR		-- disable HDR
-HD2DFlags &= ~HD2DFlags_useDoF		-- disable DoF
 
 useFlushHD2D = true
 
