@@ -107,14 +107,18 @@ Here are the stages, in roughly the order they appear in the game:
 - - ✅ north mines
 - - ✅ west caves
 - - ❌ hilltop
+- - fix up building edges, change palette to be original narshe map palette... proly requires a new sprite-sheet too ...
 - ✅ figaro castle
+- - ❌ this was an experiment in merging indoors and outdoors into a single voxelmap. I think it failed. replace it with a 1:1 version ...
 - ✅ cave to south figaro
 - - ❌ WoR cave from turtle room to castle prison
 - ❌ south figaro
 - - ✅ outdoors
 - - ❌ indoors
-- ✅ sabin's / duncan's house
-- - ❌ change its palette
+- ❌ sabin's / duncan's house
+- - ✅ outdoors
+- - ❌ indoors
+- - ❌ use original palette
 - ❌ mt kolts
 - ❌ returners hideout
 - ❌ lete river
@@ -142,7 +146,10 @@ Here are the stages, in roughly the order they appear in the game:
 - ❌ phoenix cave / cave of sealed gate
 - ❌ vector emperor ziggurat
 - ❌ esperville
-- ✅ thamasa
+- ❌ thamasa
+- - ✅ outdoors
+- - ❌ indoors
+- - ❌ use original palette.
 - ❌ cave of the statues
 - ❌ floating continent
 
@@ -151,6 +158,8 @@ Here are the stages, in roughly the order they appear in the game:
 - ❌ solitary island
 - ❌ daryl's tomb
 - ✅ colosseum
+- - ❌ this is another all-in-one-voxelmap that I should replace with 1:1
+- - ❌ use original palette.
 - ❌ jidoor owzer's house
 - ❌ mt zozo
 - ❌ fanatic's tower
