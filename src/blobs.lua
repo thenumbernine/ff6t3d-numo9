@@ -157,6 +157,7 @@ local mesh3DNameForIndex = table{
 	'sloped quad on x+ side',				-- 52 = used for bannisters on sloped tiles
 	'bannister and finial, one side, sloped', -- 53 = same but with finial
 	'bannister and finial, outward corner', -- 54
+	'slope separate sides',					-- 55 = slope but with top texels the tile above it
 }
 local mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
