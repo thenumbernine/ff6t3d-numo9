@@ -151,6 +151,12 @@ local mesh3DNameForIndex = table{
 	'stairs y+, texcoords unchanged',		-- 46 = minecraft-style stairs
 	'cube half on x- side',					-- 47 = cube split down center, only x- side remaining.
 	'cube with abs tc',						-- 48 = cube but instead of maintaining orientation of texcoords on all horizontal faces, I just use the vertex coords for tex-coords as-is, so that the plus side is mirror the minus side for X & Y ... & Z too why not.
+	'stone standing chimney',				-- 49 = the one in south figaro
+	'bannister and finial, corner',			-- 50
+	'bannister and finial, one side',		-- 51
+	'sloped quad on x+ side',				-- 52 = used for bannisters on sloped tiles
+	'bannister and finial, one side, sloped', -- 53 = same but with finial
+	'bannister and finial, outward corner', -- 54
 }
 local mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
 
