@@ -1585,35 +1585,35 @@ local layouts = table{
 	['south figaro indoors'] = {
 		{	-- old man's 1st floor
 			test = |x,y| x < 20 and y < 20,
-			[86] = true,
+			[86] = "South Figaro - Old Man's House - voxelmap version",
 		},
-		{	-- rich man secret exit
+		{	-- rich man secret exit .. with the elixir
 			test = |x,y| x < 20 and y < 40,
-			[86] = true,
+			[86] = "South Figaro - Rich Man's Secret Exit - voxelmap version",
 		},
 		{	-- secret passage under old man's house to rich guy's house
 			test = |x,y| x < 20,
-			[86] = true,
+			[86] = "South Figaro - Old Man's House - voxelmap version",
 		},
 		{	-- old man's 2nd floor
 			test = |x,y| x < 44 and y < 30,
-			[86] = true,
+			[86] = "South Figaro - Old Man's House - voxelmap version",
 		},
 		{	-- cafe / beside inn
 			test = |x,y| x < 44,
-			[78] = true,
+			[78] = true,	-- maps to the same voxelmap as the other 78, so just use 'true'
 		},
 		{	-- relic shop / underneath inn
 			test = |x,y| x < 64 and y < 20,
-			[76] = true,
+			[76] = true,	-- maps to the same voxelmap as the other 76, so just use 'true'
 		},
 		{	-- stairs behind duncan's wife's house to basement
 			test = |x,y| x < 64 and y < 40,
-			[86] = true,
+			[86] = "South Figaro - Stairs Behind Duncan's Wife's House - voxelmap version",
 		},
 		{	-- duncan's wife's house
 			test = |x,y| x < 64,
-			[86] = true,
+			[86] = "South Figaro - Duncan's Wife's House - voxelmap version",
 		},
 		{	-- inn / above relic shop / beside cafe
 			test = |x,y| x < 96 and y < 24,
@@ -1643,6 +1643,9 @@ local layouts = table{
 			[85] = true,
 		},
 	},
+
+	-- TODO layouts {52, 53, 0} for south figaro rich man's house indoors
+	-- TODO layouts {69, 70, 0} for south figaro basement
 }:map(|v| Layout(v))
 
 --[[

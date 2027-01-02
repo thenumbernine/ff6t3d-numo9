@@ -850,6 +850,7 @@ local sheetBlobNameForIndex = {
 
 	'South Figaro - voxelmap',	-- 671 - goes with palette 39/ofs 128
 	'Chocobo Stable - voxelmap',-- 672
+	'South Figaro Indoors - voxelmap',-- 673 ... also Chocobo Stable Indoors, probably more
 }
 local sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 assert.eq(493, sheetBlobIndexForName!['generated map sheet layer=3_z=0_gfxs=14_49_14_14_gfxLayer3=11_anim=4_640'])
@@ -1013,42 +1014,50 @@ local paletteBlobIndexForName = table.map(paletteBlobNameForIndex, |name,i| (i,n
 
 -- voxelmap name for key
 local voxelmapNameForIndex = {
-	[0] = "Sabin's House",				-- 0
-	"Thamasa",							-- 1
-	"Orbonne Monestary",				-- 2 ... maybe I'll get rid of this?
-	"Temp Procedural World",			-- 3 ... got rid of this and replaced with a 1x1x1 ... but I'm too lazy to reorder
-	"Figaro Castle Library",			-- 4
-	"World of Balance Cube",			-- 5 ... I got rid of this ... maybe I should bring it back? idk.
-	"World of Balance Cube Side 1",		-- 6
-	"World of Balance Cube Side 2",		-- 7
-	"World of Balance Cube Side 3",		-- 8
-	"World of Balance Cube Side 4",		-- 9
-	"World of Balance Cube North Pole",	-- 10
-	"World of Balance Cube South Pole",	-- 11
-	"Narshe",							-- 12 <-> maps #19, 20, 32
-	"Narshe 2",							-- 13 <-> maps #21, 33, 39
-	"Narshe Weapon Shop",				-- 14 <-> map #24
-	"Narshe Armor Shop",				-- 15 <-> map #25
-	"Narshe Item Shop",					-- 16 <-> map #26
-	"Narshe Relic Shop",				-- 17 <-> map #27
-	"Narshe Inn",						-- 18 <-> map #28
-	"Narshe Elder's House",				-- 19 <-> map #30
-	"Narshe Treasure House",			-- 20 <-> map #30
-	"Narshe Arvis' House",				-- 21 <-> map #30
-	"Narshe Old Man's House",			-- 22 <-> map #30
-	"Narshe Tutorial House",			-- 23 <-> maps #104, 105, 106, 107
-	'Narshe Intro Cliff',				-- 24 <-> map #18
-	"Narshe North Caves",				-- 25
-	"Narshe West Caves",				-- 26
-	"Colosseum",						-- 27
-	"World of Balance FlatWorld",		-- 28 <-> map #0
-	"Narshe West Caves #1 & #2",		-- 29
-	"Narshe Moogle Caves",				-- 30 (use sheet 113 for moogle hay)
-	"Figaro Castle",					-- 31 ... sheet 24, palette 67 (vanilla-map-palettes #0 and #6 combined, same as all vanilla Figaro Castle maps use)
-	"Figaro Cave Entrance",				-- 32
-	"Figaro Cave",						-- 33
-	"South Figaro",						-- 34
-	"Chocobo Stable",					-- 35
+	[0] = "Sabin's House",					-- 0
+	"Thamasa",								-- 1
+	"Orbonne Monestary",					-- 2 ... maybe I'll get rid of this?
+	"Temp Procedural World",				-- 3 ... got rid of this and replaced with a 1x1x1 ... but I'm too lazy to reorder
+	"Figaro Castle Library",				-- 4
+	"World of Balance Cube",				-- 5 ... I got rid of this ... maybe I should bring it back? idk.
+	"World of Balance Cube Side 1",			-- 6
+	"World of Balance Cube Side 2",			-- 7
+	"World of Balance Cube Side 3",			-- 8
+	"World of Balance Cube Side 4",			-- 9
+	"World of Balance Cube North Pole",		-- 10
+	"World of Balance Cube South Pole",		-- 11
+	"Narshe",								-- 12 <-> maps #19, 20, 32
+	"Narshe 2",								-- 13 <-> maps #21, 33, 39
+	"Narshe Weapon Shop",					-- 14 <-> map #24
+	"Narshe Armor Shop",					-- 15 <-> map #25
+	"Narshe Item Shop",						-- 16 <-> map #26
+	"Narshe Relic Shop",					-- 17 <-> map #27
+	"Narshe Inn",							-- 18 <-> map #28
+	"Narshe Elder's House",					-- 19 <-> map #30
+	"Narshe Treasure House",				-- 20 <-> map #30
+	"Narshe Arvis' House",					-- 21 <-> map #30
+	"Narshe Old Man's House",				-- 22 <-> map #30
+	"Narshe Tutorial House",				-- 23 <-> maps #104, 105, 106, 107
+	'Narshe Intro Cliff',					-- 24 <-> map #18
+	"Narshe North Caves",					-- 25
+	"Narshe West Caves",					-- 26
+	"Colosseum",							-- 27
+	"World of Balance FlatWorld",			-- 28 <-> map #0
+	"Narshe West Caves #1 & #2",			-- 29
+	"Narshe Moogle Caves",					-- 30 (use sheet 113 for moogle hay)
+	"Figaro Castle",						-- 31 ... sheet 24, palette 67 (vanilla-map-palettes #0 and #6 combined, same as all vanilla Figaro Castle maps use)
+	"Figaro Cave Entrance",					-- 32
+	"Figaro Cave",							-- 33
+	"South Figaro",							-- 34
+	"Chocobo Stable",						-- 35
+	"Chocobo Stable - Indoors",				-- 36
+	"South Figaro - Rich Man's House",		-- 37 ... holds the elixir stairs from ff6-map #86,
+	"South Figaro - Stairs Behind Duncan's Wife's House", -- 38 ... which goes to basement
+	"South Figaro - Old Man's House",		-- 39
+	"South Figaro - Relic Shop, Inn, Cafe",	-- 40
+	"South Figaro - Duncan's Wife's House",	-- 41
+	"South Figaro - Weapon and Armor Shop",	-- 42
+	"South Figaro - Item Shop",				-- 43
 }
 local voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)
 

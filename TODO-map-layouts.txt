@@ -67,17 +67,33 @@ maps[53] layouts={228, 229, 0}		<- cave from south figaro caves to figaro castle
 maps[175] layouts={228, 229, 230}	<-serpent trench caves
 
 south figaro indoors
-maps[15] layouts={32, 33, 0}		<- chocobo stable indoors
-maps[31] layouts={32, 33, 0}		<- unused/empty ... name is "CHOCOBO STABLE" ... unfinished stable?
-maps[76] layouts={32, 33, 0}		<- relic shop, inn (cafe upstairs)
-maps[77] layouts={32, 33, 0}		<- weapon & armor shop
-maps[78] layouts={32, 33, 0}		<- cafe, cafe basement (cider merchant)
+maps[15] layouts={32, 33, 0}		<- WoB world map chocobo stable indoors
+maps[31] layouts={32, 33, 0}		<- unused/empty ... name is "CHOCOBO STABLE" ... everything8215 says it's Narshe's Chocobo stable ... but there is no Narshe Chocobo stable ...
+maps[76] layouts={32, 33, 0}		<- South Figaro relic shop, inn (cafe upstairs)
+maps[77] layouts={32, 33, 0}		<- South Figaro weapon & armor shop
+maps[78] layouts={32, 33, 0}		<- South Figaro cafe, cafe basement (cider merchant)
 maps[79] layouts={32, 33, 0}		<- unused/empty
-maps[80] layouts={32, 33, 0}		<- chocobo stable indoors
-maps[85] layouts={32, 33, 0}		<- item shop
-maps[86] layouts={32, 33, 0}		<- old man, old man basement, secret tunnel under rich guy, basement exit, duncan's wife
-maps[173] layouts={32, 33, 0}		<- chocobo stable indoors
-maps[205] layouts={32, 33, 0}		<- chocobo stable indoors
+maps[80] layouts={32, 33, 0}		<- South Figaro chocobo stable indoors
+maps[85] layouts={32, 33, 0}		<- South Figaro item shop
+maps[86] layouts={32, 33, 0}		<- South Figaro old man, old man basement, secret tunnel under rich guy, basement exit, duncan's wife
+maps[173] layouts={32, 33, 0}		<- Nikeah chocobo stable indoors
+maps[205] layouts={32, 33, 0}		<- Jidoor chocobo stable indoors
+
+south figaro indoors #2: rich man's house, inn, shop, celes' holding room
+maps[81] layouts={52, 53, 0}
+maps[82] layouts={52, 53, 0}
+maps[88] layouts={52, 53, 0}
+maps[171] layouts={52, 53, 0}
+maps[172] layouts={52, 53, 0}
+maps[288] layouts={52, 53, 0}
+
+south figaro basement to escape
+maps[83] layouts={69, 70, 0}
+maps[84] layouts={69, 70, 0}
+maps[87] layouts={69, 70, 0}
+maps[277] layouts={69, 70, 0}
+
+
 
 mt kolts outdoors, south figaro cave outdoors entrance
 maps[71] layouts={42, 43, 0}	<- done only this so far (and voxelmap tiles are wrong)
@@ -101,20 +117,6 @@ maps[33] layouts={113, 114, 98}		<- DONE - narshe north
 maps[39] layouts={113, 114, 190}	<- DONE - narshe north
 maps[103] layouts={113, 114, 190}	<- vargas save point
 maps[218] layouts={113, 114, 190}	<- esperville cave
-
-south figaro indoors #2: rich man's house, inn, shop, celes' holding room
-maps[81] layouts={52, 53, 0}
-maps[82] layouts={52, 53, 0}
-maps[88] layouts={52, 53, 0}
-maps[171] layouts={52, 53, 0}
-maps[172] layouts={52, 53, 0}
-maps[288] layouts={52, 53, 0}
-
-south figaro basement to escape
-maps[83] layouts={69, 70, 0}
-maps[84] layouts={69, 70, 0}
-maps[87] layouts={69, 70, 0}
-maps[277] layouts={69, 70, 0}
 
 more indoors
 maps[92] layouts={50, 51, 0}	<- cave from turtle pond to figaro prison, room #1
