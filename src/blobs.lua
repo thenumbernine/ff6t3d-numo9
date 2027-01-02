@@ -848,7 +848,8 @@ local sheetBlobNameForIndex = {
 
 	'Character Menu',			-- 670 from ff6.characterMenuImages / ff6.characterMenuImageOffsets / ff6.characterMenuImageTileLayout
 
-	'South Figaro - voxelmap',	-- 671
+	'South Figaro - voxelmap',	-- 671 - goes with palette 39/ofs 128
+	'Chocobo Stable - voxelmap',-- 672
 }
 local sheetBlobIndexForName = table.map(sheetBlobNameForIndex, |name,i| (i,name)):setmetatable(nil)
 assert.eq(493, sheetBlobIndexForName!['generated map sheet layer=3_z=0_gfxs=14_49_14_14_gfxLayer3=11_anim=4_640'])
@@ -1047,6 +1048,7 @@ local voxelmapNameForIndex = {
 	"Figaro Cave Entrance",				-- 32
 	"Figaro Cave",						-- 33
 	"South Figaro",						-- 34
+	"Chocobo Stable",					-- 35
 }
 local voxelmapIndexForName = table.map(voxelmapNameForIndex, |name, i| (i, name)):setmetatable(nil)
 

@@ -1878,10 +1878,40 @@ for _,info in ipairs{
 end
 
 for _,info in ipairs{
+	{WoB=14},
+	{WoR=16},
+} do
+	local suffix, mapIndex = next(info)
+	local vanillaPalette = 38	-- TODO read from vanilla map #14
+	-- sheets used by 2D Chocobo Stable gfxs={4,5,52,7}: 62-66, 213-216, 297-300, 476-479
+	-- similar, gfxs={4,5,6,7}: 289-292, 468-471
+	voxinfos:insert({
+		originalIndex = mapIndex,
+		voxelmap = voxelmapIndexForName!["Chocobo Stable"],
+		sheet = sheetBlobIndexForName!["Chocobo Stable - voxelmap"],
+		palette = paletteBlobIndexForName!["generated maps #0"] + (vanillaPalette >> 1),
+		paletteOffset = (vanillaPalette & 1) << 7,
+		voxelmapCullSideFlags = 0x20,	-- outdoors
+		_2Dto3D_regions = {
+			{0,0, 0,0, 16,16, 0},
+		},
+		name = 'Chocobo Stable - '..suffix..' - voxelmap version',
+		_xformObject = |voxinfo, so, index, bigdoor|do
+			defaultXFormObject(voxinfo, so, index, bigdoor)
+			-- don't let trees mess with them
+			if so.class == 'Door' then
+				so.pos[3] = 1.001
+			end
+		end,
+	} -> setIsDay(true))
+end
+
+for _,info in ipairs{
 	{WoB=75},
 	{WoR=74},
 	{Occupied=47},	-- escaping past the docks in a treasure chest, while under Empire occupation
 } do
+	local vanillaPalette = 3	-- TODO read from vanilla map
 	local suffix, mapIndex = next(info)
 	voxinfos:insert({
 		originalIndex = mapIndex,
@@ -1889,8 +1919,8 @@ for _,info in ipairs{
 		-- South Figaro uses tileset=5, 6 and gfxs=10_11_7_8
 		-- sheets used by 2D South Figaro: 133-142, 301-309
 		sheet = sheetBlobIndexForName!['South Figaro - voxelmap'],
-		palette = 39,			-- 2D South Figaro's palette
-		paletteOffset = 128,	-- 2D South Figaro's palette-offset
+		palette = paletteBlobIndexForName!["generated maps #0"] + (vanillaPalette >> 1),	-- 2D South Figaro (map 75, i.e. vanilla palette #3)'s palette
+		paletteOffset = (vanillaPalette & 1) << 7,	-- 2D South Figaro's palette-offset
 		voxelmapCullSideFlags = 0x20,	-- outdoors
 		_2Dto3D_regions = {
 			-- stairs to 1st floor
@@ -1942,27 +1972,31 @@ end
 
 -- 91 is the dest of the WoB door, and WoR to, since it has the pirates...
 --- 220 also uses this layout but seems to not be used ...
-voxinfos:insert({
-	originalIndex = 91,
-	voxelmap = voxelmapIndexForName!["South Figaro"],
-	sheet = sheetBlobIndexForName!['South Figaro - voxelmap'],
-	palette = 39,			-- 2D South Figaro's palette
-	paletteOffset = 128,	-- 2D South Figaro's palette-offset
-	voxelmapCullSideFlags = 0x20,	-- outdoors
-	_2Dto3D_regions = {
-		-- upper level
-		{7,11, 18,9, 3,5, 2-1},
+do
+	local vanillaPalette = 3	-- TODO read from vanilla map
+	voxinfos:insert({
+		originalIndex = 91,
+		voxelmap = voxelmapIndexForName!["South Figaro"],
+		sheet = sheetBlobIndexForName!['South Figaro - voxelmap'],
+		palette = paletteBlobIndexForName!["generated maps #0"] + (vanillaPalette >> 1),	-- 2D South Figaro (map 75, i.e. vanilla palette #3)'s palette
+		paletteOffset = (vanillaPalette & 1) << 7,	-- 2D South Figaro's palette-offset
+		voxelmapCullSideFlags = 0x20,	-- outdoors
+		_2Dto3D_regions = {
+			-- upper level
+			{7,11, 18,9, 3,5, 2-1},
 
-		-- rest of the story
-		{0,0, 11,0, 16,16, 0},
-	},
-	name = 'South Figaro Docks - voxelmap version',
-	waterLevel = 0.5,	-- 3.5 at water wheel, 2.5 at waterfront, 0.5 at docks ... smh
-} -> setIsDay(true))
+			-- rest of the story
+			{0,0, 11,0, 16,16, 0},
+		},
+		name = 'South Figaro Docks - voxelmap version',
+		waterLevel = 0.5,	-- 3.5 at water wheel, 2.5 at waterfront, 0.5 at docks ... smh
+	} -> setIsDay(true))
+end
 
+-- TODO do chocobo stable indoors with the rest of South Figaro Indoors cuz it's all in the same layout
 
 for _,info in ipairs{
-	{Sabin=93},
+	{Sabin=93},	-- or use WoB / WoR like everyone else
 	{Duncan=127},
 } do
 	local suffix, mapIndex = next(info)

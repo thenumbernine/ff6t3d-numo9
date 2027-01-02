@@ -111,8 +111,8 @@ StageAbs.getBlock = |:, x, y, z| do
 		end
 	elseif self.voxelmap == voxelmapIndexForName['South Figaro'] then
 		-- SOUTH FIGARO
-		local tile = block & 0x3ff
-		local mesh = (block >> 10) & 0xffff
+		local tile = block & 0x3ff			-- 10 bits
+		local mesh = (block >> 10) & 0x7ff	-- 11 bits
 		-- door:
 		if tile == 0x308
 		or tile == 0x2c8
@@ -146,7 +146,7 @@ StageAbs.getBlockType = |:, x, y, z| do
 	return blockTypes[block] or blockTypes.wall
 end
 
-local defaultPlane = {n=vec3(0,0,-1), negDist=-.5}
+local defaultPlane = {n=vec3(0,0,-1), negDist=-.5}	-- wait this is for an empty voxel ... shouldn't it be n=(0,0,1) ?
 local defaultPlanes = table{defaultPlane}:rep(4)
 
 -- accepts floats but casts to ints
@@ -158,7 +158,7 @@ StageAbs.getBlockSurfaceQuadrantPlanes = |:, x, y ,z|do
 	if not blockType.solid then
 		return false	-- 'false' means 'empty'
 	end
-	local meshIndex = (block >> 10) & 0xffff
+	local meshIndex = (block >> 10) & 0x7ff	-- 11 bits
 	local rotZ = (block >> 26) & 3
 	local rotY = (block >> 28) & 3
 	local rotX = (block >> 30) & 1
