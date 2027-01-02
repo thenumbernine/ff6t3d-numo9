@@ -32,7 +32,7 @@ maps[51] layouts={153, 154, 0}
 maps[52] layouts={153, 154, 0}
 maps[111] layouts={153, 154, 0}
 
-figaro outdoors rooftops
+figaro castle outdoors rooftops
 maps[54] layouts={105, 106, 0}	<- submersion mode
 maps[67] layouts={105, 349, 0}	<- night-time coin-flip flashback
 
@@ -67,17 +67,17 @@ maps[53] layouts={228, 229, 0}		<- cave from south figaro caves to figaro castle
 maps[175] layouts={228, 229, 230}	<-serpent trench caves
 
 south figaro indoors
-maps[15] layouts={32, 33, 0}
-maps[31] layouts={32, 33, 0}
-maps[76] layouts={32, 33, 0}
-maps[77] layouts={32, 33, 0}
-maps[78] layouts={32, 33, 0}
-maps[79] layouts={32, 33, 0}
-maps[80] layouts={32, 33, 0}
-maps[85] layouts={32, 33, 0}
-maps[86] layouts={32, 33, 0}
-maps[173] layouts={32, 33, 0}
-maps[205] layouts={32, 33, 0}
+maps[15] layouts={32, 33, 0}		<- chocobo stable indoors
+maps[31] layouts={32, 33, 0}		<- unused/empty ... name is "CHOCOBO STABLE" ... unfinished stable?
+maps[76] layouts={32, 33, 0}		<- relic shop, inn (cafe upstairs)
+maps[77] layouts={32, 33, 0}		<- weapon & armor shop
+maps[78] layouts={32, 33, 0}		<- cafe, cafe basement (cider merchant)
+maps[79] layouts={32, 33, 0}		<- unused/empty
+maps[80] layouts={32, 33, 0}		<- chocobo stable indoors
+maps[85] layouts={32, 33, 0}		<- item shop
+maps[86] layouts={32, 33, 0}		<- old man, old man basement, secret tunnel under rich guy, basement exit, duncan's wife
+maps[173] layouts={32, 33, 0}		<- chocobo stable indoors
+maps[205] layouts={32, 33, 0}		<- chocobo stable indoors
 
 mt kolts outdoors, south figaro cave outdoors entrance
 maps[71] layouts={42, 43, 0}	<- done only this so far (and voxelmap tiles are wrong)
@@ -284,40 +284,17 @@ maps[408] layouts={268, 269, 0}
 
 ========== ONE ROOM PER MAP ==========
 
-DONE sabin's house & duncan's house
-maps[93] layouts={21, 22, 0}
-maps[127] layouts={21, 22, 0}
-
-
-blackjack
-maps[6] layouts={185, 186, 0}
-maps[10] layouts={185, 186, 0}
-maps[13] layouts={185, 0, 0}
-
-falcon
-maps[11] layouts={187, 186, 0}
-maps[17] layouts={187, 186, 0}
-
-chocobo stables
-maps[14] layouts={293, 294, 0}
-maps[16] layouts={293, 294, 0}
-
-DONE narshe intro cliff
+DONE narshe intro cliff (needs to be redone with original palette)
 maps[18] layouts={109, 108, 0}
 
-DONE narshe south
+DONE narshe south (needs to be redone with original palette)
 maps[19] layouts={54, 55, 157}
 maps[20] layouts={54, 55, 157}
 maps[32] layouts={54, 55, 98}
 
-narshe north hilltop kefka battle area
-maps[22] layouts={62, 63, 0}
-maps[34] layouts={62, 63, 0}
-
-narshe hilltop where tritoch is sitting
-maps[23] layouts={107, 108, 222}
-maps[35] layouts={107, 108, 222}
-maps[211] layouts={107, 108, 0}
+DONE sabin's house & duncan's house (done for now, but needs to be redone with matching original palette)
+maps[93] layouts={21, 22, 0}
+maps[127] layouts={21, 22, 0}
 
 DONE south figaro
 maps[47] layouts={7, 8, 317}
@@ -330,6 +307,30 @@ maps[55] layouts={11, 12, 0}
 DONE south figaro docks
 maps[91] layouts={60, 61, 328}
 maps[220] layouts={60, 61, 328}
+
+DONE chocobo stables
+maps[14] layouts={293, 294, 0}
+maps[16] layouts={293, 294, 0}
+
+
+
+blackjack
+maps[6] layouts={185, 186, 0}
+maps[10] layouts={185, 186, 0}
+maps[13] layouts={185, 0, 0}
+
+falcon
+maps[11] layouts={187, 186, 0}
+maps[17] layouts={187, 186, 0}
+
+narshe north hilltop kefka battle area
+maps[22] layouts={62, 63, 0}
+maps[34] layouts={62, 63, 0}
+
+narshe hilltop where tritoch is sitting
+maps[23] layouts={107, 108, 222}
+maps[35] layouts={107, 108, 222}
+maps[211] layouts={107, 108, 0}
 
 figaro castle desert sand / kefka's march
 maps[56] layouts={159, 0, 0}

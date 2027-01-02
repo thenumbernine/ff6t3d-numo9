@@ -1579,6 +1579,70 @@ local layouts = table{
 			[72] = 'South Figaro Cave Overpass to Exit - Intro - voxelmap version',
 		},
 	},
+
+	-- layouts={32, 33, 0},
+	-- used by maps 15,31,76,77,78,79,80,85,86,173,205
+	['south figaro indoors'] = {
+		{	-- old man's 1st floor
+			test = |x,y| x < 20 and y < 20,
+			[86] = true,
+		},
+		{	-- rich man secret exit
+			test = |x,y| x < 20 and y < 40,
+			[86] = true,
+		},
+		{	-- secret passage under old man's house to rich guy's house
+			test = |x,y| x < 20,
+			[86] = true,
+		},
+		{	-- old man's 2nd floor
+			test = |x,y| x < 44 and y < 30,
+			[86] = true,
+		},
+		{	-- cafe / beside inn
+			test = |x,y| x < 44,
+			[78] = true,
+		},
+		{	-- relic shop / underneath inn
+			test = |x,y| x < 64 and y < 20,
+			[76] = true,
+		},
+		{	-- stairs behind duncan's wife's house to basement
+			test = |x,y| x < 64 and y < 40,
+			[86] = true,
+		},
+		{	-- duncan's wife's house
+			test = |x,y| x < 64,
+			[86] = true,
+		},
+		{	-- inn / above relic shop / beside cafe
+			test = |x,y| x < 96 and y < 24,
+			[76] = true,
+		},
+		{	-- cider guy's house under the cafe
+			test = |x,y| x < 80,
+			[78] = true,
+		},
+		{	-- chocobo stable
+			test = |x,y| x < 96,
+			[15] = true,	-- to WoB / ff6 map #14
+			[80] = true,	-- to WoB South Figaro / ff6 map #75
+			[173] = true,	-- to WoB Nikeah / ff6 map #169
+			[205] = true,	-- to WoB Jidoor / ff6 map #198
+		},
+		{	-- weapon and armor shop
+			test = |x,y| y < 20,
+			[77] = true,
+		},
+		{	-- genuinely never used?
+			-- no objects, and layer #2 is all pots ... maybe if i changed gfxs it'd make sense ...
+			test = |x,y| y < 42,
+		},
+		{	-- item shop
+			test = |x,y| true,
+			[85] = true,
+		},
+	},
 }:map(|v| Layout(v))
 
 --[[
@@ -1586,7 +1650,7 @@ get the 2d stage index,
 or for defs.mixingIn3DStages get the 3d one
 (this will involve picking it based on your destination position)
 
-destPos is *not* flipped, right?
+destPos is *not* flipped
 --]]
 get2Dor3DStageIndex = |mapIndex, destPos|do
 	local Stages = require 'stages'
