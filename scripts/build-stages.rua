@@ -1798,7 +1798,8 @@ for _,info in ipairs{
 			-- turtle y-flipped (45,36) 3d (8,24,3)
 			{37,21, 37-45+8, 21-36+24, 27,23, 3},
 		},
-		name = 'South Figaro Cave Turtle Room - '..suffix..' - voxelmap version'
+		name = 'South Figaro Cave Turtle Room - '..suffix..' - voxelmap version',
+		waterLevel = 3.5,
 	} -> setIsDay(false))
 
 	voxinfos:insert({
@@ -1923,7 +1924,8 @@ for _,info in ipairs{
 			-- ground level
 			{0,0, 0,16, 64,64, 0},
 		},
-		name = 'South Figaro - '..suffix..' - voxelmap version'
+		name = 'South Figaro - '..suffix..' - voxelmap version',
+		waterLevel = 2.5,
 	} -> setIsDay(true))
 end
 
@@ -1939,7 +1941,8 @@ voxinfos:insert({
 	_2Dto3D_regions = {
 		{0,0, 11,0, 16,16, 0},
 	},
-	name = 'South Figaro Docks - voxelmap version'
+	name = 'South Figaro Docks - voxelmap version',
+	waterLevel = 2.5,
 } -> setIsDay(true))
 
 

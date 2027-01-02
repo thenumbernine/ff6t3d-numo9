@@ -118,7 +118,7 @@ local mesh3DNameForIndex = table{
 
 	'cube without bottom',					-- 16 -- TODO not needed anymore now that I have voxelmap cull faces.  cube like 0 but with no z- side.  good for occluding the bottom of your level.
 
-	'cube with top, mirrored',				-- 17 ... can't 3D orientations do this? cube like 4 but with ... x-axis mirrored, and handedness converted back to rhs.
+	'cube with top, mirrored',				-- 17 ... can't 3D orientations do this? cube like 4 but with ... x-axis mirrored, and handedness converted back to rhs. TODO is this like #48? is it redundant with texcoord-orientation?
 	'cube mirrored',						-- 18 - cube like 0 but with ... x-axis mirrored, and handedness converted back to rhs.
 
 	'bottom quarter cube',					-- 19 - cube like 0 but only bottom 1/4 is used.  honestly I made this with the intention of flipping it over and using it for a wood bridge.
@@ -132,23 +132,23 @@ local mesh3DNameForIndex = table{
 	'offset plus quad',						-- 27, used for world single trees. quad + like 15 but offset, used for single trees in the world map
 	'double plus quad',						-- 28 used for world double trees. quad + like 15 but double, used for double trees in the world map
 	'offset double plus quad',				-- 29 used for world forests. quad double + like 27, used for forests in the world map
-	'slope in y-, texcoords unchanged',		-- 30
-	'slope in x-, texcoords unchanged',		-- 31
-	'slope in y+, texcoords unchanged',		-- 32
-	'corner 1,0,0,0, texcoords unchanged',	-- 33
-	'corner 0,1,0,0, texcoords unchanged',	-- 34
-	'corner 0,0,1,0, texcoords unchanged',	-- 35
-	'corner 1,0,1,1, texcoords unchanged',	-- 36
-	'corner 1,1,0,1, texcoords unchanged',	-- 37
-	'corner 1,1,1,0, texcoords unchanged',	-- 38
-	'slope in x+, texcoords unchanged',		-- 39
-	'corner 0,1,2,1, texcoords unchanged',	-- 40
-	'corner 1,0,1,2, texcoords unchanged',	-- 41
-	'corner 2,1,0,1, texcoords unchanged',	-- 42
-	'corner 1,2,1,0, texcoords unchanged',	-- 43
+	'slope in y-, texcoords unchanged',		-- 30 \_
+	'slope in x-, texcoords unchanged',		-- 31 | TODO these are no longer needed now that I have texcoord-orientation.
+	'slope in y+, texcoords unchanged',		-- 32 | just use the normal slope, rotate it, then counter-rotate the texcoords.
+	'corner 1,0,0,0, texcoords unchanged',	-- 33 | note to self, find what 2D counter-rotations pair with 3D rotations to rotate a mesh without rotating its texcoords...
+	'corner 0,1,0,0, texcoords unchanged',	-- 34 |
+	'corner 0,0,1,0, texcoords unchanged',	-- 35 |
+	'corner 1,0,1,1, texcoords unchanged',	-- 36 |
+	'corner 1,1,0,1, texcoords unchanged',	-- 37 |
+	'corner 1,1,1,0, texcoords unchanged',	-- 38 |
+	'slope in x+, texcoords unchanged',		-- 39 |
+	'corner 0,1,2,1, texcoords unchanged',	-- 40 |
+	'corner 1,0,1,2, texcoords unchanged',	-- 41 |
+	'corner 2,1,0,1, texcoords unchanged',	-- 42 |
+	'corner 1,2,1,0, texcoords unchanged',	-- 43 /
 	'top quarter cube',						-- 44
 	'stairs',								-- 45 = minecraft-style stairs
-	'stairs y+, texcoords unchanged',		-- 46 = minecraft-style stairs
+	'stairs y+, texcoords unchanged',		-- 46 = <- TODO no longer needed, just use texcoord-orientation.
 	'cube half on x- side',					-- 47 = cube split down center, only x- side remaining.
 	'cube with abs tc',						-- 48 = cube but instead of maintaining orientation of texcoords on all horizontal faces, I just use the vertex coords for tex-coords as-is, so that the plus side is mirror the minus side for X & Y ... & Z too why not.
 	'stone standing chimney',				-- 49 = the one in south figaro
@@ -158,6 +158,8 @@ local mesh3DNameForIndex = table{
 	'bannister and finial, one side, sloped', -- 53 = same but with finial
 	'bannister and finial, outward corner', -- 54
 	'slope separate sides',					-- 55 = slope but with top texels the tile above it
+	'window wedge',							-- 56 = window that is 2:1 slope along x-axis with peak in the middle, then along y-axis it is 1:1.  texcoords for window tile (y- face), then tc v-16 for the roof tile (z+ face), the other faces meh.
+	'corner 0,1,1,1 edgeflip',				-- same as #25 but with crease along diagonal, good for roofs.
 }
 local mesh3DIndexForName = table.map(mesh3DNameForIndex, |name, i| (i, name)):setmetatable(nil)
 

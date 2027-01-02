@@ -64,6 +64,8 @@ Stage.init = |:, args|do
 	self.useTorch = args.useTorch
 	self.drawBackground = args.drawBackground
 	self.voxelmapCullSideFlags = args.voxelmapCullSideFlags
+
+	self.waterLevel = args.waterLevel
 end
 -- put here so subclass can ignore it
 Stage.initData = |:, args|do
@@ -1025,6 +1027,21 @@ Stage.draw = |:, client|do
 	poke(ramaddr'paletteBlobIndex', self.palette)
 	voxelmap(self.voxelmap, self.sheet, self.paletteOffset)
 	poke(ramaddr'paletteBlobIndex', 0)
+
+	if self.waterLevel then
+		-- ok TODO draw water
+		-- how to tile a single tile
+		-- I could draw n^2 of them individually ...
+		-- or I could reserve a whole separate tilemap for the water pic, tiled
+		-- or I could (better) use a brush
+		-- or I could (for now) just draw a blue rectangle
+		matpush()
+		mattrans(0, 0, self.waterLevel)
+		blend(1)
+		rect(0, 0, self.size.x, self.size.y, colors.blue)
+		blend(-1)
+		matpop()
+	end
 
 	-- [[ debugging mixing stages...
 	local aux = self.aux
