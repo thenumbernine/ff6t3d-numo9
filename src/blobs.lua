@@ -148,7 +148,7 @@ local mesh3DNameForIndex = table{
 	'corner 1,2,1,0, texcoords unchanged',	-- 43 /
 	'top quarter cube',						-- 44
 	'stairs',								-- 45 = minecraft-style stairs
-	'stairs y+, texcoords unchanged',		-- 46 = <- TODO no longer needed, just use texcoord-orientation.
+	'stairs y+, texcoords unchanged',		-- 46 = <- TODO no longer needed, just use texcoord-orientation. ALSO NOTICE ITS SURFACE PLANE IS BAD. DONT USE THIS.
 	'cube half on x- side',					-- 47 = cube split down center, only x- side remaining.
 	'cube with abs tc',						-- 48 = cube but instead of maintaining orientation of texcoords on all horizontal faces, I just use the vertex coords for tex-coords as-is, so that the plus side is mirror the minus side for X & Y ... & Z too why not.
 	'stone standing chimney',				-- 49 = the one in south figaro
