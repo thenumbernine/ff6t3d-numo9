@@ -1925,7 +1925,7 @@ for _,info in ipairs{
 			{0,0, 0,16, 64,64, 0},
 		},
 		name = 'South Figaro - '..suffix..' - voxelmap version',
-		waterLevel = 2.5,
+		waterLevel = 0.5,	-- 3.5 at water wheel, 2.5 at waterfront, 0.5 at docks ... smh
 	} -> setIsDay(true))
 end
 
@@ -1942,7 +1942,7 @@ voxinfos:insert({
 		{0,0, 11,0, 16,16, 0},
 	},
 	name = 'South Figaro Docks - voxelmap version',
-	waterLevel = 2.5,
+	waterLevel = 0.5,	-- 3.5 at water wheel, 2.5 at waterfront, 0.5 at docks ... smh
 } -> setIsDay(true))
 
 
