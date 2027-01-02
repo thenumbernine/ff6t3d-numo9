@@ -1,4 +1,6 @@
 local vec3 = require 'vec.vec3'
+local matpush = require 'numo9.matstack'.push
+local matpop = require 'numo9.matstack'.pop
 local Lights = require 'numo9.lights'
 local getScreenSize = require 'numo9.screen'.getScreenSize
 local defs = require 'defs'
@@ -1016,10 +1018,10 @@ Client.render = |:|do
 		local sunz = view.center.z + 10 * math.cos(math.rad(Lights.sunlight.pitch))
 		Lights.sunlight.znear = -4
 		Lights.sunlight.zfar = 30
-		--[[
+		-- [[
 		Lights:makeSunLight(64, sunx, suny, sunz)
 		--]]
-		-- [[ can I get CSR to work?
+		--[[ can I get CSR to work?
 		-- somehow this is looking worse...
 		local addr1 = Lights:makeSunLight(64, sunx, suny, sunz)
 --		local dist2 = 16+32
@@ -1112,6 +1114,22 @@ Client.render = |:|do
 	end
 
 	self.drawThreads:update()
+
+	-- [[ draw stage water here if needed
+	if stage and stage.waterLevel then
+		-- ok TODO draw water
+		-- how to tile a single tile
+		-- I could draw n^2 of them individually ...
+		-- or I could reserve a whole separate tilemap for the water pic, tiled
+		-- or I could (better) use a brush
+		-- or I could (for now) just draw a blue rectangle
+		matpush()
+		mattrans(0, 0, stage.waterLevel)
+		blend(1)
+		rect(0, 0, stage.size.x, stage.size.y, colors.blue)
+		matpop()
+	end
+	--]]
 
 	blend(-1)
 

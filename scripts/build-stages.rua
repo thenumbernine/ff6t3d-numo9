@@ -1846,7 +1846,18 @@ for _,info in ipairs{
 		voxelmapCullSideFlags = 0xff,	-- indoors
 		_2Dto3D_regions = {
 			-- middle tile y-flipped (58, 9) 3d (14, 25, 8)
-			{51,0, 51-58+14, 0-9+25, 13,21, 6-1},
+			-- z-level ...
+			-- idk why I chose 6 ...
+			-- 8 is the actual z-level
+			-- but maybe for some stairs tiles it should be lower
+			-- but if it's too low then the destination is in the next layer down ...
+			-- left stairs is gonna map to this plane since i moved the left stairs south a lot ...
+			-- right stairs tho, i'll do it tile by tile:
+			{61,8, 17,24, 1,1, 8-1},
+			{61,7, 17,23, 1,1, 7-1},
+			{61,6, 17,22, 1,1, 6-1},
+
+			{51,0, 51-58+14, 0-9+25, 13,21, 8-1},
 		},
 		name = 'South Figaro Cave Overpass to Exit - '..suffix..' - voxelmap version'
 	} -> setIsDay(false))
@@ -1939,6 +1950,10 @@ voxinfos:insert({
 	paletteOffset = 128,	-- 2D South Figaro's palette-offset
 	voxelmapCullSideFlags = 0x20,	-- outdoors
 	_2Dto3D_regions = {
+		-- upper level
+		{7,11, 18,9, 3,5, 2-1},
+
+		-- rest of the story
 		{0,0, 11,0, 16,16, 0},
 	},
 	name = 'South Figaro Docks - voxelmap version',
